@@ -33,7 +33,7 @@
       else if(ln==='hyperlink'||ln==='smartTag'||ln==='ins'||ln==='fldSimple')h+=inline(c,ctx);
       else if(ln!=='pPr'&&ln!=='proofErr'&&ln!=='bookmarkStart'&&ln!=='bookmarkEnd'&&ln!=='del')ctx.desc[ln]=1;});return h;}
   function paragrafo(p,ctx){var pPr=kid(p,'pPr'),s='',jc=kid(pPr,'jc'),ind=kid(pPr,'ind'),sp=kid(pPr,'spacing'),tabs=kid(pPr,'tabs');
-    var j=jc&&val(jc);if(j==='both'||j==='distribute')s+='text-align:justify;';else if(j==='center')s+='text-align:center;';else if(j==='right'||j==='end')s+='text-align:right;';
+    var j=jc&&val(jc);if(j==='both'||j==='distribute')s+='text-align:justify;';else if(j==='center')s+='text-align:center;';else if(j==='right'||j==='end')s+='text-align:right;';else if(j!=='left'&&j!=='start')s+='text-align:justify;';
     var hang=0;if(ind){var l=attr(ind,'left')||attr(ind,'start'),r=attr(ind,'right')||attr(ind,'end'),fl=attr(ind,'firstLine'),hg=attr(ind,'hanging');
       if(l&&+l)s+='padding-left:'+tw(l)+'px;';if(r&&+r)s+='padding-right:'+tw(r)+'px;';if(fl&&+fl)s+='text-indent:'+tw(fl)+'px;';if(hg&&+hg){hang=+hg;s+='text-indent:-'+tw(hg)+'px;';}}
     var tpos=null,lnR=0,lnL=0;if(tabs){var tl=kids(tabs,'tab');var t0=tl[0];if(t0)tpos=+attr(t0,'pos');
