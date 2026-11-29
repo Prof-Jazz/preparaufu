@@ -211,7 +211,7 @@ textarea{min-height:70px;resize:vertical}
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1795874265';var K='bqufu-recarga-';
+<script>(function(){var V='1795919131';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -368,7 +368,7 @@ const durTxt=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padSt
 const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const minDe=t=>{if(typeof t==='number')return t;const z=String(t||'0');if(/^\d+$/.test(z))return +z;const [h,mm]=z.split(':').map(Number);return h*60+(mm||0);};
 async function carregaPlanoA(){if(PLANO_A)return;try{const [p,c,k]=await Promise.all([MENT_A?SB.from('m_plano').select('id,semana,materia,frente,assunto').eq('email',verEmail()).order('semana').order('id'):SB.from('plano_itens').select('id,semana,materia,frente,assunto').order('id'),SB.from('checkup').select('respostas').eq('email',verEmail()).maybeSingle(),SB.from('cronograma').select('blocos').eq('email',verEmail()).maybeSingle()]);
-  PLANO_A=p.data||[];LINGUA_A=(c.data&&c.data.respostas&&c.data.respostas.lingua)||'';CRONO_A=(k.data&&Array.isArray(k.data.blocos))?k.data.blocos:[];try{const rm=await SB.from(MENT_A?'m_plano_remarcado':'plano_remarcado').select('item,semana').eq('email',verEmail());const OV={};(rm.data||[]).forEach(r=>OV[r.item]=r.semana);PLANO_A=PLANO_A.map(x=>({...x,semana:OV[x.id]||x.semana}));}catch(e){}}catch(e){PLANO_A=PLANO_A||[];}}
+  PLANO_A=p.data||[];LINGUA_A=(c.data&&c.data.respostas&&c.data.respostas.lingua)||'';CRONO_A=(k.data&&Array.isArray(k.data.blocos))?k.data.blocos:[];try{const rm=await SB.from(MENT_A?'m_plano_remarcado':'plano_remarcado').select('item,semana').eq('email',verEmail());const OV={};(rm.data||[]).forEach(r=>OV[r.item]=r.semana);PLANO_A=PLANO_A.filter(x=>!(x.id in OV&&OV[x.id]===null)).map(x=>({...x,semana:OV[x.id]||x.semana}));}catch(e){}}catch(e){PLANO_A=PLANO_A||[];}}
 const CORD_A={MAT:'#D9480F',FIS:'#1864AB',QUI:'#5F3DC4',BIO:'#2B8A3E',LP:'#C92A2A',LIT:'#A61E4D',LE:'#0B7285',HIS:'#7F4F24',GEO:'#5C7A0A',FIL:'#495057',SOC:'#8C6500',RED:'#C2255C',REV:'#1BAF7A',SIM:'#7B4FC9'};
 const KMAT={MAT:'Matemática',FIS:'Física',QUI:'Química',BIO:'Biologia',LP:'Português',LIT:'Literatura',HIS:'História',GEO:'Geografia',FIL:'Filosofia',SOC:'Sociologia',RED:'Redação',REV:'Revisão geral',SIM:'Simulado'};
 const matDoBloco=b=>b.k==='LE'?(LINGUA_A||'Inglês'):KMAT[b.k]||null;
@@ -525,7 +525,7 @@ function editarPasta(p,pai){const nova=!p;p=p||{nome:'',descricao:''};const nome
     const {error}=await SB.from('pastas').delete().eq('id',p.id);if(error){msg(error.message);return;}fecha();await carregar();p.parent?abrePasta(p.parent):desenhaPastas();};}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1795874265" defer></script>
-<script src="../js/menu.js?v=1795874265" defer></script>
+<script src="../js/presenca.js?v=1795919131" defer></script>
+<script src="../js/menu.js?v=1795919131" defer></script>
 </body>
 </html>

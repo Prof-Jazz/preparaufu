@@ -55,8 +55,8 @@
     if(al)I('Estudar','cad','Caderno de Erros','/estudos/#caderno','estudos','tabCad');
     I('Estudar','banco','Banco de Questões','/bancodequestoes/','bancodequestoes');
     I('Estudar','aulas','Minhas Aulas','/minhasaulas/','minhasaulas');
-    if(mt)I('Estudar','mat','Materiais','/mentoria/#materiais','mentoria','tabMat');
-    else I('Estudar','mat','Materiais','/aulas/#materiais','aulas','tabMat');
+    if(mt)I('Estudar','mat','Materiais','/mentoria/#materiais','mentoria','tabMat',{volta:1});
+    else I('Estudar','mat','Materiais','/aulas/#materiais','aulas','tabMat',{volta:1});
     // Organizar
     if(mt){I('Organizar','ini','Início','/mentoria/#inicio','mentoria','tabInicio');
       I('Organizar','crono','Cronograma Semanal','/mentoria/#cronograma','mentoria','tabCrono');
@@ -133,7 +133,7 @@ body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
   function ativo(it){if(it.pg!==PG)return false;if(it.fora||!it.btn)return true;var b=el(it.btn);return !!(b&&!it.ver&&b.classList.contains('on'));}
   function vaiPara(it,ev){
     if(it.pg===PG&&it.btn&&el(it.btn)){ev&&ev.preventDefault();var b=el(it.btn);
-      if(it.ver||!b.classList.contains('on'))b.click();
+      if(it.ver||it.volta||!b.classList.contains('on'))b.click();
       try{history.replaceState(null,'',it.href.replace(/^[^#]*/,'')||location.pathname);}catch(e){}
       document.body.classList.remove('mn-aberto');setTimeout(marca,60);return;}
     document.body.classList.remove('mn-aberto');}

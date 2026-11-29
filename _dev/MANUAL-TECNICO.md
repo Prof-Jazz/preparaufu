@@ -58,7 +58,8 @@ Tabelas principais:
 | `assessores`, `mentorados` | equipe e mentorados (mentorados têm valor, vencimento, WhatsApp). |
 | `checkup` | Perfil de estudos (`respostas jsonb`). Perguntas novas: `horas_dia` {Seg..Dom}, `rev_tempo`. Perfis antigos são migrados no formulário (`migraPerfil`). |
 | `cronograma` | blocos do Cronograma Semanal (`blocos jsonb`: `{id,d,ini,fim,tipo,k,label}` em minutos). |
-| `plano_itens` / `plano_feito` / `plano_remarcado` / `plano_reag_hist` | Plano da turma, assuntos estudados, reagendamentos. |
+| `plano_itens` / `plano_feito` / `plano_remarcado` / `plano_reag_hist` | Plano da turma, assuntos estudados, reagendamentos. `plano_remarcado.semana` NULL (e `m_plano_remarcado`) = assunto **fora do plano** (cortado por incidência). |
+| `incidencia` | (materia, assunto, valor) de cada assunto do plano: número = questões da UFU 2020–2026 no Banco; `n` = novo no edital 2027 (prioridade, nunca corta); `b` = base/pré-requisito (nunca corta); `p` = nunca corta (revisão, Redação, obras, língua estrangeira). Leitura para todos; edição só admin. Assunto sem linha = nunca corta. |
 | `m_plano` / `m_plano_feito` / `m_plano_remarcado` | Plano individual da mentoria. |
 | `sessoes` | sessões da Sala de Estudos (`segundos`, `tipo`, `materia`, `questoes`, `acertos`, `erros`, `detalhe jsonb` p/ simulado e Estudos Extras). |
 | `banco_resp` | respostas do Banco de Questões (`questao`, `escolha`, `correta`). |
@@ -103,6 +104,13 @@ Dentro de um `do $$ ... $$`: `perform set_config('request.jwt.claims', json_buil
 - Toda matéria pelo menos 1×; se faltar tempo, reduz repetições e avisa; se o tempo livre real (trabalho/escola/aulas) for curto, tenta blocos de 1h antes de deixar matéria de fora.
 - Revisão diária seg–sáb; domingo = simulado/provas antigas. Aulas ao vivo do PREPARA (seg e qui 18h45–20h45) bloqueadas.
 
+## 5b. Reagendar o Plano de Estudos (assessoria e mentoria — manter iguais; lógica compartilhada em `/js/incidencia.js`)
+
+- Redistribui os atrasados marcados da próxima semana até a última, mantendo a ordem (`planejaDisc`), no máximo `MAXSEM`=5 assuntos da mesma disciplina por semana (Português separado em Português, Literatura e Redação).
+- Se não couber, `cortaDisc` tira, um por vez, o assunto não estudado (atrasado ou futuro) de **menor incidência** (empate: o que vem mais tarde) até caber. Nunca corta `n`, `b`, `p`.
+- O aluno vê a lista do que sai, marca "Estou ciente" e confirma; os cortados vão para a área **Fora do plano** (abaixo do plano), onde pode marcar como estudado. A equipe tem "Devolver ao plano". "Desfazer último reagendamento" e "Voltar ao plano original" devolvem tudo.
+- Só se nem com cortes couber aparece a mensagem para falar com o Prof. Jazz ou a assessora.
+
 ## 6. Publicar e testar
 
 ```bash
@@ -122,4 +130,4 @@ git add -A && git -c user.name=Prof-Jazz commit -m "..." && git push origin HEAD
 
 ## 8. Histórico resumido (nov./2026)
 - 28/11: Materiais com subpastas (turmas e mentoria); liberação por documento (Assessoria / Curso de Matemática); mentoria pode "Usar documento das turmas" sem subir de novo (`_dev/sql/materiais_subpastas.sql`).
-22/11 site no ar (banco + assessoria) · 23/11 Aulas e materiais, Cronograma Semanal · 24/11 Sala de Estudos, mensagens, mentoria individual, assessores · 25/11 Minhas Aulas, Agenda com cronograma, recursos por aluno do Curso, reagendar plano, Estudos Extras, regras do gerador · 26/11 Caderno de Erros, menu híbrido, Banco com resposta direta (conta como estudo), aluno exemplo com dados fictícios, auditoria de permissões, migração de perfis antigos, resolver a Minha lista no Banco · 27/11 resolver de novo no Caderno de Erros (cartões compactos, 3 por linha).
+22/11 site no ar (banco + assessoria) · 23/11 Aulas e materiais, Cronograma Semanal · 24/11 Sala de Estudos, mensagens, mentoria individual, assessores · 25/11 Minhas Aulas, Agenda com cronograma, recursos por aluno do Curso, reagendar plano, Estudos Extras, regras do gerador · 26/11 Caderno de Erros, menu híbrido, Banco com resposta direta (conta como estudo), aluno exemplo com dados fictícios, auditoria de permissões, migração de perfis antigos, resolver a Minha lista no Banco · 27/11 resolver de novo no Caderno de Erros (cartões compactos, 3 por linha). · 28/11 Materiais com subpastas e liberação por documento; reagendamento com corte por incidência (Fora do plano); menu Materiais volta à raiz.

@@ -448,8 +448,9 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/estatisticas.js?v=1795874265"></script>
-<script>(function(){var V='1795874265';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1"></script>
+<script src="../js/estatisticas.js?v=1795919131"></script>
+<script>(function(){var V='1795919131';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,.adlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -1351,9 +1352,9 @@ async function carregaPlano(email){
   const [f,c,k,rm,hs]=await Promise.all([SB.from('plano_feito').select('item').eq('email',email),SB.from('cronograma').select('blocos').eq('email',email).maybeSingle(),SB.from('checkup').select('respostas').eq('email',email).maybeSingle(),SB.from('plano_remarcado').select('item,semana').eq('email',email),SB.from('plano_reag_hist').select('id').eq('email',email).eq('area','turma').order('id',{ascending:false}).limit(1)]);
   const lingua=(k.data&&k.data.respostas&&k.data.respostas.lingua)||'';const OV={};(rm.data||[]).forEach(x=>OV[x.item]=x.semana);
   const itens=PLANO.filter(x=>!(x.materia==='Inglês'&&lingua==='Espanhol')&&!(x.materia==='Espanhol'&&lingua==='Inglês')).map(x=>({...x,semana0:x.semana,semana:OV[x.id]||x.semana}));
-  const sem=[...new Set(itens.map(x=>x.semana))].sort();
+  await carregaIncid(SB);const fora=itens.filter(x=>x.id in OV&&OV[x.id]===null);for(let i=itens.length-1;i>=0;i--)if(itens[i].id in OV&&OV[itens[i].id]===null)itens.splice(i,1);const sem=[...new Set(itens.concat(fora).flatMap(x=>[x.semana,x.semana0]))].sort();
   const hoje=isoD(new Date());let cur=sem.findIndex((s,i)=>hoje>=s&&(i===sem.length-1||hoje<sem[i+1]));if(cur<0)cur=hoje<sem[0]?0:sem.length-1;
-  return {itens,sem,cur,nRem:Object.keys(OV).length,temHist:!!(hs.data&&hs.data.length),OV,feito:new Set((f.data||[]).map(x=>x.item)),blocos:(c.data&&c.data.blocos)||[],lingua};}
+  return {itens,fora,sem,cur,nRem:Object.keys(OV).length,temHist:!!(hs.data&&hs.data.length),OV,feito:new Set((f.data||[]).map(x=>x.item)),blocos:(c.data&&c.data.blocos)||[],lingua};}
 async function telaPlano(){abas('tabPlano');$('app').innerHTML='<p class="pend">Carregando o plano de estudos…</p>';
   let P;try{P=await carregaPlano(ALVO);}catch(e){$('app').innerHTML=`<div class="aviso"><h2>Não foi possível carregar o plano</h2><p>${esc(e.message)}</p></div>`;return;}
   P.sel=P.cur;desenhaPlano(P);}
@@ -1380,7 +1381,9 @@ function desenhaPlano(P){
         ${nb?`<footer>📅 ${nb} bloco${nb>1?'s':''} de ${esc(g.n)} no seu Cronograma Semanal</footer>`:''}</section>`;}).join('')}</div>
    ${(()=>{const R=atrasados(P);return `<div class="preag"><div><b>${R.L.length?`Você tem ${R.L.length} assunto${R.L.length>1?'s':''} atrasado${R.L.length>1?'s':''}.`:'Nenhum assunto atrasado.'}</b><span>${R.L.length?'Ao fim de cada semana, use “Reagendar plano de estudos” para redistribuir o que ficou para trás nas semanas que restam, sem quebrar a ordem dos conteúdos.':'Continue marcando cada assunto quando terminar de estudar.'}</span></div>
      <div class="preb">${P.temHist?'<button class="btn" id="pUndo">↶ Desfazer último reagendamento</button>':''}${P.nRem?'<button class="btn" id="pDesf">Voltar ao plano original</button>':''}<button class="btn pri" id="pReag">↻ Reagendar plano de estudos</button></div></div>`;})()}
+   ${htmlFora(P,IS_STAFF,IS_STAFF&&!EXMODO?'O aluno':'Você')}
    <p class="pend" style="text-align:center;margin:4px 0 0">Marque cada assunto quando terminar de estudar. O Prof. Jazz acompanha o seu progresso.</p>`;
+  $('app').querySelectorAll('[data-devolve]').forEach(b=>b.onclick=async()=>{if(!confirm('Devolver este assunto ao plano? Ele volta para a semana original.'))return;b.disabled=true;try{await guardaCenario(P);const {error}=await SB.from('plano_remarcado').delete().eq('email',ALVO).eq('item',+b.dataset.devolve);if(error)throw error;telaPlano();}catch(e){alert(e.message||e);b.disabled=false;}});
   $('pReag').onclick=()=>reagendar(P);
   if($('pDesf'))$('pDesf').onclick=async ev=>{const b=ev.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar: voltar ao plano original';return;}
     b.disabled=true;try{await guardaCenario(P);const {error}=await SB.from('plano_remarcado').delete().eq('email',ALVO);if(error)throw error;telaPlano();}catch(e){alert(e.message||e);b.disabled=false;}};
@@ -1426,24 +1429,24 @@ function reagendar(P){const {ini,L}=atrasados(P);const n=P.sem.length;
   d.querySelector('.x').onclick=fecha;
   let plano=null;
   const calc=()=>{const res={},prob=[];discs.forEach(ds=>{const late=L.filter(x=>discDe(x)===ds&&sel.has(x.id));const fut=P.itens.filter(x=>discDe(x)===ds&&x.semana>=P.sem[ini]&&!P.feito.has(x.id)).sort((a,b)=>a.semana.localeCompare(b.semana)||a.semana0.localeCompare(b.semana0)||a.id-b.id);
-      if(!late.length){res[ds]={ok:true,n:0};return;}const r=planejaDisc(P,ini,late,fut);if(r)res[ds]={ok:true,n:late.length,r};else{const k=maxCabem(P,ini,late,fut);res[ds]={ok:false,n:late.length,cabe:k};prob.push(ds);}});return {res,prob};};
+      if(!late.length){res[ds]={ok:true,n:0};return;}const r=planejaDisc(P,ini,late,fut);if(r){res[ds]={ok:true,n:late.length,r};return;}const c=cortaDisc(P,ini,late,fut,planejaDisc);if(c){res[ds]={ok:true,n:late.length,r:c.r,cortes:c.cortes};return;}const k=maxCabem(P,ini,late,fut);res[ds]={ok:false,n:late.length,cabe:k};prob.push(ds);});return {res,prob};};
   const desenha=()=>{const {res,prob}=calc();plano=prob.length?null:res;
     $('rlist').innerHTML=discs.map(ds=>{const it=L.filter(x=>discDe(x)===ds),r=res[ds];const cor=CORD[(PMAT.find(z=>z[0]===ds)||PMAT.find(z=>z[0]==='Português'))[1]]||'#3A8CCB';
-      return `<details class="rdisc${r.ok?'':' ruim'}" open style="--c:${cor}"><summary><b>${esc(ds)}</b><span>${it.filter(x=>sel.has(x.id)).length} de ${it.length} marcado${it.length>1?'s':''}</span>${r.ok?(r.n?`<em class="rok">ok · até ${r.r.max} por semana</em>`:''):`<em class="rbad">não cabe: desmarque ${r.n-r.cabe}</em>`}</summary>
-        <div class="ritens">${it.map(x=>`<label><input type="checkbox" data-id="${x.id}"${sel.has(x.id)?' checked':''}><span><small>Semana ${P.sem.indexOf(x.semana)+1}${x.frente?' · '+esc(x.frente):''}</small>${esc(x.assunto)}</span></label>`).join('')}</div></details>`;}).join('');
+      return `<details class="rdisc${r.ok?'':' ruim'}" open style="--c:${cor}"><summary><b>${esc(ds)}</b><span>${it.filter(x=>sel.has(x.id)).length} de ${it.length} marcado${it.length>1?'s':''}</span>${r.ok?(r.n?`<em class="rok">ok · até ${r.r.max} por semana${r.cortes?' · '+r.cortes.length+(r.cortes.length>1?' saem':' sai')+' do plano':''}</em>`:''):`<em class="rbad">não cabe: desmarque ${r.n-r.cabe}</em>`}</summary>
+        <div class="ritens">${it.map(x=>`<label><input type="checkbox" data-id="${x.id}"${sel.has(x.id)?' checked':''}><span><small>Semana ${P.sem.indexOf(x.semana)+1}${x.frente?' · '+esc(x.frente):''}</small>${esc(x.assunto)}</span></label>`).join('')}</div>${r.cortes?htmlCortes(r.cortes):''}</details>`;}).join('');
     $('rlist').querySelectorAll('input[data-id]').forEach(c=>c.onchange=()=>{c.checked?sel.add(+c.dataset.id):sel.delete(+c.dataset.id);desenha();});
-    const tot=sel.size;
+    const tot=sel.size;const nC=prob.length?0:Object.values(res).reduce((t,r)=>t+(r.cortes?r.cortes.length:0),0);
     $('rres').innerHTML=prob.length?`<div class="rerro"><b>Não é possível reagendar com essa quantidade de assuntos atrasados.</b> Em ${prob.map(esc).join(', ')}, a semana ficaria com mais de ${MAXSEM} assuntos da mesma disciplina. Selecione uma quantidade menor de assuntos para reorganizar. É hora de definir as suas prioridades: converse com o Prof. Jazz ou com a sua assessora para decidir o que fica de fora.</div>`
-      :tot?`<div class="rinfo">${tot} assunto${tot>1?'s':''} ${tot>1?'serão':'será'} reorganizado${tot>1?'s':''}. Nenhuma semana passa de ${MAXSEM} assuntos da mesma disciplina.</div>`:'<div class="rinfo">Nenhum assunto marcado.</div>';
-    $('rOk').disabled=!!prob.length||!tot;};
+      :tot?`<div class="rinfo">${tot} assunto${tot>1?'s':''} ${tot>1?'serão':'será'} reorganizado${tot>1?'s':''}. Nenhuma semana passa de ${MAXSEM} assuntos da mesma disciplina.${nC?` Para isso, ${nC} assunto${nC>1?'s':''} de menor incidência ${nC>1?'saem':'sai'} do plano e ${nC>1?'vão':'vai'} para a área “Fora do plano”, onde você ainda pode estudá-${nC>1?'los':'lo'} se sobrar tempo.<label class="rciente"><input type="checkbox" id="rCiente"> Estou ciente de que ${nC>1?'esses assuntos saem':'esse assunto sai'} do meu plano de estudos.</label>`:''}</div>`:'<div class="rinfo">Nenhum assunto marcado.</div>';
+    $('rOk').disabled=!!prob.length||!tot||(nC>0&&!($('rCiente')&&$('rCiente').checked));if($('rCiente'))$('rCiente').onchange=()=>{$('rOk').disabled=!$('rCiente').checked;};};
   desenha();
   $('rTodos').onclick=()=>{L.forEach(x=>sel.add(x.id));desenha();};$('rNenhum').onclick=()=>{sel.clear();desenha();};
   $('rOk').onclick=async()=>{if(!plano)return;const b=$('rOk');b.disabled=true;b.textContent='Reagendando…';
-    const ups=[],dels=[];Object.values(plano).forEach(r=>{if(!r.r)return;r.r.out.forEach(([x,w])=>{const nova=P.sem[w];if(nova===x.semana0)dels.push(x.id);else if(nova!==x.semana)ups.push({email:ALVO,item:x.id,semana:nova,em:new Date().toISOString()});else if(x.semana!==x.semana0){} });});
+    const ups=[],dels=[];let nCort=0;Object.values(plano).forEach(r=>{(r.cortes||[]).forEach(x=>{nCort++;ups.push({email:ALVO,item:x.id,semana:null,em:new Date().toISOString()});});if(!r.r)return;r.r.out.forEach(([x,w])=>{const nova=P.sem[w];if(nova===x.semana0)dels.push(x.id);else if(nova!==x.semana)ups.push({email:ALVO,item:x.id,semana:nova,em:new Date().toISOString()});else if(x.semana!==x.semana0){} });});
     try{await guardaCenario(P);if(ups.length){const r=await SB.from('plano_remarcado').upsert(ups,{onConflict:'email,item'});if(r.error)throw r.error;}
       if(dels.length){const r=await SB.from('plano_remarcado').delete().eq('email',ALVO).in('item',dels);if(r.error)throw r.error;}
       fecha();await telaPlano();
-      const t=document.createElement('div');t.className='rtoast';t.textContent='Plano reagendado: '+sel.size+' assunto'+(sel.size>1?'s':'')+' redistribuído'+(sel.size>1?'s':'')+'.';document.body.appendChild(t);setTimeout(()=>t.remove(),5000);
+      const t=document.createElement('div');t.className='rtoast';t.textContent='Plano reagendado: '+sel.size+' assunto'+(sel.size>1?'s':'')+' redistribuído'+(sel.size>1?'s':'')+(nCort?'; '+nCort+' assunto'+(nCort>1?'s':'')+' de menor incidência '+(nCort>1?'foram':'foi')+' para “Fora do plano”':'')+'.';document.body.appendChild(t);setTimeout(()=>t.remove(),5000);
     }catch(e){b.disabled=false;b.textContent='Reagendar';alert('Não foi possível reagendar: '+(e.message||e));}};}
 async function planoResumo(email){try{const P=await carregaPlano(email);const ate=P.itens.filter(x=>x.semana<=P.sem[P.cur]),f=ate.filter(x=>P.feito.has(x.id)).length;
   const W=P.itens.filter(x=>x.semana===P.sem[P.cur]),fw=W.filter(x=>P.feito.has(x.id)).length;const pct=ate.length?Math.round(100*f/ate.length):0;
@@ -1494,7 +1497,7 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1795874265" defer></script>
-<script src="../js/menu.js?v=1795874265" defer></script>
+<script src="../js/presenca.js?v=1795919131" defer></script>
+<script src="../js/menu.js?v=1795919131" defer></script>
 </body>
 </html>
