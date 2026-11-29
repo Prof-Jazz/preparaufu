@@ -1,4 +1,4 @@
-/* Visualizar (dentro da página) e baixar materiais com marca d'água: nome e e-mail de quem está logado.
+/* Visualizar (dentro da página, sem marca) e baixar materiais com marca d'água (uma vez no meio + rodapé): nome e e-mail de quem está logado.
    PDF: pdf.js (ver) e pdf-lib (baixar), em /js/vendor. Imagem: canvas. Outros tipos: download sem marca (não há como marcar).
    Uso: visorQuem(SB) uma vez; visorBotoes(f) gera o olhinho e a seta; visorMostra(box, obterBlob, {nome,tipo}); visorBaixa(blob,{nome,tipo}). */
 (function(){
@@ -21,10 +21,9 @@
   window.visorBotoes=function(id,info){return (visorPodeVer(info)?'<button class="btn vbt" data-ver="'+id+'" title="Visualizar aqui" aria-label="Visualizar">'+OLHO+'</button>':'')+
     '<button class="btn vbt" data-baixa="'+id+'" title="Baixar" aria-label="Baixar">'+SETA+'</button>';};
   /* marca d'água no canvas: texto diagonal repetido + rodapé */
-  function marca(ctx,w,h){var t=txt();if(!t)return;ctx.save();var fs=Math.max(13,Math.round(w/34));
-    ctx.font='700 '+fs+'px Arial, sans-serif';ctx.fillStyle='rgba(40,52,74,0.13)';ctx.translate(w/2,h/2);ctx.rotate(-Math.PI/6);
-    var tw=ctx.measureText(t).width+fs*3,lh=fs*5,R=Math.hypot(w,h);
-    for(var y=-R;y<R;y+=lh){var off=((y/lh)%2)?tw/2:0;for(var x=-R-off;x<R;x+=tw)ctx.fillText(t,x,y);}
+  function marca(ctx,w,h){var t=txt();if(!t)return;ctx.save();var fs=Math.max(14,Math.round(w/24));
+    ctx.font='700 '+fs+'px Arial, sans-serif';while(ctx.measureText(t).width>w*0.95&&fs>10){fs--;ctx.font='700 '+fs+'px Arial, sans-serif';}
+    ctx.fillStyle='rgba(40,52,74,0.14)';ctx.textAlign='center';ctx.textBaseline='middle';ctx.translate(w/2,h/2);ctx.rotate(-Math.PI/6);ctx.fillText(t,0,0);
     ctx.restore();ctx.save();var fr=Math.max(10,Math.round(w/70));ctx.font='600 '+fr+'px Arial, sans-serif';ctx.fillStyle='rgba(40,52,74,0.55)';ctx.textAlign='center';
     ctx.fillText('Material exclusivo de '+t+' · PREPARA UFU',w/2,h-fr*0.9);ctx.restore();}
   window.visorMostra=async function(box,obterBlob,info){box.hidden=false;box.innerHTML='<p class="vmsg">Abrindo…</p>';
@@ -35,8 +34,8 @@
         var pags=box.querySelector('.vpags'),larg=Math.min(pags.clientWidth||box.clientWidth||800,1100),dpr=Math.min(2,window.devicePixelRatio||1);
         for(var i=1;i<=doc.numPages;i++){if(!box.isConnected||box.hidden)return;var pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),esc_=larg/v0.width,vp=pg.getViewport({scale:esc_*dpr});
           var c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);c.style.width='100%';c.oncontextmenu=function(e){e.preventDefault();};pags.appendChild(c);
-          var ctx=c.getContext('2d');await pg.render({canvasContext:ctx,viewport:vp}).promise;marca(ctx,c.width,c.height);}
-      }else if(visorEhImg(info)){var bmp=await createImageBitmap(blob);var c2=document.createElement('canvas');c2.width=bmp.width;c2.height=bmp.height;var x2=c2.getContext('2d');x2.drawImage(bmp,0,0);marca(x2,c2.width,c2.height);
+          var ctx=c.getContext('2d');await pg.render({canvasContext:ctx,viewport:vp}).promise;}
+      }else if(visorEhImg(info)){var bmp=await createImageBitmap(blob);var c2=document.createElement('canvas');c2.width=bmp.width;c2.height=bmp.height;var x2=c2.getContext('2d');x2.drawImage(bmp,0,0);
         c2.style.maxWidth='100%';c2.oncontextmenu=function(e){e.preventDefault();};
         box.innerHTML='<div class="vtopo"><b>'+esc(info.nome)+'</b><button class="btn vfecha" type="button">Fechar</button></div><div class="vpags"></div>';box.querySelector('.vpags').appendChild(c2);
         box.querySelector('.vfecha').onclick=function(){box.hidden=true;box.innerHTML='';};
@@ -47,9 +46,9 @@
     try{if(visorEhPdf(info)&&txt()){var L=await libPdfLib();var pdf=await L.PDFDocument.load(await blob.arrayBuffer(),{ignoreEncryption:true});
         var font=await pdf.embedFont(L.StandardFonts.HelveticaBold),t=txt();try{font.encodeText(t+' Material exclusivo de');}catch(e){t=semAcento(t);}
         var pe='Material exclusivo de '+t+' · PREPARA UFU';try{font.encodeText(pe);}catch(e){pe=semAcento(pe);}
-        pdf.getPages().forEach(function(p){var s=p.getSize(),w=s.width,h=s.height,fs=Math.max(10,w/34),tw=font.widthOfTextAtSize(t,fs)+fs*3,lh=fs*5,R=Math.hypot(w,h);
-          for(var y=-R;y<R*1.5;y+=lh){var k=Math.round(y/lh),off=(k%2)?tw/2:0;for(var x=-R-off;x<R*1.5;x+=tw)
-            p.drawText(t,{x:x,y:y,size:fs,font:font,color:L.rgb(0.16,0.2,0.29),opacity:0.13,rotate:L.degrees(30)});}
+        pdf.getPages().forEach(function(p){var s=p.getSize(),w=s.width,h=s.height,fs=Math.max(10,w/24);while(font.widthOfTextAtSize(t,fs)>w*0.95&&fs>8)fs-=0.5;
+          var tw=font.widthOfTextAtSize(t,fs),a=Math.PI/6,cx=w/2-(tw/2)*Math.cos(a)+(fs*0.35)*Math.sin(a),cy=h/2-(tw/2)*Math.sin(a)-(fs*0.35)*Math.cos(a);
+          p.drawText(t,{x:cx,y:cy,size:fs,font:font,color:L.rgb(0.16,0.2,0.29),opacity:0.14,rotate:L.degrees(30)});
           var fr=Math.max(7,w/80),pw=font.widthOfTextAtSize(pe,fr);p.drawText(pe,{x:(w-pw)/2,y:fr*0.9,size:fr,font:font,color:L.rgb(0.16,0.2,0.29),opacity:0.6});});
         out=new Blob([await pdf.save()],{type:'application/pdf'});}
       else if(visorEhImg(info)&&txt()){var bmp=await createImageBitmap(blob);var c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;var x=c.getContext('2d');x.drawImage(bmp,0,0);marca(x,c.width,c.height);
