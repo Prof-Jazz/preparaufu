@@ -69,7 +69,7 @@
         if(nor)return '<mtext>'+esc(t)+'</mtext>';return tokens(t,sty&&val(sty)==='p');}
       case 'e':case 'num':case 'den':case 'sub':case 'sup':case 'deg':case 'lim':case 'fName':return mrow(c,ctx);
       case 'f':{var ty=prop(c,'fPr','type');if(ty==='lin')return '<mrow>'+arg(c,'num',ctx)+'<mo>/</mo>'+arg(c,'den',ctx)+'</mrow>';
-        return '<mfrac'+(ty==='noBar'?' linethickness="0"':'')+'>'+arg(c,'num',ctx)+arg(c,'den',ctx)+'</mfrac>';}
+        return '<mfrac displaystyle="true"'+(ty==='noBar'?' linethickness="0"':'')+'>'+arg(c,'num',ctx)+arg(c,'den',ctx)+'</mfrac>';}
       case 'sSub':return '<msub>'+arg(c,'e',ctx)+arg(c,'sub',ctx)+'</msub>';
       case 'sSup':return '<msup>'+arg(c,'e',ctx)+arg(c,'sup',ctx)+'</msup>';
       case 'sSubSup':return '<msubsup>'+arg(c,'e',ctx)+arg(c,'sub',ctx)+arg(c,'sup',ctx)+'</msubsup>';
@@ -77,8 +77,8 @@
       case 'rad':{var dh=prop(c,'radPr','degHide');var deg=kid(c,'deg');var vazio=!deg||!deg.textContent.trim();
         return (dh==='1'||dh==='on'||dh==='true'||vazio)?'<msqrt>'+arg(c,'e',ctx)+'</msqrt>':'<mroot>'+arg(c,'e',ctx)+arg(c,'deg',ctx)+'</mroot>';}
       case 'd':{var bc=prop(c,'dPr','begChr'),ec=prop(c,'dPr','endChr'),sc=prop(c,'dPr','sepChr');bc=bc==null?'(':bc;ec=ec==null?')':ec;sc=sc==null?'|':sc;
-        var es=kids(c,'e').map(function(e){return mrow(e,ctx);});
-        return '<mrow>'+(bc?'<mo fence="true">'+esc(bc)+'</mo>':'')+es.join('<mo separator="true">'+esc(sc)+'</mo>')+(ec?'<mo fence="true">'+esc(ec)+'</mo>':'')+'</mrow>';}
+        var es=kids(c,'e').map(function(e){return mrow(e,ctx);});var alto=es.some(function(h){return /<(mfrac|msqrt|mroot|mtable|munderover)/.test(h);});var st=alto?'':' stretchy="false"';
+        return '<mrow>'+(bc?'<mo fence="true"'+st+'>'+esc(bc)+'</mo>':'')+es.join('<mo separator="true"'+st+'>'+esc(sc)+'</mo>')+(ec?'<mo fence="true"'+st+'>'+esc(ec)+'</mo>':'')+'</mrow>';}
       case 'acc':{var ch=prop(c,'accPr','chr');ch=ch==null?'̂':ch;var map={'̂':'^','̃':'~','̇':'˙','̈':'¨','⃗':'→','̄':'¯','̅':'¯'};
         return '<mover accent="true">'+arg(c,'e',ctx)+'<mo>'+esc(map[ch]||ch)+'</mo></mover>';}
       case 'bar':{var ps=prop(c,'barPr','pos');return ps==='top'?'<mover accent="true">'+arg(c,'e',ctx)+'<mo>¯</mo></mover>':'<munder>'+arg(c,'e',ctx)+'<mo>_</mo></munder>';}
