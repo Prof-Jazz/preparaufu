@@ -291,7 +291,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1795973876';var K='bqufu-recarga-';
+<script>(function(){var V='1795973979';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -302,7 +302,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1795973876"></script>
+<script src="../js/qtexto.js?v=1795973979"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -566,7 +566,7 @@ function ajustaFolha(c){const box=c.querySelector('.img'),f=box.querySelector('.
   const lay=inner>=520?'tw':'tn',base=lay==='tw'?642:340;if(box.dataset.lay!==lay){box.dataset.lay=lay;f.classList.toggle('estreita',lay==='tn');}
   f.style.zoom=String(Math.min(lay==='tw'?1.45:1.3,Math.max(.5,inner/base)));encaixaLinhas(f);}
 function encaixaLinhas(f){const L=[...f.querySelectorAll('p.ln')];if(!L.length)return;L.forEach(p=>p.style.fontSize='');if(f.classList.contains('estreita'))return;
-  let r=1;L.forEach(p=>{const w=p.scrollWidth,c=p.clientWidth;if(w>c+1)r=Math.min(r,c/w);});if(r<1){const px=Math.floor(14*r*4)/4;L.forEach(p=>p.style.fontSize=px+'px');}}
+  let r=1;L.forEach(p=>{const w=p.scrollWidth,c=p.clientWidth;if(w>c+1)r=Math.min(r,c/w);});if(r<1){let px=Math.floor(14*r*4)/4;const poe=()=>L.forEach(p=>p.style.fontSize=px+'px');poe();for(let k=0;k<8&&px>9&&L.some(p=>p.scrollWidth>p.clientWidth+1);k++){px-=.25;poe();}}}
 async function montaTexto(c){const o=B.find(x=>x.i===c.dataset.i),box=c.querySelector('.img'),f=box.querySelector('.folha');if(!o||!f)return;
   let r=null;try{const fr=(await docxQ(o.b))[o.i];if(fr)r=qtextoHTML(fr);}catch(e){}
   if(!c.isConnected)return;if(!r||!r.html){verOriginal(c,o,true,true);return;}
@@ -859,7 +859,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1795973876" defer></script>
-<script src="../js/menu.js?v=1795973876" defer></script>
+<script src="../js/presenca.js?v=1795973979" defer></script>
+<script src="../js/menu.js?v=1795973979" defer></script>
 </body>
 </html>
