@@ -58,7 +58,7 @@
     while((m=re.exec(t))){if(m[1])o+='<mn>'+esc(m[1])+'</mn>';
       else if(m[2]){if(normal||m[2].length>1&&/^(sen|cos|tg|tan|cotg|cot|sec|cossec|csc|log|ln|lim|mod|máx|mín|max|min|arc\w*)$/i.test(m[2]))o+='<mi mathvariant="normal">'+esc(m[2])+'</mi>';
         else if(m[2].length>1)o+=m[2].split('').map(function(ch){return '<mi>'+esc(ch)+'</mi>';}).join('');else o+='<mi>'+esc(m[2])+'</mi>';}
-      else if(m[3])o+='<mspace width="0.25em"/>';else o+=(OPS.indexOf(m[4])>=0?'<mo>':'<mi>')+esc(m[4])+(OPS.indexOf(m[4])>=0?'</mo>':'</mi>');}
+      else if(m[3])o+='<mspace width="0.25em"/>';else if(OPS.indexOf(m[4])>=0)o+='<mo'+('()[]{}|∣‖'.indexOf(m[4])>=0?' stretchy="false"':'')+'>'+esc(m[4])+'</mo>';else o+='<mi>'+esc(m[4])+'</mi>';}
     return o;}
   function mrow(n,ctx){var h='';kids(n).forEach(function(c){h+=mnode(c,ctx);});return '<mrow>'+h+'</mrow>';}
   function arg(n,ln,ctx){var k=kid(n,ln);return k?mrow(k,ctx):'<mrow></mrow>';}
