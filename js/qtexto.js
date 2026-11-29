@@ -41,9 +41,10 @@
   function tabela(t,ctx){var tblPr=kid(t,'tblPr'),bd=kid(tblPr,'tblBorders'),borda=false;
     if(bd)kids(bd).forEach(function(b){var v=val(b);if(v&&v!=='nil'&&v!=='none')borda=true;});
     var mar=kid(tblPr,'tblCellMar'),ml=mar&&kid(mar,'left'),mr=mar&&kid(mar,'right');var pad='padding:2px '+(mr?tw(attr(mr,'w')):6)+'px 2px '+(ml?tw(attr(ml,'w')):6)+'px;';
+    var tot=0;var gr=kid(t,'tblGrid');if(gr)kids(gr,'gridCol').forEach(function(g){tot+=+attr(g,'w')||0;});var tbw=kid(tblPr,'tblW');if(!tot&&tbw)tot=+attr(tbw,'w')||0;
     var h='<table class="qtab'+(borda?' bd':'')+'"><tbody>';
     kids(t,'tr').forEach(function(tr){h+='<tr>';kids(tr,'tc').forEach(function(tc){var tcPr=kid(tc,'tcPr'),wd=kid(tcPr,'tcW'),gs=kid(tcPr,'gridSpan'),va=kid(tcPr,'vAlign'),sh=kid(tcPr,'shd');
-        var st=pad;if(wd&&attr(wd,'type')==='dxa')st+='width:'+tw(attr(wd,'w'))+'px;';if(va)st+='vertical-align:'+(val(va)==='center'?'middle':val(va)==='bottom'?'bottom':'top')+';';else st+='vertical-align:top;';
+        var st=pad;if(wd&&attr(wd,'type')==='dxa'&&tot)st+='width:'+Math.round(+attr(wd,'w')/tot*1000)/10+'%;';if(va)st+='vertical-align:'+(val(va)==='center'?'middle':val(va)==='bottom'?'bottom':'top')+';';else st+='vertical-align:top;';
         if(sh){var f=sh.getAttributeNS(W,'fill')||sh.getAttribute('w:fill');if(f&&f!=='auto')st+='background:#'+f+';';}
         h+='<td'+(gs?' colspan="'+val(gs)+'"':'')+' style="'+st+'">'+bloco(tc,ctx)+'</td>';});h+='</tr>';});
     return h+'</tbody></table>';}
