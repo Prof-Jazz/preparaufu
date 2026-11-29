@@ -40,7 +40,7 @@
 .nerr{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#E5484D;color:#fff;font-size:12px;margin-left:4px}
 .errl{display:flex;flex-direction:column;gap:10px}.erri{background:var(--card);border:1px solid var(--line);border-left:5px solid #E8C33A;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.erri.corrigido{border-left-color:#1BAF7A;opacity:.85}.erri.nao_erro{border-left-color:var(--line);opacity:.8}
 .erri .eh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}.erri .et{font:700 12.5px var(--body);padding:2px 9px;border-radius:999px;background:rgba(229,72,77,.14);color:#E5484D}.erri small{color:var(--muted);margin-left:auto}.erri p{margin:0;white-space:pre-wrap}.erri textarea{border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:7px;font:500 14px var(--body);min-height:44px}.erri .eb{display:flex;gap:8px;align-items:center}.erri .ef{font-weight:700;font-size:13.5px}
-.folha p.ln{position:relative;white-space:pre;text-indent:0}.folha p.ln .lnum{position:absolute;left:0;top:0;text-align:right;font-size:.9em}.folha.estreita p.ln{white-space:pre-wrap}
+.folha p.ln{position:relative;white-space:pre;text-indent:0}.folha p.ln span:not(.lnum){font-size:inherit!important}.folha p.ln .lnum{position:absolute;left:0;top:0;text-align:right;font-size:.9em}.folha.estreita p.ln{white-space:pre-wrap}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banco de Questões UFU</title>
@@ -302,7 +302,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto-teste.js?v=2"></script>
+<script src="../js/qtexto-teste.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
