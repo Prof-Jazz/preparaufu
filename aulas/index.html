@@ -38,6 +38,8 @@
 .libup{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0 8px;font-size:14px}.libup label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
 .migalha{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}.migalha .voltar{margin:0}.migalha span{color:var(--muted)}
 .subps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}.subp{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;text-align:left;transition:border-color .15s,transform .15s}.subp:hover{border-color:var(--amarelo,#E3D51F);transform:translateY(-1px)}.subp svg{width:40px;height:34px;flex:none}.subp b{display:block;font-size:15px;line-height:1.25}.subp small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.quem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.quem label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:14px}.quem label:has(input:checked){border-color:var(--azul);background:rgba(58,140,203,.1)}.quem input{width:18px;height:18px}@media(max-width:600px){.quem{grid-template-columns:1fr}}
+.qarqs{margin:0 0 6px;padding-left:18px;max-height:140px;overflow:auto;font-size:14px}.qarqs small{color:var(--muted)}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aulas e materiais · PREPARA UFU</title>
@@ -212,7 +214,7 @@ textarea{min-height:70px;resize:vertical}
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1795919581';var K='bqufu-recarga-';
+<script>(function(){var V='1795919951';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -297,37 +299,60 @@ const abas=on=>['tabAg','tabMat'].forEach(t=>$(t).classList.toggle('on',t===on))
 async function carregar(){
   const [a,b,c]=await Promise.all([SB.from('aulas').select('*').order('data').order('ini',{nullsFirst:true}),SB.from('arquivos').select('*').order('criado_em'),SB.from('pastas').select('*').order('ordem').order('criado_em')]);
   const err=a.error||b.error||c.error;if(err)throw err;AULAS=a.data||[];ARQ=b.data||[];PASTAS=c.data||[];
+  if(IS_ADMIN&&!EXT)await carregaMent();
   if(!IS_ADMIN){const r=await SB.from('agenda_estudos').select('*').eq('email',verReal()?verEmail():EMAIL).order('data').order('ini');MEUS=r.data||[];}
   if(EXT){AULAS=AULAS.filter(x=>(x.turmas||[]).includes(EXT));ARQ=ARQ.filter(f=>f.pasta?(f.turmas||[]).includes(EXT):AULAS.some(x=>x.id===f.aula));PASTAS=PASTAS.filter(p=>desc(p.id).some(id=>ARQ.some(f=>f.pasta===id)));}}
 const filhos=id=>PASTAS.filter(p=>(p.parent||null)===(id||null));
 function desc(id){const o=[id];for(let i=0;i<o.length;i++)PASTAS.filter(p=>p.parent===o[i]).forEach(p=>o.push(p.id));return o;}
 const nArq=id=>desc(id).reduce((t,d)=>t+ARQ.filter(f=>f.pasta===d).length,0);
 function caminho(id){const L=[];let p=PASTAS.find(x=>x.id===id);while(p){L.unshift(p);p=PASTAS.find(x=>x.id===p.parent);}return L;}
-let LIB_UP=['assessoria','matematica'];
+let MPG=[],MLINKS=[];
+const temMent=f=>MLINKS.some(x=>x.path===f.path);
+async function carregaMent(){MPG=[];MLINKS=[];if(!IS_ADMIN)return;const mp=await SB.from('m_pastas').select('id,nome,parent,email');MPG=(mp.data||[]).filter(x=>!x.email);
+  const ids=MPG.map(x=>x.id);if(ids.length){const ma=await SB.from('m_arquivos').select('id,path,pasta').eq('origem','materiais').in('pasta',ids);MLINKS=ma.data||[];}}
+/* "Mentoria individual": o documento aparece, sem cópia, numa pasta para todos os mentorados com o mesmo nome da pasta das turmas */
+async function ligaMent(f,on){if(on){if(temMent(f))return;const nome=(PASTAS.find(x=>x.id===f.pasta)||{}).nome||'Materiais das turmas';
+    let mp=MPG.find(x=>!x.parent&&x.nome===nome);if(!mp){const r=await SB.from('m_pastas').insert({nome,email:null,parent:null}).select().single();if(r.error)throw r.error;mp=r.data;MPG.push(mp);}
+    const r=await SB.from('m_arquivos').insert({pasta:mp.id,path:f.path,nome:f.nome,tipo:f.tipo||'',tamanho:f.tamanho||0,origem:'materiais'}).select().single();if(r.error)throw r.error;MLINKS.push(r.data);}
+  else{const L=MLINKS.filter(x=>x.path===f.path);if(!L.length)return;const r=await SB.from('m_arquivos').delete().in('id',L.map(x=>x.id));if(r.error)throw r.error;MLINKS=MLINKS.filter(x=>x.path!==f.path);}}
+const QUEM=[['assessoria','Assessoria'],['matematica','Curso de Matemática'],['mentoria','Mentoria individual']];
+function perguntaQuem(fs){return new Promise(res=>{const L=[...fs];
+  const [dl,fecha0]=dialogo(`<div class="top"><div><h3>Enviar ${L.length} arquivo${L.length>1?'s':''}</h3><p style="margin:2px 0 0;opacity:.9">${L.length>1?L.length+' arquivos selecionados':esc(L[0].name)}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
+   <form class="bd">${L.length>1?`<ul class="qarqs">${L.map(f=>`<li>${esc(f.name)} <small>${tamanho(f.size)}</small></li>`).join('')}</ul>`:''}
+   <div class="f"><b style="font-size:15px">Quem vai ver ${L.length>1?'estes arquivos':'este arquivo'}?</b><div class="quem">${QUEM.map(([k,n])=>`<label><input type="checkbox" name="quem" value="${k}"${k!=='mentoria'?' checked':''}> ${n}</label>`).join('')}</div>
+   <span class="pend" style="margin:0">Mentoria individual: o arquivo aparece, sem ocupar espaço a mais, numa pasta para todos os mentorados com o mesmo nome desta pasta. Sem nada marcado, só a equipe vê. Depois dá para mudar em cada arquivo.</span></div>
+   <p class="msg"></p><div class="btns"><button class="btn pri" type="submit">Enviar</button><button class="btn" type="button" data-fecha>Cancelar</button></div></form>`);
+  let ok=false;const f=dl.querySelector('form');
+  const obs=new MutationObserver(()=>{if(!document.body.contains(dl)){obs.disconnect();if(!ok)res(null);}});obs.observe(document.body,{childList:true});
+  f.onsubmit=ev=>{ev.preventDefault();const q=[...f.querySelectorAll('[name=quem]:checked')].map(x=>x.value);
+    ok=true;res({turmas:q.filter(x=>x!=='mentoria'),ment:q.includes('mentoria')});fecha0();};});}
 async function abrirArq(f,btn){const w=window.open('','_blank');if(btn)btn.disabled=true;
   const {data,error}=await SB.storage.from('materiais').createSignedUrl(f.path,3600);if(btn)btn.disabled=false;
   if(error||!data){if(w)w.close();alert('Não foi possível abrir o arquivo: '+(error?error.message:''));return;}
   if(w)w.location=data.signedUrl;else location.href=data.signedUrl;}
 const nomeSeguro=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.\-]+/g,'_').slice(-80);
-async function enviar(files,dono,id,prog){for(const [i,f] of [...files].entries()){
+async function enviar(files,dono,id,prog,lib){for(const [i,f] of [...files].entries()){
     if(f.size>200*1048576){alert(f.name+' tem mais de 200 MB e não foi enviado.');continue;}
     if(prog)prog(`Enviando ${i+1} de ${files.length}: ${f.name}…`);
     const path=`${dono}/${id}/${Date.now()}-${nomeSeguro(f.name)}`;
     const up=await SB.storage.from('materiais').upload(path,f,{contentType:f.type||undefined,upsert:false});
     if(up.error){alert('Erro ao enviar '+f.name+': '+up.error.message);continue;}
-    const row={nome:f.name,path,tipo:f.type||null,tamanho:f.size};row[dono]=id;if(dono==='pasta')row.turmas=LIB_UP.slice();
-    const ins=await SB.from('arquivos').insert(row);if(ins.error){alert('Erro ao registrar '+f.name+': '+ins.error.message);await SB.storage.from('materiais').remove([path]);}}
+    const row={nome:f.name,path,tipo:f.type||null,tamanho:f.size};row[dono]=id;if(dono==='pasta')row.turmas=lib?lib.turmas:[];
+    const ins=await SB.from('arquivos').insert(row);if(ins.error){alert('Erro ao registrar '+f.name+': '+ins.error.message);await SB.storage.from('materiais').remove([path]);continue;}
+    if(lib&&lib.ment){try{await ligaMent(row,true);}catch(e){alert('O arquivo foi enviado, mas não entrou na mentoria: '+(e.message||e));}}}
   if(prog)prog('');}
 async function usadoMentoria(paths){if(!paths.length)return new Set();const {data}=await SB.from('m_arquivos').select('path').eq('origem','materiais').in('path',paths);return new Set((data||[]).map(x=>x.path));}
 async function apagarArq(f){const usa=await usadoMentoria([f.path]);if(!usa.has(f.path))await SB.storage.from('materiais').remove([f.path]);const {error}=await SB.from('arquivos').delete().eq('id',f.id);if(error)alert(error.message);}
-function linhaArq(f,adm){return `<div class="arq">${fic(f.nome)}<div class="tx"><b>${esc(f.nome)}</b><span>${tamanho(f.tamanho)}${f.criado_em?' · enviado em '+new Date(f.criado_em).toLocaleDateString('pt-BR'):''}</span>${adm&&f.pasta?`<span class="lib">Liberado para: ${TURMAS.map(([k,n])=>`<label><input type="checkbox" data-lib="${f.id}" value="${k}"${(f.turmas||[]).includes(k)?' checked':''}> ${k==='assessoria'?'Assessoria':'Curso de Matemática'}</label>`).join('')}${(f.turmas||[]).length?'':'<em> · ninguém vê ainda</em>'}</span>`:''}</div><div class="bt"><button class="btn" data-abre="${f.id}">Abrir</button>${adm?`<button class="btn del" data-apaga="${f.id}">Excluir</button>`:''}</div></div>`;}
+function linhaArq(f,adm){return `<div class="arq">${fic(f.nome)}<div class="tx"><b>${esc(f.nome)}</b><span>${tamanho(f.tamanho)}${f.criado_em?' · enviado em '+new Date(f.criado_em).toLocaleDateString('pt-BR'):''}</span>${adm&&f.pasta?`<span class="lib">Liberado para: ${TURMAS.map(([k,n])=>`<label><input type="checkbox" data-lib="${f.id}" value="${k}"${(f.turmas||[]).includes(k)?' checked':''}> ${k==='assessoria'?'Assessoria':'Curso de Matemática'}</label>`).join('')}<label><input type="checkbox" data-ment="${f.id}"${temMent(f)?' checked':''}> Mentoria individual</label>${(f.turmas||[]).length||temMent(f)?'':'<em> · ninguém vê ainda</em>'}</span>`:''}</div><div class="bt"><button class="btn" data-abre="${f.id}">Abrir</button>${adm?`<button class="btn del" data-apaga="${f.id}">Excluir</button>`:''}</div></div>`;}
+function emLib(c){const box=c.closest('.lib'),em=box.querySelector('em'),algum=!!box.querySelector('input:checked');if(!algum&&!em)box.insertAdjacentHTML('beforeend','<em> · ninguém vê ainda</em>');if(algum&&em)em.remove();}
 function ligaArqs(root,depois){root.querySelectorAll('[data-lib]').forEach(c=>c.onchange=async()=>{const f=ARQ.find(x=>x.id===c.dataset.lib);const t=[...root.querySelectorAll(`[data-lib="${f.id}"]:checked`)].map(x=>x.value);
-    const {error}=await SB.from('arquivos').update({turmas:t}).eq('id',f.id);if(error){alert(error.message);c.checked=!c.checked;return;}f.turmas=t;const em=c.closest('.lib').querySelector('em');if(!t.length&&!em)c.closest('.lib').insertAdjacentHTML('beforeend','<em> · ninguém vê ainda</em>');if(t.length&&em)em.remove();});
+    const {error}=await SB.from('arquivos').update({turmas:t}).eq('id',f.id);if(error){alert(error.message);c.checked=!c.checked;return;}f.turmas=t;emLib(c);});
+  root.querySelectorAll('[data-ment]').forEach(c=>c.onchange=async()=>{const f=ARQ.find(x=>x.id===c.dataset.ment);c.disabled=true;try{await ligaMent(f,c.checked);}catch(e){alert(e.message||e);c.checked=!c.checked;}c.disabled=false;emLib(c);});
   root.querySelectorAll('[data-abre]').forEach(b=>b.onclick=()=>abrirArq(ARQ.find(f=>f.id===b.dataset.abre),b));
   root.querySelectorAll('[data-apaga]').forEach(b=>b.onclick=async()=>{const f=ARQ.find(x=>x.id===b.dataset.apaga);if(!confirm('Excluir o arquivo “'+f.nome+'”?'))return;b.disabled=true;await apagarArq(f);await carregar();depois();});}
 function zonaUpload(el,dono,id,depois){el.innerHTML=`<div class="drop" tabindex="0"><b>+ Enviar arquivos</b><br><span style="font-size:13px">Clique ou arraste aqui PDFs, imagens, planilhas… (até 200 MB cada)</span><input type="file" multiple hidden></div><p class="pend up" style="margin:6px 0 0"></p>`;
   const d=el.querySelector('.drop'),inp=el.querySelector('input'),pr=t=>el.querySelector('.up').textContent=t;
-  const go=async fs=>{if(!fs.length)return;await enviar(fs,dono,id,pr);await carregar();depois();};
+  const go=async fs=>{fs=[...fs];if(!fs.length)return;let lib=null;if(dono==='pasta'){lib=await perguntaQuem(fs);inp.value='';if(!lib)return;}await enviar(fs,dono,id,pr,lib);await carregar();depois();};
   d.onclick=()=>inp.click();d.onkeydown=e=>{if(e.key==='Enter')inp.click();};inp.onchange=()=>go(inp.files);
   d.ondragover=e=>{e.preventDefault();d.classList.add('on');};d.ondragleave=()=>d.classList.remove('on');d.ondrop=e=>{e.preventDefault();d.classList.remove('on');go(e.dataTransfer.files);};}
 
@@ -494,12 +519,12 @@ function abrePasta(id){
   $('app').innerHTML=`<div class="migalha"><button class="voltar" data-ir="">Materiais</button>${cam.map((x,i)=>i<cam.length-1?`<span>›</span><button class="voltar" data-ir="${x.id}">${esc(x.nome)}</button>`:`<span>›</span><b>${esc(x.nome)}</b>`).join('')}</div>
    <div class="card"><div class="mhead"><div class="phd" style="flex:1;min-width:220px">${p.capa?`<img src="${esc(capaURL(p.capa))}" alt="">`:''}<div><h2 class="t">${esc(p.nome)}</h2>${p.descricao?`<p class="pend" style="margin:2px 0 0">${esc(p.descricao)}</p>`:''}</div></div>${IS_ADMIN?'<button class="btn" id="novaSub">+ Subpasta</button><button class="btn" id="edPasta">Editar pasta</button>':''}</div>
    ${S.length?`<div class="subps">${S.map(cardSub).join('')}</div>`:''}
-   ${IS_ADMIN?`<div class="libup"><b>Liberar os próximos envios para:</b>${TURMAS.map(([k])=>`<label><input type="checkbox" name="libup" value="${k}"${LIB_UP.includes(k)?' checked':''}> ${k==='assessoria'?'Assessoria':'Curso de Matemática'}</label>`).join('')}</div><div id="upP"></div>`:''}
+   ${IS_ADMIN?`<div id="upP" style="margin-top:14px"></div>`:''}
    <div class="arqs" style="margin-top:14px">${L.length?L.map(f=>linhaArq(f,IS_ADMIN)).join(''):(S.length?'':'<p class="pend" style="margin:0">Esta pasta ainda está vazia.</p>')}</div></div>`;
   $('app').querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>b.dataset.ir?abrePasta(b.dataset.ir):desenhaPastas());
   $('app').querySelectorAll('.subps [data-p]').forEach(b=>b.onclick=()=>abrePasta(b.dataset.p));
   ligaArqs($('app'),()=>abrePasta(id));
-  if(IS_ADMIN){$('app').querySelectorAll('[name=libup]').forEach(c=>c.onchange=()=>{LIB_UP=[...$('app').querySelectorAll('[name=libup]:checked')].map(x=>x.value);});
+  if(IS_ADMIN){
     zonaUpload($('upP'),'pasta',id,()=>abrePasta(id));$('edPasta').onclick=()=>editarPasta(p,p.parent||null);$('novaSub').onclick=()=>editarPasta(null,id);}}
 function editarPasta(p,pai){const nova=!p;p=p||{nome:'',descricao:''};const nomePai=pai?(PASTAS.find(x=>x.id===pai)||{}).nome:'';
   const [dl,fecha]=dialogo(`<div class="top"><div><h3>${nova?(pai?'Nova subpasta':'Nova pasta'):'Editar pasta'}</h3>${pai?`<p style="margin:2px 0 0;opacity:.9">dentro de ${esc(nomePai)}</p>`:''}</div><button class="x" data-fecha aria-label="Fechar">×</button></div>
@@ -527,7 +552,7 @@ function editarPasta(p,pai){const nova=!p;p=p||{nome:'',descricao:''};const nome
     const {error}=await SB.from('pastas').delete().eq('id',p.id);if(error){msg(error.message);return;}fecha();await carregar();p.parent?abrePasta(p.parent):desenhaPastas();};}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1795919581" defer></script>
-<script src="../js/menu.js?v=1795919581" defer></script>
+<script src="../js/presenca.js?v=1795919951" defer></script>
+<script src="../js/menu.js?v=1795919951" defer></script>
 </body>
 </html>
