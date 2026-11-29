@@ -27,6 +27,7 @@
 .zaviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#E5484D;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;font:600 14px var(--body)}
 @media(max-width:640px){.fb span{display:none}.fb.pi span{display:inline}}
 .folha{width:642px;margin:0 auto;font:400 14px/1.5 Arial,Helvetica,sans-serif;color:#111;white-space:pre-wrap;word-wrap:break-word;text-align:left}
+.resol{margin:10px 0 0;padding:12px 14px;border:1px solid var(--line,#3A3F46);border-left:4px solid var(--verde,#1BAF7A);border-radius:10px;background:#fff;color:#111;font:400 14px/1.5 Arial,Helvetica,sans-serif}.resol h4{margin:0 0 6px;font:700 14px Arial,Helvetica,sans-serif;color:#1BAF7A}.resol p{margin:0 0 6px;overflow-x:auto;overflow-y:hidden}.resol img{max-width:100%;height:auto}.resol table{max-width:100%}
 .folha.estreita{width:340px}.folha p{margin:0 0 6px}.folha p.qv{margin:0 0 2px;line-height:.9}.folha sub,.folha sup{font-size:.72em;line-height:0}
 .folha img.qfig{display:inline-block;vertical-align:middle;cursor:zoom-in}.folha math{math-style:normal;font-size:1.08em;font-family:'Cambria Math','STIX Two Math','Latin Modern Math',serif}.folha math[display=block]{margin:4px 0}
 .folha .qtab td,.folha .qtab th{background:transparent;color:inherit;border:0;font:inherit;text-align:inherit}.folha .qtab tr{background:transparent!important}.folha .qtab{width:100%;border-collapse:collapse;table-layout:fixed;margin:2px 0 8px;white-space:pre-wrap}.folha .qtab.bd td{border:1px solid #333}.folha .qtab td p{margin:0 0 2px}
@@ -252,7 +253,7 @@ td.h{font-weight:700}.z{color:var(--line)}
 <div style="overflow:auto"><table><thead><tr><th>Aluno</th><th>Situação</th><th>Tipo</th><th></th></tr></thead><tbody id="admList"></tbody></table></div></div></div>
 <header>
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU" style="text-decoration:none"><img class="j" src="logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="logo/prepara_transp.png" alt="Prepara UFU"><span class="sep"></span><img class="u" src="logo/ufu_branco.png" alt="Universidade Federal de Uberlândia"></a>
-  <div class="ttl"><h1>Banco de Questões UFU</h1><p>Provas objetivas 2015–2026 · gabarito oficial</p></div>
+  <div class="ttl"><h1>Banco de Questões UFU</h1><p>Provas da UFU 2015–2026 · questões inéditas no modelo UFU</p></div>
   <nav class="tabs" aria-label="Visões"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="lkAul" href="../minhasaulas/" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Minhas Aulas</a><a class="lkAul" href="../estudos/" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Sala de Estudos</a><a class="lkAul" href="../aulas/#agenda" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Agenda</a><a class="lkAul" href="../aulas/#materiais" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Materiais</a><a id="ckBtn" href="../assessoria/" hidden style="font:600 14px var(--body);border:1px solid var(--amarelo);color:var(--amarelo);padding:7px 14px;border-radius:999px;text-decoration:none">Assessoria</a><button id="admBtn" hidden>Alunos</button><button class="sair" id="sairBtn" title="Sair">Sair</button><button id="tabQ" aria-pressed="true">Questões</button><button id="tabI" aria-pressed="false">Análise de Incidência</button></nav>
 </header>
 <div class="wrap">
@@ -261,6 +262,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   <aside class="panel" id="pFil" aria-label="Filtros">
     <h2>Filtros</h2>
     <div><label class="t" for="fBusca">Busca</label><input id="fBusca" type="search" placeholder="palavra do enunciado ou tópico"></div>
+    <div><label class="t" for="fBanca">Banca</label><select id="fBanca"><option value="">Todas</option><option value="U">UFU (provas oficiais)</option><option value="I">Inéditas</option></select></div>
     <div><label class="t" for="fDisc">Disciplina</label><select id="fDisc"></select></div>
     <div><label class="t" for="fTop">Tópico</label><select id="fTop"></select></div>
     <div><label class="t" for="fSub">Subtópico</label><select id="fSub"></select></div>
@@ -291,7 +293,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1795975246';var K='bqufu-recarga-';
+<script>(function(){var V='1795977446';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -302,7 +304,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1795975246"></script>
+<script src="../js/qtexto.js?v=1795977446"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -316,24 +318,25 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const uniq=a=>[...new Set(a)].sort((x,y)=>String(x).localeCompare(String(y),'pt'));
 const CAD={'Cursos Gerais':'Cursos Gerais','Medicina':'Medicina','1º dia':'1º dia','2º dia':'2º dia'};
-const label=o=>`UFU ${o.a}`; /* só banca e ano: sem número da questão nem dia da prova */
+const label=o=>o.bc==='I'?'Inédita':`UFU ${o.a}`; /* só banca e ano: sem número da questão nem dia da prova; inéditas: "Inédita" */
 function opts(sel,vals,all){const cur=sel.value;sel.innerHTML=(all?`<option value="">${all}</option>`:'')+vals.map(v=>`<option>${esc(v)}</option>`).join('');if(vals.map(String).includes(cur))sel.value=cur;}
-function cascade(){const d=$('fDisc').value,b=d?B.filter(o=>o.d===d):B;opts($('fTop'),uniq(b.map(o=>o.t)),'Todos');const t=$('fTop').value;opts($('fSub'),uniq(b.filter(o=>!t||o.t===t).map(o=>o.s)),'Todos');}
+function cascade(){const bc=$('fBanca').value,d=$('fDisc').value,b=B.filter(o=>(!bc||o.bc===bc)&&(!d||o.d===d));opts($('fTop'),uniq(b.map(o=>o.t)),'Todos');const t=$('fTop').value;opts($('fSub'),uniq(b.filter(o=>!t||o.t===t).map(o=>o.s)),'Todos');}
 function filtered(){
   const q=norm($('fBusca').value.trim()),d=$('fDisc').value,t=$('fTop').value,s=$('fSub').value,ys=[...document.querySelectorAll('#fAno input:checked')].map(i=>+i.value),an=$('fAnul').checked,
   lv=[...document.querySelectorAll('#fNivel input:checked')].map(i=>i.value);
   const fr=$('fResp').value;
-  return B.filter(o=>(!d||o.d===d)&&(!t||o.t===t)&&(!s||o.s===s)&&(!ys.length||ys.includes(o.a))&&(an||o.g!=='N')&&lv.includes(o.n)&&(!q||o._s.includes(q))&&(!fr||(fr==='nao'?!RESP[o.i]:RESP[o.i]&&RESP[o.i].correta===(fr==='ok'))));
+  const bc=$('fBanca').value;
+  return B.filter(o=>(!bc||o.bc===bc)&&(!d||o.d===d)&&(!t||o.t===t)&&(!s||o.s===s)&&(!ys.length||ys.includes(o.a))&&(an||o.g!=='N')&&lv.includes(o.n)&&(!q||o._s.includes(q))&&(!fr||(fr==='nao'?!RESP[o.i]:RESP[o.i]&&RESP[o.i].correta===(fr==='ok'))));
 }
 function card(o){const on=cart.includes(o.i);
   return `<article class="card${on?' on':''}" data-i="${o.i}">
   <div class="head"><span class="src">${esc(label(o))}</span><span class="pill">${esc(o.d)}</span><span class="pill lv${o.n}">${LV[o.n]}</span>${o.g==='N'?'<span class="pill">Anulada</span>':''}</div>
   <div class="path">${esc(o.t)} <span>› ${esc(o.s)}</span></div>
   ${barraFerr(o)}
-  <div class="img" data-vis="t"><div class="folha" data-q="${o.i}"><p class="fcar">Carregando a questão…</p></div><img data-src="${o.i}" decoding="async" hidden alt="Questão da UFU ${o.a}, ${esc(o.d)}: ${esc(o.s)}"><canvas class="anot"></canvas></div>
+  <div class="img" data-vis="t"><div class="folha" data-q="${o.i}"><p class="fcar">Carregando a questão…</p></div><img data-src="${o.i}" decoding="async" hidden alt="Questão ${esc(label(o))}, ${esc(o.d)}: ${esc(o.s)}"><canvas class="anot"></canvas></div>
   ${postitHTML(o)}
   ${linhaResp(o)}
-  <div class="foot"><button class="btn" data-a="gab">Ver gabarito</button><button class="btn rerr" data-a="erro" title="Avisar o Prof. Jazz de um erro nesta questão"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg> Reportar erro</button><span class="gab" hidden></span><span style="flex:1"></span><button class="btn ${on?'sel':''}" data-a="add">${on?'Na lista ✓':'Adicionar à lista'}</button></div>${errStatus(o)}</article>`;}
+  <div class="foot"><button class="btn" data-a="gab">Ver gabarito</button>${o.bc==='I'?'<button class="btn" data-a="resol">Ver resolução</button>':''}<button class="btn rerr" data-a="erro" title="Avisar o Prof. Jazz de um erro nesta questão"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg> Reportar erro</button><span class="gab" hidden></span><span style="flex:1"></span><button class="btn ${on?'sel':''}" data-a="add">${on?'Na lista ✓':'Adicionar à lista'}</button></div>${errStatus(o)}</article>`;}
 function renderQ(L){const v=$('viewQ');
   if(!L.length){v.innerHTML='<div class="empty">Nenhuma questão com esses filtros. Limpe a busca ou amplie os anos.</div>';return;}
   v.innerHTML=L.slice(0,shown).map(card).join('')+(L.length>shown?`<button class="btn pri more" id="more">Mostrar mais ${Math.min(20,L.length-shown)} (faltam ${L.length-shown})</button>`:'');
@@ -367,8 +370,8 @@ async function responde(c,o,l){const box=c.querySelector('.resp');if(box.dataset
 function atualizaStatL(L){const R=L.filter(o=>RESP[o.i]),A=R.filter(o=>RESP[o.i].correta).length;const e=$('stq');if(e)e.innerHTML=R.length?` · você já respondeu <b>${R.length}</b> · <b>${Math.round(100*A/R.length)}%</b> de acerto`:' · responda direto nas alternativas de cada questão';}
 function atualizaStat(){if(LISTA){atualizaStatL(cart.map(id=>B.find(o=>o.i===id)).filter(Boolean));return;}const L=filtered();const R=L.filter(o=>RESP[o.i]),A=R.filter(o=>RESP[o.i].correta).length;const e=$('stq');
   if(e)e.innerHTML=R.length?` · você já respondeu <b>${R.length}</b> · <b style="color:${A/R.length>=.7?'var(--ok)':A/R.length>=.5?'var(--warn)':'var(--bad)'}">${Math.round(100*A/R.length)}%</b> de acerto`:' · responda direto nas alternativas de cada questão';}
-function telaDiscs(){const v=$('viewQ');const ds=uniq(B.map(o=>o.d));
-  v.innerHTML=`<div class="discs">${ds.map(d=>{const L=B.filter(o=>o.d===d&&o.g!=='N'),R=L.filter(o=>RESP[o.i]),A=R.filter(o=>RESP[o.i].correta).length;
+function telaDiscs(){const v=$('viewQ');const bc=$('fBanca').value,BB=B.filter(o=>!bc||o.bc===bc);const ds=uniq(BB.map(o=>o.d));
+  v.innerHTML=`<div class="discs">${ds.map(d=>{const L=BB.filter(o=>o.d===d&&o.g!=='N'),R=L.filter(o=>RESP[o.i]),A=R.filter(o=>RESP[o.i].correta).length;
     return `<button class="dcard" data-d="${esc(d)}" style="--c:${CORD[d]||'#3A8CCB'}"><h4>${esc(d)}</h4><div class="n">${L.length}<small>questões</small></div><span class="ft">${R.length?`você respondeu ${R.length} · ${Math.round(100*A/R.length)}% de acerto`:'nenhuma respondida ainda'}</span><span class="pb"><i style="width:${Math.round(100*R.length/Math.max(1,L.length))}%"></i></span></button>`;}).join('')}</div>
     <button class="btn more" id="verTodas" style="margin-top:6px">Ver todas as questões, de todas as disciplinas</button>`;
   v.querySelectorAll('.dcard').forEach(b=>b.onclick=()=>{$('fDisc').value=b.dataset.d;$('fTop').value='';cascade();render();window.scrollTo({top:0,behavior:'smooth'});});
@@ -407,7 +410,7 @@ const PAL=['#3A8CCB','#DDDD24','#EB6834','#1BAF7A','#7B61FF','#E0559B','#1F5F8F'
 const palText=c=>['#DDDD24','#C9A227','#2BB3C0','#8A93A6'].includes(c)?'#141A2E':'#FFFFFF';
 const lighten=(c,f=.45)=>{const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return `rgb(${[r,g,b].map(v=>Math.round(v+(255-v)*f)).join(',')})`;};
 let lastAnalysis=null;
-function analysis(L){
+function analysis(L){L=L.filter(o=>o.bc!=='I'); /* incidência = só provas oficiais da UFU */
   const tot=L.length,cnt=k=>{const c={};L.forEach(o=>c[o[k]]=(c[o[k]]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]);};
   const d=$('fDisc').value,t=$('fTop').value,anos=[...document.querySelectorAll('#fAno input:checked')].map(i=>i.value).sort();
   const ctx={tot,d,t,anos:anos.length?anos.join(', '):'2015 a 2026',niveis:[...document.querySelectorAll('#fNivel input:checked')].map(i=>LV[i.value]).join(', ')};
@@ -509,7 +512,7 @@ function render(reset=true){if(reset)shown=20;
     $('count').innerHTML=`<b>${L.length}</b><span>questões na sua lista<span class="stq" id="stq"></span></span><span style="flex:1"></span><button class="btn" id="lsMis">Embaralhar</button><button class="btn pri" id="lsSai">Voltar ao banco</button>`;
     atualizaStatL(L);renderQ(L);$('lsSai').onclick=()=>modoLista(false);$('lsMis').onclick=()=>{for(let i=cart.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cart[i],cart[j]]=[cart[j],cart[i]];}renderCart();render();};return;}
   const L=filtered();
-  if($('viewI').hidden&&semFiltro()&&!TODAS){$('count').innerHTML=`<b>${B.length}</b><span>questões no banco · escolha a disciplina para começar</span>`;telaDiscs();return;}
+  if($('viewI').hidden&&semFiltro()&&!TODAS){{const bc=$('fBanca').value,n=bc?B.filter(o=>o.bc===bc).length:B.length;$('count').innerHTML=`<b>${n}</b><span>${bc==='I'?'questões inéditas':bc==='U'?'questões das provas da UFU':'questões no banco'} · escolha a disciplina para começar</span>`;}telaDiscs();return;}
   $('count').innerHTML=`<b>${L.length}</b><span>questões encontradas<span class="stq" id="stq"></span></span>`;atualizaStat();$('viewI').hidden?renderQ(L):renderI(L);}
 function renderCart(){
   $('cartList').innerHTML=cart.map((id,n)=>{const o=B.find(x=>x.i===id);return `<div class="li"><b>${n+1}</b><span title="${esc(label(o)+' · '+o.s)}">${esc(o.d)} · ${esc(o.s)}</span><button aria-label="Subir" data-m="up" data-i="${id}">↑</button><button aria-label="Remover" data-m="rm" data-i="${id}">×</button></div>`}).join('');
@@ -529,6 +532,7 @@ $('viewQ').addEventListener('click',e=>{const im=e.target.closest('.img>img, .fo
   if(b.dataset.a==='redo'){delete RESP[o.i];const t=document.createElement('div');t.innerHTML=linhaResp(o);c.querySelector('.resp').replaceWith(t.firstElementChild);return;}
   if(b.dataset.a==='erro'){reportaErro(c,o);return;}
   if(b.dataset.a==='orig'){verOriginal(c,o,c.querySelector('.img').dataset.vis!=='i');return;}
+  if(b.dataset.a==='resol'){verResolucao(c,o,b);return;}
   if(b.dataset.a==='gab'){const g=c.querySelector('.gab'),show=g.hidden;g.hidden=!show;g.textContent=o.g==='N'?'Questão anulada':'Gabarito: '+o.g;b.textContent=show?'Ocultar gabarito':'Ver gabarito';}
   if(b.dataset.a==='add'){const i=cart.indexOf(o.i);i<0?cart.push(o.i):cart.splice(i,1);const on=cart.includes(o.i);c.classList.toggle('on',on);b.classList.toggle('sel',on);b.textContent=on?'Na lista ✓':'Adicionar à lista';renderCart();}
 });
@@ -579,6 +583,13 @@ async function montaTexto(c){const o=B.find(x=>x.i===c.dataset.i),box=c.querySel
   let r=null;try{const fr=(await docxQ(o.b))[o.i];if(fr)r=qtextoHTML(fr);}catch(e){}
   if(!c.isConnected)return;if(!r||!r.html){verOriginal(c,o,true,true);return;}
   f.innerHTML=r.html;ajustaFolha(c);f.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>desenhaAnot(c),{once:true});});desenhaAnot(c);}
+/* inéditas: resolução comentada (campo r do pacote docx), abaixo da questão */
+async function verResolucao(c,o,b){let box=c.querySelector('.resol');
+  if(box){const on=box.hidden;box.hidden=!on;b.textContent=on?'Ocultar resolução':'Ver resolução';return;}
+  box=document.createElement('div');box.className='resol';box.innerHTML='<p class="fcar">Carregando a resolução…</p>';c.querySelector('.foot').after(box);b.textContent='Ocultar resolução';
+  try{const fr=(await docxQ(o.b))[o.i];const r=fr&&fr.r?qtextoHTML({x:fr.r,img:fr.img}):null;
+    box.innerHTML='<h4>Resolução</h4>'+(r&&r.html?r.html:'<p>Esta questão não tem resolução comentada.</p>');}
+  catch(e){box.innerHTML='<p>Não foi possível carregar a resolução. Tente de novo.</p>';}}
 async function verOriginal(c,o,on,semTexto){const box=c.querySelector('.img'),im=box.querySelector(':scope>img'),f=box.querySelector('.folha'),bt=c.querySelector('[data-a="orig"]');
   box.dataset.vis=on?'i':'t';im.hidden=!on;f.hidden=on;if(bt){bt.textContent=on?'Ver em texto':'Ver original';bt.hidden=!!semTexto;}
   if(on&&!im.getAttribute('src')){try{im.src=await imgURL(o);}catch(e){im.alt='Não foi possível carregar a imagem desta questão.';}}else desenhaAnot(c);if(!on)ajustaFolha(c);}
@@ -803,18 +814,19 @@ $('docBtn').onclick=()=>savePdf(makeDocx,'',$('docBtn'));
 (async()=>{try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){dl=null;}
   renderCart();})();
 
-function iniciar(){return Promise.all([sbJSON('banco.json'),carregaResp().then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d])=>{
-  B=d.map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d)}));
+function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.json').catch(()=>[]),carregaResp().then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d,di])=>{
+  B=d.map(o=>({...o,bc:'U'})).concat(di||[]).map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d+(o.bc==='I'?' inedita':''))}));
   B.sort((a,b)=>b.a-a.a||a.p.localeCompare(b.p)||a.q-b.q||a.d.localeCompare(b.d));
   opts($('fDisc'),uniq(B.map(o=>o.d)),'Todas');
-  const ys=uniq(B.map(o=>o.a)).reverse();$('fAno').innerHTML=ys.map(y=>`<label><input type="checkbox" value="${y}"> ${y}</label>`).join('');$('fAno').addEventListener('change',()=>render());
+  const ys=uniq(B.filter(o=>o.a).map(o=>o.a)).reverse();$('fAno').innerHTML=ys.map(y=>`<label><input type="checkbox" value="${y}"> ${y}</label>`).join('');$('fAno').addEventListener('change',()=>render());
   $('fNivel').innerHTML=['F','M','D'].map(k=>`<label class="chip"><input type="checkbox" value="${k}" checked> ${LV[k]}</label>`).join('');
   cascade();
   ['fBusca','fSub','fAnul','fResp'].forEach(id=>$(id).addEventListener('input',()=>render()));
+  $('fBanca').addEventListener('input',()=>{cascade();render();});
   $('fNivel').addEventListener('change',()=>render());
   $('fDisc').addEventListener('input',()=>{$('fTop').value='';cascade();render();});
   $('fTop').addEventListener('input',()=>{cascade();render();});
-  $('reset').onclick=()=>{TODAS=false;['fBusca','fDisc','fResp'].forEach(i=>$(i).value='');document.querySelectorAll('#fAno input').forEach(i=>i.checked=false);$('fAnul').checked=true;document.querySelectorAll('#fNivel input').forEach(i=>i.checked=true);cascade();render();};
+  $('reset').onclick=()=>{TODAS=false;['fBusca','fBanca','fDisc','fResp'].forEach(i=>$(i).value='');document.querySelectorAll('#fAno input').forEach(i=>i.checked=false);$('fAnul').checked=true;document.querySelectorAll('#fNivel input').forEach(i=>i.checked=true);cascade();render();};
   lerLista();render();renderCart();
 }).catch(()=>{$('viewQ').innerHTML='<div class="empty">Não foi possível carregar o banco. Recarregue a página.</div>';});}
 /* ===== Acesso restrito (Supabase) ===== */
@@ -867,7 +879,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1795975246" defer></script>
-<script src="../js/menu.js?v=1795975246" defer></script>
+<script src="../js/presenca.js?v=1795977446" defer></script>
+<script src="../js/menu.js?v=1795977446" defer></script>
 </body>
 </html>
