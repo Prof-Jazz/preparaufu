@@ -290,7 +290,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1795925074';var K='bqufu-recarga-';
+<script>(function(){var V='1795925600';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -301,7 +301,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1795925074"></script>
+<script src="../js/qtexto.js?v=1795925600"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -315,7 +315,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const uniq=a=>[...new Set(a)].sort((x,y)=>String(x).localeCompare(String(y),'pt'));
 const CAD={'Cursos Gerais':'Cursos Gerais','Medicina':'Medicina','1º dia':'1º dia','2º dia':'2º dia'};
-const label=o=>`UFU ${o.a}${o.c?' · '+o.c:''} · Q${o.q}`;
+const label=o=>`UFU ${o.a}`; /* só banca e ano: sem número da questão nem dia da prova */
 function opts(sel,vals,all){const cur=sel.value;sel.innerHTML=(all?`<option value="">${all}</option>`:'')+vals.map(v=>`<option>${esc(v)}</option>`).join('');if(vals.map(String).includes(cur))sel.value=cur;}
 function cascade(){const d=$('fDisc').value,b=d?B.filter(o=>o.d===d):B;opts($('fTop'),uniq(b.map(o=>o.t)),'Todos');const t=$('fTop').value;opts($('fSub'),uniq(b.filter(o=>!t||o.t===t).map(o=>o.s)),'Todos');}
 function filtered(){
@@ -329,7 +329,7 @@ function card(o){const on=cart.includes(o.i);
   <div class="head"><span class="src">${esc(label(o))}</span><span class="pill">${esc(o.d)}</span><span class="pill lv${o.n}">${LV[o.n]}</span>${o.g==='N'?'<span class="pill">Anulada</span>':''}</div>
   <div class="path">${esc(o.t)} <span>› ${esc(o.s)}</span></div>
   ${barraFerr(o)}
-  <div class="img" data-vis="t"><div class="folha" data-q="${o.i}"><p class="fcar">Carregando a questão…</p></div><img data-src="${o.i}" decoding="async" hidden alt="Questão ${o.q} da UFU ${o.a}, ${esc(o.d)}: ${esc(o.s)}"><canvas class="anot"></canvas></div>
+  <div class="img" data-vis="t"><div class="folha" data-q="${o.i}"><p class="fcar">Carregando a questão…</p></div><img data-src="${o.i}" decoding="async" hidden alt="Questão da UFU ${o.a}, ${esc(o.d)}: ${esc(o.s)}"><canvas class="anot"></canvas></div>
   ${postitHTML(o)}
   ${linhaResp(o)}
   <div class="foot"><button class="btn" data-a="gab">Ver gabarito</button><button class="btn" data-a="orig" title="Ver a questão como saiu na prova">Ver original</button><button class="btn rerr" data-a="erro" title="Avisar o Prof. Jazz de um erro nesta questão"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg> Reportar erro</button><span class="gab" hidden></span><span style="flex:1"></span><button class="btn ${on?'sel':''}" data-a="add">${on?'Na lista ✓':'Adicionar à lista'}</button></div>${errStatus(o)}</article>`;}
@@ -849,7 +849,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1795925074" defer></script>
-<script src="../js/menu.js?v=1795925074" defer></script>
+<script src="../js/presenca.js?v=1795925600" defer></script>
+<script src="../js/menu.js?v=1795925600" defer></script>
 </body>
 </html>
