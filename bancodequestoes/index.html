@@ -291,7 +291,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1795974790';var K='bqufu-recarga-';
+<script>(function(){var V='1795974890';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -302,7 +302,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1795974790"></script>
+<script src="../js/qtexto.js?v=1795974890"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -572,8 +572,9 @@ function encaixaLinhas(f){const L=[...f.querySelectorAll('p.ln')];if(!L.length)r
 function justificaLinhas(L){const txt=p=>{let t='';p.childNodes.forEach(n=>{if(!(n.classList&&n.classList.contains('lnum')))t+=n.textContent;});return t.replace(/\u200b/g,'');};
   const larg=p=>{const n=p.querySelector('.lnum'),r=document.createRange();if(n)r.setStartAfter(n);else r.setStart(p,0);r.setEnd(p,p.childNodes.length);const w=r.getBoundingClientRect().width,cs=getComputedStyle(p);
     const esc=p.getBoundingClientRect().width/(p.offsetWidth||1),disp=(p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*esc;return disp>0?w/disp:0;};
-  const R=L.map(p=>({p,t:txt(p),r:larg(p)}));
-  R.forEach((x,i)=>{const nx=R[i+1];if(!nx||nx.p!==x.p.nextElementSibling)return;if(!x.t.trim()||!nx.t.trim()||/^\s/.test(nx.t))return;if(x.r<.8||x.r>1.02)return;x.p.style.textAlignLast='justify';});}
+  const R=L.map(p=>{const t=txt(p);return {p,t,l:t.trim()?t.match(/^[\s\u00a0]*/)[0].replace(/\t/g,'    ').length:-1,r:larg(p)};});
+  const base=Math.min(...R.filter(x=>x.l>=0).map(x=>x.l));
+  R.forEach((x,i)=>{const nx=R[i+1];if(!nx||nx.p!==x.p.nextElementSibling)return;if(x.l<0||nx.l<0||nx.l>base)return;if(x.r<.8||x.r>1.02)return;x.p.style.textAlignLast='justify';});}
 async function montaTexto(c){const o=B.find(x=>x.i===c.dataset.i),box=c.querySelector('.img'),f=box.querySelector('.folha');if(!o||!f)return;
   let r=null;try{const fr=(await docxQ(o.b))[o.i];if(fr)r=qtextoHTML(fr);}catch(e){}
   if(!c.isConnected)return;if(!r||!r.html){verOriginal(c,o,true,true);return;}
@@ -866,7 +867,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1795974790" defer></script>
-<script src="../js/menu.js?v=1795974790" defer></script>
+<script src="../js/presenca.js?v=1795974890" defer></script>
+<script src="../js/menu.js?v=1795974890" defer></script>
 </body>
 </html>
