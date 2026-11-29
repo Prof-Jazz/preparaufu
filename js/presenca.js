@@ -103,6 +103,14 @@
   }
   window.avisoVA=avisoVA;
   ativo(avisoVA,2200);setInterval(function(){if(!document.hidden)avisoVA();},30000);
+  function avisoErros(){try{if(typeof SB==='undefined'||!SB)return;SB.auth.getSession().then(function(r){if(!r||!r.data||!r.data.session)return;
+    SB.rpc('banco_erros_alertas').then(function(x){var a=x&&x.data;if(!a)return;var n=a.n||0,u=a.ultima,prof=a.papel==='prof';
+      var antes=null;try{antes=sessionStorage.getItem('bqufu-be-n');sessionStorage.setItem('bqufu-be-n',String(n));}catch(e){}
+      var aqui=/^\/bancodequestoes\//.test(location.pathname)&&(prof?location.hash==='#erros':true);
+      var mostra=function(){if(!u)return;if(prof)toastVA(n>1?n+' avisos de erro no Banco de Questões':'Aviso de erro no Banco de Questões',(u.nome?u.nome+' · ':'')+'questão '+(u.questao||''),'/bancodequestoes/#erros');
+        else toastVA(u.status==='corrigido'?'O Prof. Jazz corrigiu a questão que você avisou':'O Prof. Jazz conferiu o seu aviso de erro','questão '+(u.questao||''),'/bancodequestoes/');};
+      if(!aqui&&n>0&&(antes===null||n>+antes)){if(antes!==null)somMsg();mostra();}},function(){});});}catch(x){}}
+  ativo(avisoErros,3500);setInterval(function(){if(!document.hidden)avisoErros();},60000);
   window.avisoMsgs=avisoMsgs;
   ativo(avisoMsgs,1500);setInterval(function(){if(!document.hidden)avisoMsgs();},20000);
   function modoAlunoMentoria(){

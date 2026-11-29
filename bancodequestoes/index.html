@@ -31,6 +31,15 @@
 .folha img.qfig{display:inline-block;vertical-align:middle;cursor:zoom-in}.folha math{math-style:normal;font-size:1.08em;font-family:'Cambria Math','STIX Two Math','Latin Modern Math',serif}.folha math[display=block]{margin:4px 0}
 .folha .qtab td,.folha .qtab th{background:transparent;color:inherit;border:0;font:inherit;text-align:inherit}.folha .qtab tr{background:transparent!important}.folha .qtab{width:100%;border-collapse:collapse;table-layout:fixed;margin:2px 0 8px;white-space:pre-wrap}.folha .qtab.bd td{border:1px solid #333}.folha .qtab td p{margin:0 0 2px}
 .folha .fcar{color:#666;text-align:center;padding:30px 0;white-space:normal}.img>img[hidden],.folha[hidden]{display:none!important}
+.rerr svg{vertical-align:-2px}.errst{margin:0 14px 12px;padding:8px 12px;border-radius:10px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border:1px solid}.errst.aberto{background:rgba(242,201,76,.12);border-color:rgba(242,201,76,.5)}.errst.corrigido{background:rgba(27,175,122,.12);border-color:rgba(27,175,122,.5)}.errst.nao_erro{background:rgba(120,130,150,.12);border-color:var(--line)}.errst span{color:var(--muted)}
+.dlgE{position:fixed;inset:0;z-index:90;background:rgba(5,8,18,.6);display:grid;place-items:center;padding:16px}.dlgE .box{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.dlgE .top{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 20px;background:#16304F;color:#fff;border-bottom:4px solid #DDDD24}.dlgE .top h3{margin:0;font:800 20px var(--display)}.dlgE .top p{margin:2px 0 0;opacity:.85;font-size:14px}.dlgE .x{background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1}
+.dlgE .bd{padding:16px 20px;display:flex;flex-direction:column;gap:10px}.tiposE{display:grid;grid-template-columns:1fr;gap:6px}.tiposE label{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14.5px}.tiposE label:has(input:checked){border-color:var(--azul,#3A8CCB);background:rgba(58,140,203,.1)}
+.dlgE .dsc{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14.5px}.dlgE .dsc small{font-weight:500;color:var(--muted)}.dlgE textarea{min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px;font:500 14.5px var(--body);resize:vertical}
+.dlgE .msg{margin:0;color:var(--bad,#E5484D);font-size:14px}.dlgE .msg:empty{display:none}.dlgE .btns{display:flex;gap:8px}.zaviso.ok{background:#1BAF7A}
+.nerr{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#E5484D;color:#fff;font-size:12px;margin-left:4px}
+.errl{display:flex;flex-direction:column;gap:10px}.erri{background:var(--card);border:1px solid var(--line);border-left:5px solid #E8C33A;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.erri.corrigido{border-left-color:#1BAF7A;opacity:.85}.erri.nao_erro{border-left-color:var(--line);opacity:.8}
+.erri .eh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}.erri .et{font:700 12.5px var(--body);padding:2px 9px;border-radius:999px;background:rgba(229,72,77,.14);color:#E5484D}.erri small{color:var(--muted);margin-left:auto}.erri p{margin:0;white-space:pre-wrap}.erri textarea{border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:7px;font:500 14px var(--body);min-height:44px}.erri .eb{display:flex;gap:8px;align-items:center}.erri .ef{font-weight:700;font-size:13.5px}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banco de Questões UFU</title>
@@ -247,6 +256,7 @@ td.h{font-weight:700}.z{color:var(--line)}
 </header>
 <div class="wrap">
  <div class="lado"><div class="ltabs" role="tablist"><button type="button" id="ltF" class="on">Filtros</button><button type="button" id="ltL">Minha lista <b id="ltN">0</b></button><button type="button" id="ltP">Post-its <b id="ltPN">0</b></button></div>
+  <button type="button" class="btn" id="btnErros" hidden style="width:100%;margin:8px 0 0">⚑ Erros reportados pelos alunos <b id="nErros" class="nerr">0</b></button>
   <aside class="panel" id="pFil" aria-label="Filtros">
     <h2>Filtros</h2>
     <div><label class="t" for="fBusca">Busca</label><input id="fBusca" type="search" placeholder="palavra do enunciado ou tópico"></div>
@@ -280,7 +290,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1795924608';var K='bqufu-recarga-';
+<script>(function(){var V='1795925074';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -291,7 +301,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1795924608"></script>
+<script src="../js/qtexto.js?v=1795925074"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -322,7 +332,7 @@ function card(o){const on=cart.includes(o.i);
   <div class="img" data-vis="t"><div class="folha" data-q="${o.i}"><p class="fcar">Carregando a questão…</p></div><img data-src="${o.i}" decoding="async" hidden alt="Questão ${o.q} da UFU ${o.a}, ${esc(o.d)}: ${esc(o.s)}"><canvas class="anot"></canvas></div>
   ${postitHTML(o)}
   ${linhaResp(o)}
-  <div class="foot"><button class="btn" data-a="gab">Ver gabarito</button><button class="btn" data-a="orig" title="Ver a questão como saiu na prova">Ver original</button><span class="gab" hidden></span><span style="flex:1"></span><button class="btn ${on?'sel':''}" data-a="add">${on?'Na lista ✓':'Adicionar à lista'}</button></div></article>`;}
+  <div class="foot"><button class="btn" data-a="gab">Ver gabarito</button><button class="btn" data-a="orig" title="Ver a questão como saiu na prova">Ver original</button><button class="btn rerr" data-a="erro" title="Avisar o Prof. Jazz de um erro nesta questão"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg> Reportar erro</button><span class="gab" hidden></span><span style="flex:1"></span><button class="btn ${on?'sel':''}" data-a="add">${on?'Na lista ✓':'Adicionar à lista'}</button></div>${errStatus(o)}</article>`;}
 function renderQ(L){const v=$('viewQ');
   if(!L.length){v.innerHTML='<div class="empty">Nenhuma questão com esses filtros. Limpe a busca ou amplie os anos.</div>';return;}
   v.innerHTML=L.slice(0,shown).map(card).join('')+(L.length>shown?`<button class="btn pri more" id="more">Mostrar mais ${Math.min(20,L.length-shown)} (faltam ${L.length-shown})</button>`:'');
@@ -370,6 +380,8 @@ function modoLista(on){LISTA=on;window.scrollTo({top:0,behavior:'smooth'});rende
 function semFiltro(){return !$('fDisc').value&&!$('fBusca').value.trim()&&!$('fResp').value&&!document.querySelector('#fAno input:checked');}
 function abaLado(k){['ltF','ltL','ltP'].forEach(x=>$(x).classList.toggle('on',x===k));$('pFil').hidden=k!=='ltF';$('pCart').hidden=k!=='ltL';$('pPost').hidden=k!=='ltP';
   const m=k==='ltP';if(m!==MURAL||VERQ){MURAL=m;VERQ=null;if(m)LISTA=false;window.scrollTo({top:0,behavior:'smooth'});render();}}
+$('btnErros').onclick=()=>{ERROS=true;VERQ=null;MURAL=false;LISTA=false;window.scrollTo({top:0,behavior:'smooth'});render();};
+if(location.hash==='#erros')ERROS=true;
 $('ltF').onclick=()=>abaLado('ltF');$('ltL').onclick=()=>abaLado('ltL');$('ltP').onclick=()=>abaLado('ltP');
 
 function bundle(k){return bundles[k]||(bundles[k]=fetch('qb/'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json();}).catch(e=>{delete bundles[k];throw e;}));}
@@ -491,6 +503,7 @@ async function analysisPdf(defName){
 function render(reset=true){if(reset)shown=20;
   if(VERQ&&$('viewI').hidden){const o=B.find(x=>x.i===VERQ);$('count').innerHTML=`<b>1</b><span>questão do seu post-it</span><span style="flex:1"></span><button class="btn pri" id="vqSai">Voltar ao mural</button>`;renderQ(o?[o]:[]);$('vqSai').onclick=()=>{VERQ=null;render();};return;}
   if(MURAL&&$('viewI').hidden){telaMural();return;}
+  if(ERROS&&$('viewI').hidden){telaErros();return;}
   if(LISTA&&$('viewI').hidden){const L=cart.map(id=>B.find(o=>o.i===id)).filter(Boolean);shown=Math.max(shown,L.length);
     $('count').innerHTML=`<b>${L.length}</b><span>questões na sua lista<span class="stq" id="stq"></span></span><span style="flex:1"></span><button class="btn" id="lsMis">Embaralhar</button><button class="btn pri" id="lsSai">Voltar ao banco</button>`;
     atualizaStatL(L);renderQ(L);$('lsSai').onclick=()=>modoLista(false);$('lsMis').onclick=()=>{for(let i=cart.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cart[i],cart[j]]=[cart[j],cart[i]];}renderCart();render();};return;}
@@ -513,6 +526,7 @@ $('viewQ').addEventListener('click',e=>{const im=e.target.closest('.img>img, .fo
     const a=anotDe(o.i),l=b.dataset.l;a.riscadas=on?[...new Set([...a.riscadas,l])]:a.riscadas.filter(x=>x!==l);salvaAnot(o.i);return;}
   if(b.dataset.a==='conf'){const s2=c.querySelector('.resp .alt.sel');if(s2)responde(c,o,s2.dataset.l);return;}
   if(b.dataset.a==='redo'){delete RESP[o.i];const t=document.createElement('div');t.innerHTML=linhaResp(o);c.querySelector('.resp').replaceWith(t.firstElementChild);return;}
+  if(b.dataset.a==='erro'){reportaErro(c,o);return;}
   if(b.dataset.a==='orig'){verOriginal(c,o,c.querySelector('.img').dataset.vis!=='i');return;}
   if(b.dataset.a==='gab'){const g=c.querySelector('.gab'),show=g.hidden;g.hidden=!show;g.textContent=o.g==='N'?'Questão anulada':'Gabarito: '+o.g;b.textContent=show?'Ocultar gabarito':'Ver gabarito';}
   if(b.dataset.a==='add'){const i=cart.indexOf(o.i);i<0?cart.push(o.i):cart.splice(i,1);const on=cart.includes(o.i);c.classList.toggle('on',on);b.classList.toggle('sel',on);b.textContent=on?'Na lista ✓':'Adicionar à lista';renderCart();}
@@ -594,6 +608,36 @@ function telaMural(){const v=$('viewQ'),sel=$('fPost');const N=Object.values(ANO
   v.innerHTML=L.length?`<div class="mural">${L.map(({a,o})=>`<div class="pnota" style="--c:${CORD[o.d]||'#3A8CCB'}"><div class="pn-h"><span>${esc(o.d)}</span><small>${esc(label(o))}</small></div><div class="pn-t">${esc(o.t)} › ${esc(o.s)}</div><p>${esc(a.nota)}</p><div class="pn-f"><small>${a.atualizado?dmB(a.atualizado):''}</small><button type="button" class="btn" data-vq="${o.i}">Ver questão</button></div></div>`).join('')}</div>`
     :'<div class="empty">Nenhum post-it ainda. Em qualquer questão, clique em <b>Post-it</b>, escreva sua anotação e salve: ela aparece aqui.</div>';
   v.querySelectorAll('[data-vq]').forEach(b=>b.onclick=()=>{VERQ=b.dataset.vq;window.scrollTo({top:0,behavior:'smooth'});render();});}
+/* ===== Reportar erro na questão (tabela banco_erros; alerta para o professor em presenca.js) ===== */
+let MERR={},ERROS=false;const TIPOS_E=[['gabarito','Gabarito errado'],['enunciado','Erro no enunciado ou nas alternativas'],['imagem','Imagem, tabela ou figura com problema'],['texto','Texto diferente da prova original'],['outro','Outro problema']];
+const tipoE=k=>(TIPOS_E.find(t=>t[0]===k)||[k,k])[1];
+async function carregaErros(){try{const {data}=await SB.from('banco_erros').select('*').eq('email',EMAIL_B).order('criado');MERR={};(data||[]).forEach(r=>MERR[r.questao]=r);if((data||[]).some(r=>r.status!=='aberto'&&!r.visto))SB.rpc('banco_erros_vi').then(()=>{});}catch(e){}
+  if(EMAIL_B===ADMIN){const b=$('btnErros');if(b){b.hidden=false;contaErros();}}}
+async function contaErros(){const {count}=await SB.from('banco_erros').select('id',{count:'exact',head:true}).eq('status','aberto');const e=$('nErros');if(e)e.textContent=count||0;}
+function errStatus(o){const r=MERR[o.i];if(!r)return '';
+  return `<div class="errst ${r.status}"><b>${r.status==='aberto'?'Você avisou um erro nesta questão':r.status==='corrigido'?'Erro corrigido pelo Prof. Jazz':'O Prof. Jazz conferiu: não é erro'}</b><span>${esc(tipoE(r.tipo))}${r.status==='aberto'?' · em análise':''}${r.resposta?' · '+esc(r.resposta):''}</span></div>`;}
+function reportaErro(c,o){const d=document.createElement('div');d.className='dlgE';
+  d.innerHTML=`<div class="box"><div class="top"><div><h3>Reportar erro</h3><p>${esc(label(o))} · ${esc(o.d)}</p></div><button class="x" type="button" aria-label="Fechar">×</button></div>
+   <form class="bd"><b>O que está errado?</b><div class="tiposE">${TIPOS_E.map(([k,n],i)=>`<label><input type="radio" name="tipo" value="${k}"${i?'':' checked'}> ${n}</label>`).join('')}</div>
+   <label class="dsc">Descreva o erro <small>(o que você viu e onde: alternativa, linha, figura…)</small><textarea name="texto" maxlength="1500" placeholder="Ex.: na alternativa C, o expoente aparece como 2, mas na prova original é 3."></textarea></label>
+   <p class="msg"></p><div class="btns"><button class="btn pri" type="submit">Enviar ao Prof. Jazz</button><button class="btn" type="button" data-f2="x">Cancelar</button></div></form></div>`;
+  document.body.appendChild(d);const fecha=()=>d.remove();d.querySelector('.x').onclick=fecha;d.querySelector('[data-f2="x"]').onclick=fecha;d.onclick=e=>{if(e.target===d)fecha();};
+  const f=d.querySelector('form');f.onsubmit=async ev=>{ev.preventDefault();const tipo=f.tipo.value,texto=f.texto.value.trim();
+    if(!texto&&(tipo==='outro'||tipo==='enunciado'||tipo==='texto')){f.querySelector('.msg').textContent='Descreva o erro, para o Prof. Jazz encontrar e corrigir.';return;}
+    const bt=f.querySelector('[type=submit]');bt.disabled=true;const {data,error}=await SB.from('banco_erros').insert({questao:o.i,tipo,texto:texto||null}).select().single();
+    if(error){f.querySelector('.msg').textContent='Não foi possível enviar: '+error.message;bt.disabled=false;return;}
+    MERR[o.i]=data;fecha();const old=c.querySelector('.errst');const t=document.createElement('div');t.innerHTML=errStatus(o);old?old.replaceWith(t.firstElementChild):c.appendChild(t.firstElementChild);
+    const z=document.createElement('div');z.className='zaviso ok';z.textContent='Obrigado! O Prof. Jazz recebeu o seu aviso.';document.body.appendChild(z);setTimeout(()=>z.remove(),4000);};}
+async function telaErros(){const v=$('viewQ');$('count').innerHTML='<b>…</b><span>avisos de erro</span>';
+  const {data,error}=await SB.from('banco_erros').select('*').order('criado',{ascending:false});if(error){v.innerHTML='<div class="empty">'+esc(error.message)+'</div>';return;}
+  const L=data||[],ab=L.filter(r=>r.status==='aberto');
+  $('count').innerHTML=`<b>${ab.length}</b><span>aviso${ab.length===1?'':'s'} de erro em aberto · ${L.length} no total</span><span style="flex:1"></span><button class="btn pri" id="errSai">Voltar ao banco</button>`;$('errSai').onclick=()=>{ERROS=false;if(location.hash==='#erros')history.replaceState(null,'',location.pathname);render();};
+  v.innerHTML=L.length?`<div class="errl">${L.map(r=>{const o=B.find(x=>x.i===r.questao);return `<div class="erri ${r.status}" data-id="${r.id}"><div class="eh"><b>${o?esc(label(o))+' · '+esc(o.d):esc(r.questao)}</b><span class="et">${esc(tipoE(r.tipo))}</span><small>${esc(r.nome||r.email)} · ${dmB(r.criado)}</small></div>
+      ${r.texto?`<p>${esc(r.texto)}</p>`:''}${r.status==='aberto'?`<textarea placeholder="Resposta para o aluno (opcional)" maxlength="500"></textarea><div class="eb"><button class="btn" data-vq="${esc(r.questao)}">Ver questão</button><span style="flex:1"></span><button class="btn pri" data-st="corrigido">Corrigido</button><button class="btn" data-st="nao_erro">Não é erro</button></div>`
+      :`<div class="eb"><span class="ef">${r.status==='corrigido'?'Corrigido':'Não é erro'}${r.resposta?' · '+esc(r.resposta):''}</span><span style="flex:1"></span><button class="btn" data-vq="${esc(r.questao)}">Ver questão</button></div>`}</div>`;}).join('')}</div>`:'<div class="empty">Nenhum aviso de erro até agora.</div>';
+  v.querySelectorAll('[data-vq]').forEach(b=>b.onclick=()=>{ERROS=false;VERQ=b.dataset.vq;render();});
+  v.querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{const it=b.closest('.erri'),resp=it.querySelector('textarea').value.trim();b.disabled=true;
+    const {error}=await SB.from('banco_erros').update({status:b.dataset.st,resposta:resp||null,resolvido:new Date().toISOString(),visto:false}).eq('id',+it.dataset.id);if(error){alert(error.message);b.disabled=false;return;}contaErros();telaErros();});}
 function tab(i){document.body.classList.toggle('an',!!i);$('tabQ').setAttribute('aria-pressed',!i);$('tabI').setAttribute('aria-pressed',i);$('viewQ').style.display=i?'none':'flex';$('viewI').hidden=!i;render();}
 $('tabQ').onclick=()=>tab(false);$('tabI').onclick=()=>tab(true);
 
@@ -741,7 +785,7 @@ $('docBtn').onclick=()=>savePdf(makeDocx,'',$('docBtn'));
 (async()=>{try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){dl=null;}
   renderCart();})();
 
-function iniciar(){return Promise.all([sbJSON('banco.json'),carregaResp().then(carregaAnot)]).then(([d])=>{
+function iniciar(){return Promise.all([sbJSON('banco.json'),carregaResp().then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d])=>{
   B=d.map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d)}));
   B.sort((a,b)=>b.a-a.a||a.p.localeCompare(b.p)||a.q-b.q||a.d.localeCompare(b.d));
   opts($('fDisc'),uniq(B.map(o=>o.d)),'Todas');
@@ -805,7 +849,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1795924608" defer></script>
-<script src="../js/menu.js?v=1795924608" defer></script>
+<script src="../js/presenca.js?v=1795925074" defer></script>
+<script src="../js/menu.js?v=1795925074" defer></script>
 </body>
 </html>
