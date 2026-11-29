@@ -214,7 +214,7 @@ textarea{min-height:70px;resize:vertical}
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1795919951';var K='bqufu-recarga-';
+<script>(function(){var V='1795920688';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -225,6 +225,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../js/visor.js?v=1795920688"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -343,12 +344,14 @@ async function enviar(files,dono,id,prog,lib){for(const [i,f] of [...files].entr
   if(prog)prog('');}
 async function usadoMentoria(paths){if(!paths.length)return new Set();const {data}=await SB.from('m_arquivos').select('path').eq('origem','materiais').in('path',paths);return new Set((data||[]).map(x=>x.path));}
 async function apagarArq(f){const usa=await usadoMentoria([f.path]);if(!usa.has(f.path))await SB.storage.from('materiais').remove([f.path]);const {error}=await SB.from('arquivos').delete().eq('id',f.id);if(error)alert(error.message);}
-function linhaArq(f,adm){return `<div class="arq">${fic(f.nome)}<div class="tx"><b>${esc(f.nome)}</b><span>${tamanho(f.tamanho)}${f.criado_em?' · enviado em '+new Date(f.criado_em).toLocaleDateString('pt-BR'):''}</span>${adm&&f.pasta?`<span class="lib">Liberado para: ${TURMAS.map(([k,n])=>`<label><input type="checkbox" data-lib="${f.id}" value="${k}"${(f.turmas||[]).includes(k)?' checked':''}> ${k==='assessoria'?'Assessoria':'Curso de Matemática'}</label>`).join('')}<label><input type="checkbox" data-ment="${f.id}"${temMent(f)?' checked':''}> Mentoria individual</label>${(f.turmas||[]).length||temMent(f)?'':'<em> · ninguém vê ainda</em>'}</span>`:''}</div><div class="bt"><button class="btn" data-abre="${f.id}">Abrir</button>${adm?`<button class="btn del" data-apaga="${f.id}">Excluir</button>`:''}</div></div>`;}
+function linhaArq(f,adm){return `<div class="arq">${fic(f.nome)}<div class="tx"><b>${esc(f.nome)}</b><span>${tamanho(f.tamanho)}${f.criado_em?' · enviado em '+new Date(f.criado_em).toLocaleDateString('pt-BR'):''}</span>${adm&&f.pasta?`<span class="lib">Liberado para: ${TURMAS.map(([k,n])=>`<label><input type="checkbox" data-lib="${f.id}" value="${k}"${(f.turmas||[]).includes(k)?' checked':''}> ${k==='assessoria'?'Assessoria':'Curso de Matemática'}</label>`).join('')}<label><input type="checkbox" data-ment="${f.id}"${temMent(f)?' checked':''}> Mentoria individual</label>${(f.turmas||[]).length||temMent(f)?'':'<em> · ninguém vê ainda</em>'}</span>`:''}</div><div class="bt">${visorBotoes(f.id,f)}${adm?`<button class="btn del" data-apaga="${f.id}">Excluir</button>`:''}</div></div><div class="visor" data-vis="${f.id}" hidden></div>`;}
 function emLib(c){const box=c.closest('.lib'),em=box.querySelector('em'),algum=!!box.querySelector('input:checked');if(!algum&&!em)box.insertAdjacentHTML('beforeend','<em> · ninguém vê ainda</em>');if(algum&&em)em.remove();}
 function ligaArqs(root,depois){root.querySelectorAll('[data-lib]').forEach(c=>c.onchange=async()=>{const f=ARQ.find(x=>x.id===c.dataset.lib);const t=[...root.querySelectorAll(`[data-lib="${f.id}"]:checked`)].map(x=>x.value);
     const {error}=await SB.from('arquivos').update({turmas:t}).eq('id',f.id);if(error){alert(error.message);c.checked=!c.checked;return;}f.turmas=t;emLib(c);});
   root.querySelectorAll('[data-ment]').forEach(c=>c.onchange=async()=>{const f=ARQ.find(x=>x.id===c.dataset.ment);c.disabled=true;try{await ligaMent(f,c.checked);}catch(e){alert(e.message||e);c.checked=!c.checked;}c.disabled=false;emLib(c);});
-  root.querySelectorAll('[data-abre]').forEach(b=>b.onclick=()=>abrirArq(ARQ.find(f=>f.id===b.dataset.abre),b));
+  const blobDe=async f=>{const {data,error}=await SB.storage.from('materiais').download(f.path);if(error||!data)throw new Error(error?error.message:'arquivo não encontrado');return data;};
+  root.querySelectorAll('[data-ver]').forEach(b=>b.onclick=async()=>{const f=ARQ.find(x=>x.id===b.dataset.ver),box=root.querySelector(`[data-vis="${f.id}"]`);if(!box.hidden){box.hidden=true;box.innerHTML='';return;}await visorQuem(SB);visorMostra(box,()=>blobDe(f),f);});
+  root.querySelectorAll('[data-baixa]').forEach(b=>b.onclick=async()=>{const f=ARQ.find(x=>x.id===b.dataset.baixa);b.disabled=true;try{await visorQuem(SB);await visorBaixa(await blobDe(f),f);}catch(e){alert('Não foi possível baixar: '+(e.message||e));}b.disabled=false;});
   root.querySelectorAll('[data-apaga]').forEach(b=>b.onclick=async()=>{const f=ARQ.find(x=>x.id===b.dataset.apaga);if(!confirm('Excluir o arquivo “'+f.nome+'”?'))return;b.disabled=true;await apagarArq(f);await carregar();depois();});}
 function zonaUpload(el,dono,id,depois){el.innerHTML=`<div class="drop" tabindex="0"><b>+ Enviar arquivos</b><br><span style="font-size:13px">Clique ou arraste aqui PDFs, imagens, planilhas… (até 200 MB cada)</span><input type="file" multiple hidden></div><p class="pend up" style="margin:6px 0 0"></p>`;
   const d=el.querySelector('.drop'),inp=el.querySelector('input'),pr=t=>el.querySelector('.up').textContent=t;
@@ -552,7 +555,7 @@ function editarPasta(p,pai){const nova=!p;p=p||{nome:'',descricao:''};const nome
     const {error}=await SB.from('pastas').delete().eq('id',p.id);if(error){msg(error.message);return;}fecha();await carregar();p.parent?abrePasta(p.parent):desenhaPastas();};}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1795919951" defer></script>
-<script src="../js/menu.js?v=1795919951" defer></script>
+<script src="../js/presenca.js?v=1795920688" defer></script>
+<script src="../js/menu.js?v=1795920688" defer></script>
 </body>
 </html>
