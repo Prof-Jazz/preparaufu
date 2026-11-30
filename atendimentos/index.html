@@ -250,6 +250,19 @@ textarea{min-height:70px;resize:vertical}
 .avisochoque{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.5);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13.5px}
 .negado{max-width:520px;margin:40px auto;text-align:center}
 .verq{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.verq>span{font-weight:700;font-size:13px;color:var(--mut,#8a93a6)}.vgrid{display:grid;grid-template-columns:repeat(var(--n),minmax(110px,1fr));gap:8px;flex:1;max-width:560px}.vb{border:1.5px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:8px 10px;font:700 13px var(--body,inherit);cursor:pointer;text-align:center}.vb.on{background:var(--c);border-color:var(--c);color:#fff}@media(max-width:560px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+.abas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:560px;margin:0 0 14px}.ab{border:1.5px solid var(--line);background:var(--card);color:inherit;border-radius:12px;padding:10px 12px;font:800 14px var(--body,inherit);cursor:pointer}.ab.on{background:#3A8CCB;border-color:#3A8CCB;color:#fff}
+.at-top{grid-template-columns:repeat(5,minmax(0,1fr))}.kpi.alerta b{color:#E5484D}.at-top.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.at.ok{opacity:.78}.at.ok b::before{content:'\2713  ';}
+.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px;margin-top:6px;cursor:pointer}.chk.forte{font-weight:700;font-size:14.5px;margin:0}.chk input{width:18px;height:18px}
+.real{display:flex;flex-direction:column;gap:8px;padding:12px;border:1.5px solid rgba(27,175,122,.45);border-radius:12px;background:rgba(27,175,122,.07)}
+.fbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.fbar input{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft,transparent);color:inherit;font:15px var(--body,inherit)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fic{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--soft,var(--card));color:inherit;border-radius:14px;padding:14px;cursor:pointer;font:inherit;height:100%}.fic:hover{border-color:#3A8CCB}
+.fh{display:flex;flex-direction:column;gap:2px}.fh b{font-size:15px}.fh small{font-size:12px;opacity:.7}
+.fn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:auto}.fn div,.fst div{display:flex;flex-direction:column;align-items:center;border-radius:10px;background:rgba(127,127,127,.1);padding:6px 4px}.fn b{font-size:17px}.fn span,.fst span{font-size:11.5px;opacity:.75;text-align:center}
+.fst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fst b{font-size:20px}
+.fbars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:120px;align-items:end;padding:6px 0}.fbc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}.fbc i{display:block;width:60%;min-height:3px;background:#3A8CCB;border-radius:6px 6px 0 0}.fbc b{font-size:12px}.fbc span{font-size:11px;opacity:.7}
+.hreg{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px}.hh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hh small{opacity:.7}.hh .tag{margin-left:auto}.hreg textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line);background:var(--soft,transparent);color:inherit;padding:10px;font:14px/1.45 var(--body,inherit);resize:vertical}
+@media(max-width:980px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.at-top{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fgrid,.at-top{grid-template-columns:1fr}.fst{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -260,7 +273,7 @@ textarea{min-height:70px;resize:vertical}
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796066381';var K='bqufu-recarga-';
+<script>(function(){var V='1796071647';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.dlg');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -287,13 +300,18 @@ const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).pa
 const hTxt=d=>hhmm(d).replace(':00','h').replace(/^(\d\d):(\d\d)$/,'$1h$2').replace(/^0/,'');
 const linkOk=u=>/^https:\/\//i.test(u||'');
 const HPX=52,H0=6,H1=23;
-let EMAIL='',EQUIPE=[],ALUNOS=[],AT=[],MES=null,SEL=null,VER='';
+let EMAIL='',EQUIPE=[],ALUNOS=[],AT=[],MES=null,SEL=null,VER='',MODO='agenda',FQ='',FF='';
 const vis=a=>!VER||a.responsavel===VER;
 const CORES=['#3A8CCB','#1BAF7A','#EB6834','#7B4FC9','#C2255C','#0B7285'];
 const corResp=e=>{const i=EQUIPE.findIndex(x=>x.email===e);return CORES[i<0?0:i%CORES.length];};
 const nomeResp=e=>(EQUIPE.find(x=>x.email===e)||{}).nome||'Equipe';
 const ini=a=>new Date(a.inicio),fim=a=>new Date(a.fim);
-const livre=a=>a.origem==='atend'&&!a.email;const nomeA=a=>livre(a)?'Horário livre':a.nome;
+const livre=a=>a.origem==='atend'&&!a.email;
+/* realizado: atendimento com check da equipe; encontro antigo da área da mentoria conta como realizado depois que passou */
+const feito=a=>!a.cancelado&&!!a.email&&(a.origem==='atend'?!!a.realizado_em:fim(a)<new Date());
+/* aluno "com horário": tem atendimento marcado ainda sem check de realizado — some da lista de quem pode ser agendado */
+const marcado=e=>AT.filter(a=>a.origem==='atend'&&a.email===e&&!a.cancelado&&!a.realizado_em).sort((x,y)=>ini(x)-ini(y))[0]||null;
+const dmy=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');const nomeA=a=>livre(a)?'Horário livre':a.nome;
 
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 
@@ -313,7 +331,7 @@ document.addEventListener('visibilitychange',atualizaSeLivre);setInterval(atuali
 async function carregar(){const y=MES.getFullYear(),m=MES.getMonth();
   const de=iso(new Date(y,m,1-new Date(y,m,1).getDay())),ate=iso(new Date(y,m+1,13));
   const hoje=new Date();const de2=iso(hoje)<de?iso(hoje):de;
-  const {data,error}=await SB.rpc('atend_lista',{p_de:de2,p_ate:ate>iso(new Date(hoje.getTime()+60*864e5))?ate:iso(new Date(hoje.getTime()+60*864e5))});
+  const {data,error}=await SB.rpc('atend_lista',{p_de:'2025-01-01',p_ate:'2031-12-31'});   /* tudo: a ficha do aluno precisa do histórico inteiro */
   if(error){$('app').innerHTML=`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;throw error;}
   AT=(data||[]).sort((a,b)=>a.inicio.localeCompare(b.inicio));}
 
@@ -327,8 +345,10 @@ function desenha(){const y=MES.getFullYear(),m=MES.getMonth(),agora=new Date(),h
   const prox=ativos.filter(a=>fim(a)>agora).slice(0,8);
   const pend=ativos.filter(a=>a.origem==='atend'&&!livre(a)&&fim(a)>agora&&!a.visto_em).length;
   const nLiv=ativos.filter(a=>livre(a)&&fim(a)>agora).length;
+  const nChk=ativos.filter(a=>a.origem==='atend'&&a.email&&!a.realizado_em&&fim(a)<=agora).length;
   const c0=new Date(y,m,1-new Date(y,m,1).getDay());const dias=[];for(let i=0;i<42;i++){const d=new Date(c0.getFullYear(),c0.getMonth(),c0.getDate()+i);if(i>=35&&d.getMonth()!==m)break;dias.push(d);}
-  $('app').innerHTML=`<div class="at-top"><div class="kpi"><b>${nHoje}</b><span>atendimento${nHoje===1?'':'s'} hoje</span></div><div class="kpi"><b>${nSem}</b><span>nesta semana</span></div><div class="kpi"><b>${nLiv}</b><span>horário${nLiv===1?'':'s'} livre${nLiv===1?'':'s'} sem aluno</span></div><div class="kpi"><b>${pend}</b><span>aviso${pend===1?'':'s'} ainda não visto${pend===1?'':'s'} pelo aluno</span></div></div>
+  if(MODO==='fichas'){fichas();return;}
+  $('app').innerHTML=`${abas()}<div class="at-top"><div class="kpi"><b>${nHoje}</b><span>atendimento${nHoje===1?'':'s'} hoje</span></div><div class="kpi"><b>${nSem}</b><span>nesta semana</span></div><div class="kpi"><b>${nLiv}</b><span>horário${nLiv===1?'':'s'} livre${nLiv===1?'':'s'} sem aluno</span></div><div class="kpi"><b>${pend}</b><span>aviso${pend===1?'':'s'} ainda não visto${pend===1?'':'s'} pelo aluno</span></div><div class="kpi${nChk?' alerta':''}"><b>${nChk}</b><span>já passaram e aguardam o check de realizado</span></div></div>
   <div class="verq"><button type="button" class="btn pri" id="msgLivres" style="order:2;margin-left:auto">Mensagem com horários livres</button><span>Ver a agenda de</span><div class="vgrid" style="--n:${EQUIPE.length+1}">${[{email:'',nome:'Todos'}].concat(EQUIPE).map(p=>`<button type="button" class="vb${VER===p.email?' on':''}" data-ver="${esc(p.email)}" style="--c:${p.email?corResp(p.email):'#5B6475'}">${esc(p.nome)}</button>`).join('')}</div></div>
   <div class="at-grid"><div style="display:flex;flex-direction:column;gap:16px">
    <div class="card"><div class="calh"><h2>${MESES[m]} <small>${y}</small></h2><div class="nav"><button class="hoje" id="mHoje">Hoje</button><button id="mAnt" aria-label="Mês anterior">‹</button><button id="mProx" aria-label="Próximo mês">›</button></div></div>
@@ -337,7 +357,7 @@ function desenha(){const y=MES.getFullYear(),m=MES.getMonth(),agora=new Date(),h
     <div class="leg">${EQUIPE.map(p=>`<span><i style="background:${corResp(p.email)}"></i>${esc(p.nome)}</span>`).join('')}<span><i style="background:transparent;border:2px solid #888;box-sizing:border-box"></i>horário livre (sem aluno)</span><span><i style="background:repeating-linear-gradient(135deg,#888 0 3px,#bbb 3px 6px)"></i>encontro cadastrado na área da mentoria</span></div></div>
    <div class="card proxl"><h2 class="t" style="font:800 19px var(--display);margin:0 0 6px">Próximos atendimentos</h2>${prox.length?prox.map(a=>{const d=ini(a);return `<div class="li" data-go="${iso(d)}" data-id="${a.id||''}"><div class="dd" style="--c:${corResp(a.responsavel)}"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b>${esc(nomeA(a))}</b><span>${hTxt(d)} às ${hTxt(fim(a))} · ${esc(a.resp_nome)}${linkOk(a.link)?' · com link':' · sem link'}</span></div>${livre(a)?'<span class="tag lv">atribuir aluno</span>':a.origem==='encontro'?'<span class="tag vis">mentoria</span>':a.visto_em?'<span class="tag vis">aluno viu</span>':'<span class="tag nao">aviso enviado</span>'}</div>`;}).join(''):'<p class="pend">Nenhum atendimento marcado daqui para frente. Clique num dia do calendário e num horário para reservar.</p>'}</div>
   </div><div class="card dia" id="painelDia"></div></div>`;
-  $('msgLivres').onclick=msgLivres;
+  $('msgLivres').onclick=msgLivres;ligaAbas();
   $('app').querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{VER=b.dataset.ver;desenha();});
   $('mAnt').onclick=async()=>{MES=new Date(y,m-1,1);await carregar();desenha();};
   $('mProx').onclick=async()=>{MES=new Date(y,m+1,1);await carregar();desenha();};
@@ -354,7 +374,7 @@ function painelDia(){const k=SEL,d=parse(k),L=doDia(k),el=$('painelDia'),agora=n
       S.forEach(a=>{if(g.length&&ini(a)>=gf){grp.push(g);g=[];gf=0;}g.push(a);gf=Math.max(gf,+fim(a));});if(g.length)grp.push(g);
       grp.forEach(G=>{const fins=[];G.forEach(a=>{let c=fins.findIndex(f=>f<=+ini(a));if(c<0){c=fins.length;fins.push(0);}fins[c]=+fim(a);col.set(a,[c,0]);});G.forEach(a=>col.get(a)[1]=fins.length);});
       return S.map(a=>{const i=ini(a),f=fim(a);const t=((i.getHours()+i.getMinutes()/60)-H0)*HPX,h=Math.max(24,(f-i)/36e5*HPX);const ch=choques(a).length;const [c,n]=col.get(a);
-     return `<div class="at${h<40?' curto':''}${livre(a)?' livre':''}${a.cancelado?' canc':''}${a.origem==='encontro'?' enc':''}${ch?' choque':''}" style="top:${t}px;height:${h}px;left:calc(62px + (100% - 70px) * ${c/n});right:auto;width:calc((100% - 70px) / ${n} - 4px);--c:${corResp(a.responsavel)}" data-id="${a.id||''}" data-enc="${a.enc_id||''}" title="${esc(nomeA(a))}"><b>${esc(nomeA(a))}</b><small>${hTxt(i)}–${hTxt(f)} · ${esc(a.resp_nome)}${a.cancelado?' · cancelado':''}${a.origem==='encontro'?' · área da mentoria':''}</small></div>`;}).join('');})()}
+     return `<div class="at${h<40?' curto':''}${livre(a)?' livre':''}${feito(a)&&a.origem==='atend'?' ok':''}${a.cancelado?' canc':''}${a.origem==='encontro'?' enc':''}${ch?' choque':''}" style="top:${t}px;height:${h}px;left:calc(62px + (100% - 70px) * ${c/n});right:auto;width:calc((100% - 70px) / ${n} - 4px);--c:${corResp(a.responsavel)}" data-id="${a.id||''}" data-enc="${a.enc_id||''}" title="${esc(nomeA(a))}"><b>${esc(nomeA(a))}</b><small>${hTxt(i)}–${hTxt(f)} · ${esc(a.resp_nome)}${a.cancelado?' · cancelado':''}${a.origem==='atend'&&a.realizado_em?' · realizado':''}${a.origem==='encontro'?' · área da mentoria':''}</small></div>`;}).join('');})()}
    ${iso(agora)===k?`<div class="agora" style="top:${((agora.getHours()+agora.getMinutes()/60)-H0)*HPX}px"></div>`:''}</div></div>`;
   const tl=el.querySelector('#tl');const alvo=ativos.length?ini(ativos[0]).getHours():(iso(agora)===k?agora.getHours():8);tl.scrollTop=Math.max(0,(alvo-H0-1)*HPX);
   el.querySelector('#novoAt').onclick=()=>editar(null,k,9*60);
@@ -378,6 +398,47 @@ async function msgLivres(){const bt=$('msgLivres');if(bt)bt.disabled=true;try{aw
   dl.querySelector('#cpLiv').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true;}catch(e){ta.select();try{ok=document.execCommand('copy');}catch(e2){}}
     dl.querySelector('#okLiv').textContent=ok?'Mensagem copiada. É só colar na conversa do aluno.':'Não foi possível copiar automaticamente: selecione o texto e copie.';};}
 
+/* ===== Fichas dos alunos (só equipe): atendimentos no mês, total, histórico e registro do que foi discutido ===== */
+function abas(){return `<div class="abas"><button type="button" class="ab${MODO==='agenda'?' on':''}" data-modo="agenda">Agenda de atendimentos</button><button type="button" class="ab${MODO==='fichas'?' on':''}" data-modo="fichas">Fichas dos alunos</button></div>`;}
+function ligaAbas(){$('app').querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{MODO=b.dataset.modo;desenha();});}
+function resumoAluno(x){const agora=new Date(),L=AT.filter(a=>a.email===x.email&&!a.cancelado);const R=L.filter(feito).sort((p,q)=>ini(q)-ini(p));
+  const mes=R.filter(a=>ini(a).getFullYear()===agora.getFullYear()&&ini(a).getMonth()===agora.getMonth()).length;
+  const m=marcado(x.email);return {L,R,mes,total:R.length,ult:R[0]||null,prox:m,aguarda:m&&fim(m)<=agora};}
+function fichas(){const agora=new Date();const Z=ALUNOS.map(x=>({x,r:resumoAluno(x)}));
+  const nPrec=Z.filter(z=>!z.r.prox).length,nMarc=Z.filter(z=>z.r.prox).length,nMes=Z.reduce((t,z)=>t+z.r.mes,0);
+  const q=semAc(FQ);const V=Z.filter(z=>(!q||semAc(z.x.nome).includes(q))&&(!FF||(FF==='prec'?!z.r.prox:z.r.prox)))
+    .sort((p,q2)=>(!!p.r.prox-!!q2.r.prox)||((p.r.ult?+ini(p.r.ult):0)-(q2.r.ult?+ini(q2.r.ult):0))||p.x.nome.localeCompare(q2.x.nome));
+  $('app').innerHTML=`${abas()}<div class="at-top k4"><div class="kpi"><b>${ALUNOS.length}</b><span>alunos (Assessoria e mentoria)</span></div><div class="kpi${nPrec?' alerta':''}"><b>${nPrec}</b><span>precisam de atendimento</span></div><div class="kpi"><b>${nMarc}</b><span>com atendimento marcado</span></div><div class="kpi"><b>${nMes}</b><span>atendimento${nMes===1?'':'s'} realizado${nMes===1?'':'s'} em ${MESES[agora.getMonth()]}</span></div></div>
+   <div class="card" style="margin-top:16px"><div class="fbar"><input type="search" id="fq" placeholder="Buscar aluno…" value="${esc(FQ)}"><div class="vgrid" style="--n:3">${[['','Todos'],['prec','Precisam de atendimento'],['marc','Com horário marcado']].map(([k,t])=>`<button type="button" class="vb${FF===k?' on':''}" data-ff="${k}" style="--c:#3A8CCB">${t}</button>`).join('')}</div></div>
+   <div class="fgrid">${V.map(({x,r})=>`<button type="button" class="fic" data-fe="${esc(x.email)}"><div class="fh"><b>${esc(x.nome)}</b><small>${esc(x.tipo)}</small></div>
+     ${r.prox?(r.aguarda?`<span class="tag nao">aguarda check · ${dmy(ini(r.prox))}</span>`:`<span class="tag vis">marcado ${dmy(ini(r.prox))} às ${hTxt(ini(r.prox))}</span>`):'<span class="tag cn">precisa de atendimento</span>'}
+     <div class="fn"><div><b>${r.mes}</b><span>no mês</span></div><div><b>${r.total}</b><span>no total</span></div><div><b>${r.ult?dmy(ini(r.ult)):'—'}</b><span>último</span></div></div></button>`).join('')||'<p class="pend">Nenhum aluno nesse filtro.</p>'}</div></div>`;
+  ligaAbas();const fq=$('fq');fq.oninput=()=>{FQ=fq.value;const p=fq.selectionStart;fichas();const n=$('fq');n.focus();try{n.setSelectionRange(p,p);}catch(e){}};
+  $('app').querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{FF=b.dataset.ff;fichas();});
+  $('app').querySelectorAll('[data-fe]').forEach(b=>b.onclick=()=>fichaAluno(b.dataset.fe));}
+function fichaAluno(e){const x=ALUNOS.find(z=>z.email===e);if(!x)return;const r=resumoAluno(x),agora=new Date();
+  const meses=[];for(let k=5;k>=0;k--){const d=new Date(agora.getFullYear(),agora.getMonth()-k,1);meses.push({d,n:r.R.filter(a=>ini(a).getFullYear()===d.getFullYear()&&ini(a).getMonth()===d.getMonth()).length});}
+  const mx=Math.max(1,...meses.map(m=>m.n));
+  const H=AT.filter(a=>a.email===e).sort((p,q)=>ini(q)-ini(p));
+  const st=a=>a.cancelado?'<span class="tag cn">cancelado</span>':feito(a)?'<span class="tag vis">realizado</span>':fim(a)<=agora?'<span class="tag nao">aguarda check</span>':'<span class="tag lv">marcado</span>';
+  const [dl,fecha]=dialogo(`<div class="top"><div><h3>${esc(x.nome)}</h3><p>${esc(x.tipo)} · ficha de atendimentos (só a equipe vê)</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
+   <div class="bd" style="display:flex;flex-direction:column;gap:14px;max-height:72vh;overflow:auto">
+    <div class="fst"><div><b>${r.mes}</b><span>neste mês</span></div><div><b>${r.total}</b><span>no total</span></div><div><b>${r.ult?dmy(ini(r.ult)):'—'}</b><span>último atendimento</span></div><div><b>${r.prox?dmy(ini(r.prox)):'—'}</b><span>${r.prox?(r.aguarda?'aguarda check':'próximo, às '+hTxt(ini(r.prox))):'nada marcado'}</span></div></div>
+    <div class="fbars">${meses.map(m=>`<div class="fbc"><i style="height:${Math.round(m.n/mx*100)}%"></i><b>${m.n}</b><span>${MESES[m.d.getMonth()].slice(0,3)}</span></div>`).join('')}</div>
+    <h4 style="margin:4px 0 0;font:800 15px var(--display)">Histórico e registros</h4>
+    ${H.length?H.map(a=>`<div class="hreg"><div class="hh"><b>${dmy(ini(a))}/${ini(a).getFullYear()} · ${hTxt(ini(a))}–${hTxt(fim(a))}</b><small>${esc(a.resp_nome||'')}</small>${st(a)}</div>
+      ${a.origem==='atend'?`<textarea rows="3" data-reg="${a.id}" placeholder="O que foi discutido neste atendimento…">${esc(a.registro||'')}</textarea><div class="btns"><button type="button" class="btn" data-sreg="${a.id}">Salvar registro</button>${!a.cancelado&&!a.realizado_em&&fim(a)<=agora?`<button type="button" class="btn pri" data-ok="${a.id}">Marcar como realizado</button>`:''}<span class="pend" data-okmsg="${a.id}" style="margin:0;font-size:12.5px"></span></div>`
+        :`<p class="pend" style="margin:0;font-size:13px">${a.registro?esc(a.registro):'Encontro cadastrado na área da mentoria individual.'}</p>`}</div>`).join(''):'<p class="pend">Nenhum atendimento ainda.</p>'}
+    <div class="btns"><button type="button" class="btn pri" id="fAg">Agendar atendimento</button><button type="button" class="btn" data-fecha>Fechar</button></div></div>`);
+  dl.querySelector('#fAg').onclick=()=>{fecha();const h=new Date();editar(null,iso(h),Math.min(22*60,(h.getHours()+1)*60),e);};
+  dl.querySelectorAll('[data-sreg]').forEach(b=>b.onclick=async()=>{const id=b.dataset.sreg,t=dl.querySelector(`[data-reg="${id}"]`).value.trim()||null;b.disabled=true;
+    const {error}=await SB.from('atendimentos').update({registro:t}).eq('id',id);b.disabled=false;const m=dl.querySelector(`[data-okmsg="${id}"]`);
+    if(error){m.textContent='Não foi possível salvar: '+error.message;return;}const a=AT.find(z=>z.id===id);if(a)a.registro=t;m.textContent='Registro salvo.';});
+  dl.querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{const id=b.dataset.ok,t=dl.querySelector(`[data-reg="${id}"]`).value.trim()||null;b.disabled=true;
+    const {error}=await SB.from('atendimentos').update({realizado_em:new Date().toISOString(),realizado_por:EMAIL,registro:t}).eq('id',id);
+    if(error){b.disabled=false;dl.querySelector(`[data-okmsg="${id}"]`).textContent='Não foi possível salvar: '+error.message;return;}
+    fecha();await carregar();desenha();fichaAluno(e);});}
+
 function dialogo(html){const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div class="box">${html}</div>`;document.body.appendChild(d);
   const fecha=()=>{d.remove();document.removeEventListener('keydown',esc_);};const esc_=e=>{if(e.key==='Escape')fecha();};document.addEventListener('keydown',esc_);
   d.onclick=e=>{if(e.target===d)fecha();};d.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=fecha);return [d,fecha];}
@@ -385,16 +446,19 @@ const semAc=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase
 const mm=t=>{const [h,m]=String(t).split(':').map(Number);return h*60+(m||0);};
 const hm=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 
-function editar(a,dia,minIni){const novo=!a;
+function editar(a,dia,minIni,pre){const novo=!a;
   const k=novo?dia:iso(ini(a)),i0=novo?minIni:ini(a).getHours()*60+ini(a).getMinutes(),f0=novo?Math.min(i0+60,23*60+59):fim(a).getHours()*60+fim(a).getMinutes();
-  let esc_al=novo||!a.email?null:ALUNOS.find(x=>x.email===a.email)||{email:a.email,nome:a.nome,tipo:''};
+  let esc_al=novo?(pre?ALUNOS.find(x=>x.email===pre)||null:null):!a.email?null:ALUNOS.find(x=>x.email===a.email)||{email:a.email,nome:a.nome,tipo:''};let todos=false;
   const resp0=novo?(VER||EMAIL):a.responsavel;
   const [dl,fecha]=dialogo(`<div class="top"><div><h3>${novo?'Reservar horário':livre(a)?'Horário livre':'Atendimento'}</h3><p>${novo?'Escolha o aluno agora ou deixe o horário livre e atribua depois.':livre(a)?'Escolha o aluno para este horário; ele será avisado.':'Alterar, remarcar ou cancelar. O aluno é avisado de qualquer mudança.'}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
    <form class="bd" autocomplete="off">
-    <div class="f busca"><b style="font-size:14px">Aluno <span class="pend" style="font-weight:400;margin:0">(opcional: sem aluno, o horário fica livre para atribuir depois)</span></b><input type="search" id="bAl" placeholder="Digite para buscar o nome do aluno…" value="${esc_al?esc(esc_al.nome):''}"><div class="lst" id="lAl"></div></div>
+    <div class="f busca"><b style="font-size:14px">Aluno <span class="pend" style="font-weight:400;margin:0">(opcional: sem aluno, o horário fica livre para atribuir depois)</span></b><input type="search" id="bAl" placeholder="Digite para buscar o nome do aluno…" value="${esc_al?esc(esc_al.nome):''}"><div class="lst" id="lAl"></div><label class="chk"><input type="checkbox" id="todosAl"> mostrar também quem já tem atendimento marcado</label></div>
     <div class="row3"><label class="f">Dia<input type="date" name="dia" value="${k}" required></label><label class="f">Começa<input type="time" name="ini" step="300" value="${hm(i0)}" required></label><label class="f">Termina<input type="time" name="fim" step="300" value="${hm(f0)}" required></label></div>
     <label class="f">Link da reunião<input type="url" name="link" value="${novo?'':esc(a.link||'')}" placeholder="https://meet.google.com/abc-defg-hij"></label>
     <div class="f"><b style="font-size:14px">Quem atende</b><div class="resp">${EQUIPE.map(p=>`<label style="--c:${corResp(p.email)}"><input type="radio" name="resp" value="${p.email}"${p.email===resp0?' checked':''}><i></i>${esc(p.nome)}</label>`).join('')}</div></div>
+    ${novo||!a.email?'':`<div class="real"><label class="chk forte"><input type="checkbox" name="real"${a.realizado_em?' checked':''}> Atendimento realizado${a.realizado_em?` <span class="pend" style="font-weight:400;margin:0">(check em ${new Date(a.realizado_em).toLocaleDateString('pt-BR')})</span>`:''}</label>
+      <p class="pend" style="margin:0;font-size:12.5px">Com o check, o aluno volta para a lista de quem pode ser agendado e o atendimento conta na ficha dele.</p>
+      <label class="f">Registro do atendimento <span class="pend" style="font-weight:400;margin:0">(o que foi discutido · só a equipe vê)</span><textarea name="reg" rows="4" placeholder="Pontos conversados, combinados, próximos passos…">${esc(a.registro||'')}</textarea></label></div>`}
     <label class="f">Observação interna <span class="pend" style="font-weight:400;margin:0">(só a equipe vê)</span><textarea name="obs" rows="2" placeholder="ex.: revisar o plano de Química; falar sobre o simulado">${novo?'':esc(a.obs||'')}</textarea></label>
     <div id="chq"></div><p class="msg"></p>
     <div class="btns"><button class="btn pri" type="submit" id="btSalva"></button>${novo||livre(a)?'':a.cancelado?'<button class="btn" type="button" data-x="reat">Reativar</button>':'<button class="btn del" type="button" data-x="canc">Cancelar atendimento</button>'}${novo?'':'<button class="btn del" type="button" data-x="del" title="Apaga sem avisar o aluno">Excluir</button>'}<button class="btn" type="button" data-fecha>Fechar</button></div>
@@ -403,11 +467,12 @@ function editar(a,dia,minIni){const novo=!a;
   dl.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=fecha);
   const f=dl.querySelector('form'),inp=dl.querySelector('#bAl'),lst=dl.querySelector('#lAl'),msg=t=>dl.querySelector('.msg').textContent=t;
   const rotBt=()=>{const bt=dl.querySelector('#btSalva');bt.textContent=esc_al?(novo||livre(a)?'Reservar e avisar o aluno':'Salvar e avisar o aluno'):(novo?'Reservar horário livre':'Salvar horário livre');};
-  const lista=()=>{const q=semAc(inp.value);const L=ALUNOS.filter(x=>!q||(esc_al&&q===semAc(esc_al.nome))||semAc(x.nome).includes(q)||semAc(x.email).includes(q));
-    lst.innerHTML=`<div class="op livre${!esc_al?' on':''}" data-e=""><span>Sem aluno — deixar o horário livre</span><small>atribuir depois</small></div>`+(L.length?L.map(x=>`<div class="op${esc_al&&esc_al.email===x.email?' on':''}" data-e="${esc(x.email)}"><span>${esc(x.nome)}</span><small>${esc(x.tipo)}</small></div>`).join(''):'<p class="pend" style="padding:10px 12px;margin:0">Nenhum aluno com esse nome.</p>');
+  const lista=()=>{const q=semAc(inp.value);const L=ALUNOS.filter(x=>!q||(esc_al&&q===semAc(esc_al.nome))||semAc(x.nome).includes(q)||semAc(x.email).includes(q))
+      .filter(x=>{if(todos||(esc_al&&esc_al.email===x.email)||(!novo&&a.email===x.email))return true;const m=marcado(x.email);return !m||(!novo&&m.id===a.id);});
+    lst.innerHTML=`<div class="op livre${!esc_al?' on':''}" data-e=""><span>Sem aluno — deixar o horário livre</span><small>atribuir depois</small></div>`+(L.length?L.map(x=>`<div class="op${esc_al&&esc_al.email===x.email?' on':''}" data-e="${esc(x.email)}"><span>${esc(x.nome)}</span><small>${(()=>{const m=marcado(x.email);return m&&(novo||m.id!==a.id)?'já marcado '+dmy(ini(m))+' · ':'';})()}${esc(x.tipo)}</small></div>`).join(''):`<p class="pend" style="padding:10px 12px;margin:0">${q?'Nenhum aluno com esse nome':'Todos os alunos já têm atendimento marcado'}${todos?'':' (os que já têm horário ficam ocultos até o check de realizado)'}.</p>`);
     lst.querySelectorAll('.op').forEach(o=>o.onclick=()=>{esc_al=o.dataset.e?ALUNOS.find(x=>x.email===o.dataset.e):null;inp.value=esc_al?esc_al.nome:'';lista();checa();});rotBt();
     const on=lst.querySelector('.op.on');if(on)on.scrollIntoView({block:'nearest'});};
-  inp.oninput=()=>{if(esc_al&&inp.value!==esc_al.nome)esc_al=null;lista();};lista();
+  inp.oninput=()=>{if(esc_al&&inp.value!==esc_al.nome)esc_al=null;lista();};dl.querySelector('#todosAl').onchange=e=>{todos=e.target.checked;lista();};lista();
   const valores=()=>{const di=f.dia.value,a1=mm(f.ini.value),a2=mm(f.fim.value);return {di,s:new Date(di+'T'+f.ini.value+':00'),e:new Date(di+'T'+f.fim.value+':00'),ok:di&&a2>a1,resp:(f.querySelector('[name=resp]:checked')||{}).value};};
   const checa=()=>{const v=valores();const box=dl.querySelector('#chq');if(!v.ok){box.innerHTML='';return;}
     const C=AT.filter(b=>(novo||b.id!==a.id)&&!b.cancelado&&b.responsavel===v.resp&&new Date(b.inicio)<v.e&&new Date(b.fim)>v.s);
@@ -421,6 +486,7 @@ function editar(a,dia,minIni){const novo=!a;
     if(!v.resp){msg('Escolha quem vai atender.');return;}
     if(!novo&&a.email&&!esc_al&&!confirm('Tirar '+a.nome+' deste horário? O horário fica livre e o aluno deixa de ver o atendimento.'))return;
     const row={email:esc_al?esc_al.email:null,inicio:v.s.toISOString(),fim:v.e.toISOString(),link:link||null,responsavel:v.resp,obs:f.obs.value.trim()||null};
+    if(!novo&&f.real){const r_=f.real.checked&&esc_al;row.realizado_em=r_?(a.realizado_em||new Date().toISOString()):null;row.realizado_por=r_?(a.realizado_em?a.realizado_por||EMAIL:EMAIL):null;row.registro=f.reg.value.trim()||null;}
     const bt=f.querySelector('[type=submit]');bt.disabled=true;msg('');
     /* reserva nova COM aluno em cima de um horário livre da mesma pessoa: ocupa o horário livre (não fica duplicado nem continua na mensagem) */
     const sobre=novo&&esc_al?AT.filter(b=>b.id&&livre(b)&&!b.cancelado&&b.responsavel===v.resp&&ini(b)<v.e&&fim(b)>v.s):[];
@@ -428,7 +494,7 @@ function editar(a,dia,minIni){const novo=!a;
     const r=alvoId?await SB.from('atendimentos').update(row).eq('id',alvoId):novo?await SB.from('atendimentos').insert(row):await SB.from('atendimentos').update(row).eq('id',a.id);
     if(!r.error&&sobre.length>1){const dentro=sobre.slice(1).filter(b=>ini(b)>=v.s&&fim(b)<=v.e).map(b=>b.id);if(dentro.length)await SB.from('atendimentos').delete().in('id',dentro);}
     bt.disabled=false;if(r.error){msg('Não foi possível salvar: '+r.error.message);return;}
-    fecha();SEL=v.di;const d=parse(v.di);MES=new Date(d.getFullYear(),d.getMonth(),1);await carregar();desenha();};
+    fecha();if(MODO==='agenda'){SEL=v.di;const d=parse(v.di);MES=new Date(d.getFullYear(),d.getMonth(),1);}await carregar();desenha();};
   const cx=dl.querySelector('[data-x=canc]');if(cx)cx.onclick=async()=>{if(!confirm('Cancelar o atendimento de '+a.nome+'? O aluno recebe um aviso de cancelamento.'))return;
     const r=await SB.from('atendimentos').update({cancelado:true}).eq('id',a.id);if(r.error){msg(r.error.message);return;}fecha();await carregar();desenha();};
   const rx=dl.querySelector('[data-x=reat]');if(rx)rx.onclick=async()=>{const r=await SB.from('atendimentos').update({cancelado:false}).eq('id',a.id);if(r.error){msg(r.error.message);return;}fecha();await carregar();desenha();};
@@ -437,7 +503,7 @@ function editar(a,dia,minIni){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796066381" defer></script>
-<script src="../js/menu.js?v=1796066381" defer></script>
+<script src="../js/presenca.js?v=1796071647" defer></script>
+<script src="../js/menu.js?v=1796071647" defer></script>
 </body>
 </html>
