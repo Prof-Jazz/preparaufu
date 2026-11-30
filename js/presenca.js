@@ -113,6 +113,35 @@
   ativo(avisoErros,3500);setInterval(function(){if(!document.hidden)avisoErros();},60000);
   window.avisoMsgs=avisoMsgs;
   ativo(avisoMsgs,1500);setInterval(function(){if(!document.hidden)avisoMsgs();},20000);
+  /* Atendimentos: aviso ao aluno de mentoria marcada, remarcada ou cancelada pela equipe (fica até ele confirmar) */
+  function avisoAtend(){
+    try{
+      if(typeof SB==='undefined'||!SB||/^\/atendimentos\//.test(location.pathname))return;
+      SB.auth.getSession().then(function(r){
+        if(!r||!r.data||!r.data.session)return;
+        SB.rpc('atend_alertas').then(function(x){var L=(x&&x.data)||[];var box=document.getElementById('atToast');
+          if(!L.length){if(box)box.remove();return;}
+          SB.rpc('minhas_areas').then(function(y){var ar=(y&&y.data)||{};var href=ar.mentoria&&!ar.turma?'/mentoria/#encontros':'/aulas/#agenda';
+            var e=function(z){return String(z||'').replace(/[<>&"]/g,'');};
+            var DS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],h=function(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+            var linhas=L.map(function(a){var d=new Date(a.inicio),f=new Date(a.fim);
+              return '<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.15)"><b style="display:block;font-size:15px;color:'+(a.cancelado?'#FF8A8F':'#DDDD24')+'">'+(a.cancelado?'Mentoria cancelada':'Mentoria agendada para você')+'</b>'+
+                '<span>'+DS[d.getDay()]+', '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+', das '+h(d)+' às '+h(f)+' · com '+e(a.resp_nome)+'</span></div>';}).join('');
+            if(!box){box=document.createElement('div');box.id='atToast';
+              box.style.cssText='position:fixed;left:18px;bottom:18px;z-index:210;max-width:380px;padding:14px 16px;border-radius:16px;background:#16304F;color:#fff;font:500 14px system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.45);border:2px solid #DDDD24';
+              document.body.appendChild(box);}
+            var ids=L.map(function(a){return a.id;});
+            box.innerHTML='<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:#DDDD24;color:#16304F;display:grid;place-items:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16304F" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b style="font-size:16px">'+(L.length>1?L.length+' avisos de mentoria':'Aviso de mentoria')+'</b></div>'+linhas+
+              '<div style="display:flex;gap:8px;margin-top:10px"><a id="atVer" href="'+href+'" style="flex:1;text-align:center;background:#DDDD24;color:#16304F;border-radius:10px;padding:9px 10px;font-weight:700;text-decoration:none">Ver na agenda</a><button id="atOk" style="flex:1;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:9px 10px;font-weight:700;cursor:pointer">Ok, vi</button></div>';
+            var marca=function(){SB.rpc('atend_visto',{p_ids:ids}).then(function(){},function(){});box.remove();};
+            box.querySelector('#atOk').onclick=marca;box.querySelector('#atVer').onclick=function(){marca();};
+          },function(){});
+        },function(){});
+      });
+    }catch(e){}
+  }
+  window.avisoAtend=avisoAtend;
+  ativo(avisoAtend,2800);setInterval(function(){if(!document.hidden)avisoAtend();},120000);
   function modoAlunoMentoria(){
     try{
       if(/^\/mentoria\//.test(location.pathname))return;

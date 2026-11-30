@@ -80,6 +80,7 @@
       I('Equipe','dash','Dashboard dos alunos','/estudos/#alunos','estudos','tabAlunos');
       if(!al)I('Equipe','plano','Plano de Estudos da turma','/assessoria/#plano','assessoria','tabPlano');
       if(r.adm)I('Equipe','cadastro','Cadastro','/assessoria/#cadastro','assessoria','tabCad');
+      I('Equipe','agenda','Atendimentos','/atendimentos/','atendimentos',null,{fora:true});
       I('Equipe','ver','Ver como aluno','/estudos/#ver','estudos','tabEx',{ver:true});
       if(r.adm)I('Equipe','den','Denúncias','/estudos/#denuncias','estudos','tabDen');
       if(r.adm)I('Equipe','ment','Mentoria individual','/mentoria/','mentoria',null,{fora:true});}
