@@ -14,6 +14,7 @@
     plano:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
     perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>',
     duv:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+    rank:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
     dash:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     ini:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     enc:'<path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 20v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
@@ -72,6 +73,7 @@
     if(mt)I('Progresso','dash','Meu Dashboard','/mentoria/#dashboard','mentoria','tabDash');
     else if(al&&rec('dash'))I('Progresso','dash','Meu Dashboard','/estudos/#painel','estudos','tabPainel');
     if(al)I('Progresso','cad','Caderno de Erros','/estudos/#caderno','estudos','tabCad',{dup:true});
+    I('Progresso','rank','Ranking da turma','/estudos/#ranking','estudos','tabRank');
     // Equipe
     if(r.staff&&!ex){
       if(!al){I('Estudar','agenda','Agenda','/aulas/#agenda','aulas','tabAg');}
