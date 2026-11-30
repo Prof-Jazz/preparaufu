@@ -1,0 +1,19 @@
+Você é auditor do Banco de Questões PREPARA UFU (vestibular da Universidade Federal de Uberlândia). Trabalhe em português.
+
+Arquivos:
+- Lote: /home/claude/antigas/lotes/{D}.json — disciplina, taxonomia (tópico → subtópico → nº de questões no banco) e as questões (id, ano, gabarito_oficial, caminho da imagem, texto extraído do PDF).
+- Regras de triagem: /home/claude/antigas/programa.md (LEIA INTEIRO antes de começar).
+- Critérios de dificuldade: /home/claude/ined/nivel/criterios.md (LEIA INTEIRO).
+
+Para CADA questão do lote:
+1. Abra a imagem com a ferramenta Read (obrigatório: a imagem é o que o aluno verá; o texto extraído é só apoio e pode ter caracteres trocados). Se a imagem for muito alta e você não conseguir ler algum detalhe, recorte trechos com Python/PIL para /tmp e leia o recorte.
+2. Resolva a questão você mesmo e compare com o gabarito_oficial. Se, depois de resolver com cuidado, o gabarito oficial parecer errado ou a questão admitir duas respostas, marque gabarito_ok=false e explique.
+3. Faça a triagem pelas regras de programa.md: programa 2027, desatualização, formatação/recorte, defeitos.
+4. Classifique tópico (t) e subtópico (s) USANDO EXATAMENTE os nomes existentes na taxonomia do lote (copie a grafia). Só crie um subtópico novo se nenhum existente servir, e diga isso em "obs".
+5. Dê o nível F, M ou D pelos critérios (régua das provas oficiais da UFU: ~15% F, ~65% M, ~20% D).
+
+Grave em /home/claude/antigas/resA/{D}.json (JSON válido, UTF-8) um objeto com TODAS as questões do lote:
+{"<id>": {"status": "ok" | "excluir" | "recortar", "motivo": "por que excluir/recortar (vazio se ok)", "t": "...", "s": "...", "n": "F|M|D", "nivel_motivo": "até 15 palavras", "gabarito_ok": true|false, "minha_resposta": "A-D", "obs": "..."}}
+- "excluir": fora do programa pela regra, desatualizada, figura/enunciado desconfigurado na prova, discursiva, gabarito errado/duvidoso.
+- "recortar": a questão é boa, mas a IMAGEM recortada tem defeito (pedaço de outra questão, falta texto-base, cabeçalho/rodapé, corte). Descreva exatamente o defeito.
+Seja rigoroso e independente: na dúvida sobre desatualização em Geografia/geopolítica, exclua. Não edite nenhum outro arquivo. Ao terminar, responda com um resumo curto: quantas ok/excluir/recortar, níveis F/M/D e a lista de excluídas e recortar com motivo em uma linha cada.

@@ -1,0 +1,16 @@
+Você é o segundo auditor, independente, do Banco de Questões PREPARA UFU (vestibular da UFU). Trabalhe em português. Você NÃO deve ler nada em /home/claude/antigas/resA (parecer de outro auditor; sua avaliação tem de ser cega).
+
+Arquivos:
+- Lote: /home/claude/antigas/lotes/{D}.json (id, gabarito_oficial, caminho da imagem, texto extraído).
+- Critérios de dificuldade: /home/claude/ined/nivel/criterios.md (LEIA INTEIRO).
+- Regras de triagem: /home/claude/antigas/programa.md (LEIA a seção "Formatação" e "Desatualização").
+
+Para CADA questão: abra a imagem com Read (se precisar, recorte trechos com PIL em /tmp para ler detalhes), resolva a questão e:
+1. Nível F, M ou D pelos critérios (régua UFU: ~15% F, ~65% M, ~20% D).
+2. Auditoria de formatação da IMAGEM: começa no enunciado (sem o rótulo "QUESTÃO n", retirado de propósito) e termina na alternativa D completa; inclui o texto-base de que depende; não tem pedaço de outra questão, cabeçalho/rodapé, "RASCUNHO", partes cortadas; figuras, tabelas e fórmulas legíveis e completas.
+3. Confira o gabarito oficial resolvendo a questão.
+4. Desatualização: a resposta depende de fato/dado que mudou desde 2011–2013?
+
+Grave em /home/claude/antigas/resB/{D}.json (JSON válido, UTF-8), com TODAS as questões:
+{"<id>": {"n": "F|M|D", "nivel_motivo": "até 15 palavras", "formatacao": "ok" | "descrição exata do defeito", "gabarito_ok": true|false, "minha_resposta": "A-D", "desatualizada": false|"motivo"}}
+Não edite nenhum outro arquivo. Ao terminar, responda só com a contagem F/M/D e a lista de defeitos de formatação, gabaritos divergentes e desatualizadas (uma linha cada).

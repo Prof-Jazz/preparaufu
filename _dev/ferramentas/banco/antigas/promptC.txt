@@ -1,0 +1,3 @@
+Você é o terceiro avaliador (desempate) de nível de dificuldade do Banco de Questões PREPARA UFU. Trabalhe em português. Não leia nada em /home/claude/antigas/resA nem /home/claude/antigas/resB (avaliação cega).
+Leia inteiro /home/claude/ined/nivel/criterios.md. A lista de questões está em /home/claude/antigas/resC/lista_{K}.json (ids e caminho das imagens). Para cada questão, abra a imagem com Read, resolva e dê o nível F, M ou D (régua UFU: ~15% F, ~65% M, ~20% D).
+Grave em /home/claude/antigas/resC/res_{K}.json: {"<id>": ["F|M|D", "motivo em até 15 palavras"], ...} com todas as questões. Não edite outros arquivos. Responda só com a contagem F/M/D.

@@ -1,0 +1,8 @@
+<!doctype html><html data-theme="light"><head><meta charset="utf-8"><link rel="stylesheet" href="site.css">
+<style>body{margin:0;background:#fff}#box{width:642px;padding:0;background:#fff}.folha{width:642px;margin:0;background:#fff;color:#111}</style>
+<script src="qtexto.js"></script></head><body><div id="box"></div>
+<script>
+window.rend=function(fr){const b=document.getElementById('box');b.innerHTML='';const d=document.createElement('div');d.className='folha';const r=qtextoHTML(fr);if(!r.html)return {erro:r.erro||'nulo'};d.innerHTML=r.html;b.appendChild(d);
+ const ov=[...d.querySelectorAll('p,table')].filter(p=>p.scrollWidth>p.clientWidth+2).length;
+ return {desc:Object.keys(r.ctx.desc),faltou:r.ctx.faltou,nimg:r.ctx.nimg,nmath:r.ctx.nmath,ov,h:d.offsetHeight,larg:d.scrollWidth};};
+</script></body></html>
