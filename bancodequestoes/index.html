@@ -293,7 +293,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1796050340';var K='bqufu-recarga-';
+<script>(function(){var V='1796050603';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -304,7 +304,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796050340"></script>
+<script src="../js/qtexto.js?v=1796050603"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -605,26 +605,39 @@ function traco(x,t,W,H){if(!t.p||!t.p.length)return;x.save();x.lineCap='round';x
   x.beginPath();t.p.forEach(([px,py],i)=>{const X=px*W,Y=py*H;i?x.lineTo(X,Y):x.moveTo(X,Y);});if(t.p.length===1)x.lineTo(t.p[0][0]*W+.1,t.p[0][1]*H);x.stroke();x.restore();}
 function ligaCanvas(c,o){const cv=c.querySelector('canvas.anot');if(!cv||cv._ok)return;cv._ok=1;
   const pt=e=>{const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*10000)/10000,Math.round((e.clientY-r.top)/r.height*10000)/10000];};
-  const apaga=e=>{const [px,py]=pt(e),a=anotDe(o.i),r=cv.getBoundingClientRect(),tol=14/r.width;const n=a.tracos.length;
-    const v=visao(c);a.tracos=a.tracos.filter(t=>!daVisao(t,v)||!t.p.some(([x,y])=>Math.hypot(x-px,(y-py)*r.height/r.width)<tol));if(a.tracos.length!==n){desenhaAnot(c);salvaAnot(o.i);}};
-  cv.onpointerdown=e=>{if(FER.q!==o.i||!FER.f)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
-    if(FER.f==='b'){c._apag=1;apaga(e);return;}c._vivo={t:FER.f,c:FER.cor[FER.f],v:visao(c),p:[pt(e)]};desenhaAnot(c);};
-  cv.onpointermove=e=>{if(c._apag){apaga(e);return;}if(!c._vivo)return;e.preventDefault();
+  /* borracha: distância até cada SEGMENTO do traço (não só aos pontos), somada à metade da espessura do traço (marca-texto é grosso) */
+  const dSeg=(px,py,x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy;let t=L?((px-x1)*dx+(py-y1)*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-x1-t*dx,py-y1-t*dy);};
+  const apaga=e=>{const [px,py]=pt(e),a=anotDe(o.i),r=cv.getBoundingClientRect(),k=r.height/r.width,tol=16/r.width;const n=a.tracos.length;
+    const toca=t=>{const lw=(t.t==='m'?Math.max(10,r.width*.024):Math.max(2,r.width*.0035))/2/r.width,lim=tol+lw,P=t.p.map(([x,y])=>[x,y*k]),Y=py*k;
+      if(P.length===1)return Math.hypot(P[0][0]-px,P[0][1]-Y)<lim;for(let i=1;i<P.length;i++)if(dSeg(px,Y,P[i-1][0],P[i-1][1],P[i][0],P[i][1])<lim)return true;return false;};
+    const v=visao(c);a.tracos=a.tracos.filter(t=>!daVisao(t,v)||!toca(t));if(a.tracos.length!==n){desenhaAnot(c);salvaAnot(o.i);}};
+  /* dois dedos (zoom/pinça) ou mão apoiada nunca viram traço: com 2+ toques o traço em andamento é descartado;
+     depois que a caneta (Apple Pencil/S Pen) foi usada, o dedo não desenha mais */
+  const toques=new Set();
+  const aborta=()=>{c._vivo=null;c._apag=0;c._tc=0;c._multi=1;desenhaAnot(c);};
+  cv.onpointerdown=e=>{if(FER.q!==o.i||!FER.f)return;e.preventDefault();
+    if(e.pointerType==='pen')FER.pen=1;
+    if(e.pointerType==='touch'){toques.add(e.pointerId);if(toques.size>1||FER.pen){if(c._vivo&&c._vivo.toque)aborta();else c._multi=1;return;}}
+    if(c._multi&&e.pointerType==='touch')return;
+    cv.setPointerCapture(e.pointerId);
+    if(FER.f==='b'){c._apag=1;apaga(e);return;}c._vivo={t:FER.f,c:FER.cor[FER.f],v:visao(c),p:[pt(e)]};if(e.pointerType==='touch')Object.defineProperty(c._vivo,'toque',{value:1});desenhaAnot(c);};
+  cv.onpointermove=e=>{if(e.pointerType==='touch'&&(toques.size>1||c._multi))return;if(c._apag){apaga(e);return;}if(!c._vivo)return;e.preventDefault();
     const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];let mud=false;
     for(const ev of (evs.length?evs:[e])){const p=pt(ev),u=c._vivo.p[c._vivo.p.length-1];
       if(c._vivo.t==='m'&&c._vivo.p.length>1&&Math.abs(p[1]-c._vivo.p[0][1])<0.012)p[1]=c._vivo.p[0][1];
       if(Math.abs(p[0]-u[0])+Math.abs(p[1]-u[1])>0.002){c._vivo.p.push(p);mud=true;}}
     if(mud)desenhaAnot(c);};
   /* iPad/Android: impede que o arraste com a caneta ou o dedo vire rolagem ou seleção de texto enquanto a ferramenta está ativa */
-  cv.addEventListener('touchstart',e=>{if(FER.q===o.i&&FER.f)e.preventDefault();},{passive:false});
+  cv.addEventListener('touchstart',e=>{if(FER.q===o.i&&FER.f)e.preventDefault();if(e.touches.length>1&&(c._vivo||c._apag))aborta();},{passive:false});
   cv.addEventListener('touchmove',e=>{if(FER.q===o.i&&FER.f)e.preventDefault();},{passive:false});
-  const fecha=()=>{if(c._apag){c._apag=0;return;}if(!c._vivo)return;anotDe(o.i).tracos.push(c._vivo);c._vivo=null;c._tc=0;desenhaAnot(c);salvaAnot(o.i);};
+  const solta=e=>{if(e&&e.pointerType==='touch'){toques.delete(e.pointerId);if(!toques.size)c._multi=0;}};
+  const fecha=e=>{solta(e);if(c._apag){c._apag=0;return;}if(!c._vivo)return;anotDe(o.i).tracos.push(c._vivo);c._vivo=null;c._tc=0;desenhaAnot(c);salvaAnot(o.i);};
   cv.onpointerup=fecha;
-  cv.onpointercancel=()=>{if(c._vivo||c._apag){c._tc=1;return;}};   /* cancelado pelo navegador: o traço segue pelos eventos de toque */
+  cv.onpointercancel=e=>{const m=c._multi||toques.size>1;solta(e);if(m){aborta();return;}if(c._vivo||c._apag){c._tc=1;return;}};   /* cancelado pelo navegador: o traço segue pelos eventos de toque */
   const tp=t=>pt({clientX:t.clientX,clientY:t.clientY});
-  cv.addEventListener('touchmove',e=>{if(!c._tc)return;e.preventDefault();const t=e.touches[0];if(!t)return;
+  cv.addEventListener('touchmove',e=>{if(!c._tc)return;e.preventDefault();if(e.touches.length>1){aborta();return;}const t=e.touches[0];if(!t)return;
     if(c._apag){apaga({clientX:t.clientX,clientY:t.clientY});return;}const p=tp(t),u=c._vivo.p[c._vivo.p.length-1];if(Math.abs(p[0]-u[0])+Math.abs(p[1]-u[1])>0.002){c._vivo.p.push(p);desenhaAnot(c);}},{passive:false});
-  cv.addEventListener('touchend',()=>{if(c._tc)fecha();},{passive:true});cv.addEventListener('touchcancel',()=>{if(c._tc)fecha();},{passive:true});}
+  cv.addEventListener('touchend',e=>{if(!e.touches.length){toques.clear();c._multi=0;}if(c._tc)fecha();},{passive:true});cv.addEventListener('touchcancel',()=>{if(c._tc)fecha();},{passive:true});}
 function cursorFer(f,cor){let svg,hx,hy;const k=encodeURIComponent(cor||'#111827');
   if(f==='c'){svg=`<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M20.5 2.5l5 5L9 24l-6.5 1.5L4 19z' fill='white' stroke='%23111827' stroke-width='1.6' stroke-linejoin='round'/><path d='M4 19l5 5' stroke='%23111827' stroke-width='1.6'/><path d='M2.5 25.5L4 19l5 5z' fill='${k}' stroke='%23111827' stroke-width='1.2' stroke-linejoin='round'/><path d='M17 6l5 5' stroke='%23111827' stroke-width='1.4'/></svg>`;hx=2;hy=26;}
   else if(f==='m'){svg=`<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'><path d='M19 3l8 8-11 11-8-8z' fill='white' stroke='%23111827' stroke-width='1.6' stroke-linejoin='round'/><path d='M8 14l8 8-3 3H7l-2-2v-6z' fill='${k}' stroke='%23111827' stroke-width='1.4' stroke-linejoin='round'/><path d='M3 27h7' stroke='${k}' stroke-width='3.5' stroke-linecap='round'/></svg>`;hx=4;hy=27;}
@@ -902,7 +915,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796050340" defer></script>
-<script src="../js/menu.js?v=1796050340" defer></script>
+<script src="../js/presenca.js?v=1796050603" defer></script>
+<script src="../js/menu.js?v=1796050603" defer></script>
 </body>
 </html>
