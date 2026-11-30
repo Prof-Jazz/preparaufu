@@ -260,7 +260,7 @@ textarea{min-height:70px;resize:vertical}
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796051213';var K='bqufu-recarga-';
+<script>(function(){var V='1796059277';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.dlg');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -326,7 +326,7 @@ function desenha(){const y=MES.getFullYear(),m=MES.getMonth(),agora=new Date(),h
   const nLiv=ativos.filter(a=>livre(a)&&fim(a)>agora).length;
   const c0=new Date(y,m,1-new Date(y,m,1).getDay());const dias=[];for(let i=0;i<42;i++){const d=new Date(c0.getFullYear(),c0.getMonth(),c0.getDate()+i);if(i>=35&&d.getMonth()!==m)break;dias.push(d);}
   $('app').innerHTML=`<div class="at-top"><div class="kpi"><b>${nHoje}</b><span>atendimento${nHoje===1?'':'s'} hoje</span></div><div class="kpi"><b>${nSem}</b><span>nesta semana</span></div><div class="kpi"><b>${nLiv}</b><span>horário${nLiv===1?'':'s'} livre${nLiv===1?'':'s'} sem aluno</span></div><div class="kpi"><b>${pend}</b><span>aviso${pend===1?'':'s'} ainda não visto${pend===1?'':'s'} pelo aluno</span></div></div>
-  <div class="verq"><span>Ver a agenda de</span><div class="vgrid" style="--n:${EQUIPE.length+1}">${[{email:'',nome:'Todos'}].concat(EQUIPE).map(p=>`<button type="button" class="vb${VER===p.email?' on':''}" data-ver="${esc(p.email)}" style="--c:${p.email?corResp(p.email):'#5B6475'}">${esc(p.nome)}</button>`).join('')}</div></div>
+  <div class="verq"><button type="button" class="btn pri" id="msgLivres" style="order:2;margin-left:auto">Mensagem com horários livres</button><span>Ver a agenda de</span><div class="vgrid" style="--n:${EQUIPE.length+1}">${[{email:'',nome:'Todos'}].concat(EQUIPE).map(p=>`<button type="button" class="vb${VER===p.email?' on':''}" data-ver="${esc(p.email)}" style="--c:${p.email?corResp(p.email):'#5B6475'}">${esc(p.nome)}</button>`).join('')}</div></div>
   <div class="at-grid"><div style="display:flex;flex-direction:column;gap:16px">
    <div class="card"><div class="calh"><h2>${MESES[m]} <small>${y}</small></h2><div class="nav"><button class="hoje" id="mHoje">Hoje</button><button id="mAnt" aria-label="Mês anterior">‹</button><button id="mProx" aria-label="Próximo mês">›</button></div></div>
     <div class="cal">${['dom','seg','ter','qua','qui','sex','sáb'].map(d=>`<div class="dw">${d}</div>`).join('')}
@@ -334,6 +334,7 @@ function desenha(){const y=MES.getFullYear(),m=MES.getMonth(),agora=new Date(),h
     <div class="leg">${EQUIPE.map(p=>`<span><i style="background:${corResp(p.email)}"></i>${esc(p.nome)}</span>`).join('')}<span><i style="background:transparent;border:2px solid #888;box-sizing:border-box"></i>horário livre (sem aluno)</span><span><i style="background:repeating-linear-gradient(135deg,#888 0 3px,#bbb 3px 6px)"></i>encontro cadastrado na área da mentoria</span></div></div>
    <div class="card proxl"><h2 class="t" style="font:800 19px var(--display);margin:0 0 6px">Próximos atendimentos</h2>${prox.length?prox.map(a=>{const d=ini(a);return `<div class="li" data-go="${iso(d)}" data-id="${a.id||''}"><div class="dd" style="--c:${corResp(a.responsavel)}"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b>${esc(nomeA(a))}</b><span>${hTxt(d)} às ${hTxt(fim(a))} · ${esc(a.resp_nome)}${linkOk(a.link)?' · com link':' · sem link'}</span></div>${livre(a)?'<span class="tag lv">atribuir aluno</span>':a.origem==='encontro'?'<span class="tag vis">mentoria</span>':a.visto_em?'<span class="tag vis">aluno viu</span>':'<span class="tag nao">aviso enviado</span>'}</div>`;}).join(''):'<p class="pend">Nenhum atendimento marcado daqui para frente. Clique num dia do calendário e num horário para reservar.</p>'}</div>
   </div><div class="card dia" id="painelDia"></div></div>`;
+  $('msgLivres').onclick=msgLivres;
   $('app').querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{VER=b.dataset.ver;desenha();});
   $('mAnt').onclick=async()=>{MES=new Date(y,m-1,1);await carregar();desenha();};
   $('mProx').onclick=async()=>{MES=new Date(y,m+1,1);await carregar();desenha();};
@@ -356,6 +357,22 @@ function painelDia(){const k=SEL,d=parse(k),L=doDia(k),el=$('painelDia'),agora=n
   el.querySelector('#novoAt').onclick=()=>editar(null,k,9*60);
   el.querySelectorAll('.hr').forEach(h=>h.onclick=ev=>{const r=h.getBoundingClientRect();const meia=ev.clientY-r.top>r.height/2?30:0;editar(null,k,+h.dataset.h*60+meia);});
   el.querySelectorAll('.at').forEach(b=>b.onclick=ev=>{ev.stopPropagation();if(b.dataset.enc){alert('Este encontro foi cadastrado na área da Mentoria individual. Para alterá-lo, abra a Mentoria individual > mentorado > Encontros.');return;}const a=AT.find(x=>x.id===b.dataset.id);if(a)editar(a);});}
+
+/* Mensagem pronta (WhatsApp) com os horários livres sem aluno, daqui para frente, respeitando o filtro "Ver a agenda de" */
+const DSEMF=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+function textoLivres(){const agora=new Date();const L=AT.filter(a=>livre(a)&&!a.cancelado&&vis(a)&&ini(a)>agora).sort((x,y)=>ini(x)-ini(y));
+  const dias=new Map();L.forEach(a=>{const k=iso(ini(a));if(!dias.has(k))dias.set(k,[]);dias.get(k).push(a);});
+  const dd=n=>String(n).padStart(2,'0');
+  const linhas=[...dias.entries()].map(([k,A])=>{const d=parse(k);return `*${DSEMF[d.getDay()]} (${dd(d.getDate())}/${dd(d.getMonth()+1)})*: ${A.map(a=>hTxt(ini(a))+' às '+hTxt(fim(a))).join('; ')}`;});
+  return {n:L.length,txt:`Olá!\n\nEstou entrando em contato para agendarmos nossa assessoria individual. Os horários disponíveis são estes:\n\n${linhas.join('\n')}\n\nQual se adequa melhor para você?\n\nAtt.,\nAssessoria Prepara UFU`};}
+function msgLivres(){const {n,txt}=textoLivres();const quem=VER?' de '+esc(nomeResp(VER)):'';
+  const [dl,fecha]=dialogo(`<div class="top"><div><h3>Mensagem com horários livres${quem}</h3><p>${n?n+' horário'+(n>1?'s':'')+' livre'+(n>1?'s':'')+' sem aluno daqui para frente. Revise, copie e envie ao aluno.':'Não há horários livres sem aluno daqui para frente'+quem+'. Reserve os horários (sem aluno) e volte aqui.'}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
+   <div class="corpo" style="padding:16px 20px;display:flex;flex-direction:column;gap:10px">${n?`<textarea id="txLiv" rows="14" style="width:100%;box-sizing:border-box;font:14px/1.5 var(--body,inherit);padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--soft,transparent);color:inherit;resize:vertical">${esc(txt)}</textarea>
+   <p class="pend" style="margin:0;font-size:12.5px">Os asteriscos deixam o dia em negrito no WhatsApp. Para mandar só os horários de uma pessoa, feche e escolha em "Ver a agenda de". Dá para editar o texto antes de copiar.</p>`:''}
+   <div style="display:flex;gap:8px;flex-wrap:wrap">${n?'<button type="button" class="btn pri" id="cpLiv">Copiar mensagem</button><a class="btn" id="waLiv" target="_blank" rel="noopener">Abrir no WhatsApp</a>':''}<button type="button" class="btn" data-fecha>Fechar</button></div><span id="okLiv" class="pend" style="font-size:13px"></span></div>`);
+  if(!n)return;const ta=dl.querySelector('#txLiv'),wa=dl.querySelector('#waLiv');const atualiza=()=>wa.href='https://wa.me/?text='+encodeURIComponent(ta.value);ta.oninput=atualiza;atualiza();
+  dl.querySelector('#cpLiv').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true;}catch(e){ta.select();try{ok=document.execCommand('copy');}catch(e2){}}
+    dl.querySelector('#okLiv').textContent=ok?'Mensagem copiada. É só colar na conversa do aluno.':'Não foi possível copiar automaticamente: selecione o texto e copie.';};}
 
 function dialogo(html){const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div class="box">${html}</div>`;document.body.appendChild(d);
   const fecha=()=>{d.remove();document.removeEventListener('keydown',esc_);};const esc_=e=>{if(e.key==='Escape')fecha();};document.addEventListener('keydown',esc_);
@@ -412,7 +429,7 @@ function editar(a,dia,minIni){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796051213" defer></script>
-<script src="../js/menu.js?v=1796051213" defer></script>
+<script src="../js/presenca.js?v=1796059277" defer></script>
+<script src="../js/menu.js?v=1796059277" defer></script>
 </body>
 </html>
