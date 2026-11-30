@@ -293,7 +293,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1796013726';var K='bqufu-recarga-';
+<script>(function(){var V='1796015866';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -304,7 +304,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796013726"></script>
+<script src="../js/qtexto.js?v=1796015866"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -410,7 +410,7 @@ const PAL=['#3A8CCB','#DDDD24','#EB6834','#1BAF7A','#7B61FF','#E0559B','#1F5F8F'
 const palText=c=>['#DDDD24','#C9A227','#2BB3C0','#8A93A6'].includes(c)?'#141A2E':'#FFFFFF';
 const lighten=(c,f=.45)=>{const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return `rgb(${[r,g,b].map(v=>Math.round(v+(255-v)*f)).join(',')})`;};
 let lastAnalysis=null;
-function analysis(L){L=L.filter(o=>o.bc!=='I'); /* incidência = só provas oficiais da UFU */
+function analysis(L){L=L.filter(o=>o.bc!=='I'&&o.a>=2015); /* incidência = só provas oficiais da UFU de 2015 em diante (das provas antigas só entraram as questões que passaram na triagem) */
   const tot=L.length,cnt=k=>{const c={};L.forEach(o=>c[o[k]]=(c[o[k]]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]);};
   const d=$('fDisc').value,t=$('fTop').value,anos=[...document.querySelectorAll('#fAno input:checked')].map(i=>i.value).sort();
   const ctx={tot,d,t,anos:anos.length?anos.join(', '):'2015 a 2026',niveis:[...document.querySelectorAll('#fNivel input:checked')].map(i=>LV[i.value]).join(', ')};
@@ -580,7 +580,7 @@ function justificaLinhas(L){const txt=p=>{let t='';p.childNodes.forEach(n=>{if(!
   const base=Math.min(...R.filter(x=>x.l>=0).map(x=>x.l));
   R.forEach((x,i)=>{const nx=R[i+1];if(!nx||nx.p!==x.p.nextElementSibling)return;if(x.l<0||nx.l<0||nx.l>base)return;if(x.r<.7||x.r>1.02)return;x.p.style.textAlignLast='justify';});}
 async function montaTexto(c){const o=B.find(x=>x.i===c.dataset.i),box=c.querySelector('.img'),f=box.querySelector('.folha');if(!o||!f)return;
-  let r=null;try{const fr=(await docxQ(o.b))[o.i];if(fr)r=qtextoHTML(fr);}catch(e){}
+  let r=null;if(o.b)try{const fr=(await docxQ(o.b))[o.i];if(fr)r=qtextoHTML(fr);}catch(e){}
   if(!c.isConnected)return;if(!r||!r.html){verOriginal(c,o,true,true);return;}
   f.innerHTML=r.html;ajustaFolha(c);f.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>desenhaAnot(c),{once:true});});desenhaAnot(c);}
 /* inéditas: resolução comentada (campo r do pacote docx), abaixo da questão */
@@ -803,7 +803,7 @@ async function makeDocx(){
   const tpl=Uint8Array.from(atob((await sbJSON('modelo.json')).docx),c=>c.charCodeAt(0));
   const qs=[];
   for(let n=0;n<cart.length;n++){$('pdfMsg').textContent=`Montando questão ${n+1} de ${cart.length}…`;
-    const o=B.find(x=>x.i===cart[n]);let frag=null;try{frag=(await docxBundle(o.b))[o.i];}catch(e){}
+    const o=B.find(x=>x.i===cart[n]);let frag=null;if(o.b)try{frag=(await docxBundle(o.b))[o.i];}catch(e){}
     let fallback=null;if(!frag){const im=await loadImg(await imgURL(o));const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
       const w=Math.min(im.naturalWidth*72/100,481.9);fallback=[c.toDataURL('image/jpeg',.9),Math.round(w*12700),Math.round(w*im.naturalHeight/im.naturalWidth*12700)];}
     qs.push({frag,fallback,label:'('+label(o).replace(/ · Q\d+$/,'')+')',gab:o.g});}
@@ -814,8 +814,9 @@ $('docBtn').onclick=()=>savePdf(makeDocx,'',$('docBtn'));
 (async()=>{try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){dl=null;}
   renderCart();})();
 
-function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.json').catch(()=>[]),carregaResp().then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d,di])=>{
-  B=d.map(o=>({...o,bc:'U'})).concat(di||[]).map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d+(o.bc==='I'?' inedita':''))}));
+function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.json').catch(()=>[]),sbJSON('antigas.json').catch(()=>[]),carregaResp().then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d,di,da])=>{
+  /* antigas.json: questões oficiais de provas anteriores a 2015 (2011-2, 2012-2, 2013-2), só como imagem da prova (sem pacote de texto) */
+  B=d.concat(da||[]).map(o=>({...o,bc:'U'})).concat(di||[]).map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d+(o.bc==='I'?' inedita':''))}));
   B.sort((a,b)=>b.a-a.a||a.p.localeCompare(b.p)||a.q-b.q||a.d.localeCompare(b.d));
   opts($('fDisc'),uniq(B.map(o=>o.d)),'Todas');
   const ys=uniq(B.filter(o=>o.a).map(o=>o.a)).reverse();$('fAno').innerHTML=ys.map(y=>`<label><input type="checkbox" value="${y}"> ${y}</label>`).join('');$('fAno').addEventListener('change',()=>render());
@@ -879,7 +880,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796013726" defer></script>
-<script src="../js/menu.js?v=1796013726" defer></script>
+<script src="../js/presenca.js?v=1796015866" defer></script>
+<script src="../js/menu.js?v=1796015866" defer></script>
 </body>
 </html>
