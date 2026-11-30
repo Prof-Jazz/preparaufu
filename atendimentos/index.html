@@ -249,6 +249,7 @@ textarea{min-height:70px;resize:vertical}
 @media (max-width:560px){.dlg .row3{grid-template-columns:1fr}}
 .avisochoque{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.5);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13.5px}
 .negado{max-width:520px;margin:40px auto;text-align:center}
+.verq{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.verq>span{font-weight:700;font-size:13px;color:var(--mut,#8a93a6)}.vgrid{display:grid;grid-template-columns:repeat(var(--n),minmax(110px,1fr));gap:8px;flex:1;max-width:560px}.vb{border:1.5px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:8px 10px;font:700 13px var(--body,inherit);cursor:pointer;text-align:center}.vb.on{background:var(--c);border-color:var(--c);color:#fff}@media(max-width:560px){.vgrid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -259,7 +260,7 @@ textarea{min-height:70px;resize:vertical}
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796050603';var K='bqufu-recarga-';
+<script>(function(){var V='1796051213';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.dlg');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -286,7 +287,8 @@ const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).pa
 const hTxt=d=>hhmm(d).replace(':00','h').replace(/^(\d\d):(\d\d)$/,'$1h$2').replace(/^0/,'');
 const linkOk=u=>/^https:\/\//i.test(u||'');
 const HPX=52,H0=6,H1=23;
-let EMAIL='',EQUIPE=[],ALUNOS=[],AT=[],MES=null,SEL=null;
+let EMAIL='',EQUIPE=[],ALUNOS=[],AT=[],MES=null,SEL=null,VER='';
+const vis=a=>!VER||a.responsavel===VER;
 const CORES=['#3A8CCB','#1BAF7A','#EB6834','#7B4FC9','#C2255C','#0B7285'];
 const corResp=e=>{const i=EQUIPE.findIndex(x=>x.email===e);return CORES[i<0?0:i%CORES.length];};
 const nomeResp=e=>(EQUIPE.find(x=>x.email===e)||{}).nome||'Equipe';
@@ -312,11 +314,11 @@ async function carregar(){const y=MES.getFullYear(),m=MES.getMonth();
   if(error){$('app').innerHTML=`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;throw error;}
   AT=(data||[]).sort((a,b)=>a.inicio.localeCompare(b.inicio));}
 
-function doDia(k){return AT.filter(a=>iso(ini(a))===k);}
+function doDia(k){return AT.filter(a=>iso(ini(a))===k&&vis(a));}
 function choques(a){if(a.cancelado)return [];return AT.filter(b=>b!==a&&!b.cancelado&&b.responsavel===a.responsavel&&ini(b)<fim(a)&&fim(b)>ini(a));}
 
 function desenha(){const y=MES.getFullYear(),m=MES.getMonth(),agora=new Date(),hk=iso(agora);
-  const ativos=AT.filter(a=>!a.cancelado);
+  const ativos=AT.filter(a=>!a.cancelado&&vis(a));
   const sem0=new Date(agora.getFullYear(),agora.getMonth(),agora.getDate()-agora.getDay()),sem1=new Date(sem0.getTime()+7*864e5);
   const nHoje=ativos.filter(a=>iso(ini(a))===hk).length,nSem=ativos.filter(a=>ini(a)>=sem0&&ini(a)<sem1).length;
   const prox=ativos.filter(a=>fim(a)>agora).slice(0,8);
@@ -324,6 +326,7 @@ function desenha(){const y=MES.getFullYear(),m=MES.getMonth(),agora=new Date(),h
   const nLiv=ativos.filter(a=>livre(a)&&fim(a)>agora).length;
   const c0=new Date(y,m,1-new Date(y,m,1).getDay());const dias=[];for(let i=0;i<42;i++){const d=new Date(c0.getFullYear(),c0.getMonth(),c0.getDate()+i);if(i>=35&&d.getMonth()!==m)break;dias.push(d);}
   $('app').innerHTML=`<div class="at-top"><div class="kpi"><b>${nHoje}</b><span>atendimento${nHoje===1?'':'s'} hoje</span></div><div class="kpi"><b>${nSem}</b><span>nesta semana</span></div><div class="kpi"><b>${nLiv}</b><span>horário${nLiv===1?'':'s'} livre${nLiv===1?'':'s'} sem aluno</span></div><div class="kpi"><b>${pend}</b><span>aviso${pend===1?'':'s'} ainda não visto${pend===1?'':'s'} pelo aluno</span></div></div>
+  <div class="verq"><span>Ver a agenda de</span><div class="vgrid" style="--n:${EQUIPE.length+1}">${[{email:'',nome:'Todos'}].concat(EQUIPE).map(p=>`<button type="button" class="vb${VER===p.email?' on':''}" data-ver="${esc(p.email)}" style="--c:${p.email?corResp(p.email):'#5B6475'}">${esc(p.nome)}</button>`).join('')}</div></div>
   <div class="at-grid"><div style="display:flex;flex-direction:column;gap:16px">
    <div class="card"><div class="calh"><h2>${MESES[m]} <small>${y}</small></h2><div class="nav"><button class="hoje" id="mHoje">Hoje</button><button id="mAnt" aria-label="Mês anterior">‹</button><button id="mProx" aria-label="Próximo mês">›</button></div></div>
     <div class="cal">${['dom','seg','ter','qua','qui','sex','sáb'].map(d=>`<div class="dw">${d}</div>`).join('')}
@@ -331,6 +334,7 @@ function desenha(){const y=MES.getFullYear(),m=MES.getMonth(),agora=new Date(),h
     <div class="leg">${EQUIPE.map(p=>`<span><i style="background:${corResp(p.email)}"></i>${esc(p.nome)}</span>`).join('')}<span><i style="background:transparent;border:2px solid #888;box-sizing:border-box"></i>horário livre (sem aluno)</span><span><i style="background:repeating-linear-gradient(135deg,#888 0 3px,#bbb 3px 6px)"></i>encontro cadastrado na área da mentoria</span></div></div>
    <div class="card proxl"><h2 class="t" style="font:800 19px var(--display);margin:0 0 6px">Próximos atendimentos</h2>${prox.length?prox.map(a=>{const d=ini(a);return `<div class="li" data-go="${iso(d)}" data-id="${a.id||''}"><div class="dd" style="--c:${corResp(a.responsavel)}"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b>${esc(nomeA(a))}</b><span>${hTxt(d)} às ${hTxt(fim(a))} · ${esc(a.resp_nome)}${linkOk(a.link)?' · com link':' · sem link'}</span></div>${livre(a)?'<span class="tag lv">atribuir aluno</span>':a.origem==='encontro'?'<span class="tag vis">mentoria</span>':a.visto_em?'<span class="tag vis">aluno viu</span>':'<span class="tag nao">aviso enviado</span>'}</div>`;}).join(''):'<p class="pend">Nenhum atendimento marcado daqui para frente. Clique num dia do calendário e num horário para reservar.</p>'}</div>
   </div><div class="card dia" id="painelDia"></div></div>`;
+  $('app').querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{VER=b.dataset.ver;desenha();});
   $('mAnt').onclick=async()=>{MES=new Date(y,m-1,1);await carregar();desenha();};
   $('mProx').onclick=async()=>{MES=new Date(y,m+1,1);await carregar();desenha();};
   $('mHoje').onclick=async()=>{const d=new Date();MES=new Date(d.getFullYear(),d.getMonth(),1);SEL=iso(d);await carregar();desenha();};
@@ -363,7 +367,7 @@ const hm=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2
 function editar(a,dia,minIni){const novo=!a;
   const k=novo?dia:iso(ini(a)),i0=novo?minIni:ini(a).getHours()*60+ini(a).getMinutes(),f0=novo?Math.min(i0+60,23*60+59):fim(a).getHours()*60+fim(a).getMinutes();
   let esc_al=novo||!a.email?null:ALUNOS.find(x=>x.email===a.email)||{email:a.email,nome:a.nome,tipo:''};
-  const resp0=novo?EMAIL:a.responsavel;
+  const resp0=novo?(VER||EMAIL):a.responsavel;
   const [dl,fecha]=dialogo(`<div class="top"><div><h3>${novo?'Reservar horário':livre(a)?'Horário livre':'Atendimento'}</h3><p>${novo?'Escolha o aluno agora ou deixe o horário livre e atribua depois.':livre(a)?'Escolha o aluno para este horário; ele será avisado.':'Alterar, remarcar ou cancelar. O aluno é avisado de qualquer mudança.'}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
    <form class="bd" autocomplete="off">
     <div class="f busca"><b style="font-size:14px">Aluno <span class="pend" style="font-weight:400;margin:0">(opcional: sem aluno, o horário fica livre para atribuir depois)</span></b><input type="search" id="bAl" placeholder="Digite para buscar o nome do aluno…" value="${esc_al?esc(esc_al.nome):''}"><div class="lst" id="lAl"></div></div>
@@ -408,7 +412,7 @@ function editar(a,dia,minIni){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796050603" defer></script>
-<script src="../js/menu.js?v=1796050603" defer></script>
+<script src="../js/presenca.js?v=1796051213" defer></script>
+<script src="../js/menu.js?v=1796051213" defer></script>
 </body>
 </html>
