@@ -113,3 +113,8 @@ $$;
 -- o update acima passa pelo atend_touch: só zera visto_em quando muda horário/link/cancelamento, então marcar visto não reabre o aviso
 
 grant execute on function public.atend_alunos(), public.atend_lista(date,date), public.meus_atendimentos(text), public.atend_alertas(), public.atend_visto(uuid[]), public.atend_nome_resp(text) to authenticated;
+
+-- 30/11/2026 (tarde): horário livre, sem aluno (email null) para montar a disponibilidade e atribuir depois.
+-- Aplicado: alter column email drop not null; atend_touch passa a zerar visto_em também quando muda o aluno;
+-- atend_sync ignora horário sem aluno; atend_lista devolve nome null para horário livre (ver versões atuais no banco).
+alter table public.atendimentos alter column email drop not null;

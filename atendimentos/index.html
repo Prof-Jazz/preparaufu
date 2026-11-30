@@ -197,11 +197,11 @@ textarea{min-height:70px;resize:vertical}
 #gMsg{min-height:20px;font-size:14px;color:var(--bad)}#gMsg.ok{color:var(--ok)}
 </style>
 <style>
-.at-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.at-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
 .kpi b{display:block;font:800 30px var(--display);line-height:1.1}.kpi span{color:var(--muted);font-size:13.5px;font-weight:600}
 .at-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
-@media (max-width:980px){.at-grid{grid-template-columns:1fr}.at-top{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:980px){.at-grid{grid-template-columns:1fr}.at-top{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.at-top{grid-template-columns:1fr}}
 .cal .d{min-height:84px;cursor:pointer}.cal .d:hover{border-color:var(--azul)}
 .cal .d.sel{border-color:var(--amarelo);box-shadow:inset 0 0 0 2px var(--amarelo)}
@@ -222,6 +222,10 @@ textarea{min-height:70px;resize:vertical}
 .at.curto{flex-direction:row;align-items:center;gap:8px;padding:2px 10px}
 .at.canc{background:transparent;color:var(--muted);border:1.5px dashed var(--line);box-shadow:none;text-decoration:line-through}
 .at.enc{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,transparent) 0 8px,color-mix(in srgb,var(--c) 55%,transparent) 8px 16px)}
+.at.livre{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink);border:2px dashed var(--c);box-shadow:none}.at.livre small{opacity:.8}
+.dots i.lv{background:transparent;border:2px solid var(--c);width:9px;height:9px;box-sizing:border-box}
+.tag.lv{background:rgba(58,140,203,.16);color:#6FB2E6}
+.busca .op.livre{font-style:italic;color:var(--muted)}.busca .op.livre.on{color:var(--ink)}
 .at.choque{outline:3px solid var(--bad);outline-offset:-2px}
 .agora{position:absolute;left:52px;right:0;border-top:2px solid #E5484D;z-index:3;pointer-events:none}.agora::before{content:'';position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#E5484D}
 .proxl .li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
@@ -255,7 +259,7 @@ textarea{min-height:70px;resize:vertical}
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796045003';var K='bqufu-recarga-';
+<script>(function(){var V='1796045818';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.dlg');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -287,6 +291,7 @@ const CORES=['#3A8CCB','#1BAF7A','#EB6834','#7B4FC9','#C2255C','#0B7285'];
 const corResp=e=>{const i=EQUIPE.findIndex(x=>x.email===e);return CORES[i<0?0:i%CORES.length];};
 const nomeResp=e=>(EQUIPE.find(x=>x.email===e)||{}).nome||'Equipe';
 const ini=a=>new Date(a.inicio),fim=a=>new Date(a.fim);
+const livre=a=>a.origem==='atend'&&!a.email;const nomeA=a=>livre(a)?'Horário livre':a.nome;
 
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 
@@ -315,15 +320,16 @@ function desenha(){const y=MES.getFullYear(),m=MES.getMonth(),agora=new Date(),h
   const sem0=new Date(agora.getFullYear(),agora.getMonth(),agora.getDate()-agora.getDay()),sem1=new Date(sem0.getTime()+7*864e5);
   const nHoje=ativos.filter(a=>iso(ini(a))===hk).length,nSem=ativos.filter(a=>ini(a)>=sem0&&ini(a)<sem1).length;
   const prox=ativos.filter(a=>fim(a)>agora).slice(0,8);
-  const pend=ativos.filter(a=>a.origem==='atend'&&fim(a)>agora&&!a.visto_em).length;
+  const pend=ativos.filter(a=>a.origem==='atend'&&!livre(a)&&fim(a)>agora&&!a.visto_em).length;
+  const nLiv=ativos.filter(a=>livre(a)&&fim(a)>agora).length;
   const c0=new Date(y,m,1-new Date(y,m,1).getDay());const dias=[];for(let i=0;i<42;i++){const d=new Date(c0.getFullYear(),c0.getMonth(),c0.getDate()+i);if(i>=35&&d.getMonth()!==m)break;dias.push(d);}
-  $('app').innerHTML=`<div class="at-top"><div class="kpi"><b>${nHoje}</b><span>atendimento${nHoje===1?'':'s'} hoje</span></div><div class="kpi"><b>${nSem}</b><span>nesta semana</span></div><div class="kpi"><b>${pend}</b><span>aviso${pend===1?'':'s'} ainda não visto${pend===1?'':'s'} pelo aluno</span></div></div>
+  $('app').innerHTML=`<div class="at-top"><div class="kpi"><b>${nHoje}</b><span>atendimento${nHoje===1?'':'s'} hoje</span></div><div class="kpi"><b>${nSem}</b><span>nesta semana</span></div><div class="kpi"><b>${nLiv}</b><span>horário${nLiv===1?'':'s'} livre${nLiv===1?'':'s'} sem aluno</span></div><div class="kpi"><b>${pend}</b><span>aviso${pend===1?'':'s'} ainda não visto${pend===1?'':'s'} pelo aluno</span></div></div>
   <div class="at-grid"><div style="display:flex;flex-direction:column;gap:16px">
    <div class="card"><div class="calh"><h2>${MESES[m]} <small>${y}</small></h2><div class="nav"><button class="hoje" id="mHoje">Hoje</button><button id="mAnt" aria-label="Mês anterior">‹</button><button id="mProx" aria-label="Próximo mês">›</button></div></div>
     <div class="cal">${['dom','seg','ter','qua','qui','sex','sáb'].map(d=>`<div class="dw">${d}</div>`).join('')}
-    ${dias.map(d=>{const k=iso(d),L=doDia(k).filter(a=>!a.cancelado);return `<div class="d${d.getMonth()!==m?' fora':''}${k===hk?' hoje':''}${k===SEL?' sel':''}" data-dia="${k}"><div class="n"><span>${d.getDate()}</span>${L.length?`<span class="cnt">${L.length}</span>`:''}</div><div class="dots">${L.slice(0,8).map(a=>`<i style="--c:${corResp(a.responsavel)}" title="${esc(hTxt(ini(a))+' · '+a.nome)}"></i>`).join('')}</div></div>`;}).join('')}</div>
-    <div class="leg">${EQUIPE.map(p=>`<span><i style="background:${corResp(p.email)}"></i>${esc(p.nome)}</span>`).join('')}<span><i style="background:repeating-linear-gradient(135deg,#888 0 3px,#bbb 3px 6px)"></i>encontro cadastrado na área da mentoria</span></div></div>
-   <div class="card proxl"><h2 class="t" style="font:800 19px var(--display);margin:0 0 6px">Próximos atendimentos</h2>${prox.length?prox.map(a=>{const d=ini(a);return `<div class="li" data-go="${iso(d)}" data-id="${a.id||''}"><div class="dd" style="--c:${corResp(a.responsavel)}"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b>${esc(a.nome)}</b><span>${hTxt(d)} às ${hTxt(fim(a))} · ${esc(a.resp_nome)}${linkOk(a.link)?' · com link':' · sem link'}</span></div>${a.origem==='encontro'?'<span class="tag vis">mentoria</span>':a.visto_em?'<span class="tag vis">aluno viu</span>':'<span class="tag nao">aviso enviado</span>'}</div>`;}).join(''):'<p class="pend">Nenhum atendimento marcado daqui para frente. Clique num dia do calendário e num horário para reservar.</p>'}</div>
+    ${dias.map(d=>{const k=iso(d),L=doDia(k).filter(a=>!a.cancelado);return `<div class="d${d.getMonth()!==m?' fora':''}${k===hk?' hoje':''}${k===SEL?' sel':''}" data-dia="${k}"><div class="n"><span>${d.getDate()}</span>${L.length?`<span class="cnt">${L.length}</span>`:''}</div><div class="dots">${L.slice(0,8).map(a=>`<i class="${livre(a)?'lv':''}" style="--c:${corResp(a.responsavel)}" title="${esc(hTxt(ini(a))+' · '+nomeA(a))}"></i>`).join('')}</div></div>`;}).join('')}</div>
+    <div class="leg">${EQUIPE.map(p=>`<span><i style="background:${corResp(p.email)}"></i>${esc(p.nome)}</span>`).join('')}<span><i style="background:transparent;border:2px solid #888;box-sizing:border-box"></i>horário livre (sem aluno)</span><span><i style="background:repeating-linear-gradient(135deg,#888 0 3px,#bbb 3px 6px)"></i>encontro cadastrado na área da mentoria</span></div></div>
+   <div class="card proxl"><h2 class="t" style="font:800 19px var(--display);margin:0 0 6px">Próximos atendimentos</h2>${prox.length?prox.map(a=>{const d=ini(a);return `<div class="li" data-go="${iso(d)}" data-id="${a.id||''}"><div class="dd" style="--c:${corResp(a.responsavel)}"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b>${esc(nomeA(a))}</b><span>${hTxt(d)} às ${hTxt(fim(a))} · ${esc(a.resp_nome)}${linkOk(a.link)?' · com link':' · sem link'}</span></div>${livre(a)?'<span class="tag lv">atribuir aluno</span>':a.origem==='encontro'?'<span class="tag vis">mentoria</span>':a.visto_em?'<span class="tag vis">aluno viu</span>':'<span class="tag nao">aviso enviado</span>'}</div>`;}).join(''):'<p class="pend">Nenhum atendimento marcado daqui para frente. Clique num dia do calendário e num horário para reservar.</p>'}</div>
   </div><div class="card dia" id="painelDia"></div></div>`;
   $('mAnt').onclick=async()=>{MES=new Date(y,m-1,1);await carregar();desenha();};
   $('mProx').onclick=async()=>{MES=new Date(y,m+1,1);await carregar();desenha();};
@@ -340,7 +346,7 @@ function painelDia(){const k=SEL,d=parse(k),L=doDia(k),el=$('painelDia'),agora=n
       S.forEach(a=>{if(g.length&&ini(a)>=gf){grp.push(g);g=[];gf=0;}g.push(a);gf=Math.max(gf,+fim(a));});if(g.length)grp.push(g);
       grp.forEach(G=>{const fins=[];G.forEach(a=>{let c=fins.findIndex(f=>f<=+ini(a));if(c<0){c=fins.length;fins.push(0);}fins[c]=+fim(a);col.set(a,[c,0]);});G.forEach(a=>col.get(a)[1]=fins.length);});
       return S.map(a=>{const i=ini(a),f=fim(a);const t=((i.getHours()+i.getMinutes()/60)-H0)*HPX,h=Math.max(24,(f-i)/36e5*HPX);const ch=choques(a).length;const [c,n]=col.get(a);
-     return `<div class="at${h<40?' curto':''}${a.cancelado?' canc':''}${a.origem==='encontro'?' enc':''}${ch?' choque':''}" style="top:${t}px;height:${h}px;left:calc(62px + (100% - 70px) * ${c/n});right:auto;width:calc((100% - 70px) / ${n} - 4px);--c:${corResp(a.responsavel)}" data-id="${a.id||''}" data-enc="${a.enc_id||''}" title="${esc(a.nome)}"><b>${esc(a.nome)}</b><small>${hTxt(i)}–${hTxt(f)} · ${esc(a.resp_nome)}${a.cancelado?' · cancelado':''}${a.origem==='encontro'?' · área da mentoria':''}</small></div>`;}).join('');})()}
+     return `<div class="at${h<40?' curto':''}${livre(a)?' livre':''}${a.cancelado?' canc':''}${a.origem==='encontro'?' enc':''}${ch?' choque':''}" style="top:${t}px;height:${h}px;left:calc(62px + (100% - 70px) * ${c/n});right:auto;width:calc((100% - 70px) / ${n} - 4px);--c:${corResp(a.responsavel)}" data-id="${a.id||''}" data-enc="${a.enc_id||''}" title="${esc(nomeA(a))}"><b>${esc(nomeA(a))}</b><small>${hTxt(i)}–${hTxt(f)} · ${esc(a.resp_nome)}${a.cancelado?' · cancelado':''}${a.origem==='encontro'?' · área da mentoria':''}</small></div>`;}).join('');})()}
    ${iso(agora)===k?`<div class="agora" style="top:${((agora.getHours()+agora.getMinutes()/60)-H0)*HPX}px"></div>`:''}</div></div>`;
   const tl=el.querySelector('#tl');const alvo=ativos.length?ini(ativos[0]).getHours():(iso(agora)===k?agora.getHours():8);tl.scrollTop=Math.max(0,(alvo-H0-1)*HPX);
   el.querySelector('#novoAt').onclick=()=>editar(null,k,9*60);
@@ -356,38 +362,40 @@ const hm=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2
 
 function editar(a,dia,minIni){const novo=!a;
   const k=novo?dia:iso(ini(a)),i0=novo?minIni:ini(a).getHours()*60+ini(a).getMinutes(),f0=novo?Math.min(i0+60,23*60+59):fim(a).getHours()*60+fim(a).getMinutes();
-  let esc_al=novo?null:ALUNOS.find(x=>x.email===a.email)||{email:a.email,nome:a.nome,tipo:''};
+  let esc_al=novo||!a.email?null:ALUNOS.find(x=>x.email===a.email)||{email:a.email,nome:a.nome,tipo:''};
   const resp0=novo?EMAIL:a.responsavel;
-  const [dl,fecha]=dialogo(`<div class="top"><div><h3>${novo?'Reservar atendimento':'Atendimento'}</h3><p>${novo?'O aluno recebe um aviso e o atendimento aparece na agenda dele.':'Alterar, remarcar ou cancelar. O aluno é avisado de qualquer mudança.'}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
+  const [dl,fecha]=dialogo(`<div class="top"><div><h3>${novo?'Reservar horário':livre(a)?'Horário livre':'Atendimento'}</h3><p>${novo?'Escolha o aluno agora ou deixe o horário livre e atribua depois.':livre(a)?'Escolha o aluno para este horário; ele será avisado.':'Alterar, remarcar ou cancelar. O aluno é avisado de qualquer mudança.'}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
    <form class="bd" autocomplete="off">
-    <div class="f busca"><b style="font-size:14px">Aluno</b><input type="search" id="bAl" placeholder="Digite para buscar o nome do aluno…" value="${esc_al?esc(esc_al.nome):''}"><div class="lst" id="lAl"></div></div>
+    <div class="f busca"><b style="font-size:14px">Aluno <span class="pend" style="font-weight:400;margin:0">(opcional: sem aluno, o horário fica livre para atribuir depois)</span></b><input type="search" id="bAl" placeholder="Digite para buscar o nome do aluno…" value="${esc_al?esc(esc_al.nome):''}"><div class="lst" id="lAl"></div></div>
     <div class="row3"><label class="f">Dia<input type="date" name="dia" value="${k}" required></label><label class="f">Começa<input type="time" name="ini" step="300" value="${hm(i0)}" required></label><label class="f">Termina<input type="time" name="fim" step="300" value="${hm(f0)}" required></label></div>
     <label class="f">Link da reunião<input type="url" name="link" value="${novo?'':esc(a.link||'')}" placeholder="https://meet.google.com/abc-defg-hij"></label>
     <div class="f"><b style="font-size:14px">Quem atende</b><div class="resp">${EQUIPE.map(p=>`<label style="--c:${corResp(p.email)}"><input type="radio" name="resp" value="${p.email}"${p.email===resp0?' checked':''}><i></i>${esc(p.nome)}</label>`).join('')}</div></div>
     <label class="f">Observação interna <span class="pend" style="font-weight:400;margin:0">(só a equipe vê)</span><textarea name="obs" rows="2" placeholder="ex.: revisar o plano de Química; falar sobre o simulado">${novo?'':esc(a.obs||'')}</textarea></label>
     <div id="chq"></div><p class="msg"></p>
-    <div class="btns"><button class="btn pri" type="submit">${novo?'Reservar e avisar o aluno':'Salvar e avisar o aluno'}</button>${novo?'':a.cancelado?'<button class="btn" type="button" data-x="reat">Reativar</button>':'<button class="btn del" type="button" data-x="canc">Cancelar atendimento</button>'}${novo?'':'<button class="btn del" type="button" data-x="del" title="Apaga sem avisar o aluno">Excluir</button>'}<button class="btn" type="button" data-fecha>Fechar</button></div>
+    <div class="btns"><button class="btn pri" type="submit" id="btSalva"></button>${novo||livre(a)?'':a.cancelado?'<button class="btn" type="button" data-x="reat">Reativar</button>':'<button class="btn del" type="button" data-x="canc">Cancelar atendimento</button>'}${novo?'':'<button class="btn del" type="button" data-x="del" title="Apaga sem avisar o aluno">Excluir</button>'}<button class="btn" type="button" data-fecha>Fechar</button></div>
     ${novo||!a.visto_em?'':`<p class="pend" style="margin:0">O aluno viu o aviso em ${new Date(a.visto_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.</p>`}
    </form>`);
   dl.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=fecha);
   const f=dl.querySelector('form'),inp=dl.querySelector('#bAl'),lst=dl.querySelector('#lAl'),msg=t=>dl.querySelector('.msg').textContent=t;
+  const rotBt=()=>{const bt=dl.querySelector('#btSalva');bt.textContent=esc_al?(novo||livre(a)?'Reservar e avisar o aluno':'Salvar e avisar o aluno'):(novo?'Reservar horário livre':'Salvar horário livre');};
   const lista=()=>{const q=semAc(inp.value);const L=ALUNOS.filter(x=>!q||(esc_al&&q===semAc(esc_al.nome))||semAc(x.nome).includes(q)||semAc(x.email).includes(q));
-    lst.innerHTML=L.length?L.map(x=>`<div class="op${esc_al&&esc_al.email===x.email?' on':''}" data-e="${esc(x.email)}"><span>${esc(x.nome)}</span><small>${esc(x.tipo)}</small></div>`).join(''):'<p class="pend" style="padding:10px 12px;margin:0">Nenhum aluno com esse nome.</p>';
-    lst.querySelectorAll('.op').forEach(o=>o.onclick=()=>{esc_al=ALUNOS.find(x=>x.email===o.dataset.e);inp.value=esc_al.nome;lista();checa();});
+    lst.innerHTML=`<div class="op livre${!esc_al?' on':''}" data-e=""><span>Sem aluno — deixar o horário livre</span><small>atribuir depois</small></div>`+(L.length?L.map(x=>`<div class="op${esc_al&&esc_al.email===x.email?' on':''}" data-e="${esc(x.email)}"><span>${esc(x.nome)}</span><small>${esc(x.tipo)}</small></div>`).join(''):'<p class="pend" style="padding:10px 12px;margin:0">Nenhum aluno com esse nome.</p>');
+    lst.querySelectorAll('.op').forEach(o=>o.onclick=()=>{esc_al=o.dataset.e?ALUNOS.find(x=>x.email===o.dataset.e):null;inp.value=esc_al?esc_al.nome:'';lista();checa();});rotBt();
     const on=lst.querySelector('.op.on');if(on)on.scrollIntoView({block:'nearest'});};
   inp.oninput=()=>{if(esc_al&&inp.value!==esc_al.nome)esc_al=null;lista();};lista();
   const valores=()=>{const di=f.dia.value,a1=mm(f.ini.value),a2=mm(f.fim.value);return {di,s:new Date(di+'T'+f.ini.value+':00'),e:new Date(di+'T'+f.fim.value+':00'),ok:di&&a2>a1,resp:(f.querySelector('[name=resp]:checked')||{}).value};};
   const checa=()=>{const v=valores();const box=dl.querySelector('#chq');if(!v.ok){box.innerHTML='';return;}
     const C=AT.filter(b=>(novo||b.id!==a.id)&&!b.cancelado&&b.responsavel===v.resp&&new Date(b.inicio)<v.e&&new Date(b.fim)>v.s);
-    const D=esc_al?AT.filter(b=>(novo||b.id!==a.id)&&!b.cancelado&&b.email===esc_al.email&&new Date(b.inicio)<v.e&&new Date(b.fim)>v.s):[];
-    box.innerHTML=(C.length?`<div class="avisochoque">Choque de horário: ${esc(nomeResp(v.resp))} já tem ${C.map(b=>esc(b.nome)+' ('+hTxt(ini(b))+'–'+hTxt(fim(b))+')').join(', ')}.</div>`:'')+(D.length?`<div class="avisochoque" style="margin-top:6px">Este aluno já tem atendimento nesse horário.</div>`:'');};
+    const D=esc_al?AT.filter(b=>(novo||b.id!==a.id)&&!b.cancelado&&b.email&&b.email===esc_al.email&&new Date(b.inicio)<v.e&&new Date(b.fim)>v.s):[];
+    box.innerHTML=(C.length?`<div class="avisochoque">Choque de horário: ${esc(nomeResp(v.resp))} já tem ${C.map(b=>esc(nomeA(b))+' ('+hTxt(ini(b))+'–'+hTxt(fim(b))+')').join(', ')}.</div>`:'')+(D.length?`<div class="avisochoque" style="margin-top:6px">Este aluno já tem atendimento nesse horário.</div>`:'');};
   ['dia','ini','fim'].forEach(n=>f[n].addEventListener('input',checa));f.querySelectorAll('[name=resp]').forEach(r=>r.onchange=checa);checa();
   f.onsubmit=async ev=>{ev.preventDefault();const v=valores();
-    if(!esc_al){msg('Escolha o aluno na lista.');inp.focus();return;}
+    if(!esc_al&&inp.value.trim()){msg('Escolha o aluno na lista (ou apague o nome para deixar o horário livre).');inp.focus();return;}
     if(!v.ok){msg('O horário de término precisa ser depois do início.');return;}
     const link=f.link.value.trim();if(link&&!linkOk(link)){msg('O link precisa começar com https://');return;}
     if(!v.resp){msg('Escolha quem vai atender.');return;}
-    const row={email:esc_al.email,inicio:v.s.toISOString(),fim:v.e.toISOString(),link:link||null,responsavel:v.resp,obs:f.obs.value.trim()||null};
+    if(!novo&&a.email&&!esc_al&&!confirm('Tirar '+a.nome+' deste horário? O horário fica livre e o aluno deixa de ver o atendimento.'))return;
+    const row={email:esc_al?esc_al.email:null,inicio:v.s.toISOString(),fim:v.e.toISOString(),link:link||null,responsavel:v.resp,obs:f.obs.value.trim()||null};
     const bt=f.querySelector('[type=submit]');bt.disabled=true;msg('');
     const r=novo?await SB.from('atendimentos').insert(row):await SB.from('atendimentos').update(row).eq('id',a.id);
     bt.disabled=false;if(r.error){msg('Não foi possível salvar: '+r.error.message);return;}
@@ -400,7 +408,7 @@ function editar(a,dia,minIni){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796045003" defer></script>
-<script src="../js/menu.js?v=1796045003" defer></script>
+<script src="../js/presenca.js?v=1796045818" defer></script>
+<script src="../js/menu.js?v=1796045818" defer></script>
 </body>
 </html>
