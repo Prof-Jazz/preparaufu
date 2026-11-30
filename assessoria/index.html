@@ -184,7 +184,7 @@ body.imprimindo #printArea{display:block;width:1040px;margin:0 auto;padding:4px;
 .cb.sim,.cli.sim{background:#212529;color:#fff;border:2px solid var(--amarelo)}
 .cb.rev,.cli.rev{background:var(--card);color:var(--ink);border:2px solid #868E96}
 .clw{display:none}
-@media (max-width:760px){.cgw{display:none}.clw{display:flex;flex-direction:column;gap:10px;margin-top:12px}}
+@media (max-width:600px){.cgw{display:none}.clw{display:flex;flex-direction:column;gap:10px;margin-top:12px}}
 .cl h5{margin:0 0 6px;font:700 15px var(--display)}
 .cli{display:flex;gap:10px;align-items:center;border-radius:9px;padding:8px 10px;margin-bottom:5px;font-size:14px}
 .cli span{font-variant-numeric:tabular-nums;font-size:13px;min-width:92px}
@@ -197,8 +197,8 @@ body.imprimindo #printArea{display:block;width:1040px;margin:0 auto;padding:4px;
 .ctb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .cst{font-size:13.5px;color:var(--muted)}.cst.ok{color:var(--ok)}.cst.err{color:var(--bad)}
 .chint{margin:8px 0 0}.somob{display:none}
-@media (max-width:760px){.sodesk{display:none}.somob{display:inline}}
-.cb.mov{cursor:grab;touch-action:none}.cb.mov:hover{filter:brightness(1.08);outline:2px solid rgba(255,255,255,.55)}
+@media (max-width:600px){.sodesk{display:none}.somob{display:inline}}
+.cb.mov{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.cb.mov:hover{filter:brightness(1.08);outline:2px solid rgba(255,255,255,.55)}
 .cb.arr{z-index:20;opacity:.9;cursor:grabbing;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .cb.conf,.cli.conf{outline:3px solid var(--bad);outline-offset:-1px}
 .cli.mov{cursor:pointer}.cli em{margin-left:auto;font-style:normal;font-size:12px;opacity:.85;text-decoration:underline}
@@ -448,9 +448,9 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796044090"></script>
-<script src="../js/estatisticas.js?v=1796044090"></script>
-<script>(function(){var V='1796044090';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796045003"></script>
+<script src="../js/estatisticas.js?v=1796045003"></script>
+<script>(function(){var V='1796045003';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,.adlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -1183,15 +1183,18 @@ function desenhar(st){
   st.el.querySelectorAll('.cli.mov').forEach(e=>e.onclick=()=>editar(st,B.find(b=>b.id==e.dataset.id)));
   st.el.querySelectorAll('.cb.mov').forEach(e=>arrastavel(st,e));}
 function arrastavel(st,e){
+  /* tablet (iPad, Android): sem isto o navegador toma o toque para rolar a página ou selecionar texto e cancela o arraste */
+  e.addEventListener('touchstart',ev=>{if(ev.touches.length===1)ev.preventDefault();},{passive:false});
   e.addEventListener('pointerdown',ev=>{if(ev.button)return;ev.preventDefault();const b=st.B.find(x=>x.id==e.dataset.id);const r0=e.getBoundingClientRect();
     const off=ev.clientY-r0.top,x0=ev.clientX,y0=ev.clientY;let mov=false;e.setPointerCapture(ev.pointerId);
     const mv=m=>{const dx=m.clientX-x0,dy=m.clientY-y0;if(!mov&&Math.hypot(dx,dy)<5)return;mov=true;e.classList.add('arr');e.style.transform=`translate(${dx}px,${dy}px)`;};
-    const up=u=>{e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);e.removeEventListener('pointercancel',up);
+    const up=u=>{e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);e.removeEventListener('pointercancel',cancela);
       if(!mov){editar(st,b);return;}
       e.style.visibility='hidden';const col=document.elementsFromPoint(u.clientX,u.clientY).find(x=>x.classList&&x.classList.contains('cgc'));e.style.visibility='';
       if(col){const ct=col.getBoundingClientRect().top;const dur=b.fim-b.ini;let ini=Math.round(((u.clientY-off-ct)/st.geo.px*60+st.geo.H0*60)/15)*15;ini=Math.max(0,Math.min(1440-dur,ini));b.d=col.dataset.d;b.ini=ini;b.fim=ini+dur;salvar(st);}
       desenhar(st);};
-    e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);});}
+    const cancela=()=>{e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);e.removeEventListener('pointercancel',cancela);e.classList.remove('arr');e.style.transform='';};
+    e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up);e.addEventListener('pointercancel',cancela);});}
 function editar(st,b,pre){const novo=!b;pre=pre||{};const ops=opcoesMateria(st.p);
   const k0=b?(b.tipo==='rev'?'REV':b.tipo==='sim'?'SIM':b.k):'MAT';
   const dlg=document.createElement('div');dlg.className='cdlg';
@@ -1497,7 +1500,7 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796044090" defer></script>
-<script src="../js/menu.js?v=1796044090" defer></script>
+<script src="../js/presenca.js?v=1796045003" defer></script>
+<script src="../js/menu.js?v=1796045003" defer></script>
 </body>
 </html>
