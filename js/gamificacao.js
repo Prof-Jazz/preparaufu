@@ -36,14 +36,14 @@
 
 
   /* ===================== AVATARES ===================== */
-  var AVN=['Coruja','Raposa','Panda','Gato','Cachorro','Coelho','Urso','Pinguim','Lontra','Hamster',
-    'Medicina','Direito','Engenharia','Odontologia','Psicologia','Arquitetura','Veterinária','Computação','Agronomia','Enfermagem','Fisioterapia','Educação Física','Jornalismo','Biologia','Química',
-    'Capivara','Lobo-guará','Onça','Tucano','Arara','Tamanduá','Preguiça','Mico','Boto','Tatu',
-    'Dragão','Unicórnio','Fênix','Grifo','Kitsune','Yeti','Kraken','Pégaso','Golem','Espírito',
-    'Astronauta','Robô','Alien','Cientista','Planeta','Gamer','Músico','Skatista','Futebol','Vôlei','Leitor','Artista','Cozinheiro','Fotógrafo','Corredor'];
-  var AVF=['coruja','raposa','panda','gato','cachorro','coelho','urso','pinguim','lontra','hamster','medicina','direito','engenharia','odontologia','psicologia','arquitetura','veterinaria','computacao','agronomia','enfermagem','fisioterapia','educacao-fisica','jornalismo','biologia','quimica',
-    'capivara','lobo-guara','onca','tucano','arara','tamandua','preguica','mico','boto','tatu','dragao','unicornio','fenix','grifo','kitsune','yeti','kraken','pegaso','golem','espirito','astronauta','robo','alien','cientista','planeta','gamer','musico','skatista','futebol','volei','leitor','artista','cozinheiro','fotografo','corredor'];
-  var AVLIST=AVF.map(function(f,i){var n=String(i+1).padStart(2,'0');return {id:'avatar-'+n+'-'+f,nome:AVN[i],n:i+1};});
+  /* 75 avatares: profissões (11–25) em versão feminina e masculina */
+  var AV1=[['coruja','Coruja'],['raposa','Raposa'],['panda','Panda'],['gato','Gato'],['cachorro','Cachorro'],['coelho','Coelho'],['urso','Urso'],['pinguim','Pinguim'],['lontra','Lontra'],['hamster','Hamster']];
+  var AVP=[['medicina','Médica','Médico'],['direito','Advogada','Advogado'],['engenharia','Engenheira','Engenheiro'],['odontologia','Dentista','Dentista'],['psicologia','Psicóloga','Psicólogo'],['arquitetura','Arquiteta','Arquiteto'],['veterinaria','Veterinária','Veterinário'],['computacao','Programadora','Programador'],['agronomia','Agrônoma','Agrônomo'],['enfermagem','Enfermeira','Enfermeiro'],['fisioterapia','Fisioterapeuta','Fisioterapeuta'],['educacao-fisica','Ed. Física','Ed. Física'],['jornalismo','Jornalista','Jornalista'],['biologia','Bióloga','Biólogo'],['quimica','Química','Químico']];
+  var AV2=[['capivara','Capivara'],['lobo-guara','Lobo-guará'],['onca','Onça'],['tucano','Tucano'],['arara','Arara'],['tamandua','Tamanduá'],['preguica','Preguiça'],['mico','Mico'],['boto','Boto'],['tatu','Tatu'],['dragao','Dragão'],['unicornio','Unicórnio'],['fenix','Fênix'],['grifo','Grifo'],['kitsune','Kitsune'],['yeti','Yeti'],['kraken','Kraken'],['pegaso','Pégaso'],['golem','Golem'],['espirito','Espírito'],['astronauta','Astronauta'],['robo','Robô'],['alien','Alien'],['cientista','Cientista'],['planeta','Planeta'],['gamer','Gamer'],['musico','Músico'],['skatista','Skatista'],['futebol','Futebol'],['volei','Vôlei'],['leitor','Leitor'],['artista','Artista'],['cozinheiro','Cozinheiro'],['fotografo','Fotógrafo'],['corredor','Corredor']];
+  var AVLIST=[];var pad=function(n){return String(n).padStart(2,'0');};
+  AV1.forEach(function(x,i){AVLIST.push({id:'avatar-'+pad(i+1)+'-'+x[0],nome:x[1],n:i+1});});
+  AVP.forEach(function(x,i){var n=11+i;AVLIST.push({id:'avatar-'+pad(n)+'-'+x[0]+'-feminino',nome:x[1],n:n});AVLIST.push({id:'avatar-'+pad(n)+'-'+x[0]+'-masculino',nome:x[2],n:n});});
+  AV2.forEach(function(x,i){AVLIST.push({id:'avatar-'+pad(26+i)+'-'+x[0],nome:x[1],n:26+i});});
   var AVG=[['Animais estudiosos',1,10],['Futuras profissões',11,25],['Fauna brasileira',26,35],['Criaturas fantásticas',36,45],['Espaço e ciência',46,50],['Estilos e hobbies',51,60]];
   var ADMIN='jesrrael.santos@gmail.com';
   function avUrl(id,g){return '/img/avatares/'+(g?'256':'96')+'/'+id+'.webp';}
