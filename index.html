@@ -199,7 +199,7 @@ body[data-tela]{animation:fadein .35s ease}@keyframes fadein{from{opacity:0}to{o
   <div class="foto"><picture><source srcset="img/jazz.webp" type="image/webp"><img src="img/jazz.png" alt="Professor Jazz" width="644" height="900"></picture></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="js/gamificacao.js?v=1796216016"></script>
+<script src="js/gamificacao.js?v=1796218974"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -249,7 +249,7 @@ $('rForm').onsubmit=async ev=>{ev.preventDefault();const email=$('rEmail').value
       if(pode){rm('Você ainda não criou a sua senha. Volte e clique em “Primeiro acesso? Crie sua senha”.');return;}
       rm('Este e-mail não está liberado na plataforma. Confira se digitou certo ou fale com o Prof. Jazz.');return;}
     const {error}=await SB.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/?nova-senha=1'});
-    if(error){if(/rate|seconds|many/i.test(error.message))throw new Error('Já enviamos um link há pouco. Aguarde alguns minutos e confira a sua caixa de entrada (e o spam) antes de pedir outro.');throw error;}
+    if(error){if(/rate|seconds|many/i.test(error.message))throw new Error('Já enviamos um link há pouco. Aguarde alguns minutos e confira a sua caixa de entrada (e o spam) antes de pedir outro.');throw new Error('Não conseguimos enviar o e-mail agora. Tente de novo em alguns minutos; se continuar, fale com o Prof. Jazz.');}
     ssg('bqufu-esqueci',null);ssg('bqufu-link-venceu',null);rm('Pronto! Enviamos um link para '+email+'. Abra o e-mail (confira também o spam e a aba Promoções) e clique em “Criar nova senha”. O link vale por 1 hora.',true);
   }catch(e){rm(e.message||'Não foi possível enviar o link agora.');}finally{$('rBtn').disabled=false;}};
 $('nForm').onsubmit=async ev=>{ev.preventDefault();const p1=$('nPass').value,p2=$('nPass2').value;
@@ -286,7 +286,7 @@ $('sairTopo').onclick=async()=>{try{Object.keys(sessionStorage).filter(x=>x.star
 inicio();
 })();
 </script>
-<script>(function(){var V='1796216016';var K='bqufu-recarga-';
+<script>(function(){var V='1796218974';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -296,6 +296,6 @@ confere(true);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')confere(false);});
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
-<script src="js/presenca.js?v=1796216016" defer></script>
+<script src="js/presenca.js?v=1796218974" defer></script>
 </body>
 </html>
