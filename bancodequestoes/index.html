@@ -103,6 +103,34 @@ header .tabs .sair{padding:0 16px}
 }
 @media (min-width:761px) and (max-width:1000px){header{grid-template-columns:auto auto minmax(0,1fr) auto}header>#mnBtn{grid-column:1}header>.logos{grid-column:2}header>.ttl{grid-column:3}header>.tabs{grid-column:4}header>.vis{grid-column:1/-1;justify-self:start}}
 @media (min-width:761px) and (max-width:1180px){header>.ttl p{display:none}}
+/* estilo escolhido pelo Prof. Jazz (02/12): logos sem filete entre si, filete antes do título; conta com filetes entre os blocos;
+   segunda linha como faixa própria, menu em abas de texto com sublinhado amarelo na ativa */
+@media (min-width:761px){
+  header{border-bottom:0;padding-bottom:0;position:relative}
+  header>.logos .sep{display:none}header>.logos{gap:20px}
+  header>.ttl{border-left:1px solid rgba(255,255,255,.22);padding-left:22px}header>.ttl p{display:none}header>.ttl h1{font-size:21px}
+  header>.tabs{gap:0}header>.tabs>*{margin:0}
+  header>.tabs>.theme{margin:0 18px}
+  header>.tabs>.sair,header>.tabs>#admBtn{border:0;background:none;display:inline-flex;align-items:center;gap:8px;font:700 15px var(--body);padding:0 0 0 18px;border-left:1px solid rgba(255,255,255,.22);border-radius:0;height:34px}
+  header>.tabs>.sair:hover{color:#F2C811}
+  header #gmChip{gap:0}header #gmChip .sep{margin:0 14px;height:34px;background:rgba(255,255,255,.22)}
+  header #gmChip .gm-tr{background:none!important;border:0!important;padding:0!important;border-radius:0}header #gmChip .gm-tr img{width:28px;height:28px}
+  header #gmChip .gm-tr .mais{font-size:15px;margin-left:8px}
+  header #gmChip::after{content:"";width:1px;height:34px;background:rgba(255,255,255,.22);margin-left:18px}
+  header #gmChip .gm-eu .gm-av{width:42px!important;height:42px!important}header #gmChip .gm-eu .nm{font-size:15px}
+  header::after{display:none}
+  header::before{content:"";grid-column:1/-1;grid-row:2;align-self:stretch;margin:14px -26px 0;background:rgba(255,255,255,.05);border-top:1px solid rgba(255,255,255,.08);border-bottom:3px solid var(--amarelo)}
+  header>#mnTop,header>.vis{position:relative;z-index:1;margin:22px 0 12px!important}
+  body.mn-topo header #mnTop{gap:26px}
+  body.mn-topo header #mnTop .gb{border:0;background:none;padding:8px 2px;border-radius:0;position:relative;font:700 15px var(--body,system-ui)}
+  body.mn-topo header #mnTop .gb svg{width:22px;height:22px;margin-right:4px}
+  body.mn-topo header #mnTop .gb.on{background:none}
+  body.mn-topo header #mnTop .gb.on::after{content:"";position:absolute;left:34px;right:18px;bottom:-4px;height:3px;border-radius:3px;background:#F2C811}
+  body.mn-topo header #mnTop .gb:hover{color:#F2C811}
+}
+@media (min-width:761px) and (max-width:1000px){header>.ttl{visibility:hidden}}
+@media (min-width:761px) and (max-width:1100px){header #gmChip .gm-eu .nm{display:none}header #gmChip .gm-tr img.t1,header #gmChip .gm-tr img.t2,header #gmChip .gm-tr .m3{display:none}header #gmChip .gm-tr .m1{display:inline}header>.tabs>.theme{margin:0 12px}header>.logos{gap:14px}header>.logos img.j{height:38px}header>.logos img.p{height:28px}header>.logos img.u{height:34px}}
+header .tabs>.sair{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 @media (max-width:480px){.logos img.u,.logos .sep:nth-of-type(2){display:none}}
 @media (max-width:760px){.vis{flex:1 1 100%;justify-content:stretch}.vis button{flex:1;padding:8px 10px;font-size:13px}}
 @media (max-width:760px){html,body{overflow-x:clip}}
@@ -280,7 +308,7 @@ td.h{font-weight:700}.z{color:var(--line)}
 <header>
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU" style="text-decoration:none"><img class="j" src="logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="logo/prepara_transp.png" alt="Prepara UFU"><span class="sep"></span><img class="u" src="logo/ufu_branco.png" alt="Universidade Federal de Uberlândia"></a>
   <div class="ttl"><h1>Banco de Questões UFU</h1><p>O maior e mais completo banco de questões da UFU</p></div>
-  <nav class="tabs" aria-label="Conta"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="lkAul" href="../minhasaulas/" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Minhas Aulas</a><a class="lkAul" href="../estudos/" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Sala de Estudos</a><a class="lkAul" href="../aulas/#agenda" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Agenda</a><a class="lkAul" href="../aulas/#materiais" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Materiais</a><a id="ckBtn" href="../assessoria/" hidden style="font:600 14px var(--body);border:1px solid var(--amarelo);color:var(--amarelo);padding:7px 14px;border-radius:999px;text-decoration:none">Assessoria</a><button id="admBtn" hidden>Alunos</button><button class="sair" id="sairBtn" title="Sair">Sair</button></nav>
+  <nav class="tabs" aria-label="Conta"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="lkAul" href="../minhasaulas/" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Minhas Aulas</a><a class="lkAul" href="../estudos/" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Sala de Estudos</a><a class="lkAul" href="../aulas/#agenda" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Agenda</a><a class="lkAul" href="../aulas/#materiais" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Materiais</a><a id="ckBtn" href="../assessoria/" hidden style="font:600 14px var(--body);border:1px solid var(--amarelo);color:var(--amarelo);padding:7px 14px;border-radius:999px;text-decoration:none">Assessoria</a><button id="admBtn" hidden>Alunos</button><button class="sair" id="sairBtn" title="Sair"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4M19 12H9"/></svg>Sair</button></nav>
   <nav class="vis" aria-label="Visões do banco"><button id="tabQ" aria-pressed="true">Questões</button><button id="tabI" aria-pressed="false">Análise de Incidência</button></nav>
 </header>
 <div class="wrap">
@@ -320,7 +348,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1796188670';var K='bqufu-recarga-';
+<script>(function(){var V='1796189273';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -331,7 +359,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796188670"></script>
+<script src="../js/qtexto.js?v=1796189273"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -985,7 +1013,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796188670" defer></script>
-<script src="../js/menu.js?v=1796188670" defer></script>
+<script src="../js/presenca.js?v=1796189273" defer></script>
+<script src="../js/menu.js?v=1796189273" defer></script>
 </body>
 </html>
