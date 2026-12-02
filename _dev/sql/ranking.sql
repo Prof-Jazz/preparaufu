@@ -12,7 +12,7 @@ with par as (
 alunos as (
   select e, max(n) n from (
     select lower(email) e, nullif(nome,'') n from allowed_emails
-    union all select lower(email), nullif(nome,'') from mentorados) x
+    union all select lower(email), nullif(nome,'') from mentorados where desativado_em is null) x
   where e <> 'jesrrael.santos@gmail.com' and e not in (select lower(email) from assessores)
     and (e <> 'exemplo@preparaufu.com.br' or e = (select quem from par))
   group by e

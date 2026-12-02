@@ -77,7 +77,7 @@
     if(mt)I('Progresso','dash','Meu Dashboard','/mentoria/#dashboard','mentoria','tabDash');
     else if(al&&rec('dash'))I('Progresso','dash','Meu Dashboard','/estudos/#painel','estudos','tabPainel');
     if(al)I('Progresso','cad','Caderno de Erros','/estudos/#caderno','estudos','tabCad',{dup:true});
-    if(al)I('Progresso','conq','Minhas Conquistas','/estudos/#conquistas','estudos','tabConq');
+    if(al&&ass)I('Progresso','conq','Minhas Conquistas','/estudos/#conquistas','estudos','tabConq');
     // professor/assessora: os itens do aluno abrem no "Ver como aluno" (aluno exemplo)
     if(r.staff&&!ex){I('Progresso','dash','Meu Dashboard','/estudos/#painel','estudos',null,{exAl:1,fora:true});
       I('Progresso','cad','Caderno de Erros','/estudos/#caderno','estudos',null,{exAl:1,fora:true});
