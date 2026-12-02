@@ -273,7 +273,7 @@ textarea{min-height:70px;resize:vertical}
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796239692';var K='bqufu-recarga-';
+<script>(function(){var V='1796243226';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -481,7 +481,11 @@ function editar(a,dia,minIni,pre){const novo=!a;
    </form>`);
   dl.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=fecha);
   const f=dl.querySelector('form'),inp=dl.querySelector('#bAl'),lst=dl.querySelector('#lAl'),msg=t=>dl.querySelector('.msg').textContent=t;
-  const rotBt=()=>{const bt=dl.querySelector('#btSalva');bt.textContent=esc_al?(novo||livre(a)?'Reservar e avisar o aluno':'Salvar e avisar o aluno'):(novo?'Reservar horário livre':'Salvar horário livre');};
+  /* o aluno só recebe aviso quando muda algo que ele vê (aluno, dia/horário, link, quem atende); check de realizado, registro e observação são só da equipe */
+  const avisa=()=>{if(novo||livre(a)||!esc_al)return true;if(esc_al.email!==a.email)return true;let v;try{v=valores();}catch(e){return true;}
+    return !v.ok||Math.abs(v.s-ini(a))>=60000||Math.abs(v.e-fim(a))>=60000||((f.link.value.trim()||null)!==(a.link||null))||(v.resp&&v.resp!==a.responsavel);};
+  const rotBt=()=>{const bt=dl.querySelector('#btSalva');bt.textContent=esc_al?(novo||livre(a)?'Reservar e avisar o aluno':avisa()?'Salvar e avisar o aluno':'Salvar (sem avisar o aluno)'):(novo?'Reservar horário livre':'Salvar horário livre');};
+  f.addEventListener('input',rotBt);f.addEventListener('change',rotBt);
   const lista=()=>{const q=semAc(inp.value);const L=ALUNOS.filter(x=>!q||(esc_al&&q===semAc(esc_al.nome))||semAc(x.nome).includes(q)||semAc(x.email).includes(q))
       .filter(x=>{if(todos||(esc_al&&esc_al.email===x.email)||(!novo&&a.email===x.email))return true;const m=marcado(x.email);return !m||(!novo&&m.id===a.id);});
     lst.innerHTML=`<div class="op livre${!esc_al?' on':''}" data-e=""><span>Sem aluno — deixar o horário livre</span><small>atribuir depois</small></div>`+(L.length?L.map(x=>`<div class="op${esc_al&&esc_al.email===x.email?' on':''}" data-e="${esc(x.email)}"><span>${esc(x.nome)}</span><small>${(()=>{const m=marcado(x.email);return m&&(novo||m.id!==a.id)?'já marcado '+dmy(ini(m))+' · ':'';})()}${esc(x.tipo)}</small></div>`).join(''):`<p class="pend" style="padding:10px 12px;margin:0">${q?'Nenhum aluno com esse nome':'Todos os alunos já têm atendimento marcado'}${todos?'':' (os que já têm horário ficam ocultos até o check de realizado)'}.</p>`);
@@ -493,7 +497,7 @@ function editar(a,dia,minIni,pre){const novo=!a;
     const C=AT.filter(b=>(novo||b.id!==a.id)&&!b.cancelado&&b.responsavel===v.resp&&new Date(b.inicio)<v.e&&new Date(b.fim)>v.s);
     const D=esc_al?AT.filter(b=>(novo||b.id!==a.id)&&!b.cancelado&&b.email&&b.email===esc_al.email&&new Date(b.inicio)<v.e&&new Date(b.fim)>v.s):[];
     box.innerHTML=(C.length?`<div class="avisochoque">Choque de horário: ${esc(nomeResp(v.resp))} já tem ${C.map(b=>esc(nomeA(b))+' ('+hTxt(ini(b))+'–'+hTxt(fim(b))+')').join(', ')}.</div>`:'')+(D.length?`<div class="avisochoque" style="margin-top:6px">Este aluno já tem atendimento nesse horário.</div>`:'');};
-  ['dia','ini','fim'].forEach(n=>f[n].addEventListener('input',checa));f.querySelectorAll('[name=resp]').forEach(r=>r.onchange=checa);checa();
+  ['dia','ini','fim'].forEach(n=>f[n].addEventListener('input',checa));f.querySelectorAll('[name=resp]').forEach(r=>r.onchange=checa);checa();rotBt();
   f.onsubmit=async ev=>{ev.preventDefault();const v=valores();
     if(!esc_al&&inp.value.trim()){msg('Escolha o aluno na lista (ou apague o nome para deixar o horário livre).');inp.focus();return;}
     if(!v.ok){msg('O horário de término precisa ser depois do início.');return;}
@@ -501,6 +505,7 @@ function editar(a,dia,minIni,pre){const novo=!a;
     if(!v.resp){msg('Escolha quem vai atender.');return;}
     if(!novo&&a.email&&!esc_al&&!confirm('Tirar '+a.nome+' deste horário? O horário fica livre e o aluno deixa de ver o atendimento.'))return;
     const row={email:esc_al?esc_al.email:null,inicio:v.s.toISOString(),fim:v.e.toISOString(),link:link||null,responsavel:v.resp,obs:f.obs.value.trim()||null};
+    if(!novo&&Math.abs(v.s-ini(a))<60000&&Math.abs(v.e-fim(a))<60000){row.inicio=a.inicio;row.fim=a.fim;} /* mesmo horário: não mexe (não gera aviso novo) */
     if(!novo&&f.real){const r_=f.real.checked&&esc_al;row.realizado_em=r_?(a.realizado_em||new Date().toISOString()):null;row.realizado_por=r_?(a.realizado_em?a.realizado_por||EMAIL:EMAIL):null;row.registro=f.reg.value.trim()||null;}
     const bt=f.querySelector('[type=submit]');bt.disabled=true;msg('');
     /* reserva nova COM aluno em cima de um horário livre da mesma pessoa: ocupa o horário livre (não fica duplicado nem continua na mensagem) */
@@ -518,7 +523,7 @@ function editar(a,dia,minIni,pre){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796239692" defer></script>
-<script src="../js/menu.js?v=1796239692" defer></script>
+<script src="../js/presenca.js?v=1796243226" defer></script>
+<script src="../js/menu.js?v=1796243226" defer></script>
 </body>
 </html>
