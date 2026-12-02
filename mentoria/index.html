@@ -419,9 +419,9 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos mentorados</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796237994"></script>
-<script src="../js/estatisticas.js?v=1796237994"></script>
-<script>(function(){var V='1796237994';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796238383"></script>
+<script src="../js/estatisticas.js?v=1796238383"></script>
+<script>(function(){var V='1796238383';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -432,7 +432,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796237994"></script>
+<script src="../js/visor.js?v=1796238383"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -568,12 +568,12 @@ async function telaForm(){
   abas('tabForm');
   $('app').innerHTML=`<div class="intro" id="intro"><h2>Meu perfil de estudos</h2><p>Responda com sinceridade: com essas respostas o Prof. Jazz monta o seu cronograma de estudos e a sua revisão. Leva uns 10 minutos. Você pode voltar aqui e alterar depois.</p></div>
   <form id="ck" novalidate>${S.map((s,i)=>`<section class="sec"><h3><span class="n">${i+1}</span>${esc(s.t)}</h3>${s.f.map(campo).join('')}</section>`).join('<div style="height:16px"></div>')}
-  <div class="send"><button class="btn pri" id="enviar" type="submit">Salvar perfil de estudos</button><span id="msg" role="status"></span><p class="recalc">Ao salvar, o seu Cronograma Semanal é atualizado na hora de acordo com o que você mudou aqui.</p></div></form>`;
+  <div class="send"><button class="btn pri" id="enviar" type="submit">Salvar perfil de estudos</button><span id="msg" role="status"></span><p class="recalc">Ao salvar, se você mudou a sua rotina (horas, compromissos, matérias), o seu Cronograma Semanal é atualizado na hora.</p></div></form>`;
   ['Escola',''].forEach((t,i)=>fxLinha(i?{}:{tipo:t}));$('fxAdd').onclick=()=>fxLinha();
   exemploAcoes();
   const fm=$('ck');fm.addEventListener('input',visiveis);fm.addEventListener('change',visiveis);
   let {data}=await SB.from('checkup').select('respostas,atualizado_em').eq('email',ALVO).maybeSingle();
-  if(data){preencher(data.respostas);$('intro').classList.add('done');$('intro').insertAdjacentHTML('beforeend',`<p style="margin-top:8px;color:var(--ok);font-weight:600">✓ Perfil de estudos salvo em ${new Date(data.atualizado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}. Se algo mudou, altere e clique em Salvar perfil de estudos: o cronograma é atualizado na hora.</p>`);$('enviar').textContent='Salvar perfil de estudos';}
+  if(data){preencher(data.respostas);$('intro').classList.add('done');$('intro').insertAdjacentHTML('beforeend',`<p style="margin-top:8px;color:var(--ok);font-weight:600">✓ Perfil de estudos salvo em ${new Date(data.atualizado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}. Se algo mudou, altere e clique em Salvar perfil de estudos.</p>`);$('enviar').textContent='Salvar perfil de estudos';}
   if(data&&!VER_SO_LEITURA())migraPerfil(data.respostas);
   visiveis();
   fm.onsubmit=async ev=>{ev.preventDefault();const r=ler();CAMPOS.forEach(f=>{if(f.show&&!f.show(r))delete r[f.k];});const f=faltando(r),m=$('msg');
@@ -585,13 +585,13 @@ async function telaForm(){
     $('enviar').disabled=true;m.className='';m.textContent='Salvando e atualizando o cronograma…';
     const agora=new Date().toISOString();
     const ROT=['acorda','dorme','horas_dia','disp','fixos','escola_turno','trabalha','cursinho','atividade','atividade_fixo','melhor_periodo','nivel','curso','lingua','situacao','aulas_mat','rev_tempo','redacao_freq','simulados'];
-    const mudou=true; // pedido do Prof. Jazz (02/12): salvar o perfil SEMPRE atualiza o Cronograma Semanal
+    const antes=data&&data.respostas;const mudou=!antes||ROT.some(k=>JSON.stringify(antes[k]??null)!==JSON.stringify(r[k]??null)); // só refaz o cronograma se mudou a rotina (horas, compromissos, matérias…)
     const {error}=await SB.from('checkup').upsert({email:ALVO,respostas:r,atualizado_em:agora},{onConflict:'email'});
     let recalc=false;if(!error&&mudou){try{const g=gerar(r);const B=paraBlocos(g);const c=await SB.from('cronograma').upsert({email:ALVO,blocos:B,atualizado_em:agora,atualizado_por:EMAIL},{onConflict:'email'});recalc=!c.error;if(recalc){const amanha=new Date();amanha.setDate(amanha.getDate()+1);const ds=amanha.getFullYear()+'-'+String(amanha.getMonth()+1).padStart(2,'0')+'-'+String(amanha.getDate()).padStart(2,'0');await SB.from('agenda_estudos').delete().eq('email',ALVO).eq('origem','crono').gte('data',ds);}}catch(e){}}
     if(!error)data={respostas:r,atualizado_em:agora};
     $('enviar').disabled=false;
     if(error){m.className='err';m.textContent='Não foi possível salvar: '+error.message;return;}
-    m.className=recalc?'ok':'err';m.innerHTML=(recalc?'✓ Perfil de estudos salvo e Cronograma Semanal atualizado.':'✓ Perfil de estudos salvo, mas não foi possível atualizar o Cronograma Semanal agora. Abra o Cronograma e clique em “Montar de novo pelo perfil de estudos”.')+' <button type="button" class="btn pri" id="verCrono" style="margin-left:8px">Ver meu Cronograma Semanal</button>';$('tabCrono').hidden=false;$('verCrono').onclick=telaCrono;$('enviar').textContent='Salvar perfil de estudos';};
+    m.className=(mudou&&!recalc)?'err':'ok';m.innerHTML=(!mudou?'✓ Perfil de estudos salvo! A sua rotina não mudou, então o seu Cronograma Semanal continua como estava.':recalc?'✓ Perfil de estudos salvo e Cronograma Semanal atualizado com a sua nova rotina.':'✓ Perfil de estudos salvo, mas não foi possível atualizar o Cronograma Semanal agora. Abra o Cronograma e clique em “Montar de novo pelo perfil de estudos”.')+' <button type="button" class="btn pri" id="verCrono" style="margin-left:8px">Ver meu Cronograma Semanal</button>';$('tabCrono').hidden=false;$('verCrono').onclick=telaCrono;$('enviar').textContent='Salvar perfil de estudos';};
 }
 
 /* ===== Área do professor ===== */
@@ -1974,8 +1974,8 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1796237994" defer></script>
-<script src="../js/gamificacao.js?v=1796237994" defer></script>
-<script src="../js/menu.js?v=1796237994" defer></script>
+<script src="../js/presenca.js?v=1796238383" defer></script>
+<script src="../js/gamificacao.js?v=1796238383" defer></script>
+<script src="../js/menu.js?v=1796238383" defer></script>
 </body>
 </html>
