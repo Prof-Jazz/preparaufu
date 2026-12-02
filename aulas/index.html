@@ -215,7 +215,7 @@ textarea{min-height:70px;resize:vertical}
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1796238383';var K='bqufu-recarga-';
+<script>(function(){var V='1796238923';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -226,7 +226,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796238383"></script>
+<script src="../js/visor.js?v=1796238923"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -270,7 +270,7 @@ $('gMode').onclick=()=>modo(!novo);
 $('gForm').onsubmit=async ev=>{ev.preventDefault();const email=$('gEmail').value.trim().toLowerCase(),password=$('gPass').value;$('gBtn').disabled=true;gm('Aguarde…',true);
   try{
     if(novo){if(password!==$('gPass2').value)throw new Error('As senhas não conferem.');
-      const {data:ok}=await SB.rpc('email_permitido',{e:email});if(!ok)throw new Error('Este e-mail ainda não foi liberado pelo Prof. Jazz.');
+      const {data:ok}=await SB.rpc('email_permitido',{e:email});if(!ok)throw new Error('Seu e-mail não está cadastrado em nossa plataforma. Procure o Professor Jazz.');
       const {data,error}=await SB.auth.signUp({email,password});
       if(error){if(/registered|exists/i.test(error.message))throw new Error('Esse e-mail já tem senha. Clique em “Já tenho senha — entrar”.');throw error;}
       if(!data.session){const r=await SB.auth.signInWithPassword({email,password});if(r.error)throw r.error;}
@@ -576,7 +576,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   try{const d=a.dataset.d,ini=new Date(d+'T'+(a.dataset.i||'00:00').slice(0,5)+':00'),fim=new Date(d+'T'+(a.dataset.f||'23:59').slice(0,5)+':00'),ag=new Date();
     if(ag>=new Date(ini.getTime()-30*60000)&&ag<=new Date(fim.getTime()+15*60000))SB.auth.getSession().then(r=>{const em=r&&r.data&&r.data.session&&(r.data.session.user.email||'').toLowerCase();if(em&&!sessionStorage.getItem('bqufu-exemplo'))SB.from('gam_eventos').insert({email:em,tipo:'ao_vivo',ref:String(a.dataset.aov)}).then(()=>{});});}catch(err){}});
 </script>
-<script src="../js/presenca.js?v=1796238383" defer></script>
-<script src="../js/menu.js?v=1796238383" defer></script>
+<script src="../js/presenca.js?v=1796238923" defer></script>
+<script src="../js/menu.js?v=1796238923" defer></script>
 </body>
 </html>

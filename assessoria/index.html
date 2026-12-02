@@ -450,9 +450,9 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796238383"></script>
-<script src="../js/estatisticas.js?v=1796238383"></script>
-<script>(function(){var V='1796238383';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796238923"></script>
+<script src="../js/estatisticas.js?v=1796238923"></script>
+<script>(function(){var V='1796238923';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,.adlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -1507,7 +1507,7 @@ $('gMode').onclick=()=>modo(!novo);
 $('gForm').onsubmit=async ev=>{ev.preventDefault();const email=$('gEmail').value.trim().toLowerCase(),password=$('gPass').value;$('gBtn').disabled=true;gm('Aguarde…',true);
   try{
     if(novo){if(password!==$('gPass2').value)throw new Error('As senhas não conferem.');
-      const {data:ok}=await SB.rpc('email_permitido',{e:email});if(!ok)throw new Error('Este e-mail ainda não foi liberado pelo Prof. Jazz.');
+      const {data:ok}=await SB.rpc('email_permitido',{e:email});if(!ok)throw new Error('Seu e-mail não está cadastrado em nossa plataforma. Procure o Professor Jazz.');
       const {data,error}=await SB.auth.signUp({email,password});
       if(error){if(/registered|exists/i.test(error.message))throw new Error('Esse e-mail já tem senha. Clique em “Já tenho senha — entrar”.');throw error;}
       if(!data.session){const r=await SB.auth.signInWithPassword({email,password});if(r.error)throw r.error;}
@@ -1534,8 +1534,8 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796238383" defer></script>
-<script src="../js/gamificacao.js?v=1796238383" defer></script>
-<script src="../js/menu.js?v=1796238383" defer></script>
+<script src="../js/presenca.js?v=1796238923" defer></script>
+<script src="../js/gamificacao.js?v=1796238923" defer></script>
+<script src="../js/menu.js?v=1796238923" defer></script>
 </body>
 </html>
