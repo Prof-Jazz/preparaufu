@@ -28,9 +28,10 @@
     den:'<path d="M4 21V4h11l-1 4 6 0-2 6H4"/>',
     ment:'<circle cx="12" cy="8" r="4"/><path d="M6 21v-1a6 6 0 0 1 12 0v1"/><path d="M17 4l2-2M19 6h2"/>',
     livro:'<path d="M2 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H2z"/><path d="M22 5a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h8z"/>',
+    troca:'<path d="M7 4 3 8l4 4"/><path d="M3 8h13a4 4 0 0 1 4 4"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8a4 4 0 0 1-4-4"/>',
     lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
-  var GI={Estudar:'livro',Organizar:'agenda',Progresso:'dash',Equipe:'enc'};
+  var GI={Estudar:'livro',Organizar:'agenda',Progresso:'dash',Equipe:'enc',Mentoria:'ment'};
   var TOPO=PG==='bancodequestoes';
   function mini(){try{var v=localStorage.getItem('bqufu-menu-mini-'+PG);return v==='1';}catch(e){return false;}}
   function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[k]||'')+'</svg>';}
@@ -54,6 +55,18 @@
     var mt=al&&r.ment&&!ex,ass=ex||r.asse||r.ment;    // mentorado / tem Assessoria
     var rec=function(k){return ass||r.rec.indexOf(k)>=0;};
     var L=[];function I(g,k,t,href,pg,btn,o){L.push(Object.assign({g:g,k:k,t:t,href:href,pg:pg,btn:btn},o||{}));}
+    // Prof. Jazz na área da Mentoria individual: o menu só tem a mentoria; sai dela só por "Trocar de área"
+    if(r.adm&&!ex&&(PG==='mentoria'||ss('bqufu-area')==='mentoria')){
+      I('Mentoria','ment','Mentorados','/mentoria/#mentorados','mentoria','tabResp');
+      I('Mentoria','dash','Dashboard dos mentorados','/mentoria/#dashboards','mentoria','tabDashs');
+      I('Mentoria','cadastro','Cadastro','/mentoria/#cadastro','mentoria','tabCad');
+      I('Mentoria','mat','Materiais para todos','/mentoria/#gerais','mentoria','tabGerais');
+      I('Mentoria','agenda','Atendimentos','/atendimentos/','atendimentos',null,{fora:true});
+      I('Mentoria','ver','Ver como aluno','/mentoria/#exemplo','mentoria','tabExM');
+      I('Mentoria','troca','Trocar de área','/?area=escolher','',null,{fora:true});
+      I('Estudar','banco','Banco de Questões','/bancodequestoes/','bancodequestoes');
+      I('Estudar','aulas','Minhas Aulas','/minhasaulas/','minhasaulas');
+      return {L:L,al:false,ex:false};}
     // Estudar
     I('Estudar','sala','Sala de Estudos','/estudos/#sala','estudos','tabSala');
     if(al)I('Estudar','cad','Caderno de Erros','/estudos/#caderno','estudos','tabCad');
@@ -177,7 +190,7 @@ body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
    s.querySelectorAll('a.it').forEach(function(a){a.classList.toggle('on',ativo(M.L[+a.dataset.i]));});
     // esconde no topo as abas desta página que já estão na lateral
     M.L.forEach(function(x){if(x.pg===PG&&x.btn){var b=el(x.btn);if(b)b.classList.add('mn-esc');}});
-    document.querySelectorAll('nav.subnav').forEach(function(n){var vs=[].some.call(n.querySelectorAll('button,a,span'),function(b){return !b.hidden&&!b.classList.contains('mn-esc')&&b.offsetParent!==null&&b.textContent.trim();});n.style.display=vs?'':'none';});}
+    document.querySelectorAll('nav.subnav').forEach(function(n){n.style.display='';var vs=[].some.call(n.querySelectorAll('button,a,span'),function(b){return !b.hidden&&!b.classList.contains('mn-esc')&&b.offsetParent!==null&&b.textContent.trim();});n.style.display=vs?'':'none';});}
   function posiciona(){var s=el('mnSide'),h=document.querySelector('body>header');if(!s||!h||innerWidth<=1000)return;s.style.top=Math.max(0,h.getBoundingClientRect().bottom)+'px';}
   function abreHash(){if(!location.hash)return;var h=location.hash;
     var it=M.L.filter(function(x){return x.pg===PG&&x.btn&&x.href.indexOf(h)>=0&&x.href.slice(x.href.indexOf('#'))===h;})[0];if(!it)return;
@@ -185,7 +198,7 @@ body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
   async function inicia(){
     if(typeof SB==='undefined'||!SB||!document.querySelector('body>header'))return;
     var r0=await SB.auth.getSession();var se=r0&&r0.data&&r0.data.session;if(!se)return;
-    var email=(se.user.email||'').toLowerCase();R=await papel(email);M=itens(R);
+    var email=(se.user.email||'').toLowerCase();R=await papel(email);if(PG==='mentoria'&&R.adm)ss('bqufu-area','mentoria');M=itens(R);
     if(!el('mnCss')){var st=document.createElement('style');st.id='mnCss';st.textContent=CSS;document.head.appendChild(st);}
     var s=document.createElement('aside');s.id='mnSide';document.body.appendChild(s);
     var v=document.createElement('div');v.id='mnVeu';v.onclick=function(){document.body.classList.remove('mn-aberto');};document.body.appendChild(v);

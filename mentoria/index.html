@@ -415,13 +415,13 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU" style="text-decoration:none"><img class="j" src="../bancodequestoes/logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="../bancodequestoes/logo/prepara_transp.png" alt="Prepara UFU"></a>
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a href="../bancodequestoes/">Banco de Questões</a><a href="../minhasaulas/">Minhas Aulas</a><a href="../estudos/">Sala de Estudos</a><button type="button" id="hdVolta" class="hdp" hidden>‹ Mentorados</button><button type="button" id="hdPuro" class="hdp am" hidden>Ver como aluno</button><a href="/?area=escolher" id="lkAreas" hidden>Trocar de área</a><button id="sair">Sair</button></nav>
 </header>
-<nav class="subnav" aria-label="Mentoria"><div class="in"><span id="snNome" hidden></span><button id="tabResp" hidden>Mentorados</button><button id="tabCad" hidden>Cadastro</button><button id="tabGerais" hidden>Materiais para todos</button><button id="tabInicio" hidden>Início</button><button id="tabDash" hidden>Meu Dashboard</button><button id="tabRaio" hidden>Raio-x do aluno</button><button id="tabPlano" hidden>Plano de Estudos</button><button id="tabCrono" hidden>Cronograma Semanal</button><button id="tabEnc" hidden>Encontros</button><button id="tabMat" hidden>Materiais</button><button id="tabForm" hidden>Perfil de estudos</button><button id="tabFaq" hidden>Dúvidas</button><button id="tabGeral" hidden></button><button id="tabExemplo" hidden></button></div></nav>
+<nav class="subnav" aria-label="Mentoria"><div class="in"><span id="snNome" hidden></span><button id="tabResp" hidden>Mentorados</button><button id="tabCad" hidden>Cadastro</button><button id="tabGerais" hidden>Materiais para todos</button><button id="tabInicio" hidden>Início</button><button id="tabDash" hidden>Meu Dashboard</button><button id="tabRaio" hidden>Raio-x do aluno</button><button id="tabPlano" hidden>Plano de Estudos</button><button id="tabCrono" hidden>Cronograma Semanal</button><button id="tabEnc" hidden>Encontros</button><button id="tabMat" hidden>Materiais</button><button id="tabForm" hidden>Perfil de estudos</button><button id="tabFaq" hidden>Dúvidas</button><button id="tabDashs" hidden>Dashboard dos mentorados</button><button id="tabExM" hidden>Ver como aluno</button><button id="tabGeral" hidden></button><button id="tabExemplo" hidden></button></div></nav>
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos mentorados</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796189984"></script>
-<script src="../js/estatisticas.js?v=1796189984"></script>
-<script>(function(){var V='1796189984';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796190401"></script>
+<script src="../js/estatisticas.js?v=1796190401"></script>
+<script>(function(){var V='1796190401';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -432,7 +432,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796189984"></script>
+<script src="../js/visor.js?v=1796190401"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1433,7 +1433,7 @@ FAQ.unshift(['Mentoria individual',[
   ['Onde vejo o próximo encontro?','Na aba Início e na aba Encontros. No dia, aparece o botão "Entrar no encontro" com o link da reunião. Depois de cada encontro, os combinados ficam registrados ali.'],
   ['O meu plano é igual ao de outros alunos?','Não. O Prof. Jazz monta e ajusta o seu plano individualmente, semana a semana. Marque cada assunto quando terminar de estudar: ele acompanha o seu progresso.'],
   ['Onde ficam os meus materiais?','Na aba Materiais. Há pastas só suas e pastas com materiais para todos os alunos da mentoria.']]]);
-const MTABS=['tabDash','tabInicio','tabResp','tabCad','tabGerais','tabRaio','tabCrono','tabPlano','tabEnc','tabMat','tabForm','tabFaq'];
+const MTABS=['tabDashs','tabDash','tabInicio','tabResp','tabCad','tabGerais','tabRaio','tabCrono','tabPlano','tabEnc','tabMat','tabForm','tabFaq'];
 let MLISTA=null,ANOME='',PURO=false;
 const DSEMC=['dom','seg','ter','qua','qui','sex','sáb'],DSEML=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
 const hhm=t=>t?String(t).slice(0,5):'';
@@ -1442,7 +1442,7 @@ const iniciais=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]||'').slice(0,2)
 const linkOk=u=>/^https?:\/\//i.test(String(u||'').trim());
 function abas(on){$('app').classList.toggle('largo',!['tabForm','tabFaq'].includes(on));MTABS.forEach(t=>$(t)&&$(t).classList.toggle('on',t===on));}
 function menuM(){const adm=IS_ADMIN&&!EXMODO,aluno=!IS_ADMIN||EXMODO;
-  ['tabResp','tabCad','tabGerais'].forEach(t=>$(t).hidden=!adm);
+  ['tabResp','tabCad','tabGerais','tabDashs','tabExM'].forEach(t=>$(t).hidden=!adm);
   ['tabInicio','tabPlano','tabCrono','tabEnc','tabMat','tabForm','tabFaq'].forEach(t=>$(t).hidden=!aluno);
   $('tabDash').hidden=!aluno;$('tabDash').textContent=IS_ADMIN?'Dashboard do aluno':'Meu Dashboard';$('tabRaio').hidden=!(IS_ADMIN&&EXMODO);$('exBar').hidden=!EXMODO;
   $('exBar').hidden=true;$('snNome').hidden=!(EXMODO&&!PURO);$('snNome').textContent=ANOME||'';$('hdVolta').hidden=!EXMODO||PURO;$('hdPuro').hidden=!EXMODO;$('hdPuro').textContent=PURO?'Sair do modo aluno':'Ver como aluno';$('hdPuro').title=PURO?'Voltar a gerenciar '+(ANOME||''):'Ver exatamente o que '+(ANOME||'o aluno')+' vê';
@@ -1609,8 +1609,18 @@ async function telaCad(){abas('tabCad');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>desativar(L.find(a=>a.email===b.dataset.ds),telaCad));
   $('app').querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>reativar(L.find(a=>a.email===b.dataset.at),telaCad));
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{const e=b.dataset.r;if(!confirm('Remover '+e+' da mentoria individual? Ele perde o acesso a esta área. O plano, os encontros e os materiais dele ficam guardados.'))return;const {error}=await SB.from('mentorados').delete().eq('email',e);await telaCad();$('cadMsg').textContent=error?error.message:'Removido da mentoria: '+e;});}
+/* Dashboard dos mentorados (professor): escolhe o aluno e abre o Dashboard dele, sem sair da área da mentoria */
+async function telaDashs(){abas('tabDashs');$('app').innerHTML='<p class="pend">Carregando…</p>';if(window.Gami){try{AVMM=await Gami.avMapa();}catch(e){}}
+  let L;try{L=(await mLista()).filter(a=>a.email!==EXEMPLO);}catch(e){$('app').innerHTML=`<div class="aviso"><p>${esc(e.message)}</p></div>`;return;}
+  const at=L.filter(a=>!a.desativado_em),ds=L.filter(a=>a.desativado_em);
+  const cd=a=>`<button class="mcard" data-d="${esc(a.email)}" data-n="${esc(a.nome)}">${AVMM[String(a.email).toLowerCase()]&&window.Gami?Gami.avHtml(AVMM[String(a.email).toLowerCase()],a.nome,44):`<span class="mav">${esc(iniciais(a.nome))}</span>`}<span class="mci"><b>${esc(a.nome)}</b><small>${a.itens?`Plano: ${a.feitos} de ${a.itens} assuntos (${Math.round(100*a.feitos/a.itens)}%)`:'Plano ainda não montado'}</small>${a.desativado_em?'<span class="mtags"><i class="t ruim">acesso desativado</i></span>':''}</span><span class="seta">›</span></button>`;
+  $('app').innerHTML=`<div class="intro"><h2>Dashboard dos mentorados</h2><p>Escolha o aluno da mentoria individual para ver o Dashboard dele: tempo de estudo, questões, aproveitamento por matéria, plano, conquistas e simulados.</p></div>
+   <div class="mgrid">${at.map(cd).join('')||'<p class="pend">Nenhum mentorado ainda.</p>'}</div>${ds.length?`<h3 style="margin:18px 0 8px">Com acesso desativado</h3><div class="mgrid" style="opacity:.72">${ds.map(cd).join('')}</div>`:''}`;
+  $('app').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{EXMODO=true;ALVO=b.dataset.d;ANOME=b.dataset.n;try{sessionStorage.setItem('bqufu-mentoria-ver',JSON.stringify({email:ALVO,nome:ANOME}));}catch(e){}menuM();telaDash();window.scrollTo(0,0);});}
 async function telaDash(){abas('tabDash');
   await dashM(ALVO,'');if(!$('tabDash').classList.contains('on'))return;const app=$('app');const w=document.createElement('div');w.className='dashm';while(app.firstChild)w.appendChild(app.firstChild);app.appendChild(w);
+  if(IS_ADMIN&&EXMODO&&!PURO&&MLISTA&&MLISTA.length>1){const t=document.createElement('div');t.className='intro';t.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px';t.innerHTML=`<b>Dashboard de</b><select id="dSel" style="flex:1;min-width:220px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit">${MLISTA.filter(a=>a.email!==EXEMPLO||ALVO===EXEMPLO).map(a=>`<option value="${esc(a.email)}"${a.email===ALVO?' selected':''}>${esc(a.nome)}${a.desativado_em?' (desativado)':''}</option>`).join('')}</select>`;w.insertBefore(t,w.firstChild);
+    t.querySelector('#dSel').onchange=e=>{const a=MLISTA.find(x=>x.email===e.target.value);if(!a)return;ALVO=a.email;ANOME=a.nome;try{sessionStorage.setItem('bqufu-mentoria-ver',JSON.stringify({email:ALVO,nome:ANOME}));}catch(e){}menuM();telaDash();};}
   /* conquistas + simulados (js/gamificacao.js) */
   const ex=document.createElement('div');ex.innerHTML=`<div class="card" style="margin-top:16px"><h3 style="margin:0 0 10px">Conquistas</h3><div id="pnConq"></div></div><div style="margin-top:16px" id="pnSim"></div>${EXMODO?'<div class="card" style="margin-top:16px"><details><summary style="cursor:pointer;font-weight:800">Ver todos os troféus</summary><div id="pnTrof" style="margin-top:14px"></div></details></div>':''}`;w.appendChild(ex);
   const espera=()=>window.Gami?Promise.resolve(window.Gami):new Promise(r=>{const t=setInterval(()=>{if(window.Gami){clearInterval(t);r(window.Gami);}},100);});
@@ -1774,7 +1784,9 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
   if(!ar||!ar.mentoria){let des=false;try{des=!!(await SB.rpc('acesso_desativado')).data;}catch(e){}$('app').innerHTML=`<div class="aviso"><h2>Área da Mentoria Individual</h2><p>${des?'Seu acesso está temporariamente desativado. Fale com o Prof. Jazz.':'Esta área é exclusiva dos alunos da mentoria individual com o Prof. Jazz.'}</p><p><a class="btn pri" href="/" style="text-decoration:none">Voltar ao início</a></p></div>`;return;}
   window.AMBAS=!!(ar.turma&&ar.mentoria);$('lkAreas').hidden=!AMBAS;
   ALVO=EMAIL;
-  $('tabResp').onclick=telaMentorados;$('tabCad').onclick=telaCad;$('tabGerais').onclick=telaGerais;$('tabInicio').onclick=telaInicio;$('tabRaio').onclick=telaRaio;$('tabDash').onclick=telaDash;$('tabPlano').onclick=()=>telaPlano();$('tabCrono').onclick=telaCrono;$('tabEnc').onclick=telaEnc;$('tabMat').onclick=telaMat;$('tabForm').onclick=telaForm;$('tabFaq').onclick=telaFaq;
+  /* menu lateral da área da mentoria: estas abas saem da área do aluno que está aberta e voltam à visão de professor */
+  const sai=f=>()=>{if(EXMODO||PURO){PURO=false;IS_ADMIN=EMAIL===ADMIN;EXMODO=false;ALVO=EMAIL;ANOME='';try{sessionStorage.removeItem('bqufu-mentoria-ver');sessionStorage.removeItem('bqufu-mentoria-puro');}catch(e){}menuM();}f();window.scrollTo(0,0);};
+  $('tabResp').onclick=sai(telaMentorados);$('tabCad').onclick=sai(telaCad);$('tabGerais').onclick=sai(telaGerais);$('tabDashs').onclick=sai(telaDashs);$('tabExM').onclick=sai(()=>modoExemplo(true));$('tabInicio').onclick=telaInicio;$('tabRaio').onclick=telaRaio;$('tabDash').onclick=telaDash;$('tabPlano').onclick=()=>telaPlano();$('tabCrono').onclick=telaCrono;$('tabEnc').onclick=telaEnc;$('tabMat').onclick=telaMat;$('tabForm').onclick=telaForm;$('tabFaq').onclick=telaFaq;
   $('exSair').onclick=saiAluno;$('exTroca').onclick=saiAluno;
   $('hdVolta').onclick=saiAluno;$('hdPuro').onclick=()=>$('exPuro').click();
   $('exPuro').onclick=()=>{const atual=MTABS.find(t=>$(t).classList.contains('on'));PURO=!PURO;IS_ADMIN=!PURO;try{PURO?sessionStorage.setItem('bqufu-mentoria-puro','1'):sessionStorage.removeItem('bqufu-mentoria-puro');}catch(e){}menuM();const mapa={tabInicio:telaInicio,tabDash:telaDash,tabPlano:()=>telaPlano(),tabCrono:telaCrono,tabEnc:telaEnc,tabMat:telaMat,tabForm:telaForm,tabFaq:telaFaq};(mapa[atual]||telaInicio)();window.scrollTo(0,0);};
@@ -1961,8 +1973,8 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1796189984" defer></script>
-<script src="../js/gamificacao.js?v=1796189984" defer></script>
-<script src="../js/menu.js?v=1796189984" defer></script>
+<script src="../js/presenca.js?v=1796190401" defer></script>
+<script src="../js/gamificacao.js?v=1796190401" defer></script>
+<script src="../js/menu.js?v=1796190401" defer></script>
 </body>
 </html>
