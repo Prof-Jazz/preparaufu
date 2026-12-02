@@ -273,20 +273,26 @@ textarea{min-height:70px;resize:vertical}
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796239315';var K='bqufu-recarga-';
+<script>(function(){var V='1796239633';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
-function recarrega(t){try{sessionStorage.setItem(K+t,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',t);location.replace(u.toString());}
+/* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
+function recarrega(t,volta){try{sessionStorage.setItem(K+t,'1')}catch(e){}
+  if(volta){try{sessionStorage.setItem('bqufu-volta',JSON.stringify({p:location.pathname,y:Math.round(scrollY),x:window.__estado?window.__estado():null,t:Date.now()}));}catch(e){}}
+  var u=new URL(location.href);u.searchParams.set('v',t);location.replace(u.toString());}
 function aviso(t){if(document.getElementById('novaVer'))return;try{if(sessionStorage.getItem('bqufu-aviso-fechado-'+t))return;}catch(e){}
   var d=document.createElement('div');d.id='novaVer';d.setAttribute('role','status');
   d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:10px;background:#16304F;color:#fff;border:1px solid rgba(242,200,17,.55);border-left:5px solid #F2C811;border-radius:12px;padding:10px 10px 10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:calc(100vw - 32px)';
   d.innerHTML='<button type="button" data-a style="background:none;border:0;color:#fff;font:inherit;cursor:pointer;text-align:left;padding:0">Saiu uma atualização da plataforma. <u style="color:#F2C811">Clique aqui para atualizar</u></button><button type="button" data-x aria-label="Fechar" title="Fechar" style="background:rgba(255,255,255,.14);border:0;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font:700 16px/1 system-ui,sans-serif;flex:none">×</button>';
-  d.querySelector('[data-a]').onclick=function(){recarrega(t);};
+  d.querySelector('[data-a]').onclick=function(){recarrega(t,true);};
   d.querySelector('[data-x]').onclick=function(){try{sessionStorage.setItem('bqufu-aviso-fechado-'+t,'1')}catch(e){}d.remove();};
   (document.body||document.documentElement).appendChild(d);}
 function confere(abrindo){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   if(abrindo){try{if(sessionStorage.getItem(K+t))return;}catch(e){}recarrega(t);return;}
   aviso(t);}).catch(function(){});}
+try{var VO=JSON.parse(sessionStorage.getItem('bqufu-volta')||'null');sessionStorage.removeItem('bqufu-volta');
+  if(VO&&VO.p===location.pathname&&Date.now()-VO.t<300000){window.__volta=VO;
+    if(!VO.x&&VO.y>0){var t0=Date.now();(function rola(){if(document.documentElement.scrollHeight>=VO.y+innerHeight*.5){scrollTo(0,VO.y);if(Date.now()-t0<2500)setTimeout(rola,500);return;}if(Date.now()-t0<15000)setTimeout(rola,300);})();}}}catch(e){}
 confere(true);
 addEventListener('pageshow',function(e){if(e.persisted)confere(false);});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')confere(false);});
@@ -512,7 +518,7 @@ function editar(a,dia,minIni,pre){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796239315" defer></script>
-<script src="../js/menu.js?v=1796239315" defer></script>
+<script src="../js/presenca.js?v=1796239633" defer></script>
+<script src="../js/menu.js?v=1796239633" defer></script>
 </body>
 </html>
