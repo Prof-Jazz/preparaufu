@@ -85,6 +85,26 @@ header{background:var(--head);padding:14px 22px;display:flex;align-items:center;
   .tabs .theme{position:absolute;top:13px;right:12px;margin:0}
 }
 @media (max-width:380px){.logos{gap:7px}.logos img.j{height:28px}.logos img.p{height:20px}.logos img.u{height:25px}.tabs button{padding:6px 9px;font-size:12.5px}}
+/* cabeçalho do Banco em grade: [logos | título | conta] / [menu da plataforma | Questões · Análise] */
+.vis{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.vis button{font:700 14px var(--body);border:0;background:transparent;color:#C9D3E0;padding:8px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.vis button:hover{color:#fff}.vis button[aria-pressed="true"]{background:var(--azul);color:#fff;box-shadow:0 2px 8px rgba(58,140,203,.35)}
+header .tabs{align-items:center}header .tabs>.sair,header .tabs>#admBtn,header .tabs>.theme{height:40px}
+header .tabs .sair{padding:0 16px}
+@media (min-width:761px){
+  header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:22px;row-gap:0;padding:14px 26px 12px}
+  header>.logos{grid-column:1;grid-row:1}header>.ttl{grid-column:2;grid-row:1;margin:0;min-width:0}
+  header>.ttl h1,header>.ttl p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header>.tabs{grid-column:3;grid-row:1;margin:0;flex-wrap:nowrap;gap:8px}
+  header>.vis{grid-column:3;grid-row:2;justify-self:end;margin-top:12px}
+  header>#mnTop{grid-column:1/3;grid-row:2;margin-top:12px!important;padding-top:0!important;border-top:0!important}
+  header::after{content:"";grid-column:1/-1;grid-row:2;align-self:start;height:1px;background:rgba(255,255,255,.12);pointer-events:none}
+  header>#mnBtn{grid-column:1;grid-row:1}
+}
+@media (min-width:761px) and (max-width:1000px){header{grid-template-columns:auto auto minmax(0,1fr) auto}header>#mnBtn{grid-column:1}header>.logos{grid-column:2}header>.ttl{grid-column:3}header>.tabs{grid-column:4}header>.vis{grid-column:1/-1;justify-self:start}}
+@media (min-width:761px) and (max-width:1180px){header>.ttl p{display:none}}
+@media (max-width:480px){.logos img.u,.logos .sep:nth-of-type(2){display:none}}
+@media (max-width:760px){.vis{flex:1 1 100%;justify-content:stretch}.vis button{flex:1;padding:8px 10px;font-size:13px}}
 @media (max-width:760px){html,body{overflow-x:clip}}
 .wrap{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;padding:18px;max-width:1440px;margin:0 auto}
 .lado{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 24px);min-width:0}
@@ -260,7 +280,8 @@ td.h{font-weight:700}.z{color:var(--line)}
 <header>
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU" style="text-decoration:none"><img class="j" src="logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="logo/prepara_transp.png" alt="Prepara UFU"><span class="sep"></span><img class="u" src="logo/ufu_branco.png" alt="Universidade Federal de Uberlândia"></a>
   <div class="ttl"><h1>Banco de Questões UFU</h1><p>O maior e mais completo banco de questões da UFU</p></div>
-  <nav class="tabs" aria-label="Visões"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="lkAul" href="../minhasaulas/" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Minhas Aulas</a><a class="lkAul" href="../estudos/" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Sala de Estudos</a><a class="lkAul" href="../aulas/#agenda" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Agenda</a><a class="lkAul" href="../aulas/#materiais" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Materiais</a><a id="ckBtn" href="../assessoria/" hidden style="font:600 14px var(--body);border:1px solid var(--amarelo);color:var(--amarelo);padding:7px 14px;border-radius:999px;text-decoration:none">Assessoria</a><button id="admBtn" hidden>Alunos</button><button class="sair" id="sairBtn" title="Sair">Sair</button><button id="tabQ" aria-pressed="true">Questões</button><button id="tabI" aria-pressed="false">Análise de Incidência</button></nav>
+  <nav class="tabs" aria-label="Conta"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="lkAul" href="../minhasaulas/" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Minhas Aulas</a><a class="lkAul" href="../estudos/" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Sala de Estudos</a><a class="lkAul" href="../aulas/#agenda" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Agenda</a><a class="lkAul" href="../aulas/#materiais" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Materiais</a><a id="ckBtn" href="../assessoria/" hidden style="font:600 14px var(--body);border:1px solid var(--amarelo);color:var(--amarelo);padding:7px 14px;border-radius:999px;text-decoration:none">Assessoria</a><button id="admBtn" hidden>Alunos</button><button class="sair" id="sairBtn" title="Sair">Sair</button></nav>
+  <nav class="vis" aria-label="Visões do banco"><button id="tabQ" aria-pressed="true">Questões</button><button id="tabI" aria-pressed="false">Análise de Incidência</button></nav>
 </header>
 <div class="wrap">
  <div class="lado"><div class="ltabs" role="tablist"><button type="button" id="ltF" class="on">Filtros</button><button type="button" id="ltL">Minha lista <b id="ltN">0</b></button><button type="button" id="ltP">Post-its <b id="ltPN">0</b></button></div>
@@ -299,7 +320,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1796188476';var K='bqufu-recarga-';
+<script>(function(){var V='1796188670';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -310,7 +331,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796188476"></script>
+<script src="../js/qtexto.js?v=1796188670"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -964,7 +985,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796188476" defer></script>
-<script src="../js/menu.js?v=1796188476" defer></script>
+<script src="../js/presenca.js?v=1796188670" defer></script>
+<script src="../js/menu.js?v=1796188670" defer></script>
 </body>
 </html>

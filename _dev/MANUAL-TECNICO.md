@@ -201,3 +201,4 @@ git add -A && git -c user.name=Prof-Jazz commit -m "..." && git push origin HEAD
 - 02/12: **Avatares** (60 + o do professor), escolha obrigatória no 1º acesso, cabeçalho com avatar e cápsula de troféus separados. Ver seção 5e.
 - 02/12: Caderno de Erros: em questão do Banco, "Resolver de novo" usa sempre o gabarito oficial (obs "Gabarito X" gravado na criação); o aluno não informa mais gabarito de questão do Banco (um registro antigo tinha gabarito digitado errado e contou acerto).
 - 02/12: avatares das profissões em versão feminina e masculina (75 no total; as 15 versões únicas antigas saíram, ninguém as tinha escolhido).
+- 02/12: Banco: cabeçalho em grade — linha 1 [logos | título | avatar+troféus, tema, Sair], linha 2 [menu Estudar/Organizar/Progresso | seletor Questões · Análise de Incidência (`nav.vis`)]; no celular o logo da UFU some (≤480 px) e o seletor ocupa a largura toda.
