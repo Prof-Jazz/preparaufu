@@ -74,9 +74,10 @@
   function escolher(op){op=op||{};css();return new Promise(function(res){var sel=op.atual||null;
     var d=document.createElement('div');d.className='gm-pick';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
     d.innerHTML='<div class="bx"><h2>'+(op.obrig?'Escolha seu avatar':'Trocar avatar')+'</h2><p class="sub">'+(op.ver?'Você está escolhendo para '+esc(op.nome||'o aluno')+'. ':'')+'Ele aparece ao lado do seu nome na plataforma: no cabeçalho, no Estudando agora, nas mensagens e no fórum das aulas. Você pode trocar quando quiser clicando nele.</p>'+
+      (op.prof?'<h4>Exclusivo do professor</h4><div class="gr"><button type="button" class="op'+(sel==='avatar-professor-jazz'?' on':'')+'" data-av="avatar-professor-jazz"><img src="'+avUrl('avatar-professor-jazz',1)+'" alt=""><span>Prof. Jazz</span></button></div>':'')+
       AVG.map(function(g){return '<h4>'+g[0]+'</h4><div class="gr">'+AVLIST.filter(function(a){return a.n>=g[1]&&a.n<=g[2];}).map(function(a){return '<button type="button" class="op'+(a.id===sel?' on':'')+'" data-av="'+a.id+'"><img src="'+avUrl(a.id,1)+'" alt=""><span>'+esc(a.nome)+'</span></button>';}).join('')+'</div>';}).join('')+
       '<div class="rod"><span class="esc" id="gmPEsc"></span>'+(op.obrig?'':'<button type="button" class="cc">Cancelar</button>')+'<button type="button" class="ok"'+(sel?'':' disabled')+'>Confirmar</button></div><p class="pend" id="gmPMsg" style="color:#e11d48;margin:0 0 12px"></p></div>';
-    function mostra(){var a=AVLIST.filter(function(x){return x.id===sel;})[0];d.querySelector('#gmPEsc').innerHTML=a?'<img src="'+avUrl(a.id)+'" alt="">'+esc(a.nome):'Toque num avatar para escolher';d.querySelector('.ok').disabled=!a;}
+    function mostra(){var a=(sel==='avatar-professor-jazz'?[{id:sel,nome:'Prof. Jazz'}]:[]).concat(AVLIST).filter(function(x){return x.id===sel;})[0];d.querySelector('#gmPEsc').innerHTML=a?'<img src="'+avUrl(a.id)+'" alt="">'+esc(a.nome):'Toque num avatar para escolher';d.querySelector('.ok').disabled=!a;}
     d.querySelectorAll('.op').forEach(function(b){b.onclick=function(){sel=b.dataset.av;d.querySelectorAll('.op').forEach(function(x){x.classList.toggle('on',x===b);});mostra();};});
     var cc=d.querySelector('.cc');if(cc)cc.onclick=function(){d.remove();document.documentElement.style.overflow='';res(null);};
     d.querySelector('.ok').onclick=async function(){var b=this;b.disabled=true;var em=op.email;
@@ -220,13 +221,13 @@
     var prim=String(nome||'').trim().split(/\s+/)[0]||'Você';
     var old=document.getElementById('gmChip');if(old)old.remove();
     var c=document.createElement('div');c.id='gmChip';c.className='gm-hd';
-    var h='<button type="button" class="gm-eu" title="'+(ctx.email===ADMIN&&eu?'Prof. Jazz':'Trocar avatar')+'">'+avHtml(av,nome,38)+'<span class="nm">'+esc(prim)+'</span></button>';
+    var h='<button type="button" class="gm-eu" title="'+'Trocar avatar'+'">'+avHtml(av,nome,38)+'<span class="nm">'+esc(prim)+'</span></button>';
     if(L){L.sort(function(x,y){return y.nivel-x.nivel||new Date(y.em)-new Date(x.em);});
       h+='<span class="sep" aria-hidden="true"></span><button type="button" class="gm-tr" title="Minhas Conquistas">'+(L.length?L.slice(0,3).map(function(t,i){return '<img class="t'+i+'" src="'+img(t.id)+'" alt="">';}).join('')+(L.length>1?'<span class="mais m1">+'+(L.length-1)+'</span>':'')+(L.length>3?'<span class="mais m3">+'+(L.length-3)+'</span>':''):'<span class="mais">0 troféus</span>')+'</button>';}
     c.innerHTML=h;
     var ir=function(){if(location.pathname.indexOf('/estudos/')===0)location.hash='#conquistas';else location.href='/estudos/#conquistas';};
     var tr=c.querySelector('.gm-tr');if(tr)tr.onclick=ir;
-    c.querySelector('.gm-eu').onclick=async function(){if(ctx.email===ADMIN&&eu)return;var x=await escolher({atual:av,email:a?email:null,ver:!!a,nome:nome});if(x)chip(ctx);};
+    c.querySelector('.gm-eu').onclick=async function(){var x=await escolher({atual:av,email:a?email:null,ver:!!a,nome:nome,prof:ctx.email===ADMIN&&eu});if(x)chip(ctx);};
     var nav=hd.querySelector('nav.tabs');if(nav)nav.insertBefore(c,nav.firstChild);else hd.appendChild(c);
     return L;}
   /* avisos: um resumo na 1ª vez (troféus retroativos ou vários de uma vez) ou "Nova conquista: X" */
