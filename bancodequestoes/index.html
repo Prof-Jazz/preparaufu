@@ -233,6 +233,12 @@ td.h{font-weight:700}.z{color:var(--line)}
 #adm .x{font:600 12.5px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:4px 8px;cursor:pointer;margin-left:4px}
 #adm .x.del{color:var(--bad)}
 @media (max-width:600px){#adm .add{grid-template-columns:1fr}}
+#simbBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:18px;background:linear-gradient(120deg,#1d4ed8,#7b2ff7 60%,#f107a3);color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.3);max-width:calc(100vw - 24px)}
+#simbBar small{display:block;font-weight:700;opacity:.9;font-size:12px}#simbBar b{font:900 24px var(--display,inherit);font-variant-numeric:tabular-nums;margin-right:6px}#simbBar span{font-size:12.5px;opacity:.92}
+#simbBar .btn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)}#simbBar .btn.pri{background:#fff;color:#7b2ff7;border-color:#fff}
+.alt.simsel{background:#7b2ff7!important;color:#fff!important;border-color:#7b2ff7!important}
+.simbRes{position:fixed;inset:0;z-index:90;background:rgba(5,10,20,.6);display:grid;place-items:center;padding:16px}.simbRes .bx{width:min(460px,100%);border-radius:22px;background:var(--card,#fff);color:var(--ink,#222);padding:22px;text-align:center}
+.simbRes .big{font:900 34px var(--display,inherit);margin:6px 0}.simbRes .dl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.simbRes .dl span{padding:4px 9px;border-radius:99px;background:var(--soft,#eee);font-size:12.5px}
 </style>
 </head>
 <body>
@@ -293,7 +299,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1796079047';var K='bqufu-recarga-';
+<script>(function(){var V='1796186234';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -304,7 +310,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796079047"></script>
+<script src="../js/qtexto.js?v=1796186234"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -341,8 +347,48 @@ function renderQ(L){const v=$('viewQ');
   if(!L.length){v.innerHTML='<div class="empty">Nenhuma questão com esses filtros. Limpe a busca ou amplie os anos.</div>';return;}
   v.innerHTML=L.slice(0,shown).map(card).join('')+(L.length>shown?`<button class="btn pri more" id="more">Mostrar mais ${Math.min(20,L.length-shown)} (faltam ${L.length-shown})</button>`:'');
   const m=$('more');if(m)m.onclick=()=>{shown+=20;render(false);};
-  v.querySelectorAll('.card').forEach(c=>montaTexto(c));v.querySelectorAll('img[data-src]').forEach(async im=>{const o=B.find(x=>x.i===im.dataset.src);im.onload=()=>desenhaAnot(im.closest('.card'));if(im.hidden)return;try{im.src=await imgURL(o);}catch(e){im.alt='Não foi possível carregar a imagem desta questão.';}});}
+  v.querySelectorAll('.card').forEach(c=>{montaTexto(c);vigia(c);});v.querySelectorAll('img[data-src]').forEach(async im=>{const o=B.find(x=>x.i===im.dataset.src);im.onload=()=>desenhaAnot(im.closest('.card'));if(im.hidden)return;try{im.src=await imgURL(o);}catch(e){im.alt='Não foi possível carregar a imagem desta questão.';}});}
 const bundles={};
+/* tempo na questão (anti-"farmar" dos troféus: < 20 s não conta): desde que o cartão apareceu na tela ou desde a resposta anterior */
+const VISTO={};let ULTRESP=0;
+const OBSV='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.dataset.i;if(id&&!VISTO[id])VISTO[id]=Date.now();}}),{threshold:0.35}):null;
+function vigia(c){if(OBSV)OBSV.observe(c);}
+function tempoQ(id){const ag=Date.now(),t0=Math.max(VISTO[id]||0,ULTRESP||0)||ag;return Math.max(0,Math.round((ag-t0)/1000));}
+/* ===== Modo simulado (Minha lista): cronômetro, correção só no fim, registro em "simulados" (troféus do Dia D) ===== */
+let SIMB=null,SIMBT=null;
+const simbKey=()=>'bqufu-simb-'+EMAIL_B;
+function simbSalva(){try{SIMB?localStorage.setItem(simbKey(),JSON.stringify(SIMB)):localStorage.removeItem(simbKey());}catch(e){}}
+function simbLiq(){if(!SIMB)return 0;const ag=Date.now();return Math.max(0,Math.round((ag-SIMB.inicio)/1000-SIMB.pausaSeg-(SIMB.pausadoEm?(ag-SIMB.pausadoEm)/1000:0)));}
+const simbRel=x=>[Math.floor(x/3600),Math.floor(x%3600/60),x%60].map(v=>String(v).padStart(2,'0')).join(':');
+function simbFeitas(){return SIMB?SIMB.ids.filter(id=>RESP[id]&&new Date(RESP[id].criado).getTime()>=SIMB.inicio-1000):[];}
+function simbComeca(){const L=cart.filter(id=>{const o=B.find(x=>x.i===id);return o&&o.g!=='N';});
+  if(L.length<15&&!confirm('Sua lista tem '+L.length+' questões. Para valer pontos no Dia D, o simulado precisa de 15 questões ou mais (45 ou mais = simulado completo). Começar mesmo assim?'))return;
+  if(L.length>=15&&!confirm('Modo simulado: o cronômetro começa agora e as respostas só são corrigidas quando você encerrar. Conta no Dia D com pelo menos 1,5 minuto por questão. Começar?'))return;
+  SIMB={inicio:Date.now(),pausas:0,pausaSeg:0,pausadoEm:null,ids:L};simbSalva();simbBarra();render();}
+function simbBarra(){let b=$('simbBar');if(!SIMB){if(b)b.remove();clearInterval(SIMBT);return;}
+  if(!b){b=document.createElement('div');b.id='simbBar';document.body.appendChild(b);}
+  b.innerHTML=`<div><small>Modo simulado${SIMB.pausadoEm?' · pausado':''}</small><b id="simbRel">${simbRel(simbLiq())}</b><span id="simbN"></span></div><button class="btn" id="simbPz">${SIMB.pausadoEm?'Continuar':'Pausar'}</button><button class="btn pri" id="simbFim">Encerrar e corrigir</button><button class="btn" id="simbX" title="Sair sem registrar">Cancelar</button>`;
+  $('simbPz').onclick=()=>{if(SIMB.pausadoEm){SIMB.pausaSeg+=(Date.now()-SIMB.pausadoEm)/1000;SIMB.pausadoEm=null;}else{SIMB.pausadoEm=Date.now();SIMB.pausas++;}simbSalva();simbBarra();};
+  $('simbFim').onclick=simbEncerra;$('simbX').onclick=()=>{if(confirm('Cancelar o simulado? As respostas continuam salvas, mas ele não entra nos seus simulados.')){SIMB=null;simbSalva();simbBarra();render();}};
+  simbAtualiza();clearInterval(SIMBT);SIMBT=setInterval(()=>{const e=$('simbRel');if(e)e.textContent=simbRel(simbLiq());},1000);}
+function simbAtualiza(){const e=$('simbN');if(e&&SIMB)e.textContent=simbFeitas().length+' de '+SIMB.ids.length+' respondidas';}
+async function simbEncerra(){if(!SIMB)return;const F=simbFeitas();if(!F.length){if(!confirm('Você ainda não respondeu nenhuma questão. Encerrar sem registrar?'))return;SIMB=null;simbSalva();simbBarra();render();return;}
+  if(SIMB.pausadoEm){SIMB.pausaSeg+=(Date.now()-SIMB.pausadoEm)/1000;SIMB.pausadoEm=null;}
+  const seg=simbLiq(),disc={};let ac=0;F.forEach(id=>{const o=B.find(x=>x.i===id),d=MATB(o.d),r=RESP[id];disc[d]=disc[d]||{q:0,a:0};disc[d].q++;if(r.correta){disc[d].a++;ac++;}});
+  const provas={};B.forEach(o=>{if(o.p&&o.g!=='N'&&o.bc!=='I'){(provas[o.p]=provas[o.p]||[]).push(o.i);}});
+  const inteira=Object.values(provas).some(ids=>ids.length>=15&&ids.every(id=>F.includes(id)));
+  const n=F.length,tipo=(n>=45||inteira)?'completo':'micro';
+  let vest=null;try{const v=await SB.from('vestibulares').select('id').eq('nome','UFU').limit(1);vest=v.data&&v.data[0]?v.data[0].id:null;}catch(e){}
+  const row={email:EMAIL_B,tipo,origem:'banco',vestibular:vest,titulo:'Banco de Questões'+(inteira?' · prova completa':''),inicio:new Date(SIMB.inicio).toISOString(),fim:new Date().toISOString(),segundos:seg,pausas:SIMB.pausas,pausa_seg:Math.round(SIMB.pausaSeg),disc,questoes:n,acertos:ac,prova_inteira:inteira};
+  const r=await SB.from('simulados').insert(row);
+  const pts=n<15||seg<n*90?0:(tipo==='completo'?3:1);
+  SIMB=null;simbSalva();simbBarra();render();
+  const d=document.createElement('div');d.className='simbRes';d.innerHTML=`<div class="bx"><h3>Simulado encerrado</h3><p class="big">${ac} de ${n} <small>(${Math.round(100*ac/n)}%)</small></p><p>Tempo: ${simbRel(seg)} · ${tipo==='completo'?'Simulado completo':'Microsimulado'}</p>
+    <div class="dl">${Object.entries(disc).map(([k,v])=>`<span><b>${esc(k)}</b> ${v.a}/${v.q}</span>`).join('')}</div>
+    <p>${r.error?'Não foi possível registrar nos seus simulados: '+esc(r.error.message):pts?`Registrado nos seus Simulados · vale <b>${pts} ponto${pts>1?'s':''}</b> no Dia D.`:`Registrado nos seus Simulados · não vale pontos no Dia D (${n<15?'menos de 15 questões':'menos de 1,5 min por questão'}).`}</p>
+    <p class="pend">As questões agora mostram a correção. As que você errou foram para o Caderno de Erros.</p><button class="btn pri">Ver a correção</button></div>`;
+  d.onclick=e=>{if(e.target===d||e.target.tagName==='BUTTON')d.remove();};document.body.appendChild(d);}
+function simbRetoma(){try{const v=JSON.parse(localStorage.getItem(simbKey())||'null');if(v&&v.ids&&Date.now()-v.inicio<12*3600e3){SIMB=v;simbBarra();}else localStorage.removeItem(simbKey());}catch(e){}}
 /* ===== Responder direto no banco ===== */
 let RESP={},EMAIL_B='';const LETRAS=['A','B','C','D'];
 const MATB=d=>d==='Língua Portuguesa'?'Português':d;
@@ -353,18 +399,21 @@ async function carregaResp(){try{const {data:{session}}=await SB.auth.getSession
   const {data}=await SB.from('banco_resp').select('questao,escolha,correta,criado').eq('email',EMAIL_B).order('criado');RESP={};(data||[]).forEach(r=>RESP[r.questao]=r);}catch(e){}}
 function linhaResp(o){const r=RESP[o.i];
   if(o.g==='N')return `<div class="resp"><span class="rl">Questão anulada</span><span class="rmsg"><small>Não vale para responder: a UFU anulou esta questão.</small></span></div>`;
+  if(r&&SIMB&&SIMB.ids.includes(o.i)&&new Date(r.criado).getTime()>=SIMB.inicio-1000)return `<div class="resp" data-feito="1"><span class="rl">Sua resposta:</span>${LETRAS.map(l=>`<button class="alt${l===r.escolha?' simsel':''}" disabled>${l}</button>`).join('')}<span class="rmsg">Resposta registrada<small>A correção aparece quando você encerrar o simulado.</small></span></div>`;
   if(r)return `<div class="resp" data-feito="1"><span class="rl">Sua resposta:</span>${LETRAS.map(l=>`<button class="alt${l===r.escolha?(r.correta?' ok':' err'):''}${!r.correta&&l===o.g?' cor':''}" disabled>${l}</button>`).join('')}<span class="rmsg ${r.correta?'ok':'err'}">${r.correta?'Você acertou':'Você errou · gabarito '+o.g}<small>respondida em ${dmB(r.criado)}</small></span><button class="btn redo" data-a="redo">Responder de novo</button></div>`;
   const ris=(ANOT[o.i]&&ANOT[o.i].riscadas)||[];
   return `<div class="resp"><span class="rl">Sua resposta:</span>${LETRAS.map(l=>`<span class="altw${ris.includes(l)?' risc':''}"><button class="alt" data-a="sel" data-l="${l}" aria-label="Escolher ${l}">${l}</button><button class="rx" type="button" data-a="risca" data-l="${l}" title="Riscar a alternativa ${l}" aria-label="Riscar a alternativa ${l}">✕</button></span>`).join('')}<button class="btn pri conf" data-a="conf" disabled>Confirmar resposta</button><span class="rmsg"><small>Escolha a alternativa e confirme: o site corrige na hora. Use o ✕ para riscar as que você eliminou.</small></span></div>`;}
 async function responde(c,o,l){const box=c.querySelector('.resp');if(box.dataset.feito)return;box.dataset.feito='1';box.querySelectorAll('.rx,.conf').forEach(x=>x.remove());
-  const ok=l===o.g;box.querySelectorAll('.alt').forEach(b=>{b.disabled=true;if(b.dataset.l===l)b.classList.add(ok?'ok':'err');if(!ok&&b.dataset.l===o.g)b.classList.add('cor');});
-  const m=box.querySelector('.rmsg');m.className='rmsg '+(ok?'ok':'err');m.innerHTML=ok?'Você acertou!<small>Somou como acerto nas suas estatísticas.</small>':'Você errou · gabarito '+o.g+'<small>Somou como erro e foi para o seu Caderno de Erros.</small>';
-  const row={questao:o.i,materia:MATB(o.d),topico:o.t,subtopico:o.s,escolha:l,correta:ok};
+  const ok=l===o.g,sim=!!(SIMB&&SIMB.ids.includes(o.i));
+  box.querySelectorAll('.alt').forEach(b=>{b.disabled=true;if(b.dataset.l===l)b.classList.add(sim?'simsel':(ok?'ok':'err'));if(!sim&&!ok&&b.dataset.l===o.g)b.classList.add('cor');});
+  const m=box.querySelector('.rmsg');m.className='rmsg '+(sim?'':(ok?'ok':'err'));m.innerHTML=sim?'Resposta registrada<small>A correção aparece quando você encerrar o simulado.</small>':ok?'Você acertou!<small>Somou como acerto nas suas estatísticas.</small>':'Você errou · gabarito '+o.g+'<small>Somou como erro e foi para o seu Caderno de Erros.</small>';
+  const row={questao:o.i,materia:MATB(o.d),topico:o.t,subtopico:o.s,escolha:l,correta:ok,tempo:tempoQ(o.i)};ULTRESP=Date.now();
   const {error}=await SB.from('banco_resp').insert(row);
   if(error){const t=document.createElement('div');t.innerHTML=linhaResp(o);box.replaceWith(t.firstElementChild);const m2=c.querySelector('.resp .rmsg');m2.className='rmsg err';m2.innerHTML='Não foi possível salvar a resposta<small>'+esc(error.message)+'</small>';return;}
-  RESP[o.i]={...row,criado:new Date().toISOString()};atualizaStat();
+  RESP[o.i]={...row,criado:new Date().toISOString()};atualizaStat();if(sim)simbAtualiza();
   if(!ok){let cid=null;try{const {data:ja}=await SB.from('caderno_erros').select('id').eq('email',EMAIL_B).eq('questao',o.i).eq('revisada',false).limit(1);
       if(ja&&ja.length)cid=ja[0].id;else{const r2=await SB.from('caderno_erros').insert({materia:MATB(o.d),assunto:o.t,item:null,motivo:null,fonte:label(o)+' · '+o.s,obs:'Gabarito '+o.g+' · você marcou '+l,gabarito:o.g,img:'banco:q/'+o.i+'.jpg',questao:o.i}).select('id').single();cid=r2.data&&r2.data.id;}}catch(e){}
+    if(sim)return;
     const mt=document.createElement('div');mt.className='mot';mt.innerHTML='<b>Por que você errou?</b>'+MOTB.map(([k,n,cc])=>`<button type="button" data-k="${k}" style="--m:${cc}">${n}</button>`).join('');box.appendChild(mt);
     mt.querySelectorAll('button').forEach(b=>b.onclick=async()=>{mt.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(cid)await SB.from('caderno_erros').update({motivo:b.dataset.k}).eq('id',cid);});}}
 function atualizaStatL(L){const R=L.filter(o=>RESP[o.i]),A=R.filter(o=>RESP[o.i].correta).length;const e=$('stq');if(e)e.innerHTML=R.length?` · você já respondeu <b>${R.length}</b> · <b>${Math.round(100*A/R.length)}%</b> de acerto`:' · responda direto nas alternativas de cada questão';}
@@ -509,8 +558,8 @@ function render(reset=true){if(reset)shown=20;
   if(MURAL&&$('viewI').hidden){telaMural();return;}
   if(ERROS&&$('viewI').hidden){telaErros();return;}
   if(LISTA&&$('viewI').hidden){const L=cart.map(id=>B.find(o=>o.i===id)).filter(Boolean);shown=Math.max(shown,L.length);
-    $('count').innerHTML=`<b>${L.length}</b><span>questões na sua lista<span class="stq" id="stq"></span></span><span style="flex:1"></span><button class="btn" id="lsMis">Embaralhar</button><button class="btn pri" id="lsSai">Voltar ao banco</button>`;
-    atualizaStatL(L);renderQ(L);$('lsSai').onclick=()=>modoLista(false);$('lsMis').onclick=()=>{for(let i=cart.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cart[i],cart[j]]=[cart[j],cart[i]];}renderCart();render();};return;}
+    $('count').innerHTML=`<b>${L.length}</b><span>questões na sua lista<span class="stq" id="stq"></span></span><span style="flex:1"></span>${SIMB?'':'<button class="btn" id="lsSim">Modo simulado</button>'}<button class="btn" id="lsMis">Embaralhar</button><button class="btn pri" id="lsSai">Voltar ao banco</button>`;
+    atualizaStatL(L);renderQ(L);if($('lsSim'))$('lsSim').onclick=simbComeca;$('lsSai').onclick=()=>modoLista(false);$('lsMis').onclick=()=>{for(let i=cart.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cart[i],cart[j]]=[cart[j],cart[i]];}renderCart();render();};return;}
   const L=filtered();
   if($('viewI').hidden&&semFiltro()&&!TODAS){{const bc=$('fBanca').value,n=bc?B.filter(o=>o.bc===bc).length:B.length;$('count').innerHTML=`<b>${n}</b><span>${bc==='I'?'questões inéditas':bc==='U'?'questões das provas da UFU':'questões no banco'} · escolha a disciplina para começar</span>`;}telaDiscs();return;}
   $('count').innerHTML=`<b>${L.length}</b><span>questões encontradas<span class="stq" id="stq"></span></span>`;atualizaStat();$('viewI').hidden?renderQ(L):renderI(L);}
@@ -849,7 +898,7 @@ $('docBtn').onclick=()=>savePdf(makeDocx,'',$('docBtn'));
 (async()=>{try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){dl=null;}
   renderCart();})();
 
-function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.json').catch(()=>[]),sbJSON('antigas.json').catch(()=>[]),carregaResp().then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d,di,da])=>{
+function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.json').catch(()=>[]),sbJSON('antigas.json').catch(()=>[]),carregaResp().then(()=>{simbRetoma();}).then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d,di,da])=>{
   /* antigas.json: questões oficiais de provas anteriores a 2015 (2011-2, 2012-2, 2013-2), só como imagem da prova (sem pacote de texto) */
   B=d.concat(da||[]).map(o=>({...o,bc:'U'})).concat(di||[]).map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d+(o.bc==='I'?' inedita':''))}));
   B.sort((a,b)=>b.a-a.a||a.p.localeCompare(b.p)||a.q-b.q||a.d.localeCompare(b.d));
@@ -915,7 +964,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796079047" defer></script>
-<script src="../js/menu.js?v=1796079047" defer></script>
+<script src="../js/presenca.js?v=1796186234" defer></script>
+<script src="../js/menu.js?v=1796186234" defer></script>
 </body>
 </html>

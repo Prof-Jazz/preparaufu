@@ -268,7 +268,7 @@ main.va{max-width:1440px}
 </header>
 <main id="app" class="va"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796079047';var K='bqufu-recarga-';
+<script>(function(){var V='1796186234';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -279,7 +279,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796079047"></script>
+<script src="../js/visor.js?v=1796186234"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -414,7 +414,7 @@ async function telaAula(id){const a=AULAS.find(x=>x.id===id),c=CURSOS.find(x=>x.
     $('aFeito').disabled=false;if(r.error){alertaErro(r.error);return;}on?FEITO.delete(a.id):FEITO.add(a.id);marca();};
   if(ant)$('aAnt').onclick=()=>ir('a/'+ant.id);if(prox)$('aProx').onclick=()=>ir('a/'+prox.id);
   if($('aEd'))$('aEd').onclick=()=>editaAula(a,c.id);
-  montaPlayer($('player'),v,{fim:async()=>{if(!FEITO.has(a.id)){const r=await SB.from('va_feito').upsert({email:EMAIL,aula:a.id});if(!r.error){FEITO.add(a.id);marca();}}},prox:prox?()=>ir('a/'+prox.id):null});
+  montaPlayer($('player'),v,{assistiu:()=>{if(EMAIL)SB.from('gam_eventos').insert({email:EMAIL,tipo:'aula80',ref:String(a.id)}).then(()=>{});},fim:async()=>{if(!FEITO.has(a.id)){const r=await SB.from('va_feito').upsert({email:EMAIL,aula:a.id});if(!r.error){FEITO.add(a.id);marca();}}},prox:prox?()=>ir('a/'+prox.id):null});
   montaAval(a);montaDuv(a);
   const {data,error}=await SB.from('va_links').select('*').eq('aula',a.id).order('ordem');
   if(location.hash!=='#a/'+a.id)return;
@@ -527,6 +527,11 @@ function montaPlayer(el,vid,op){paraPlayer();
     q('.pg').style.width=(f*100)+'%';q('.kn').style.left=(f*100)+'%';q('.bf').style.width=((st.p.getVideoLoadedFraction()||0)*100)+'%';
     q('.tm').textContent=tfmt(t)+' / '+tfmt(d);};
   st.t=setInterval(atualiza,250);
+  /* aula assistida = 80% do vídeo realmente tocado (segundos distintos, sem contar o que foi pulado) → gam_eventos (troféus Primeira Fila) */
+  st.vistos=new Set();st.ok80=false;
+  st.t80=setInterval(()=>{if(PLY!==st){clearInterval(st.t80);return;}if(!st.pronto||st.ok80||st.p.getPlayerState()!==1)return;
+    st.vistos.add(Math.floor(st.p.getCurrentTime()));const d=st.dur||st.p.getDuration()||0;
+    if(d>0&&st.vistos.size>=0.8*d){st.ok80=true;if(op.assistiu)op.assistiu();}},1000);
   const tocando=()=>st.pronto&&st.p.getPlayerState()===1;
   const flash=ic=>{const f=q('.flash');f.innerHTML=ic;f.classList.add('on');clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('on'),450);};
   const alterna=()=>{if(!st.pronto){iniciar();return;}if(tocando()){st.p.pauseVideo();flash(IC.pause);}else{st.p.playVideo();flash(IC.play);}};
@@ -665,7 +670,7 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
 }
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796079047" defer></script>
-<script src="../js/menu.js?v=1796079047" defer></script>
+<script src="../js/presenca.js?v=1796186234" defer></script>
+<script src="../js/menu.js?v=1796186234" defer></script>
 </body>
 </html>

@@ -419,9 +419,9 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos mentorados</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796079047"></script>
-<script src="../js/estatisticas.js?v=1796079047"></script>
-<script>(function(){var V='1796079047';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796186234"></script>
+<script src="../js/estatisticas.js?v=1796186234"></script>
+<script>(function(){var V='1796186234';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -432,7 +432,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796079047"></script>
+<script src="../js/visor.js?v=1796186234"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -464,6 +464,7 @@ const S=[
   {k:'curso',l:'Curso que você quer fazer',type:'text',req:1},
   {k:'universidades',l:'Universidades em que pretende entrar',type:'checks',opts:['UFU','UFTM','UFMG','UFG','USP / Unicamp','Outras']},
   {k:'provas',l:'Quais provas você vai fazer?',type:'checks',opts:['ENEM','Vestibular UFU','Outros vestibulares'],req:1},
+  {k:'vestibular',l:'Qual é o seu vestibular principal (vestibular-alvo)?',type:'select',opts:['UFU'],h:'Usado nos simulados e no troféu Ensaio Geral (simulado no dia e no horário oficiais da prova).'},
   {k:'lingua',l:'Língua estrangeira que você vai fazer na UFU',type:'radio',opts:['Inglês','Espanhol','Francês','Ainda não sei'],req:1},
   {k:'ufu_exp',l:'Qual a sua experiência com a prova da UFU?',type:'radio',opts:['Não conheço a prova','Conheço, mas nunca fiz','Já fiz'],req:1},
   {k:'ufu_vezes',l:'Quantas vezes você já fez a prova da UFU?',type:'radio',opts:['1 vez','2 vezes','3 vezes','4 vezes ou mais'],req:1,show:r=>r.ufu_exp==='Já fiz'},
@@ -563,6 +564,7 @@ function faltando(r){const L=[];CAMPOS.forEach(f=>{if(!f.req)return;if(f.show&&!
   const v=r[f.k];const vazio=f.type==='horasdia'?DS.some(d=>!(v||{})[d]):f.type==='scale'?AREAS.some(a=>!(v||{})[a]):Array.isArray(v)?!v.length:!v;if(vazio)L.push(f);});return L;}
 
 async function telaForm(){
+  try{const fv=CAMPOS.find(f=>f.k==='vestibular');if(fv){const {data}=await SB.from('vestibulares').select('nome').eq('ativo',true).order('ordem').order('nome');if(data&&data.length)fv.opts=data.map(v=>v.nome);}}catch(e){}
   abas('tabForm');
   $('app').innerHTML=`<div class="intro" id="intro"><h2>Meu perfil de estudos</h2><p>Responda com sinceridade: com essas respostas o Prof. Jazz monta o seu cronograma de estudos e a sua revisão. Leva uns 10 minutos. Você pode voltar aqui e alterar depois.</p></div>
   <form id="ck" novalidate>${S.map((s,i)=>`<section class="sec"><h3><span class="n">${i+1}</span>${esc(s.t)}</h3>${s.f.map(campo).join('')}</section>`).join('<div style="height:16px"></div>')}
@@ -1596,7 +1598,12 @@ async function telaCad(){abas('tabCad');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-z]').forEach(b=>b.onclick=async()=>{const e=b.dataset.z;if(!confirm('Zerar a senha de '+e+'? O aluno vai criar uma nova em “Primeiro acesso”.'))return;const {error}=await SB.rpc('admin_zerar_senha',{e});await telaCad();$('cadMsg').textContent=error?error.message:'Senha zerada: '+e;});
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{const e=b.dataset.r;if(!confirm('Remover '+e+' da mentoria individual? Ele perde o acesso a esta área. O plano, os encontros e os materiais dele ficam guardados.'))return;const {error}=await SB.from('mentorados').delete().eq('email',e);await telaCad();$('cadMsg').textContent=error?error.message:'Removido da mentoria: '+e;});}
 async function telaDash(){abas('tabDash');
-  await dashM(ALVO,'');if(!$('tabDash').classList.contains('on'))return;const app=$('app');const w=document.createElement('div');w.className='dashm';while(app.firstChild)w.appendChild(app.firstChild);app.appendChild(w);}
+  await dashM(ALVO,'');if(!$('tabDash').classList.contains('on'))return;const app=$('app');const w=document.createElement('div');w.className='dashm';while(app.firstChild)w.appendChild(app.firstChild);app.appendChild(w);
+  /* conquistas + simulados (js/gamificacao.js) */
+  const ex=document.createElement('div');ex.innerHTML=`<div class="card" style="margin-top:16px"><h3 style="margin:0 0 10px">Conquistas</h3><div id="pnConq"></div></div><div style="margin-top:16px" id="pnSim"></div>${EXMODO?'<div class="card" style="margin-top:16px"><details><summary style="cursor:pointer;font-weight:800">Ver todos os troféus</summary><div id="pnTrof" style="margin-top:14px"></div></details></div>':''}`;w.appendChild(ex);
+  const espera=()=>window.Gami?Promise.resolve(window.Gami):new Promise(r=>{const t=setInterval(()=>{if(window.Gami){clearInterval(t);r(window.Gami);}},100);});
+  espera().then(G=>{G.mini($('pnConq'),{email:EXMODO?ALVO:null,link:EXMODO?null:'/estudos/#conquistas'});G.simGraf($('pnSim'),{email:ALVO,vazio:EXMODO?'Ainda não há simulados registrados.':'Registre os seus simulados em Simulados (Sala de Estudos) para ver a sua evolução.'});
+    const d=ex.querySelector('details');if(d)d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.ok){d.dataset.ok=1;G.tela($('pnTrof'),{email:ALVO,semHero:true});}});});}
 async function telaRaio(){abas('tabRaio');$('app').innerHTML='<p class="pend">Carregando…</p>';
   const {data}=await SB.from('checkup').select('*').eq('email',ALVO).maybeSingle();
   if(!data){$('app').innerHTML=`<div class="aviso"><h2>${esc(ANOME)} ainda não enviou o perfil de estudos</h2><p>O raio-x aparece aqui assim que o aluno preencher o perfil. Você também pode preencher por ele na aba “Perfil de estudos”.</p></div>`;return;}
@@ -1942,7 +1949,8 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1796079047" defer></script>
-<script src="../js/menu.js?v=1796079047" defer></script>
+<script src="../js/presenca.js?v=1796186234" defer></script>
+<script src="../js/gamificacao.js?v=1796186234" defer></script>
+<script src="../js/menu.js?v=1796186234" defer></script>
 </body>
 </html>

@@ -215,7 +215,7 @@ textarea{min-height:70px;resize:vertical}
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1796079047';var K='bqufu-recarga-';
+<script>(function(){var V='1796186234';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -226,7 +226,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796079047"></script>
+<script src="../js/visor.js?v=1796186234"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -376,7 +376,7 @@ function desenhaAgenda(){
   const proxAt=ATS.filter(x=>new Date(x.fim)>new Date())[0];
   $('app').innerHTML=`${proxAt?cardAtend(proxAt):''}${prox?`<div class="prox"><div class="dt"><b>${parse(prox.data).getDate()}</b><span>${MESES[parse(prox.data).getMonth()].slice(0,3)}</span></div>
      <div class="inf"><div class="k">${prox.data===HOJE?'Hoje':'Próxima aula'} · ${DSEM[parse(prox.data).getDay()]}, ${esc(faixa(prox))}</div><h3>${esc(prox.titulo||'Aula ao vivo · tema em breve')}</h3><p>${prox.professor?'com '+esc(prox.professor):'PREPARA UFU'}</p></div>
-     <div class="act">${linkOk(prox.link)?`<a class="btn live" href="${esc(prox.link)}" target="_blank" rel="noopener">Clique aqui para a aula ao vivo</a>`:'<span class="pend" style="color:#D6E6F5">O link da aula aparece aqui antes de começar.</span>'}<button class="btn" data-id="${prox.id}">Ver detalhes e materiais</button></div></div>`:''}
+     <div class="act">${linkOk(prox.link)?`<a class="btn live" href="${esc(prox.link)}" target="_blank" rel="noopener" data-aov="${esc(prox.id)}" data-d="${esc(prox.data)}" data-i="${esc(prox.ini||'')}" data-f="${esc(prox.fim||'')}">Clique aqui para a aula ao vivo</a>`:'<span class="pend" style="color:#D6E6F5">O link da aula aparece aqui antes de começar.</span>'}<button class="btn" data-id="${prox.id}">Ver detalhes e materiais</button></div></div>`:''}
    <div class="card"><div class="calh"><h2>${MESES[m]} <small>${y}</small></h2><div class="nav"><button class="hoje" id="mHoje">Hoje</button><button id="mAnt" aria-label="Mês anterior">‹</button><button id="mProx" aria-label="Próximo mês">›</button></div></div>
    ${IS_ADMIN?'<p class="pend" style="margin:-4px 0 12px">Clique numa aula para cadastrar o tema, o professor, o link do Meet, os materiais e as turmas. Clique num dia vazio para criar outro evento.</p>':''}
    <div class="cal">${['dom','seg','ter','qua','qui','sex','sáb'].map(d=>`<div class="dw">${d}</div>`).join('')}
@@ -487,7 +487,7 @@ function verEvento(a){if(!a)return;if(IS_ADMIN){editarEvento(a);return;}
   const d=parse(a.data);const L=ARQ.filter(f=>f.aula===a.id);
   const [dl]=dialogo(`<div class="top"><div><h3>${esc(titulo(a))}</h3><p>${DSEM[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}${faixa(a)?' · '+esc(faixa(a)):''}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
    <div class="bd">${a.professor?`<p style="margin:0"><b>Professor:</b> ${esc(a.professor)}</p>`:''}${a.descricao?`<p style="margin:0;white-space:pre-wrap">${esc(a.descricao)}</p>`:''}
-   ${['aula','revisao','outro'].includes(a.tipo)?(linkOk(a.link)?`<a class="btn live" href="${esc(a.link)}" target="_blank" rel="noopener" style="align-self:flex-start">Clique aqui para a aula ao vivo</a>`:'<p class="pend" style="margin:0">O link da aula ao vivo aparece aqui antes de a aula começar.</p>'):''}
+   ${['aula','revisao','outro'].includes(a.tipo)?(linkOk(a.link)?`<a class="btn live" href="${esc(a.link)}" target="_blank" rel="noopener" style="align-self:flex-start" data-aov="${esc(a.id)}" data-d="${esc(a.data)}" data-i="${esc(a.ini||'')}" data-f="${esc(a.fim||'')}">Clique aqui para a aula ao vivo</a>`:'<p class="pend" style="margin:0">O link da aula ao vivo aparece aqui antes de a aula começar.</p>'):''}
    <div><h4 style="margin:0 0 8px;font:700 16px var(--display)">Materiais da aula</h4>${L.length?`<div class="arqs">${L.map(f=>linhaArq(f,false)).join('')}</div>`:'<p class="pend" style="margin:0">Nenhum material anexado ainda.</p>'}</div></div>`);
   ligaArqs(dl,()=>{});}
 function editarEvento(a,dia){const novoEv=!a;a=a||{data:dia,ini:'19:00',fim:'20:30',tipo:'aula',turmas:['assessoria','matematica']};
@@ -570,8 +570,13 @@ function editarPasta(p,pai){const nova=!p;p=p||{nome:'',descricao:''};const nome
     const caps=PASTAS.filter(x=>ids.includes(x.id)&&x.capa).map(x=>x.capa);if(caps.length)await SB.storage.from('capas').remove(caps);
     const {error}=await SB.from('pastas').delete().eq('id',p.id);if(error){msg(error.message);return;}fecha();await carregar();p.parent?abrePasta(p.parent):desenhaPastas();};}
 entrar();
+
+/* troféu "Ao Vivo e em Cores": entrou na aula ao vivo pelo botão da Agenda (de 30 min antes do início até o fim) */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-aov]');if(!a||typeof SB==='undefined')return;
+  try{const d=a.dataset.d,ini=new Date(d+'T'+(a.dataset.i||'00:00').slice(0,5)+':00'),fim=new Date(d+'T'+(a.dataset.f||'23:59').slice(0,5)+':00'),ag=new Date();
+    if(ag>=new Date(ini.getTime()-30*60000)&&ag<=new Date(fim.getTime()+15*60000))SB.auth.getSession().then(r=>{const em=r&&r.data&&r.data.session&&(r.data.session.user.email||'').toLowerCase();if(em&&!sessionStorage.getItem('bqufu-exemplo'))SB.from('gam_eventos').insert({email:em,tipo:'ao_vivo',ref:String(a.dataset.aov)}).then(()=>{});});}catch(err){}});
 </script>
-<script src="../js/presenca.js?v=1796079047" defer></script>
-<script src="../js/menu.js?v=1796079047" defer></script>
+<script src="../js/presenca.js?v=1796186234" defer></script>
+<script src="../js/menu.js?v=1796186234" defer></script>
 </body>
 </html>

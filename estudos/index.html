@@ -301,6 +301,18 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .rk footer{position:static;background:none;margin-top:auto;padding:12px 18px 14px;border-top:1px solid var(--line);font-size:13.5px;display:flex;flex-direction:column;gap:2px}.rk footer small{opacity:.6;font-size:11.5px}
 @media(max-width:1100px){.rkg{grid-template-columns:repeat(2,minmax(0,1fr))}.mpg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.rkg{grid-template-columns:1fr}.rkhero{flex-direction:column;text-align:center}.rkhero h2{font-size:23px}}
+.simesc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.simop{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.simop b{font:900 17px var(--display,inherit)}.simop small{color:var(--muted);font-size:13px}
+.simf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0}.simf label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted)}.simf select,.simf input,.simtab input{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:14px var(--body,inherit)}
+.simrun{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:20px 22px;border-radius:20px;background:linear-gradient(120deg,#1d4ed8,#7b2ff7 60%,#f107a3);color:#fff;box-shadow:0 12px 32px rgba(123,47,247,.3)}.simrun.pz{background:linear-gradient(120deg,#475569,#64748b)}
+.simrun small{font-weight:700;opacity:.9}.simrun b{display:block;font:900 44px var(--display,inherit);letter-spacing:1px;font-variant-numeric:tabular-nums}.simrun span{font-size:13.5px;opacity:.92}
+.simbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.simrun .simbt{margin:0}.simrun .btn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)}.simrun .btn.pri{background:#fff;color:#7b2ff7;border-color:#fff}
+.simtab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sdr{display:grid;grid-template-columns:1fr 84px 84px;gap:6px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--soft)}.sdr span{font-weight:700;font-size:13.5px}
+.simtot{margin:10px 0 0;font-size:14px}
+.simlist{display:flex;flex-direction:column;gap:8px}.simit{display:grid;grid-template-columns:86px 1fr 80px 70px 36px;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--soft)}
+.simit .sd,.simit .sn,.simit .sp,.simit .spt{display:flex;flex-direction:column;gap:2px}.simit small{color:var(--muted);font-size:12px}.sdisc{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.sdisc i{font-style:normal;font-size:11.5px;padding:2px 7px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.simit .sp{align-items:center}.simit .sp b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}.simit .sp b span{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:800}
+.simit .spt{align-items:center}.simit .spt b{font:900 22px var(--display,inherit);background:linear-gradient(135deg,#f7b733,#fc4a1a);-webkit-background-clip:text;background-clip:text;color:transparent}.simit .spt.zero b{background:none;color:var(--muted)}
+@media(max-width:820px){.simesc,.simtab{grid-template-columns:1fr}.simit{grid-template-columns:70px 1fr 64px;}.simit .spt,.simit [data-del]{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -308,12 +320,12 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU"><img class="j" src="../bancodequestoes/logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="../bancodequestoes/logo/prepara_transp.png" alt="Prepara UFU"></a>
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a href="../minhasaulas/">Minhas Aulas</a><a href="../bancodequestoes/">Banco de Questões</a><a href="../aulas/#agenda">Agenda</a><a href="../aulas/#materiais">Materiais</a><a class="am" href="../assessoria/">Assessoria</a><button id="sair">Sair</button></nav>
 </header>
-<nav class="subnav" aria-label="Sala de Estudos"><div class="in"><button id="tabSala" class="on">Sala de Estudos</button><button id="tabPainel" hidden>Meu Dashboard</button><button id="tabCad" hidden>Caderno de Erros</button><button id="tabRank">Ranking da turma</button><button id="tabAlunos" hidden>Dashboard dos alunos</button><button id="tabDen" hidden>Denúncias</button><button id="tabEx" hidden>Ver como aluno</button></div></nav>
+<nav class="subnav" aria-label="Sala de Estudos"><div class="in"><button id="tabSala" class="on">Sala de Estudos</button><button id="tabPainel" hidden>Meu Dashboard</button><button id="tabCad" hidden>Caderno de Erros</button><button id="tabSim" hidden>Simulados</button><button id="tabConq" hidden>Minhas Conquistas</button><button id="tabRank">Ranking da turma</button><button id="tabAlunos" hidden>Dashboard dos alunos</button><button id="tabDen" hidden>Denúncias</button><button id="tabEx" hidden>Ver como aluno</button></div></nav>
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1796079047"></script>
-<script>(function(){var V='1796079047';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1796186234"></script>
+<script>(function(){var V='1796186234';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -366,6 +378,8 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
   $('tabSala').onclick=()=>{history.replaceState(null,'','#sala');telaSala();};
   $('tabPainel').onclick=()=>{history.replaceState(null,'','#painel');telaPainel(ALVO);};
   $('tabCad').onclick=()=>{history.replaceState(null,'','#caderno');CADV={f:'rev',m:null,a:null};telaCaderno(ALVO);};
+  $('tabSim').onclick=()=>{history.replaceState(null,'','#simulados');telaSim();};
+  $('tabConq').onclick=()=>{history.replaceState(null,'','#conquistas');telaConq();};
   $('tabRank').onclick=()=>{history.replaceState(null,'','#ranking');telaRank();};
   $('tabDen').onclick=()=>{history.replaceState(null,'','#denuncias');telaDen();};
   $('tabAlunos').onclick=()=>{history.replaceState(null,'','#alunos');telaAlunos();};
@@ -373,17 +387,19 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
   if(EXMODO&&!MVER)verOpcoes();
   $('exSair').onclick=()=>{EXMODO=false;ALVO=EMAIL;PLANO=null;try{sessionStorage.removeItem('bqufu-exemplo');}catch(e){}verSet(null);menus();telaAlunos();};
   const al=new URLSearchParams(location.search).get('aluno');
-  if(REAL_ADMIN&&!EXMODO&&location.hash==='#denuncias')telaDen();else if(STAFF&&!EXMODO&&(al||location.hash==='#alunos'||(!REAL_ADMIN&&location.hash!=='#sala'&&location.hash!=='#ranking')))telaAlunos(al);
+  if(REAL_ADMIN&&!EXMODO&&location.hash==='#denuncias')telaDen();else if(STAFF&&!EXMODO&&(al||location.hash==='#alunos'||(!REAL_ADMIN&&location.hash!=='#sala'&&location.hash!=='#ranking'&&location.hash!=='#simulados'&&location.hash!=='#conquistas')))telaAlunos(al);
   else if(location.hash==='#painel'&&$('tabPainel').hidden===false)telaPainel(ALVO);
   else if(location.hash==='#caderno'&&$('tabCad').hidden===false)telaCaderno(ALVO);
   else if(location.hash==='#ranking')telaRank();
+  else if(location.hash==='#simulados'&&$('tabSim').hidden===false)telaSim();
+  else if(location.hash==='#conquistas'&&$('tabConq').hidden===false)telaConq();
   else telaSala();
   abreDoHash(900);addEventListener('hashchange',()=>abreDoHash(0));
   if(REAL_ADMIN)setTimeout(()=>{limpaFotos(null).catch(()=>{});},5000);}
 function abreDoHash(ms){const m=location.hash.match(/^#mensagens(?:\/([^/]+)\/?(.*))?$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search+'#sala');
   setTimeout(()=>{try{if(m[1])abreChat(m[1],decodeURIComponent(m[2]||''));else abreCaixa();}catch(e){}},ms);}
-function menus(){const adm=REAL_ADMIN&&!EXMODO,stf=STAFF&&!EXMODO;$('tabPainel').hidden=!((ASSESSORIA||REC.includes('dash'))&&!stf);$('tabCad').hidden=stf;$('tabPainel').textContent='Meu Dashboard';$('tabAlunos').hidden=!stf;$('tabDen').hidden=!adm;$('tabEx').hidden=!stf;$('exBar').hidden=!EXMODO||MVER;}
-const abas=on=>['tabSala','tabPainel','tabCad','tabRank','tabAlunos','tabDen'].forEach(t=>$(t).classList.toggle('on',t===on));
+function menus(){const adm=REAL_ADMIN&&!EXMODO,stf=STAFF&&!EXMODO;$('tabPainel').hidden=!((ASSESSORIA||REC.includes('dash'))&&!stf);$('tabCad').hidden=stf;$('tabPainel').textContent='Meu Dashboard';$('tabAlunos').hidden=!stf;$('tabDen').hidden=!adm;$('tabEx').hidden=!stf;$('tabSim').hidden=stf;$('tabConq').hidden=stf;$('exBar').hidden=!EXMODO||MVER;}
+const abas=on=>['tabSala','tabPainel','tabCad','tabSim','tabConq','tabRank','tabAlunos','tabDen'].forEach(t=>$(t).classList.toggle('on',t===on));
 
 async function carregaPlano(){if(PLANO)return;
   const ck='bqufu-plano-'+(MENTORADO?'m-':'t-')+ALVO;
@@ -788,6 +804,92 @@ async function telaRank(){abas('tabRank');$('app').innerHTML='<p class="pend">Ca
    <p class="pend" style="text-align:center;margin-top:14px;font-size:12.5px">${L.length} alunos na disputa · no ranking aparecem só o primeiro nome e a inicial do sobrenome.</p>`;
   $('app').querySelectorAll('[data-rkp]').forEach(b=>b.onclick=()=>{RKP=b.dataset.rkp;telaRank();});}
 
+/* ===== Gamificação: Minhas Conquistas (js/gamificacao.js) ===== */
+const gami=()=>window.Gami?Promise.resolve(window.Gami):new Promise(r=>{const t=setInterval(()=>{if(window.Gami){clearInterval(t);r(window.Gami);}},100);});
+async function telaConq(){abas('tabConq');$('app').innerHTML='<p class="pend">Carregando as conquistas…</p>';const G=await gami();
+  await G.tela($('app'),{email:EXMODO?ALVO:null});}
+
+/* ===== Simulados: registro (cronometrado ou já feito), gráfico de evolução e pontos do Dia D ===== */
+let VESTS=null;
+const SIMDISC=['Português','Literatura','Inglês','Espanhol','Matemática','Biologia','Física','Química','Geografia','História','Filosofia','Sociologia'];
+const UFU65={'Português':10,'Literatura':5,'Inglês':5,'Matemática':10,'Biologia':5,'Física':5,'Química':5,'Geografia':5,'História':5,'Filosofia':5,'Sociologia':5};
+const simKey=()=>'bqufu-sim-'+ALVO;
+const simEstado=()=>{try{return JSON.parse(localStorage.getItem(simKey())||'null');}catch(e){return null;}};
+const simGuarda=v=>{try{v?localStorage.setItem(simKey(),JSON.stringify(v)):localStorage.removeItem(simKey());}catch(e){}};
+const simLiquido=st=>{const ag=Date.now();const pz=st.pausaSeg+(st.pausadoEm?(ag-st.pausadoEm)/1000:0);return Math.max(0,Math.round((ag-st.inicio)/1000-pz));};
+const simDur=x=>{x=Math.max(0,Math.round(x));const h=Math.floor(x/3600),m=Math.floor(x%3600/60),ss_=x%60;return (h?h+'h':'')+String(m).padStart(h?2:1,'0')+'min'+(h?'':' '+String(ss_).padStart(2,'0')+'s');};
+const relog=x=>{x=Math.max(0,Math.round(x));return [Math.floor(x/3600),Math.floor(x%3600/60),x%60].map(v=>String(v).padStart(2,'0')).join(':');};
+function simPontos(s){const n=s.questoes|0;if(n<15)return [0,'menos de 15 questões'];if((s.segundos|0)<n*90)return [0,'menos de 1,5 min por questão'];
+  if(s.origem==='manual'&&n<45&&!s.prova_inteira)return [0,'microsimulado só vale cronometrado na plataforma'];return [(n>=45||s.prova_inteira)?3:1,''];}
+let SIMTICK=null;
+async function telaSim(){abas('tabSim');clearInterval(SIMTICK);$('app').innerHTML='<p class="pend">Carregando os simulados…</p>';
+  if(!VESTS){const v=await SB.from('vestibulares').select('*').eq('ativo',true).order('ordem').order('nome');VESTS=v.data||[];}
+  const {data,error}=await SB.from('simulados').select('*').eq('email',ALVO).order('inicio',{ascending:false});
+  if(error){$('app').innerHTML=`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;return;}
+  const S=data||[],st=simEstado();
+  const pts=S.reduce((t,s)=>t+simPontos(s)[0],0),comp=S.filter(s=>s.tipo==='completo').length,med=S.length?Math.round(100*S.reduce((t,s)=>t+s.acertos,0)/Math.max(1,S.reduce((t,s)=>t+s.questoes,0))):0;
+  const vNome=id=>{const v=(VESTS||[]).find(x=>x.id===id);return v?v.nome:'';};
+  $('app').innerHTML=`<div class="gm-hero" style="background:linear-gradient(120deg,#0b1f3a 0%,#7b2ff7 50%,#f107a3 100%)"><img class="big" src="/img/trofeus/512/diad-1-batismo.webp" alt=""><div><h2>Simulados</h2><p>Registre cada simulado e microsimulado com o resultado por disciplina. Eles formam o seu gráfico de evolução e valem pontos nos troféus do Dia D: completo (45 questões ou mais) vale 3 pontos; microsimulado (15 a 44, cronometrado aqui) vale 1.</p></div></div>
+   <div class="gm-kpis"><div class="gm-kpi" style="background:linear-gradient(135deg,#7b2ff7,#f107a3)"><b>${S.length}</b><span>simulados registrados</span></div><div class="gm-kpi" style="background:linear-gradient(135deg,#2563eb,#06b6d4)"><b>${comp} · ${S.length-comp}</b><span>completos · microsimulados</span></div><div class="gm-kpi" style="background:linear-gradient(135deg,#f7b733,#fc4a1a)"><b>${pts}</b><span>pontos no Dia D</span></div><div class="gm-kpi" style="background:linear-gradient(135deg,#059669,#84cc16)"><b>${S.length?med+'%':'—'}</b><span>acerto médio</span></div></div>
+   <div id="simAcao"></div><div id="simGraf" style="margin:16px 0"></div>
+   <div class="card"><h3 style="margin:0 0 10px">Seus simulados</h3>${S.length?`<div class="simlist">${S.map(s=>{const [p,mot]=simPontos(s);const pc=s.questoes?Math.round(100*s.acertos/s.questoes):0;
+      return `<div class="simit"><div class="sd"><b>${new Date(s.inicio).toLocaleDateString('pt-BR')}</b><small>${new Date(s.inicio).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div>
+        <div class="sn"><b>${esc(s.titulo||(s.tipo==='completo'?'Simulado completo':'Microsimulado'))}</b><small>${s.tipo==='completo'?'Completo':'Microsimulado'}${vNome(s.vestibular)?' · '+esc(vNome(s.vestibular)):''} · ${s.origem==='sala'?'cronometrado aqui':s.origem==='banco'?'Banco de Questões':'registrado depois'} · ${simDur(s.segundos)}</small>
+        <span class="sdisc">${Object.entries(s.disc||{}).filter(([k,v])=>v&&v.q).map(([k,v])=>`<i>${esc(k)} ${v.a}/${v.q}</i>`).join('')}</span></div>
+        <div class="sp"><b style="background:conic-gradient(#f107a3 ${pc*3.6}deg,rgba(127,127,127,.2) 0)"><span>${pc}%</span></b><small>${s.acertos}/${s.questoes}</small></div>
+        <div class="spt ${p?'':'zero'}" title="${esc(mot)}"><b>${p}</b><small>${p?(p===1?'ponto':'pontos'):'sem pontos'}</small></div>
+        ${!EXMODO||REAL_ADMIN?`<button class="btn" data-del="${s.id}" title="Excluir este registro" aria-label="Excluir">×</button>`:''}</div>`;}).join('')}</div>`:'<p class="pend">Nenhum simulado registrado ainda.</p>'}</div>`;
+  $('app').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Excluir este simulado? Ele sai do gráfico (troféus já conquistados continuam).'))return;
+    const {error}=await SB.from('simulados').delete().eq('id',b.dataset.del);if(error){alert('Não foi possível excluir: '+error.message);return;}telaSim();});
+  window.Gami?Gami.simGraf($('simGraf'),{email:ALVO,vazio:'Registre o seu primeiro simulado para começar o gráfico.'}):gami().then(G=>G.simGraf($('simGraf'),{email:ALVO,vazio:'Registre o seu primeiro simulado para começar o gráfico.'}));
+  simAcao(st);}
+function vestOpts(sel){return (VESTS||[]).map(v=>`<option value="${v.id}"${v.id==sel?' selected':''}>${esc(v.nome)} · ${v.questoes} questões</option>`).join('');}
+function simAcao(st){const box=$('simAcao');clearInterval(SIMTICK);
+  if(st){const pz=!!st.pausadoEm;
+    box.innerHTML=`<div class="simrun${pz?' pz':''}"><div><small>${st.tipo==='completo'?'Simulado completo':'Microsimulado'} em andamento${st.pausas?` · ${st.pausas} pausa${st.pausas>1?'s':''}`:''}</small><b id="simRel">${relog(simLiquido(st))}</b><span>${pz?'Pausado: o tempo parado não conta.':'Faça a prova no seu material e lance o resultado ao terminar.'}</span></div>
+      <div class="simbt"><button class="btn" id="simPz">${pz?'Continuar':'Pausar'}</button><button class="btn pri" id="simFim">Encerrar e lançar o resultado</button><button class="btn" id="simDesc">Descartar</button></div></div>`;
+    SIMTICK=setInterval(()=>{const e=$('simRel');if(!e){clearInterval(SIMTICK);return;}e.textContent=relog(simLiquido(st));},1000);
+    $('simPz').onclick=()=>{if(st.pausadoEm){st.pausaSeg+=(Date.now()-st.pausadoEm)/1000;st.pausadoEm=null;}else{st.pausadoEm=Date.now();st.pausas++;}simGuarda(st);simAcao(st);};
+    $('simDesc').onclick=()=>{if(confirm('Descartar este simulado? O tempo não será salvo.')){simGuarda(null);simAcao(null);}};
+    $('simFim').onclick=()=>{if(st.pausadoEm){st.pausaSeg+=(Date.now()-st.pausadoEm)/1000;st.pausadoEm=null;}st.fim=Date.now();simGuarda(st);simForm({...st,origem:'sala',segundos:simLiquido({...st,pausadoEm:null})});};
+    return;}
+  box.innerHTML=`<div class="simesc"><div class="simop"><b>Fazer um simulado agora</b><small>O cronômetro corre aqui enquanto você faz a prova. Vale para todos os troféus do Dia D, inclusive o Ensaio Geral (sem pausa, no dia e no horário da prova).</small>
+      <div class="simf"><label>Tipo<select id="simTipo"><option value="completo">Simulado completo (45+ questões)</option><option value="micro">Microsimulado (15 a 44)</option></select></label><label>Vestibular<select id="simVest">${vestOpts()}</select></label></div>
+      <button class="btn pri" id="simIni">Iniciar o cronômetro</button></div>
+    <div class="simop"><b>Registrar um simulado que já fiz</b><small>Para provas feitas fora da plataforma: informe a data, o horário e quanto tempo levou. Simulado completo registrado depois vale pontos; microsimulado só vale cronometrado aqui.</small>
+      <button class="btn" id="simMan" style="margin-top:auto">Registrar resultado</button></div></div>`;
+  $('simIni').onclick=()=>{const v={inicio:Date.now(),pausas:0,pausaSeg:0,pausadoEm:null,tipo:$('simTipo').value,vest:+$('simVest').value||null};simGuarda(v);simAcao(v);};
+  $('simMan').onclick=()=>simForm({origem:'manual',tipo:'completo',vest:(VESTS[0]||{}).id||null});}
+function simForm(st){const box=$('simAcao');const man=st.origem==='manual';clearInterval(SIMTICK);
+  const hoje=new Date(),ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const disc=SIMDISC.filter(d=>!LINGUA||!['Inglês','Espanhol'].includes(d)||d===LINGUA);
+  box.innerHTML=`<form class="card simform" id="simF"><h3 style="margin:0 0 4px">${man?'Registrar um simulado que já fiz':'Lançar o resultado do simulado'}</h3>${man?'':`<p class="pend" style="margin:0 0 10px">Tempo de prova: <b>${simDur(st.segundos)}</b>${st.pausas?` · ${st.pausas} pausa${st.pausas>1?'s':''}`:' · sem pausas'}</p>`}
+    <div class="simf"><label>Tipo<select name="tipo"><option value="completo"${st.tipo==='completo'?' selected':''}>Simulado completo</option><option value="micro"${st.tipo==='micro'?' selected':''}>Microsimulado</option></select></label>
+      <label>Vestibular<select name="vest">${vestOpts(st.vest)}</select></label><label>Nome (opcional)<input name="tit" maxlength="80" placeholder="Ex.: Simulado UFU 2025"></label></div>
+    ${man?`<div class="simf"><label>Data<input type="date" name="dia" value="${ymd(hoje)}" max="${ymd(hoje)}" required></label><label>Início<input type="time" name="hora" value="08:00" required></label><label>Duração (horas)<input type="number" name="dh" min="0" max="9" value="4"></label><label>(minutos)<input type="number" name="dm" min="0" max="59" value="0"></label></div>`:''}
+    <p style="margin:12px 0 6px;font-weight:700">Resultado por disciplina <small class="pend" style="font-weight:400">· deixe em branco as que não estavam na prova</small></p>
+    <div class="simtab">${disc.map(d=>`<label class="sdr"><span>${esc(d)}</span><input type="number" min="0" max="200" name="q_${esc(d)}" placeholder="questões" aria-label="${esc(d)}: questões"><input type="number" min="0" max="200" name="a_${esc(d)}" placeholder="acertos" aria-label="${esc(d)}: acertos"></label>`).join('')}</div>
+    <p class="simtot" id="simTot"></p><p class="pend" id="simMsg" style="color:#e11d48"></p>
+    <div class="simbt"><button class="btn pri" type="submit">Salvar simulado</button>${man?'<button class="btn" type="button" id="simCanc">Cancelar</button>':''}<button class="btn" type="button" id="simUfu">Preencher a distribuição da UFU (65)</button></div></form>`;
+  const f=$('simF');
+  const ler=()=>{const D={};let q=0,a=0;disc.forEach(d=>{const qi=+f['q_'+d].value||0,ai=+f['a_'+d].value||0;if(qi>0){D[d]={q:qi,a:ai};q+=qi;a+=ai;}});return {D,q,a};};
+  const seg=()=>man?((+f.dh.value||0)*3600+(+f.dm.value||0)*60):st.segundos;
+  const tot=()=>{const {q,a}=ler();const [p,mot]=simPontos({questoes:q,segundos:seg(),origem:st.origem,prova_inteira:false});$('simTot').innerHTML=q?`<b>${a} de ${q}</b> · ${Math.round(100*a/q)}% de acerto · ${p?`vale <b>${p} ponto${p>1?'s':''}</b> no Dia D`:'não vale pontos no Dia D ('+mot+')'}`:'';};
+  f.addEventListener('input',tot);
+  $('simUfu').onclick=()=>{const lg=LINGUA||'Inglês';disc.forEach(d=>{f['q_'+d].value=(d==='Inglês'||d==='Espanhol')?(d===lg?5:''):(UFU65[d]||'');});tot();};
+  if(man)$('simCanc').onclick=()=>simAcao(null);
+  f.onsubmit=async ev=>{ev.preventDefault();const {D,q,a}=ler(),msg=t=>{$('simMsg').textContent=t;};
+    if(!q){msg('Informe quantas questões havia em pelo menos uma disciplina.');return;}
+    for(const [k,v] of Object.entries(D))if(v.a>v.q){msg('Em '+k+' os acertos passam do número de questões.');return;}
+    let ini,fim,sg=seg();if(man){ini=new Date(f.dia.value+'T'+f.hora.value+':00');if(isNaN(ini)){msg('Confira a data e o horário.');return;}if(!sg){msg('Informe quanto tempo durou.');return;}fim=new Date(ini.getTime()+sg*1000);if(fim>new Date()){msg('A data e o horário não podem estar no futuro.');return;}}
+    else{ini=new Date(st.inicio);fim=new Date(st.fim||Date.now());}
+    const bt=f.querySelector('[type=submit]');bt.disabled=true;
+    const row={email:ALVO,tipo:f.tipo.value,origem:st.origem,vestibular:+f.vest.value||null,titulo:f.tit.value.trim()||null,inicio:ini.toISOString(),fim:fim.toISOString(),segundos:sg,pausas:st.pausas||0,pausa_seg:Math.round(st.pausaSeg||0),disc:D,questoes:q,acertos:a};
+    const r=await SB.from('simulados').insert(row);if(r.error){msg('Não foi possível salvar: '+r.error.message);bt.disabled=false;return;}
+    if(!man&&sg>=60){try{await SB.from('sessoes').insert({email:ALVO,inicio:row.inicio,fim:row.fim,segundos:sg,tipo:'questoes',materia:SIMG,assunto:(row.titulo||(row.tipo==='completo'?'Simulado completo':'Microsimulado')).slice(0,200),questoes:q,acertos:a,erros:q-a,detalhe:{simulado:true,disc:D}});}catch(e){}}
+    simGuarda(null);telaSim();};
+  tot();}
+
 async function telaPainel(email,cab){if(!cab)abas('tabPainel');$('app').innerHTML=(cab||'')+'<p class="pend">Carregando o dashboard…</p>';
   const {data,error}=await SB.from('sessoes').select('*').eq('email',email).order('inicio');
   if(error){$('app').innerHTML=(cab||'')+`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;ligaCab();return;}
@@ -855,6 +957,10 @@ async function telaPainel(email,cab){if(!cab)abas('tabPainel');$('app').innerHTM
     d.innerHTML=`<div class="box" style="max-width:640px"><div class="top"><h3>Todas as sessões</h3><p>Toque em ✎ para corrigir uma sessão.</p></div><div class="bd"><div class="hoje" style="max-height:60vh;overflow:auto">${S.slice().reverse().map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${dm(h)} às ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':hfmt(x.segundos)}</span>${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">✎</button>`}</div>`;}).join('')}</div><button class="btn" type="button" data-x="f">Fechar</button></div></div>`;
     document.body.appendChild(d);d.querySelector('[data-x=f]').onclick=()=>d.remove();d.addEventListener('mousedown',e=>{if(e.target===d)d.remove();});
     d.querySelectorAll('.edt').forEach(b=>b.onclick=async()=>{try{await carregaPlano();}catch(e){}d.remove();formSessao(S.find(x=>String(x.id)===b.dataset.id),recar);});};
+  { /* conquistas + simulados (aluno, equipe e Ver como aluno) */
+    const ex=document.createElement('div');ex.innerHTML=`<div class="card" style="margin-top:16px"><h3 style="margin:0 0 10px">Conquistas</h3><div id="pnConq"></div></div><div style="margin-top:16px" id="pnSim"></div>${cab?'<div class="card" style="margin-top:16px"><details><summary style="cursor:pointer;font-weight:800">Ver todos os troféus deste aluno</summary><div id="pnTrof" style="margin-top:14px"></div></details></div>':''}`;
+    $('app').appendChild(ex);gami().then(G=>{const meu=email===EMAIL&&!EXMODO;G.mini($('pnConq'),{email:meu?null:email,link:cab?null:'#conquistas'});G.simGraf($('pnSim'),{email,vazio:cab?'Este aluno ainda não registrou simulados.':'Registre os seus simulados na aba Simulados para ver a sua evolução.'});
+      const d=ex.querySelector('details');if(d)d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.ok){d.dataset.ok=1;G.tela($('pnTrof'),{email,semHero:true});}});});}
   ligaCab();if($('irSala'))$('irSala').onclick=telaSala;}
 let LALUNOS=null;
 function ligaCab(){const s=$('selAl');if(!s)return;s.onchange=()=>telaAlunos(s.value);$('alAnt').onclick=()=>{if(s.selectedIndex>0){s.selectedIndex--;s.onchange();}};$('alProx').onclick=()=>{if(s.selectedIndex<s.options.length-1){s.selectedIndex++;s.onchange();}};}
@@ -935,7 +1041,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796079047" defer></script>
-<script src="../js/menu.js?v=1796079047" defer></script>
+<script src="../js/presenca.js?v=1796186234" defer></script>
+<script src="../js/gamificacao.js?v=1796186234" defer></script>
+<script src="../js/menu.js?v=1796186234" defer></script>
 </body>
 </html>

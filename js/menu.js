@@ -1,6 +1,7 @@
 /* Menu híbrido do PREPARA UFU: lateral com abas (Estudar · Organizar · Acompanhar · Equipe) + barra de cima.
    Um arquivo só para o site inteiro: os itens apontam para as páginas e, dentro de cada página, acionam as abas que ela já tem. */
 (function(){
+  var MYV=(document.currentScript&&(document.currentScript.src.split('?v=')[1]||''))||String(Date.now());
   var ADMIN='jesrrael.santos@gmail.com';
   var PG=(location.pathname.split('/')[1]||'').toLowerCase();
   var IC={
@@ -14,6 +15,8 @@
     plano:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
     perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>',
     duv:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+    conq:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',
+    sim:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><circle cx="17" cy="17" r="0"/>',
     rank:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
     dash:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     ini:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
@@ -54,6 +57,7 @@
     // Estudar
     I('Estudar','sala','Sala de Estudos','/estudos/#sala','estudos','tabSala');
     if(al)I('Estudar','cad','Caderno de Erros','/estudos/#caderno','estudos','tabCad');
+    if(al)I('Estudar','sim','Simulados','/estudos/#simulados','estudos','tabSim');
     I('Estudar','banco','Banco de Questões','/bancodequestoes/','bancodequestoes');
     I('Estudar','aulas','Minhas Aulas','/minhasaulas/','minhasaulas');
     if(mt)I('Estudar','mat','Materiais','/mentoria/#materiais','mentoria','tabMat',{volta:1});
@@ -73,6 +77,7 @@
     if(mt)I('Progresso','dash','Meu Dashboard','/mentoria/#dashboard','mentoria','tabDash');
     else if(al&&rec('dash'))I('Progresso','dash','Meu Dashboard','/estudos/#painel','estudos','tabPainel');
     if(al)I('Progresso','cad','Caderno de Erros','/estudos/#caderno','estudos','tabCad',{dup:true});
+    if(al)I('Progresso','conq','Minhas Conquistas','/estudos/#conquistas','estudos','tabConq');
     I('Progresso','rank','Ranking da turma','/estudos/#ranking','estudos','tabRank');
     // Equipe
     if(r.staff&&!ex){
@@ -184,6 +189,7 @@ body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
     addEventListener('hashchange',function(){abreHash();setTimeout(function(){GRP=null;GRPU=false;desenha();},500);});
     addEventListener('scroll',posiciona,{passive:true});addEventListener('resize',posiciona);
     setInterval(function(){marca();posiciona();},700);
+    try{var gs=document.createElement('script');gs.src='/js/gamificacao.js?v='+MYV;gs.onload=function(){if(window.Gami)window.Gami.inicia({email:email,staff:!!R.staff});};document.head.appendChild(gs);}catch(e){}
     window.menuPlataforma={redesenha:function(){ss('bqufu-menu-'+email,null);papel(email).then(function(r){R=r;M=itens(r);GRP=null;desenha();});}};}
   // o "Ver como aluno" muda o menu: observa o sessionStorage
   var exAnt=ss('bqufu-exemplo');setInterval(function(){var e=ss('bqufu-exemplo');if(e!==exAnt&&R){exAnt=e;M=itens(R);GRP=null;desenha();}},800);
