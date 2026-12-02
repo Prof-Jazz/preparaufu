@@ -450,9 +450,9 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796232316"></script>
-<script src="../js/estatisticas.js?v=1796232316"></script>
-<script>(function(){var V='1796232316';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796235782"></script>
+<script src="../js/estatisticas.js?v=1796235782"></script>
+<script>(function(){var V='1796235782';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,.adlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -591,7 +591,7 @@ function preencher(r){const fm=$('ck');
     else fm.querySelector(`[name="${f.k}"]`).value=v;});}
 function visiveis(){const r=ler();const cx=document.getElementById('choqueBox');if(cx){const c=choques(r);cx.hidden=!c.length;cx.innerHTML=c.map(t=>'⚠ '+esc(t)).join('<br>')+(c.length?'<br>Não dá para estar nos dois ao mesmo tempo: ajuste o horário de um deles.':'');}CAMPOS.forEach(f=>{if(f.show){const el=document.querySelector(`.f[data-k="${f.k}"]`);el.hidden=!f.show(r);}});}
 function faltando(r){const L=[];CAMPOS.forEach(f=>{if(!f.req)return;if(f.show&&!f.show(r))return;
-  const v=r[f.k];const vazio=f.type==='horasdia'?DS.some(d=>!(v||{})[d]):f.type==='scale'?AREAS.some(a=>!(v||{})[a]):Array.isArray(v)?!v.length:!v;if(vazio)L.push(f);});return L;}
+  const v=r[f.k];const vazio=f.type==='horasdia'?(DS.some(d=>!(v||{})[d])||DS.slice(0,6).every(d=>(v||{})[d]==='Não estudo')):f.type==='scale'?AREAS.some(a=>!(v||{})[a]):Array.isArray(v)?!v.length:!v;if(vazio)L.push(f);});return L;}
 
 async function telaForm(){
   try{const fv=CAMPOS.find(f=>f.k==='vestibular');if(fv){const {data}=await SB.from('vestibulares').select('nome').eq('ativo',true).order('ordem').order('nome');if(data&&data.length)fv.opts=data.map(v=>v.nome);}}catch(e){}
@@ -1086,6 +1086,7 @@ function gerar(p){
   if(trocas.length&&ganharam.length)out.avisos.push('Precisamos diminuir '+Object.entries(tg).map(([y,[de,para]])=>`${y} (de ${vz(de)} para ${vz(para)})`).join(', ')+', porque faltou tempo para '+ganharam.join(', ')+'. Toda matéria precisa aparecer pelo menos uma vez na semana.');
   if(fim.length)out.avisos.push(`Não coube ${fim.join(', ')} nem uma vez na semana. Toda matéria precisa aparecer pelo menos uma vez: aumente as suas horas de estudo no perfil ou fale com o seu mentor.`);
   if(enxuto)out.avisos.push('Como o seu tempo de estudo está curto, os blocos ficaram de 1h para caber todas as matérias.');
+  if(!totSem)out.avisos=['No Perfil de estudos, de segunda a sábado está marcado “Não estudo”, por isso o cronograma ficou sem matérias. Atualize as horas de estudo de cada dia no Perfil de estudos: o cronograma é montado de novo na hora.'];
   return out;}
 const ORDP={MAT:0,FIS:1,QUI:2,BIO:3,HIS:4,GEO:5,LP:6,LIT:7,FIL:8,SOC:9,LE:10,RED:11}; // prioridade geral do Prof. Jazz
 const GRUPO={MAT:'EX',FIS:'EX',QUI:'EX',BIO:'BIO',LP:'LIN',LIT:'LIN',LE:'LIN',HIS:'HUM',GEO:'HUM',FIL:'HUM',SOC:'HUM',RED:'LIN'};
@@ -1533,8 +1534,8 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796232316" defer></script>
-<script src="../js/gamificacao.js?v=1796232316" defer></script>
-<script src="../js/menu.js?v=1796232316" defer></script>
+<script src="../js/presenca.js?v=1796235782" defer></script>
+<script src="../js/gamificacao.js?v=1796235782" defer></script>
+<script src="../js/menu.js?v=1796235782" defer></script>
 </body>
 </html>
