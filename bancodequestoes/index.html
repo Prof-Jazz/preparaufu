@@ -297,7 +297,7 @@ td.h{font-weight:700}.z{color:var(--line)}
 <input id="gPass2" type="password" placeholder="repita a senha" autocomplete="new-password" minlength="6" hidden>
 <button class="btn pri" id="gBtn" type="submit">Entrar</button>
 <div id="gMsg" role="status"></div>
-<button class="lnk" id="gMode" type="button">Primeiro acesso? Crie sua senha</button></form></div></div>
+<button class="lnk" id="gMode" type="button">Primeiro acesso? Crie sua senha</button><a class="lnk" href="/?esqueci=1" style="text-align:center;text-decoration:none;display:block">Esqueci minha senha</a></form></div></div>
 <div id="adm" hidden><div class="box"><div style="display:flex;align-items:center;gap:10px"><h2>Alunos liberados</h2><span class="tag" id="admN"></span><button class="btn" id="admClose" style="margin-left:auto">Fechar</button></div>
 <p class="note" style="margin:0;color:var(--muted);font-size:14px">Libere o e-mail do aluno aqui. No primeiro acesso, ele clica em “Primeiro acesso? Crie sua senha”. Se ele esquecer a senha, clique em “Zerar senha” e ele cria outra.</p>
 <form class="add" id="admAdd"><input id="admEmail" type="email" placeholder="e-mail do aluno" required><input id="admNome" type="text" placeholder="nome (opcional)"><button class="btn pri" type="submit">Liberar</button><label class="chip" style="grid-column:1/-1"><input type="checkbox" id="admAss"> Aluno da Assessoria (acessa também a área da Assessoria)</label></form>
@@ -348,7 +348,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1796190401';var K='bqufu-recarga-';
+<script>(function(){var V='1796216016';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -359,7 +359,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796190401"></script>
+<script src="../js/qtexto.js?v=1796216016"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -1013,7 +1013,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796190401" defer></script>
-<script src="../js/menu.js?v=1796190401" defer></script>
+<script src="../js/presenca.js?v=1796216016" defer></script>
+<script src="../js/menu.js?v=1796216016" defer></script>
 </body>
 </html>

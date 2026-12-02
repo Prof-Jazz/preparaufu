@@ -106,6 +106,7 @@ body[data-tela]{animation:fadein .35s ease}@keyframes fadein{from{opacity:0}to{o
 .lnk{background:none;border:0;color:#7FBDF0;font:600 14px var(--body);cursor:pointer;padding:2px;align-self:center}
 #gMsg{min-height:20px;font-size:14px;color:#FF8A8A;text-align:center}#gMsg.ok{color:#7FE0B4}
 .ajuda{margin:0;text-align:center;color:#7F88A6;font-size:13px}
+.cartao form[hidden]{display:none}#rMsg,#nMsg{min-height:20px;font-size:14px;color:#FF8A8A;text-align:center}#rMsg.ok,#nMsg.ok{color:#7FE0B4}
 #sairTopo{position:fixed;top:16px;right:18px;z-index:5;font:600 13.5px var(--body);color:#D6E0EE;background:rgba(14,34,56,.75);border:1px solid #33405F;border-radius:999px;padding:7px 14px;cursor:pointer}
 #sairTopo:hover{border-color:var(--amarelo);color:#fff}
 @media (max-width:860px){#login{grid-template-columns:1fr;gap:26px;padding:28px 18px 40px;align-content:start}#login .marca .logos{margin-bottom:22px}.cartao{justify-self:stretch;max-width:none}.hexes{width:55%;right:-12%;top:2%;bottom:auto;opacity:.08}#login .itens{display:none}#login .lead{margin-bottom:0}}
@@ -140,7 +141,23 @@ body[data-tela]{animation:fadein .35s ease}@keyframes fadein{from{opacity:0}to{o
       <button class="entrar" id="gBtn" type="submit">Entrar</button>
       <div id="gMsg" role="status"></div>
       <button class="lnk" id="gMode" type="button">Primeiro acesso? Crie sua senha</button>
-      <p class="ajuda">Esqueceu a senha? Fale com o Prof. Jazz.</p>
+      <button class="lnk" id="gEsq" type="button">Esqueci minha senha</button>
+    </form>
+    <form id="rForm" hidden>
+      <img class="hx" src="img/jazz-marca.png" alt="" aria-hidden="true">
+      <h2>Esqueci minha senha</h2><p class="sub2">Digite o e-mail que você usa na plataforma. Vamos mandar um link para você criar uma nova senha.</p>
+      <label class="campo">E-mail<input id="rEmail" type="email" placeholder="seu e-mail" autocomplete="email" required></label>
+      <button class="entrar" id="rBtn" type="submit">Enviar o link</button>
+      <div id="rMsg" role="status"></div>
+      <button class="lnk" id="rVolta" type="button">‹ Voltar para entrar</button>
+    </form>
+    <form id="nForm" hidden>
+      <img class="hx" src="img/jazz-marca.png" alt="" aria-hidden="true">
+      <h2>Crie a sua nova senha</h2><p class="sub2" id="nTxt">Escolha uma senha com pelo menos 6 caracteres.</p>
+      <label class="campo">Nova senha<input id="nPass" type="password" placeholder="mínimo 6 caracteres" autocomplete="new-password" minlength="6" required></label>
+      <label class="campo">Repita a nova senha<input id="nPass2" type="password" placeholder="repita a senha" autocomplete="new-password" minlength="6" required></label>
+      <button class="entrar" id="nBtn" type="submit">Salvar a nova senha e entrar</button>
+      <div id="nMsg" role="status"></div>
     </form></div>
 </section>
 <section id="areas" aria-label="Escolha a área"><img class="arhex" src="img/jazz-marca.png" alt="" aria-hidden="true">
@@ -182,10 +199,19 @@ body[data-tela]{animation:fadein .35s ease}@keyframes fadein{from{opacity:0}to{o
   <div class="foto"><picture><source srcset="img/jazz.webp" type="image/webp"><img src="img/jazz.png" alt="Professor Jazz" width="644" height="900"></picture></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="js/gamificacao.js?v=1796190401"></script>
+<script src="js/gamificacao.js?v=1796216016"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+/* link de "Esqueci minha senha": o Supabase volta para /?nova-senha=1#...type=recovery (ou #error=... se o link venceu) */
+const ssg=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v);}catch(e){return null;}};
+if(/error_code=|error=access_denied/.test(location.hash))ssg('bqufu-link-venceu','1');
+const RERR=ssg('bqufu-link-venceu')==='1';
+if(!RERR&&(/type=recovery/.test(location.hash)||new URLSearchParams(location.search).has('nova-senha')))ssg('bqufu-nova-senha','1');
+if(RERR)ssg('bqufu-nova-senha',null);
+if(new URLSearchParams(location.search).has('esqueci'))ssg('bqufu-esqueci','1');
+/* guardado na sessão: se a página recarregar sozinha (versão nova), o pedido de nova senha não se perde */
+const RECUP=ssg('bqufu-nova-senha')==='1',ESQ=ssg('bqufu-esqueci')==='1';
 const SB=supabase.createClient('https://ygdlbhoqyqjsqoyyfizk.supabase.co','sb_publishable_jB2I59Ruw4MaMT63KLWtSA_O-DMf63b');
 const volta=(()=>{const v=new URLSearchParams(location.search).get('volta');return v&&/^\/[a-z]/i.test(v)&&!v.startsWith('//')?v:null;})();
 const tela=t=>{document.body.dataset.tela=t;};
@@ -213,7 +239,33 @@ $('arTurma').onclick=()=>{try{sessionStorage.setItem('bqufu-area','turma');}catc
 $('arSair').onclick=()=>$('sairTopo').click();
 /* avatar obrigatório logo depois do login, antes da página de entrada (js/gamificacao.js) */
 async function avatarAntes(){try{if(window.Gami)await window.Gami.exigeAvatar();}catch(e){}}
-async function inicio(){const {data:{session}}=await SB.auth.getSession();
+function cartao(q){['gForm','rForm','nForm'].forEach(i=>$(i).hidden=i!==q+'Form');}
+const rm=(t,ok)=>{$('rMsg').textContent=t;$('rMsg').className=ok?'ok':'';},nm=(t,ok)=>{$('nMsg').textContent=t;$('nMsg').className=ok?'ok':'';};
+$('gEsq').onclick=()=>{$('rEmail').value=$('gEmail').value.trim();rm('');cartao('r');$('rEmail').focus();};
+$('rVolta').onclick=()=>{ssg('bqufu-esqueci',null);ssg('bqufu-link-venceu',null);cartao('g');};
+$('rForm').onsubmit=async ev=>{ev.preventDefault();const email=$('rEmail').value.trim().toLowerCase();$('rBtn').disabled=true;rm('Aguarde…',true);
+  try{const {data:tem,error:e1}=await SB.rpc('email_tem_senha',{e:email});if(e1)throw e1;
+    if(!tem){const {data:pode}=await SB.rpc('email_permitido',{e:email});
+      if(pode){rm('Você ainda não criou a sua senha. Volte e clique em “Primeiro acesso? Crie sua senha”.');return;}
+      rm('Este e-mail não está liberado na plataforma. Confira se digitou certo ou fale com o Prof. Jazz.');return;}
+    const {error}=await SB.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/?nova-senha=1'});
+    if(error){if(/rate|seconds|many/i.test(error.message))throw new Error('Já enviamos um link há pouco. Aguarde alguns minutos e confira a sua caixa de entrada (e o spam) antes de pedir outro.');throw error;}
+    ssg('bqufu-esqueci',null);ssg('bqufu-link-venceu',null);rm('Pronto! Enviamos um link para '+email+'. Abra o e-mail (confira também o spam e a aba Promoções) e clique em “Criar nova senha”. O link vale por 1 hora.',true);
+  }catch(e){rm(e.message||'Não foi possível enviar o link agora.');}finally{$('rBtn').disabled=false;}};
+$('nForm').onsubmit=async ev=>{ev.preventDefault();const p1=$('nPass').value,p2=$('nPass2').value;
+  if(p1!==p2){nm('As senhas não conferem.');return;}$('nBtn').disabled=true;nm('Aguarde…',true);
+  try{const {error}=await SB.auth.updateUser({password:p1});
+    if(error){if(/different|same/i.test(error.message))throw new Error('A nova senha precisa ser diferente da anterior.');if(/session|expired|jwt/i.test(error.message))throw new Error('O link venceu. Volte e peça um novo em “Esqueci minha senha”.');throw error;}
+    const {data:ok}=await SB.rpc('is_allowed');if(!ok){ssg('bqufu-nova-senha',null);let des=false;try{des=!!(await SB.rpc('acesso_desativado')).data;}catch(e){}await SB.auth.signOut();cartao('g');gm(des?'Senha salva, mas o seu acesso está temporariamente desativado. Fale com o Prof. Jazz.':'Senha salva, mas o seu acesso não está liberado. Fale com o Prof. Jazz.');return;}
+    ssg('bqufu-nova-senha',null);cartao('g');await avatarAntes();depois();
+  }catch(e){nm(e.message||'Não foi possível salvar a senha.');}finally{$('nBtn').disabled=false;}};
+async function inicio(){
+  if(RECUP||RERR||ESQ){try{history.replaceState(null,'','/');}catch(e){}}
+  const {data:{session}}=await SB.auth.getSession();
+  if(RECUP&&session&&!RERR){tela('login');$('nTxt').textContent='Você está criando uma nova senha para '+session.user.email+'. Use pelo menos 6 caracteres.';cartao('n');return;}
+  if(RERR&&session)ssg('bqufu-link-venceu',null);
+  if((RERR||RECUP)&&!session){ssg('bqufu-nova-senha',null);tela('login');cartao('r');rm('Esse link venceu ou já foi usado. Digite o seu e-mail para receber um novo.');return;}
+  if(ESQ&&!session){tela('login');cartao('r');return;}
   if(!session){tela('login');return;}
   const {data:ok}=await SB.rpc('is_allowed');
   if(!ok){let des=false;try{des=!!(await SB.rpc('acesso_desativado')).data;}catch(e){}try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();tela('login');gm(des?'Seu acesso está temporariamente desativado. Fale com o Prof. Jazz.':'Seu acesso não está liberado. Fale com o Prof. Jazz.');return;}
@@ -234,7 +286,7 @@ $('sairTopo').onclick=async()=>{try{Object.keys(sessionStorage).filter(x=>x.star
 inicio();
 })();
 </script>
-<script>(function(){var V='1796190401';var K='bqufu-recarga-';
+<script>(function(){var V='1796216016';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -244,6 +296,6 @@ confere(true);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')confere(false);});
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
-<script src="js/presenca.js?v=1796190401" defer></script>
+<script src="js/presenca.js?v=1796216016" defer></script>
 </body>
 </html>

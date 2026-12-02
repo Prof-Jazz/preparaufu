@@ -409,7 +409,7 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <input id="gPass2" type="password" placeholder="repita a senha" autocomplete="new-password" minlength="6" hidden>
 <button class="btn pri" id="gBtn" type="submit">Entrar</button>
 <div id="gMsg" role="status"></div>
-<button class="lnk" id="gMode" type="button">Primeiro acesso? Crie sua senha</button></form></div></div>
+<button class="lnk" id="gMode" type="button">Primeiro acesso? Crie sua senha</button><a class="lnk" href="/?esqueci=1" style="text-align:center;text-decoration:none;display:block">Esqueci minha senha</a></form></div></div>
 
 <header>
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU" style="text-decoration:none"><img class="j" src="../bancodequestoes/logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="../bancodequestoes/logo/prepara_transp.png" alt="Prepara UFU"></a>
@@ -419,9 +419,9 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos mentorados</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796190401"></script>
-<script src="../js/estatisticas.js?v=1796190401"></script>
-<script>(function(){var V='1796190401';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796216016"></script>
+<script src="../js/estatisticas.js?v=1796216016"></script>
+<script>(function(){var V='1796216016';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -432,7 +432,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796190401"></script>
+<script src="../js/visor.js?v=1796216016"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1134,7 +1134,7 @@ const FAQ=[
   ['Apareceu "A quantidade de horas que você estuda é insuficiente". E agora?','Significa que as horas que você marcou não comportam todas as matérias de que você precisa. As que ficaram de fora aparecem no aviso. Você pode aumentar as horas no perfil ou conversar com o mentor no seu encontro.'],
   ['Como imprimo ou salvo em PDF?','Clique em "Imprimir / PDF" e, na janela de impressão, escolha a impressora ou "Salvar como PDF".']]],
  ['Acesso',[
-  ['Esqueci a minha senha. O que faço?','Fale com o Prof. Jazz: ele zera a sua senha e você cria uma nova em "Primeiro acesso? Crie sua senha", com o mesmo e-mail.'],
+  ['Esqueci a minha senha. O que faço?','Na tela de entrada, clique em "Esqueci minha senha", digite o seu e-mail e abra o link que chega na sua caixa de entrada (confira também o spam). O link vale por 1 hora. Se não chegar, fale com o Prof. Jazz.'],
   ['A senha é a mesma do Banco de Questões?','Sim. É a mesma conta: você entra no Banco de Questões e na área da Assessoria com o mesmo e-mail e a mesma senha.']]]];
 
 /* cadastro de alunos (professor) */
@@ -1973,8 +1973,8 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1796190401" defer></script>
-<script src="../js/gamificacao.js?v=1796190401" defer></script>
-<script src="../js/menu.js?v=1796190401" defer></script>
+<script src="../js/presenca.js?v=1796216016" defer></script>
+<script src="../js/gamificacao.js?v=1796216016" defer></script>
+<script src="../js/menu.js?v=1796216016" defer></script>
 </body>
 </html>

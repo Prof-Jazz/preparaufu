@@ -440,7 +440,7 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <input id="gPass2" type="password" placeholder="repita a senha" autocomplete="new-password" minlength="6" hidden>
 <button class="btn pri" id="gBtn" type="submit">Entrar</button>
 <div id="gMsg" role="status"></div>
-<button class="lnk" id="gMode" type="button">Primeiro acesso? Crie sua senha</button></form></div></div>
+<button class="lnk" id="gMode" type="button">Primeiro acesso? Crie sua senha</button><a class="lnk" href="/?esqueci=1" style="text-align:center;text-decoration:none;display:block">Esqueci minha senha</a></form></div></div>
 
 <header>
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU" style="text-decoration:none"><img class="j" src="../bancodequestoes/logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="../bancodequestoes/logo/prepara_transp.png" alt="Prepara UFU"></a>
@@ -450,9 +450,9 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796190401"></script>
-<script src="../js/estatisticas.js?v=1796190401"></script>
-<script>(function(){var V='1796190401';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796216016"></script>
+<script src="../js/estatisticas.js?v=1796216016"></script>
+<script>(function(){var V='1796216016';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,.adlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -1533,8 +1533,8 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796190401" defer></script>
-<script src="../js/gamificacao.js?v=1796190401" defer></script>
-<script src="../js/menu.js?v=1796190401" defer></script>
+<script src="../js/presenca.js?v=1796216016" defer></script>
+<script src="../js/gamificacao.js?v=1796216016" defer></script>
+<script src="../js/menu.js?v=1796216016" defer></script>
 </body>
 </html>
