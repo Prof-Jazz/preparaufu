@@ -34,12 +34,70 @@
     if(ss('bqufu-mentoria-puro')){try{var m=JSON.parse(ss('bqufu-mentoria-ver')||'null');if(m&&m.email)return {email:m.email,nome:m.nome||'',ver:true};}catch(e){}}
     return null;}
 
+
+  /* ===================== AVATARES ===================== */
+  var AVN=['Coruja','Raposa','Panda','Gato','Cachorro','Coelho','Urso','Pinguim','Lontra','Hamster',
+    'Medicina','Direito','Engenharia','Odontologia','Psicologia','Arquitetura','Veterinária','Computação','Agronomia','Enfermagem','Fisioterapia','Educação Física','Jornalismo','Biologia','Química',
+    'Capivara','Lobo-guará','Onça','Tucano','Arara','Tamanduá','Preguiça','Mico','Boto','Tatu',
+    'Dragão','Unicórnio','Fênix','Grifo','Kitsune','Yeti','Kraken','Pégaso','Golem','Espírito',
+    'Astronauta','Robô','Alien','Cientista','Planeta','Gamer','Músico','Skatista','Futebol','Vôlei','Leitor','Artista','Cozinheiro','Fotógrafo','Corredor'];
+  var AVF=['coruja','raposa','panda','gato','cachorro','coelho','urso','pinguim','lontra','hamster','medicina','direito','engenharia','odontologia','psicologia','arquitetura','veterinaria','computacao','agronomia','enfermagem','fisioterapia','educacao-fisica','jornalismo','biologia','quimica',
+    'capivara','lobo-guara','onca','tucano','arara','tamandua','preguica','mico','boto','tatu','dragao','unicornio','fenix','grifo','kitsune','yeti','kraken','pegaso','golem','espirito','astronauta','robo','alien','cientista','planeta','gamer','musico','skatista','futebol','volei','leitor','artista','cozinheiro','fotografo','corredor'];
+  var AVLIST=AVF.map(function(f,i){var n=String(i+1).padStart(2,'0');return {id:'avatar-'+n+'-'+f,nome:AVN[i],n:i+1};});
+  var AVG=[['Animais estudiosos',1,10],['Futuras profissões',11,25],['Fauna brasileira',26,35],['Criaturas fantásticas',36,45],['Espaço e ciência',46,50],['Estilos e hobbies',51,60]];
+  var ADMIN='jesrrael.santos@gmail.com';
+  function avUrl(id,g){return '/img/avatares/'+(g?'256':'96')+'/'+id+'.webp';}
+  function iniciais(n){var p=String(n||'').trim().split(/\s+/).filter(Boolean);return ((p[0]||'?')[0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase();}
+  /* círculo do avatar (ou iniciais em círculo neutro quando ainda não escolheu) */
+  function avHtml(av,nome,px){css();px=px||32;var st='width:'+px+'px;height:'+px+'px;';
+    return av?'<img class="gm-av" src="'+avUrl(av,px>96)+'" alt="" style="'+st+'">':'<span class="gm-av ini" style="'+st+'font-size:'+Math.round(px*0.38)+'px">'+esc(iniciais(nome))+'</span>';}
+  var _mapa=null;
+  function avMapa(){if(!_mapa)_mapa=SB.rpc('avatares_lista').then(function(r){var m={};(r.data||[]).forEach(function(x){m[String(x.email).toLowerCase()]=x.avatar;});return m;}).catch(function(){return {};});return _mapa;}
+  function avUids(uids){if(!uids||!uids.length)return Promise.resolve({});return SB.rpc('avatares_uid',{p_uids:uids}).then(function(r){var m={};(r.data||[]).forEach(function(x){m[x.uid]=x.avatar;});return m;}).catch(function(){return {};});}
+  var CSSAV='\
+.gm-av{display:inline-block;border-radius:50%;object-fit:cover;flex:none;vertical-align:middle;background:#e8edf5}\
+.gm-av.ini{display:inline-grid;place-items:center;background:linear-gradient(135deg,#94a3b8,#64748b);color:#fff;font-weight:800;font-family:var(--body,system-ui)}\
+.gm-pick{position:fixed;inset:0;z-index:120;background:rgba(5,10,20,.72);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}\
+.gm-pick .bx{width:min(980px,100%);border-radius:24px;background:var(--card,#151C2E);color:var(--ink,#EEF0F7);border:1px solid var(--line,#262E46);padding:22px 22px 0;box-shadow:0 20px 60px rgba(0,0,0,.4)}\
+.gm-pick h2{margin:0 0 4px;font:900 26px var(--display,inherit)}.gm-pick .sub{margin:0 0 14px;color:var(--muted,#9AA1BD);font-size:14px}\
+.gm-pick h4{margin:18px 0 10px;font:800 15px var(--display,inherit)}\
+.gm-pick .gr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}\
+.gm-pick .op{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:16px;border:2px solid transparent;background:var(--soft,rgba(127,127,127,.1));cursor:pointer;font:inherit;color:inherit}\
+.gm-pick .op img{width:84px;height:84px;border-radius:50%}.gm-pick .op span{font-size:12.5px;font-weight:700;text-align:center;line-height:1.2;min-height:2.4em;display:flex;align-items:center}\
+.gm-pick .op:hover{border-color:rgba(58,140,203,.5)}.gm-pick .op.on{border-color:#3A8CCB;background:rgba(58,140,203,.18);box-shadow:0 0 0 3px rgba(58,140,203,.25)}\
+.gm-pick .rod{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;justify-content:flex-end;padding:14px 0 18px;margin-top:14px;background:linear-gradient(180deg,transparent,var(--card,#151C2E) 30%)}\
+.gm-pick .rod .esc{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:700}.gm-pick .rod img{width:44px;height:44px;border-radius:50%}\
+.gm-pick button.ok{border:0;border-radius:12px;padding:12px 22px;background:#3A8CCB;color:#fff;font:800 15px var(--body,system-ui);cursor:pointer}.gm-pick button.ok:disabled{opacity:.45;cursor:default}\
+.gm-pick button.cc{border:1px solid var(--line,#262E46);border-radius:12px;padding:11px 16px;background:none;color:inherit;font:700 14px var(--body,system-ui);cursor:pointer}\
+@media(max-width:760px){.gm-pick .gr{gap:6px}.gm-pick .bx{padding:16px 12px 0}.gm-pick .op{padding:8px 2px;border-radius:12px}.gm-pick .op img{width:54px;height:54px}.gm-pick .op span{font-size:10.5px}.gm-pick h2{font-size:22px}}';
+  /* tela "Escolha seu avatar". obrig = não dá para fechar. email = de quem (admin no Ver como aluno) */
+  function escolher(op){op=op||{};css();return new Promise(function(res){var sel=op.atual||null;
+    var d=document.createElement('div');d.className='gm-pick';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+    d.innerHTML='<div class="bx"><h2>'+(op.obrig?'Escolha seu avatar':'Trocar avatar')+'</h2><p class="sub">'+(op.ver?'Você está escolhendo para '+esc(op.nome||'o aluno')+'. ':'')+'Ele aparece ao lado do seu nome na plataforma: no cabeçalho, no Estudando agora, nas mensagens e no fórum das aulas. Você pode trocar quando quiser clicando nele.</p>'+
+      AVG.map(function(g){return '<h4>'+g[0]+'</h4><div class="gr">'+AVLIST.filter(function(a){return a.n>=g[1]&&a.n<=g[2];}).map(function(a){return '<button type="button" class="op'+(a.id===sel?' on':'')+'" data-av="'+a.id+'"><img loading="lazy" src="'+avUrl(a.id,1)+'" alt=""><span>'+esc(a.nome)+'</span></button>';}).join('')+'</div>';}).join('')+
+      '<div class="rod"><span class="esc" id="gmPEsc"></span>'+(op.obrig?'':'<button type="button" class="cc">Cancelar</button>')+'<button type="button" class="ok"'+(sel?'':' disabled')+'>Confirmar</button></div><p class="pend" id="gmPMsg" style="color:#e11d48;margin:0 0 12px"></p></div>';
+    function mostra(){var a=AVLIST.filter(function(x){return x.id===sel;})[0];d.querySelector('#gmPEsc').innerHTML=a?'<img src="'+avUrl(a.id)+'" alt="">'+esc(a.nome):'Toque num avatar para escolher';d.querySelector('.ok').disabled=!a;}
+    d.querySelectorAll('.op').forEach(function(b){b.onclick=function(){sel=b.dataset.av;d.querySelectorAll('.op').forEach(function(x){x.classList.toggle('on',x===b);});mostra();};});
+    var cc=d.querySelector('.cc');if(cc)cc.onclick=function(){d.remove();document.documentElement.style.overflow='';res(null);};
+    d.querySelector('.ok').onclick=async function(){var b=this;b.disabled=true;var em=op.email;
+      if(!em){var s=await SB.auth.getSession();em=s&&s.data&&s.data.session&&(s.data.session.user.email||'').toLowerCase();}
+      var r=await SB.from('avatares').upsert({email:em,avatar:sel,atualizado:new Date().toISOString()});
+      if(r.error){d.querySelector('#gmPMsg').textContent='Não foi possível salvar: '+(/row-level|policy/i.test(r.error.message)?'só o próprio aluno (ou o Prof. Jazz) pode trocar este avatar.':r.error.message);b.disabled=false;return;}
+      _mapa=null;d.remove();document.documentElement.style.overflow='';res(sel);};
+    mostra();document.body.appendChild(d);document.documentElement.style.overflow='hidden';});}
+  /* obrigatório: aluno ou assessor sem avatar escolhe antes de continuar (o do professor é fixo) */
+  var _exige=null;
+  function exigeAvatar(){if(_exige)return _exige;_exige=(async function(){try{var s=await SB.auth.getSession();var em=s&&s.data&&s.data.session&&(s.data.session.user.email||'').toLowerCase();if(!em||em===ADMIN)return;
+      var r=await SB.rpc('meu_avatar');if(r.error||r.data)return;await escolher({obrig:true});}catch(e){}})();return _exige;}
   var CSS='\
-.gm-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:700 13px var(--body,system-ui);cursor:pointer;flex:none;max-width:46vw;text-decoration:none;white-space:nowrap}\
-.gm-chip:hover{background:rgba(255,255,255,.16)}.gm-chip .nm{overflow:hidden;text-overflow:ellipsis;max-width:150px}\
-.gm-chip .ics{display:inline-flex}.gm-chip .ics img{width:26px;height:26px;margin-left:-6px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}.gm-chip .ics img:first-child{margin-left:0}\
-.gm-chip .mais{font-size:12px;font-weight:800;opacity:.9}\
-@media(max-width:700px){.gm-chip .nm{display:none}.gm-chip{padding:3px 8px}.gm-chip .ics img:nth-child(3){display:none}}\
+.gm-hd{display:inline-flex;align-items:center;gap:10px;flex:none;max-width:60vw}\
+.gm-hd button{border:0;background:none;color:#fff;cursor:pointer;font:700 14px var(--body,system-ui);padding:0;display:inline-flex;align-items:center}\
+.gm-eu{gap:8px;border-radius:999px;padding:2px 10px 2px 2px!important}.gm-eu:hover{background:rgba(255,255,255,.1)}.gm-eu .gm-av{box-shadow:0 0 0 2px rgba(255,255,255,.85)}\
+.gm-eu .nm{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\
+.gm-hd .sep{width:1px;height:26px;background:rgba(255,255,255,.3)}\
+.gm-tr{gap:0;padding:4px 10px 4px 8px!important;border-radius:999px;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.18)!important}.gm-tr:hover{background:rgba(255,255,255,.18)!important}\
+.gm-tr img{width:24px;height:24px;margin-left:-5px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}.gm-tr img.t0{margin-left:0}.gm-tr .mais{font-size:12px;font-weight:800;margin-left:5px}.gm-tr .m1{display:none}\
+@media(max-width:700px){.gm-hd{gap:6px}.gm-eu .nm{max-width:72px;font-size:13px}.gm-eu .gm-av{width:32px!important;height:32px!important}.gm-tr img.t1,.gm-tr img.t2,.gm-tr .m3{display:none}.gm-tr .m1{display:inline}.gm-hd .sep{height:20px}}\
 .gm-toasts{position:fixed;right:18px;top:92px;z-index:80;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none}\
 .gm-toast{pointer-events:auto;display:flex;align-items:center;gap:12px;max-width:360px;padding:12px 16px 12px 12px;border-radius:16px;background:var(--card,#151C2E);color:var(--ink,#EEF0F7);border:1px solid var(--line,#262E46);box-shadow:0 12px 32px rgba(0,0,0,.28);font:14px var(--body,system-ui);animation:gmIn .35s ease-out}\
 .gm-toast img{width:52px;height:52px;flex:none}.gm-toast b{display:block;font-size:14.5px}.gm-toast small{display:block;color:var(--muted,#9AA1BD);margin-top:2px}\
@@ -70,7 +128,7 @@
 .gm-sim svg{width:100%;height:auto;display:block}.gm-sim .leg{display:flex;gap:16px;font-size:12px;color:var(--muted,#9AA1BD);margin-top:6px;flex-wrap:wrap}.gm-sim .leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}\
 @media(max-width:1100px){.gm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}\
 @media(max-width:760px){.gm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gm-card{min-height:230px}.gm-card img{width:80px;height:80px}.gm-hero{flex-direction:column;text-align:center}}';
-  function css(){if(document.getElementById('gmCss'))return;var s=document.createElement('style');s.id='gmCss';s.textContent=CSS;document.head.appendChild(s);}
+  function css(){if(document.getElementById('gmCss'))return;var s=document.createElement('style');s.id='gmCss';s.textContent=CSS+CSSAV;document.head.appendChild(s);}
 
   async function dados(email){var r=await SB.rpc('meus_trofeus',email?{p_email:email}:{});if(r.error)throw r.error;return r.data||[];}
   function progresso(t){
@@ -151,20 +209,25 @@
       '<div class="chips">'+ds.map(function(d){return '<button type="button" data-d="'+esc(d)+'">'+esc(d)+'</button>';}).join('')+'</div><div class="gm-plot"></div></div>';
     el.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){sel=b.dataset.d;desenha();};});desenha();}
 
-  /* cabeçalho: nome + 3 troféus mais altos + "+N" → Minhas Conquistas */
+  /* cabeçalho: [avatar + nome] | [cápsula de troféus: 3 mais altos + "+N"] — no celular, 1 troféu + contador */
   async function chip(ctx){var hd=document.querySelector('body>header');if(!hd)return;
-    var a=alvo(),email=a?a.email:ctx.email,nome=a?a.nome:'';
-    if(ctx.staff&&!a)return;
-    var r=await SB.rpc('trofeus_conquistados',a?{p_email:email}:{});if(r.error)return;var L=(r.data||[]).slice();
+    var a=alvo(),email=a?a.email:ctx.email,nome=a?a.nome:'',eu=!a;
+    var rq=[SB.rpc('meu_avatar',a?{p_email:email}:{})];if(!ctx.staff||a)rq.push(SB.rpc('trofeus_conquistados',a?{p_email:email}:{}));
+    var rr=await Promise.all(rq);var av=rr[0]&&rr[0].data||null,L=rr[1]&&!rr[1].error?(rr[1].data||[]).slice():null;
     if(!nome){try{var n=await SB.rpc('meu_nome');nome=(n&&n.data)||'';}catch(e){}}
+    if(!nome&&ctx.email===ADMIN)nome='Prof. Jazz';
     var prim=String(nome||'').trim().split(/\s+/)[0]||'Você';
-    L.sort(function(x,y){return y.nivel-x.nivel||new Date(y.em)-new Date(x.em);});
     var old=document.getElementById('gmChip');if(old)old.remove();
-    var c=document.createElement('div');c.id='gmChip';c.className='gm-chip';c.setAttribute('role','link');c.tabIndex=0;c.title='Minhas Conquistas';c.onclick=function(){if(location.pathname.indexOf('/estudos/')===0){location.hash='#conquistas';}else location.href='/estudos/#conquistas';};c.onkeydown=function(e){if(e.key==='Enter')c.onclick();};
-    c.innerHTML='<span class="nm">'+esc(prim)+'</span>'+(L.length?'<span class="ics">'+L.slice(0,3).map(function(t){return '<img src="'+img(t.id)+'" alt="">';}).join('')+'</span>'+(L.length>3?'<span class="mais">+'+(L.length-3)+'</span>':''):'<span class="mais">0 troféus</span>');
+    var c=document.createElement('div');c.id='gmChip';c.className='gm-hd';
+    var h='<button type="button" class="gm-eu" title="'+(ctx.email===ADMIN&&eu?'Prof. Jazz':'Trocar avatar')+'">'+avHtml(av,nome,38)+'<span class="nm">'+esc(prim)+'</span></button>';
+    if(L){L.sort(function(x,y){return y.nivel-x.nivel||new Date(y.em)-new Date(x.em);});
+      h+='<span class="sep" aria-hidden="true"></span><button type="button" class="gm-tr" title="Minhas Conquistas">'+(L.length?L.slice(0,3).map(function(t,i){return '<img class="t'+i+'" src="'+img(t.id)+'" alt="">';}).join('')+(L.length>1?'<span class="mais m1">+'+(L.length-1)+'</span>':'')+(L.length>3?'<span class="mais m3">+'+(L.length-3)+'</span>':''):'<span class="mais">0 troféus</span>')+'</button>';}
+    c.innerHTML=h;
+    var ir=function(){if(location.pathname.indexOf('/estudos/')===0)location.hash='#conquistas';else location.href='/estudos/#conquistas';};
+    var tr=c.querySelector('.gm-tr');if(tr)tr.onclick=ir;
+    c.querySelector('.gm-eu').onclick=async function(){if(ctx.email===ADMIN&&eu)return;var x=await escolher({atual:av,email:a?email:null,ver:!!a,nome:nome});if(x)chip(ctx);};
     var nav=hd.querySelector('nav.tabs');if(nav)nav.insertBefore(c,nav.firstChild);else hd.appendChild(c);
     return L;}
-
   /* avisos: um resumo na 1ª vez (troféus retroativos ou vários de uma vez) ou "Nova conquista: X" */
   var mostrados={};
   function caixa(){var b=document.getElementById('gmToasts');if(!b){b=document.createElement('div');b.id='gmToasts';b.className='gm-toasts';document.body.appendChild(b);}return b;}
@@ -180,10 +243,10 @@
     else novos.forEach(function(t){toast(t.id,'Nova conquista: '+nomeTrofeu({id:t.id,cat:t.cat,nome:t.nome,disc:t.disc,por_disc:!!t.disc}),'<a href="/estudos/#conquistas">Ver minhas conquistas</a>');});
     await SB.rpc('trofeus_vistos');if(novos.length)chip(ctx);}
 
-  async function inicia(ctx){css();try{await chip(ctx);}catch(e){}
+  async function inicia(ctx){css();if(!alvo())await exigeAvatar();try{await chip(ctx);}catch(e){}
     if(!ctx.staff){setTimeout(function(){avisos(ctx).catch(function(){});},2500);setInterval(function(){if(!document.hidden)avisos(ctx).catch(function(){});},60000);}
     var exAnt=ss('bqufu-exemplo')+'|'+ss('bqufu-ver')+'|'+ss('bqufu-mentoria-ver');
     setInterval(function(){var e=ss('bqufu-exemplo')+'|'+ss('bqufu-ver')+'|'+ss('bqufu-mentoria-ver');if(e!==exAnt){exAnt=e;var c=document.getElementById('gmChip');if(c)c.remove();chip(ctx).catch(function(){});}},1500);}
 
-  window.Gami={tela:tela,mini:mini,simGraf:simGraf,alvo:alvo,nomeTrofeu:nomeTrofeu,img:img,inicia:inicia,css:css,cats:CATS};
+  window.Gami={avHtml:avHtml,avMapa:avMapa,avUids:avUids,avUrl:avUrl,escolher:escolher,exigeAvatar:exigeAvatar,avatares:AVLIST,tela:tela,mini:mini,simGraf:simGraf,alvo:alvo,nomeTrofeu:nomeTrofeu,img:img,inicia:inicia,css:css,cats:CATS};
 })();

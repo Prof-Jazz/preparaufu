@@ -419,9 +419,9 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos mentorados</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796186234"></script>
-<script src="../js/estatisticas.js?v=1796186234"></script>
-<script>(function(){var V='1796186234';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796187405"></script>
+<script src="../js/estatisticas.js?v=1796187405"></script>
+<script>(function(){var V='1796187405';var K='bqufu-recarga-';
 function aberto(){return !!document.querySelector('.cdlg,.dlg,#printArea')||document.body.classList.contains('imprimindo');}
 function confere(forcar){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
   try{if(sessionStorage.getItem(K+t))return;}catch(e){}
@@ -432,7 +432,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796186234"></script>
+<script src="../js/visor.js?v=1796187405"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1557,13 +1557,14 @@ function cobrancasHTML(L){const C=L.filter(a=>a.email!==EXEMPLO&&a.vencimento&&[
      <div class="mbt">${lk?`<a class="btn wa" href="${lk}" target="_blank" rel="noopener">${ICO.zap} Cobrar no WhatsApp</a>`:'<span class="pend">sem WhatsApp no cadastro</span>'}<button class="btn" data-pg="${esc(a.email)}">✓ Registrar pagamento</button></div></div>`;}).join('')}</div></section>`;}
 /* ---------- mentorados (professor) ---------- */
 async function mLista(){const {data,error}=await SB.rpc('m_lista');if(error)throw error;MLISTA=data||[];return MLISTA;}
-async function telaMentorados(){abas('tabResp');$('app').innerHTML='<p class="pend">Carregando…</p>';
+let AVMM={};
+async function telaMentorados(){abas('tabResp');$('app').innerHTML='<p class="pend">Carregando…</p>';if(window.Gami){try{AVMM=await Gami.avMapa();}catch(e){}}
   let L;try{L=await mLista();}catch(e){$('app').innerHTML=`<div class="aviso"><p>${esc(e.message)}</p></div>`;return;}
   const reais=L.filter(a=>a.email!==EXEMPLO),ex=L.find(a=>a.email===EXEMPLO);
   const ent=reais.filter(a=>a.cadastrado).length,perf=reais.filter(a=>a.checkup_em).length,hojeS=isoD(new Date()),semFim=isoD(new Date(Date.now()+7*864e5));
   const prox=reais.filter(a=>a.proximo&&a.proximo<=semFim).length;
   const card=a=>{const pct=a.itens?Math.round(100*a.feitos/a.itens):0;
-    return `<button class="mcard" data-e="${esc(a.email)}" data-n="${esc(a.nome)}"><span class="mav">${esc(iniciais(a.nome))}</span><span class="mci"><b>${esc(a.nome)}</b><small>${esc(a.email)}</small>
+    return `<button class="mcard" data-e="${esc(a.email)}" data-n="${esc(a.nome)}">${AVMM[String(a.email).toLowerCase()]&&window.Gami?Gami.avHtml(AVMM[String(a.email).toLowerCase()],a.nome,44):`<span class="mav">${esc(iniciais(a.nome))}</span>`}<span class="mci"><b>${esc(a.nome)}</b><small>${esc(a.email)}</small>
       <span class="mtags">${(()=>{const v=stVenc(a.vencimento);return !v||a.email===EXEMPLO?'':v.tipo==='vencido'?`<i class="t ruim">vencida ${dm(pData(a.vencimento))}</i>`:v.tipo==='ok'?`<i class="t">vence ${dm(pData(a.vencimento))}</i>`:`<i class="t amv">vence ${dm(pData(a.vencimento))}</i>`;})()}${a.email===EXEMPLO?'<i class="t am">para testar</i>':a.cadastrado?'<i class="t ok">já entrou</i>':'<i class="t">ainda não entrou</i>'}${a.checkup_em?'<i class="t ok">perfil enviado</i>':'<i class="t">perfil pendente</i>'}</span>
       <span class="mbar"><em style="width:${pct}%"></em></span><small>${a.itens?`Plano: ${a.feitos} de ${a.itens} assuntos (${pct}%)`:'Plano ainda não montado'} · ${a.proximo?'próximo encontro '+dm(pData(a.proximo))+(a.proximo===hojeS?' (hoje)':''):'sem encontro marcado'}</small></span><span class="seta">›</span></button>`;};
   $('app').innerHTML=`<div class="intro"><h2>Mentoria individual</h2><p>Os seus alunos da mentoria individual. Clique num aluno para entrar na área dele: você vê tudo como ele vê e, além disso, monta o plano, marca os encontros e envia os materiais.</p></div>
@@ -1949,8 +1950,8 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1796186234" defer></script>
-<script src="../js/gamificacao.js?v=1796186234" defer></script>
-<script src="../js/menu.js?v=1796186234" defer></script>
+<script src="../js/presenca.js?v=1796187405" defer></script>
+<script src="../js/gamificacao.js?v=1796187405" defer></script>
+<script src="../js/menu.js?v=1796187405" defer></script>
 </body>
 </html>
