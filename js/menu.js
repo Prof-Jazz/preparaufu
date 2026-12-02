@@ -78,6 +78,11 @@
     else if(al&&rec('dash'))I('Progresso','dash','Meu Dashboard','/estudos/#painel','estudos','tabPainel');
     if(al)I('Progresso','cad','Caderno de Erros','/estudos/#caderno','estudos','tabCad',{dup:true});
     if(al)I('Progresso','conq','Minhas Conquistas','/estudos/#conquistas','estudos','tabConq');
+    // professor/assessora: os itens do aluno abrem no "Ver como aluno" (aluno exemplo)
+    if(r.staff&&!ex){I('Progresso','dash','Meu Dashboard','/estudos/#painel','estudos',null,{exAl:1,fora:true});
+      I('Progresso','cad','Caderno de Erros','/estudos/#caderno','estudos',null,{exAl:1,fora:true});
+      I('Progresso','sim','Simulados','/estudos/#simulados','estudos',null,{exAl:1,fora:true});
+      I('Progresso','conq','Minhas Conquistas','/estudos/#conquistas','estudos',null,{exAl:1,fora:true});}
     I('Progresso','rank','Ranking da turma','/estudos/#ranking','estudos','tabRank');
     // Equipe
     if(r.staff&&!ex){
@@ -138,8 +143,10 @@ body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
 
   var R=null,M=null,GRP=null,GRPU=false;
   function el(id){return document.getElementById(id);}
-  function ativo(it){if(it.pg!==PG)return false;if(it.fora||!it.btn)return true;var b=el(it.btn);return !!(b&&!it.ver&&b.classList.contains('on'));}
+  function ativo(it){if(it.exAl||it.pg!==PG)return false;if(it.fora||!it.btn)return true;var b=el(it.btn);return !!(b&&!it.ver&&b.classList.contains('on'));}
   function vaiPara(it,ev){
+    if(it.exAl){ev&&ev.preventDefault();ss('bqufu-exemplo','assessoria');var pa=it.href.split('#');
+      if(location.pathname===pa[0]){location.hash=pa[1]||'';location.reload();}else location.href=it.href;return;}
     if(it.pg===PG&&it.btn&&el(it.btn)){ev&&ev.preventDefault();var b=el(it.btn);
       if(it.ver||it.volta||!b.classList.contains('on'))b.click();
       try{history.replaceState(null,'',it.href.replace(/^[^#]*/,'')||location.pathname);}catch(e){}
