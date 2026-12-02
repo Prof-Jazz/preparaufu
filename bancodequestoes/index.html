@@ -349,7 +349,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1796243226';var K='bqufu-recarga-';
+<script>(function(){var V='1796246921';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -375,7 +375,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796243226"></script>
+<script src="../js/qtexto.js?v=1796246921"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -389,7 +389,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const uniq=a=>[...new Set(a)].sort((x,y)=>String(x).localeCompare(String(y),'pt'));
 const CAD={'Cursos Gerais':'Cursos Gerais','Medicina':'Medicina','1º dia':'1º dia','2º dia':'2º dia'};
-const label=o=>o.bc==='I'?'Inédita':`UFU ${o.a}`; /* só banca e ano: sem número da questão nem dia da prova; inéditas: "Inédita" */
+const label=o=>o.bc==='I'?'Inédita':o.p==='2022-2C'?'UFU 2022.2 · prova cancelada':`UFU ${o.a}`; /* só banca e ano: sem número da questão nem dia da prova; inéditas: "Inédita" */
 function opts(sel,vals,all){const cur=sel.value;sel.innerHTML=(all?`<option value="">${all}</option>`:'')+vals.map(v=>`<option>${esc(v)}</option>`).join('');if(vals.map(String).includes(cur))sel.value=cur;}
 function cascade(){const bc=$('fBanca').value,d=$('fDisc').value,b=B.filter(o=>(!bc||o.bc===bc)&&(!d||o.d===d));opts($('fTop'),uniq(b.map(o=>o.t)),'Todos');const t=$('fTop').value;opts($('fSub'),uniq(b.filter(o=>!t||o.t===t).map(o=>o.s)),'Todos');}
 function filtered(){
@@ -407,7 +407,7 @@ function card(o){const on=cart.includes(o.i);
   <div class="img" data-vis="t"><div class="folha" data-q="${o.i}"><p class="fcar">Carregando a questão…</p></div><img data-src="${o.i}" decoding="async" hidden alt="Questão ${esc(label(o))}, ${esc(o.d)}: ${esc(o.s)}"><canvas class="anot"></canvas></div>
   ${postitHTML(o)}
   ${linhaResp(o)}
-  <div class="foot"><button class="btn" data-a="gab">Ver gabarito</button>${o.bc==='I'?'<button class="btn" data-a="resol">Ver resolução</button>':''}<button class="btn rerr" data-a="erro" title="Avisar o Prof. Jazz de um erro nesta questão"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg> Reportar erro</button><span class="gab" hidden></span><span style="flex:1"></span><button class="btn ${on?'sel':''}" data-a="add">${on?'Na lista ✓':'Adicionar à lista'}</button></div>${errStatus(o)}</article>`;}
+  <div class="foot"><button class="btn" data-a="gab">Ver gabarito</button>${o.bc==='I'||o.p==='2022-2C'?'<button class="btn" data-a="resol">Ver resolução</button>':''}<button class="btn rerr" data-a="erro" title="Avisar o Prof. Jazz de um erro nesta questão"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg> Reportar erro</button><span class="gab" hidden></span><span style="flex:1"></span><button class="btn ${on?'sel':''}" data-a="add">${on?'Na lista ✓':'Adicionar à lista'}</button></div>${errStatus(o)}</article>`;}
 function renderQ(L){const v=$('viewQ');
   if(!L.length){v.innerHTML='<div class="empty">Nenhuma questão com esses filtros. Limpe a busca ou amplie os anos.</div>';return;}
   v.innerHTML=L.slice(0,shown).map(card).join('')+(L.length>shown?`<button class="btn pri more" id="more">Mostrar mais ${Math.min(20,L.length-shown)} (faltam ${L.length-shown})</button>`:'');
@@ -538,7 +538,7 @@ const PAL=['#3A8CCB','#DDDD24','#EB6834','#1BAF7A','#7B61FF','#E0559B','#1F5F8F'
 const palText=c=>['#DDDD24','#C9A227','#2BB3C0','#8A93A6'].includes(c)?'#141A2E':'#FFFFFF';
 const lighten=(c,f=.45)=>{const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return `rgb(${[r,g,b].map(v=>Math.round(v+(255-v)*f)).join(',')})`;};
 let lastAnalysis=null;
-function analysis(L){L=L.filter(o=>o.bc!=='I'&&o.a>=2015); /* incidência = só provas oficiais da UFU de 2015 em diante (das provas antigas só entraram as questões que passaram na triagem) */
+function analysis(L){L=L.filter(o=>o.bc!=='I'&&o.a>=2015&&o.p!=='2022-2C'); /* a prova cancelada de 2022.2 não entra na incidência */ /* incidência = só provas oficiais da UFU de 2015 em diante (das provas antigas só entraram as questões que passaram na triagem) */
   const tot=L.length,cnt=k=>{const c={};L.forEach(o=>c[o[k]]=(c[o[k]]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]);};
   const d=$('fDisc').value,t=$('fTop').value,anos=[...document.querySelectorAll('#fAno input:checked')].map(i=>i.value).sort();
   const ctx={tot,d,t,anos:anos.length?anos.join(', '):'2015 a 2026',niveis:[...document.querySelectorAll('#fNivel input:checked')].map(i=>LV[i.value]).join(', ')};
@@ -983,9 +983,9 @@ $('docBtn').onclick=()=>savePdf(makeDocx,'',$('docBtn'));
 (async()=>{try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){dl=null;}
   renderCart();})();
 
-function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.json').catch(()=>[]),sbJSON('antigas.json').catch(()=>[]),carregaResp().then(()=>{simbRetoma();}).then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d,di,da])=>{
+function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.json').catch(()=>[]),sbJSON('antigas.json').catch(()=>[]),sbJSON('canceladas.json').catch(()=>[]),carregaResp().then(()=>{simbRetoma();}).then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d,di,da,dc])=>{
   /* antigas.json: questões oficiais de provas anteriores a 2015 (2011-2, 2012-2, 2013-2), só como imagem da prova (sem pacote de texto) */
-  B=d.concat(da||[]).map(o=>({...o,bc:'U'})).concat(di||[]).map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d+(o.bc==='I'?' inedita':''))}));
+  B=d.concat(da||[],dc||[]).map(o=>({...o,bc:'U'})).concat(di||[]).map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d+(o.bc==='I'?' inedita':''))}));
   B.sort((a,b)=>b.a-a.a||a.p.localeCompare(b.p)||a.q-b.q||a.d.localeCompare(b.d));
   opts($('fDisc'),uniq(B.map(o=>o.d)),'Todas');
   const ys=uniq(B.filter(o=>o.a).map(o=>o.a)).reverse();$('fAno').innerHTML=ys.map(y=>`<label><input type="checkbox" value="${y}"> ${y}</label>`).join('');$('fAno').addEventListener('change',()=>render());
@@ -1050,7 +1050,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796243226" defer></script>
-<script src="../js/menu.js?v=1796243226" defer></script>
+<script src="../js/presenca.js?v=1796246921" defer></script>
+<script src="../js/menu.js?v=1796246921" defer></script>
 </body>
 </html>
