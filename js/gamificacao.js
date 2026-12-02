@@ -210,7 +210,8 @@
     el.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){sel=b.dataset.d;desenha();};});desenha();}
 
   /* cabeçalho: [avatar + nome] | [cápsula de troféus: 3 mais altos + "+N"] — no celular, 1 troféu + contador */
-  async function chip(ctx){var hd=document.querySelector('body>header');if(!hd)return;
+  var CHIPK=null;function chaveVer(){return ss('bqufu-exemplo')+'|'+ss('bqufu-ver')+'|'+ss('bqufu-mentoria-puro')+'|'+ss('bqufu-mentoria-ver');}
+  async function chip(ctx){var hd=document.querySelector('body>header');if(!hd)return;CHIPK=chaveVer();
     var a=alvo(),email=a?a.email:ctx.email,nome=a?a.nome:'',eu=!a;
     var rq=[SB.rpc('meu_avatar',a?{p_email:email}:{})];if(!ctx.staff||a)rq.push(SB.rpc('trofeus_conquistados',a?{p_email:email}:{}));
     var rr=await Promise.all(rq);var av=rr[0]&&rr[0].data||null,L=rr[1]&&!rr[1].error?(rr[1].data||[]).slice():null;
@@ -245,8 +246,7 @@
 
   async function inicia(ctx){css();if(!alvo())await exigeAvatar();try{await chip(ctx);}catch(e){}
     if(!ctx.staff){setTimeout(function(){avisos(ctx).catch(function(){});},2500);setInterval(function(){if(!document.hidden)avisos(ctx).catch(function(){});},60000);}
-    var exAnt=ss('bqufu-exemplo')+'|'+ss('bqufu-ver')+'|'+ss('bqufu-mentoria-ver');
-    setInterval(function(){var e=ss('bqufu-exemplo')+'|'+ss('bqufu-ver')+'|'+ss('bqufu-mentoria-ver');if(e!==exAnt){exAnt=e;var c=document.getElementById('gmChip');if(c)c.remove();chip(ctx).catch(function(){});}},1500);}
+    setInterval(function(){if(chaveVer()!==CHIPK){chip(ctx).catch(function(){});}},1200);}
 
   window.Gami={avHtml:avHtml,avMapa:avMapa,avUids:avUids,avUrl:avUrl,escolher:escolher,exigeAvatar:exigeAvatar,avatares:AVLIST,tela:tela,mini:mini,simGraf:simGraf,alvo:alvo,nomeTrofeu:nomeTrofeu,img:img,inicia:inicia,css:css,cats:CATS};
 })();
