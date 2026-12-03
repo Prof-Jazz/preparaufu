@@ -199,13 +199,17 @@ body[data-tela]{animation:fadein .35s ease}@keyframes fadein{from{opacity:0}to{o
   <div class="foto"><picture><source srcset="img/jazz.webp" type="image/webp"><img src="img/jazz.png" alt="Professor Jazz" width="644" height="900"></picture></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="js/gamificacao.js?v=1796246921"></script>
+<script src="js/gamificacao.js?v=1796298087"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
 /* link de "Esqueci minha senha": o Supabase volta para /?nova-senha=1#...type=recovery (ou #error=... se o link venceu) */
 const ssg=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v);}catch(e){return null;}};
-if(/error_code=|error=access_denied/.test(location.hash))ssg('bqufu-link-venceu','1');
+/* link novo do e-mail: /?nova-senha=1&th=<token_hash>. O código só é usado quando a pessoa salva a nova senha,
+   então antivírus/pré-visualização do e-mail que "abrem" o link não o gastam, e recarregar a página não perde nada. */
+{const t=new URLSearchParams(location.search).get('th');if(t&&/^[A-Za-z0-9_-]{16,}$/.test(t)){ssg('bqufu-th',t);ssg('bqufu-link-venceu',null);ssg('bqufu-nova-senha','1');}}
+let TH=ssg('bqufu-th');
+if(!TH&&/error_code=|error=access_denied/.test(location.hash))ssg('bqufu-link-venceu','1');
 const RERR=ssg('bqufu-link-venceu')==='1';
 if(!RERR&&(/type=recovery/.test(location.hash)||new URLSearchParams(location.search).has('nova-senha')))ssg('bqufu-nova-senha','1');
 if(RERR)ssg('bqufu-nova-senha',null);
@@ -242,7 +246,7 @@ async function avatarAntes(){try{if(window.Gami)await window.Gami.exigeAvatar();
 function cartao(q){['gForm','rForm','nForm'].forEach(i=>$(i).hidden=i!==q+'Form');}
 const rm=(t,ok)=>{$('rMsg').textContent=t;$('rMsg').className=ok?'ok':'';},nm=(t,ok)=>{$('nMsg').textContent=t;$('nMsg').className=ok?'ok':'';};
 $('gEsq').onclick=()=>{$('rEmail').value=$('gEmail').value.trim();rm('');cartao('r');$('rEmail').focus();};
-$('rVolta').onclick=()=>{ssg('bqufu-esqueci',null);ssg('bqufu-link-venceu',null);cartao('g');};
+$('rVolta').onclick=()=>{ssg('bqufu-esqueci',null);ssg('bqufu-link-venceu',null);ssg('bqufu-th',null);TH=null;cartao('g');};
 $('rForm').onsubmit=async ev=>{ev.preventDefault();const email=$('rEmail').value.trim().toLowerCase();$('rBtn').disabled=true;rm('Aguarde…',true);
   try{const {data:tem,error:e1}=await SB.rpc('email_tem_senha',{e:email});if(e1)throw e1;
     if(!tem){const {data:pode}=await SB.rpc('email_permitido',{e:email});
@@ -254,14 +258,18 @@ $('rForm').onsubmit=async ev=>{ev.preventDefault();const email=$('rEmail').value
   }catch(e){rm(e.message||'Não foi possível enviar o link agora.');}finally{$('rBtn').disabled=false;}};
 $('nForm').onsubmit=async ev=>{ev.preventDefault();const p1=$('nPass').value,p2=$('nPass2').value;
   if(p1!==p2){nm('As senhas não conferem.');return;}$('nBtn').disabled=true;nm('Aguarde…',true);
-  try{const {error}=await SB.auth.updateUser({password:p1});
+  try{if(TH){const {error:ev}=await SB.auth.verifyOtp({token_hash:TH,type:'recovery'});ssg('bqufu-th',null);TH=null;
+      if(ev){ssg('bqufu-nova-senha',null);cartao('r');rm('Esse link venceu ou já foi usado. Digite o seu e-mail para receber um novo.');return;}}
+    const {error}=await SB.auth.updateUser({password:p1});
     if(error){if(/different|same/i.test(error.message))throw new Error('A nova senha precisa ser diferente da anterior.');if(/session|expired|jwt/i.test(error.message))throw new Error('O link venceu. Volte e peça um novo em “Esqueci minha senha”.');throw error;}
     const {data:ok}=await SB.rpc('is_allowed');if(!ok){ssg('bqufu-nova-senha',null);let des=false;try{des=!!(await SB.rpc('acesso_desativado')).data;}catch(e){}await SB.auth.signOut();cartao('g');gm(des?'Senha salva, mas o seu acesso está temporariamente desativado. Fale com o Prof. Jazz.':'Senha salva, mas o seu acesso não está liberado. Fale com o Prof. Jazz.');return;}
     ssg('bqufu-nova-senha',null);cartao('g');await avatarAntes();depois();
   }catch(e){nm(e.message||'Não foi possível salvar a senha.');}finally{$('nBtn').disabled=false;}};
 async function inicio(){
-  if(RECUP||RERR||ESQ){try{history.replaceState(null,'','/');}catch(e){}}
+  /* primeiro deixa o Supabase ler o #access_token do link antigo; só depois limpa o endereço */
   const {data:{session}}=await SB.auth.getSession();
+  if(RECUP||RERR||ESQ||TH){try{history.replaceState(null,'','/');}catch(e){}}
+  if(RECUP&&TH){tela('login');$('nTxt').textContent='Escolha a sua nova senha. Use pelo menos 6 caracteres.';cartao('n');return;}
   if(RECUP&&session&&!RERR){tela('login');$('nTxt').textContent='Você está criando uma nova senha para '+session.user.email+'. Use pelo menos 6 caracteres.';cartao('n');return;}
   if(RERR&&session)ssg('bqufu-link-venceu',null);
   if((RERR||RECUP)&&!session){ssg('bqufu-nova-senha',null);tela('login');cartao('r');rm('Esse link venceu ou já foi usado. Digite o seu e-mail para receber um novo.');return;}
@@ -286,7 +294,7 @@ $('sairTopo').onclick=async()=>{try{Object.keys(sessionStorage).filter(x=>x.star
 inicio();
 })();
 </script>
-<script>(function(){var V='1796246921';var K='bqufu-recarga-';
+<script>(function(){var V='1796298087';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -311,6 +319,6 @@ addEventListener('pageshow',function(e){if(e.persisted)confere(false);});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')confere(false);});
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
-<script src="js/presenca.js?v=1796246921" defer></script>
+<script src="js/presenca.js?v=1796298087" defer></script>
 </body>
 </html>
