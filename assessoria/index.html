@@ -450,9 +450,9 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796322483"></script>
-<script src="../js/estatisticas.js?v=1796322483"></script>
-<script>(function(){var V='1796322483';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796326695"></script>
+<script src="../js/estatisticas.js?v=1796326695"></script>
+<script>(function(){var V='1796326695';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -1202,7 +1202,7 @@ function desenhar(st){
   st.el.innerHTML=`${choques(st.p).map(a=>`<div class="caviso choque">⚠ ${esc(a)} Não dá para estar nos dois ao mesmo tempo: corrija os compromissos no seu perfil de estudos.</div>`).join('')}${st.avisos.map(a=>`<div class="caviso">${esc(a)}</div>`).join('')}${(()=>{const L=opcoesMateria(st.p).filter(([k])=>GRUPO[k]&&!B.some(b=>b.k===k)).map(o=>o[1]);return L.length?`<div class="caviso">Atenção: ${esc(L.join(', '))} não aparece${L.length>1?'m':''} no cronograma. Toda matéria precisa aparecer pelo menos uma vez na semana.</div>`:'';})()}
    ${conf.size?'<div class="caviso">Há blocos se sobrepondo a outros compromissos (contorno vermelho). Arraste-os para outro horário.</div>':''}
    <div class="ctb"><button class="btn pri" data-a="add">+ Adicionar bloco</button><button class="btn" data-a="refazer">Montar de novo pelo perfil de estudos</button><button class="btn" data-a="print">Imprimir / PDF</button><span class="cst">${st.info&&st.info.atualizado_em?`Última alteração: ${new Date(st.info.atualizado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}${quem?' por '+esc(quem):''}`:'Ainda não alterado'}</span></div>
-   <p class="pend chint"><span class="sodesk">Arraste os blocos coloridos para outro dia ou horário. Clique num bloco para alterar ou excluir, ou num horário vazio para adicionar um bloco ali.</span><span class="somob">Toque num bloco para mudar o dia, o horário ou excluir.</span> Escola, compromissos fixos e as aulas do PREPARA UFU vêm do perfil de estudos e não se movem.</p>
+   <p class="pend chint"><span class="sodesk">Arraste os blocos coloridos para outro dia ou horário: se cair sobre outro bloco, os de baixo descem sozinhos. Clique num bloco para alterar ou excluir, ou num horário vazio para adicionar um bloco ali.</span><span class="somob">Toque num bloco para mudar o dia, o horário ou excluir.</span> Escola, compromissos fixos e as aulas do PREPARA UFU vêm do perfil de estudos e não se movem.</p>
    <div class="cgw">${grade}</div><div class="clw">${listaM}</div>
    <div class="leg cleg"><span><i style="background:#16304F;border:2px solid var(--amarelo)"></i>PREPARA UFU (ao vivo, seg e qui 19h–20h30)</span><span><i class="fx"></i>compromisso fixo</span><span><i style="background:#212529;border:2px solid var(--amarelo)"></i>simulado de domingo</span><span><i style="border:2px solid #868E96"></i>revisão</span></div>
    <h4>Resumo da semana</h4>${resumo}
@@ -1215,6 +1215,22 @@ function desenhar(st){
   st.el.querySelector('[data-a=refazer]').onclick=()=>{if(!confirm('Isso apaga todas as mudanças feitas e monta o cronograma de novo a partir do perfil de estudos. Continuar?'))return;const g=gerar(st.p);st.B=paraBlocos(g);st.avisos=g.avisos;desenhar(st);salvar(st);};
   st.el.querySelectorAll('.cli.mov').forEach(e=>e.onclick=()=>editar(st,B.find(b=>b.id==e.dataset.id)));
   st.el.querySelectorAll('.cb.mov').forEach(e=>arrastavel(st,e));}
+/* Encaixe sem sobreposição (03/12, pedido do Prof. Jazz): o bloco solto/alterado fica onde foi colocado; se caiu sobre outro bloco,
+   toma o lugar dele (metade de cima) ou vai logo depois (metade de baixo), e os blocos de baixo descem só o necessário.
+   Escola, compromissos fixos e aulas não se movem: quem cair sobre eles pula para depois. Se não couber até 24h, nada muda. */
+function acomoda(st,b){
+  const snap=st.B.map(x=>[x,x.d,x.ini,x.fim]),volta=()=>snap.forEach(([x,d,i,f])=>{x.d=d;x.ini=i;x.fim=f;});
+  const fx=st.fix.filter(x=>x.d===b.d&&Number.isFinite(x.ini)&&Number.isFinite(x.fim));
+  const livre=(i,dur)=>{for(let g=0;g<60;g++){const f=fx.find(x=>i<x.fim&&x.ini<i+dur);if(!f)return i;i=f.fim;}return i;};
+  const outros=st.B.filter(x=>x!==b&&x.d===b.d).sort((p,q)=>p.ini-q.ini||p.fim-q.fim);
+  const dur=b.fim-b.ini;let ini=b.ini;
+  const alvo=outros.find(x=>x.ini<ini&&ini<x.fim);
+  if(alvo)ini=(ini-alvo.ini)<(alvo.fim-alvo.ini)/2?alvo.ini:alvo.fim;
+  ini=livre(ini,dur);b.ini=ini;b.fim=ini+dur;
+  let cur=b.fim;
+  for(const x of outros){if(x.fim<=b.ini)continue;const d=x.fim-x.ini;let n=Math.max(x.ini,cur);n=livre(n,d);x.ini=n;x.fim=n+d;cur=Math.max(cur,x.fim);}
+  if(st.B.some(x=>x.fim>1440)){volta();return false;}
+  return true;}
 function arrastavel(st,e){
   /* tablet (iPad, Android): sem isto o navegador toma o toque para rolar a página ou selecionar texto e cancela o arraste */
   e.addEventListener('touchstart',ev=>{if(ev.touches.length===1)ev.preventDefault();},{passive:false});
@@ -1224,7 +1240,8 @@ function arrastavel(st,e){
     const up=u=>{e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);e.removeEventListener('pointercancel',cancela);
       if(!mov){editar(st,b);return;}
       e.style.visibility='hidden';const col=document.elementsFromPoint(u.clientX,u.clientY).find(x=>x.classList&&x.classList.contains('cgc'));e.style.visibility='';
-      if(col){const ct=col.getBoundingClientRect().top;const dur=b.fim-b.ini;let ini=Math.round(((u.clientY-off-ct)/st.geo.px*60+st.geo.H0*60)/15)*15;ini=Math.max(0,Math.min(1440-dur,ini));b.d=col.dataset.d;b.ini=ini;b.fim=ini+dur;salvar(st);}
+      if(col){const ct=col.getBoundingClientRect().top;const dur=b.fim-b.ini;let ini=Math.round(((u.clientY-off-ct)/st.geo.px*60+st.geo.H0*60)/15)*15;ini=Math.max(0,Math.min(1440-dur,ini));const o=[b.d,b.ini,b.fim];b.d=col.dataset.d;b.ini=ini;b.fim=ini+dur;
+        if(acomoda(st,b))salvar(st);else{[b.d,b.ini,b.fim]=o;alert('Não cabe nesse horário: empurrando os blocos de baixo, algum passaria da meia-noite. Escolha outro horário ou outro dia.');}}
       desenhar(st);};
     const cancela=()=>{e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);e.removeEventListener('pointercancel',cancela);e.classList.remove('arr');e.style.transform='';};
     e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up);e.addEventListener('pointercancel',cancela);});}
@@ -1252,7 +1269,9 @@ function editar(st,b,pre){const novo=!b;pre=pre||{};const ops=opcoesMateria(st.p
     const nb={id:b?b.id:Math.max(0,...st.B.map(x=>+x.id||0))+1,d:f.d.value,ini,fim,
       tipo:k==='REV'?'rev':k==='SIM'?'sim':k==='RED'?'red':'estudo',k,
       label:k==='OUT'?f.nome.value.trim():k==='SIM'?SIMLBL:k==='REV'?(b&&b.tipo==='rev'?b.label:'Revisão'):nome};
-    if(b)Object.assign(b,nb);else st.B.push(nb);fecha();desenhar(st);salvar(st);};}
+    const ant=b?{...b}:null;if(b)Object.assign(b,nb);else st.B.push(nb);const alvo=b||nb;
+    if(!acomoda(st,alvo)){if(b)Object.assign(b,ant);else st.B=st.B.filter(x=>x!==nb);f.querySelector('.cerr').textContent='Não cabe nesse horário: empurrando os blocos de baixo, algum passaria da meia-noite. Escolha outro horário ou outro dia.';return;}
+    fecha();desenhar(st);salvar(st);};}
 
 const EXEMPLO_RESP={nome:'Aluno Exemplo',whats:'(34) 99999-0000',cidade:'Uberlândia',situacao:'Estou no 3º ano do Ensino Médio',escola_turno:'Manhã',curso:'Medicina',universidades:['UFU','UFTM'],provas:['ENEM','Vestibular UFU'],lingua:'Inglês',ufu_exp:'Já fiz',ufu_vezes:'1 vez',enem_media:'600 a 700',
  acorda:'06:00',dorme:'23:00',trabalha:'Não',cursinho:'Sim, online',cursinho_nome:'Cursinho online',atividade:'Sim',atividade_qual:['Academia'],atividade_fixo:'Sim, dias e horários fixos',
@@ -1549,8 +1568,8 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796322483" defer></script>
-<script src="../js/gamificacao.js?v=1796322483" defer></script>
-<script src="../js/menu.js?v=1796322483" defer></script>
+<script src="../js/presenca.js?v=1796326695" defer></script>
+<script src="../js/gamificacao.js?v=1796326695" defer></script>
+<script src="../js/menu.js?v=1796326695" defer></script>
 </body>
 </html>
