@@ -1,4 +1,4 @@
-/* Visualizar (dentro da página, sem marca) e baixar materiais com marca d'água (uma vez no meio + rodapé): nome e e-mail de quem está logado.
+/* Visualizar (dentro da página, sem marca) e baixar materiais com marca d'água (exceto o admin) (uma vez no meio + rodapé): nome e e-mail de quem está logado.
    PDF: pdf.js (ver) e pdf-lib (baixar), em /js/vendor. Imagem: canvas. Outros tipos: download sem marca (não há como marcar).
    Uso: visorQuem(SB) uma vez; visorBotoes(f) gera o olhinho e a seta; visorMostra(box, obterBlob, {nome,tipo}); visorBaixa(blob,{nome,tipo}). */
 (function(){
@@ -11,7 +11,10 @@
   window.visorQuem=async function(SB){if(QUEM)return QUEM;var nome='',email='';
     try{var r=await SB.rpc('meu_nome');nome=(r&&r.data)||'';}catch(e){}
     try{var u=await SB.auth.getUser();email=(u&&u.data&&u.data.user&&u.data.user.email)||'';}catch(e){}
-    if(!email&&window.__EMAIL)email=window.__EMAIL;QUEM={nome:String(nome).trim(),email:email};return QUEM;};
+    if(!email&&window.__EMAIL)email=window.__EMAIL;
+    /* o Prof. Jazz (admin) baixa sem marca d'água, inclusive no "Ver como aluno"; alunos e assessoras baixam com marca */
+    var adm=false;try{var pp=await SB.rpc('meu_papel');adm=!!(pp&&pp.data==='admin');}catch(e){}
+    QUEM=adm?{nome:'',email:'',adm:true}:{nome:String(nome).trim(),email:email};return QUEM;};
   function txt(){var q=QUEM||{nome:'',email:''};return (q.nome?q.nome+' · ':'')+(q.email||'');}
   window.visorEhPdf=function(i){return /pdf/i.test(i.tipo||'')||/\.pdf$/i.test(i.nome||'');};
   window.visorEhImg=function(i){return /^image\//i.test(i.tipo||'')||/\.(png|jpe?g|gif|webp|bmp)$/i.test(i.nome||'');};
