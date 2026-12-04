@@ -94,6 +94,13 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
 :root:not([data-theme="dark"]) .badge.prof{color:#8A8A00}
 .txt{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
 .foto{margin:4px 0 2px}.foto img{max-width:100%;width:340px;max-height:380px;object-fit:contain;border-radius:10px;cursor:zoom-in;display:block;background:#fff}
+.aud{margin:4px 0 2px;display:flex;flex-direction:column;gap:2px}.aud audio{width:min(320px,62vw);height:40px;display:block}
+.aud small{font-size:11.5px;opacity:.75}
+.grav{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;border-radius:12px;background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.4)}
+.grav .rec{width:12px;height:12px;border-radius:50%;background:#E5484D;animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.25}}
+.grav b{font:700 15px var(--body);min-width:52px}.grav .dir{margin-left:auto;display:flex;gap:8px}
+.prev audio{height:40px;width:min(320px,60vw)}
 .foto-foi{font-size:12.5px;opacity:.75;font-style:italic;margin:2px 0}
 .ctempo{display:flex;justify-content:flex-end;gap:8px;align-items:center;font-size:11px;opacity:.7;margin-top:3px}
 .ctempo button{background:none;border:0;color:inherit;font:600 11px var(--body);cursor:pointer;padding:0;text-decoration:underline;opacity:.9}
@@ -146,7 +153,7 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="on" href="./">Salinha de Apoio</a><a href="../estudos/">Sala de Estudos</a><a href="../bancodequestoes/">Banco de Questões</a><button id="sair">Sair</button></nav>
 </header>
 <main id="app" class="ap"><p class="pend">Carregando…</p></main>
-<script>(function(){var V='1796348217';var K='bqufu-recarga-';
+<script>(function(){var V='1796394812';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -180,8 +187,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
   set(m||'dark');$('theme').onclick=()=>set(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');})();
 const SB=supabase.createClient('https://ygdlbhoqyqjsqoyyfizk.supabase.co','sb_publishable_jB2I59Ruw4MaMT63KLWtSA_O-DMf63b');
 $('sair').onclick=async()=>{await SB.auth.signOut();location.href='/';};
+const MIC='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const MAXSEG=180;  /* áudio de até 3 minutos */
+const fmtSeg=n=>`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}`;
 const CAM='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
-let UID='',EX=false,STAFF=false,ACAO=null,EDIT=null,DIA=null,DIAS=[],ARQ=false,MSGS=[],ONLINE=[],URLS={},ASSIN='',TEM_ANTIGAS=false,foto=null;
+let UID='',EX=false,audio=null,REC=null,STAFF=false,ACAO=null,EDIT=null,DIA=null,DIAS=[],ARQ=false,MSGS=[],ONLINE=[],URLS={},ASSIN='',TEM_ANTIGAS=false,foto=null;
 const hora=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 const diaTxt=t=>{const d=new Date(t),h=new Date();const k=x=>x.toDateString();const o=new Date(h);o.setDate(h.getDate()-1);
   if(k(d)===k(h))return 'Hoje';if(k(d)===k(o))return 'Ontem';return d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});};
@@ -202,6 +212,7 @@ async function entrar(){
   if(!window.Gami){let n=0;const t=setInterval(()=>{n++;if(window.Gami&&Gami.avHtml){clearInterval(t);desenhaMsgs(true);carregaOnline();}else if(n>40)clearInterval(t);},250);}
   setInterval(()=>{if(!document.hidden)atualiza();},8000);
   setInterval(()=>{if(!document.hidden)carregaOnline();},30000);
+  setInterval(limpaFotos,10*60000);  /* fotos (24 h) e áudios (23h59) vencidos saem do armazenamento */
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){atualiza();carregaOnline();}});
 }
 /* fotos com mais de 24 h: o banco tira a referência e devolve os arquivos; o site apaga do armazenamento */
@@ -209,13 +220,14 @@ async function limpaFotos(){try{const {data}=await SB.rpc('apoio_expiradas');if(
 
 function desenhaBase(){
   $('app').innerHTML=`<section class="hero"><div><h2>Salinha de <em>Apoio</em></h2>
-    <p>O chat da turma para tirar dúvidas juntos. Mande a sua dúvida (pode ser com foto da questão ou do caderno) e ajude os colegas respondendo.</p></div>
-    <div class="regras"><span>Todos os alunos veem</span><span>Fotos ficam 24 horas</span><span>Respeito sempre</span></div></section>
+    <p>O chat da turma para tirar dúvidas juntos. Mande a sua dúvida por escrito, com foto ou em áudio, e ajude os colegas respondendo.</p></div>
+    <div class="regras"><span>Todos os alunos veem</span><span>Fotos ficam 24 horas</span><span>Áudios ficam até 23h59</span><span>Respeito sempre</span></div></section>
    <div class="lay"><div class="chat"><div class="dbar" id="dbar"></div><div id="arq"></div><div class="msgs" id="msgs"><p class="pend" style="margin:auto">Carregando a conversa…</p></div>
      <div id="arqav"></div><div id="compw">${EX?'<div class="exaviso">Você está no "Ver como aluno": aqui você vê a Salinha como os alunos veem. Para escrever como professor, saia do Ver como aluno.</div>':`<div class="comp">
        <textarea id="cTxt" maxlength="2000" placeholder="Escreva a sua dúvida ou a sua resposta… (Enter envia; Shift+Enter pula linha)"></textarea>
        <div id="cPrev"></div>
-       <div class="acoes"><label class="btn foto-bt">${CAM} Anexar foto<input type="file" id="cFile" accept="image/*"></label>
+       <div id="cGrav"></div>
+       <div class="acoes"><label class="btn foto-bt">${CAM} Anexar foto<input type="file" id="cFile" accept="image/*"></label><button type="button" class="btn" id="cMic">${MIC} Gravar áudio</button>
          <span class="dir"><span class="err" id="cErr"></span><button class="btn pri" id="cEnv" type="button">Enviar</button></span></div></div>`}</div></div>
    <aside class="side"><div class="card"><h3 class="st">Online agora <small id="nOn"></small></h3><div class="onl" id="onl"><p class="pend">…</p></div></div></aside></div>`;
   $('msgs').addEventListener('scroll',()=>{if(pertoDoFim()){const p=$('pill');if(p)p.remove();}});
@@ -235,15 +247,35 @@ function desenhaArq(){const a=$('arq');if(!ARQ){a.innerHTML='';return;}
 async function abreDia(d){DIA=d;ARQ=false;ACAO=null;EDIT=null;$('arq').className='';desenhaArq();desenhaDia();$('msgs').innerHTML='<p class="pend" style="margin:auto">Carregando…</p>';await carrega();}
 
 function ligaEscrever(){const ta=$('cTxt');
-  const prev=()=>{$('cPrev').innerHTML=foto?`<div class="prev"><img src="${foto.url}" alt="Foto escolhida"><button type="button" class="mini" id="cTira">Tirar foto</button></div>`:'';
-    if(foto)$('cTira').onclick=()=>{foto=null;prev();};};
+  const prev=()=>{$('cPrev').innerHTML=(foto?`<div class="prev"><img src="${foto.url}" alt="Foto escolhida"><button type="button" class="mini" id="cTira">Tirar foto</button></div>`:'')
+      +(audio?`<div class="prev"><audio controls src="${audio.url}"></audio><span class="aviso">${fmtSeg(audio.seg)}</span><button type="button" class="mini" id="cTiraA">Tirar áudio</button></div>`:'');
+    if(foto)$('cTira').onclick=()=>{foto=null;prev();};
+    if(audio)$('cTiraA').onclick=()=>{audio=null;prev();};};
+  /* gravar áudio pelo microfone (celular ou computador); até 3 min; vale até 23h59 do dia */
+  $('cMic').onclick=async()=>{if(REC)return;$('cErr').textContent='';
+    if(!navigator.mediaDevices||!window.MediaRecorder){$('cErr').textContent='Este navegador não grava áudio. Tente pelo Chrome ou pelo Safari atualizado.';return;}
+    let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){$('cErr').textContent='Não foi possível usar o microfone. Libere o microfone para o site nas permissões do navegador.';return;}
+    const tipo=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus','audio/ogg'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+    let mr;try{mr=new MediaRecorder(st,tipo?{mimeType:tipo,audioBitsPerSecond:48000}:undefined);}catch(e){mr=new MediaRecorder(st);}
+    const partes=[],t0=Date.now();let cancel=false;REC={mr,st};
+    const g=$('cGrav');g.innerHTML=`<div class="grav"><span class="rec"></span><b id="gT">0:00</b><span class="aviso">Gravando… fale perto do microfone</span><span class="dir"><button type="button" class="mini" id="gCan">Cancelar</button><button type="button" class="btn pri" id="gOk">Parar</button></span></div>`;
+    const tick=setInterval(()=>{const s=(Date.now()-t0)/1000;const e=$('gT');if(e)e.textContent=fmtSeg(s);if(s>=MAXSEG)mr.stop();},250);
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)partes.push(e.data);};
+    mr.onstop=()=>{clearInterval(tick);st.getTracks().forEach(t=>t.stop());REC=null;g.innerHTML='';
+      if(cancel||!partes.length)return;
+      const mime=(mr.mimeType||tipo||'audio/webm').split(';')[0];const blob=new Blob(partes,{type:mime});
+      if(blob.size>5*1024*1024){$('cErr').textContent='O áudio ficou grande demais. Grave um áudio mais curto.';return;}
+      audio={blob,mime,url:URL.createObjectURL(blob),seg:Math.min(MAXSEG,Math.round((Date.now()-t0)/1000))};prev();};
+    $('gCan').onclick=()=>{cancel=true;mr.stop();};$('gOk').onclick=()=>mr.stop();
+    mr.start(1000);};
   $('cFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('cErr').textContent='';try{foto=await preparaFoto(f);prev();}catch(er){$('cErr').textContent=er.message;}};
   ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){e.preventDefault();envia();}});
   $('cEnv').onclick=envia;
-  async function envia(){const t=ta.value.trim();if(!t&&!foto){$('cErr').textContent='Escreva a mensagem ou anexe uma foto.';return;}
+  async function envia(){if(REC){$('cErr').textContent='Pare a gravação antes de enviar.';return;}const t=ta.value.trim();if(!t&&!foto&&!audio){$('cErr').textContent='Escreva a mensagem, anexe uma foto ou grave um áudio.';return;}
     const bt=$('cEnv');if(bt.disabled)return;bt.disabled=true;bt.textContent='Enviando…';$('cErr').textContent='';
-    try{const img=foto?await sobe(foto):null;const {error}=await SB.rpc('apoio_postar',{p_sala:'geral',p_pai:null,p_texto:t,p_img:img});if(error)throw error;
-      foto=null;prev();ta.value='';await atualiza(true);}
+    try{const img=foto?await sobe(foto):null;const aud=audio?await sobeAudio(audio):null;
+      const {error}=await SB.rpc('apoio_postar',{p_sala:'geral',p_pai:null,p_texto:t,p_img:img,p_audio:aud,p_audio_seg:audio?audio.seg:null});if(error)throw error;
+      foto=null;audio=null;prev();ta.value='';await atualiza(true);}
     catch(er){$('cErr').textContent='Não foi possível enviar: '+(er.message||er);}finally{bt.disabled=false;bt.textContent='Enviar';ta.focus();}}}
 
 /* foto: reduz para no máximo 1600 px e JPEG (mais leve para todos) */
@@ -253,6 +285,9 @@ async function preparaFoto(f){if(!/^image\//.test(f.type))throw new Error('Escol
   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
   const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.82));if(!blob)throw new Error('Não foi possível preparar a foto.');
   if(blob.size>3*1024*1024)throw new Error('A foto ficou grande demais. Tente outra.');return {blob,url:URL.createObjectURL(blob)};}
+async function sobeAudio(a){const ext=/mp4|aac|m4a/.test(a.mime)?'m4a':/ogg/.test(a.mime)?'ogg':/mpeg/.test(a.mime)?'mp3':'webm';
+  const path=`${UID}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  const {error}=await SB.storage.from('apoio').upload(path,a.blob,{contentType:a.mime});if(error)throw error;return path;}
 async function sobe(f){const path=`${UID}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
   const {error}=await SB.storage.from('apoio').upload(path,f.blob,{contentType:'image/jpeg'});if(error)throw error;return path;}
 
@@ -261,7 +296,7 @@ async function carregaOnline(){try{const {data}=await SB.rpc('apoio_online');ONL
   o.innerHTML=ONLINE.length?ONLINE.map(p=>`<div class="on1" title="${esc(p.nome)}"><span class="avw">${av(p.av,p.nome,48)}</span><b>${esc(p.nome)}</b>${p.eu?'<small>você</small>':p.papel!=='aluno'?`<small>${p.papel==='prof'?'Professor':'Equipe'}</small>`:p.estudando?'<small>estudando</small>':''}</div>`).join(''):'<p class="pend" style="margin:0">Ninguém online agora.</p>';}
 
 /* fotos estão num armazenamento privado: o site pede links temporários (1 h) */
-async function assina(L){const P=L.filter(m=>m.img&&!URLS[m.img]).map(m=>m.img);if(!P.length)return;
+async function assina(L){const P=[];L.forEach(m=>{if(m.img&&!URLS[m.img])P.push(m.img);if(m.audio&&!URLS[m.audio])P.push(m.audio);});if(!P.length)return;
   try{const {data}=await SB.storage.from('apoio').createSignedUrls(P,3600);(data||[]).forEach(x=>{if(x.signedUrl)URLS[x.path]=x.signedUrl;});}catch(e){}}
 const pertoDoFim=()=>{const b=$('msgs');return !b||b.scrollHeight-b.scrollTop-b.clientHeight<140;};
 async function carrega(){const {data,error}=await SB.rpc('apoio_chat',{p_antes:null,p_lim:60,p_dia:DIA});
@@ -281,7 +316,8 @@ async function antigas(){const x=$('msgs'),h0=x.scrollHeight;const {data}=await 
   const L=data||[];TEM_ANTIGAS=L.length>=60;MSGS=L.concat(MSGS);await assina(L);desenhaMsgs(false);x.scrollTop=x.scrollHeight-h0;}
 
 function corpo(m){if(EDIT===m.id)return m.img&&URLS[m.img]?`<div class="foto"><img src="${URLS[m.img]}" alt="Foto enviada"></div>`:'';const img=m.img&&URLS[m.img]?`<div class="foto"><img src="${URLS[m.img]}" alt="Foto enviada" data-zoom></div>`:m.img_foi?'<div class="foto-foi">A foto desta mensagem já saiu (as fotos ficam 24 horas).</div>':'';
-  return `${img}${m.texto?`<p class="txt">${esc(m.texto)}</p>`:''}`;}
+  const aud=m.audio&&URLS[m.audio]?`<div class="aud"><audio controls preload="metadata" src="${URLS[m.audio]}"></audio>${m.audio_seg?`<small>${fmtSeg(m.audio_seg)}</small>`:''}</div>`:m.audio_foi?'<div class="foto-foi">O áudio desta mensagem já saiu (os áudios ficam até as 23h59 do dia).</div>':'';
+  return `${img}${aud}${m.texto?`<p class="txt">${esc(m.texto)}</p>`:''}`;}
 function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollTop;
   if(!MSGS.length){B.innerHTML=`<p class="pend" style="margin:auto;text-align:center">${DIA?'Nenhuma mensagem neste dia.':`Ainda não tem mensagem hoje.${EX?'':'<br>Que tal mandar a primeira dúvida?'}`}</p>`;return;}
   let h=TEM_ANTIGAS?'<button type="button" class="btn antigas" id="antigas">Ver mensagens anteriores</button>':'';let dAnt='',ant=null;
@@ -298,7 +334,7 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
     if(rolaFim)i.addEventListener('load',()=>{B.scrollTop=B.scrollHeight;},{once:true});});
   const a=$('antigas');if(a)a.onclick=antigas;
   /* quem enviou clica na própria mensagem: aparecem Editar e Apagar (para os outros, clicar não faz nada) */
-  if(!EX&&!DIA)B.querySelectorAll('.cm.eu .bal').forEach(bl=>bl.onclick=e=>{if(e.target.closest('button,textarea,img'))return;const id=+bl.parentNode.dataset.id;if(EDIT)return;ACAO=ACAO===id?null:id;desenhaMsgs(false);});
+  if(!EX&&!DIA)B.querySelectorAll('.cm.eu .bal').forEach(bl=>bl.onclick=e=>{if(e.target.closest('button,textarea,img,audio'))return;const id=+bl.parentNode.dataset.id;if(EDIT)return;ACAO=ACAO===id?null:id;desenhaMsgs(false);});
   B.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{EDIT=+b.dataset.ed;ACAO=null;desenhaMsgs(false);const t=$('edTxt');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length);}});
   B.querySelectorAll('[data-edc]').forEach(b=>b.onclick=()=>{EDIT=null;desenhaMsgs(false);});
   B.querySelectorAll('[data-eds]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.eds,t=$('edTxt').value.trim();b.disabled=true;
@@ -311,8 +347,8 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
   B.scrollTop=rolaFim?B.scrollHeight:top;}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796348217" defer></script>
-<script src="../js/gamificacao.js?v=1796348217" defer></script>
-<script src="../js/menu.js?v=1796348217" defer></script>
+<script src="../js/presenca.js?v=1796394812" defer></script>
+<script src="../js/gamificacao.js?v=1796394812" defer></script>
+<script src="../js/menu.js?v=1796394812" defer></script>
 </body>
 </html>
