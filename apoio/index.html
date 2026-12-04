@@ -72,7 +72,7 @@ h3.st{margin:0 0 12px;font:800 17px var(--display);display:flex;align-items:cent
 h3.st small{font:600 13px var(--body);color:var(--muted)}
 /* janela do chat */
 .chat{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;position:relative}
-.msgs{height:calc(100vh - 470px);min-height:340px;overflow-y:auto;padding:18px 18px 8px;display:flex;flex-direction:column;gap:4px;scroll-behavior:auto;
+.msgs{height:calc(100vh - 530px);min-height:320px;overflow-y:auto;padding:18px 18px 8px;display:flex;flex-direction:column;gap:4px;scroll-behavior:auto;
   background:radial-gradient(circle at 20% 0%,color-mix(in srgb,var(--azul) 6%,transparent),transparent 50%)}
 @media (max-width:760px){.msgs{height:calc(100vh - 300px);min-height:340px;padding:12px 10px 6px}}
 .dia{align-self:center;font:700 11.5px var(--body);color:var(--muted);background:var(--soft);padding:4px 12px;border-radius:999px;margin:12px 0 8px;text-transform:uppercase;letter-spacing:.04em}
@@ -95,6 +95,15 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
 .ctempo button{background:none;border:0;color:inherit;font:600 11px var(--body);cursor:pointer;padding:0;text-decoration:underline;opacity:.9}
 .ctempo button:hover{color:var(--verm);opacity:1}.cm.eu .ctempo button:hover{color:#FFD5D5}
 .antigas{align-self:center;margin-bottom:6px}
+.dbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+.dbar b{font:800 15px var(--display)}.dbar small{color:var(--muted);font-size:12.5px}
+.dbar .dir{margin-left:auto;display:flex;gap:8px;align-items:center}
+.arq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+@media (max-width:620px){.arq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.arq button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left;font:inherit}
+.arq button b{display:block;font:700 13.5px var(--body)}.arq button small{color:var(--muted);font-size:12px}
+.arq button.on{border-color:var(--azul);box-shadow:0 0 0 2px var(--azul) inset}
+.arqaviso{border-top:1px solid var(--line);padding:12px 16px;font-size:14px;background:rgba(58,140,203,.08);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .cm.eu .bal{cursor:pointer}
 .acs{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
 .acs button{font:700 12.5px var(--body);border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:5px 12px;border-radius:8px;cursor:pointer}
@@ -133,7 +142,7 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="on" href="./">Salinha de Apoio</a><a href="../estudos/">Sala de Estudos</a><a href="../bancodequestoes/">Banco de Questões</a><button id="sair">Sair</button></nav>
 </header>
 <main id="app" class="ap"><p class="pend">Carregando…</p></main>
-<script>(function(){var V='1796347667';var K='bqufu-recarga-';
+<script>(function(){var V='1796347995';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -168,7 +177,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const SB=supabase.createClient('https://ygdlbhoqyqjsqoyyfizk.supabase.co','sb_publishable_jB2I59Ruw4MaMT63KLWtSA_O-DMf63b');
 $('sair').onclick=async()=>{await SB.auth.signOut();location.href='/';};
 const CAM='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
-let UID='',EX=false,STAFF=false,ACAO=null,EDIT=null,MSGS=[],ONLINE=[],URLS={},ASSIN='',TEM_ANTIGAS=false,foto=null;
+let UID='',EX=false,STAFF=false,ACAO=null,EDIT=null,DIA=null,DIAS=[],ARQ=false,MSGS=[],ONLINE=[],URLS={},ASSIN='',TEM_ANTIGAS=false,foto=null;
 const hora=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 const diaTxt=t=>{const d=new Date(t),h=new Date();const k=x=>x.toDateString();const o=new Date(h);o.setDate(h.getDate()-1);
   if(k(d)===k(h))return 'Hoje';if(k(d)===k(o))return 'Ontem';return d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});};
@@ -198,15 +207,28 @@ function desenhaBase(){
   $('app').innerHTML=`<section class="hero"><div><h2>Salinha de <em>Apoio</em></h2>
     <p>O chat da turma para tirar dúvidas juntos. Mande a sua dúvida (pode ser com foto da questão ou do caderno) e ajude os colegas respondendo.</p></div>
     <div class="regras"><span>Todos os alunos veem</span><span>Fotos ficam 24 horas</span><span>Respeito sempre</span></div></section>
-   <div class="lay"><div class="chat"><div class="msgs" id="msgs"><p class="pend" style="margin:auto">Carregando a conversa…</p></div>
-     ${EX?'<div class="exaviso">Você está no "Ver como aluno": aqui você vê a Salinha como os alunos veem. Para escrever como professor, saia do Ver como aluno.</div>':`<div class="comp">
+   <div class="lay"><div class="chat"><div class="dbar" id="dbar"></div><div id="arq"></div><div class="msgs" id="msgs"><p class="pend" style="margin:auto">Carregando a conversa…</p></div>
+     <div id="arqav"></div><div id="compw">${EX?'<div class="exaviso">Você está no "Ver como aluno": aqui você vê a Salinha como os alunos veem. Para escrever como professor, saia do Ver como aluno.</div>':`<div class="comp">
        <textarea id="cTxt" maxlength="2000" placeholder="Escreva a sua dúvida ou a sua resposta… (Enter envia; Shift+Enter pula linha)"></textarea>
        <div id="cPrev"></div>
        <div class="acoes"><label class="btn foto-bt">${CAM} Anexar foto<input type="file" id="cFile" accept="image/*"></label>
-         <span class="dir"><span class="err" id="cErr"></span><button class="btn pri" id="cEnv" type="button">Enviar</button></span></div></div>`}</div>
+         <span class="dir"><span class="err" id="cErr"></span><button class="btn pri" id="cEnv" type="button">Enviar</button></span></div></div>`}</div></div>
    <aside class="side"><div class="card"><h3 class="st">Online agora <small id="nOn"></small></h3><div class="onl" id="onl"><p class="pend">…</p></div></div></aside></div>`;
   $('msgs').addEventListener('scroll',()=>{if(pertoDoFim()){const p=$('pill');if(p)p.remove();}});
-  if(!EX)ligaEscrever();}
+  if(!EX)ligaEscrever();desenhaDia();}
+/* dia de estudo: a Salinha recomeça todo dia às 6h; os dias anteriores ficam no arquivo (só leitura) por 7 dias */
+const diaNome=d=>{const [y,m,dd]=d.split('-').map(Number);const x=new Date(y,m-1,dd);const t=x.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});return t.charAt(0).toUpperCase()+t.slice(1);};
+function desenhaDia(){const b=$('dbar');if(!b)return;
+  b.innerHTML=DIA?`<span><b>Arquivo: ${esc(diaNome(DIA))}</b><br><small>Conversa daquele dia, só para leitura</small></span><span class="dir"><button type="button" class="btn" id="dArq">Dias anteriores</button><button type="button" class="btn pri" id="dHoje">Voltar para hoje</button></span>`
+    :`<span><b>Hoje</b><br><small>A conversa recomeça todo dia às 6h. Os dias anteriores ficam no arquivo por 7 dias.</small></span><span class="dir"><button type="button" class="btn" id="dArq">Dias anteriores</button></span>`;
+  $('dArq').onclick=async()=>{ARQ=!ARQ;if(ARQ){try{const {data}=await SB.rpc('apoio_dias');DIAS=data||[];}catch(e){DIAS=[];}}desenhaArq();};
+  const h=$('dHoje');if(h)h.onclick=()=>abreDia(null);
+  $('compw').hidden=!!DIA;$('arqav').innerHTML=DIA?'<div class="arqaviso">Este dia já passou: aqui é só para reler as explicações. Para perguntar ou responder, volte para hoje.</div>':'';}
+function desenhaArq(){const a=$('arq');if(!ARQ){a.innerHTML='';return;}
+  a.className='arq';a.innerHTML=DIAS.length?DIAS.map(d=>`<button type="button" data-dia="${d.dia}" class="${DIA===d.dia?'on':''}"><b>${esc(diaNome(d.dia))}</b><small>${d.mensagens} mensage${d.mensagens==1?'m':'ns'}</small></button>`).join('')
+    :'<p class="pend" style="grid-column:1/-1;margin:0">Ainda não há conversas dos últimos 7 dias no arquivo.</p>';
+  a.querySelectorAll('[data-dia]').forEach(b=>b.onclick=()=>abreDia(b.dataset.dia));}
+async function abreDia(d){DIA=d;ARQ=false;ACAO=null;EDIT=null;$('arq').className='';desenhaArq();desenhaDia();$('msgs').innerHTML='<p class="pend" style="margin:auto">Carregando…</p>';await carrega();}
 
 function ligaEscrever(){const ta=$('cTxt');
   const prev=()=>{$('cPrev').innerHTML=foto?`<div class="prev"><img src="${foto.url}" alt="Foto escolhida"><button type="button" class="mini" id="cTira">Tirar foto</button></div>`:'';
@@ -238,25 +260,26 @@ async function carregaOnline(){try{const {data}=await SB.rpc('apoio_online');ONL
 async function assina(L){const P=L.filter(m=>m.img&&!URLS[m.img]).map(m=>m.img);if(!P.length)return;
   try{const {data}=await SB.storage.from('apoio').createSignedUrls(P,3600);(data||[]).forEach(x=>{if(x.signedUrl)URLS[x.path]=x.signedUrl;});}catch(e){}}
 const pertoDoFim=()=>{const b=$('msgs');return !b||b.scrollHeight-b.scrollTop-b.clientHeight<140;};
-async function carrega(){const {data,error}=await SB.rpc('apoio_chat',{p_antes:null,p_lim:60});
+async function carrega(){const {data,error}=await SB.rpc('apoio_chat',{p_antes:null,p_lim:60,p_dia:DIA});
   if(error){$('msgs').innerHTML=`<p class="pend" style="margin:auto">Não foi possível carregar a Salinha: ${esc(error.message)}</p>`;return;}
   MSGS=data||[];TEM_ANTIGAS=MSGS.length>=60;ASSIN=JSON.stringify(MSGS);await assina(MSGS);desenhaMsgs(true);}
 /* novas mensagens a cada 8 s: junta as últimas 60 com as mais antigas já abertas */
-async function atualiza(minha){const {data,error}=await SB.rpc('apoio_chat',{p_antes:null,p_lim:60});if(error||!data)return;
+async function atualiza(minha){if(DIA)return;const {data,error}=await SB.rpc('apoio_chat',{p_antes:null,p_lim:60,p_dia:null});if(error||!data)return;
   const s=JSON.stringify(data);if(s===ASSIN&&!minha)return;
-  const min=data.length?data[0].id:Infinity;const antes=MSGS.filter(m=>m.id<min);const novas=data.filter(m=>!MSGS.some(x=>x.id===m.id));
+  const min=data.length?data[0].id:Infinity;const antes=data.length>=60?MSGS.filter(m=>m.id<min):[];  /* virou o dia (6h): a conversa recomeça */
+  if(data.length<60)TEM_ANTIGAS=false;const novas=data.filter(m=>!MSGS.some(x=>x.id===m.id));
   MSGS=antes.concat(data);ASSIN=s;await assina(data);const fim=pertoDoFim();
   if(EDIT&&!minha){return;}
   desenhaMsgs(fim||minha);
   if(!fim&&!minha&&novas.some(m=>!m.eu)&&!$('pill')){const b=document.createElement('button');b.id='pill';b.className='pill';b.textContent='Mensagens novas ↓';
     b.onclick=()=>{b.remove();const x=$('msgs');x.scrollTop=x.scrollHeight;};document.querySelector('.chat').appendChild(b);}}
-async function antigas(){const x=$('msgs'),h0=x.scrollHeight;const {data}=await SB.rpc('apoio_chat',{p_antes:MSGS.length?MSGS[0].id:null,p_lim:60});
+async function antigas(){const x=$('msgs'),h0=x.scrollHeight;const {data}=await SB.rpc('apoio_chat',{p_antes:MSGS.length?MSGS[0].id:null,p_lim:60,p_dia:DIA});
   const L=data||[];TEM_ANTIGAS=L.length>=60;MSGS=L.concat(MSGS);await assina(L);desenhaMsgs(false);x.scrollTop=x.scrollHeight-h0;}
 
 function corpo(m){if(EDIT===m.id)return m.img&&URLS[m.img]?`<div class="foto"><img src="${URLS[m.img]}" alt="Foto enviada"></div>`:'';const img=m.img&&URLS[m.img]?`<div class="foto"><img src="${URLS[m.img]}" alt="Foto enviada" data-zoom></div>`:m.img_foi?'<div class="foto-foi">A foto desta mensagem já saiu (as fotos ficam 24 horas).</div>':'';
   return `${img}${m.texto?`<p class="txt">${esc(m.texto)}</p>`:''}`;}
 function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollTop;
-  if(!MSGS.length){B.innerHTML=`<p class="pend" style="margin:auto;text-align:center">Ainda não tem mensagem na Salinha.${EX?'':'<br>Que tal mandar a primeira dúvida?'}</p>`;return;}
+  if(!MSGS.length){B.innerHTML=`<p class="pend" style="margin:auto;text-align:center">${DIA?'Nenhuma mensagem neste dia.':`Ainda não tem mensagem hoje.${EX?'':'<br>Que tal mandar a primeira dúvida?'}`}</p>`;return;}
   let h=TEM_ANTIGAS?'<button type="button" class="btn antigas" id="antigas">Ver mensagens anteriores</button>':'';let dAnt='',ant=null;
   MSGS.forEach(m=>{const d=diaTxt(m.criado);if(d!==dAnt){h+=`<div class="dia">${esc(d)}</div>`;dAnt=d;ant=null;}
     /* mensagens seguidas da mesma pessoa (até 5 min) ficam agrupadas, sem repetir avatar e nome */
@@ -271,7 +294,7 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
     if(rolaFim)i.addEventListener('load',()=>{B.scrollTop=B.scrollHeight;},{once:true});});
   const a=$('antigas');if(a)a.onclick=antigas;
   /* quem enviou clica na própria mensagem: aparecem Editar e Apagar (para os outros, clicar não faz nada) */
-  if(!EX)B.querySelectorAll('.cm.eu .bal').forEach(bl=>bl.onclick=e=>{if(e.target.closest('button,textarea,img'))return;const id=+bl.parentNode.dataset.id;if(EDIT)return;ACAO=ACAO===id?null:id;desenhaMsgs(false);});
+  if(!EX&&!DIA)B.querySelectorAll('.cm.eu .bal').forEach(bl=>bl.onclick=e=>{if(e.target.closest('button,textarea,img'))return;const id=+bl.parentNode.dataset.id;if(EDIT)return;ACAO=ACAO===id?null:id;desenhaMsgs(false);});
   B.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{EDIT=+b.dataset.ed;ACAO=null;desenhaMsgs(false);const t=$('edTxt');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length);}});
   B.querySelectorAll('[data-edc]').forEach(b=>b.onclick=()=>{EDIT=null;desenhaMsgs(false);});
   B.querySelectorAll('[data-eds]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.eds,t=$('edTxt').value.trim();b.disabled=true;
@@ -284,8 +307,8 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
   B.scrollTop=rolaFim?B.scrollHeight:top;}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796347667" defer></script>
-<script src="../js/gamificacao.js?v=1796347667" defer></script>
-<script src="../js/menu.js?v=1796347667" defer></script>
+<script src="../js/presenca.js?v=1796347995" defer></script>
+<script src="../js/gamificacao.js?v=1796347995" defer></script>
+<script src="../js/menu.js?v=1796347995" defer></script>
 </body>
 </html>

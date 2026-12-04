@@ -180,3 +180,68 @@ end $$;
 revoke execute on function public.apoio_editar(bigint,text) from anon, public;
 grant execute on function public.apoio_editar(bigint,text) to authenticated;
 -- apoio_chat passou a devolver também 'editado' (mesma definição acima, com 'editado',m.editado no objeto).
+-- (03/12) Dia de estudo: a Salinha "zera" todo dia às 6h (horário de Brasília). Os dias anteriores ficam num arquivo
+-- só de leitura, escolhido pela data, por 7 dias; depois disso as mensagens são apagadas de vez.
+create or replace function public.apoio_dia_ini(p_dia date) returns timestamptz language sql immutable as $$
+  select (p_dia::timestamp + interval '6 hours') at time zone 'America/Sao_Paulo'
+$$;
+create or replace function public.apoio_hoje() returns date language sql stable as $$
+  select ((now() at time zone 'America/Sao_Paulo') - interval '6 hours')::date
+$$;
+
+drop function if exists public.apoio_chat(bigint,int);
+create or replace function public.apoio_chat(p_antes bigint default null, p_lim int default 60, p_dia date default null)
+returns jsonb language sql stable security definer set search_path=public as $$
+  with d as (select coalesce(p_dia, public.apoio_hoje()) dia),
+  m as (
+    select p.* from apoio_posts p, d
+    where public.is_allowed()
+      and p.criado >= public.apoio_dia_ini(d.dia) and p.criado < public.apoio_dia_ini(d.dia + 1)
+      and (p_antes is null or p.id < p_antes)
+    order by p.id desc limit least(coalesce(p_lim,60),200))
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id',m.id,'texto',m.texto,'img',case when m.img_ate>now() then m.img end,'img_foi',m.img is null and m.img_ate is not null,
+      'criado',m.criado,'editado',m.editado,'nome',public.nome_curto(m.autor),'av',(select avatar from avatares a where a.email=m.autor),
+      'papel',public.apoio_papel(m.autor),'eu',m.autor=public.eu_email()) order by m.id),'[]'::jsonb)
+  from m
+$$;
+revoke execute on function public.apoio_chat(bigint,int,date) from anon, public;
+grant execute on function public.apoio_chat(bigint,int,date) to authenticated;
+
+-- dias anteriores (até 7) que tiveram conversa, para o arquivo
+create or replace function public.apoio_dias()
+returns table(dia date, mensagens bigint) language sql stable security definer set search_path=public as $$
+  select ((p.criado at time zone 'America/Sao_Paulo') - interval '6 hours')::date d, count(*)
+  from apoio_posts p
+  where public.is_allowed() and p.criado < public.apoio_dia_ini(public.apoio_hoje())
+    and p.criado >= public.apoio_dia_ini(public.apoio_hoje() - 7)
+  group by 1 order by 1 desc
+$$;
+revoke execute on function public.apoio_dias() from anon, public;
+grant execute on function public.apoio_dias() to authenticated;
+
+-- editar só vale para mensagens do dia de hoje (o arquivo é só leitura)
+create or replace function public.apoio_editar(p_id bigint, p_texto text)
+returns void language plpgsql security definer set search_path=public as $$
+declare n int;
+begin
+  update apoio_posts set texto=left(coalesce(trim(p_texto),''),2000), editado=now()
+  where id=p_id and autor=public.eu_email() and criado >= public.apoio_dia_ini(public.apoio_hoje())
+    and (char_length(trim(coalesce(p_texto,'')))>0 or img is not null);
+  get diagnostics n = row_count;
+  if n=0 then raise exception 'Só quem enviou pode editar a mensagem, e só no mesmo dia (ela também não pode ficar vazia).'; end if;
+end $$;
+
+-- limpeza (roda quando alguém abre a Salinha): fotos com mais de 24 h e mensagens com mais de 7 dias de arquivo.
+-- Devolve os arquivos de foto para o site apagar do armazenamento.
+create or replace function public.apoio_expiradas()
+returns text[] language plpgsql security definer set search_path=public as $$
+declare v text[]; w text[];
+begin
+  if not public.is_allowed() then return '{}'; end if;
+  with x as (update apoio_posts set img=null where img is not null and img_ate <= now() returning img)
+  select coalesce(array_agg(img),'{}') into v from x;
+  with y as (delete from apoio_posts where criado < public.apoio_dia_ini(public.apoio_hoje() - 7) returning img)
+  select coalesce(array_agg(img) filter (where img is not null),'{}') into w from y;
+  return v || w;
+end $$;
