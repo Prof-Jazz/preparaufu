@@ -95,6 +95,13 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
 .ctempo button{background:none;border:0;color:inherit;font:600 11px var(--body);cursor:pointer;padding:0;text-decoration:underline;opacity:.9}
 .ctempo button:hover{color:var(--verm);opacity:1}.cm.eu .ctempo button:hover{color:#FFD5D5}
 .antigas{align-self:center;margin-bottom:6px}
+.cm.eu .bal{cursor:pointer}
+.acs{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+.acs button{font:700 12.5px var(--body);border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:5px 12px;border-radius:8px;cursor:pointer}
+.acs button.del{background:rgba(229,72,77,.85);border-color:transparent}
+.ed{min-width:min(460px,68vw)}.ed textarea{min-height:70px;width:100%;margin-top:4px;background:rgba(0,0,0,.25);color:#fff;border-color:rgba(255,255,255,.35)}
+.ed .err{color:#FFD5D5}
+.editada{font-style:italic}
 .pill{position:absolute;left:50%;transform:translateX(-50%);bottom:190px;z-index:5;background:var(--azul);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:700 13.5px var(--body);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 /* escrever */
 .comp{border-top:1px solid var(--line);padding:12px 14px 14px;background:var(--card)}
@@ -126,7 +133,7 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="on" href="./">Salinha de Apoio</a><a href="../estudos/">Sala de Estudos</a><a href="../bancodequestoes/">Banco de Questões</a><button id="sair">Sair</button></nav>
 </header>
 <main id="app" class="ap"><p class="pend">Carregando…</p></main>
-<script>(function(){var V='1796347449';var K='bqufu-recarga-';
+<script>(function(){var V='1796347667';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -161,7 +168,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const SB=supabase.createClient('https://ygdlbhoqyqjsqoyyfizk.supabase.co','sb_publishable_jB2I59Ruw4MaMT63KLWtSA_O-DMf63b');
 $('sair').onclick=async()=>{await SB.auth.signOut();location.href='/';};
 const CAM='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
-let UID='',EX=false,STAFF=false,MSGS=[],ONLINE=[],URLS={},ASSIN='',TEM_ANTIGAS=false,foto=null;
+let UID='',EX=false,STAFF=false,ACAO=null,EDIT=null,MSGS=[],ONLINE=[],URLS={},ASSIN='',TEM_ANTIGAS=false,foto=null;
 const hora=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 const diaTxt=t=>{const d=new Date(t),h=new Date();const k=x=>x.toDateString();const o=new Date(h);o.setDate(h.getDate()-1);
   if(k(d)===k(h))return 'Hoje';if(k(d)===k(o))return 'Ontem';return d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});};
@@ -239,13 +246,14 @@ async function atualiza(minha){const {data,error}=await SB.rpc('apoio_chat',{p_a
   const s=JSON.stringify(data);if(s===ASSIN&&!minha)return;
   const min=data.length?data[0].id:Infinity;const antes=MSGS.filter(m=>m.id<min);const novas=data.filter(m=>!MSGS.some(x=>x.id===m.id));
   MSGS=antes.concat(data);ASSIN=s;await assina(data);const fim=pertoDoFim();
+  if(EDIT&&!minha){return;}
   desenhaMsgs(fim||minha);
   if(!fim&&!minha&&novas.some(m=>!m.eu)&&!$('pill')){const b=document.createElement('button');b.id='pill';b.className='pill';b.textContent='Mensagens novas ↓';
     b.onclick=()=>{b.remove();const x=$('msgs');x.scrollTop=x.scrollHeight;};document.querySelector('.chat').appendChild(b);}}
 async function antigas(){const x=$('msgs'),h0=x.scrollHeight;const {data}=await SB.rpc('apoio_chat',{p_antes:MSGS.length?MSGS[0].id:null,p_lim:60});
   const L=data||[];TEM_ANTIGAS=L.length>=60;MSGS=L.concat(MSGS);await assina(L);desenhaMsgs(false);x.scrollTop=x.scrollHeight-h0;}
 
-function corpo(m){const img=m.img&&URLS[m.img]?`<div class="foto"><img src="${URLS[m.img]}" alt="Foto enviada" data-zoom></div>`:m.img_foi?'<div class="foto-foi">A foto desta mensagem já saiu (as fotos ficam 24 horas).</div>':'';
+function corpo(m){if(EDIT===m.id)return m.img&&URLS[m.img]?`<div class="foto"><img src="${URLS[m.img]}" alt="Foto enviada"></div>`:'';const img=m.img&&URLS[m.img]?`<div class="foto"><img src="${URLS[m.img]}" alt="Foto enviada" data-zoom></div>`:m.img_foi?'<div class="foto-foi">A foto desta mensagem já saiu (as fotos ficam 24 horas).</div>':'';
   return `${img}${m.texto?`<p class="txt">${esc(m.texto)}</p>`:''}`;}
 function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollTop;
   if(!MSGS.length){B.innerHTML=`<p class="pend" style="margin:auto;text-align:center">Ainda não tem mensagem na Salinha.${EX?'':'<br>Que tal mandar a primeira dúvida?'}</p>`;return;}
@@ -255,20 +263,29 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
     const seq=ant&&ant.nome===m.nome&&ant.eu===m.eu&&(new Date(m.criado)-new Date(ant.criado))<300000;
     h+=`<div class="cm ${m.eu?'eu':m.papel}${seq?' seq':''}" data-id="${m.id}"><span class="mav">${m.eu?'':av(m.av,m.nome,36)}</span><div class="bal">
       ${m.eu?'':`<div class="cnome">${esc(m.nome)} ${papelTag(m.papel)}</div>`}${corpo(m)}
-      <div class="ctempo">${!EX&&(m.eu||STAFF)?`<button type="button" data-del="${m.id}">apagar</button>`:''}<span>${hora(m.criado)}</span></div></div></div>`;ant=m;});
+      ${EDIT===m.id?`<div class="ed"><textarea maxlength="2000" id="edTxt">${esc(m.texto)}</textarea><div class="acs"><span class="err" id="edErr"></span><button type="button" data-edc>Cancelar</button><button type="button" data-eds="${m.id}">Salvar</button></div></div>`:''}
+      <div class="ctempo">${!EX&&STAFF&&!m.eu?`<button type="button" data-del="${m.id}">apagar</button>`:''}<span>${m.editado?'<span class="editada">editada · </span>':''}${hora(m.criado)}</span></div>
+      ${!EX&&m.eu&&ACAO===m.id&&EDIT!==m.id?`<div class="acs"><button type="button" data-ed="${m.id}">Editar</button><button type="button" class="del" data-del="${m.id}">Apagar</button></div>`:''}</div></div>`;ant=m;});
   B.innerHTML=h;
   B.querySelectorAll('[data-zoom]').forEach(i=>{i.onclick=()=>{const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${i.src}" alt="Foto ampliada">`;z.onclick=()=>z.remove();document.body.appendChild(z);};
     if(rolaFim)i.addEventListener('load',()=>{B.scrollTop=B.scrollHeight;},{once:true});});
   const a=$('antigas');if(a)a.onclick=antigas;
+  /* quem enviou clica na própria mensagem: aparecem Editar e Apagar (para os outros, clicar não faz nada) */
+  if(!EX)B.querySelectorAll('.cm.eu .bal').forEach(bl=>bl.onclick=e=>{if(e.target.closest('button,textarea,img'))return;const id=+bl.parentNode.dataset.id;if(EDIT)return;ACAO=ACAO===id?null:id;desenhaMsgs(false);});
+  B.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{EDIT=+b.dataset.ed;ACAO=null;desenhaMsgs(false);const t=$('edTxt');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length);}});
+  B.querySelectorAll('[data-edc]').forEach(b=>b.onclick=()=>{EDIT=null;desenhaMsgs(false);});
+  B.querySelectorAll('[data-eds]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.eds,t=$('edTxt').value.trim();b.disabled=true;
+    const {error}=await SB.rpc('apoio_editar',{p_id:id,p_texto:t});if(error){$('edErr').textContent=error.message;b.disabled=false;return;}
+    const m=MSGS.find(x=>x.id===id);if(m){m.texto=t;m.editado=new Date().toISOString();}EDIT=null;ASSIN='';desenhaMsgs(false);});
   B.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Apagar esta mensagem?'))return;b.disabled=true;
     const {data,error}=await SB.rpc('apoio_apagar',{p_id:+b.dataset.del});if(error){alert('Não foi possível apagar: '+error.message);b.disabled=false;return;}
     if(data&&data.length){try{await SB.storage.from('apoio').remove(data);}catch(e){}}
-    MSGS=MSGS.filter(m=>m.id!==+b.dataset.del);ASSIN='';desenhaMsgs(false);});
+    MSGS=MSGS.filter(m=>m.id!==+b.dataset.del);ACAO=null;ASSIN='';desenhaMsgs(false);});
   B.scrollTop=rolaFim?B.scrollHeight:top;}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796347449" defer></script>
-<script src="../js/gamificacao.js?v=1796347449" defer></script>
-<script src="../js/menu.js?v=1796347449" defer></script>
+<script src="../js/presenca.js?v=1796347667" defer></script>
+<script src="../js/gamificacao.js?v=1796347667" defer></script>
+<script src="../js/menu.js?v=1796347667" defer></script>
 </body>
 </html>

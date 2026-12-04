@@ -165,3 +165,18 @@ returns jsonb language sql stable security definer set search_path=public as $$
 $$;
 revoke execute on function public.apoio_chat(bigint,int) from anon, public;
 grant execute on function public.apoio_chat(bigint,int) to authenticated;
+
+-- (03/12) Editar a própria mensagem: só quem enviou; marca "editada".
+alter table public.apoio_posts add column if not exists editado timestamptz;
+create or replace function public.apoio_editar(p_id bigint, p_texto text)
+returns void language plpgsql security definer set search_path=public as $$
+declare n int;
+begin
+  update apoio_posts set texto=left(coalesce(trim(p_texto),''),2000), editado=now()
+  where id=p_id and autor=public.eu_email() and (char_length(trim(coalesce(p_texto,'')))>0 or img is not null);
+  get diagnostics n = row_count;
+  if n=0 then raise exception 'Só quem enviou pode editar a mensagem (e ela não pode ficar vazia).'; end if;
+end $$;
+revoke execute on function public.apoio_editar(bigint,text) from anon, public;
+grant execute on function public.apoio_editar(bigint,text) to authenticated;
+-- apoio_chat passou a devolver também 'editado' (mesma definição acima, com 'editado',m.editado no objeto).

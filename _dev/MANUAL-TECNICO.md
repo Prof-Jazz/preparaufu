@@ -225,8 +225,9 @@ git add -A && git -c user.name=Prof-Jazz commit -m "..." && git push origin HEAD
 - Banco: tabela `apoio_posts` (`sala` fica sempre 'geral'; `pai`/`resolvido` sem uso), **sem políticas RLS**: tudo por funções `security definer` em `_dev/sql/apoio.sql` — `apoio_chat(p_antes,p_lim)` (últimas 60, nome curto, avatar e papel; nunca o e-mail), `apoio_postar`, `apoio_online` (presença dos últimos 3 min, com avatar), `apoio_apagar` (autor ou equipe; devolve as fotos para remover), `apoio_expiradas`, `apoio_img_livre`. `apoio_feed`, `apoio_grupos` e `apoio_resolver` ficaram da primeira versão (com grupos), sem uso.
 - Fotos: bucket privado `apoio` (até 3 MB, JPEG/PNG/WebP; o site reduz para 1600 px JPEG), pasta = `auth.uid()`. Links assinados de 1 h. **Somem em 24 h**: ao abrir a Salinha, `apoio_expiradas()` tira a referência das fotos vencidas e o site apaga os arquivos (política de delete: dono, equipe, ou qualquer aluno quando a foto não é mais usada).
 - Atualiza sozinha a cada 8 s (se a pessoa rolou para cima, aparece "Mensagens novas ↓"); online a cada 30 s; "Ver mensagens anteriores" carrega mais 60.
-- Moderação: o autor apaga o que é dele; Prof. Jazz e assessoras apagam qualquer mensagem.
+- **Editar e apagar:** quem enviou clica na própria mensagem e aparecem "Editar" e "Apagar" (para os outros, clicar não faz nada). `apoio_editar(p_id,p_texto)` só aceita o autor e marca "editada" (coluna `editado`). Prof. Jazz e assessoras têm "apagar" nas mensagens dos alunos (moderação), mas não editam.
 - Ver como aluno: mostra a Salinha como os alunos veem, só leitura (o aluno exemplo não publica).
 - Cuidado com nomes de classe: `menu.js` usa `body.mn`, então a página não pode ter classe `.mn`/`.m` genérica (o chat usa `.cm`, `.cnome`, `.ctempo`).
 
 - 03/12: **Salinha de Apoio** (`/apoio/`, seção 5f): chat único de dúvidas (sem grupos, a pedido do Prof. Jazz), fotos de 24 h e Online agora com avatares; liberada também para o Curso de Matemática.
+- 03/12: Salinha de Apoio — quem enviou clica na própria mensagem para Editar (marca "editada") ou Apagar.
