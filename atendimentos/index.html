@@ -256,6 +256,7 @@ textarea{min-height:70px;resize:vertical}
 .chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px;margin-top:6px;cursor:pointer}.chk.forte{font-weight:700;font-size:14.5px;margin:0}.chk input{width:18px;height:18px}
 .real{display:flex;flex-direction:column;gap:8px;padding:12px;border:1.5px solid rgba(27,175,122,.45);border-radius:12px;background:rgba(27,175,122,.07)}
 .fbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.fbar input{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft,transparent);color:inherit;font:15px var(--body,inherit)}
+.fic.okv{border-color:rgba(27,175,122,.55);background:rgba(27,175,122,.10)}.fic.prec{border-color:rgba(229,72,77,.45);background:rgba(229,72,77,.06)}
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fic{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--soft,var(--card));color:inherit;border-radius:14px;padding:14px;cursor:pointer;font:inherit;height:100%}.fic:hover{border-color:#3A8CCB}
 .fh{display:flex;flex-direction:column;gap:2px}.fh b{font-size:15px}.fh small{font-size:12px;opacity:.7}
 .fn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:auto}.fn div,.fst div{display:flex;flex-direction:column;align-items:center;border-radius:10px;background:rgba(127,127,127,.1);padding:6px 4px}.fn b{font-size:17px}.fn span,.fst span{font-size:11.5px;opacity:.75;text-align:center}
@@ -273,7 +274,7 @@ textarea{min-height:70px;resize:vertical}
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796326695';var K='bqufu-recarga-';
+<script>(function(){var V='1796346227';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -418,15 +419,20 @@ function abas(){return `<div class="abas"><button type="button" class="ab${MODO=
 function ligaAbas(){$('app').querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{MODO=b.dataset.modo;desenha();});}
 function resumoAluno(x){const agora=new Date(),L=AT.filter(a=>a.email===x.email&&!a.cancelado);const R=L.filter(feito).sort((p,q)=>ini(q)-ini(p));
   const mes=R.filter(a=>ini(a).getFullYear()===agora.getFullYear()&&ini(a).getMonth()===agora.getMonth()).length;
-  const m=marcado(x.email);return {L,R,mes,total:R.length,ult:R[0]||null,prox:m,aguarda:m&&fim(m)<=agora};}
+  const m=marcado(x.email),ult=R[0]||null;
+  /* verde = atendido (check de realizado) nos últimos 15 dias; depois disso volta a "precisa de atendimento" */
+  const ok=!!ult&&(agora-fim(ult))<15*864e5;
+  return {L,R,mes,total:R.length,ult,prox:m,aguarda:m&&fim(m)<=agora,ok,volta:ok?new Date(+fim(ult)+15*864e5):null,prec:!m&&!ok};}
 function fichas(){const agora=new Date();const Z=ALUNOS.map(x=>({x,r:resumoAluno(x)}));
-  const nPrec=Z.filter(z=>!z.r.prox).length,nMarc=Z.filter(z=>z.r.prox).length,nMes=Z.reduce((t,z)=>t+z.r.mes,0);
-  const q=semAc(FQ);const V=Z.filter(z=>(!q||semAc(z.x.nome).includes(q))&&(!FF||(FF==='prec'?!z.r.prox:z.r.prox)))
-    .sort((p,q2)=>(!!p.r.prox-!!q2.r.prox)||((p.r.ult?+ini(p.r.ult):0)-(q2.r.ult?+ini(q2.r.ult):0))||p.x.nome.localeCompare(q2.x.nome));
+  const nPrec=Z.filter(z=>z.r.prec).length,nMarc=Z.filter(z=>z.r.prox).length,nOk=Z.filter(z=>z.r.ok&&!z.r.prox).length,nMes=Z.reduce((t,z)=>t+z.r.mes,0);
+  /* ordem: precisa de atendimento (vermelho, quem espera há mais tempo primeiro) → com horário marcado → atendidos nos últimos 15 dias (verde, no fim da fila) */
+  const grupo=r=>r.prec?0:r.prox?1:2;
+  const q=semAc(FQ);const V=Z.filter(z=>(!q||semAc(z.x.nome).includes(q))&&(!FF||(FF==='prec'?z.r.prec:FF==='ok'?(z.r.ok&&!z.r.prox):z.r.prox)))
+    .sort((p,q2)=>(grupo(p.r)-grupo(q2.r))||((p.r.ult?+ini(p.r.ult):0)-(q2.r.ult?+ini(q2.r.ult):0))||p.x.nome.localeCompare(q2.x.nome));
   $('app').innerHTML=`${abas()}<div class="at-top k4"><div class="kpi"><b>${ALUNOS.length}</b><span>alunos (Assessoria e mentoria)</span></div><div class="kpi${nPrec?' alerta':''}"><b>${nPrec}</b><span>precisam de atendimento</span></div><div class="kpi"><b>${nMarc}</b><span>com atendimento marcado</span></div><div class="kpi"><b>${nMes}</b><span>atendimento${nMes===1?'':'s'} realizado${nMes===1?'':'s'} em ${MESES[agora.getMonth()]}</span></div></div>
-   <div class="card" style="margin-top:16px"><div class="fbar"><input type="search" id="fq" placeholder="Buscar aluno…" value="${esc(FQ)}"><div class="vgrid" style="--n:3">${[['','Todos'],['prec','Precisam de atendimento'],['marc','Com horário marcado']].map(([k,t])=>`<button type="button" class="vb${FF===k?' on':''}" data-ff="${k}" style="--c:#3A8CCB">${t}</button>`).join('')}</div></div>
-   <div class="fgrid">${V.map(({x,r})=>`<button type="button" class="fic" data-fe="${esc(x.email)}"><div class="fh"><b>${esc(x.nome)}</b><small>${esc(x.tipo)}</small></div>
-     ${r.prox?(r.aguarda?`<span class="tag nao">aguarda check · ${dmy(ini(r.prox))}</span>`:`<span class="tag vis">marcado ${dmy(ini(r.prox))} às ${hTxt(ini(r.prox))}</span>`):'<span class="tag cn">precisa de atendimento</span>'}
+   <div class="card" style="margin-top:16px"><div class="fbar"><input type="search" id="fq" placeholder="Buscar aluno…" value="${esc(FQ)}"><div class="vgrid" style="--n:4">${[['','Todos'],['prec','Precisam de atendimento'],['marc','Com horário marcado'],['ok','Atendidos (15 dias)']].map(([k,t])=>`<button type="button" class="vb${FF===k?' on':''}" data-ff="${k}" style="--c:#3A8CCB">${t}</button>`).join('')}</div></div>
+   <div class="fgrid">${V.map(({x,r})=>`<button type="button" class="fic${r.prec?' prec':!r.prox&&r.ok?' okv':''}" data-fe="${esc(x.email)}"><div class="fh"><b>${esc(x.nome)}</b><small>${esc(x.tipo)}</small></div>
+     ${r.prox?(r.aguarda?`<span class="tag nao">aguarda check · ${dmy(ini(r.prox))}</span>`:`<span class="tag lv">marcado ${dmy(ini(r.prox))} às ${hTxt(ini(r.prox))}</span>`):r.ok?`<span class="tag vis">atendido em ${dmy(ini(r.ult))} · volta a precisar em ${dmy(r.volta)}</span>`:'<span class="tag cn">precisa de atendimento</span>'}
      <div class="fn"><div><b>${r.mes}</b><span>no mês</span></div><div><b>${r.total}</b><span>no total</span></div><div><b>${r.ult?dmy(ini(r.ult)):'—'}</b><span>último</span></div></div></button>`).join('')||'<p class="pend">Nenhum aluno nesse filtro.</p>'}</div></div>`;
   ligaAbas();const fq=$('fq');fq.oninput=()=>{FQ=fq.value;const p=fq.selectionStart;fichas();const n=$('fq');n.focus();try{n.setSelectionRange(p,p);}catch(e){}};
   $('app').querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{FF=b.dataset.ff;fichas();});
@@ -523,7 +529,7 @@ function editar(a,dia,minIni,pre){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796326695" defer></script>
-<script src="../js/menu.js?v=1796326695" defer></script>
+<script src="../js/presenca.js?v=1796346227" defer></script>
+<script src="../js/menu.js?v=1796346227" defer></script>
 </body>
 </html>
