@@ -340,3 +340,19 @@ $$;
 update storage.buckets set file_size_limit=5242880,
   allowed_mime_types=array['image/jpeg','image/png','image/webp','audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/aac','audio/x-m4a']
 where id='apoio';
+
+-- (04/12) Correção: o "update ... returning img" devolvia o valor NOVO (nulo), então as fotos/áudios vencidos sumiam da
+-- conversa mas o arquivo não era apagado do armazenamento. Agora pega os nomes antes de limpar.
+create or replace function public.apoio_expiradas()
+returns text[] language plpgsql security definer set search_path=public as $f$
+declare v text[]; a text[]; w text[];
+begin
+  if not public.is_allowed() then return '{}'; end if;
+  select coalesce(array_agg(img),'{}') into v from apoio_posts where img is not null and img_ate <= now();
+  update apoio_posts set img=null where img = any(v);
+  select coalesce(array_agg(audio),'{}') into a from apoio_posts where audio is not null and audio_ate <= now();
+  update apoio_posts set audio=null where audio = any(a);
+  with y as (delete from apoio_posts where criado < public.apoio_dia_ini(public.apoio_hoje() - 7) returning img, audio)
+  select coalesce(array_agg(img) filter (where img is not null),'{}') || coalesce(array_agg(audio) filter (where audio is not null),'{}') into w from y;
+  return v || a || w;
+end $f$;
