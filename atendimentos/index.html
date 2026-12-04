@@ -274,7 +274,7 @@ textarea{min-height:70px;resize:vertical}
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796428429';var K='bqufu-recarga-';
+<script>(function(){var V='1796428750';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -468,7 +468,7 @@ const mm=t=>{const [h,m]=String(t).split(':').map(Number);return h*60+(m||0);};
 const hm=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 
 function editar(a,dia,minIni,pre){const novo=!a;
-  const k=novo?dia:iso(ini(a)),i0=novo?minIni:ini(a).getHours()*60+ini(a).getMinutes(),f0=novo?Math.min(i0+60,23*60+59):fim(a).getHours()*60+fim(a).getMinutes();
+  const k=novo?dia:iso(ini(a)),i0=novo?minIni:ini(a).getHours()*60+ini(a).getMinutes(),f0=novo?Math.min(i0+30,23*60+59):fim(a).getHours()*60+fim(a).getMinutes();
   let esc_al=novo?(pre?ALUNOS.find(x=>x.email===pre)||null:null):!a.email?null:ALUNOS.find(x=>x.email===a.email)||{email:a.email,nome:a.nome,tipo:''};let todos=false;
   const resp0=novo?(VER||EMAIL):a.responsavel;
   const [dl,fecha]=dialogo(`<div class="top"><div><h3>${novo?'Reservar horário':livre(a)?'Horário livre':'Atendimento'}</h3><p>${novo?'Escolha o aluno agora ou deixe o horário livre e atribua depois.':livre(a)?'Escolha o aluno para este horário; ele será avisado.':'Alterar, remarcar ou cancelar. O aluno é avisado de qualquer mudança.'}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
@@ -498,6 +498,10 @@ function editar(a,dia,minIni,pre){const novo=!a;
     lst.querySelectorAll('.op').forEach(o=>o.onclick=()=>{esc_al=o.dataset.e?ALUNOS.find(x=>x.email===o.dataset.e):null;inp.value=esc_al?esc_al.nome:'';lista();checa();});rotBt();
     const on=lst.querySelector('.op.on');if(on)on.scrollIntoView({block:'nearest'});};
   inp.oninput=()=>{if(esc_al&&inp.value!==esc_al.nome)esc_al=null;lista();};dl.querySelector('#todosAl').onchange=e=>{todos=e.target.checked;lista();};lista();
+  /* mudou o horário de começo: o fim acompanha, mantendo a duração (meia hora por padrão) */
+  let dur=Math.max(5,mm(f.fim.value)-mm(f.ini.value));
+  f.ini.addEventListener('input',()=>{if(!f.ini.value)return;f.fim.value=hm(Math.min(mm(f.ini.value)+dur,23*60+59));});
+  f.fim.addEventListener('input',()=>{const d=mm(f.fim.value)-mm(f.ini.value);if(f.fim.value&&d>0)dur=d;});
   const valores=()=>{const di=f.dia.value,a1=mm(f.ini.value),a2=mm(f.fim.value);return {di,s:new Date(di+'T'+f.ini.value+':00'),e:new Date(di+'T'+f.fim.value+':00'),ok:di&&a2>a1,resp:(f.querySelector('[name=resp]:checked')||{}).value};};
   const checa=()=>{const v=valores();const box=dl.querySelector('#chq');if(!v.ok){box.innerHTML='';return;}
     const C=AT.filter(b=>(novo||b.id!==a.id)&&!b.cancelado&&b.responsavel===v.resp&&new Date(b.inicio)<v.e&&new Date(b.fim)>v.s);
@@ -529,7 +533,7 @@ function editar(a,dia,minIni,pre){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796428429" defer></script>
-<script src="../js/menu.js?v=1796428429" defer></script>
+<script src="../js/presenca.js?v=1796428750" defer></script>
+<script src="../js/menu.js?v=1796428750" defer></script>
 </body>
 </html>
