@@ -101,7 +101,7 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
 .grav{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;border-radius:12px;background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.4)}
 .grav .rec{width:12px;height:12px;border-radius:50%;background:#E5484D;animation:pisca 1s infinite}
 @keyframes pisca{50%{opacity:.25}}
-.grav b{font:700 15px var(--body);min-width:52px}.grav .dir{margin-left:auto;display:flex;gap:8px}
+.grav b{font:700 15px var(--body);min-width:44px}.grav canvas.onda{flex:1;min-width:60px;height:32px;display:block}.grav .aviso{font-size:13px;opacity:.8}.grav .dir{margin-left:auto;display:flex;gap:8px}
 .prev audio{height:40px;width:min(320px,60vw)}
 .foto-foi{font-size:12.5px;opacity:.75;font-style:italic;margin:2px 0}
 .ctempo{display:flex;justify-content:flex-end;gap:8px;align-items:center;font-size:11px;opacity:.7;margin-top:3px}
@@ -155,7 +155,7 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="on" href="./">Salinha de Apoio</a><a href="../estudos/">Sala de Estudos</a><a href="../bancodequestoes/">Banco de Questões</a><button id="sair">Sair</button></nav>
 </header>
 <main id="app" class="ap"><p class="pend">Carregando…</p></main>
-<script>(function(){var V='1796428083';var K='bqufu-recarga-';
+<script>(function(){var V='1796428429';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -261,10 +261,24 @@ function ligaEscrever(){const ta=$('cTxt');
     const tipo=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus','audio/ogg'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
     let mr;try{mr=new MediaRecorder(st,tipo?{mimeType:tipo,audioBitsPerSecond:48000}:undefined);}catch(e){mr=new MediaRecorder(st);}
     const partes=[],t0=Date.now();let cancel=false;REC={mr,st};
-    const g=$('cGrav');g.innerHTML=`<div class="grav"><span class="rec"></span><b id="gT">0:00</b><span class="aviso">Gravando… fale perto do microfone</span><span class="dir"><button type="button" class="mini" id="gCan">Cancelar</button><button type="button" class="btn pri" id="gOk">Parar</button></span></div>`;
+    const g=$('cGrav');g.innerHTML=`<div class="grav"><span class="rec"></span><b id="gT">0:00</b><canvas class="onda" id="gOnda" role="img" aria-label="Gravando: o desenho se mexe com a sua voz"></canvas><span class="dir"><button type="button" class="mini" id="gCan">Cancelar</button><button type="button" class="btn pri" id="gOk">Parar</button></span></div>`;
+    /* onda sonora ao vivo: mostra que o microfone está captando a voz */
+    let ac=null,raf=0;try{const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();const an=ac.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.4;if(ac.state==='suspended')ac.resume().catch(()=>{});ac.createMediaStreamSource(st).connect(an);
+      const cv=$('gOnda'),cx=cv.getContext('2d'),buf=new Uint8Array(an.fftSize),hist=[];let ult=0;
+      const cor=getComputedStyle(document.documentElement).getPropertyValue('--verm').trim()||'#E5484D';
+      const desenha=t=>{raf=requestAnimationFrame(desenha);if(!cv.isConnected)return;
+        const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+        an.getByteTimeDomainData(buf);let q=0;for(const v of buf){const x=(v-128)/128;q+=x*x;}const nv=Math.min(1,Math.sqrt(q/buf.length)*4.5);
+        if(t-ult>60){hist.push(nv);ult=t;}const passo=5*dpr,barra=3*dpr,n=Math.floor(cv.width/passo);while(hist.length>n)hist.shift();
+        cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle=cor;const meio=cv.height/2;
+        for(let i=0;i<n;i++){const v=hist[hist.length-n+i];const h=Math.max(2*dpr,(v===undefined?0:v)*(cv.height-4*dpr));const x=i*passo;cx.globalAlpha=v===undefined?.25:.9;
+          const r=barra/2;cx.beginPath();cx.roundRect?cx.roundRect(x,meio-h/2,barra,h,r):cx.rect(x,meio-h/2,barra,h);cx.fill();}
+        cx.globalAlpha=1;};
+      raf=requestAnimationFrame(desenha);}catch(e){}
+    const paraOnda=()=>{cancelAnimationFrame(raf);try{ac&&ac.close();}catch(e){}};
     const tick=setInterval(()=>{const s=(Date.now()-t0)/1000;const e=$('gT');if(e)e.textContent=fmtSeg(s);if(s>=MAXSEG)mr.stop();},250);
     mr.ondataavailable=e=>{if(e.data&&e.data.size)partes.push(e.data);};
-    mr.onstop=()=>{clearInterval(tick);st.getTracks().forEach(t=>t.stop());REC=null;g.innerHTML='';
+    mr.onstop=()=>{clearInterval(tick);paraOnda();st.getTracks().forEach(t=>t.stop());REC=null;g.innerHTML='';
       if(cancel||!partes.length)return;
       const mime=(mr.mimeType||tipo||'audio/webm').split(';')[0];const blob=new Blob(partes,{type:mime});
       if(blob.size>5*1024*1024){$('cErr').textContent='O áudio ficou grande demais. Grave um áudio mais curto.';return;}
@@ -350,8 +364,8 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
   B.scrollTop=rolaFim?B.scrollHeight:top;}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796428083" defer></script>
-<script src="../js/gamificacao.js?v=1796428083" defer></script>
-<script src="../js/menu.js?v=1796428083" defer></script>
+<script src="../js/presenca.js?v=1796428429" defer></script>
+<script src="../js/gamificacao.js?v=1796428429" defer></script>
+<script src="../js/menu.js?v=1796428429" defer></script>
 </body>
 </html>
