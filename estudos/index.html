@@ -276,7 +276,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .dlg .bd{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
 .qs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.qs label{display:flex;flex-direction:column;gap:5px;font:700 13px var(--body);text-align:center}
 .qs input{text-align:center;font:800 24px var(--display);padding:10px 6px}
-.qs .ac input{border-color:var(--verde)}.qs .er input{border-color:var(--verm)}
+.qs .ac input{border-color:var(--verde)}.qs .er input{border-color:var(--verm)}.qres{margin:8px 0 0;font-size:13.5px;color:var(--muted);text-align:center;min-height:1em}.qres:empty{display:none}
 .dlg .msg{color:var(--verm);font-size:14px;min-height:18px;margin:0}
 .dlg .chk{display:flex;gap:8px;align-items:center;font-size:14px}
 /* dashboard (mesma linguagem da Análise de Incidência) */
@@ -367,8 +367,8 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1796398857"></script>
-<script>(function(){var V='1796398857';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1796405147"></script>
+<script>(function(){var V='1796405147';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -589,14 +589,18 @@ function encerrar(s){const seg=Math.round(decorrido(s)/1000);if(s.rodando){s.acu
    <form class="bd">${blocoSim}${s.livre&&!simu?`<div><b style="font-size:15px">O que você revisou?</b><p class="pend" style="margin:2px 0 8px">Marque o que usou (pode ser mais de um) e, se quiser, conte em poucas palavras.</p>
     <div class="revm">${['Anki / flashcards','Caderno de erros','Resumos','Mapas mentais','Questões já feitas','Outro'].map(m=>`<label><input type="checkbox" name="rv" value="${m}"> ${m}</label>`).join('')}</div>
     <input type="text" name="rvt" maxlength="120" placeholder="ex.: Anki de Biologia e Química" style="margin-top:8px;width:100%"></div>`:''}<div${simu?' hidden':''}><b style="font-size:15px">Questões ${pedeQ?'':'(se você fez alguma)'}</b><p class="pend" style="margin:2px 0 8px">Quantas você fez, acertou e errou nesta sessão?</p>
-    <div class="qs"${simu?' hidden':''}><label>Feitas<input type="number" name="q" min="0" max="999" inputmode="numeric" value="${pedeQ?'':0}"></label><label class="ac">Acertos<input type="number" name="a" min="0" max="999" inputmode="numeric" value="${pedeQ?'':0}"></label><label class="er">Erros<input type="number" name="e" min="0" max="999" inputmode="numeric" value="${pedeQ?'':0}"></label></div></div>
+    <div class="qs"${simu?' hidden':''}><label>Feitas<input type="number" name="q" min="0" max="999" inputmode="numeric" value="${pedeQ?'':0}"></label><label class="ac">Acertos<input type="number" name="a" min="0" max="999" inputmode="numeric" value="${pedeQ?'':0}"></label><label class="er">Erros<input type="number" name="e" readonly tabindex="-1" value="${pedeQ?'':0}"></label></div><p class="qres" id="qres"></p></div>
     ${s.item&&ASSESSORIA_ALVO()?`<label class="chk"><input type="checkbox" name="mk" checked> Marcar “${esc(s.assunto)}” como estudado no Plano de Estudos</label>`:''}
     <p class="msg"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit" style="flex:1">Salvar sessão</button><button class="btn" type="button" data-x="volta">Voltar a estudar</button></div>
     <button class="btn del" type="button" data-x="desc" style="background:none;border:0">Descartar esta sessão</button></form></div>`;
   document.body.appendChild(d);const f=d.querySelector('form'),msg=t=>d.querySelector('.msg').textContent=t;
   const num=x=>{const v=parseInt(f[x].value,10);return isNaN(v)?0:v;};
-  f.a.oninput=()=>{if(f.q.value!=='')f.e.value=Math.max(0,num('q')-num('a'));};f.q.oninput=f.a.oninput;
+  const qres=()=>{const el=d.querySelector('#qres');if(!el)return;const q=num('q'),a=num('a');el.innerHTML=q?`Você vai registrar <b>${q}</b> quest${q>1?'ões':'ão'} feita${q>1?'s':''}, <b style="color:#1BAF7A">${a}</b> acerto${a===1?'':'s'} e <b style="color:#E5484D">${Math.max(0,q-a)}</b> erro${q-a===1?'':'s'}.`:'';};
+  f.a.oninput=()=>{f.e.value=f.q.value===''?'':Math.max(0,num('q')-num('a'));delete f.dataset.conf;f.querySelector('[type=submit]').textContent='Salvar sessão';qres();};f.q.oninput=f.a.oninput;
+  // Enter em "Feitas" passa para "Acertos" (não salva a sessão sem querer)
+  f.q.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();f.a.focus();f.a.select();}});
+  [f.q,f.a].forEach(i=>i.addEventListener('wheel',ev=>{if(document.activeElement===i)i.blur();},{passive:true}));
   const DS={};const totSim=()=>{let q=0,a=0;Object.values(DS).forEach(x=>{q+=x.q;a+=x.a;});return {q,a,e:Math.max(0,q-a)};};
   const somaErr=()=>TERR.reduce((t,[k])=>t+(parseInt(f['te_'+k].value,10)||0),0);
   const atualSim=()=>{if(!simu)return;msg('');const t=totSim();$('dtot').innerHTML=Object.keys(DS).length?`Total: <b>${t.q}</b> questões · <b style="color:#1BAF7A">${t.a}</b> acertos · <b style="color:#E5484D">${t.e}</b> erros`:'';
@@ -618,6 +622,10 @@ function encerrar(s){const seg=Math.round(decorrido(s)/1000);if(s.rodando){s.acu
       q=t.q;a=t.a;e=t.e;const disc={};Object.entries(DS).forEach(([m,x])=>{if(x.q)disc[m]=x;});
       det={disc,erros:Object.fromEntries(TERR.map(([k])=>[k,parseInt(f['te_'+k].value,10)||0]))};
       if(s.livre){const ks=Object.keys(disc);s.assunto=(ks.length>3?ks.slice(0,3).join(', ')+' e mais '+(ks.length-3):ks.join(', ')).slice(0,200);}}
+    if(!simu){if(a>q){msg('Os acertos não podem passar do total de questões feitas.');return;}e=q-a;
+      // números fora do comum: pede para conferir antes de gravar (ex.: 6 e 6 digitados no mesmo campo viram 66 feitas e 0 acertos)
+      const estranho=q>0&&(a===0&&q>=3||q>Math.max(15,Math.ceil(seg/20)));
+      if(estranho&&!f.dataset.conf){f.dataset.conf=1;f.querySelector('[type=submit]').textContent='Está certo, salvar';msg(`Confira antes de salvar: ${q} questões feitas e ${a} acerto${a===1?'':'s'} em ${hfmt(seg)}. Se estiver certo, toque em "Está certo, salvar"; se não, corrija os números.`);return;}}
     if(a+e>q){msg('Acertos + erros não pode passar do total de questões feitas.');return;}
     const bt=f.querySelector('[type=submit]');bt.disabled=true;
     if(s.livre&&!simu){const ms=[...f.querySelectorAll('[name=rv]:checked')].map(x=>x.value),t=f.rvt.value.trim();
@@ -1149,8 +1157,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796398857" defer></script>
-<script src="../js/gamificacao.js?v=1796398857" defer></script>
-<script src="../js/menu.js?v=1796398857" defer></script>
+<script src="../js/presenca.js?v=1796405147" defer></script>
+<script src="../js/gamificacao.js?v=1796405147" defer></script>
+<script src="../js/menu.js?v=1796405147" defer></script>
 </body>
 </html>
