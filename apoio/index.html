@@ -96,6 +96,7 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
 .foto{margin:4px 0 2px}.foto img{max-width:100%;width:340px;max-height:380px;object-fit:contain;border-radius:10px;cursor:zoom-in;display:block;background:#fff}
 .aud{margin:4px 0 2px;display:flex;flex-direction:column;gap:2px}.aud audio{width:min(320px,62vw);height:40px;display:block}
 .aud small{font-size:11.5px;opacity:.75}
+.btn.envia{width:46px;height:46px;padding:0;display:inline-grid;place-items:center;border-radius:50%}.btn.envia.indo{opacity:.6;animation:pisca 1s infinite}
 .btn.mic{width:44px;height:40px;padding:0;display:inline-grid;place-items:center}.btn.mic svg{width:20px;height:20px}
 .grav{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;border-radius:12px;background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.4)}
 .grav .rec{width:12px;height:12px;border-radius:50%;background:#E5484D;animation:pisca 1s infinite}
@@ -154,7 +155,7 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="on" href="./">Salinha de Apoio</a><a href="../estudos/">Sala de Estudos</a><a href="../bancodequestoes/">Banco de Questões</a><button id="sair">Sair</button></nav>
 </header>
 <main id="app" class="ap"><p class="pend">Carregando…</p></main>
-<script>(function(){var V='1796395638';var K='bqufu-recarga-';
+<script>(function(){var V='1796395773';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -188,6 +189,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
   set(m||'dark');$('theme').onclick=()=>set(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');})();
 const SB=supabase.createClient('https://ygdlbhoqyqjsqoyyfizk.supabase.co','sb_publishable_jB2I59Ruw4MaMT63KLWtSA_O-DMf63b');
 $('sair').onclick=async()=>{await SB.auth.signOut();location.href='/';};
+const AVIAO='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
 const MIC='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 const MAXSEG=180;  /* áudio de até 3 minutos */
 const fmtSeg=n=>`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}`;
@@ -229,7 +231,7 @@ function desenhaBase(){
        <div id="cPrev"></div>
        <div id="cGrav"></div>
        <div class="acoes"><label class="btn foto-bt mic" title="Enviar foto" aria-label="Enviar foto">${CAM}<input type="file" id="cFile" accept="image/*"></label><button type="button" class="btn mic" id="cMic" title="Gravar áudio" aria-label="Gravar áudio">${MIC}</button>
-         <span class="dir"><span class="err" id="cErr"></span><button class="btn pri" id="cEnv" type="button">Enviar</button></span></div></div>`}</div></div>
+         <span class="dir"><span class="err" id="cErr"></span><button class="btn pri envia" id="cEnv" type="button" title="Enviar" aria-label="Enviar">${AVIAO}</button></span></div></div>`}</div></div>
    <aside class="side"><div class="card"><h3 class="st">Online agora <small id="nOn"></small></h3><div class="onl" id="onl"><p class="pend">…</p></div></div></aside></div>`;
   $('msgs').addEventListener('scroll',()=>{if(pertoDoFim()){const p=$('pill');if(p)p.remove();}});
   if(!EX)ligaEscrever();desenhaDia();}
@@ -273,11 +275,11 @@ function ligaEscrever(){const ta=$('cTxt');
   ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){e.preventDefault();envia();}});
   $('cEnv').onclick=envia;
   async function envia(){if(REC){$('cErr').textContent='Pare a gravação antes de enviar.';return;}const t=ta.value.trim();if(!t&&!foto&&!audio){$('cErr').textContent='Escreva a mensagem, anexe uma foto ou grave um áudio.';return;}
-    const bt=$('cEnv');if(bt.disabled)return;bt.disabled=true;bt.textContent='Enviando…';$('cErr').textContent='';
+    const bt=$('cEnv');if(bt.disabled)return;bt.disabled=true;bt.classList.add('indo');$('cErr').textContent='';
     try{const img=foto?await sobe(foto):null;const aud=audio?await sobeAudio(audio):null;
       const {error}=await SB.rpc('apoio_postar',{p_sala:'geral',p_pai:null,p_texto:t,p_img:img,p_audio:aud,p_audio_seg:audio?audio.seg:null});if(error)throw error;
       foto=null;audio=null;prev();ta.value='';await atualiza(true);}
-    catch(er){$('cErr').textContent='Não foi possível enviar: '+(er.message||er);}finally{bt.disabled=false;bt.textContent='Enviar';ta.focus();}}}
+    catch(er){$('cErr').textContent='Não foi possível enviar: '+(er.message||er);}finally{bt.disabled=false;bt.classList.remove('indo');ta.focus();}}}
 
 /* foto: reduz para no máximo 1600 px e JPEG (mais leve para todos) */
 async function preparaFoto(f){if(!/^image\//.test(f.type))throw new Error('Escolha uma imagem (foto ou print).');
@@ -348,8 +350,8 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
   B.scrollTop=rolaFim?B.scrollHeight:top;}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796395638" defer></script>
-<script src="../js/gamificacao.js?v=1796395638" defer></script>
-<script src="../js/menu.js?v=1796395638" defer></script>
+<script src="../js/presenca.js?v=1796395773" defer></script>
+<script src="../js/gamificacao.js?v=1796395773" defer></script>
+<script src="../js/menu.js?v=1796395773" defer></script>
 </body>
 </html>
