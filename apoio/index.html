@@ -66,7 +66,8 @@ main.ap{max-width:1320px;gap:14px}
 .hero .regras{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;position:relative;z-index:1}
 .hero .regras span{font:600 12px var(--body);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
-@media (max-width:1060px){.lay{grid-template-columns:1fr}.side{order:-1}}
+@media (max-width:1060px){.lay{grid-template-columns:minmax(0,1fr)}.side{order:-1}}
+.lay>*{min-width:0}
 h3.st{margin:0 0 12px;font:800 17px var(--display);display:flex;align-items:center;gap:8px}
 h3.st small{font:600 13px var(--body);color:var(--muted)}
 /* janela do chat */
@@ -125,7 +126,7 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="on" href="./">Salinha de Apoio</a><a href="../estudos/">Sala de Estudos</a><a href="../bancodequestoes/">Banco de Questões</a><button id="sair">Sair</button></nav>
 </header>
 <main id="app" class="ap"><p class="pend">Carregando…</p></main>
-<script>(function(){var V='1796347264';var K='bqufu-recarga-';
+<script>(function(){var V='1796347449';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -266,8 +267,8 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
   B.scrollTop=rolaFim?B.scrollHeight:top;}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796347264" defer></script>
-<script src="../js/gamificacao.js?v=1796347264" defer></script>
-<script src="../js/menu.js?v=1796347264" defer></script>
+<script src="../js/presenca.js?v=1796347449" defer></script>
+<script src="../js/gamificacao.js?v=1796347449" defer></script>
+<script src="../js/menu.js?v=1796347449" defer></script>
 </body>
 </html>
