@@ -9,7 +9,6 @@
 <meta name="theme-color" content="#16304F">
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/mentoria/*"}},{"not":{"href_matches":"/*\\?*area=*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/mentoria/*"}]},"eagerness":"moderate"}]}</script>
 <style>@view-transition{navigation:auto}header{view-transition-name:cab}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}</style>
-</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salinha de Apoio · PREPARA UFU</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,72 +55,67 @@ textarea{min-height:70px;resize:vertical}
 .btn{font:600 14.5px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 15px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
 .btn.pri{background:var(--azul);border-color:var(--azul);color:#fff}
 .btn.del{color:var(--verm)}
-/* ===== Salinha de Apoio ===== */
-main.ap{max-width:1320px}
+/* ===== Salinha de Apoio (chat único) ===== */
+main.ap{max-width:1320px;gap:14px}
 .vazio{padding:28px;text-align:center;color:var(--muted)}
 .btn:disabled{opacity:.55;cursor:default}
-.hero{position:relative;overflow:hidden;border-radius:22px;padding:24px 26px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#2B5C8F 0%,#16304F 55%,#0E2238 100%);border:1px solid #2A4A70}
-.hero::after{content:'';position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(221,221,36,.22),transparent 70%)}
-.hero h2{margin:0 0 6px;font:800 28px/1.1 var(--display)}.hero h2 em{font-style:normal;color:var(--amarelo)}
-.hero p{margin:0;max-width:720px;color:#D3DDEA;font-size:15px}
-.hero .regras{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
-.hero .regras span{font:600 12.5px var(--body);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px}
-.lay{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
-.side{position:sticky;top:14px;display:flex;flex-direction:column;gap:16px}
-@media (max-width:1060px){.lay{grid-template-columns:1fr}.side{position:static;order:-1}}
-h3.st{margin:0 0 12px;font:800 18px var(--display);display:flex;align-items:center;gap:8px}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:18px 22px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#2B5C8F 0%,#16304F 55%,#0E2238 100%);border:1px solid #2A4A70;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hero::after{content:'';position:absolute;right:-60px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(221,221,36,.22),transparent 70%)}
+.hero h2{margin:0;font:800 26px/1.1 var(--display)}.hero h2 em{font-style:normal;color:var(--amarelo)}
+.hero p{margin:4px 0 0;color:#D3DDEA;font-size:14.5px;max-width:640px}
+.hero .regras{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;position:relative;z-index:1}
+.hero .regras span{font:600 12px var(--body);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media (max-width:1060px){.lay{grid-template-columns:1fr}.side{order:-1}}
+h3.st{margin:0 0 12px;font:800 17px var(--display);display:flex;align-items:center;gap:8px}
 h3.st small{font:600 13px var(--body);color:var(--muted)}
-/* grupos: grade de colunas, todos do mesmo tamanho */
-.grupos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media (max-width:760px){.grupos{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:480px){.grupos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.gr{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
-.gr i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#fff;font:800 13px var(--display);font-style:normal}
-.gr b{display:block;font:700 14px/1.2 var(--body)}.gr small{display:block;color:var(--muted);font-size:12px}
-.gr.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset;background:color-mix(in srgb,var(--c) 12%,var(--bg))}
-/* nova dúvida */
-.novo textarea{min-height:84px}
+/* janela do chat */
+.chat{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.msgs{height:calc(100vh - 470px);min-height:340px;overflow-y:auto;padding:18px 18px 8px;display:flex;flex-direction:column;gap:4px;scroll-behavior:auto;
+  background:radial-gradient(circle at 20% 0%,color-mix(in srgb,var(--azul) 6%,transparent),transparent 50%)}
+@media (max-width:760px){.msgs{height:calc(100vh - 300px);min-height:340px;padding:12px 10px 6px}}
+.dia{align-self:center;font:700 11.5px var(--body);color:var(--muted);background:var(--soft);padding:4px 12px;border-radius:999px;margin:12px 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.cm{display:flex;gap:9px;align-items:flex-end;max-width:min(720px,86%);margin-top:8px}
+.cm.seq{margin-top:2px}.cm.seq .mav{visibility:hidden}.cm.seq .cnome{display:none}
+.cm .mav{flex:none;width:36px}
+.bal{background:var(--soft);border:1px solid var(--line);border-radius:16px 16px 16px 5px;padding:8px 12px 6px;min-width:0;position:relative}
+.cm.prof .bal{border-color:rgba(221,221,36,.5);background:color-mix(in srgb,var(--amarelo) 9%,var(--soft))}
+.cm.equipe .bal{border-color:rgba(58,140,203,.5)}
+.cm.eu{align-self:flex-end;flex-direction:row-reverse}
+.cm.eu .bal{background:#2C6FA6;border-color:#2C6FA6;color:#fff;border-radius:16px 16px 5px 16px}
+.cnome{display:flex;align-items:center;gap:6px;font:700 13px var(--body);margin-bottom:2px}
+.badge{font:700 10.5px var(--body);padding:2px 7px;border-radius:999px}
+.badge.prof{background:rgba(221,221,36,.2);color:#C9C91E}.badge.equipe{background:rgba(58,140,203,.2);color:#6FB2E6}
+:root:not([data-theme="dark"]) .badge.prof{color:#8A8A00}
+.txt{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
+.foto{margin:4px 0 2px}.foto img{max-width:100%;width:340px;max-height:380px;object-fit:contain;border-radius:10px;cursor:zoom-in;display:block;background:#fff}
+.foto-foi{font-size:12.5px;opacity:.75;font-style:italic;margin:2px 0}
+.ctempo{display:flex;justify-content:flex-end;gap:8px;align-items:center;font-size:11px;opacity:.7;margin-top:3px}
+.ctempo button{background:none;border:0;color:inherit;font:600 11px var(--body);cursor:pointer;padding:0;text-decoration:underline;opacity:.9}
+.ctempo button:hover{color:var(--verm);opacity:1}.cm.eu .ctempo button:hover{color:#FFD5D5}
+.antigas{align-self:center;margin-bottom:6px}
+.pill{position:absolute;left:50%;transform:translateX(-50%);bottom:190px;z-index:5;background:var(--azul);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:700 13.5px var(--body);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+/* escrever */
+.comp{border-top:1px solid var(--line);padding:12px 14px 14px;background:var(--card)}
+.comp textarea{min-height:110px;max-height:300px;font-size:15.5px;resize:vertical}
 .acoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.acoes .dir{margin-left:auto;display:flex;gap:8px;align-items:center}
+.acoes .dir{margin-left:auto;display:flex;gap:10px;align-items:center}
 .foto-bt{cursor:pointer}.foto-bt input{display:none}
 .prev{display:flex;align-items:center;gap:10px;margin-top:10px}.prev img{max-height:90px;max-width:160px;border-radius:10px;border:1px solid var(--line)}
-.aviso{font-size:13px;color:var(--muted)}.err{color:var(--bad);font-size:13.5px}
-select.gsel{width:auto;min-width:170px}
-/* conversas */
-.feed{display:flex;flex-direction:column;gap:14px}
-.post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);border-left:5px solid var(--c)}
-.post.res{border-left-color:var(--verde)}
-.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.ph .who{display:flex;flex-direction:column;line-height:1.2}.ph .who b{font-size:14.5px}.ph .who small{color:var(--muted);font-size:12.5px}
-.badge{font:700 11px var(--body);padding:3px 8px;border-radius:999px;letter-spacing:.02em}
-.badge.prof{background:rgba(221,221,36,.18);color:#C9C91E}.badge.equipe{background:rgba(58,140,203,.18);color:#6FB2E6}
-.badge.gtag{background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--ink)}
-.badge.ok{background:rgba(27,175,122,.18);color:var(--verde)}
-:root:not([data-theme="dark"]) .badge.prof{color:#8A8A00}
-.ph .dir{margin-left:auto;display:flex;gap:6px;align-items:center}
-.txt{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
-.foto{margin-top:10px}.foto img{max-width:100%;max-height:420px;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;display:block}
-.foto-foi{margin-top:10px;font-size:12.5px;color:var(--muted);font-style:italic}
-.resps{margin-top:12px;padding-left:14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:12px}
-.rp .ph .who b{font-size:13.5px}.rp .txt{margin-top:6px;font-size:14.5px}
+.aviso{font-size:12.5px;color:var(--muted)}.err{color:var(--bad);font-size:13.5px}
 .mini{font:600 12.5px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--muted);padding:5px 10px;border-radius:8px;cursor:pointer}
-.mini:hover{color:var(--ink)}.mini.del:hover{color:var(--verm)}
-.responder{margin-top:12px;display:flex;flex-direction:column;gap:8px}
-.responder textarea{min-height:48px}
-.mais{align-self:center}
-.pill{position:sticky;top:10px;z-index:5;align-self:center;background:var(--azul);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:700 13.5px var(--body);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 /* online */
+.side .card{padding:16px}
 .onl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
-.on1{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.on1{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}
 .on1 .avw{position:relative}
 .on1 .avw::after{content:'';position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#2FD07F;border:2px solid var(--card)}
 .on1 b{font:600 12.5px/1.2 var(--body);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.on1 small{font-size:11px;color:var(--muted);margin-top:-4px}
-@media (max-width:1060px){.onl{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media (max-width:620px){.onl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.on1 small{font-size:11px;color:var(--muted);margin-top:-3px}
+@media (max-width:1060px){.onl{display:flex;overflow-x:auto;gap:14px;padding-bottom:4px}.on1{flex:none;width:68px}}
 .zoom{position:fixed;inset:0;z-index:9999;background:rgba(5,8,16,.88);display:grid;place-items:center;padding:20px;cursor:zoom-out}
 .zoom img{max-width:100%;max-height:100%;border-radius:10px}
-.exaviso{background:rgba(221,221,36,.12);border:1px solid rgba(221,221,36,.4);border-radius:12px;padding:10px 14px;font-size:14px}
+.exaviso{border-top:1px solid var(--line);padding:12px 16px;font-size:14px;background:rgba(221,221,36,.08)}
 </style>
 </head>
 <body>
@@ -131,7 +125,7 @@ select.gsel{width:auto;min-width:170px}
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="on" href="./">Salinha de Apoio</a><a href="../estudos/">Sala de Estudos</a><a href="../bancodequestoes/">Banco de Questões</a><button id="sair">Sair</button></nav>
 </header>
 <main id="app" class="ap"><p class="pend">Carregando…</p></main>
-<script>(function(){var V='1796346810';var K='bqufu-recarga-';
+<script>(function(){var V='1796347264';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -165,73 +159,58 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
   set(m||'dark');$('theme').onclick=()=>set(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');})();
 const SB=supabase.createClient('https://ygdlbhoqyqjsqoyyfizk.supabase.co','sb_publishable_jB2I59Ruw4MaMT63KLWtSA_O-DMf63b');
 $('sair').onclick=async()=>{await SB.auth.signOut();location.href='/';};
-const ADMIN='jesrrael.santos@gmail.com';
-/* grupos da Salinha (a chave é a mesma do banco: apoio_posts.sala) */
-const GRUPOS=[['geral','Geral','#7B4FC9','G'],['mat','Matemática','#3A8CCB','M'],['fis','Física','#EB6834','F'],['qui','Química','#1BAF7A','Q'],
-  ['bio','Biologia','#2F9E44','B'],['his','História','#B5651D','H'],['geo','Geografia','#0C8599','Ge'],['fil','Filosofia','#845EF7','Fi'],
-  ['soc','Sociologia','#D6336C','S'],['lp','Português','#E8590C','P'],['lit','Literatura','#C2255C','L'],['red','Redação','#5C7CFA','R'],['le','Inglês e Espanhol','#495057','IE']];
-const GR=Object.fromEntries(GRUPOS.map(g=>[g[0],g]));
-let UID='',EX=false,STAFF=false,SALA=null,LIM=30,FEED=[],ONLINE=[],CONT={},URLS={},ASSIN='';
-const DRAFT={},FOTO={};   /* rascunhos das respostas e fotos escolhidas, por conversa (não somem quando a lista atualiza) */
-let novaFoto=null;
-const quando=t=>{const d=new Date(t),s=(Date.now()-d)/1000;if(s<60)return 'agora';if(s<3600)return `há ${Math.floor(s/60)} min`;if(s<86400)return `há ${Math.floor(s/3600)} h`;
-  if(s<7*86400)return `há ${Math.floor(s/86400)} dia${s>=172800?'s':''}`;return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});};
+const CAM='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
+let UID='',EX=false,STAFF=false,MSGS=[],ONLINE=[],URLS={},ASSIN='',TEM_ANTIGAS=false,foto=null;
+const hora=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const diaTxt=t=>{const d=new Date(t),h=new Date();const k=x=>x.toDateString();const o=new Date(h);o.setDate(h.getDate()-1);
+  if(k(d)===k(h))return 'Hoje';if(k(d)===k(o))return 'Ontem';return d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});};
 const av=(a,n,px)=>window.Gami&&Gami.avHtml?Gami.avHtml(a,n,px):`<span style="width:${px}px;height:${px}px;border-radius:50%;background:#3B4A66;display:inline-grid;place-items:center;color:#fff;font:700 ${Math.round(px*.38)}px var(--body)">${esc((n||'?').slice(0,1))}</span>`;
 const papelTag=p=>p==='prof'?'<span class="badge prof">Professor</span>':p==='equipe'?'<span class="badge equipe">Equipe</span>':'';
 
 async function entrar(){
   const {data:{session}}=await SB.auth.getSession();
   if(!session){location.replace('/?volta='+encodeURIComponent(location.pathname));return;}
-  UID=session.user.id;const email=(session.user.email||'').toLowerCase();
-  const {data:ar}=await SB.rpc('minhas_areas');
-  if(email!==ADMIN&&!(ar&&(ar.turma||ar.mentoria||ar.papel==='assessor'))){$('app').innerHTML='<div class="card vazio">Seu acesso não está liberado. Fale com o Prof. Jazz.</div>';return;}
-  STAFF=email===ADMIN||(ar&&ar.papel==='assessor');
+  UID=session.user.id;
+  const [{data:ar},{data:pap}]=await Promise.all([SB.rpc('minhas_areas'),SB.rpc('meu_papel')]);
+  STAFF=pap==='admin'||pap==='assessor';
+  if(!STAFF&&!(ar&&(ar.turma||ar.mentoria))){$('app').innerHTML='<div class="card vazio">Seu acesso não está liberado. Fale com o Prof. Jazz.</div>';return;}
   try{EX=STAFF&&!!sessionStorage.getItem('bqufu-exemplo');}catch(e){}
-  try{const h=decodeURIComponent(location.hash.slice(1));if(GR[h])SALA=h;}catch(e){}
   limpaFotos();
-  desenhaBase();await Promise.all([carregaFeed(),carregaOnline(),carregaGrupos()]);
+  desenhaBase();await Promise.all([carrega(),carregaOnline()]);
   /* os avatares vêm do gamificacao.js (carrega depois): quando ele chegar, redesenha com as figuras */
-  if(!window.Gami){let n=0;const t=setInterval(()=>{n++;if(window.Gami&&Gami.avHtml){clearInterval(t);desenhaFeed();carregaOnline();}else if(n>40)clearInterval(t);},250);}
-  setInterval(()=>{if(!document.hidden)atualiza();},15000);
+  if(!window.Gami){let n=0;const t=setInterval(()=>{n++;if(window.Gami&&Gami.avHtml){clearInterval(t);desenhaMsgs(true);carregaOnline();}else if(n>40)clearInterval(t);},250);}
+  setInterval(()=>{if(!document.hidden)atualiza();},8000);
   setInterval(()=>{if(!document.hidden)carregaOnline();},30000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualiza();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){atualiza();carregaOnline();}});
 }
 /* fotos com mais de 24 h: o banco tira a referência e devolve os arquivos; o site apaga do armazenamento */
 async function limpaFotos(){try{const {data}=await SB.rpc('apoio_expiradas');if(data&&data.length)await SB.storage.from('apoio').remove(data);}catch(e){}}
 
 function desenhaBase(){
-  $('app').innerHTML=`<section class="hero"><h2>Salinha de <em>Apoio</em></h2>
-    <p>O cantinho da turma para tirar dúvidas juntos. Poste a sua dúvida (pode mandar foto da questão ou do caderno) e ajude os colegas respondendo. Explicar para alguém também é um jeito ótimo de aprender.</p>
-    <div class="regras"><span>Visível para todos os alunos</span><span>Fotos ficam 24 horas e depois somem</span><span>Respeito sempre: o Prof. Jazz acompanha</span></div></section>
-   <div class="lay"><div style="display:flex;flex-direction:column;gap:16px;min-width:0">
-     <div class="card"><h3 class="st">Grupos <small>escolha uma matéria ou veja tudo</small></h3><div class="grupos" id="grupos"></div></div>
-     ${EX?'<div class="exaviso">Você está no "Ver como aluno": aqui você vê a Salinha como os alunos veem. Para postar ou responder como professor, saia do Ver como aluno.</div>':`<div class="card novo" id="novo"></div>`}
-     <div class="feed" id="feed"><p class="pend">Carregando conversas…</p></div>
-   </div><aside class="side"><div class="card"><h3 class="st">Online agora <small id="nOn"></small></h3><div class="onl" id="onl"><p class="pend">…</p></div>
-     <p class="aviso" style="margin:12px 0 0">Aparece aqui quem está com a plataforma aberta nos últimos minutos.</p></div></aside></div>`;
-  desenhaGrupos();if(!EX)desenhaNovo();}
+  $('app').innerHTML=`<section class="hero"><div><h2>Salinha de <em>Apoio</em></h2>
+    <p>O chat da turma para tirar dúvidas juntos. Mande a sua dúvida (pode ser com foto da questão ou do caderno) e ajude os colegas respondendo.</p></div>
+    <div class="regras"><span>Todos os alunos veem</span><span>Fotos ficam 24 horas</span><span>Respeito sempre</span></div></section>
+   <div class="lay"><div class="chat"><div class="msgs" id="msgs"><p class="pend" style="margin:auto">Carregando a conversa…</p></div>
+     ${EX?'<div class="exaviso">Você está no "Ver como aluno": aqui você vê a Salinha como os alunos veem. Para escrever como professor, saia do Ver como aluno.</div>':`<div class="comp">
+       <textarea id="cTxt" maxlength="2000" placeholder="Escreva a sua dúvida ou a sua resposta… (Enter envia; Shift+Enter pula linha)"></textarea>
+       <div id="cPrev"></div>
+       <div class="acoes"><label class="btn foto-bt">${CAM} Anexar foto<input type="file" id="cFile" accept="image/*"></label>
+         <span class="dir"><span class="err" id="cErr"></span><button class="btn pri" id="cEnv" type="button">Enviar</button></span></div></div>`}</div>
+   <aside class="side"><div class="card"><h3 class="st">Online agora <small id="nOn"></small></h3><div class="onl" id="onl"><p class="pend">…</p></div></div></aside></div>`;
+  $('msgs').addEventListener('scroll',()=>{if(pertoDoFim()){const p=$('pill');if(p)p.remove();}});
+  if(!EX)ligaEscrever();}
 
-function desenhaGrupos(){const tot=Object.values(CONT).reduce((a,b)=>a+b,0);
-  const g=[['',`Todos os grupos`,'#16304F','★',tot]].concat(GRUPOS.map(x=>[x[0],x[1],x[2],x[3],CONT[x[0]]||0]));
-  $('grupos').innerHTML=g.map(([k,n,c,l,q])=>`<button type="button" class="gr${(SALA||'')===k?' on':''}" data-g="${k}" style="--c:${c}"><i>${esc(l)}</i><span><b>${esc(n)}</b><small>${q} conversa${q===1?'':'s'}</small></span></button>`).join('');
-  $('grupos').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{SALA=b.dataset.g||null;LIM=30;try{history.replaceState(null,'',SALA?'#'+SALA:location.pathname);}catch(e){}
-    desenhaGrupos();if(!EX)desenhaNovo();$('feed').innerHTML='<p class="pend">Carregando conversas…</p>';carregaFeed();});}
-
-function desenhaNovo(){const g=SALA||'geral';const box=$('novo');const txt=box.querySelector('textarea')?box.querySelector('textarea').value:'';
-  box.innerHTML=`<h3 class="st">Nova dúvida</h3>
-   <textarea id="nTxt" maxlength="2000" placeholder="Escreva a sua dúvida com calma: qual a questão, o que você já tentou e onde travou.">${esc(txt)}</textarea>
-   <div id="nPrev"></div>
-   <div class="acoes"><label class="btn foto-bt"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg> Anexar foto<input type="file" id="nFile" accept="image/*"></label>
-     <span class="aviso">Grupo:</span><select class="gsel" id="nGr">${GRUPOS.map(x=>`<option value="${x[0]}"${x[0]===g?' selected':''}>${esc(x[1])}</option>`).join('')}</select>
-     <span class="dir"><span class="err" id="nErr"></span><button class="btn pri" id="nPub" type="button">Publicar dúvida</button></span></div>`;
-  const prev=()=>{$('nPrev').innerHTML=novaFoto?`<div class="prev"><img src="${novaFoto.url}" alt="Foto escolhida"><button type="button" class="mini del" id="nTira">Tirar foto</button></div>`:'';
-    if(novaFoto)$('nTira').onclick=()=>{novaFoto=null;prev();};};prev();
-  $('nFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('nErr').textContent='';try{novaFoto=await preparaFoto(f);prev();}catch(er){$('nErr').textContent=er.message;}};
-  $('nPub').onclick=async()=>{const t=$('nTxt').value.trim();if(!t&&!novaFoto){$('nErr').textContent='Escreva a dúvida ou anexe uma foto.';return;}
-    const bt=$('nPub');bt.disabled=true;bt.textContent='Publicando…';$('nErr').textContent='';
-    try{const img=novaFoto?await sobe(novaFoto):null;const {error}=await SB.rpc('apoio_postar',{p_sala:$('nGr').value,p_pai:null,p_texto:t,p_img:img});if(error)throw error;
-      novaFoto=null;$('nTxt').value='';const gs=$('nGr').value;if(SALA&&SALA!==gs){SALA=gs;desenhaGrupos();}desenhaNovo();await Promise.all([carregaFeed(),carregaGrupos()]);}
-    catch(er){$('nErr').textContent='Não foi possível publicar: '+(er.message||er);}finally{bt.disabled=false;bt.textContent='Publicar dúvida';}};}
+function ligaEscrever(){const ta=$('cTxt');
+  const prev=()=>{$('cPrev').innerHTML=foto?`<div class="prev"><img src="${foto.url}" alt="Foto escolhida"><button type="button" class="mini" id="cTira">Tirar foto</button></div>`:'';
+    if(foto)$('cTira').onclick=()=>{foto=null;prev();};};
+  $('cFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('cErr').textContent='';try{foto=await preparaFoto(f);prev();}catch(er){$('cErr').textContent=er.message;}};
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){e.preventDefault();envia();}});
+  $('cEnv').onclick=envia;
+  async function envia(){const t=ta.value.trim();if(!t&&!foto){$('cErr').textContent='Escreva a mensagem ou anexe uma foto.';return;}
+    const bt=$('cEnv');if(bt.disabled)return;bt.disabled=true;bt.textContent='Enviando…';$('cErr').textContent='';
+    try{const img=foto?await sobe(foto):null;const {error}=await SB.rpc('apoio_postar',{p_sala:'geral',p_pai:null,p_texto:t,p_img:img});if(error)throw error;
+      foto=null;prev();ta.value='';await atualiza(true);}
+    catch(er){$('cErr').textContent='Não foi possível enviar: '+(er.message||er);}finally{bt.disabled=false;bt.textContent='Enviar';ta.focus();}}}
 
 /* foto: reduz para no máximo 1600 px e JPEG (mais leve para todos) */
 async function preparaFoto(f){if(!/^image\//.test(f.type))throw new Error('Escolha uma imagem (foto ou print).');
@@ -243,61 +222,52 @@ async function preparaFoto(f){if(!/^image\//.test(f.type))throw new Error('Escol
 async function sobe(f){const path=`${UID}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
   const {error}=await SB.storage.from('apoio').upload(path,f.blob,{contentType:'image/jpeg'});if(error)throw error;return path;}
 
-async function carregaGrupos(){try{const {data}=await SB.rpc('apoio_grupos');CONT={};(data||[]).forEach(r=>CONT[r.sala]=+r.conversas);desenhaGrupos();}catch(e){}}
 async function carregaOnline(){try{const {data}=await SB.rpc('apoio_online');ONLINE=data||[];}catch(e){ONLINE=[];}
   const o=$('onl');if(!o)return;$('nOn').textContent=ONLINE.length?`${ONLINE.length} pessoa${ONLINE.length>1?'s':''}`:'';
-  o.innerHTML=ONLINE.length?ONLINE.map(p=>`<div class="on1${p.eu?' eu':''}" title="${esc(p.nome)}"><span class="avw">${av(p.av,p.nome,50)}</span><b>${esc(p.nome)}</b>${p.eu?'<small>você</small>':p.papel!=='aluno'?`<small>${p.papel==='prof'?'Professor':'Equipe'}</small>`:p.estudando?'<small>estudando</small>':''}</div>`).join(''):'<p class="pend" style="grid-column:1/-1;margin:0">Ninguém online agora.</p>';}
+  o.innerHTML=ONLINE.length?ONLINE.map(p=>`<div class="on1" title="${esc(p.nome)}"><span class="avw">${av(p.av,p.nome,48)}</span><b>${esc(p.nome)}</b>${p.eu?'<small>você</small>':p.papel!=='aluno'?`<small>${p.papel==='prof'?'Professor':'Equipe'}</small>`:p.estudando?'<small>estudando</small>':''}</div>`).join(''):'<p class="pend" style="margin:0">Ninguém online agora.</p>';}
 
-async function carregaFeed(){const {data,error}=await SB.rpc('apoio_feed',{p_sala:SALA,p_limite:LIM});
-  if(error){$('feed').innerHTML=`<div class="card vazio">Não foi possível carregar a Salinha: ${esc(error.message)}</div>`;return;}
-  FEED=data||[];ASSIN=JSON.stringify(FEED);await assina();desenhaFeed();}
 /* fotos estão num armazenamento privado: o site pede links temporários (1 h) */
-async function assina(){const P=[];FEED.forEach(t=>{if(t.img&&!URLS[t.img])P.push(t.img);t.resp.forEach(r=>{if(r.img&&!URLS[r.img])P.push(r.img);});});
-  if(!P.length)return;try{const {data}=await SB.storage.from('apoio').createSignedUrls(P,3600);(data||[]).forEach(x=>{if(x.signedUrl)URLS[x.path]=x.signedUrl;});}catch(e){}}
-/* atualização automática: se a pessoa está escrevendo, não redesenha, só avisa */
-async function atualiza(){const {data,error}=await SB.rpc('apoio_feed',{p_sala:SALA,p_limite:LIM});if(error||!data)return;
-  const s=JSON.stringify(data);if(s===ASSIN)return;
-  const escrevendo=document.activeElement&&/TEXTAREA|INPUT/.test(document.activeElement.tagName)&&$('feed').contains(document.activeElement);
-  if(escrevendo){if(!$('pill')){const b=document.createElement('button');b.id='pill';b.className='pill';b.textContent='Novas mensagens: clique para ver';b.onclick=()=>{b.remove();FEED=JSON.parse(s);ASSIN=s;assina().then(desenhaFeed);};$('feed').prepend(b);}return;}
-  FEED=data;ASSIN=s;await assina();desenhaFeed();carregaGrupos();}
+async function assina(L){const P=L.filter(m=>m.img&&!URLS[m.img]).map(m=>m.img);if(!P.length)return;
+  try{const {data}=await SB.storage.from('apoio').createSignedUrls(P,3600);(data||[]).forEach(x=>{if(x.signedUrl)URLS[x.path]=x.signedUrl;});}catch(e){}}
+const pertoDoFim=()=>{const b=$('msgs');return !b||b.scrollHeight-b.scrollTop-b.clientHeight<140;};
+async function carrega(){const {data,error}=await SB.rpc('apoio_chat',{p_antes:null,p_lim:60});
+  if(error){$('msgs').innerHTML=`<p class="pend" style="margin:auto">Não foi possível carregar a Salinha: ${esc(error.message)}</p>`;return;}
+  MSGS=data||[];TEM_ANTIGAS=MSGS.length>=60;ASSIN=JSON.stringify(MSGS);await assina(MSGS);desenhaMsgs(true);}
+/* novas mensagens a cada 8 s: junta as últimas 60 com as mais antigas já abertas */
+async function atualiza(minha){const {data,error}=await SB.rpc('apoio_chat',{p_antes:null,p_lim:60});if(error||!data)return;
+  const s=JSON.stringify(data);if(s===ASSIN&&!minha)return;
+  const min=data.length?data[0].id:Infinity;const antes=MSGS.filter(m=>m.id<min);const novas=data.filter(m=>!MSGS.some(x=>x.id===m.id));
+  MSGS=antes.concat(data);ASSIN=s;await assina(data);const fim=pertoDoFim();
+  desenhaMsgs(fim||minha);
+  if(!fim&&!minha&&novas.some(m=>!m.eu)&&!$('pill')){const b=document.createElement('button');b.id='pill';b.className='pill';b.textContent='Mensagens novas ↓';
+    b.onclick=()=>{b.remove();const x=$('msgs');x.scrollTop=x.scrollHeight;};document.querySelector('.chat').appendChild(b);}}
+async function antigas(){const x=$('msgs'),h0=x.scrollHeight;const {data}=await SB.rpc('apoio_chat',{p_antes:MSGS.length?MSGS[0].id:null,p_lim:60});
+  const L=data||[];TEM_ANTIGAS=L.length>=60;MSGS=L.concat(MSGS);await assina(L);desenhaMsgs(false);x.scrollTop=x.scrollHeight-h0;}
 
-function corpo(m){const img=m.img&&URLS[m.img]?`<div class="foto"><img src="${URLS[m.img]}" alt="Foto enviada" loading="lazy" data-zoom></div>`:m.img_foi?'<div class="foto-foi">A foto desta mensagem já saiu da Salinha (as fotos ficam 24 horas).</div>':'';
-  return `${m.texto?`<p class="txt">${esc(m.texto)}</p>`:''}${img}`;}
-function desenhaFeed(){const F=$('feed');if(!F)return;
-  if(!FEED.length){F.innerHTML=`<div class="card vazio">${SALA?`Ainda não tem conversa no grupo ${esc(GR[SALA][1])}.`:'Ainda não tem conversa na Salinha.'}${EX?'':' Que tal abrir a primeira? Escreva a sua dúvida acima.'}</div>`;return;}
-  F.innerHTML=FEED.map(t=>{const g=GR[t.sala]||GR.geral;
-    return `<article class="post${t.resolvido?' res':''}" style="--c:${g[2]}" data-t="${t.id}">
-      <div class="ph">${av(t.av,t.nome,40)}<span class="who"><b>${esc(t.nome)}</b><small>${quando(t.criado)}</small></span>${papelTag(t.papel)}
-        <span class="badge gtag" style="--c:${g[2]}">${esc(g[1])}</span>${t.resolvido?'<span class="badge ok">✓ Resolvida</span>':''}
-        <span class="dir">${!EX&&(t.eu||STAFF)?`<button type="button" class="mini" data-res="${t.id}" data-v="${t.resolvido?0:1}">${t.resolvido?'Reabrir':'Marcar como resolvida'}</button>`:''}${!EX&&(t.eu||STAFF)?`<button type="button" class="mini del" data-del="${t.id}">Apagar</button>`:''}</span></div>
-      ${corpo(t)}
-      ${t.resp.length?`<div class="resps">${t.resp.map(r=>`<div class="rp"><div class="ph">${av(r.av,r.nome,32)}<span class="who"><b>${esc(r.nome)}</b><small>${quando(r.criado)}</small></span>${papelTag(r.papel)}<span class="dir">${!EX&&(r.eu||STAFF)?`<button type="button" class="mini del" data-del="${r.id}">Apagar</button>`:''}</span></div>${corpo(r)}</div>`).join('')}</div>`:''}
-      ${EX?'':`<div class="responder"><textarea maxlength="2000" data-rt="${t.id}" placeholder="Responder ${t.eu?'(ou complementar a sua dúvida)':'e ajudar '+esc(t.nome.split(' ')[0])}…">${esc(DRAFT[t.id]||'')}</textarea>
-        <div data-rprev="${t.id}"></div>
-        <div class="acoes"><label class="btn foto-bt"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg> Foto<input type="file" accept="image/*" data-rf="${t.id}"></label><span class="dir"><span class="err" data-rerr="${t.id}"></span><button type="button" class="btn pri" data-rb="${t.id}">Responder</button></span></div></div>`}
-    </article>`;}).join('')+(FEED.length>=LIM?'<button type="button" class="btn mais" id="mais">Ver conversas mais antigas</button>':'');
-  F.querySelectorAll('[data-zoom]').forEach(i=>i.onclick=()=>{const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${i.src}" alt="Foto ampliada">`;z.onclick=()=>z.remove();document.body.appendChild(z);});
-  const m=$('mais');if(m)m.onclick=()=>{LIM=Math.min(100,LIM+30);carregaFeed();};
-  F.querySelectorAll('[data-rt]').forEach(t=>t.oninput=()=>{DRAFT[t.dataset.rt]=t.value;});
-  const rprev=id=>{const b=F.querySelector(`[data-rprev="${id}"]`);if(!b)return;const f=FOTO[id];b.innerHTML=f?`<div class="prev"><img src="${f.url}" alt="Foto escolhida"><button type="button" class="mini del" data-rtira="${id}">Tirar foto</button></div>`:'';
-    if(f)b.querySelector('[data-rtira]').onclick=()=>{delete FOTO[id];rprev(id);};};
-  FEED.forEach(t=>rprev(t.id));
-  F.querySelectorAll('[data-rf]').forEach(i=>i.onchange=async e=>{const id=i.dataset.rf,f=e.target.files[0];e.target.value='';if(!f)return;const er=F.querySelector(`[data-rerr="${id}"]`);er.textContent='';
-    try{FOTO[id]=await preparaFoto(f);rprev(id);}catch(x){er.textContent=x.message;}});
-  F.querySelectorAll('[data-rb]').forEach(b=>b.onclick=async()=>{const id=b.dataset.rb,ta=F.querySelector(`[data-rt="${id}"]`),er=F.querySelector(`[data-rerr="${id}"]`),t=ta.value.trim();
-    if(!t&&!FOTO[id]){er.textContent='Escreva a resposta ou anexe uma foto.';return;}b.disabled=true;b.textContent='Enviando…';er.textContent='';
-    try{const img=FOTO[id]?await sobe(FOTO[id]):null;const {error}=await SB.rpc('apoio_postar',{p_sala:null,p_pai:+id,p_texto:t,p_img:img});if(error)throw error;
-      delete DRAFT[id];delete FOTO[id];const p=$('pill');if(p)p.remove();await carregaFeed();}
-    catch(x){er.textContent='Não foi possível enviar: '+(x.message||x);b.disabled=false;b.textContent='Responder';}});
-  F.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Apagar esta mensagem? Se for a dúvida, as respostas também saem.'))return;b.disabled=true;
+function corpo(m){const img=m.img&&URLS[m.img]?`<div class="foto"><img src="${URLS[m.img]}" alt="Foto enviada" data-zoom></div>`:m.img_foi?'<div class="foto-foi">A foto desta mensagem já saiu (as fotos ficam 24 horas).</div>':'';
+  return `${img}${m.texto?`<p class="txt">${esc(m.texto)}</p>`:''}`;}
+function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollTop;
+  if(!MSGS.length){B.innerHTML=`<p class="pend" style="margin:auto;text-align:center">Ainda não tem mensagem na Salinha.${EX?'':'<br>Que tal mandar a primeira dúvida?'}</p>`;return;}
+  let h=TEM_ANTIGAS?'<button type="button" class="btn antigas" id="antigas">Ver mensagens anteriores</button>':'';let dAnt='',ant=null;
+  MSGS.forEach(m=>{const d=diaTxt(m.criado);if(d!==dAnt){h+=`<div class="dia">${esc(d)}</div>`;dAnt=d;ant=null;}
+    /* mensagens seguidas da mesma pessoa (até 5 min) ficam agrupadas, sem repetir avatar e nome */
+    const seq=ant&&ant.nome===m.nome&&ant.eu===m.eu&&(new Date(m.criado)-new Date(ant.criado))<300000;
+    h+=`<div class="cm ${m.eu?'eu':m.papel}${seq?' seq':''}" data-id="${m.id}"><span class="mav">${m.eu?'':av(m.av,m.nome,36)}</span><div class="bal">
+      ${m.eu?'':`<div class="cnome">${esc(m.nome)} ${papelTag(m.papel)}</div>`}${corpo(m)}
+      <div class="ctempo">${!EX&&(m.eu||STAFF)?`<button type="button" data-del="${m.id}">apagar</button>`:''}<span>${hora(m.criado)}</span></div></div></div>`;ant=m;});
+  B.innerHTML=h;
+  B.querySelectorAll('[data-zoom]').forEach(i=>{i.onclick=()=>{const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${i.src}" alt="Foto ampliada">`;z.onclick=()=>z.remove();document.body.appendChild(z);};
+    if(rolaFim)i.addEventListener('load',()=>{B.scrollTop=B.scrollHeight;},{once:true});});
+  const a=$('antigas');if(a)a.onclick=antigas;
+  B.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Apagar esta mensagem?'))return;b.disabled=true;
     const {data,error}=await SB.rpc('apoio_apagar',{p_id:+b.dataset.del});if(error){alert('Não foi possível apagar: '+error.message);b.disabled=false;return;}
-    if(data&&data.length){try{await SB.storage.from('apoio').remove(data);}catch(e){}}await Promise.all([carregaFeed(),carregaGrupos()]);});
-  F.querySelectorAll('[data-res]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await SB.rpc('apoio_resolver',{p_id:+b.dataset.res,p_v:b.dataset.v==='1'});if(error)alert(error.message);await carregaFeed();});
-}
+    if(data&&data.length){try{await SB.storage.from('apoio').remove(data);}catch(e){}}
+    MSGS=MSGS.filter(m=>m.id!==+b.dataset.del);ASSIN='';desenhaMsgs(false);});
+  B.scrollTop=rolaFim?B.scrollHeight:top;}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796346810" defer></script>
-<script src="../js/gamificacao.js?v=1796346810" defer></script>
-<script src="../js/menu.js?v=1796346810" defer></script>
+<script src="../js/presenca.js?v=1796347264" defer></script>
+<script src="../js/gamificacao.js?v=1796347264" defer></script>
+<script src="../js/menu.js?v=1796347264" defer></script>
 </body>
 </html>

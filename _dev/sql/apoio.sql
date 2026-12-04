@@ -148,3 +148,20 @@ create policy apoio_obj_del on storage.objects for delete to authenticated
   using (bucket_id='apoio' and (owner_id=auth.uid()::text or public.is_staff() or public.apoio_img_livre(name)));
 
 select 'ok' as status;
+
+-- (03/12, mesmo dia) O Prof. Jazz preferiu um chat único, sem grupos: mensagens em ordem, a resposta vem logo embaixo.
+-- O site usa apoio_chat; apoio_feed, apoio_grupos e apoio_resolver ficaram sem uso (a coluna sala fica sempre 'geral').
+create or replace function public.apoio_chat(p_antes bigint default null, p_lim int default 60)
+returns jsonb language sql stable security definer set search_path=public as $$
+  with m as (
+    select * from apoio_posts
+    where public.is_allowed() and (p_antes is null or id < p_antes)
+    order by id desc limit least(coalesce(p_lim,60),200))
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id',m.id,'texto',m.texto,'img',case when m.img_ate>now() then m.img end,'img_foi',m.img is null and m.img_ate is not null,
+      'criado',m.criado,'nome',public.nome_curto(m.autor),'av',(select avatar from avatares a where a.email=m.autor),
+      'papel',public.apoio_papel(m.autor),'eu',m.autor=public.eu_email()) order by m.id),'[]'::jsonb)
+  from m
+$$;
+revoke execute on function public.apoio_chat(bigint,int) from anon, public;
+grant execute on function public.apoio_chat(bigint,int) to authenticated;
