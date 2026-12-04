@@ -166,6 +166,25 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .visor span{position:relative;display:inline-block;margin-top:10px;font:600 14px var(--body);color:rgba(255,255,255,.85);background:rgba(255,255,255,.12);padding:4px 12px;border-radius:999px}
 .visor .vbar{position:absolute;left:18px;right:18px;bottom:12px;height:5px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}.visor .vbar em{display:block;height:100%;width:0;background:var(--amarelo);border-radius:9px;transition:width .5s}
 .visor.pausa b{opacity:.55}
+/* mostrador circular (Sala de Estudos e Simulados): rosto escuro, marcações de minuto e arco em degradê azul→roxo */
+.rdial{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:2px auto 0;container-type:inline-size}
+.rdial svg{width:100%;height:100%;display:block;overflow:visible}
+.rdial .face{fill:url(#rdFace)}
+.rdial .tk{stroke:rgba(255,255,255,.28);stroke-width:1.3;stroke-linecap:round}.rdial .tk.g{stroke:rgba(255,255,255,.7);stroke-width:2.4}
+.rdial .trk{fill:none;stroke:rgba(255,255,255,.08);stroke-width:9}
+.rdial .arc{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .5s linear;filter:drop-shadow(0 0 6px rgba(139,92,246,.55))}
+.rdial .pt{fill:#fff;filter:drop-shadow(0 0 6px #A78BFA)}
+.rdial .tm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:0 18%}
+.rdial .tm small{font:800 max(10px,3.6cqw) var(--body);letter-spacing:.14em;text-transform:uppercase;color:#7FB6E8;margin-bottom:6px}
+.rdial .tm b{font:800 12.5cqw/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.01em;text-shadow:0 0 18px rgba(58,140,203,.45)}
+.rdial .tm span{margin-top:10px;font:600 13px var(--body);color:rgba(255,255,255,.85);background:rgba(255,255,255,.1);padding:4px 12px;border-radius:999px}
+.rdial.pausa .tm b{opacity:.5}.rdial.fim .tm b{color:#FFD43B;font-size:10.5cqw}.rdial.fim .arc{stroke:#FFD43B}
+.modo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.modo button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font:700 14px var(--body);cursor:pointer}
+.modo button small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.modo button.on{border-color:#7B5CF6;box-shadow:0 0 0 2px #7B5CF6 inset;background:color-mix(in srgb,#7B5CF6 12%,var(--bg))}
+.regmin{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.regmin input{width:90px}
+.regmin .q{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--body);cursor:pointer}
 .sessao{text-align:center}.sessao b{display:block;font:800 21px var(--display)}.sessao span{color:var(--muted)}
 .lbl{font:700 14px var(--body);margin-top:2px}
 .ajuda{font-size:12.5px;color:var(--muted);margin-top:-6px}
@@ -305,6 +324,8 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .simf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0}.simf label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted)}.simf select,.simf input,.simtab input{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:14px var(--body,inherit)}
 .simrun{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:20px 22px;border-radius:20px;background:linear-gradient(120deg,#1d4ed8,#7b2ff7 60%,#f107a3);color:#fff;box-shadow:0 12px 32px rgba(123,47,247,.3)}.simrun.pz{background:linear-gradient(120deg,#475569,#64748b)}
 .simrun small{font-weight:700;opacity:.9}.simrun b{display:block;font:900 44px var(--display,inherit);letter-spacing:1px;font-variant-numeric:tabular-nums}.simrun span{font-size:13.5px;opacity:.92}
+.simdial .rdial{width:min(230px,70vw)}.simrun .simtx{flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px}.simrun .simtx small{font:800 20px var(--display,inherit);opacity:1}.simrun .simtx span{font-size:15px}
+.simdur{display:flex;align-items:center;gap:6px}.simdur input{width:70px}
 .simbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.simrun .simbt{margin:0}.simrun .btn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)}.simrun .btn.pri{background:#fff;color:#7b2ff7;border-color:#fff}
 .simtab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sdr{display:grid;grid-template-columns:1fr 84px 84px;gap:6px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--soft)}.sdr span{font-weight:700;font-size:13.5px}
 .simtot{margin:10px 0 0;font-size:14px}
@@ -325,8 +346,8 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1796395773"></script>
-<script>(function(){var V='1796395773';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1796397387"></script>
+<script>(function(){var V='1796397387';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -375,6 +396,23 @@ const KEY='bqufu-sessao';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pData=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
 const dm=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+/* mostrador circular: frac de 0 a 1 enche o arco */
+const RDC=2*Math.PI*96;
+function dialHTML(id,tId,eId,topo){let tk='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,g=i%5===0,r1=g?103:105,r2=112;
+    tk+=`<line class="tk${g?' g':''}" x1="${(110+r1*Math.sin(a)).toFixed(1)}" y1="${(110-r1*Math.cos(a)).toFixed(1)}" x2="${(110+r2*Math.sin(a)).toFixed(1)}" y2="${(110-r2*Math.cos(a)).toFixed(1)}"/>`;}
+  return `<div class="rdial" id="${id}"><svg viewBox="-4 -4 228 228" aria-hidden="true"><defs>
+    <linearGradient id="${id}G" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset=".55" stop-color="#3A8CCB"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+    <radialGradient id="rdFace" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#1B3358"/><stop offset="1" stop-color="#0B1426"/></radialGradient></defs>
+    <circle cx="110" cy="110" r="114" class="face"/>${tk}<circle cx="110" cy="110" r="96" class="trk"/>
+    <circle cx="110" cy="110" r="96" class="arc" stroke="url(#${id}G)" stroke-dasharray="${RDC.toFixed(2)}" stroke-dashoffset="${RDC.toFixed(2)}" transform="rotate(-90 110 110)"/>
+    <circle class="pt" r="5" cx="110" cy="14"/></svg>
+    <div class="tm">${topo?`<small>${topo}</small>`:''}<b id="${tId}">00:00:00</b><span id="${eId}"></span></div></div>`;}
+function dialSet(id,frac){const d=$(id);if(!d)return;frac=Math.max(0,Math.min(1,frac||0));
+  d.querySelector('.arc').style.strokeDashoffset=(RDC*(1-frac)).toFixed(1);const a=frac*2*Math.PI,pt=d.querySelector('.pt');
+  pt.setAttribute('cx',(110+96*Math.sin(a)).toFixed(1));pt.setAttribute('cy',(110-96*Math.cos(a)).toFixed(1));pt.style.opacity=frac>0.002?1:0;}
+/* aviso sonoro curto quando a contagem regressiva termina */
+function bipe(){try{const C=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=880;o.connect(g);g.connect(C.destination);
+  g.gain.setValueAtTime(.0001,C.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,C.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,C.currentTime+t+.25);o.start(C.currentTime+t);o.stop(C.currentTime+t+.3);});}catch(e){}}
 const hms=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
 const hfmt=s=>{const m=Math.round(s/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+String(r).padStart(2,'0'):'');};
 const hdec=s=>(s/3600).toFixed(1).replace('.',',');
@@ -444,7 +482,7 @@ function desenhaSala(s){abas('tabSala');clearInterval(TICK);
   const cor=s?TI(s.tipo)[3]:'#3A8CCB';
   $('app').innerHTML=`<div class="sala"><section class="cron" id="cron" style="--c:${cor}">
      <div class="cronh"><span>⏱ Cronômetro</span>${s?`<span class="chip">${TI(s.tipo)[1]} ${esc(TI(s.tipo)[0])}</span>`:''}</div>
-     <div class="visor${s?' ativo':''}" id="visor"><b id="tempo">00:00:00</b><span id="estado">Pronto para começar</span><i class="vbar"><em id="vbar"></em></i></div>
+     ${dialHTML('visor','tempo','estado',s?(s.reg?'Regressiva':'Progressiva'):'')}
      ${s?`<div class="sessao"><b>${esc(s.materia)}</b><span>${esc(s.assunto||'')}</span></div>
        <div class="rbtns"><button class="btn" id="pp"></button><button class="btn fim" id="fim">■ Encerrar</button></div>
        <p class="pend" style="margin:0;text-align:center">Pode fechar ou trocar de página: o cronômetro continua contando.</p>`
@@ -455,13 +493,20 @@ function desenhaSala(s){abas('tabSala');clearInterval(TICK);
        <label class="lbl" for="sAss">Assunto</label><select id="sAss" disabled><option value="">Escolha antes a matéria</option></select>
        <span class="ajuda">Aparecem todos os assuntos do Plano de Estudos, de todas as semanas: pode adiantar conteúdo.</span>
        <label id="lOutro" class="outro" hidden>Qual assunto?<input type="text" id="sOutro" placeholder="ex.: lista de exercícios de funções" maxlength="140"></label>
+       <div class="lbl">Contagem do cronômetro</div>
+       <div class="modo" id="modo"><button type="button" data-m="pro" class="on">Progressiva<small>conta o tempo estudado</small></button><button type="button" data-m="reg">Regressiva<small>você define quanto tempo</small></button></div>
+       <div class="regmin" id="regBox" hidden><input type="number" id="regMin" min="5" max="600" step="5" value="50"> <span>minutos</span>${[25,50,90].map(m=>`<button type="button" class="q" data-q="${m}">${m} min</button>`).join('')}</div>
        <button class="comecar" id="go" disabled>▶ Iniciar</button>`}
    </section>
    <div class="lado"><aside class="card" id="hojeBox"><h3 style="margin:0 0 10px;font:800 18px var(--display)">Hoje</h3><p class="pend" style="margin:0">Carregando…</p></aside>
    <aside class="card" id="vivoBox"><div class="vh"><h3>Estudando agora</h3></div><p class="pend" style="margin:0">Carregando…</p></aside></div></div>`;
   if(s){
-    const atual=()=>{const t=decorrido(s)/1000;$('tempo').textContent=hms(t);$('vbar').style.width=(100*(t%3600)/3600).toFixed(1)+'%';
-      $('estado').textContent=s.rodando?'Estudando…':'Pausado';$('estado').className=s.rodando?'pulse':'';$('visor').classList.toggle('pausa',!s.rodando);
+    const atual=()=>{const t=decorrido(s)/1000;
+      if(s.reg){const r=s.reg-t;$('tempo').textContent=r>=0?hms(r):'+'+hms(-r);dialSet('visor',r>0?r/s.reg:1);$('visor').classList.toggle('fim',r<=0);
+        if(r<=0&&!s.avisou){s.avisou=true;gravaS(s);bipe();}
+        $('estado').textContent=r<=0?'Tempo concluído! Encerre quando quiser':s.rodando?'Estudando…':'Pausado';}
+      else{$('tempo').textContent=hms(t);dialSet('visor',(t%3600)/3600);$('estado').textContent=s.rodando?'Estudando…':'Pausado';}
+      $('estado').className=s.rodando?'pulse':'';$('visor').classList.toggle('pausa',!s.rodando);
       $('pp').textContent=s.rodando?'❚❚ Pausar':'▶ Continuar';};
     TICK=setInterval(atual,500);atual();
     $('pp').onclick=()=>{if(s.rodando){s.acum=decorrido(s);s.rodando=false;}else{s.desde=Date.now();s.rodando=true;}gravaS(s);atual();};
@@ -481,9 +526,16 @@ function desenhaSala(s){abas('tabSala');clearInterval(TICK);
       $('lOutro').hidden=esc_.item!=='__outro';pronto();};
     $('sAss').onchange=()=>{esc_.item=$('sAss').value;$('lOutro').hidden=esc_.item!=='__outro';if(esc_.item==='__outro')$('sOutro').focus();pronto();};
     $('sOutro').oninput=pronto;
+    /* contagem progressiva (padrão) ou regressiva, escolhida antes de iniciar */
+    const prevDial=()=>{const reg=$('modo').querySelector('.on').dataset.m==='reg';$('regBox').hidden=!reg;
+      if(reg){const m=Math.max(5,Math.min(600,+$('regMin').value||50));$('tempo').textContent=hms(m*60);dialSet('visor',1);}else{$('tempo').textContent='00:00:00';dialSet('visor',0);}};
+    $('modo').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$('modo').querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));prevDial();});
+    $('regMin').oninput=prevDial;$('regBox').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('regMin').value=b.dataset.q;prevDial();});
+    prevDial();
     $('go').onclick=()=>{const it=esc_.item!=='__outro'?PLANO.find(x=>String(x.id)===esc_.item):null;
       const livre=!esc_.materia,cor_=esc_.tipos.includes('correcao');
-      const n={email:ALVO,tipo:esc_.tipos.join(','),materia:livre?(esc_.tipos.includes('correcao')?SIMG:REVG):esc_.materia,assunto:livre?'':(it?it.assunto:$('sOutro').value.trim()),livre,item:it?it.id:null,inicio:Date.now(),desde:Date.now(),acum:0,rodando:true};
+      const rm=$('modo').querySelector('.on').dataset.m==='reg'?Math.max(5,Math.min(600,+$('regMin').value||50)):0;
+      const n={reg:rm?rm*60:0,email:ALVO,tipo:esc_.tipos.join(','),materia:livre?(esc_.tipos.includes('correcao')?SIMG:REVG):esc_.materia,assunto:livre?'':(it?it.assunto:$('sOutro').value.trim()),livre,item:it?it.id:null,inicio:Date.now(),desde:Date.now(),acum:0,rodando:true};
       gravaS(n);desenhaSala(n);};}
   if(VER_REAL()&&$('go')){$('go').disabled=true;$('go').textContent='Modo visualização: o cronômetro fica desativado';}
   desenhaHoje();desenhaVivo();if(!s)preSelPlanejado();}
@@ -865,25 +917,33 @@ async function telaSim(){abas('tabSim');clearInterval(SIMTICK);$('app').innerHTM
 function vestOpts(sel){return (VESTS||[]).map(v=>`<option value="${v.id}"${v.id==sel?' selected':''}>${esc(v.nome)} · ${v.questoes} questões</option>`).join('');}
 function simAcao(st){const box=$('simAcao');clearInterval(SIMTICK);
   if(st){const pz=!!st.pausadoEm;
-    box.innerHTML=`<div class="simrun${pz?' pz':''}"><div><small>${st.tipo==='completo'?'Simulado completo':'Microsimulado'} em andamento${st.pausas?` · ${st.pausas} pausa${st.pausas>1?'s':''}`:''}</small><b id="simRel">${relog(simLiquido(st))}</b><span>${pz?'Pausado: o tempo parado não conta.':'Faça a prova no seu material e lance o resultado ao terminar.'}</span></div>
+    box.innerHTML=`<div class="simrun${pz?' pz':''}"><div class="simdial">${dialHTML('simDial','simRel','simLab',st.dur?'Tempo restante':'Tempo de prova')}</div><div class="simtx"><small>${st.tipo==='completo'?'Simulado':'Microsimulado'} em andamento${st.pausas?` · ${st.pausas} pausa${st.pausas>1?'s':''}`:''}</small><span>${pz?'Pausado: o tempo parado não conta.':'Faça a prova no seu material e lance o resultado ao terminar.'}</span></div>
       <div class="simbt"><button class="btn" id="simPz">${pz?'Continuar':'Pausar'}</button><button class="btn pri" id="simFim">Encerrar e lançar o resultado</button><button class="btn" id="simDesc">Descartar</button></div></div>`;
-    SIMTICK=setInterval(()=>{const e=$('simRel');if(!e){clearInterval(SIMTICK);return;}e.textContent=relog(simLiquido(st));},1000);
+    /* contagem regressiva a partir do tempo de prova que o aluno configurou; ao zerar, avisa e passa a mostrar o tempo extra */
+    const simTk=()=>{const e=$('simRel');if(!e){clearInterval(SIMTICK);return;}const t=simLiquido(st);
+      if(st.dur){const r=st.dur-t;e.textContent=r>=0?relog(r):'+'+relog(-r);dialSet('simDial',r>0?r/st.dur:1);$('simDial').classList.toggle('fim',r<=0);
+        $('simLab').textContent=r<=0?'Tempo esgotado':pz?'Pausado':'Valendo!';if(r<=0&&!st.avisou){st.avisou=true;simGuarda(st);bipe();}}
+      else{e.textContent=relog(t);dialSet('simDial',(t%3600)/3600);$('simLab').textContent=pz?'Pausado':'Valendo!';}
+      $('simDial').classList.toggle('pausa',pz);};
+    SIMTICK=setInterval(simTk,1000);simTk();
     $('simPz').onclick=()=>{if(st.pausadoEm){st.pausaSeg+=(Date.now()-st.pausadoEm)/1000;st.pausadoEm=null;}else{st.pausadoEm=Date.now();st.pausas++;}simGuarda(st);simAcao(st);};
     $('simDesc').onclick=()=>{if(confirm('Descartar este simulado? O tempo não será salvo.')){simGuarda(null);simAcao(null);}};
     $('simFim').onclick=()=>{if(st.pausadoEm){st.pausaSeg+=(Date.now()-st.pausadoEm)/1000;st.pausadoEm=null;}st.fim=Date.now();simGuarda(st);simForm({...st,origem:'sala',segundos:simLiquido({...st,pausadoEm:null})});};
     return;}
-  box.innerHTML=`<div class="simesc"><div class="simop"><b>Fazer um simulado agora</b><small>O cronômetro corre aqui enquanto você faz a prova. Vale para todos os troféus do Dia D, inclusive o Ensaio Geral (sem pausa, no dia e no horário da prova).</small>
-      <div class="simf"><label>Tipo<select id="simTipo"><option value="completo">Simulado completo (45+ questões)</option><option value="micro">Microsimulado (15 a 44)</option></select></label><label>Vestibular<select id="simVest">${vestOpts()}</select></label></div>
+  box.innerHTML=`<div class="simesc"><div class="simop"><b>Fazer um simulado agora</b><small>Configure o tempo de prova: o cronômetro faz a contagem regressiva enquanto você faz a prova. Vale para todos os troféus do Dia D, inclusive o Ensaio Geral (sem pausa, no dia e no horário da prova).</small>
+      <div class="simf"><label>Tipo<select id="simTipo"><option value="completo">Simulado</option><option value="micro">Microsimulado</option></select></label><label>Tempo de prova<span class="simdur"><input type="number" id="simH" min="0" max="8" value="4"> h <input type="number" id="simM" min="0" max="59" step="5" value="0"> min</span></label><label>Vestibular<select id="simVest">${vestOpts()}</select></label></div>
       <button class="btn pri" id="simIni">Iniciar o cronômetro</button></div>
     <div class="simop"><b>Registrar um simulado que já fiz</b><small>Para provas feitas fora da plataforma: informe a data, o horário e quanto tempo levou. Simulado completo registrado depois vale pontos; microsimulado só vale cronometrado aqui.</small>
       <button class="btn" id="simMan" style="margin-top:auto">Registrar resultado</button></div></div>`;
-  $('simIni').onclick=()=>{const v={inicio:Date.now(),pausas:0,pausaSeg:0,pausadoEm:null,tipo:$('simTipo').value,vest:+$('simVest').value||null};simGuarda(v);simAcao(v);};
+  $('simTipo').onchange=()=>{if($('simTipo').value==='micro'){$('simH').value=1;$('simM').value=0;}else{$('simH').value=4;$('simM').value=0;}};
+  $('simIni').onclick=()=>{const dur=Math.max(0,(+$('simH').value||0)*3600+(+$('simM').value||0)*60);if(!dur){alert('Informe o tempo de prova para a contagem regressiva.');return;}
+    const v={dur,inicio:Date.now(),pausas:0,pausaSeg:0,pausadoEm:null,tipo:$('simTipo').value,vest:+$('simVest').value||null};simGuarda(v);simAcao(v);};
   $('simMan').onclick=()=>simForm({origem:'manual',tipo:'completo',vest:(VESTS[0]||{}).id||null});}
 function simForm(st){const box=$('simAcao');const man=st.origem==='manual';clearInterval(SIMTICK);
   const hoje=new Date(),ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const disc=SIMDISC.filter(d=>!LINGUA||!['Inglês','Espanhol'].includes(d)||d===LINGUA);
   box.innerHTML=`<form class="card simform" id="simF"><h3 style="margin:0 0 4px">${man?'Registrar um simulado que já fiz':'Lançar o resultado do simulado'}</h3>${man?'':`<p class="pend" style="margin:0 0 10px">Tempo de prova: <b>${simDur(st.segundos)}</b>${st.pausas?` · ${st.pausas} pausa${st.pausas>1?'s':''}`:' · sem pausas'}</p>`}
-    <div class="simf"><label>Tipo<select name="tipo"><option value="completo"${st.tipo==='completo'?' selected':''}>Simulado completo</option><option value="micro"${st.tipo==='micro'?' selected':''}>Microsimulado</option></select></label>
+    <div class="simf"><label>Tipo<select name="tipo"><option value="completo"${st.tipo==='completo'?' selected':''}>Simulado</option><option value="micro"${st.tipo==='micro'?' selected':''}>Microsimulado</option></select></label>
       <label>Vestibular<select name="vest">${vestOpts(st.vest)}</select></label><label>Nome (opcional)<input name="tit" maxlength="80" placeholder="Ex.: Simulado UFU 2025"></label></div>
     ${man?`<div class="simf"><label>Data<input type="date" name="dia" value="${ymd(hoje)}" max="${ymd(hoje)}" required></label><label>Início<input type="time" name="hora" value="08:00" required></label><label>Duração (horas)<input type="number" name="dh" min="0" max="9" value="4"></label><label>(minutos)<input type="number" name="dm" min="0" max="59" value="0"></label></div>`:''}
     <p style="margin:12px 0 6px;font-weight:700">Resultado por disciplina <small class="pend" style="font-weight:400">· deixe em branco as que não estavam na prova</small></p>
@@ -1063,8 +1123,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796395773" defer></script>
-<script src="../js/gamificacao.js?v=1796395773" defer></script>
-<script src="../js/menu.js?v=1796395773" defer></script>
+<script src="../js/presenca.js?v=1796397387" defer></script>
+<script src="../js/gamificacao.js?v=1796397387" defer></script>
+<script src="../js/menu.js?v=1796397387" defer></script>
 </body>
 </html>
