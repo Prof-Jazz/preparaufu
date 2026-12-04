@@ -147,7 +147,7 @@ header .tabs>.sair{display:inline-flex;align-items:center;gap:6px;white-space:no
 .panel h2{font:700 15px var(--display);margin:0}
 label.t{display:block;font:600 12px var(--display);text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:4px}
 select,input[type=search],input[type=text]{width:100%;font:15px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-#boxSub[hidden]{display:none}#fBanca .msb{border:1px solid var(--line)}#fDisc{border:2px solid var(--azul)}#fTop .msb{border:2px solid var(--amarelo)}#fSub .msb{border:2px solid var(--verde)}
+#boxSub[hidden]{display:none}.msb{border:1px solid var(--line)}#fDisc{border:2px solid var(--azul)}#fTop .msb{border:2px solid var(--amarelo)}#fSub .msb{border:2px solid var(--verde)}
 .ms{display:flex;flex-direction:column;gap:6px}
 .msb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;font:15px var(--body);padding:8px 10px;border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
 .msb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.msb::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .15s}
@@ -159,7 +159,7 @@ select,input[type=search],input[type=text]{width:100%;font:15px var(--body);padd
 .msl label input{margin:2px 0 0;flex:none;accent-color:var(--azul)}.msl label small{margin-left:auto;color:var(--muted);font-size:12px;padding-left:6px}
 .msl .msgr{font:700 11.5px var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:8px 6px 3px}.msl .msgr:first-child{padding-top:2px}
 .msl .msv{font-size:13px;color:var(--muted);padding:6px}
-.msa{display:flex;gap:6px;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}.msa button{font:600 13px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+.msa{display:flex;gap:6px;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}.msa button{white-space:nowrap;font:600 13px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
 .msa .msok{background:var(--azul);border-color:var(--azul);color:#fff}
 .msc{display:flex;flex-wrap:wrap;gap:4px}.msc:empty{display:none}
 .msc button{display:inline-flex;align-items:center;gap:4px;font:600 12px var(--body);border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:3px 8px;cursor:pointer;max-width:100%}
@@ -338,8 +338,8 @@ td.h{font-weight:700}.z{color:var(--line)}
     <div><label class="t" for="fDisc">Disciplina</label><select id="fDisc"></select></div>
     <div><label class="t" id="lTop">Tópico <span class="hint">(pode marcar vários)</span></label><div class="ms" id="fTop" data-lbl="lTop" data-tudo="Todos" data-um="tópico" data-uns="tópicos"></div></div>
     <div id="boxSub" hidden><label class="t" id="lSub">Subtópico <span class="hint">(pode marcar vários)</span></label><div class="ms" id="fSub" data-lbl="lSub" data-tudo="Todos" data-um="subtópico" data-uns="subtópicos"></div></div>
-    <div><label class="t">Ano <span class="hint">(nenhum marcado = todos)</span></label><div class="years" id="fAno"></div></div>
-    <div><label class="t">Dificuldade</label><div class="chips" id="fNivel"></div></div>
+    <div><label class="t" id="lAno">Ano <span class="hint">(desmarque os que não quer)</span></label><div class="ms" id="fAno" data-lbl="lAno" data-cheio="1" data-tudo="Todos os anos" data-um="ano" data-uns="anos"></div></div>
+    <div><label class="t" id="lNivel">Dificuldade <span class="hint">(desmarque as que não quer)</span></label><div class="ms" id="fNivel" data-lbl="lNivel" data-cheio="1" data-tudo="Todas" data-um="nível" data-uns="níveis"></div></div>
     <div><label class="t" for="fResp">Minhas respostas</label><select id="fResp"><option value="">Todas as questões</option><option value="nao">Ainda não respondi</option><option value="err">Que eu errei</option><option value="ok">Que eu acertei</option></select></div>
     <label class="chip"><input type="checkbox" id="fAnul" checked> Incluir anuladas</label>
     <button class="btn" id="reset">Limpar filtros</button>
@@ -365,7 +365,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1796427923';var K='bqufu-recarga-';
+<script>(function(){var V='1796428083';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -391,7 +391,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796427923"></script>
+<script src="../js/qtexto.js?v=1796428083"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -410,19 +410,20 @@ function opts(sel,vals,all){const cur=sel.value;sel.innerHTML=(all?`<option valu
 /* Tópico e Subtópico com seleção múltipla (lista miscelânea). Subtópico guarda "tópico\u0001subtópico" para não confundir nomes iguais em tópicos diferentes. */
 const SEP='\u0001',MS={};
 function msCria(id,muda){const el=$(id);el.innerHTML=`<button type="button" class="msb" aria-expanded="false" aria-labelledby="${el.dataset.lbl}"><span>${esc(el.dataset.tudo)}</span></button><div class="msc"></div><div class="msp" hidden><input class="msq" type="search" placeholder="procurar na lista"><div class="msl"></div><div class="msa"><button type="button" class="mslim">Limpar</button><span class="mscnt"></span><button type="button" class="msok">Pronto</button></div></div>`;
-  const m=MS[id]={el,sel:new Set(),itens:[],grupos:null,muda};
+  const m=MS[id]={el,sel:new Set(),itens:[],grupos:null,muda,cheio:!!el.dataset.cheio,novo:true};
   const abre=v=>{el.classList.toggle('on',v);el.querySelector('.msp').hidden=!v;el.querySelector('.msb').setAttribute('aria-expanded',v);if(v){Object.values(MS).forEach(o=>{if(o!==m)msFecha(o);});el.querySelector('.msq').value='';msLista(m);}};
   el.querySelector('.msb').onclick=()=>abre(el.querySelector('.msp').hidden);
   el.querySelector('.msok').onclick=()=>abre(false);
-  el.querySelector('.mslim').onclick=()=>{m.sel.clear();msLista(m);msTopo(m);m.muda();};
+  el.querySelector('.mslim').onclick=()=>{if(m.cheio&&m.sel.size<m.itens.length)m.itens.forEach(([v])=>m.sel.add(v));else m.sel.clear();msLista(m);msTopo(m);m.muda();};
   el.querySelector('.msq').oninput=()=>msLista(m);
   el.querySelector('.msl').addEventListener('change',ev=>{const i=ev.target;if(!i.matches('input[type=checkbox]'))return;i.checked?m.sel.add(i.value):m.sel.delete(i.value);msTopo(m);m.muda();});
   el.querySelector('.msc').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;m.sel.delete(b.dataset.v);msTopo(m);msLista(m);m.muda();};}
-function msFecha(m){m.el.classList.remove('on');m.el.querySelector('.msp').hidden=true;m.el.querySelector('.msb').setAttribute('aria-expanded','false');}
+function msFecha(m){if(m.cheio&&!m.sel.size){m.itens.forEach(([v])=>m.sel.add(v));msLista(m);m.muda();}m.el.classList.remove('on');m.el.querySelector('.msp').hidden=true;m.el.querySelector('.msb').setAttribute('aria-expanded','false');}
 const msNome=v=>v.includes(SEP)?v.split(SEP)[1]:v,BANCAS={U:'UFU (provas oficiais)',I:'Inéditas'}; /* nova banca no futuro: acrescente aqui (valor de o.bc) */
 const msRot=(m,v)=>m.rot?m.rot[v]||v:msNome(v);
-function msTopo(m){const n=m.sel.size,el=m.el,v=[...m.sel];el.querySelector('.msb span').textContent=!n?el.dataset.tudo:n===1?msRot(m,v[0]):`${n} ${el.dataset.uns}`;
-  el.querySelector('.msc').innerHTML=n>1?v.map(x=>`<button type="button" data-v="${esc(x)}" title="Tirar"><span>${esc(msRot(m,x))}</span><b>×</b></button>`).join(''):'';
+const msTodos=m=>m.cheio&&(!m.sel.size||m.sel.size>=m.itens.length);
+function msTopo(m){const n=m.sel.size,el=m.el,v=m.itens.map(([x])=>x).filter(x=>m.sel.has(x));if(m.cheio)el.querySelector('.mslim').textContent=n<m.itens.length?'Marcar todos':'Desmarcar todos';el.querySelector('.msb span').textContent=!n||msTodos(m)?el.dataset.tudo:n===1?msRot(m,v[0]):`${n} ${el.dataset.uns}`;
+  el.querySelector('.msc').innerHTML=n>1&&!msTodos(m)?v.map(x=>`<button type="button" data-v="${esc(x)}" title="Tirar"><span>${esc(msRot(m,x))}</span><b>×</b></button>`).join(''):'';
   el.querySelector('.mscnt').textContent=n?`${n} marcado${n>1?'s':''}`:'';}
 function msLista(m){const q=norm(m.el.querySelector('.msq').value.trim()),L=m.el.querySelector('.msl');let h='',g0=null;
   const vis=m.itens.filter(([v])=>!q||norm(msRot(m,v)).includes(q)||(m.grupos&&norm(v.split(SEP)[0]).includes(q)));
@@ -430,9 +431,11 @@ function msLista(m){const q=norm(m.el.querySelector('.msq').value.trim()),L=m.el
     h+=`<label><input type="checkbox" value="${esc(v)}"${m.sel.has(v)?' checked':''}><span>${esc(msRot(m,v))}</span><small>${c}</small></label>`;});
   const st=L.scrollTop;m.el.querySelector('.msq').hidden=m.itens.length<7;L.innerHTML=h||'<div class="msv">Nada encontrado.</div>';L.scrollTop=st;msTopo(m);}
 function msItens(m,lista,grupos){const c={};lista.forEach(v=>c[v]=(c[v]||0)+1);
-  const ord=m.rot?Object.keys(m.rot):null;m.itens=Object.keys(c).sort((a,b)=>ord?(ord.indexOf(a)+1||99)-(ord.indexOf(b)+1||99):a.localeCompare(b,'pt')).map(v=>[v,c[v]]);m.grupos=grupos;
-  const ok=new Set(Object.keys(c));[...m.sel].forEach(v=>{if(!ok.has(v))m.sel.delete(v);});msLista(m);}
+  const ord=m.ord||(m.rot?Object.keys(m.rot):null);m.itens=Object.keys(c).sort((a,b)=>ord?(ord.indexOf(a)+1||99)-(ord.indexOf(b)+1||99):a.localeCompare(b,'pt')).map(v=>[v,c[v]]);m.grupos=grupos;
+  const ok=new Set(Object.keys(c));if(m.cheio&&m.novo){m.novo=false;ok.forEach(v=>m.sel.add(v));}[...m.sel].forEach(v=>{if(!ok.has(v))m.sel.delete(v);});msLista(m);}
 const topSel=()=>[...MS.fTop.sel],subSel=()=>[...MS.fSub.sel],bancaSel=()=>[...MS.fBanca.sel];
+const anoSel=()=>msTodos(MS.fAno)?[]:[...MS.fAno.sel].map(Number),nivSel=()=>msTodos(MS.fNivel)?['F','M','D']:[...MS.fNivel.sel];
+function msEnche(m){m.itens.forEach(([v])=>m.sel.add(v));msLista(m);}
 const bancaOk=o=>!MS.fBanca.sel.size||MS.fBanca.sel.has(o.bc);
 function msLimpa(){MS.fTop.sel.clear();MS.fSub.sel.clear();}
 /* passa no filtro de tópico/subtópico: os tópicos marcados entram inteiros, a não ser que algum subtópico deles esteja marcado (aí só os subtópicos marcados) */
@@ -445,8 +448,8 @@ function cascade(){const d=$('fDisc').value;MS.fBanca.rot=BANCAS;msItens(MS.fBan
   $('boxSub').hidden=!T.size;if(!T.size){MS.fSub.sel.clear();msFecha(MS.fSub);}
   msItens(MS.fSub,b.filter(o=>T.has(o.t)).map(o=>o.t+SEP+o.s),true);}
 function filtered(){
-  const q=norm($('fBusca').value.trim()),d=$('fDisc').value,ts=filtroTS(),ys=[...document.querySelectorAll('#fAno input:checked')].map(i=>+i.value),an=$('fAnul').checked,
-  lv=[...document.querySelectorAll('#fNivel input:checked')].map(i=>i.value);
+  const q=norm($('fBusca').value.trim()),d=$('fDisc').value,ts=filtroTS(),ys=anoSel(),an=$('fAnul').checked,
+  lv=nivSel();
   const fr=$('fResp').value;
   return B.filter(o=>bancaOk(o)&&(!d||o.d===d)&&(!ts||ts(o))&&(!ys.length||ys.includes(o.a))&&(an||o.g!=='N')&&lv.includes(o.n)&&(!q||o._s.includes(q))&&(!fr||(fr==='nao'?!RESP[o.i]:RESP[o.i]&&RESP[o.i].correta===(fr==='ok'))));
 }
@@ -547,20 +550,20 @@ function guardaLista(){try{localStorage.setItem(LK(),JSON.stringify(cart));}catc
 function lerLista(){try{const v=JSON.parse(localStorage.getItem(LK())||'[]');if(Array.isArray(v))cart=v.filter(id=>B.some(o=>o.i===id));}catch(e){}}
 /* estado do Banco para voltar ao mesmo lugar depois de atualizar a plataforma pelo aviso */
 window.__estado=()=>({bancas:bancaSel(),disc:$('fDisc').value,tops:topSel(),subs:subSel(),busca:$('fBusca').value,resp:$('fResp').value,anul:$('fAnul').checked,
-  anos:[...document.querySelectorAll('#fAno input:checked')].map(i=>i.value),niveis:[...document.querySelectorAll('#fNivel input:checked')].map(i=>i.value),
+  anos:anoSel().map(String),niveis:nivSel(),
   TODAS,LISTA,MURAL,ERROS,VERQ,shown,an:!$('viewI').hidden,aba:['ltF','ltL','ltP'].find(x=>$(x).classList.contains('on'))||'ltF'});
 function voltaBanco(){const V=window.__volta;if(!V||!V.x)return false;const x=V.x;window.__volta=null;
   try{MS.fBanca.sel.clear();(x.bancas||(x.banca?[x.banca]:[])).forEach(v=>MS.fBanca.sel.add(v));$('fDisc').value=x.disc||'';msLimpa();cascade();(x.tops||(x.top?[x.top]:[])).forEach(v=>MS.fTop.sel.add(v));cascade();(x.subs||[]).forEach(v=>MS.fSub.sel.add(v));cascade();
     $('fBusca').value=x.busca||'';$('fResp').value=x.resp||'';$('fAnul').checked=x.anul!==false;
-    document.querySelectorAll('#fAno input').forEach(i=>i.checked=(x.anos||[]).includes(i.value));
-    document.querySelectorAll('#fNivel input').forEach(i=>i.checked=(x.niveis||['F','M','D']).includes(i.value));
+    MS.fAno.sel.clear();(x.anos&&x.anos.length?x.anos.map(String):MS.fAno.itens.map(([v])=>v)).forEach(v=>MS.fAno.sel.add(v));msLista(MS.fAno);
+    MS.fNivel.sel.clear();(x.niveis&&x.niveis.length?x.niveis:['F','M','D']).forEach(v=>MS.fNivel.sel.add(v));msLista(MS.fNivel);
     TODAS=!!x.TODAS;LISTA=!!x.LISTA;MURAL=!!x.MURAL;ERROS=!!x.ERROS;VERQ=x.VERQ||null;
     const k=x.aba||'ltF';['ltF','ltL','ltP'].forEach(z=>$(z).classList.toggle('on',z===k));$('pFil').hidden=k!=='ltF';$('pCart').hidden=k!=='ltL';$('pPost').hidden=k!=='ltP';
     if(x.an)tab(true);else{render();if(x.shown>20){shown=x.shown;render(false);}}
     const y=V.y||0;if(y>0){const t0=Date.now();(function rola(){if(document.documentElement.scrollHeight>=y+innerHeight*.5){scrollTo(0,y);if(Date.now()-t0<3000)setTimeout(rola,500);return;}if(Date.now()-t0<12000)setTimeout(rola,300);})();}
     return true;}catch(e){return false;}}
 function modoLista(on){LISTA=on;window.scrollTo({top:0,behavior:'smooth'});render();}
-function semFiltro(){return !$('fDisc').value&&!$('fBusca').value.trim()&&!$('fResp').value&&!document.querySelector('#fAno input:checked');}
+function semFiltro(){return !$('fDisc').value&&!$('fBusca').value.trim()&&!$('fResp').value&&!anoSel().length;}
 function abaLado(k){['ltF','ltL','ltP'].forEach(x=>$(x).classList.toggle('on',x===k));$('pFil').hidden=k!=='ltF';$('pCart').hidden=k!=='ltL';$('pPost').hidden=k!=='ltP';
   const m=k==='ltP';if(m!==MURAL||VERQ){MURAL=m;VERQ=null;if(m)LISTA=false;window.scrollTo({top:0,behavior:'smooth'});render();}}
 $('btnErros').onclick=()=>{ERROS=true;VERQ=null;MURAL=false;LISTA=false;window.scrollTo({top:0,behavior:'smooth'});render();};
@@ -591,8 +594,8 @@ const lighten=(c,f=.45)=>{const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16
 let lastAnalysis=null;
 function analysis(L){L=L.filter(o=>o.bc!=='I'&&o.a>=2015&&o.p!=='2022-2C'); /* a prova cancelada de 2022.2 não entra na incidência */ /* incidência = só provas oficiais da UFU de 2015 em diante (das provas antigas só entraram as questões que passaram na triagem) */
   const tot=L.length,cnt=k=>{const c={};L.forEach(o=>c[o[k]]=(c[o[k]]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]);};
-  const d=$('fDisc').value,tt=topSel(),t=tt.length===1?tt[0]:'',anos=[...document.querySelectorAll('#fAno input:checked')].map(i=>i.value).sort();
-  const ctx={tot,d,t,anos:anos.length?anos.join(', '):'2015 a 2026',niveis:[...document.querySelectorAll('#fNivel input:checked')].map(i=>LV[i.value]).join(', ')};
+  const d=$('fDisc').value,tt=topSel(),t=tt.length===1?tt[0]:'',anos=anoSel().map(String).sort();
+  const ctx={tot,d,t,anos:anos.length?anos.join(', '):'2015 a 2026',niveis:nivSel().map(k=>LV[k]).join(', ')};
   const charts=[];
   if(!d)charts.push({title:'Questões por disciplina',kind:'bars',rows:cnt('d')});
   else if(!t){charts.push({title:'Tópicos mais cobrados',kind:'donut',rows:cnt('t')});charts.push({title:'Subtópicos mais cobrados',kind:'bars',rows:cnt('s').slice(0,15)});}
@@ -1039,15 +1042,14 @@ function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.jso
   B=d.concat(da||[],dc||[]).map(o=>({...o,bc:'U'})).concat(di||[]).map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d+(o.bc==='I'?' inedita':''))}));
   B.sort((a,b)=>b.a-a.a||a.p.localeCompare(b.p)||a.q-b.q||a.d.localeCompare(b.d));
   opts($('fDisc'),uniq(B.map(o=>o.d)),'Todas');
-  const ys=uniq(B.filter(o=>o.a).map(o=>o.a)).reverse();$('fAno').innerHTML=ys.map(y=>`<label><input type="checkbox" value="${y}"> ${y}</label>`).join('');$('fAno').addEventListener('change',()=>render());
-  $('fNivel').innerHTML=['F','M','D'].map(k=>`<label class="chip"><input type="checkbox" value="${k}" checked> ${LV[k]}</label>`).join('');
+  const ys=uniq(B.filter(o=>o.a).map(o=>o.a)).reverse();msCria('fAno',()=>render());MS.fAno.ord=ys.map(String);msItens(MS.fAno,B.filter(o=>o.a).map(o=>String(o.a)),false);
+  msCria('fNivel',()=>render());MS.fNivel.rot=LV;msItens(MS.fNivel,B.map(o=>o.n).filter(k=>LV[k]),false);
   msCria('fBanca',()=>{cascade();render();});msCria('fTop',()=>{cascade();render();});msCria('fSub',()=>render());
   cascade();
   ['fBusca','fAnul','fResp'].forEach(id=>$(id).addEventListener('input',()=>render()));
-  $('fNivel').addEventListener('change',()=>render());
   $('fDisc').addEventListener('input',()=>{msLimpa();cascade();render();});
   document.addEventListener('mousedown',ev=>{Object.values(MS).forEach(m=>{if(!m.el.contains(ev.target))msFecha(m);});});
-  $('reset').onclick=()=>{TODAS=false;msLimpa();MS.fBanca.sel.clear();['fBusca','fDisc','fResp'].forEach(i=>$(i).value='');document.querySelectorAll('#fAno input').forEach(i=>i.checked=false);$('fAnul').checked=true;document.querySelectorAll('#fNivel input').forEach(i=>i.checked=true);cascade();render();};
+  $('reset').onclick=()=>{TODAS=false;msLimpa();MS.fBanca.sel.clear();['fBusca','fDisc','fResp'].forEach(i=>$(i).value='');msEnche(MS.fAno);msEnche(MS.fNivel);$('fAnul').checked=true;cascade();render();};
   lerLista();
   if(!voltaBanco())render();renderCart();
 }).catch(()=>{$('viewQ').innerHTML='<div class="empty">Não foi possível carregar o banco. Recarregue a página.</div>';});}
@@ -1101,7 +1103,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796427923" defer></script>
-<script src="../js/menu.js?v=1796427923" defer></script>
+<script src="../js/presenca.js?v=1796428083" defer></script>
+<script src="../js/menu.js?v=1796428083" defer></script>
 </body>
 </html>
