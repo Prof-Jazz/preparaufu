@@ -6,6 +6,7 @@
   var PG=(location.pathname.split('/')[1]||'').toLowerCase();
   var IC={
     sala:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/>',
+    apoio:'<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-3a2 2 0 0 1-2-2v-1"/>',
     cad:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M10 8l3 3M13 8l-3 3"/>',
     banco:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',
     aulas:'<rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9l5 2.5-5 2.5z"/>',
@@ -66,9 +67,11 @@
       I('Mentoria','troca','Trocar de área','/?area=escolher','',null,{fora:true});
       I('Estudar','banco','Banco de Questões','/bancodequestoes/','bancodequestoes');
       I('Estudar','aulas','Minhas Aulas','/minhasaulas/','minhasaulas');
+      I('Estudar','apoio','Salinha de Apoio','/apoio/','apoio');
       return {L:L,al:false,ex:false};}
     // Estudar
     I('Estudar','sala','Sala de Estudos','/estudos/#sala','estudos','tabSala');
+    I('Estudar','apoio','Salinha de Apoio','/apoio/','apoio');
     if(al)I('Estudar','cad','Caderno de Erros','/estudos/#caderno','estudos','tabCad');
     if(al)I('Estudar','sim','Simulados','/estudos/#simulados','estudos','tabSim');
     I('Estudar','banco','Banco de Questões','/bancodequestoes/','bancodequestoes');

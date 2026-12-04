@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#16304F">
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/mentoria/*"}},{"not":{"href_matches":"/*\\?*area=*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/mentoria/*"}]},"eagerness":"moderate"}]}</script>
+<style>@view-transition{navigation:auto}header{view-transition-name:cab}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}</style>
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salinha de Apoio · PREPARA UFU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#3A8CCB; --amarelo:#DDDD24; --grafite:#222322; --laranja:#EB6834; --verde:#1BAF7A; --roxo:#7B4FC9; --verm:#D9434F;
+  --bg:#F4F6FB; --card:#FFFFFF; --ink:#141A2E; --muted:#5C6380; --line:#DDE1EC; --soft:#ECEFF6; --head:#16304F;
+  --ok:#1A8A4C; --bad:#D33A2C; --shadow:0 1px 2px rgba(20,26,46,.05),0 6px 20px rgba(20,26,46,.06);
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif; --body:"Public Sans",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{--bg:#0B1020;--card:#151C2E;--ink:#EEF0F7;--muted:#9AA1BD;--line:#262E46;--soft:#1E2740;--shadow:none;color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15.5px/1.5 var(--body)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+header{background:var(--head);padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:4px solid var(--amarelo);position:relative}
+.logos{display:flex;align-items:center;gap:16px;text-decoration:none}
+.logos img.j{height:46px}.logos img.p{height:34px}
+.logos .sep{width:1px;height:40px;background:#55595E}
+.ttl{color:#fff;display:flex;align-items:center;align-self:center}.ttl h1{font:700 22px/1 var(--display);margin:0}.ttl p{margin:0;color:#BFC5CA;font-size:13.5px}
+.tabs{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.tabs a,.tabs button{font:600 14px var(--body);border:1px solid #4A4F55;background:transparent;color:#fff;padding:7px 14px;border-radius:999px;cursor:pointer;text-decoration:none}
+.tabs .on{background:var(--azul);border-color:var(--azul)}
+.tabs .am{border-color:var(--amarelo);color:var(--amarelo)}
+.theme{display:inline-flex!important;gap:2px;padding:3px!important;border:1px solid #3B5878!important;background:#0E2238!important}
+.theme span{width:28px;height:26px;display:grid;place-items:center;border-radius:999px;color:#9FB3CC;font-size:15px}
+:root:not([data-theme="dark"]) .theme .sun,:root[data-theme="dark"] .theme .moon{background:#fff;color:#16304F}
+@media (max-width:760px){
+  header{padding:12px 14px;gap:10px}
+  .logos{gap:10px}.logos img.j{height:32px}.logos img.p{height:24px}.logos .sep{height:28px}
+  .ttl{flex:1 1 100%}.ttl h1{font-size:17px}.ttl p{font-size:12.5px}
+  .tabs{margin-left:0;flex:1 1 100%}
+  .tabs a,.tabs button{padding:6px 11px;font-size:13px}
+  .tabs .theme{position:absolute;top:13px;right:12px}
+  html,body{overflow-x:clip}
+}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 60px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+h2.t{margin:0;font:800 22px var(--display)}
+.pend{font-size:14px;color:var(--muted)}
+input[type=text],input[type=url],input[type=date],input[type=time],input[type=email],input[type=password],input[type=search],select,textarea{font:500 15px var(--body);padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:70px;resize:vertical}
+.btn{font:600 14.5px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 15px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.btn.pri{background:var(--azul);border-color:var(--azul);color:#fff}
+.btn.del{color:var(--verm)}
+/* ===== Salinha de Apoio ===== */
+main.ap{max-width:1320px}
+.vazio{padding:28px;text-align:center;color:var(--muted)}
+.btn:disabled{opacity:.55;cursor:default}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:24px 26px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#2B5C8F 0%,#16304F 55%,#0E2238 100%);border:1px solid #2A4A70}
+.hero::after{content:'';position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(221,221,36,.22),transparent 70%)}
+.hero h2{margin:0 0 6px;font:800 28px/1.1 var(--display)}.hero h2 em{font-style:normal;color:var(--amarelo)}
+.hero p{margin:0;max-width:720px;color:#D3DDEA;font-size:15px}
+.hero .regras{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.hero .regras span{font:600 12.5px var(--body);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.side{position:sticky;top:14px;display:flex;flex-direction:column;gap:16px}
+@media (max-width:1060px){.lay{grid-template-columns:1fr}.side{position:static;order:-1}}
+h3.st{margin:0 0 12px;font:800 18px var(--display);display:flex;align-items:center;gap:8px}
+h3.st small{font:600 13px var(--body);color:var(--muted)}
+/* grupos: grade de colunas, todos do mesmo tamanho */
+.grupos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.grupos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.grupos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gr{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+.gr i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#fff;font:800 13px var(--display);font-style:normal}
+.gr b{display:block;font:700 14px/1.2 var(--body)}.gr small{display:block;color:var(--muted);font-size:12px}
+.gr.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset;background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+/* nova dúvida */
+.novo textarea{min-height:84px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.acoes .dir{margin-left:auto;display:flex;gap:8px;align-items:center}
+.foto-bt{cursor:pointer}.foto-bt input{display:none}
+.prev{display:flex;align-items:center;gap:10px;margin-top:10px}.prev img{max-height:90px;max-width:160px;border-radius:10px;border:1px solid var(--line)}
+.aviso{font-size:13px;color:var(--muted)}.err{color:var(--bad);font-size:13.5px}
+select.gsel{width:auto;min-width:170px}
+/* conversas */
+.feed{display:flex;flex-direction:column;gap:14px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);border-left:5px solid var(--c)}
+.post.res{border-left-color:var(--verde)}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ph .who{display:flex;flex-direction:column;line-height:1.2}.ph .who b{font-size:14.5px}.ph .who small{color:var(--muted);font-size:12.5px}
+.badge{font:700 11px var(--body);padding:3px 8px;border-radius:999px;letter-spacing:.02em}
+.badge.prof{background:rgba(221,221,36,.18);color:#C9C91E}.badge.equipe{background:rgba(58,140,203,.18);color:#6FB2E6}
+.badge.gtag{background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--ink)}
+.badge.ok{background:rgba(27,175,122,.18);color:var(--verde)}
+:root:not([data-theme="dark"]) .badge.prof{color:#8A8A00}
+.ph .dir{margin-left:auto;display:flex;gap:6px;align-items:center}
+.txt{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.foto{margin-top:10px}.foto img{max-width:100%;max-height:420px;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;display:block}
+.foto-foi{margin-top:10px;font-size:12.5px;color:var(--muted);font-style:italic}
+.resps{margin-top:12px;padding-left:14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.rp .ph .who b{font-size:13.5px}.rp .txt{margin-top:6px;font-size:14.5px}
+.mini{font:600 12.5px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--muted);padding:5px 10px;border-radius:8px;cursor:pointer}
+.mini:hover{color:var(--ink)}.mini.del:hover{color:var(--verm)}
+.responder{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.responder textarea{min-height:48px}
+.mais{align-self:center}
+.pill{position:sticky;top:10px;z-index:5;align-self:center;background:var(--azul);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:700 13.5px var(--body);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+/* online */
+.onl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.on1{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.on1 .avw{position:relative}
+.on1 .avw::after{content:'';position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#2FD07F;border:2px solid var(--card)}
+.on1 b{font:600 12.5px/1.2 var(--body);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.on1 small{font-size:11px;color:var(--muted);margin-top:-4px}
+@media (max-width:1060px){.onl{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:620px){.onl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.zoom{position:fixed;inset:0;z-index:9999;background:rgba(5,8,16,.88);display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:10px}
+.exaviso{background:rgba(221,221,36,.12);border:1px solid rgba(221,221,36,.4);border-radius:12px;padding:10px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logos" href="/" title="Início da plataforma PREPARA UFU"><img class="j" src="../bancodequestoes/logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="../bancodequestoes/logo/prepara_transp.png" alt="Prepara UFU"></a>
+  <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Salinha de Apoio</h1>
+  <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="on" href="./">Salinha de Apoio</a><a href="../estudos/">Sala de Estudos</a><a href="../bancodequestoes/">Banco de Questões</a><button id="sair">Sair</button></nav>
+</header>
+<main id="app" class="ap"><p class="pend">Carregando…</p></main>
+<script>(function(){var V='1796346810';var K='bqufu-recarga-';
+/* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
+   no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
+/* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
+function recarrega(t,volta){try{sessionStorage.setItem(K+t,'1')}catch(e){}
+  if(volta){try{sessionStorage.setItem('bqufu-volta',JSON.stringify({p:location.pathname,y:Math.round(scrollY),x:window.__estado?window.__estado():null,t:Date.now()}));}catch(e){}}
+  var u=new URL(location.href);u.searchParams.set('v',t);location.replace(u.toString());}
+function aviso(t){if(document.getElementById('novaVer'))return;try{if(sessionStorage.getItem('bqufu-aviso-fechado-'+t))return;}catch(e){}
+  var d=document.createElement('div');d.id='novaVer';d.setAttribute('role','status');
+  d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:10px;background:#16304F;color:#fff;border:1px solid rgba(242,200,17,.55);border-left:5px solid #F2C811;border-radius:12px;padding:10px 10px 10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:calc(100vw - 32px)';
+  d.innerHTML='<button type="button" data-a style="background:none;border:0;color:#fff;font:inherit;cursor:pointer;text-align:left;padding:0">Saiu uma atualização da plataforma. <u style="color:#F2C811">Clique aqui para atualizar</u></button><button type="button" data-x aria-label="Fechar" title="Fechar" style="background:rgba(255,255,255,.14);border:0;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font:700 16px/1 system-ui,sans-serif;flex:none">×</button>';
+  d.querySelector('[data-a]').onclick=function(){recarrega(t,true);};
+  d.querySelector('[data-x]').onclick=function(){try{sessionStorage.setItem('bqufu-aviso-fechado-'+t,'1')}catch(e){}d.remove();};
+  (document.body||document.documentElement).appendChild(d);}
+function confere(abrindo){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
+  if(abrindo){try{if(sessionStorage.getItem(K+t))return;}catch(e){}recarrega(t);return;}
+  aviso(t);}).catch(function(){});}
+try{var VO=JSON.parse(sessionStorage.getItem('bqufu-volta')||'null');sessionStorage.removeItem('bqufu-volta');
+  if(VO&&VO.p===location.pathname&&Date.now()-VO.t<300000){window.__volta=VO;
+    if(!VO.x&&VO.y>0){var t0=Date.now();(function rola(){if(document.documentElement.scrollHeight>=VO.y+innerHeight*.5){scrollTo(0,VO.y);if(Date.now()-t0<2500)setTimeout(rola,500);return;}if(Date.now()-t0<15000)setTimeout(rola,300);})();}}}catch(e){}
+confere(true);
+addEventListener('pageshow',function(e){if(e.persisted)confere(false);});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')confere(false);});
+window.addEventListener('focus',function(){confere(false);});
+setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+(function(){let m=null;try{m=localStorage.getItem('bqufu-tema-v2');}catch(e){}
+  const set=t=>{document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('bqufu-tema-v2',t);}catch(e){}};
+  set(m||'dark');$('theme').onclick=()=>set(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');})();
+const SB=supabase.createClient('https://ygdlbhoqyqjsqoyyfizk.supabase.co','sb_publishable_jB2I59Ruw4MaMT63KLWtSA_O-DMf63b');
+$('sair').onclick=async()=>{await SB.auth.signOut();location.href='/';};
+const ADMIN='jesrrael.santos@gmail.com';
+/* grupos da Salinha (a chave é a mesma do banco: apoio_posts.sala) */
+const GRUPOS=[['geral','Geral','#7B4FC9','G'],['mat','Matemática','#3A8CCB','M'],['fis','Física','#EB6834','F'],['qui','Química','#1BAF7A','Q'],
+  ['bio','Biologia','#2F9E44','B'],['his','História','#B5651D','H'],['geo','Geografia','#0C8599','Ge'],['fil','Filosofia','#845EF7','Fi'],
+  ['soc','Sociologia','#D6336C','S'],['lp','Português','#E8590C','P'],['lit','Literatura','#C2255C','L'],['red','Redação','#5C7CFA','R'],['le','Inglês e Espanhol','#495057','IE']];
+const GR=Object.fromEntries(GRUPOS.map(g=>[g[0],g]));
+let UID='',EX=false,STAFF=false,SALA=null,LIM=30,FEED=[],ONLINE=[],CONT={},URLS={},ASSIN='';
+const DRAFT={},FOTO={};   /* rascunhos das respostas e fotos escolhidas, por conversa (não somem quando a lista atualiza) */
+let novaFoto=null;
+const quando=t=>{const d=new Date(t),s=(Date.now()-d)/1000;if(s<60)return 'agora';if(s<3600)return `há ${Math.floor(s/60)} min`;if(s<86400)return `há ${Math.floor(s/3600)} h`;
+  if(s<7*86400)return `há ${Math.floor(s/86400)} dia${s>=172800?'s':''}`;return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});};
+const av=(a,n,px)=>window.Gami&&Gami.avHtml?Gami.avHtml(a,n,px):`<span style="width:${px}px;height:${px}px;border-radius:50%;background:#3B4A66;display:inline-grid;place-items:center;color:#fff;font:700 ${Math.round(px*.38)}px var(--body)">${esc((n||'?').slice(0,1))}</span>`;
+const papelTag=p=>p==='prof'?'<span class="badge prof">Professor</span>':p==='equipe'?'<span class="badge equipe">Equipe</span>':'';
+
+async function entrar(){
+  const {data:{session}}=await SB.auth.getSession();
+  if(!session){location.replace('/?volta='+encodeURIComponent(location.pathname));return;}
+  UID=session.user.id;const email=(session.user.email||'').toLowerCase();
+  const {data:ar}=await SB.rpc('minhas_areas');
+  if(email!==ADMIN&&!(ar&&(ar.turma||ar.mentoria||ar.papel==='assessor'))){$('app').innerHTML='<div class="card vazio">Seu acesso não está liberado. Fale com o Prof. Jazz.</div>';return;}
+  STAFF=email===ADMIN||(ar&&ar.papel==='assessor');
+  try{EX=STAFF&&!!sessionStorage.getItem('bqufu-exemplo');}catch(e){}
+  try{const h=decodeURIComponent(location.hash.slice(1));if(GR[h])SALA=h;}catch(e){}
+  limpaFotos();
+  desenhaBase();await Promise.all([carregaFeed(),carregaOnline(),carregaGrupos()]);
+  /* os avatares vêm do gamificacao.js (carrega depois): quando ele chegar, redesenha com as figuras */
+  if(!window.Gami){let n=0;const t=setInterval(()=>{n++;if(window.Gami&&Gami.avHtml){clearInterval(t);desenhaFeed();carregaOnline();}else if(n>40)clearInterval(t);},250);}
+  setInterval(()=>{if(!document.hidden)atualiza();},15000);
+  setInterval(()=>{if(!document.hidden)carregaOnline();},30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualiza();});
+}
+/* fotos com mais de 24 h: o banco tira a referência e devolve os arquivos; o site apaga do armazenamento */
+async function limpaFotos(){try{const {data}=await SB.rpc('apoio_expiradas');if(data&&data.length)await SB.storage.from('apoio').remove(data);}catch(e){}}
+
+function desenhaBase(){
+  $('app').innerHTML=`<section class="hero"><h2>Salinha de <em>Apoio</em></h2>
+    <p>O cantinho da turma para tirar dúvidas juntos. Poste a sua dúvida (pode mandar foto da questão ou do caderno) e ajude os colegas respondendo. Explicar para alguém também é um jeito ótimo de aprender.</p>
+    <div class="regras"><span>Visível para todos os alunos</span><span>Fotos ficam 24 horas e depois somem</span><span>Respeito sempre: o Prof. Jazz acompanha</span></div></section>
+   <div class="lay"><div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+     <div class="card"><h3 class="st">Grupos <small>escolha uma matéria ou veja tudo</small></h3><div class="grupos" id="grupos"></div></div>
+     ${EX?'<div class="exaviso">Você está no "Ver como aluno": aqui você vê a Salinha como os alunos veem. Para postar ou responder como professor, saia do Ver como aluno.</div>':`<div class="card novo" id="novo"></div>`}
+     <div class="feed" id="feed"><p class="pend">Carregando conversas…</p></div>
+   </div><aside class="side"><div class="card"><h3 class="st">Online agora <small id="nOn"></small></h3><div class="onl" id="onl"><p class="pend">…</p></div>
+     <p class="aviso" style="margin:12px 0 0">Aparece aqui quem está com a plataforma aberta nos últimos minutos.</p></div></aside></div>`;
+  desenhaGrupos();if(!EX)desenhaNovo();}
+
+function desenhaGrupos(){const tot=Object.values(CONT).reduce((a,b)=>a+b,0);
+  const g=[['',`Todos os grupos`,'#16304F','★',tot]].concat(GRUPOS.map(x=>[x[0],x[1],x[2],x[3],CONT[x[0]]||0]));
+  $('grupos').innerHTML=g.map(([k,n,c,l,q])=>`<button type="button" class="gr${(SALA||'')===k?' on':''}" data-g="${k}" style="--c:${c}"><i>${esc(l)}</i><span><b>${esc(n)}</b><small>${q} conversa${q===1?'':'s'}</small></span></button>`).join('');
+  $('grupos').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{SALA=b.dataset.g||null;LIM=30;try{history.replaceState(null,'',SALA?'#'+SALA:location.pathname);}catch(e){}
+    desenhaGrupos();if(!EX)desenhaNovo();$('feed').innerHTML='<p class="pend">Carregando conversas…</p>';carregaFeed();});}
+
+function desenhaNovo(){const g=SALA||'geral';const box=$('novo');const txt=box.querySelector('textarea')?box.querySelector('textarea').value:'';
+  box.innerHTML=`<h3 class="st">Nova dúvida</h3>
+   <textarea id="nTxt" maxlength="2000" placeholder="Escreva a sua dúvida com calma: qual a questão, o que você já tentou e onde travou.">${esc(txt)}</textarea>
+   <div id="nPrev"></div>
+   <div class="acoes"><label class="btn foto-bt"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg> Anexar foto<input type="file" id="nFile" accept="image/*"></label>
+     <span class="aviso">Grupo:</span><select class="gsel" id="nGr">${GRUPOS.map(x=>`<option value="${x[0]}"${x[0]===g?' selected':''}>${esc(x[1])}</option>`).join('')}</select>
+     <span class="dir"><span class="err" id="nErr"></span><button class="btn pri" id="nPub" type="button">Publicar dúvida</button></span></div>`;
+  const prev=()=>{$('nPrev').innerHTML=novaFoto?`<div class="prev"><img src="${novaFoto.url}" alt="Foto escolhida"><button type="button" class="mini del" id="nTira">Tirar foto</button></div>`:'';
+    if(novaFoto)$('nTira').onclick=()=>{novaFoto=null;prev();};};prev();
+  $('nFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('nErr').textContent='';try{novaFoto=await preparaFoto(f);prev();}catch(er){$('nErr').textContent=er.message;}};
+  $('nPub').onclick=async()=>{const t=$('nTxt').value.trim();if(!t&&!novaFoto){$('nErr').textContent='Escreva a dúvida ou anexe uma foto.';return;}
+    const bt=$('nPub');bt.disabled=true;bt.textContent='Publicando…';$('nErr').textContent='';
+    try{const img=novaFoto?await sobe(novaFoto):null;const {error}=await SB.rpc('apoio_postar',{p_sala:$('nGr').value,p_pai:null,p_texto:t,p_img:img});if(error)throw error;
+      novaFoto=null;$('nTxt').value='';const gs=$('nGr').value;if(SALA&&SALA!==gs){SALA=gs;desenhaGrupos();}desenhaNovo();await Promise.all([carregaFeed(),carregaGrupos()]);}
+    catch(er){$('nErr').textContent='Não foi possível publicar: '+(er.message||er);}finally{bt.disabled=false;bt.textContent='Publicar dúvida';}};}
+
+/* foto: reduz para no máximo 1600 px e JPEG (mais leve para todos) */
+async function preparaFoto(f){if(!/^image\//.test(f.type))throw new Error('Escolha uma imagem (foto ou print).');
+  let bmp;try{bmp=await createImageBitmap(f);}catch(e){throw new Error('Não foi possível abrir essa imagem.');}
+  const k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.82));if(!blob)throw new Error('Não foi possível preparar a foto.');
+  if(blob.size>3*1024*1024)throw new Error('A foto ficou grande demais. Tente outra.');return {blob,url:URL.createObjectURL(blob)};}
+async function sobe(f){const path=`${UID}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+  const {error}=await SB.storage.from('apoio').upload(path,f.blob,{contentType:'image/jpeg'});if(error)throw error;return path;}
+
+async function carregaGrupos(){try{const {data}=await SB.rpc('apoio_grupos');CONT={};(data||[]).forEach(r=>CONT[r.sala]=+r.conversas);desenhaGrupos();}catch(e){}}
+async function carregaOnline(){try{const {data}=await SB.rpc('apoio_online');ONLINE=data||[];}catch(e){ONLINE=[];}
+  const o=$('onl');if(!o)return;$('nOn').textContent=ONLINE.length?`${ONLINE.length} pessoa${ONLINE.length>1?'s':''}`:'';
+  o.innerHTML=ONLINE.length?ONLINE.map(p=>`<div class="on1${p.eu?' eu':''}" title="${esc(p.nome)}"><span class="avw">${av(p.av,p.nome,50)}</span><b>${esc(p.nome)}</b>${p.eu?'<small>você</small>':p.papel!=='aluno'?`<small>${p.papel==='prof'?'Professor':'Equipe'}</small>`:p.estudando?'<small>estudando</small>':''}</div>`).join(''):'<p class="pend" style="grid-column:1/-1;margin:0">Ninguém online agora.</p>';}
+
+async function carregaFeed(){const {data,error}=await SB.rpc('apoio_feed',{p_sala:SALA,p_limite:LIM});
+  if(error){$('feed').innerHTML=`<div class="card vazio">Não foi possível carregar a Salinha: ${esc(error.message)}</div>`;return;}
+  FEED=data||[];ASSIN=JSON.stringify(FEED);await assina();desenhaFeed();}
+/* fotos estão num armazenamento privado: o site pede links temporários (1 h) */
+async function assina(){const P=[];FEED.forEach(t=>{if(t.img&&!URLS[t.img])P.push(t.img);t.resp.forEach(r=>{if(r.img&&!URLS[r.img])P.push(r.img);});});
+  if(!P.length)return;try{const {data}=await SB.storage.from('apoio').createSignedUrls(P,3600);(data||[]).forEach(x=>{if(x.signedUrl)URLS[x.path]=x.signedUrl;});}catch(e){}}
+/* atualização automática: se a pessoa está escrevendo, não redesenha, só avisa */
+async function atualiza(){const {data,error}=await SB.rpc('apoio_feed',{p_sala:SALA,p_limite:LIM});if(error||!data)return;
+  const s=JSON.stringify(data);if(s===ASSIN)return;
+  const escrevendo=document.activeElement&&/TEXTAREA|INPUT/.test(document.activeElement.tagName)&&$('feed').contains(document.activeElement);
+  if(escrevendo){if(!$('pill')){const b=document.createElement('button');b.id='pill';b.className='pill';b.textContent='Novas mensagens: clique para ver';b.onclick=()=>{b.remove();FEED=JSON.parse(s);ASSIN=s;assina().then(desenhaFeed);};$('feed').prepend(b);}return;}
+  FEED=data;ASSIN=s;await assina();desenhaFeed();carregaGrupos();}
+
+function corpo(m){const img=m.img&&URLS[m.img]?`<div class="foto"><img src="${URLS[m.img]}" alt="Foto enviada" loading="lazy" data-zoom></div>`:m.img_foi?'<div class="foto-foi">A foto desta mensagem já saiu da Salinha (as fotos ficam 24 horas).</div>':'';
+  return `${m.texto?`<p class="txt">${esc(m.texto)}</p>`:''}${img}`;}
+function desenhaFeed(){const F=$('feed');if(!F)return;
+  if(!FEED.length){F.innerHTML=`<div class="card vazio">${SALA?`Ainda não tem conversa no grupo ${esc(GR[SALA][1])}.`:'Ainda não tem conversa na Salinha.'}${EX?'':' Que tal abrir a primeira? Escreva a sua dúvida acima.'}</div>`;return;}
+  F.innerHTML=FEED.map(t=>{const g=GR[t.sala]||GR.geral;
+    return `<article class="post${t.resolvido?' res':''}" style="--c:${g[2]}" data-t="${t.id}">
+      <div class="ph">${av(t.av,t.nome,40)}<span class="who"><b>${esc(t.nome)}</b><small>${quando(t.criado)}</small></span>${papelTag(t.papel)}
+        <span class="badge gtag" style="--c:${g[2]}">${esc(g[1])}</span>${t.resolvido?'<span class="badge ok">✓ Resolvida</span>':''}
+        <span class="dir">${!EX&&(t.eu||STAFF)?`<button type="button" class="mini" data-res="${t.id}" data-v="${t.resolvido?0:1}">${t.resolvido?'Reabrir':'Marcar como resolvida'}</button>`:''}${!EX&&(t.eu||STAFF)?`<button type="button" class="mini del" data-del="${t.id}">Apagar</button>`:''}</span></div>
+      ${corpo(t)}
+      ${t.resp.length?`<div class="resps">${t.resp.map(r=>`<div class="rp"><div class="ph">${av(r.av,r.nome,32)}<span class="who"><b>${esc(r.nome)}</b><small>${quando(r.criado)}</small></span>${papelTag(r.papel)}<span class="dir">${!EX&&(r.eu||STAFF)?`<button type="button" class="mini del" data-del="${r.id}">Apagar</button>`:''}</span></div>${corpo(r)}</div>`).join('')}</div>`:''}
+      ${EX?'':`<div class="responder"><textarea maxlength="2000" data-rt="${t.id}" placeholder="Responder ${t.eu?'(ou complementar a sua dúvida)':'e ajudar '+esc(t.nome.split(' ')[0])}…">${esc(DRAFT[t.id]||'')}</textarea>
+        <div data-rprev="${t.id}"></div>
+        <div class="acoes"><label class="btn foto-bt"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg> Foto<input type="file" accept="image/*" data-rf="${t.id}"></label><span class="dir"><span class="err" data-rerr="${t.id}"></span><button type="button" class="btn pri" data-rb="${t.id}">Responder</button></span></div></div>`}
+    </article>`;}).join('')+(FEED.length>=LIM?'<button type="button" class="btn mais" id="mais">Ver conversas mais antigas</button>':'');
+  F.querySelectorAll('[data-zoom]').forEach(i=>i.onclick=()=>{const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${i.src}" alt="Foto ampliada">`;z.onclick=()=>z.remove();document.body.appendChild(z);});
+  const m=$('mais');if(m)m.onclick=()=>{LIM=Math.min(100,LIM+30);carregaFeed();};
+  F.querySelectorAll('[data-rt]').forEach(t=>t.oninput=()=>{DRAFT[t.dataset.rt]=t.value;});
+  const rprev=id=>{const b=F.querySelector(`[data-rprev="${id}"]`);if(!b)return;const f=FOTO[id];b.innerHTML=f?`<div class="prev"><img src="${f.url}" alt="Foto escolhida"><button type="button" class="mini del" data-rtira="${id}">Tirar foto</button></div>`:'';
+    if(f)b.querySelector('[data-rtira]').onclick=()=>{delete FOTO[id];rprev(id);};};
+  FEED.forEach(t=>rprev(t.id));
+  F.querySelectorAll('[data-rf]').forEach(i=>i.onchange=async e=>{const id=i.dataset.rf,f=e.target.files[0];e.target.value='';if(!f)return;const er=F.querySelector(`[data-rerr="${id}"]`);er.textContent='';
+    try{FOTO[id]=await preparaFoto(f);rprev(id);}catch(x){er.textContent=x.message;}});
+  F.querySelectorAll('[data-rb]').forEach(b=>b.onclick=async()=>{const id=b.dataset.rb,ta=F.querySelector(`[data-rt="${id}"]`),er=F.querySelector(`[data-rerr="${id}"]`),t=ta.value.trim();
+    if(!t&&!FOTO[id]){er.textContent='Escreva a resposta ou anexe uma foto.';return;}b.disabled=true;b.textContent='Enviando…';er.textContent='';
+    try{const img=FOTO[id]?await sobe(FOTO[id]):null;const {error}=await SB.rpc('apoio_postar',{p_sala:null,p_pai:+id,p_texto:t,p_img:img});if(error)throw error;
+      delete DRAFT[id];delete FOTO[id];const p=$('pill');if(p)p.remove();await carregaFeed();}
+    catch(x){er.textContent='Não foi possível enviar: '+(x.message||x);b.disabled=false;b.textContent='Responder';}});
+  F.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Apagar esta mensagem? Se for a dúvida, as respostas também saem.'))return;b.disabled=true;
+    const {data,error}=await SB.rpc('apoio_apagar',{p_id:+b.dataset.del});if(error){alert('Não foi possível apagar: '+error.message);b.disabled=false;return;}
+    if(data&&data.length){try{await SB.storage.from('apoio').remove(data);}catch(e){}}await Promise.all([carregaFeed(),carregaGrupos()]);});
+  F.querySelectorAll('[data-res]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await SB.rpc('apoio_resolver',{p_id:+b.dataset.res,p_v:b.dataset.v==='1'});if(error)alert(error.message);await carregaFeed();});
+}
+entrar();
+</script>
+<script src="../js/presenca.js?v=1796346810" defer></script>
+<script src="../js/gamificacao.js?v=1796346810" defer></script>
+<script src="../js/menu.js?v=1796346810" defer></script>
+</body>
+</html>
