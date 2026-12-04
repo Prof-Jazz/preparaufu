@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360"><g fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" font-family="Georgia,serif" style="font-style:italic">
+<g transform="translate(30,34)"><ellipse cx="22" cy="22" rx="22" ry="8"/><ellipse cx="22" cy="22" rx="22" ry="8" transform="rotate(60 22 22)"/><ellipse cx="22" cy="22" rx="22" ry="8" transform="rotate(120 22 22)"/><circle cx="22" cy="22" r="2.5"/></g>
+<g transform="translate(130,22)"><path d="M10 0h14M13 0v14L2 36a4 4 0 0 0 3.5 6h23a4 4 0 0 0 3.5-6L21 14V0"/><path d="M7 28h20"/></g>
+<text fill="#FFFFFF" fill-opacity="0.07" stroke="none" x="210" y="52" font-size="30">π</text>
+<g transform="translate(270,24)"><path d="M0 18l8 0 6 18 12-36h22"/><text fill="#FFFFFF" fill-opacity="0.07" stroke="none" x="30" y="30" font-size="16">x</text></g>
+<g transform="translate(36,128)"><path d="M0 40V0M0 40h50"/><path d="M2 36C14 34 22 10 48 4"/></g>
+<g transform="translate(120,118)"><polygon points="20,0 40,11.5 40,34.5 20,46 0,34.5 0,11.5"/><circle cx="20" cy="23" r="10"/></g>
+<text fill="#FFFFFF" fill-opacity="0.07" stroke="none" x="196" y="150" font-size="20">E=mc²</text>
+<g transform="translate(300,110)"><path d="M0 0c16 10 16 20 0 30s-16 20 0 30"/><path d="M24 0c-16 10-16 20 0 30s16 20 0 30"/><path d="M4 8h16M2 22h20M4 38h16M2 52h20"/></g>
+<text fill="#FFFFFF" fill-opacity="0.07" stroke="none" x="28" y="238" font-size="28">Σ</text>
+<g transform="translate(92,206)"><path d="M0 40L22 0l22 40z"/><path d="M8 40a14 14 0 0 1 4-8"/></g>
+<g transform="translate(170,200)"><path d="M10 0h18M14 0v12a20 20 0 1 1-10 0V0"/><path d="M6 30h26"/></g>
+<g transform="translate(250,206)"><circle cx="18" cy="18" r="18"/><path d="M18 0v36M0 18h36"/></g>
+<text fill="#FFFFFF" fill-opacity="0.07" stroke="none" x="316" y="236" font-size="22">√x</text>
+<g transform="translate(40,292)"><path d="M0 0v6M0 6L18 40"/><circle cx="21" cy="45" r="5"/><path d="M-14 0h28"/></g>
+<text fill="#FFFFFF" fill-opacity="0.07" stroke="none" x="104" y="330" font-size="20">∫ dx</text>
+<g transform="translate(184,290)"><path d="M0 20q10-20 20 0t20 0 20 0"/></g>
+<text fill="#FFFFFF" fill-opacity="0.07" stroke="none" x="264" y="322" font-size="20">H₂O</text>
+<g transform="translate(330,296)"><circle cx="8" cy="8" r="7"/><path d="M8 15v22M0 30l8 7 8-7"/></g>
+</g></svg>

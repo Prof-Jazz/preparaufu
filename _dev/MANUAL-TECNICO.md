@@ -233,3 +233,4 @@ git add -A && git -c user.name=Prof-Jazz commit -m "..." && git push origin HEAD
 - 03/12: **Salinha de Apoio** (`/apoio/`, seção 5f): chat único de dúvidas (sem grupos, a pedido do Prof. Jazz), fotos de 24 h e Online agora com avatares; liberada também para o Curso de Matemática.
 - 03/12: Salinha de Apoio — quem enviou clica na própria mensagem para Editar (marca "editada") ou Apagar.
 - 03/12: Salinha de Apoio recomeça todo dia às 6h; dias anteriores num arquivo por data (só leitura) por 7 dias, depois apagados.
+- 03/12: Salinha de Apoio — fundo do chat azul com desenhos de ciências bem suaves (estilo fundo do WhatsApp): `/img/apoio-fundo-escuro.svg` (modo noturno, sobre #173A63) e `/img/apoio-fundo-claro.svg` (modo diurno, sobre #DCE9F6), ladrilho de 360 px.
