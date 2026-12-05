@@ -8,7 +8,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#16304F">
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/mentoria/*"}},{"not":{"href_matches":"/*\\?*area=*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/mentoria/*"}]},"eagerness":"moderate"}]}</script>
-<style>@view-transition{navigation:auto}header{view-transition-name:cab}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}.ev.atd{background:#C2255C;color:#fff;border:2px solid var(--amarelo)}.prox.atdc{background:linear-gradient(120deg,#5A1235,#16304F)}.prox.atdc .dt{background:#C2255C;color:#fff}
+<style>@view-transition{navigation:auto}header{view-transition-name:cab}#mnSide{view-transition-name:mnside}::view-transition-group(cab),::view-transition-group(mnside){animation:none}::view-transition-old(root){animation:.22s ease both vtSai}::view-transition-new(root){animation:.28s ease both vtEntra}@keyframes vtSai{to{opacity:0}}@keyframes vtEntra{from{opacity:0;transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}.ev.atd{background:#C2255C;color:#fff;border:2px solid var(--amarelo)}.prox.atdc{background:linear-gradient(120deg,#5A1235,#16304F)}.prox.atdc .dt{background:#C2255C;color:#fff}
 .ev.meu{background:transparent;border:1.5px solid #1BAF7A;color:#3ED39A;cursor:pointer}
 :root:not([data-theme="dark"]) .ev.meu{color:#0E7A55}
 .dlg .box.largo{max-width:760px}
@@ -199,6 +199,18 @@ textarea{min-height:70px;resize:vertical}
 </style>
 </head>
 <body>
+<script>/* pré-menu: desenha na hora o menu lateral guardado da última visita (js/menu.js atualiza depois), para a página não "pular" ao abrir */
+(function(){try{var c=JSON.parse(localStorage.getItem('bqufu-mnpre')||'null');if(!c||!c.css)return;
+var pg=(location.pathname.split('/')[1]||'').toLowerCase();if(!pg||pg==='atendimentos'&&0)return;
+var k=Object.keys(localStorage).filter(function(x){return /^sb-.+-auth-token$/.test(x);})[0];if(!k)return;
+var tk=JSON.parse(localStorage.getItem(k)||'null');if(!tk||!tk.user||String(tk.user.email||'').toLowerCase()!==c.email)return;
+var topo=pg==='bancodequestoes',html=topo?(c.topos||{})[pg]:((c.lados||{})[pg]||c.lado);if(!html)return;
+var st=document.createElement('style');st.id='mnCss';st.textContent=c.css;document.head.appendChild(st);
+var b=document.body;b.classList.add('mn');if(localStorage.getItem('bqufu-menu-mini-'+pg)==='1')b.classList.add('mn-mini');
+if(topo){b.classList.add('mn-topo');new MutationObserver(function(m,o){var h=document.querySelector('body>header');if(h&&!document.getElementById('mnTop')){h.insertAdjacentHTML('beforeend',html);o.disconnect();}}).observe(document.documentElement,{childList:true,subtree:true});}
+else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSide');
+  s.querySelectorAll('a.it').forEach(function(a){var u=a.getAttribute('href')||'';a.classList.toggle('on',u.split('#')[0]===location.pathname&&(u.indexOf('#')<0?!location.hash:u.slice(u.indexOf('#'))===location.hash));});}
+}catch(e){}})();</script>
 <div id="gate" hidden><div class="box"><div class="top"><img src="../bancodequestoes/logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><img src="../bancodequestoes/logo/prepara_transp.png" alt="Prepara UFU"></div>
 <form id="gForm"><h2>Aulas e materiais</h2><p id="gTxt">Entre com o mesmo e-mail e senha do Banco de Questões.</p>
 <input id="gEmail" type="email" placeholder="seu e-mail" autocomplete="email" required>
@@ -216,7 +228,7 @@ textarea{min-height:70px;resize:vertical}
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1796433604';var K='bqufu-recarga-';
+<script>(function(){var V='1796434902';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -242,7 +254,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796433604"></script>
+<script src="../js/visor.js?v=1796434902"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -594,7 +606,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   try{const d=a.dataset.d,ini=new Date(d+'T'+(a.dataset.i||'00:00').slice(0,5)+':00'),fim=new Date(d+'T'+(a.dataset.f||'23:59').slice(0,5)+':00'),ag=new Date();
     if(ag>=new Date(ini.getTime()-30*60000)&&ag<=new Date(fim.getTime()+15*60000))SB.auth.getSession().then(r=>{const em=r&&r.data&&r.data.session&&(r.data.session.user.email||'').toLowerCase();if(em&&!sessionStorage.getItem('bqufu-exemplo'))SB.from('gam_eventos').insert({email:em,tipo:'ao_vivo',ref:String(a.dataset.aov)}).then(()=>{});});}catch(err){}});
 </script>
-<script src="../js/presenca.js?v=1796433604" defer></script>
-<script src="../js/menu.js?v=1796433604" defer></script>
+<script src="../js/presenca.js?v=1796434902" defer></script>
+<script src="../js/menu.js?v=1796434902" defer></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#16304F">
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/mentoria/*"}},{"not":{"href_matches":"/*\\?*area=*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/mentoria/*"}]},"eagerness":"moderate"}]}</script>
-<style>@view-transition{navigation:auto}header{view-transition-name:cab}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}</style>
+<style>@view-transition{navigation:auto}header{view-transition-name:cab}#mnSide{view-transition-name:mnside}::view-transition-group(cab),::view-transition-group(mnside){animation:none}::view-transition-old(root){animation:.22s ease both vtSai}::view-transition-new(root){animation:.28s ease both vtEntra}@keyframes vtSai{to{opacity:0}}@keyframes vtEntra{from{opacity:0;transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plataforma PREPARA UFU · Professor Jazz</title>
 <meta name="description" content="Plataforma PREPARA UFU do Professor Jazz: Banco de Questões UFU e Assessoria PREPARA UFU.">
@@ -199,7 +199,7 @@ body[data-tela]{animation:fadein .35s ease}@keyframes fadein{from{opacity:0}to{o
   <div class="foto"><picture><source srcset="img/jazz.webp" type="image/webp"><img src="img/jazz.png" alt="Professor Jazz" width="644" height="900"></picture></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="js/gamificacao.js?v=1796433604"></script>
+<script src="js/gamificacao.js?v=1796434902"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -294,7 +294,7 @@ $('sairTopo').onclick=async()=>{try{Object.keys(sessionStorage).filter(x=>x.star
 inicio();
 })();
 </script>
-<script>(function(){var V='1796433604';var K='bqufu-recarga-';
+<script>(function(){var V='1796434902';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -319,6 +319,6 @@ addEventListener('pageshow',function(e){if(e.persisted)confere(false);});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')confere(false);});
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
-<script src="js/presenca.js?v=1796433604" defer></script>
+<script src="js/presenca.js?v=1796434902" defer></script>
 </body>
 </html>

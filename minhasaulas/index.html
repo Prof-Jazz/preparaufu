@@ -8,7 +8,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#16304F">
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/mentoria/*"}},{"not":{"href_matches":"/*\\?*area=*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/mentoria/*"}]},"eagerness":"moderate"}]}</script>
-<style>@view-transition{navigation:auto}header{view-transition-name:cab}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}.vpdfs h3{margin:18px 0 10px}.vpdf{margin-bottom:12px}.vpdf-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.vpdf-h b{flex:1;min-width:0}.vpdf-i{flex:none;width:34px;height:38px;border-radius:6px;background:#E5484D;color:#fff;display:grid;place-items:center;font:800 10px var(--body)}.vbts{display:flex;gap:6px}.vpdf .visor .vtopo b{visibility:hidden}.prow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.prow .x{flex:none}.prow span{flex:1;font-size:14px}.prow small{color:var(--muted)}
+<style>@view-transition{navigation:auto}header{view-transition-name:cab}#mnSide{view-transition-name:mnside}::view-transition-group(cab),::view-transition-group(mnside){animation:none}::view-transition-old(root){animation:.22s ease both vtSai}::view-transition-new(root){animation:.28s ease both vtEntra}@keyframes vtSai{to{opacity:0}}@keyframes vtEntra{from{opacity:0;transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}.vpdfs h3{margin:18px 0 10px}.vpdf{margin-bottom:12px}.vpdf-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.vpdf-h b{flex:1;min-width:0}.vpdf-i{flex:none;width:34px;height:38px;border-radius:6px;background:#E5484D;color:#fff;display:grid;place-items:center;font:800 10px var(--body)}.vbts{display:flex;gap:6px}.vpdf .visor .vtopo b{visibility:hidden}.prow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.prow .x{flex:none}.prow span{flex:1;font-size:14px}.prow small{color:var(--muted)}
 .ico3d{width:1.35em;height:1.35em;vertical-align:-.32em;object-fit:contain;display:inline-block;flex:none;-webkit-user-drag:none;user-select:none}.ico .ico3d{width:42px;height:42px}.pic:has(.ico3d){background:none!important}.pic .ico3d{width:40px;height:40px}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -263,6 +263,18 @@ main.va{max-width:1440px}
 </style>
 </head>
 <body>
+<script>/* pré-menu: desenha na hora o menu lateral guardado da última visita (js/menu.js atualiza depois), para a página não "pular" ao abrir */
+(function(){try{var c=JSON.parse(localStorage.getItem('bqufu-mnpre')||'null');if(!c||!c.css)return;
+var pg=(location.pathname.split('/')[1]||'').toLowerCase();if(!pg||pg==='atendimentos'&&0)return;
+var k=Object.keys(localStorage).filter(function(x){return /^sb-.+-auth-token$/.test(x);})[0];if(!k)return;
+var tk=JSON.parse(localStorage.getItem(k)||'null');if(!tk||!tk.user||String(tk.user.email||'').toLowerCase()!==c.email)return;
+var topo=pg==='bancodequestoes',html=topo?(c.topos||{})[pg]:((c.lados||{})[pg]||c.lado);if(!html)return;
+var st=document.createElement('style');st.id='mnCss';st.textContent=c.css;document.head.appendChild(st);
+var b=document.body;b.classList.add('mn');if(localStorage.getItem('bqufu-menu-mini-'+pg)==='1')b.classList.add('mn-mini');
+if(topo){b.classList.add('mn-topo');new MutationObserver(function(m,o){var h=document.querySelector('body>header');if(h&&!document.getElementById('mnTop')){h.insertAdjacentHTML('beforeend',html);o.disconnect();}}).observe(document.documentElement,{childList:true,subtree:true});}
+else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSide');
+  s.querySelectorAll('a.it').forEach(function(a){var u=a.getAttribute('href')||'';a.classList.toggle('on',u.split('#')[0]===location.pathname&&(u.indexOf('#')<0?!location.hash:u.slice(u.indexOf('#'))===location.hash));});}
+}catch(e){}})();</script>
 <header>
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU"><img class="j" src="../bancodequestoes/logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="../bancodequestoes/logo/prepara_transp.png" alt="Prepara UFU"></a>
   <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Minhas Aulas</h1>
@@ -270,7 +282,7 @@ main.va{max-width:1440px}
 </header>
 <main id="app" class="va"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796433604';var K='bqufu-recarga-';
+<script>(function(){var V='1796434902';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -296,7 +308,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796433604"></script>
+<script src="../js/visor.js?v=1796434902"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -690,8 +702,8 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
 }
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796433604" defer></script>
-<script src="../js/gamificacao.js?v=1796433604" defer></script>
-<script src="../js/menu.js?v=1796433604" defer></script>
+<script src="../js/presenca.js?v=1796434902" defer></script>
+<script src="../js/gamificacao.js?v=1796434902" defer></script>
+<script src="../js/menu.js?v=1796434902" defer></script>
 </body>
 </html>
