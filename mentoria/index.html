@@ -39,6 +39,7 @@
 #ptBusca{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:500 14px var(--body)}
 .ico3d{width:1.35em;height:1.35em;vertical-align:-.32em;object-fit:contain;display:inline-block;flex:none;-webkit-user-drag:none;user-select:none}.ico .ico3d{width:42px;height:42px}.pic:has(.ico3d){background:none!important}.pic .ico3d{width:40px;height:40px}
 .pvazio{padding:22px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center;font-size:15px}
+.renin{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.renin input{flex:1;min-width:160px;font:600 14px var(--body);padding:6px 9px;border-radius:8px}.renin .rext{color:var(--muted);font-size:13px}.renin .btn{padding:6px 10px;font-size:13px}.btn.ren{padding:6px 8px}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mentoria Individual · Prof. Jazz</title>
@@ -433,9 +434,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos mentorados</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796473764"></script>
-<script src="../js/estatisticas.js?v=1796473764"></script>
-<script>(function(){var V='1796473764';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796498916"></script>
+<script src="../js/estatisticas.js?v=1796498916"></script>
+<script>(function(){var V='1796498916';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -461,7 +462,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796473764"></script>
+<script src="../js/visor.js?v=1796498916"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1793,18 +1794,29 @@ function editaPasta(p,gerais,pai){const novo=!p;const ppai=pai?MP.find(x=>x.id==
   const f=d.querySelector('form');f.onsubmit=async ev=>{ev.preventDefault();const row={nome:f.nome.value.trim(),descricao:f.descricao.value.trim()||null};if(novo){row.email=ppai?ppai.email:(gerais?null:ALVO);row.parent=pai||null;}
     const r=novo?await SB.from('m_pastas').insert(row).select().single():await SB.from('m_pastas').update(row).eq('id',p.id).select().single();
     if(r.error){d.querySelector('.mmsg').textContent=r.error.message;return;}fecha();await mCarrega();abrePastaM(r.data,gerais);};}
+/* renomear arquivo direto na lista (lápis): troca o nome por um campo; Enter salva, Esc cancela; a extensão original é mantida */
+function renomeiaInline(b,nomeAtual,salva){const row=b.closest('.arq,.marq'),tit=row&&row.querySelector('.tx b, div>b');if(!tit||row.querySelector('.renin'))return;
+  const ext=(nomeAtual.match(/\.[A-Za-z0-9]{1,6}$/)||[''])[0],base=ext?nomeAtual.slice(0,-ext.length):nomeAtual;
+  const w=document.createElement('span');w.className='renin';w.innerHTML=`<input type="text" maxlength="160" aria-label="Novo nome do arquivo"><span class="rext">${esc(ext)}</span><button type="button" class="btn pri">Salvar</button><button type="button" class="btn">Cancelar</button>`;
+  const inp=w.querySelector('input');inp.value=base;tit.style.display='none';tit.after(w);inp.focus();inp.select();
+  const sai=()=>{w.remove();tit.style.display='';};
+  const ok=async()=>{let n=inp.value.trim();if(!n){inp.focus();return;}n=n+ext;if(n===nomeAtual){sai();return;}
+    w.querySelectorAll('button').forEach(x=>x.disabled=true);try{await salva(n);}catch(e){alert('Não foi possível renomear: '+(e.message||e));w.querySelectorAll('button').forEach(x=>x.disabled=false);return;}};
+  w.querySelector('.pri').onclick=ok;w.querySelector('.btn:not(.pri)').onclick=sai;
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok();}else if(e.key==='Escape'){e.preventDefault();sai();}};}
 async function abrePastaM(p,gerais){$('app').innerHTML='<p class="pend">Carregando…</p>';if(!MP.length)await mCarrega();
   const {data}=await SB.from('m_arquivos').select('*').eq('pasta',p.id).order('criado',{ascending:false});const L=data||[];const S=mFilhos(p.id);
   const cam=[];let q=p;while(q){cam.unshift(q);q=MP.find(x=>x.id===q.parent);}
   $('app').innerHTML=`<div class="intro"><div class="mmig"><button class="btn" data-ir="">‹ ${gerais?'Materiais para todos':'Materiais'}</button>${cam.slice(0,-1).map(x=>`<span>›</span><button class="btn" data-ir="${x.id}">${esc(x.nome)}</button>`).join('')}</div><h2 style="margin-top:10px">${ICO3('pasta')} ${esc(p.nome)}</h2>${p.descricao?`<p>${esc(p.descricao)}</p>`:''}${IS_ADMIN?`<div class="mbt" style="margin-top:10px"><label class="btn pri">${ICO3('enviar_arquivos')} Enviar arquivos<input type="file" multiple hidden id="pUp"></label><button class="btn" id="pTur">${ICO3('material_anexado')} Usar documento das turmas</button><button class="btn" id="pSub">+ Subpasta</button><button class="btn" id="pEd">${ICO3('editar')} Alterar pasta</button><button class="btn" id="pDel">Excluir pasta</button></div><p class="mmsg" id="pMsg"></p>`:''}</div>
    ${S.length?`<div class="mpastas" style="margin-bottom:14px">${S.map(cardMP).join('')}</div>`:''}
-   <div class="marqs">${L.map(f=>`<div class="marq"><span class="mai">${icoArq(f.tipo||'')}</span><div><b>${esc(f.nome)}</b><small>${kb(f.tamanho||0)} · ${new Date(f.criado).toLocaleDateString('pt-BR')}${IS_ADMIN&&f.origem==='materiais'?' · do material das turmas (sem cópia)':''}</small></div>${visorBotoes(f.id,{nome:f.nome,tipo:f.tipo})}${IS_ADMIN?`<button class="btn" data-rm="${f.id}">${f.origem==='materiais'?'Tirar daqui':'Excluir'}</button>`:''}</div><div class="visor" data-vis="${f.id}" hidden></div>`).join('')||(S.length?'':'<p class="pend">Esta pasta ainda está vazia.</p>')}</div>`;
+   <div class="marqs">${L.map(f=>`<div class="marq"><span class="mai">${icoArq(f.tipo||'')}</span><div><b>${esc(f.nome)}</b><small>${kb(f.tamanho||0)} · ${new Date(f.criado).toLocaleDateString('pt-BR')}${IS_ADMIN&&f.origem==='materiais'?' · do material das turmas (sem cópia)':''}</small></div>${visorBotoes(f.id,{nome:f.nome,tipo:f.tipo})}${IS_ADMIN?`<button class="btn ren" data-ren="${f.id}" title="Renomear" aria-label="Renomear ${esc(f.nome)}">${ICO3('editar')}</button>`:''}${IS_ADMIN?`<button class="btn" data-rm="${f.id}">${f.origem==='materiais'?'Tirar daqui':'Excluir'}</button>`:''}</div><div class="visor" data-vis="${f.id}" hidden></div>`).join('')||(S.length?'':'<p class="pend">Esta pasta ainda está vazia.</p>')}</div>`;
   $('app').querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>b.dataset.ir?abrePastaM(MP.find(x=>x.id===b.dataset.ir),gerais):(gerais?telaGerais():telaMat()));
   $('app').querySelectorAll('.mpastas [data-p]').forEach(b=>b.onclick=()=>abrePastaM(MP.find(x=>x.id===b.dataset.p),gerais));
   const blobDe=async f=>{const {data,error}=await SB.storage.from(f.origem==='materiais'?'materiais':'mentoria').download(f.path);if(error||!data)throw new Error(error?error.message:'arquivo não encontrado');return data;};
   $('app').querySelectorAll('[data-ver]').forEach(b=>b.onclick=async()=>{const f=L.find(x=>x.id===b.dataset.ver),box=$('app').querySelector(`[data-vis="${f.id}"]`);if(!box.hidden){box.hidden=true;box.innerHTML='';return;}await visorQuem(SB);visorMostra(box,()=>blobDe(f),f);});
   $('app').querySelectorAll('[data-baixa]').forEach(b=>b.onclick=async()=>{const f=L.find(x=>x.id===b.dataset.baixa);b.disabled=true;try{await visorQuem(SB);await visorBaixa(await blobDe(f),f);}catch(e){alert('Não foi possível baixar: '+(e.message||e));}b.disabled=false;});
   if(!IS_ADMIN)return;
+  $('app').querySelectorAll('[data-ren]').forEach(b=>b.onclick=()=>{const f=L.find(x=>x.id===b.dataset.ren);renomeiaInline(b,f.nome,async n=>{const {error}=await SB.from('m_arquivos').update({nome:n}).eq('id',f.id);if(error)throw error;abrePastaM(p,gerais);});});
   $('pEd').onclick=()=>editaPasta(p,gerais,null);$('pSub').onclick=()=>editaPasta(null,gerais,p.id);$('pTur').onclick=()=>puxaTurmas(p,gerais);
   $('pDel').onclick=async()=>{const ids=mDesc(p.id);const {data:T}=await SB.from('m_arquivos').select('path,origem').in('pasta',ids);const TT=T||[];
     if(!confirm(`Excluir a pasta “${p.nome}”${ids.length>1?`, as ${ids.length-1} subpasta(s)`:''} e os ${TT.length} arquivo(s)? Não dá para desfazer.`))return;
@@ -2026,8 +2038,8 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1796473764" defer></script>
-<script src="../js/gamificacao.js?v=1796473764" defer></script>
-<script src="../js/menu.js?v=1796473764" defer></script>
+<script src="../js/presenca.js?v=1796498916" defer></script>
+<script src="../js/gamificacao.js?v=1796498916" defer></script>
+<script src="../js/menu.js?v=1796498916" defer></script>
 </body>
 </html>

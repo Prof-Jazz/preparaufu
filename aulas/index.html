@@ -42,6 +42,7 @@
 .quem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.quem label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:14px}.quem label:has(input:checked){border-color:var(--azul);background:rgba(58,140,203,.1)}.quem input{width:18px;height:18px}@media(max-width:600px){.quem{grid-template-columns:1fr}}
 .qarqs{margin:0 0 6px;padding-left:18px;max-height:140px;overflow:auto;font-size:14px}.qarqs small{color:var(--muted)}
 .ico3d{width:1.35em;height:1.35em;vertical-align:-.32em;object-fit:contain;display:inline-block;flex:none;-webkit-user-drag:none;user-select:none}.ico .ico3d{width:42px;height:42px}.pic:has(.ico3d){background:none!important}.pic .ico3d{width:40px;height:40px}
+.renin{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.renin input{flex:1;min-width:160px;font:600 14px var(--body);padding:6px 9px;border-radius:8px}.renin .rext{color:var(--muted);font-size:13px}.renin .btn{padding:6px 10px;font-size:13px}.btn.ren{padding:6px 8px}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aulas e materiais · PREPARA UFU</title>
@@ -228,7 +229,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1796473764';var K='bqufu-recarga-';
+<script>(function(){var V='1796498916';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -254,7 +255,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796473764"></script>
+<script src="../js/visor.js?v=1796498916"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -374,9 +375,19 @@ async function enviar(files,dono,id,prog,lib){for(const [i,f] of [...files].entr
     const ins=await SB.from('arquivos').insert(row);if(ins.error){alert('Erro ao registrar '+f.name+': '+ins.error.message);await SB.storage.from('materiais').remove([path]);continue;}
     if(lib&&lib.ment){try{await ligaMent(row,true);}catch(e){alert('O arquivo foi enviado, mas não entrou na mentoria: '+(e.message||e));}}}
   if(prog)prog('');}
+/* renomear arquivo direto na lista (lápis): troca o nome por um campo; Enter salva, Esc cancela; a extensão original é mantida */
+function renomeiaInline(b,nomeAtual,salva){const row=b.closest('.arq,.marq'),tit=row&&row.querySelector('.tx b, div>b');if(!tit||row.querySelector('.renin'))return;
+  const ext=(nomeAtual.match(/\.[A-Za-z0-9]{1,6}$/)||[''])[0],base=ext?nomeAtual.slice(0,-ext.length):nomeAtual;
+  const w=document.createElement('span');w.className='renin';w.innerHTML=`<input type="text" maxlength="160" aria-label="Novo nome do arquivo"><span class="rext">${esc(ext)}</span><button type="button" class="btn pri">Salvar</button><button type="button" class="btn">Cancelar</button>`;
+  const inp=w.querySelector('input');inp.value=base;tit.style.display='none';tit.after(w);inp.focus();inp.select();
+  const sai=()=>{w.remove();tit.style.display='';};
+  const ok=async()=>{let n=inp.value.trim();if(!n){inp.focus();return;}n=n+ext;if(n===nomeAtual){sai();return;}
+    w.querySelectorAll('button').forEach(x=>x.disabled=true);try{await salva(n);}catch(e){alert('Não foi possível renomear: '+(e.message||e));w.querySelectorAll('button').forEach(x=>x.disabled=false);return;}};
+  w.querySelector('.pri').onclick=ok;w.querySelector('.btn:not(.pri)').onclick=sai;
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok();}else if(e.key==='Escape'){e.preventDefault();sai();}};}
 async function usadoMentoria(paths){if(!paths.length)return new Set();const {data}=await SB.from('m_arquivos').select('path').eq('origem','materiais').in('path',paths);return new Set((data||[]).map(x=>x.path));}
 async function apagarArq(f){const usa=await usadoMentoria([f.path]);if(!usa.has(f.path))await SB.storage.from('materiais').remove([f.path]);const {error}=await SB.from('arquivos').delete().eq('id',f.id);if(error)alert(error.message);}
-function linhaArq(f,adm){return `<div class="arq">${fic(f.nome)}<div class="tx"><b>${esc(f.nome)}</b><span>${tamanho(f.tamanho)}${f.criado_em?' · enviado em '+new Date(f.criado_em).toLocaleDateString('pt-BR'):''}</span>${adm&&f.pasta?`<span class="lib">Liberado para: ${TURMAS.map(([k,n])=>`<label><input type="checkbox" data-lib="${f.id}" value="${k}"${(f.turmas||[]).includes(k)?' checked':''}> ${k==='assessoria'?'Assessoria':'Curso de Matemática'}</label>`).join('')}<label><input type="checkbox" data-ment="${f.id}"${temMent(f)?' checked':''}> Mentoria individual</label>${(f.turmas||[]).length||temMent(f)?'':'<em> · ninguém vê ainda</em>'}</span>`:''}</div><div class="bt">${visorBotoes(f.id,f)}${adm?`<button class="btn del" data-apaga="${f.id}">Excluir</button>`:''}</div></div><div class="visor" data-vis="${f.id}" hidden></div>`;}
+function linhaArq(f,adm){return `<div class="arq">${fic(f.nome)}<div class="tx"><b>${esc(f.nome)}</b><span>${tamanho(f.tamanho)}${f.criado_em?' · enviado em '+new Date(f.criado_em).toLocaleDateString('pt-BR'):''}</span>${adm&&f.pasta?`<span class="lib">Liberado para: ${TURMAS.map(([k,n])=>`<label><input type="checkbox" data-lib="${f.id}" value="${k}"${(f.turmas||[]).includes(k)?' checked':''}> ${k==='assessoria'?'Assessoria':'Curso de Matemática'}</label>`).join('')}<label><input type="checkbox" data-ment="${f.id}"${temMent(f)?' checked':''}> Mentoria individual</label>${(f.turmas||[]).length||temMent(f)?'':'<em> · ninguém vê ainda</em>'}</span>`:''}</div><div class="bt">${visorBotoes(f.id,f)}${adm?`<button class="btn ren" data-ren="${f.id}" title="Renomear" aria-label="Renomear ${esc(f.nome)}">${ICO3('editar')}</button><button class="btn del" data-apaga="${f.id}">Excluir</button>`:''}</div></div><div class="visor" data-vis="${f.id}" hidden></div>`;}
 function emLib(c){const box=c.closest('.lib'),em=box.querySelector('em'),algum=!!box.querySelector('input:checked');if(!algum&&!em)box.insertAdjacentHTML('beforeend','<em> · ninguém vê ainda</em>');if(algum&&em)em.remove();}
 function ligaArqs(root,depois){root.querySelectorAll('[data-lib]').forEach(c=>c.onchange=async()=>{const f=ARQ.find(x=>x.id===c.dataset.lib);const t=[...root.querySelectorAll(`[data-lib="${f.id}"]:checked`)].map(x=>x.value);
     const {error}=await SB.from('arquivos').update({turmas:t}).eq('id',f.id);if(error){alert(error.message);c.checked=!c.checked;return;}f.turmas=t;emLib(c);});
@@ -384,6 +395,10 @@ function ligaArqs(root,depois){root.querySelectorAll('[data-lib]').forEach(c=>c.
   const blobDe=async f=>{const {data,error}=await SB.storage.from('materiais').download(f.path);if(error||!data)throw new Error(error?error.message:'arquivo não encontrado');return data;};
   root.querySelectorAll('[data-ver]').forEach(b=>b.onclick=async()=>{const f=ARQ.find(x=>x.id===b.dataset.ver),box=root.querySelector(`[data-vis="${f.id}"]`);if(!box.hidden){box.hidden=true;box.innerHTML='';return;}await visorQuem(SB);visorMostra(box,()=>blobDe(f),f);});
   root.querySelectorAll('[data-baixa]').forEach(b=>b.onclick=async()=>{const f=ARQ.find(x=>x.id===b.dataset.baixa);b.disabled=true;try{await visorQuem(SB);await visorBaixa(await blobDe(f),f);}catch(e){alert('Não foi possível baixar: '+(e.message||e));}b.disabled=false;});
+  root.querySelectorAll('[data-ren]').forEach(b=>b.onclick=()=>{const f=ARQ.find(x=>x.id===b.dataset.ren);renomeiaInline(b,f.nome,async n=>{
+    const {error}=await SB.from('arquivos').update({nome:n}).eq('id',f.id);if(error)throw error;
+    await SB.from('m_arquivos').update({nome:n}).eq('origem','materiais').eq('path',f.path); /* a cópia na mentoria acompanha o nome */
+    f.nome=n;await carregar();depois();});});
   root.querySelectorAll('[data-apaga]').forEach(b=>b.onclick=async()=>{const f=ARQ.find(x=>x.id===b.dataset.apaga);if(!confirm('Excluir o arquivo “'+f.nome+'”?'))return;b.disabled=true;await apagarArq(f);await carregar();depois();});}
 function zonaUpload(el,dono,id,depois){el.innerHTML=`<div class="drop" tabindex="0"><b>+ Enviar arquivos</b><br><span style="font-size:13px">Clique ou arraste aqui PDFs, imagens, planilhas… (até 200 MB cada)</span><input type="file" multiple hidden></div><p class="pend up" style="margin:6px 0 0"></p>`;
   const d=el.querySelector('.drop'),inp=el.querySelector('input'),pr=t=>el.querySelector('.up').textContent=t;
@@ -606,7 +621,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   try{const d=a.dataset.d,ini=new Date(d+'T'+(a.dataset.i||'00:00').slice(0,5)+':00'),fim=new Date(d+'T'+(a.dataset.f||'23:59').slice(0,5)+':00'),ag=new Date();
     if(ag>=new Date(ini.getTime()-30*60000)&&ag<=new Date(fim.getTime()+15*60000))SB.auth.getSession().then(r=>{const em=r&&r.data&&r.data.session&&(r.data.session.user.email||'').toLowerCase();if(em&&!sessionStorage.getItem('bqufu-exemplo'))SB.from('gam_eventos').insert({email:em,tipo:'ao_vivo',ref:String(a.dataset.aov)}).then(()=>{});});}catch(err){}});
 </script>
-<script src="../js/presenca.js?v=1796473764" defer></script>
-<script src="../js/menu.js?v=1796473764" defer></script>
+<script src="../js/presenca.js?v=1796498916" defer></script>
+<script src="../js/menu.js?v=1796498916" defer></script>
 </body>
 </html>

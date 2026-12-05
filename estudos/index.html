@@ -266,6 +266,8 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .rbtns .fim{background:var(--verm);border-color:var(--verm);color:#fff}
 .pulse{animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.6}}
 .hoje{display:flex;flex-direction:column;gap:8px}
+.lanq{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 2px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font:500 13.5px var(--body);cursor:pointer;text-align:left;transition:border-color .2s,background .2s,color .2s}.lanq .ico3d{width:22px;height:22px}.lanq b{margin-left:auto;color:var(--azul);font-weight:700;white-space:nowrap}.lanq:hover,.lanq:focus-visible{border-color:var(--azul);background:var(--soft);color:var(--ink)}
+.lqbox .bd{display:flex;flex-direction:column;gap:12px}.lqts{display:flex;flex-direction:column;gap:12px}.lqts[hidden],.lqts [hidden]{display:none!important}.lqmais summary{cursor:pointer;font-size:13.5px;color:var(--muted)}.lqmais[open] summary{margin-bottom:8px}
 .ses{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--bg)}
 .ses .tx{flex:1;min-width:0}.ses .tx b{display:block}.ses .tx span{color:var(--muted);font-size:13px}
 .ses .du{font:800 17px var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -380,8 +382,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1796473764"></script>
-<script>(function(){var V='1796473764';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1796498916"></script>
+<script>(function(){var V='1796498916';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -666,9 +668,11 @@ async function desenhaHoje(){const ini=new Date();ini.setHours(0,0,0,0);
   const pode=!VER_REAL();
   box.innerHTML=`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><h3 style="margin:0;font:800 18px var(--display)">Hoje</h3>${pode?'<button class="btn avbtn" id="avAdd">+ Estudos Extras</button>':''}</div>
    <div class="hstat"><div><b>${L.length?hfmt(tot):'0 min'}</b><span>estudados</span></div><div><b>${q}</b><span>questões</span></div><div><b>${q?Math.round(100*a/q)+'%':'—'}</b><span>de acerto</span></div></div>
+   ${pode?`<button type="button" class="lanq" id="lanQ">${ICO3('questoes')}<span>Fez questões sem o cronômetro?</span><b>Lançar questões</b></button>`:''}
    ${L.length?'':'<p class="pend" style="margin:12px 2px 0">Nenhuma sessão hoje. Quando você encerrar uma sessão, ela aparece aqui.</p>'}
-   <div class="hoje">${L.map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':hfmt(x.segundos)}</span>${pode&&!x.banco?`${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}`:''}</div>`;}).join('')}</div>`;
+   <div class="hoje">${L.map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&x.detalhe.lanc?'Questões lançadas':x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':x.detalhe&&x.detalhe.lanc&&!x.segundos?'—':hfmt(x.segundos)}</span>${pode&&!x.banco?`${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}`:''}</div>`;}).join('')}</div>`;
   if($('avAdd'))$('avAdd').onclick=()=>formSessao(null,desenhaHoje);
+  if($('lanQ'))$('lanQ').onclick=()=>lancaQ(desenhaHoje);
   box.querySelectorAll('.edt').forEach(b=>b.onclick=()=>formSessao(L.find(x=>String(x.id)===b.dataset.id),desenhaHoje));}
 /* registrar questões avulsas / corrigir uma sessão */
 function formSessao(x,depois){const novo=!x;const simu=!!(x&&x.detalhe&&x.detalhe.disc&&Object.keys(x.detalhe.disc).length);
@@ -708,6 +712,57 @@ function formSessao(x,depois){const novo=!x;const simu=!!(x&&x.detalhe&&x.detalh
     if(r.error&&/plano_item|foreign key/i.test(r.error.message)){delete row.plano_item;r=novo?await SB.from('sessoes').insert({...row,email:ALVO,tipo:'questoes',detalhe:{extra:true}}).select('id').single():await SB.from('sessoes').update(row).eq('id',x.id);}
     if(r.error){msg('Não foi possível salvar: '+r.error.message);bt.disabled=false;return;}
     fecha();depois&&depois();if(novo&&row.erros>0)anotaErros({sessao:r.data&&r.data.id,materia:row.materia,n:row.erros},depois);};}
+
+/* ---------- Lançar questões (sem cronômetro): disciplina, tópico, subtópico, feitas e acertos; erros calculados ---------- */
+let TAXOP=null;
+function carregaTaxo(){if(window.TAXO)return Promise.resolve(window.TAXO);if(TAXOP)return TAXOP;
+  TAXOP=new Promise(res=>{const sc=document.createElement('script');sc.src='/js/taxonomia.js?v=20261205';sc.onload=()=>res(window.TAXO||{});sc.onerror=()=>{TAXOP=null;res({});};document.head.appendChild(sc);});return TAXOP;}
+const TXD=m=>m==='Português'?'Língua Portuguesa':m;
+async function lancaQ(depois){const TX=await carregaTaxo();
+  const minhas=MATS.filter(m=>!(m==='Inglês'&&LINGUA==='Espanhol')&&!(m==='Espanhol'&&LINGUA==='Inglês')&&!(m==='Francês'&&LINGUA!=='Francês')&&m!=='Redação');
+  const d=document.createElement('div');d.className='dlg';
+  d.innerHTML=`<div class="box lqbox" style="--c:#EB6834"><div class="top"><h3>${ICO3('questoes')} Lançar questões</h3><p>Para as questões que você fez sem ligar o cronômetro. Os erros são calculados sozinhos.</p></div>
+   <form class="bd" novalidate>
+    <label class="f">Disciplina<select name="mat"><option value="">Selecione</option>${minhas.map(m=>`<option>${esc(m)}</option>`).join('')}</select></label>
+    <div class="lqts" hidden><label class="f lqtop">Tópico<select name="top"></select></label><label class="f lqsub" hidden>Subtópico<select name="sub"></select></label>
+      <label class="f lqout" hidden>Qual assunto?<input type="text" name="out" maxlength="120" placeholder="ex.: lista de exercícios de PA"></label></div>
+    <div class="qs"><label>Feitas<input type="number" name="q" min="0" max="999" inputmode="numeric" placeholder="0"></label><label class="ac">Acertos<input type="number" name="a" min="0" max="999" inputmode="numeric" placeholder="0"></label><label class="er">Erros<input type="number" name="e" readonly tabindex="-1"></label></div>
+    <p class="qres" id="lqres"></p>
+    <details class="lqmais"><summary>Outro dia ou tempo gasto <span class="opc">(opcional)</span></summary><div class="row2"><label class="f">Dia<input type="date" name="dia" value="${iso(new Date())}" max="${iso(new Date())}"></label><label class="f">Tempo <span class="opc">(min)</span><input type="number" name="min" min="0" max="720" inputmode="numeric" placeholder="ex.: 40"></label></div></details>
+    <p class="msg"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit" style="flex:1">Lançar</button><button class="btn" type="button" data-x="fecha">Cancelar</button></div></form></div>`;
+  document.body.appendChild(d);const f=d.querySelector('form'),msg=t=>d.querySelector('.msg').textContent=t,fecha=()=>d.remove();
+  d.querySelector('[data-x=fecha]').onclick=fecha;d.addEventListener('mousedown',e=>{if(e.target===d)fecha();});
+  const OUT='__outro',opt=(L,ph)=>`<option value="">${ph}</option>`+L.map(v=>`<option>${esc(v)}</option>`).join('')+`<option value="${OUT}">Outro (escrever)</option>`;
+  const box=d.querySelector('.lqts'),btop=d.querySelector('.lqtop'),bsub=d.querySelector('.lqsub'),bout=d.querySelector('.lqout');
+  const vis=()=>{const T=TX[TXD(f.mat.value)];const t=f.top.value;bsub.hidden=!T||!t||t===OUT||!((T[t]||[]).length);
+    const ab=!!f.mat.value&&(!T||t===OUT||f.sub.value===OUT);bout.hidden=!ab;if(ab&&!f.out.value)setTimeout(()=>f.out.focus(),0);};
+  f.mat.onchange=()=>{const T=TX[TXD(f.mat.value)];box.hidden=!f.mat.value;f.top.innerHTML=T?opt(Object.keys(T),'Selecione o tópico'):'';btop.hidden=!T;f.sub.innerHTML='';f.out.value='';vis();msg('');};
+  f.top.onchange=()=>{const T=TX[TXD(f.mat.value)]||{};const L=T[f.top.value]||[];f.sub.innerHTML=L.length?opt(L,'Selecione o subtópico'):'';f.out.value='';vis();msg('');};
+  f.sub.onchange=()=>{vis();msg('');};
+  const num=k=>Math.max(0,parseInt(f[k].value,10)||0);
+  const resumo=()=>{const q=num('q'),a=num('a');f.e.value=f.q.value===''?'':Math.max(0,q-a);delete f.dataset.conf;f.querySelector('[type=submit]').textContent='Lançar';
+    d.querySelector('#lqres').innerHTML=q?`Você vai lançar <b>${q}</b> quest${q>1?'ões':'ão'}: <b style="color:#1BAF7A">${a}</b> acerto${a===1?'':'s'} e <b style="color:#E5484D">${Math.max(0,q-a)}</b> erro${q-a===1?'':'s'}.`:'';};
+  f.q.oninput=resumo;f.a.oninput=resumo;
+  f.q.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();f.a.focus();f.a.select();}});
+  [f.q,f.a].forEach(i=>i.addEventListener('wheel',()=>{if(document.activeElement===i)i.blur();},{passive:true}));
+  f.onsubmit=async ev=>{ev.preventDefault();const bt=f.querySelector('[type=submit]');
+    const mat=f.mat.value,T=TX[TXD(mat)];if(!mat){msg('Escolha a disciplina.');return;}
+    let top='',sub='';
+    if(T){if(!f.top.value){msg('Escolha o tópico.');return;}
+      if(f.top.value===OUT){top=f.out.value.trim();if(!top){msg('Escreva o assunto que você estudou.');return;}}
+      else{top=f.top.value;const L=T[top]||[];if(L.length){if(!f.sub.value){msg('Escolha o subtópico.');return;}sub=f.sub.value===OUT?f.out.value.trim():f.sub.value;if(!sub){msg('Escreva o subtópico que você estudou.');return;}}}}
+    else{top=f.out.value.trim();if(!top){msg('Escreva o assunto que você estudou.');return;}}
+    const q=num('q'),a=num('a');if(!q){msg('Informe quantas questões você fez.');return;}if(a>q){msg('Os acertos não podem passar do total de questões feitas.');return;}
+    if((a===0&&q>=3||q>150)&&!f.dataset.conf){f.dataset.conf=1;bt.textContent='Está certo, lançar';msg(`Confira antes de lançar: ${q} questões feitas e ${a} acerto${a===1?'':'s'}. Se estiver certo, toque em "Está certo, lançar"; se não, corrija os números.`);return;}
+    const seg=num('min')*60;const hj=iso(new Date()),dia=f.dia.value||hj,ehHoje=dia===hj;const [y,mo,da]=dia.split('-').map(Number);
+    const ini=ehHoje?new Date(Date.now()-seg*1000):new Date(y,mo-1,da,12,0);
+    const row={email:ALVO,tipo:'questoes',materia:mat,assunto:sub||top,questoes:q,acertos:a,erros:q-a,segundos:seg,inicio:ini.toISOString(),fim:new Date(ini.getTime()+seg*1000).toISOString(),plano_item:null,detalhe:{extra:true,lanc:true,topico:top,subtopico:sub||null}};
+    bt.disabled=true;let r=await SB.from('sessoes').insert(row).select('id').single();
+    if(r.error&&/plano_item|foreign key/i.test(r.error.message)){delete row.plano_item;r=await SB.from('sessoes').insert(row).select('id').single();}
+    if(r.error){msg('Não foi possível lançar: '+r.error.message);bt.disabled=false;return;}
+    fecha();depois&&depois();if(row.erros>0)anotaErros({sessao:r.data&&r.data.id,materia:mat,assunto:row.assunto,n:row.erros},depois);};
+  f.mat.focus();}
 
 /* ---------- Caderno de Erros ---------- */
 const MOTV=Object.fromEntries(TERR.map(([k,n,d,c])=>[k,{n,d,c}]));
@@ -1075,14 +1130,14 @@ async function telaPainel(email,cab){if(!cab)abas('tabPainel');$('app').innerHTM
      ${ML.map(([n,m])=>{const p=m.q?Math.round(100*m.a/m.q):null;const cor=CORM[n]||'#3A8CCB';return `<tr><td><span class="nm"><i style="background:${cor}"></i>${esc(n)}</span></td><td style="white-space:nowrap;font-weight:700">${hfmt(m.s)}</td><td class="opt" style="width:28%"><div class="tbar"><em style="width:${Math.round(100*m.s/smax)}%;background:${cor}"></em></div></td><td style="font-weight:700">${m.q||'—'}</td><td>${m.q?`<div class="ae" title="${m.a} acertos · ${m.e} erros"><span class="a" style="width:${100*m.a/m.q}%"></span><span class="e" style="width:${100*m.e/m.q}%"></span></div><small class="pend">${m.a} ✓ · ${m.e} ✗</small>`:'<small class="pend">sem questões</small>'}</td><td><span class="pc ${pcCls(p)}">${p==null?'—':p+'%'}</span></td></tr>`;}).join('')}</tbody></table></div></div>
    ${cardErros}
    ${cardCad}
-   <div class="chart"><h3 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><i class="hi c"></i>Atividade recente${!cab&&!VER_REAL()?'<span style="margin-left:auto;display:flex;gap:8px"><button class="btn avbtn" id="dAv">+ Estudos Extras</button>'+(S.length>8?'<button class="btn avbtn" id="dTodas">Ver todas as sessões</button>':'')+'</span>':''}</h3><div class="hoje" style="margin-top:10px">${S.length?'':'<p class="pend">Nenhuma sessão registrada ainda. As últimas sessões aparecem aqui.</p>'}${S.slice(-8).reverse().map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${dm(h)} às ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':hfmt(x.segundos)}</span>${!cab&&!VER_REAL()?`${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}`:''}</div>`;}).join('')}</div></div>`;
+   <div class="chart"><h3 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><i class="hi c"></i>Atividade recente${!cab&&!VER_REAL()?'<span style="margin-left:auto;display:flex;gap:8px"><button class="btn avbtn" id="dAv">+ Estudos Extras</button>'+(S.length>8?'<button class="btn avbtn" id="dTodas">Ver todas as sessões</button>':'')+'</span>':''}</h3><div class="hoje" style="margin-top:10px">${S.length?'':'<p class="pend">Nenhuma sessão registrada ainda. As últimas sessões aparecem aqui.</p>'}${S.slice(-8).reverse().map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&x.detalhe.lanc?'Questões lançadas':x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${dm(h)} às ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':x.detalhe&&x.detalhe.lanc&&!x.segundos?'—':hfmt(x.segundos)}</span>${!cab&&!VER_REAL()?`${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}`:''}</div>`;}).join('')}</div></div>`;
   const recar=()=>telaPainel(email,cab);
   $('app').querySelectorAll('.cdc[data-cm]').forEach(b=>b.onclick=()=>{CADV={f:'todos',m:b.dataset.cm,a:null};if(cab)telaCaderno(email,cab);else{history.replaceState(null,'','#caderno');abas('tabCad');telaCaderno(email);}});
   if($('dCad'))$('dCad').onclick=()=>{CADV={f:'rev',m:null,a:null};if(cab)telaCaderno(email,cab);else{history.replaceState(null,'','#caderno');telaCaderno(email);}};
   if($('dAv'))$('dAv').onclick=async()=>{try{await carregaPlano();}catch(e){}formSessao(null,recar);};
   $('app').querySelectorAll('.edt').forEach(b=>b.onclick=async()=>{try{await carregaPlano();}catch(e){}formSessao(S.find(x=>String(x.id)===b.dataset.id),recar);});
   if($('dTodas'))$('dTodas').onclick=()=>{const d=document.createElement('div');d.className='dlg';
-    d.innerHTML=`<div class="box" style="max-width:640px"><div class="top"><h3>Todas as sessões</h3><p>Toque em ${ICO3('editar')} para corrigir uma sessão.</p></div><div class="bd"><div class="hoje" style="max-height:60vh;overflow:auto">${S.slice().reverse().map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${dm(h)} às ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':hfmt(x.segundos)}</span>${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}</div>`;}).join('')}</div><button class="btn" type="button" data-x="f">Fechar</button></div></div>`;
+    d.innerHTML=`<div class="box" style="max-width:640px"><div class="top"><h3>Todas as sessões</h3><p>Toque em ${ICO3('editar')} para corrigir uma sessão.</p></div><div class="bd"><div class="hoje" style="max-height:60vh;overflow:auto">${S.slice().reverse().map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&x.detalhe.lanc?'Questões lançadas':x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${dm(h)} às ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':x.detalhe&&x.detalhe.lanc&&!x.segundos?'—':hfmt(x.segundos)}</span>${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}</div>`;}).join('')}</div><button class="btn" type="button" data-x="f">Fechar</button></div></div>`;
     document.body.appendChild(d);d.querySelector('[data-x=f]').onclick=()=>d.remove();d.addEventListener('mousedown',e=>{if(e.target===d)d.remove();});
     d.querySelectorAll('.edt').forEach(b=>b.onclick=async()=>{try{await carregaPlano();}catch(e){}d.remove();formSessao(S.find(x=>String(x.id)===b.dataset.id),recar);});};
   { /* conquistas + simulados (aluno, equipe e Ver como aluno) */
@@ -1172,8 +1227,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796473764" defer></script>
-<script src="../js/gamificacao.js?v=1796473764" defer></script>
-<script src="../js/menu.js?v=1796473764" defer></script>
+<script src="../js/presenca.js?v=1796498916" defer></script>
+<script src="../js/gamificacao.js?v=1796498916" defer></script>
+<script src="../js/menu.js?v=1796498916" defer></script>
 </body>
 </html>
