@@ -378,7 +378,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796506183';var K='bqufu-recarga-';
+<script>(function(){var V='1796506644';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -404,7 +404,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796506183"></script>
+<script src="../js/qtexto.js?v=1796506644"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -879,7 +879,8 @@ function telaMural(){const v=$('viewQ'),sel=$('fPost');const N=Object.values(ANO
 let MERR={},ERROS=false;const TIPOS_E=[['gabarito','Gabarito errado'],['enunciado','Erro no enunciado ou nas alternativas'],['imagem','Imagem, tabela ou figura com problema'],['texto','Texto diferente da prova original'],['outro','Outro problema']];
 const tipoE=k=>(TIPOS_E.find(t=>t[0]===k)||[k,k])[1];
 async function carregaErros(){try{const {data}=await SB.from('banco_erros').select('*').eq('email',EMAIL_B).order('criado');MERR={};(data||[]).forEach(r=>MERR[r.questao]=r);if((data||[]).some(r=>r.status!=='aberto'&&!r.visto))SB.rpc('banco_erros_vi').then(()=>{});}catch(e){}
-  if(EMAIL_B===ADMIN){const b=$('btnErros');if(b){b.hidden=false;contaErros();}}}
+  let exB=false;try{exB=!!sessionStorage.getItem('bqufu-exemplo');}catch(e){}
+  if(EMAIL_B===ADMIN&&!exB){const b=$('btnErros');if(b){b.hidden=false;contaErros();}}}
 async function contaErros(){const {count}=await SB.from('banco_erros').select('id',{count:'exact',head:true}).eq('status','aberto');const e=$('nErros');if(e)e.textContent=count||0;}
 function errStatus(o){const r=MERR[o.i];if(!r)return '';
   return `<div class="errst ${r.status}"><b>${r.status==='aberto'?'Você avisou um erro nesta questão':r.status==='corrigido'?'Erro corrigido pelo Prof. Jazz':'O Prof. Jazz conferiu: não é erro'}</b><span>${esc(tipoE(r.tipo))}${r.status==='aberto'?' · em análise':''}${r.resposta?' · '+esc(r.resposta):''}</span></div>`;}
@@ -1118,7 +1119,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796506183" defer></script>
-<script src="../js/menu.js?v=1796506183" defer></script>
+<script src="../js/presenca.js?v=1796506644" defer></script>
+<script src="../js/menu.js?v=1796506644" defer></script>
 </body>
 </html>

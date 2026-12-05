@@ -282,7 +282,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app" class="va"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796506183';var K='bqufu-recarga-';
+<script>(function(){var V='1796506644';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -308,7 +308,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796506183"></script>
+<script src="../js/visor.js?v=1796506644"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -355,10 +355,10 @@ async function entrar(){
   EMAIL=(session.user.email||'').toLowerCase();REAL_ADMIN=EMAIL===ADMIN;
   const {data:ar}=await SB.rpc('minhas_areas');
   if(!REAL_ADMIN&&!(ar&&(ar.turma||ar.mentoria||ar.papel==='assessor'))){$('app').innerHTML='<div class="vazio">Seu acesso não está liberado. Fale com o Prof. Jazz.</div>';return;}
-  let puro=false;try{puro=!!sessionStorage.getItem('bqufu-mentoria-puro')||sessionStorage.getItem('bqufu-va-aluno')==='1';}catch(e){}
+  let puro=false;try{puro=!!sessionStorage.getItem('bqufu-mentoria-puro')||sessionStorage.getItem('bqufu-va-aluno')==='1'||!!sessionStorage.getItem('bqufu-exemplo');}catch(e){}
   IS_ADMIN=REAL_ADMIN&&!puro;
   if(REAL_ADMIN){const b=$('tabEx');b.hidden=false;b.textContent=IS_ADMIN?'Ver como aluno':'Sair do modo aluno';
-    b.onclick=()=>{try{if(IS_ADMIN)sessionStorage.setItem('bqufu-va-aluno','1');else{sessionStorage.removeItem('bqufu-va-aluno');sessionStorage.removeItem('bqufu-mentoria-puro');}}catch(e){}location.reload();};}
+    b.onclick=()=>{try{if(IS_ADMIN)sessionStorage.setItem('bqufu-va-aluno','1');else{sessionStorage.removeItem('bqufu-va-aluno');sessionStorage.removeItem('bqufu-mentoria-puro');sessionStorage.removeItem('bqufu-exemplo');}}catch(e){}location.reload();};}
   await carregar();rota();window.addEventListener('hashchange',rota);
 }
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
@@ -702,8 +702,8 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
 }
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796506183" defer></script>
-<script src="../js/gamificacao.js?v=1796506183" defer></script>
-<script src="../js/menu.js?v=1796506183" defer></script>
+<script src="../js/presenca.js?v=1796506644" defer></script>
+<script src="../js/gamificacao.js?v=1796506644" defer></script>
+<script src="../js/menu.js?v=1796506644" defer></script>
 </body>
 </html>

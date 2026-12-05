@@ -160,12 +160,16 @@ body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
   var R=null,M=null,GRP=null,GRPU=false;
   function el(id){return document.getElementById(id);}
   function ativo(it){if(it.exAl||it.pg!==PG)return false;if(it.fora||!it.btn)return true;var b=el(it.btn);return !!(b&&!it.ver&&b.classList.contains('on'));}
+  var COM_ALUNO=['estudos','assessoria','aulas','apoio','bancodequestoes','minhasaulas']; /* páginas que têm versão do aluno */
   function vaiPara(it,ev){
+    if(it.ver&&PG!=='estudos'){ev&&ev.preventDefault();ss('bqufu-exemplo','assessoria');
+      if(COM_ALUNO.indexOf(PG)>=0){if(PG==='assessoria'&&/^#(turma|alunos|cadastro)$/.test(location.hash))history.replaceState(null,'',location.pathname);location.reload();}
+      else location.href='/estudos/#sala';return;}
     if(it.exAl){ev&&ev.preventDefault();ss('bqufu-exemplo','assessoria');var pa=it.href.split('#');
       if(location.pathname===pa[0]){location.hash=pa[1]||'';location.reload();}else location.href=it.href;return;}
     if(it.pg===PG&&it.btn&&el(it.btn)){ev&&ev.preventDefault();var b=el(it.btn);
       if(it.ver||it.volta||!b.classList.contains('on'))b.click();
-      try{history.replaceState(null,'',it.href.replace(/^[^#]*/,'')||location.pathname);}catch(e){}
+      if(!it.ver)try{history.replaceState(null,'',it.href.replace(/^[^#]*/,'')||location.pathname);}catch(e){}
       document.body.classList.remove('mn-aberto');setTimeout(marca,60);return;}
     document.body.classList.remove('mn-aberto');}
   function desenha(){var s=el('mnSide');var gs=[];M.L.forEach(function(x){if(gs.indexOf(x.g)<0)gs.push(x.g);});
@@ -177,7 +181,7 @@ body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
     s.querySelectorAll('.tb button').forEach(function(b){b.onclick=function(){GRP=b.dataset.g;GRPU=true;desenha();};});
     s.querySelectorAll('a.it').forEach(function(a){a.onclick=function(ev){vaiPara(M.L[+a.dataset.i],ev);};});
     var mb=el('mnMini');if(mb)mb.onclick=function(){try{localStorage.setItem('bqufu-menu-mini-'+PG,mini()?'0':'1');}catch(e){}document.body.classList.toggle('mn-mini',mini());desenha();};
-    var sx=el('mnSaiEx');if(sx)sx.onclick=function(){ss('bqufu-exemplo',null);ss('bqufu-ver',null);location.href='/estudos/#alunos';};
+    var sx=el('mnSaiEx');if(sx)sx.onclick=function(){ss('bqufu-exemplo',null);ss('bqufu-ver',null);ss('bqufu-va-aluno',null);if(COM_ALUNO.indexOf(PG)>=0)location.reload();else location.href='/estudos/#alunos';};
     var f=s.querySelector('.hd button');if(f)f.onclick=function(){document.body.classList.remove('mn-aberto');};
     desenhaTopo();marca();salvaPre();}
   var EMAILPRE='';
@@ -190,7 +194,7 @@ body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
       (M.ex?'<button type="button" class="vx" id="mnSaiEx2">← Voltar à visão do professor</button>':'');
     t.querySelectorAll('.gb').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();var gr=b.parentNode,ab=gr.classList.contains('ab');t.querySelectorAll('.gr').forEach(function(x){x.classList.remove('ab');});if(!ab)gr.classList.add('ab');};});
     t.querySelectorAll('.dd a').forEach(function(a){a.onclick=function(ev){t.querySelectorAll('.gr').forEach(function(x){x.classList.remove('ab');});vaiPara(M.L[+a.dataset.i],ev);};});
-    var v=el('mnSaiEx2');if(v)v.onclick=function(){ss('bqufu-exemplo',null);ss('bqufu-ver',null);location.href='/estudos/#alunos';};}
+    var v=el('mnSaiEx2');if(v)v.onclick=function(){ss('bqufu-exemplo',null);ss('bqufu-ver',null);ss('bqufu-va-aluno',null);if(COM_ALUNO.indexOf(PG)>=0)location.reload();else location.href='/estudos/#alunos';};}
   document.addEventListener('click',function(){var t=el('mnTop');if(t)t.querySelectorAll('.gr.ab').forEach(function(x){x.classList.remove('ab');});});
   function marca(){var s=el('mnSide');if(!s)return;
     if(!GRPU&&M){var at=M.L.filter(function(x){return !x.dup&&ativo(x);})[0];if(at&&at.g!==GRP){GRP=at.g;desenha();return;}}
