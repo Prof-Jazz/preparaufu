@@ -464,9 +464,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796435414"></script>
-<script src="../js/estatisticas.js?v=1796435414"></script>
-<script>(function(){var V='1796435414';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796473764"></script>
+<script src="../js/estatisticas.js?v=1796473764"></script>
+<script>(function(){var V='1796473764';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -896,14 +896,14 @@ function dossie(r){const p=r.respostas;GID=0;
   const corDif=v=>v>=4?'#D33A2C':v===3?'#EB6834':v===2?'#C9A227':'#1BAF7A';
   const tags=[p.situacao,p.escola_turno&&p.escola_turno!=='Não frequento escola'?'Escola: '+p.escola_turno.toLowerCase():null,p.cursinho,p.trabalha==='Sim'?'Trabalha':null,p.atividade==='Sim'?'Atividade física':null,p.lingua?'Língua: '+p.lingua:null].filter(Boolean);
   const fixos=(p.fixos||[]).slice().sort((a,b)=>DS.indexOf((a.dias||[])[0])-DS.indexOf((b.dias||[])[0])||(tmin(a.ini)||0)-(tmin(b.ini)||0));
-  const alertas=[...ch.map(c=>ICO3('alerta')+' '+c),...(falt.length?[ICO3('ampulheta')+' Tempo insuficiente: não coube '+falt.join(', ')]:[])];
+  const alertas=[...ch.map(c=>ICO3('alerta')+' '+esc(c)),...(falt.length?[ICO3('ampulheta')+' Tempo insuficiente: não coube '+esc(falt.join(', '))]:[])];
   return `<section class="dhead">
     <div class="dav">${esc((p.nome||r.email).trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div>
     <div class="dinfo"><h2>${esc(p.nome||r.email)}${r.email===EXEMPLO?' <span class="chip2 am">aluno exemplo</span>':''}</h2>
       <p>${esc(p.curso||'curso não informado')}${p.universidades&&p.universidades.length?' · '+esc(p.universidades.join(', ')):''}</p>
       <p class="dm">${esc(r.email)}${p.whats?' · '+esc(p.whats):''}${p.cidade?' · '+esc(p.cidade):''} · perfil enviado em ${new Date(r.atualizado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</p>
       <div class="chips2">${tags.map(t=>chip(t)).join('')}</div></div></section>
-   ${alertas.length?`<section class="chart aten"><h3><i class="hi c"></i>Pontos de atenção</h3><ul class="alist">${alertas.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></section>`:''}
+   ${alertas.length?`<section class="chart aten"><h3><i class="hi c"></i>Pontos de atenção</h3><ul class="alist">${alertas.map(a=>`<li>${a}</li>`).join('')}</ul></section>`:''}
    <div class="kpis">
     ${kpi(ico(ICO3('estudo_por_semana')),'Estudo por semana',hfmt(sem),`seg–sex ${hfmt(DS.slice(0,5).reduce((a,d)=>a+(h[d]||0),0)/5)} por dia`,'k-a')}
     ${kpi(ico(ICO3('sono_por_noite')),'Sono',hfmt(sonoH),`dorme ${p.dorme||'?'} · acorda ${p.acorda||'?'}`)}
@@ -1586,8 +1586,8 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796435414" defer></script>
-<script src="../js/gamificacao.js?v=1796435414" defer></script>
-<script src="../js/menu.js?v=1796435414" defer></script>
+<script src="../js/presenca.js?v=1796473764" defer></script>
+<script src="../js/gamificacao.js?v=1796473764" defer></script>
+<script src="../js/menu.js?v=1796473764" defer></script>
 </body>
 </html>
