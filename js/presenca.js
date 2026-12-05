@@ -142,6 +142,64 @@
   }
   window.avisoAtend=avisoAtend;
   ativo(avisoAtend,2800);setInterval(function(){if(!document.hidden)avisoAtend();},120000);
+  /* Lembrete do dia: na primeira vez que o aluno entra no dia do atendimento, um aviso no meio da tela
+     ("Hoje você tem atendimento com ... às ..."). Uma vez por atendimento por dia (localStorage). Vale para
+     atendimentos (turmas e mentoria) e para encontros da mentoria individual marcados direto (m_encontros sem atend).
+     No "Ver como aluno" mostra o do aluno visto (uma vez por sessão). Equipe, fora do Ver como aluno, não recebe. */
+  function lembreteHoje(){
+    try{
+      if(typeof SB==='undefined'||!SB||/^\/atendimentos\//.test(location.pathname)||document.getElementById('lbHoje'))return;
+      var g=function(k){try{return sessionStorage.getItem(k);}catch(e){return null;}};
+      var ver=null;try{var v=JSON.parse(g('bqufu-ver')||'null'),mv=JSON.parse(g('bqufu-mentoria-ver')||'null');
+        if(g('bqufu-exemplo')&&v&&v.email)ver=v.email;else if(g('bqufu-mentoria-puro')&&mv&&mv.email)ver=mv.email;}catch(e){}
+      SB.auth.getSession().then(function(r){
+        if(!r||!r.data||!r.data.session)return;
+        var eu=(r.data.session.user.email||'').toLowerCase();
+        SB.rpc('is_staff').then(function(st){
+          if(st&&st.data&&!ver)return;
+          var alvo=ver||eu,hoje=new Date(),z=function(n){return String(n).padStart(2,'0');},
+              dia=hoje.getFullYear()+'-'+z(hoje.getMonth()+1)+'-'+z(hoje.getDate()),
+              chave=(ver?'bqufu-lb-ver-':'bqufu-lb-')+alvo+'-'+dia,arm=ver?sessionStorage:localStorage,vistos=[];
+          try{vistos=JSON.parse(arm.getItem(chave)||'[]');}catch(e){}
+          /* limpa lembretes de dias anteriores */
+          try{if(!ver)Object.keys(localStorage).forEach(function(k){if(k.indexOf('bqufu-lb-')===0&&k.slice(-10)!==dia)localStorage.removeItem(k);});}catch(e){}
+          var pa=SB.rpc('meus_atendimentos',ver?{p_email:ver}:{}).then(function(x){return (x&&x.data)||[];},function(){return [];});
+          var pe=SB.from('m_encontros').select('id,data,ini,fim,titulo,link,atend').eq('email',alvo).eq('data',dia).then(function(x){return (x&&x.data)||[];},function(){return [];});
+          Promise.all([pa,pe]).then(function(R){
+            var agora=Date.now(),L=[];
+            R[0].forEach(function(a){if(a.cancelado)return;var i=new Date(a.inicio),f=new Date(a.fim);
+              if(i.getFullYear()===hoje.getFullYear()&&i.getMonth()===hoje.getMonth()&&i.getDate()===hoje.getDate()&&f.getTime()>agora)
+                L.push({k:'a'+a.id,i:i,f:f,com:a.resp_nome||'a equipe',link:a.link||''});});
+            R[1].forEach(function(e){if(e.atend||!e.ini)return;var i=new Date(dia+'T'+String(e.ini).slice(0,5)+':00'),f=e.fim?new Date(dia+'T'+String(e.fim).slice(0,5)+':00'):new Date(i.getTime()+3600e3);
+              if(f.getTime()>agora)L.push({k:'e'+e.id,i:i,f:f,com:'o Prof. Jazz',link:e.link||'',tit:e.titulo||''});});
+            L=L.filter(function(x){return vistos.indexOf(x.k)<0;}).sort(function(a,b){return a.i-b.i;});
+            if(!L.length||document.getElementById('lbHoje'))return;
+            var h=function(d){return z(d.getHours())+':'+z(d.getMinutes());},e=function(t){return String(t||'').replace(/[<>&"]/g,'');};
+            var cx=document.createElement('div');cx.id='lbHoje';cx.setAttribute('role','dialog');cx.setAttribute('aria-modal','true');cx.setAttribute('aria-labelledby','lbT');
+            cx.style.cssText='position:fixed;inset:0;z-index:230;background:rgba(5,8,18,.55);display:flex;align-items:center;justify-content:center;padding:18px';
+            var linhas=L.map(function(x){var ja=x.i.getTime()<=agora;
+              return '<div style="padding:12px 0;border-top:1px solid rgba(255,255,255,.16)"><div style="font-size:17px;line-height:1.35"><b style="color:#DDDD24">'+(ja?'Agora, até '+h(x.f):'Hoje, às '+h(x.i))+'</b>'+(ja?'':' <span style="opacity:.8">(até '+h(x.f)+')</span>')+'</div>'+
+                '<div style="margin-top:3px;font-size:15px">Atendimento com <b>'+e(x.com)+'</b>'+(x.tit?' · '+e(x.tit):'')+'</div>'+
+                (x.link?'<a href="'+e(x.link)+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:9px;background:#DDDD24;color:#16304F;border-radius:10px;padding:8px 14px;font-weight:800;text-decoration:none">Entrar no atendimento</a>':'')+'</div>';}).join('');
+            var algum=L.some(function(x){return x.i.getTime()<=agora;});
+            cx.innerHTML='<div style="max-width:420px;width:100%;background:#16304F;color:#fff;border:2px solid #DDDD24;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);padding:18px 20px;font:500 15px system-ui,sans-serif">'+
+              '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><span style="flex:none;width:42px;height:42px;border-radius:50%;background:#DDDD24;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16304F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13v3l2 1"/></svg></span>'+
+              '<div><div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75">Lembrete</div><b id="lbT" style="font-size:19px">'+(algum&&L.length===1?'Seu atendimento é agora':L.length>1?'Hoje você tem '+L.length+' atendimentos':'Hoje você tem atendimento')+'</b></div></div>'+linhas+
+              '<p style="margin:10px 0 0;font-size:13px;opacity:.75">Chegue alguns minutos antes, com suas dúvidas anotadas.</p>'+
+              '<button type="button" id="lbOk" style="margin-top:14px;width:100%;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:10px;padding:10px;font-weight:700;font-size:15px;cursor:pointer">Ok, entendi</button></div>';
+            document.body.appendChild(cx);
+            var fecha=function(){try{arm.setItem(chave,JSON.stringify(vistos.concat(L.map(function(x){return x.k;}))));}catch(e){}cx.remove();document.removeEventListener('keydown',esc);};
+            var esc=function(ev){if(ev.key==='Escape')fecha();};document.addEventListener('keydown',esc);
+            cx.addEventListener('mousedown',function(ev){if(ev.target===cx)fecha();});
+            cx.querySelector('#lbOk').onclick=fecha;cx.querySelectorAll('a').forEach(function(a){a.addEventListener('click',fecha);});
+            cx.querySelector('#lbOk').focus();
+          });
+        },function(){});
+      });
+    }catch(e){}
+  }
+  window.lembreteHoje=lembreteHoje;
+  ativo(lembreteHoje,2000);setInterval(function(){if(!document.hidden)lembreteHoje();},300000);
   function modoAlunoMentoria(){
     try{
       if(/^\/mentoria\//.test(location.pathname))return;
