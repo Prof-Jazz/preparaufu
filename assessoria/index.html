@@ -464,9 +464,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796498916"></script>
-<script src="../js/estatisticas.js?v=1796498916"></script>
-<script>(function(){var V='1796498916';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796505587"></script>
+<script src="../js/estatisticas.js?v=1796505587"></script>
+<script>(function(){var V='1796505587';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -882,7 +882,8 @@ async function telaResp(){abas('tabResp');
     <button class="btn" id="antAl" title="Aluno anterior">‹</button><button class="btn" id="proxAl" title="Próximo aluno">›</button><span class="pend">${RESP.length} perfil(is) enviados${pend.length?` · ${pend.length} ainda não enviaram`:''}</span><button class="btn" id="csv" style="margin-left:auto">Baixar planilha (CSV)</button></div>
     <div id="dossie"></div>
     ${pend.length?`<details class="pendl"><summary>Ainda não enviaram (${pend.length})</summary><p>${pend.map(x=>esc(x.nome||x.email)).join(' · ')}</p></details>`:''}`;
-  const sel=$('selAluno');const mostra=()=>{const r=LST[+sel.value];$('dossie').innerHTML=dossie(r);if(window.Gami)Gami.avMapa().then(m=>{if(LST[+sel.value]!==r)return;const h=document.createElement('div');h.className='avhd';h.innerHTML=Gami.avHtml(m[String(r.email).toLowerCase()],nome(r),56)+'<b>'+esc(r.email===EXEMPLO?'Aluno exemplo':nome(r))+'</b>';$('dossie').prepend(h);});requestAnimationFrame(()=>encaixa($('dossie')));montarCrono($('dossie').querySelector('.cronoBox'),r.respostas,r.email,'prof');const em=r.email;planoResumo(em).then(h=>{if(h&&LST[+sel.value]&&LST[+sel.value].email===em){const d=document.createElement('div');d.innerHTML=h;const alvo=$('dossie').querySelector('.dhead');const a=document.createElement('a');a.href='../estudos/?aluno='+encodeURIComponent(em)+'#alunos';a.className='btn';a.style.cssText='align-self:flex-start;text-decoration:none';a.innerHTML=ICO3('dashboard_do_aluno')+' Ver o dashboard de estudos deste aluno';const p=d.firstChild;(alvo?alvo.after(p):$('dossie').prepend(p));p.after(a);}});};
+  const sel=$('selAluno');{const fo=focoGet(),i=fo?LST.findIndex(r=>r.email===fo.email):-1;if(i>=0)sel.value=String(i);}
+  const mostra=()=>{const r=LST[+sel.value];if(r&&r.email!==EXEMPLO)focoSet(r.email,nome(r));$('dossie').innerHTML=dossie(r);if(window.Gami)Gami.avMapa().then(m=>{if(LST[+sel.value]!==r)return;const h=document.createElement('div');h.className='avhd';h.innerHTML=Gami.avHtml(m[String(r.email).toLowerCase()],nome(r),56)+'<b>'+esc(r.email===EXEMPLO?'Aluno exemplo':nome(r))+'</b>';$('dossie').prepend(h);});requestAnimationFrame(()=>encaixa($('dossie')));montarCrono($('dossie').querySelector('.cronoBox'),r.respostas,r.email,'prof');const em=r.email;planoResumo(em).then(h=>{if(h&&LST[+sel.value]&&LST[+sel.value].email===em){const d=document.createElement('div');d.innerHTML=h;const alvo=$('dossie').querySelector('.dhead');const a=document.createElement('a');a.href='../estudos/?aluno='+encodeURIComponent(em)+'#alunos';a.className='btn';a.style.cssText='align-self:flex-start;text-decoration:none';a.innerHTML=ICO3('dashboard_do_aluno')+' Ver o dashboard de estudos deste aluno';const p=d.firstChild;(alvo?alvo.after(p):$('dossie').prepend(p));p.after(a);}});};
   sel.onchange=mostra;$('antAl').onclick=()=>{sel.value=String(Math.max(0,+sel.value-1));mostra();};$('proxAl').onclick=()=>{sel.value=String(Math.min(LST.length-1,+sel.value+1));mostra();};
   $('csv').onclick=csv;mostra();}
 function dossie(r){const p=r.respostas;GID=0;
@@ -1295,11 +1296,15 @@ const EXEMPLO_RESP={nome:'Aluno Exemplo',whats:'(34) 99999-0000',cidade:'Uberlâ
  aulas_mat:'Ao vivo',horas_dia:{Seg:'4 h 30',Ter:'4 h 30',Qua:'4 h',Qui:'4 h 30',Sex:'4 h 30',Sáb:'4 h',Dom:'3 h'},disp:['Segunda|Tarde','Segunda|Noite','Terça|Tarde','Terça|Noite','Quarta|Tarde','Quinta|Tarde','Quinta|Noite','Sexta|Tarde','Sexta|Noite','Sábado|Manhã','Sábado|Tarde','Domingo|Manhã'],melhor_periodo:['Tarde','Noite'],
  local_principal:'No meu quarto',rev_tempo:'30 min',simulados:'Às vezes',
  nivel:{'Matemática':4,'Física':3,'Química':3,'Biologia':2,'Língua Portuguesa':2,'Literatura':3,'Língua estrangeira':1,'História':2,'Geografia':2,'Filosofia':3,'Sociologia':2,'Redação':3},redacao_freq:'A cada 15 dias',obstaculos:['Celular e redes sociais','Cansaço']};
-function verGet(){try{return JSON.parse(sessionStorage.getItem('bqufu-ver')||'null');}catch(e){return null;}}
-function verSet(v){try{v?sessionStorage.setItem('bqufu-ver',JSON.stringify(v)):sessionStorage.removeItem('bqufu-ver');}catch(e){}}
+/* aluno em foco da visão de professor: o último aluno escolhido em qualquer tela (Alunos, Dashboard, Ver como aluno, Mentoria) continua escolhido nas outras e ao atualizar a página */
+function focoGet(){try{return JSON.parse(localStorage.getItem('bqufu-foco')||'null');}catch(e){return null;}}
+function focoSet(email,nome){try{if(email&&email!==EXEMPLO)localStorage.setItem('bqufu-foco',JSON.stringify({email,nome:nome||email,t:Date.now()}));}catch(e){}}
+function verGet(){const fo=focoGet();if(fo&&fo.email)return fo;try{return JSON.parse(sessionStorage.getItem('bqufu-ver')||'null');}catch(e){return null;}}
+function verSet(v){try{v?sessionStorage.setItem('bqufu-ver',JSON.stringify(v)):sessionStorage.removeItem('bqufu-ver');}catch(e){}if(v&&v.email)focoSet(v.email,v.nome);}
 async function verOpcoes(){const sel=$('exAluno');const {data}=await SB.rpc('admin_lista');let L=(data||[]).filter(a=>a.email!==ADMIN&&a.email!==EXEMPLO);if(!IS_ADMIN)L=L.filter(a=>a.assessoria);
   L.sort((a,b)=>(a.nome||a.email).localeCompare(b.nome||b.email,'pt-BR',{sensitivity:'base'}));
-  sel.innerHTML=`<option value="${EXEMPLO}">★ Aluno exemplo</option>`+L.map(a=>`<option value="${esc(a.email)}">${esc(a.nome||a.email)}${a.assessoria?'':' (Curso de Matemática)'}</option>`).join('');sel.value=ALVO;
+  sel.innerHTML=`<option value="${EXEMPLO}">★ Aluno exemplo</option>`+L.map(a=>`<option value="${esc(a.email)}">${esc(a.nome||a.email)}${a.assessoria?'':' (Curso de Matemática)'}</option>`).join('');
+  if(ALVO!==EXEMPLO&&!L.some(a=>a.email===ALVO)){try{sessionStorage.removeItem('bqufu-ver');localStorage.removeItem('bqufu-foco');}catch(e){}sel.value=EXEMPLO;modoExemplo(true);return;}sel.value=ALVO;
   sel.onchange=()=>{const o=sel.selectedOptions[0];verSet({email:sel.value,nome:o.textContent});modoExemplo(true);};}
 async function modoExemplo(on){const v=verGet();EXMODO=on;ALVO=on?((v&&v.email)||EXEMPLO):EMAIL;try{on?sessionStorage.setItem('bqufu-exemplo','assessoria'):(sessionStorage.removeItem('bqufu-exemplo'),verSet(null));}catch(e){}
   if(on){verOpcoes();$('exObs').textContent=ALVO===EXEMPLO?'Nada aqui entra nas estatísticas da turma.':'O que você alterar no cronograma fica salvo para o aluno.';}
@@ -1586,8 +1591,8 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796498916" defer></script>
-<script src="../js/gamificacao.js?v=1796498916" defer></script>
-<script src="../js/menu.js?v=1796498916" defer></script>
+<script src="../js/presenca.js?v=1796505587" defer></script>
+<script src="../js/gamificacao.js?v=1796505587" defer></script>
+<script src="../js/menu.js?v=1796505587" defer></script>
 </body>
 </html>

@@ -382,8 +382,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1796498916"></script>
-<script>(function(){var V='1796498916';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1796505587"></script>
+<script>(function(){var V='1796505587';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -653,12 +653,16 @@ function encerrar(s){const seg=Math.round(decorrido(s)/1000);if(s.rodando){s.acu
     if(f.mk&&f.mk.checked)await SB.from(MENTORADO?'m_plano_feito':'plano_feito').insert({email:s.email,item:s.item});
     gravaS(null);d.remove();telaSala();
     if(e>0&&!VER_REAL())anotaErros({sessao:r.data&&r.data.id,materia:s.livre?'':s.materia,item:s.item,assunto:s.assunto,n:e,disc:det&&det.disc},()=>{});};}
-function verGet(){try{return JSON.parse(sessionStorage.getItem('bqufu-ver')||'null');}catch(e){return null;}}
-function verSet(v){try{v?sessionStorage.setItem('bqufu-ver',JSON.stringify(v)):sessionStorage.removeItem('bqufu-ver');}catch(e){}}
+/* aluno em foco da visão de professor: o último aluno escolhido em qualquer tela (Alunos, Dashboard, Ver como aluno, Mentoria) continua escolhido nas outras e ao atualizar a página */
+function focoGet(){try{return JSON.parse(localStorage.getItem('bqufu-foco')||'null');}catch(e){return null;}}
+function focoSet(email,nome){try{if(email&&email!==EXEMPLO)localStorage.setItem('bqufu-foco',JSON.stringify({email,nome:nome||email,t:Date.now()}));}catch(e){}}
+function verGet(){const fo=focoGet();if(fo&&fo.email)return fo;try{return JSON.parse(sessionStorage.getItem('bqufu-ver')||'null');}catch(e){return null;}}
+function verSet(v){try{v?sessionStorage.setItem('bqufu-ver',JSON.stringify(v)):sessionStorage.removeItem('bqufu-ver');}catch(e){}if(v&&v.email)focoSet(v.email,v.nome);}
 const VER_REAL=()=>EXMODO&&!MVER&&ALVO!==EXEMPLO;
 async function verOpcoes(){const sel=$('exAluno');if(!sel)return;const {data}=await SB.rpc('admin_lista');let L=(data||[]).filter(a=>a.email!==ADMIN&&a.email!==EXEMPLO);if(!REAL_ADMIN)L=L.filter(a=>a.assessoria);
   L.sort((a,b)=>(a.nome||a.email).localeCompare(b.nome||b.email,'pt-BR',{sensitivity:'base'}));
-  sel.innerHTML=`<option value="${EXEMPLO}">★ Aluno exemplo</option>`+L.map(a=>`<option value="${esc(a.email)}">${esc(a.nome||a.email)}${a.assessoria?'':' (Curso de Matemática)'}</option>`).join('');sel.value=ALVO;
+  sel.innerHTML=`<option value="${EXEMPLO}">★ Aluno exemplo</option>`+L.map(a=>`<option value="${esc(a.email)}">${esc(a.nome||a.email)}${a.assessoria?'':' (Curso de Matemática)'}</option>`).join('');
+  if(ALVO!==EXEMPLO&&!L.some(a=>a.email===ALVO)){ALVO=EXEMPLO;PLANO=null;sel.value=ALVO;if($('tabPainel').classList.contains('on'))telaPainel(ALVO);else telaSala();}sel.value=ALVO;
   sel.onchange=()=>{const o=sel.selectedOptions[0];verSet({email:sel.value,nome:o.textContent});ALVO=sel.value;PLANO=null;
     if($('tabPainel').classList.contains('on'))telaPainel(ALVO);else telaSala();};}
 function ASSESSORIA_ALVO(){return EXMODO||ASSESSORIA||REC.includes('plano');}
@@ -1151,8 +1155,8 @@ async function telaAlunos(email){abas('tabAlunos');
   if(!LALUNOS){const {data}=await SB.rpc('admin_lista');LALUNOS=(data||[]).filter(a=>a.email!==ADMIN&&a.email!==EXEMPLO).sort((a,b)=>(b.assessoria-a.assessoria)||(a.nome||a.email).localeCompare(b.nome||b.email,'pt-BR',{sensitivity:'base'}));
     if(REAL_ADMIN){const m=await SB.rpc('m_lista');(m.data||[]).filter(x=>x.email!=='exemplo.mentoria@preparaufu.com.br').forEach(x=>{const t=LALUNOS.find(y=>y.email===x.email);if(t)t.mentoria=true;else LALUNOS.push({email:x.email,nome:x.nome,assessoria:true,mentoria:true,so_mentoria:true});});}}
   if(!LALUNOS.length){$('app').innerHTML='<div class="card"><p class="pend">Nenhum aluno cadastrado.</p></div>';return;}
-  const al=email&&LALUNOS.find(a=>a.email===email)?email:LALUNOS[0].email;
-  const AVS=window.Gami?await Gami.avMapa():{};const aSel=LALUNOS.find(x=>x.email===al)||{};
+  const fo=focoGet(),al=email&&LALUNOS.find(a=>a.email===email)?email:(fo&&LALUNOS.find(a=>a.email===fo.email)?fo.email:LALUNOS[0].email);
+  const AVS=window.Gami?await Gami.avMapa():{};const aSel=LALUNOS.find(x=>x.email===al)||{};focoSet(al,aSel.nome);
   const cab=`<div class="card dtop">${window.Gami?Gami.avHtml(AVS[String(al).toLowerCase()],aSel.nome||al,48):''}<h2>Dashboard do aluno</h2><select id="selAl">${LALUNOS.map(a=>`<option value="${esc(a.email)}"${a.email===al?' selected':''}>${esc(a.nome||a.email)}${a.so_mentoria?' (Mentoria individual)':a.assessoria?'':' (Curso de Matemática)'}</option>`).join('')}</select><button class="btn" id="alAnt">‹</button><button class="btn" id="alProx">›</button></div>`;
   history.replaceState(null,'','?aluno='+encodeURIComponent(al)+'#alunos');
   telaPainel(al,cab);}
@@ -1227,8 +1231,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796498916" defer></script>
-<script src="../js/gamificacao.js?v=1796498916" defer></script>
-<script src="../js/menu.js?v=1796498916" defer></script>
+<script src="../js/presenca.js?v=1796505587" defer></script>
+<script src="../js/gamificacao.js?v=1796505587" defer></script>
+<script src="../js/menu.js?v=1796505587" defer></script>
 </body>
 </html>

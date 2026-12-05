@@ -434,9 +434,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos mentorados</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796498916"></script>
-<script src="../js/estatisticas.js?v=1796498916"></script>
-<script>(function(){var V='1796498916';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796505587"></script>
+<script src="../js/estatisticas.js?v=1796505587"></script>
+<script>(function(){var V='1796505587';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -462,7 +462,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796498916"></script>
+<script src="../js/visor.js?v=1796505587"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1505,7 +1505,8 @@ function menuM(){const adm=IS_ADMIN&&!EXMODO,aluno=!IS_ADMIN||EXMODO;
 function telaGeral(){telaMentorados();}
 function telaResp(){telaMentorados();}
 function modoExemplo(on){if(on)entraAluno(EXEMPLO,'Aluno Exemplo da Mentoria');else saiAluno();}
-function entraAluno(email,nome){EXMODO=true;ALVO=email;ANOME=nome||email;try{sessionStorage.setItem('bqufu-mentoria-ver',JSON.stringify({email,nome:ANOME}));}catch(e){}menuM();telaInicio();window.scrollTo(0,0);}
+function mVerSet(v){sessionStorage.setItem('bqufu-mentoria-ver',JSON.stringify(v));try{if(v&&v.email&&v.email!==EXEMPLO)localStorage.setItem('bqufu-foco',JSON.stringify({email:v.email,nome:v.nome||v.email,t:Date.now()}));}catch(e){}}
+function entraAluno(email,nome){EXMODO=true;ALVO=email;ANOME=nome||email;try{mVerSet(({email,nome:ANOME}));}catch(e){}menuM();telaInicio();window.scrollTo(0,0);}
 function saiAluno(){if(PURO){PURO=false;IS_ADMIN=true;}try{sessionStorage.removeItem('bqufu-mentoria-puro');}catch(e){}EXMODO=false;ALVO=EMAIL;ANOME='';try{sessionStorage.removeItem('bqufu-mentoria-ver');}catch(e){}menuM();telaMentorados();}
 function mdlg(html,cor){const d=document.createElement('div');d.className='mdlg';d.innerHTML=`<div class="mbox" style="--c:${cor||'#16304F'}">${html}</div>`;document.body.appendChild(d);
   const fecha=()=>d.remove();d.onclick=e=>{if(e.target===d||e.target.closest('[data-fecha]'))fecha();};return [d,fecha];}
@@ -1670,11 +1671,11 @@ async function telaDashs(){abas('tabDashs');$('app').innerHTML='<p class="pend">
   const cd=a=>`<button class="mcard" data-d="${esc(a.email)}" data-n="${esc(a.nome)}">${AVMM[String(a.email).toLowerCase()]&&window.Gami?Gami.avHtml(AVMM[String(a.email).toLowerCase()],a.nome,44):`<span class="mav">${esc(iniciais(a.nome))}</span>`}<span class="mci"><b>${esc(a.nome)}</b><small>${a.itens?`Plano: ${a.feitos} de ${a.itens} assuntos (${Math.round(100*a.feitos/a.itens)}%)`:'Plano ainda não montado'}</small>${a.desativado_em?'<span class="mtags"><i class="t ruim">acesso desativado</i></span>':''}</span><span class="seta">›</span></button>`;
   $('app').innerHTML=`<div class="intro"><h2>Dashboard dos mentorados</h2><p>Escolha o aluno da mentoria individual para ver o Dashboard dele: tempo de estudo, questões, aproveitamento por matéria, plano, conquistas e simulados.</p></div>
    <div class="mgrid">${at.map(cd).join('')||'<p class="pend">Nenhum mentorado ainda.</p>'}</div>${ds.length?`<h3 style="margin:18px 0 8px">Com acesso desativado</h3><div class="mgrid" style="opacity:.72">${ds.map(cd).join('')}</div>`:''}`;
-  $('app').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{EXMODO=true;ALVO=b.dataset.d;ANOME=b.dataset.n;try{sessionStorage.setItem('bqufu-mentoria-ver',JSON.stringify({email:ALVO,nome:ANOME}));}catch(e){}menuM();telaDash();window.scrollTo(0,0);});}
+  $('app').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{EXMODO=true;ALVO=b.dataset.d;ANOME=b.dataset.n;try{mVerSet(({email:ALVO,nome:ANOME}));}catch(e){}menuM();telaDash();window.scrollTo(0,0);});}
 async function telaDash(){abas('tabDash');
   await dashM(ALVO,'');if(!$('tabDash').classList.contains('on'))return;const app=$('app');const w=document.createElement('div');w.className='dashm';while(app.firstChild)w.appendChild(app.firstChild);app.appendChild(w);
   if(IS_ADMIN&&EXMODO&&!PURO&&MLISTA&&MLISTA.length>1){const t=document.createElement('div');t.className='intro';t.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px';t.innerHTML=`<b>Dashboard de</b><select id="dSel" style="flex:1;min-width:220px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit">${MLISTA.filter(a=>a.email!==EXEMPLO||ALVO===EXEMPLO).map(a=>`<option value="${esc(a.email)}"${a.email===ALVO?' selected':''}>${esc(a.nome)}${a.desativado_em?' (desativado)':''}</option>`).join('')}</select>`;w.insertBefore(t,w.firstChild);
-    t.querySelector('#dSel').onchange=e=>{const a=MLISTA.find(x=>x.email===e.target.value);if(!a)return;ALVO=a.email;ANOME=a.nome;try{sessionStorage.setItem('bqufu-mentoria-ver',JSON.stringify({email:ALVO,nome:ANOME}));}catch(e){}menuM();telaDash();};}
+    t.querySelector('#dSel').onchange=e=>{const a=MLISTA.find(x=>x.email===e.target.value);if(!a)return;ALVO=a.email;ANOME=a.nome;try{mVerSet(({email:ALVO,nome:ANOME}));}catch(e){}menuM();telaDash();};}
   /* conquistas + simulados (js/gamificacao.js) */
   const ex=document.createElement('div');ex.innerHTML=`<div class="card" style="margin-top:16px"><h3 style="margin:0 0 10px">Conquistas</h3><div id="pnConq"></div></div><div style="margin-top:16px" id="pnSim"></div>${EXMODO?'<div class="card" style="margin-top:16px"><details><summary style="cursor:pointer;font-weight:800">Ver todos os troféus</summary><div id="pnTrof" style="margin-top:14px"></div></details></div>':''}`;w.appendChild(ex);
   const espera=()=>window.Gami?Promise.resolve(window.Gami):new Promise(r=>{const t=setInterval(()=>{if(window.Gami){clearInterval(t);r(window.Gami);}},100);});
@@ -1783,7 +1784,7 @@ function mDesc(id){const o=[id];for(let i=0;i<o.length;i++)MP.filter(x=>x.parent
 const mCnt=id=>mDesc(id).reduce((t,d)=>t+MA.filter(f=>f.pasta===d).length,0);
 async function mCarrega(){const [p,a]=await Promise.all([SB.from('m_pastas').select('*').order('criado'),SB.from('m_arquivos').select('id,pasta')]);MP=p.data||[];MA=a.data||[];}
 const cardMP=x=>{const ns=mFilhos(x.id).length;return `<button class="mpasta" data-p="${x.id}"><span class="mpi">${ICO3('pasta')}</span><b>${esc(x.nome)}</b>${x.descricao?`<small>${esc(x.descricao)}</small>`:''}<span class="mpc">${ns?ns+' subpasta(s) · ':''}${mCnt(x.id)} arquivo(s) · ${x.email?'só '+(IS_ADMIN?'deste aluno':'sua'):'para todos'}</span></button>`;};
-async function listaPastas(gerais){$('app').innerHTML='<p class="pend">Carregando…</p>';await mCarrega();
+async function listaPastas(gerais){$('app').innerHTML='<p class="pend">Carregando…</p>';if(/^#(materiais|gerais)\//.test(location.hash))history.replaceState(null,'',gerais?'#gerais':'#materiais');await mCarrega();
   const L=mFilhos(null).filter(x=>gerais?!x.email:(!x.email||x.email===ALVO)).sort((x,y)=>(x.email?0:1)-(y.email?0:1));
   $('app').innerHTML=`<div class="intro"><h2>${gerais?'Materiais para todos os mentorados':'Materiais'}</h2><p>${gerais?'Pastas que aparecem para todos os alunos da mentoria individual.':IS_ADMIN?`Pastas só de ${esc(ANOME)} e as pastas para todos os mentorados.`:'Os seus materiais da mentoria: os arquivos só seus e os materiais para todos os alunos da mentoria.'}</p>${IS_ADMIN?`<button class="btn pri" id="pNova" style="margin-top:10px">+ Nova pasta ${gerais?'para todos':'só para '+esc((ANOME||'').split(' ')[0])}</button>`:''}</div>
    <div class="mpastas">${L.map(cardMP).join('')||'<p class="pend">Nenhuma pasta ainda.</p>'}</div>`;
@@ -1804,7 +1805,9 @@ function renomeiaInline(b,nomeAtual,salva){const row=b.closest('.arq,.marq'),tit
     w.querySelectorAll('button').forEach(x=>x.disabled=true);try{await salva(n);}catch(e){alert('Não foi possível renomear: '+(e.message||e));w.querySelectorAll('button').forEach(x=>x.disabled=false);return;}};
   w.querySelector('.pri').onclick=ok;w.querySelector('.btn:not(.pri)').onclick=sai;
   inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok();}else if(e.key==='Escape'){e.preventDefault();sai();}};}
-async function abrePastaM(p,gerais){$('app').innerHTML='<p class="pend">Carregando…</p>';if(!MP.length)await mCarrega();
+/* pasta aberta fica no endereço (#materiais/<id> ou #gerais/<id>): ao atualizar a página, continua nela */
+function abrePastaHash(){const m=location.hash.match(/^#(materiais|gerais)\/(.+)$/);if(!m)return;(async()=>{await mCarrega();const p=MP.find(x=>x.id===m[2]);if(p)abrePastaM(p,m[1]==='gerais');})();}
+async function abrePastaM(p,gerais){if(p)history.replaceState(null,'',(gerais?'#gerais/':'#materiais/')+p.id);$('app').innerHTML='<p class="pend">Carregando…</p>';if(!MP.length)await mCarrega();
   const {data}=await SB.from('m_arquivos').select('*').eq('pasta',p.id).order('criado',{ascending:false});const L=data||[];const S=mFilhos(p.id);
   const cam=[];let q=p;while(q){cam.unshift(q);q=MP.find(x=>x.id===q.parent);}
   $('app').innerHTML=`<div class="intro"><div class="mmig"><button class="btn" data-ir="">‹ ${gerais?'Materiais para todos':'Materiais'}</button>${cam.slice(0,-1).map(x=>`<span>›</span><button class="btn" data-ir="${x.id}">${esc(x.nome)}</button>`).join('')}</div><h2 style="margin-top:10px">${ICO3('pasta')} ${esc(p.nome)}</h2>${p.descricao?`<p>${esc(p.descricao)}</p>`:''}${IS_ADMIN?`<div class="mbt" style="margin-top:10px"><label class="btn pri">${ICO3('enviar_arquivos')} Enviar arquivos<input type="file" multiple hidden id="pUp"></label><button class="btn" id="pTur">${ICO3('material_anexado')} Usar documento das turmas</button><button class="btn" id="pSub">+ Subpasta</button><button class="btn" id="pEd">${ICO3('editar')} Alterar pasta</button><button class="btn" id="pDel">Excluir pasta</button></div><p class="mmsg" id="pMsg"></p>`:''}</div>
@@ -1857,8 +1860,10 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
   $('exPuro').onclick=()=>{const atual=MTABS.find(t=>$(t).classList.contains('on'));PURO=!PURO;IS_ADMIN=!PURO;try{PURO?sessionStorage.setItem('bqufu-mentoria-puro','1'):sessionStorage.removeItem('bqufu-mentoria-puro');}catch(e){}menuM();const mapa={tabInicio:telaInicio,tabDash:telaDash,tabPlano:()=>telaPlano(),tabCrono:telaCrono,tabEnc:telaEnc,tabMat:telaMat,tabForm:telaForm,tabFaq:telaFaq};(mapa[atual]||telaInicio)();window.scrollTo(0,0);};
   if(IS_ADMIN){let v=null;try{v=JSON.parse(sessionStorage.getItem('bqufu-mentoria-ver')||'null');}catch(e){}let pu=null;try{pu=sessionStorage.getItem('bqufu-mentoria-puro');}catch(e){}
     if(v&&v.email&&pu){PURO=true;IS_ADMIN=false;entraAluno(v.email,v.nome);return;}
-    try{sessionStorage.removeItem('bqufu-mentoria-ver');sessionStorage.removeItem('bqufu-mentoria-puro');}catch(e){}menuM();telaMentorados();}
-  else{const {data:me}=await SB.from('mentorados').select('nome').eq('email',EMAIL).maybeSingle();ANOME=me?me.nome:'';menuM();telaInicio();}}
+    let recarga=false;try{recarga=(performance.getEntriesByType('navigation')[0]||{}).type==='reload';}catch(e){}
+    if(v&&v.email&&(recarga||/^#(inicio|dashboard|plano|cronograma|perfil|encontros|duvidas|materiais)/.test(location.hash))){menuM();entraAluno(v.email,v.nome);abrePastaHash();return;}
+    try{sessionStorage.removeItem('bqufu-mentoria-ver');sessionStorage.removeItem('bqufu-mentoria-puro');}catch(e){}menuM();telaMentorados();abrePastaHash();}
+  else{const {data:me}=await SB.from('mentorados').select('nome').eq('email',EMAIL).maybeSingle();ANOME=me?me.nome:'';menuM();telaInicio();abrePastaHash();}}
 entrar();
 </script>
 <style>
@@ -2038,8 +2043,8 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1796498916" defer></script>
-<script src="../js/gamificacao.js?v=1796498916" defer></script>
-<script src="../js/menu.js?v=1796498916" defer></script>
+<script src="../js/presenca.js?v=1796505587" defer></script>
+<script src="../js/gamificacao.js?v=1796505587" defer></script>
+<script src="../js/menu.js?v=1796505587" defer></script>
 </body>
 </html>

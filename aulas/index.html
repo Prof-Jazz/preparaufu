@@ -229,7 +229,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1796498916';var K='bqufu-recarga-';
+<script>(function(){var V='1796505587';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -255,7 +255,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796498916"></script>
+<script src="../js/visor.js?v=1796505587"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -317,12 +317,12 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
   try{const {data:ar}=await SB.rpc('minhas_areas');MENT_A=!REAL_ADMIN&&!!(ar&&ar.mentoria&&!ar.turma);}catch(e){}
   if(REAL_ADMIN){try{const v=JSON.parse(sessionStorage.getItem('bqufu-mentoria-ver')||'null');if(sessionStorage.getItem('bqufu-mentoria-puro')&&v&&v.email){MENT_A=true;MVER_A=v.email;}}catch(e){}}
   if(MENT_A){document.body.classList.add('ment');IS_ADMIN=false;$('tabMat').hidden=true;$('tabEx').hidden=true;const h=document.querySelector('.ttl h1'),q=document.querySelector('.ttl p');if(h)h.textContent='Agenda de estudos';if(q)q.textContent='Planeje os seus horários de estudo, dia a dia';
-    if(!location.hash||location.hash==='#materiais')history.replaceState(null,'','#agenda');telaAgenda();return;}
+    if(!location.hash||/^#materiais/.test(location.hash))history.replaceState(null,'','#agenda');telaAgenda();return;}
   $('tabAg').onclick=()=>{history.replaceState(null,'','#agenda');telaAgenda();};
   $('tabMat').onclick=()=>{history.replaceState(null,'','#materiais');telaMat();};
   if(REAL_ADMIN){$('tabEx').hidden=false;try{EXT=sessionStorage.getItem('bqufu-exemplo');}catch(e){}
     $('tabEx').onclick=()=>exemplo('assessoria');$('exSair').onclick=()=>exemplo(null);$('exTurma').onchange=()=>exemplo($('exTurma').value);aplicaEx();}
-  if(location.hash==='#materiais')telaMat();else telaAgenda();}
+  const mh=location.hash.match(/^#materiais(?:\/(.+))?$/);if(mh)telaMat(mh[1]?decodeURIComponent(mh[1]):null);else telaAgenda();}
 function aplicaEx(){IS_ADMIN=REAL_ADMIN&&!EXT;$('exBar').hidden=!EXT;$('tabEx').hidden=!REAL_ADMIN||!!EXT;if(EXT)$('exTurma').value=EXT;}
 function exemplo(t){EXT=t;PLANO_A=null;CRONO_A=[];try{t?sessionStorage.setItem('bqufu-exemplo',t):sessionStorage.removeItem('bqufu-exemplo');}catch(e){}aplicaEx();
   if($('tabMat').classList.contains('on'))telaMat();else telaAgenda();}
@@ -564,10 +564,10 @@ function editarEvento(a,dia){const novoEv=!a;a=a||{data:dia,ini:'19:00',fim:'20:
 /* ---------- materiais ---------- */
 async function telaMat(pasta){abas('tabMat');$('app').innerHTML='<p class="pend">Carregando os materiais…</p>';
   try{await carregar();}catch(e){$('app').innerHTML=`<div class="card"><p class="pend">${esc(e.message)}</p></div>`;return;}
-  if(pasta)abrePasta(pasta);else desenhaPastas();}
+  if(pasta&&(pasta==='__aulas'||PASTAS.some(x=>x.id===pasta)))abrePasta(pasta);else desenhaPastas();}
 function cardSub(p){const n=nArq(p.id),ns=filhos(p.id).length;return `<button class="subp" data-p="${p.id}" title="${esc(p.nome)}"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h12l5 5h17a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#E3D51F"/></svg><span><b>${esc(p.nome)}</b><small>${ns?ns+' subpasta'+(ns===1?'':'s')+' · ':''}${n} arquivo${n===1?'':'s'}</small></span></button>`;}
 function cardPasta(p){const n=nArq(p.id),ns=filhos(p.id).length;return `<button class="pasta" data-p="${p.id}" title="${esc(p.nome)}">${p.capa?`<div class="capa" role="img" aria-label="${esc(p.nome)}" style="background-image:url('${esc(capaURL(p.capa))}')"></div>`:`<div class="capa ph"><i></i></div><div class="ov"><b>${esc(p.nome)}</b>${p.descricao?`<span>${esc(p.descricao)}</span>`:''}<span>${ns?ns+' subpasta'+(ns===1?'':'s')+' · ':''}${n} arquivo${n===1?'':'s'}</span></div>`}</button>`;}
-function desenhaPastas(){
+function desenhaPastas(){if(/^#materiais\//.test(location.hash))history.replaceState(null,'',location.search+'#materiais');
   const comAula=AULAS.filter(a=>ARQ.some(f=>f.aula===a.id));const T=filhos(null);
   $('app').innerHTML=`<div class="card mhead"><div style="flex:1;min-width:220px"><h2 class="t">Materiais</h2><p class="pend" style="margin:2px 0 0">${IS_ADMIN?'Crie pastas e subpastas. Em cada documento você escolhe para quem ele fica liberado (Assessoria, Curso de Matemática ou os dois). A pasta só aparece para o aluno se tiver algum documento liberado para a turma dele.':'PDFs, imagens, planejamentos e tudo o que o Prof. Jazz disponibilizar para você.'}</p></div>${IS_ADMIN?'<button class="btn pri" id="novaPasta">+ Nova pasta</button>':''}</div>
    <div class="pastas">${T.map(cardPasta).join('')}
@@ -575,7 +575,7 @@ function desenhaPastas(){
    ${!T.length&&!comAula.length?`<div class="card"><p class="pend" style="margin:0">${IS_ADMIN?'Nenhuma pasta ainda. Clique em “+ Nova pasta” para começar.':'Ainda não há materiais disponíveis para a sua turma.'}</p></div>`:''}`;
   $('app').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>abrePasta(b.dataset.p));
   if(IS_ADMIN)$('novaPasta').onclick=()=>editarPasta(null,null);}
-function abrePasta(id){
+function abrePasta(id){history.replaceState(null,'',location.search+'#materiais/'+id); /* ao atualizar a página, continua nesta pasta */
   if(id==='__aulas'){const L=AULAS.filter(a=>ARQ.some(f=>f.aula===a.id));
     $('app').innerHTML=`<button class="voltar" id="volta">‹ Todas as pastas</button><div class="card"><h2 class="t">Materiais das aulas</h2><p class="pend" style="margin:2px 0 14px">Os arquivos anexados às aulas da agenda.</p>${L.map(a=>{const d=parse(a.data);return `<h4 style="margin:14px 0 8px;font:700 16px var(--display)">${d.getDate()}/${String(d.getMonth()+1).padStart(2,'0')} · ${esc(titulo(a))}</h4><div class="arqs">${ARQ.filter(f=>f.aula===a.id).map(f=>linhaArq(f,IS_ADMIN)).join('')}</div>`;}).join('')}</div>`;
     $('volta').onclick=desenhaPastas;ligaArqs($('app'),()=>abrePasta('__aulas'));return;}
@@ -621,7 +621,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   try{const d=a.dataset.d,ini=new Date(d+'T'+(a.dataset.i||'00:00').slice(0,5)+':00'),fim=new Date(d+'T'+(a.dataset.f||'23:59').slice(0,5)+':00'),ag=new Date();
     if(ag>=new Date(ini.getTime()-30*60000)&&ag<=new Date(fim.getTime()+15*60000))SB.auth.getSession().then(r=>{const em=r&&r.data&&r.data.session&&(r.data.session.user.email||'').toLowerCase();if(em&&!sessionStorage.getItem('bqufu-exemplo'))SB.from('gam_eventos').insert({email:em,tipo:'ao_vivo',ref:String(a.dataset.aov)}).then(()=>{});});}catch(err){}});
 </script>
-<script src="../js/presenca.js?v=1796498916" defer></script>
-<script src="../js/menu.js?v=1796498916" defer></script>
+<script src="../js/presenca.js?v=1796505587" defer></script>
+<script src="../js/menu.js?v=1796505587" defer></script>
 </body>
 </html>
