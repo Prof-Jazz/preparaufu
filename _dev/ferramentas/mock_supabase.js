@@ -12,6 +12,8 @@
   Q.prototype.eq=function(k,v){this.f.push(r=>r[k]==v);return this;};
   Q.prototype.gte=function(k,v){this.f.push(r=>r[k]>=v);return this;};
   Q.prototype.in=function(k,v){this.f.push(r=>v.includes(r[k]));return this;};
+  Q.prototype.gt=function(k,v){this.f.push(r=>r[k]>v);return this;};Q.prototype.lt=function(k,v){this.f.push(r=>r[k]<v);return this;};Q.prototype.lte=function(k,v){this.f.push(r=>r[k]<=v);return this;};Q.prototype.neq=function(k,v){this.f.push(r=>r[k]!=v);return this;};
+  Q.prototype.not=function(k,op,v){this.f.push(r=>op==='is'?r[k]!==v&&!(v===null&&r[k]==null):r[k]!=v);return this;};Q.prototype.is=function(k,v){this.f.push(r=>v===null?r[k]==null:r[k]===v);return this;};
   Q.prototype.order=function(k,o){this.o=[k,!(o&&o.ascending===false)];return this;};
   Q.prototype.maybeSingle=function(){this.sg=true;return this;};
   Q.prototype.insert=function(row){this.op='insert';this.payload=row;return this;};

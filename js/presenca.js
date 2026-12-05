@@ -199,6 +199,54 @@
     }catch(e){}
   }
   window.lembreteHoje=lembreteHoje;
+  /* Aviso "material novo no ar": barra discreta no rodapé (igual à de atualização da plataforma) quando o professor libera
+     material para a turma do aluno (arquivos.liberado_em; RLS só devolve o que ele pode ver) ou põe na pasta da mentoria
+     (m_arquivos.criado). Visto = localStorage 'bqufu-mat-visto-<email>' (ao clicar ou fechar). Na primeira vez olha os
+     últimos 7 dias. Aparece no máximo uma vez por sessão para o mesmo material. Equipe não recebe. */
+  function avisoMaterial(){
+    try{
+      if(typeof SB==='undefined'||!SB||document.getElementById('matNovo'))return;
+      SB.auth.getSession().then(function(r){
+        if(!r||!r.data||!r.data.session)return;var eu=(r.data.session.user.email||'').toLowerCase();
+        SB.rpc('is_staff').then(function(st){if(st&&st.data)return;
+          SB.rpc('minhas_areas').then(function(ar){var A=(ar&&ar.data)||{};if(!A.turma&&!A.mentoria)return;
+            var kv='bqufu-mat-visto-'+eu,desde=null;try{desde=localStorage.getItem(kv);}catch(e){}
+            if(!desde)desde=new Date(Date.now()-7*864e5).toISOString();
+            var ult='';try{ult=sessionStorage.getItem('bqufu-mat-ult')||'';}catch(e){}
+            var pt=A.turma?SB.from('arquivos').select('id,nome,pasta,liberado_em').gt('liberado_em',desde).order('liberado_em',{ascending:false}).limit(30).then(function(x){return (x&&x.data)||[];},function(){return [];}):Promise.resolve([]);
+            var pm=A.mentoria?SB.from('m_arquivos').select('id,nome,pasta,criado').gt('criado',desde).order('criado',{ascending:false}).limit(30).then(function(x){return (x&&x.data)||[];},function(){return [];}):Promise.resolve([]);
+            Promise.all([pt,pm]).then(function(R){
+              var L=[],vis={};
+              R[0].forEach(function(f){if(!f.pasta)return;var k=f.nome.toLowerCase();if(vis[k])return;vis[k]=1;L.push({nome:f.nome,pasta:f.pasta,em:f.liberado_em,ment:false});});
+              R[1].forEach(function(f){var k=f.nome.toLowerCase();if(vis[k])return;vis[k]=1;L.push({nome:f.nome,pasta:f.pasta,em:f.criado,ment:true});});
+              if(!L.length)return;L.sort(function(a,b){return a.em<b.em?1:-1;});
+              if(ult&&L[0].em<=ult)return;   /* já mostrado nesta sessão e nada mais novo */
+              var tabs=[L[0].ment?'m_pastas':'pastas',[L[0].pasta]];
+              SB.from(tabs[0]).select('id,nome').in('id',tabs[1]).then(function(pp){var PN={};((pp&&pp.data)||[]).forEach(function(p){PN[p.id]=p.nome;});
+                if(document.getElementById('matNovo'))return;
+                var e=function(t){return String(t||'').replace(/[<>&"]/g,'');},sem=function(n){return n.replace(/\.[A-Za-z0-9]{1,6}$/,'');};
+                var um=L[0],mesma=L.every(function(x){return x.pasta===um.pasta&&x.ment===um.ment;});
+                var txt=L.length===1?'Material novo no ar: <b>'+e(sem(um.nome))+'</b>'+(PN[um.pasta]?' <span style="opacity:.8">(pasta '+e(PN[um.pasta])+')</span>':'')+'.'
+                  :'Acabamos de liberar '+L.length+' materiais novos: <b>'+e(sem(L[0].nome))+'</b>, <b>'+e(sem(L[1].nome))+'</b>'+(L.length>2?' e mais '+(L.length-2):'')+'.';
+                var base=um.ment?'/mentoria/#materiais':'/aulas/#materiais',dest=mesma&&um.pasta?base+'/'+um.pasta:base;
+                var d=document.createElement('div');d.id='matNovo';d.setAttribute('role','status');
+                d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:2147482990;display:flex;align-items:center;gap:10px;background:#16304F;color:#fff;border:1px solid rgba(242,200,17,.55);border-left:5px solid #F2C811;border-radius:12px;padding:10px 10px 10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:500 14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:min(620px,calc(100vw - 32px));animation:matSobe .35s ease';
+                d.innerHTML='<style>@keyframes matSobe{from{opacity:0;transform:translate(-50%,12px)}}</style><img src="/img/icones/pasta.webp" alt="" aria-hidden="true" style="width:30px;height:30px;flex:none"><button type="button" data-a style="background:none;border:0;color:#fff;font:inherit;cursor:pointer;text-align:left;padding:0">'+txt+' <u style="color:#F2C811;font-weight:700;white-space:nowrap">Ver agora</u></button><button type="button" data-x aria-label="Fechar" title="Fechar" style="background:rgba(255,255,255,.14);border:0;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font:700 16px/1 system-ui,sans-serif;flex:none">×</button>';
+                var visto=function(){try{localStorage.setItem(kv,new Date().toISOString());}catch(x){}d.remove();};
+                d.querySelector('[data-a]').onclick=function(){visto();if(location.pathname+location.hash===dest)location.reload();else location.href=dest;};
+                d.querySelector('[data-x]').onclick=visto;
+                /* se a barra de atualização da plataforma estiver aberta, fica logo acima dela */
+                var up=[].slice.call(document.body.children).filter(function(x){return x!==d&&/Saiu uma atualização/.test(x.textContent||'');})[0];if(up)d.style.bottom=(16+up.offsetHeight+10)+'px';
+                try{sessionStorage.setItem('bqufu-mat-ult',L[0].em);}catch(x){}
+                document.body.appendChild(d);});
+            });
+          },function(){});
+        },function(){});
+      });
+    }catch(e){}
+  }
+  window.avisoMaterial=avisoMaterial;
+  ativo(avisoMaterial,3000);setInterval(function(){if(!document.hidden)avisoMaterial();},600000);
   ativo(lembreteHoje,2000);setInterval(function(){if(!document.hidden)lembreteHoje();},300000);
   function modoAlunoMentoria(){
     try{
