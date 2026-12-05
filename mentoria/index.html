@@ -37,6 +37,7 @@
 .mmig{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mmig span{color:var(--muted)}
 .ptl{max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:12px;margin-top:8px}.ptg{display:flex;flex-direction:column;gap:4px}.ptg b{font-size:14px}.pti{display:flex;align-items:center;gap:7px;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:9px;cursor:pointer}.pti[hidden]{display:none}.pti small{color:var(--muted);margin-left:auto}
 #ptBusca{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:500 14px var(--body)}
+.ico3d{width:1.35em;height:1.35em;vertical-align:-.32em;object-fit:contain;display:inline-block;flex:none;-webkit-user-drag:none;user-select:none}.ico .ico3d{width:42px;height:42px}.pic:has(.ico3d){background:none!important}.pic .ico3d{width:40px;height:40px}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mentoria Individual · Prof. Jazz</title>
@@ -419,9 +420,9 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos mentorados</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796430470"></script>
-<script src="../js/estatisticas.js?v=1796430470"></script>
-<script>(function(){var V='1796430470';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796433604"></script>
+<script src="../js/estatisticas.js?v=1796433604"></script>
+<script>(function(){var V='1796433604';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -447,8 +448,10 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796430470"></script>
+<script src="../js/visor.js?v=1796433604"></script>
 <script>
+function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 (function(){let m=null;try{m=localStorage.getItem('bqufu-tema-v2');}catch(e){}
@@ -574,7 +577,7 @@ function preencher(r){const fm=$('ck');
     else if(f.type==='fixos'){$('fx').innerHTML='';(v.length?v:[{}]).forEach(fxLinha);}
     else if(f.type==='scale')AREAS.forEach((a,i)=>fm.querySelectorAll(`input[name="nivel_${i}"]`).forEach(x=>x.checked=+x.value===(v||{})[a]));
     else fm.querySelector(`[name="${f.k}"]`).value=v;});}
-function visiveis(){const r=ler();const cx=document.getElementById('choqueBox');if(cx){const c=choques(r);cx.hidden=!c.length;cx.innerHTML=c.map(t=>'⚠ '+esc(t)).join('<br>')+(c.length?'<br>Não dá para estar nos dois ao mesmo tempo: ajuste o horário de um deles.':'');}CAMPOS.forEach(f=>{if(f.show){const el=document.querySelector(`.f[data-k="${f.k}"]`);el.hidden=!f.show(r);}});}
+function visiveis(){const r=ler();const cx=document.getElementById('choqueBox');if(cx){const c=choques(r);cx.hidden=!c.length;cx.innerHTML=c.map(t=>ICO3('alerta')+' '+esc(t)).join('<br>')+(c.length?'<br>Não dá para estar nos dois ao mesmo tempo: ajuste o horário de um deles.':'');}CAMPOS.forEach(f=>{if(f.show){const el=document.querySelector(`.f[data-k="${f.k}"]`);el.hidden=!f.show(r);}});}
 function faltando(r){const L=[];CAMPOS.forEach(f=>{if(!f.req)return;if(f.show&&!f.show(r))return;
   const v=r[f.k];const vazio=f.type==='horasdia'?(DS.some(d=>!(v||{})[d])||DS.slice(0,6).every(d=>(v||{})[d]==='Não estudo')):f.type==='scale'?AREAS.some(a=>!(v||{})[a]):Array.isArray(v)?!v.length:!v;if(vazio)L.push(f);});return L;}
 
@@ -684,9 +687,9 @@ async function telaGeral(){abas('tabGeral');$('app').innerHTML='<p class="pend">
   $('app').innerHTML=`<div class="intro"><h2>Comportamento da turma</h2><p>Retrato da turma da Assessoria a partir dos perfis de estudos. Percentuais sobre quem respondeu cada pergunta.</p></div>
   <div class="kpis">
    ${kpi(ringSVG(N/Math.max(T,1),'#DDDD24',pctBR(N,T)),'Perfis enviados',`${N} <em class="of">de ${T}</em>`,T>N?`faltam ${T-N} aluno(s)`:'toda a turma respondeu','k-a')}
-   ${kpi(ico('⏱'),'Estudo por dia (seg–sex)',hfmt(segsex),`sábado ${hfmt(medDia('Sáb'))} · domingo ${hfmt(medDia('Dom'))}`)}
-   ${kpi(ico('📅'),'Estudo por semana',hfmt(semana),'média da turma')}
-   ${kpi(ico('🌙'),'Sono por noite',hfmt(sonoM),'média da turma')}
+   ${kpi(ico(ICO3('estudo_por_dia')),'Estudo por dia (seg–sex)',hfmt(segsex),`sábado ${hfmt(medDia('Sáb'))} · domingo ${hfmt(medDia('Dom'))}`)}
+   ${kpi(ico(ICO3('estudo_por_semana')),'Estudo por semana',hfmt(semana),'média da turma')}
+   ${kpi(ico(ICO3('sono_por_noite')),'Sono por noite',hfmt(sonoM),'média da turma')}
    ${kpi(ringSVG(comChoque.length/N,'#D33A2C',String(comChoque.length)),'Com choque de horário',`${comChoque.length} aluno(s)`,'compromissos que se sobrepõem')}
    ${kpi(ringSVG(curtos.length/N,'#EB6834',String(curtos.length)),'Tempo insuficiente',`${curtos.length} aluno(s)`,'alguma matéria não coube no cronograma')}
   </div>
@@ -715,7 +718,7 @@ async function telaResp(){abas('tabResp');
     <button class="btn" id="antAl" title="Aluno anterior">‹</button><button class="btn" id="proxAl" title="Próximo aluno">›</button><span class="pend">${RESP.length} perfil(is) enviados${pend.length?` · ${pend.length} ainda não enviaram`:''}</span><button class="btn" id="csv" style="margin-left:auto">Baixar planilha (CSV)</button></div>
     <div id="dossie"></div>
     ${pend.length?`<details class="pendl"><summary>Ainda não enviaram (${pend.length})</summary><p>${pend.map(x=>esc(x.nome||x.email)).join(' · ')}</p></details>`:''}`;
-  const sel=$('selAluno');const mostra=()=>{const r=LST[+sel.value];$('dossie').innerHTML=dossie(r);requestAnimationFrame(()=>encaixa($('dossie')));montarCrono($('dossie').querySelector('.cronoBox'),r.respostas,r.email,'prof');const em=r.email;planoResumo(em).then(h=>{if(h&&LST[+sel.value]&&LST[+sel.value].email===em){const d=document.createElement('div');d.innerHTML=h;const alvo=$('dossie').querySelector('.dhead');const a=document.createElement('a');a.href='../estudos/?aluno='+encodeURIComponent(em)+'#alunos';a.className='btn';a.style.cssText='align-self:flex-start;text-decoration:none';a.textContent='📊 Ver o dashboard de estudos deste aluno';const p=d.firstChild;(alvo?alvo.after(p):$('dossie').prepend(p));p.after(a);}});};
+  const sel=$('selAluno');const mostra=()=>{const r=LST[+sel.value];$('dossie').innerHTML=dossie(r);requestAnimationFrame(()=>encaixa($('dossie')));montarCrono($('dossie').querySelector('.cronoBox'),r.respostas,r.email,'prof');const em=r.email;planoResumo(em).then(h=>{if(h&&LST[+sel.value]&&LST[+sel.value].email===em){const d=document.createElement('div');d.innerHTML=h;const alvo=$('dossie').querySelector('.dhead');const a=document.createElement('a');a.href='../estudos/?aluno='+encodeURIComponent(em)+'#alunos';a.className='btn';a.style.cssText='align-self:flex-start;text-decoration:none';a.innerHTML=ICO3('dashboard_do_aluno')+' Ver o dashboard de estudos deste aluno';const p=d.firstChild;(alvo?alvo.after(p):$('dossie').prepend(p));p.after(a);}});};
   sel.onchange=mostra;$('antAl').onclick=()=>{sel.value=String(Math.max(0,+sel.value-1));mostra();};$('proxAl').onclick=()=>{sel.value=String(Math.min(LST.length-1,+sel.value+1));mostra();};
   $('csv').onclick=csv;mostra();}
 function dossie(r){const p=r.respostas;GID=0;
@@ -729,7 +732,7 @@ function dossie(r){const p=r.respostas;GID=0;
   const corDif=v=>v>=4?'#D33A2C':v===3?'#EB6834':v===2?'#C9A227':'#1BAF7A';
   const tags=[p.situacao,p.escola_turno&&p.escola_turno!=='Não frequento escola'?'Escola: '+p.escola_turno.toLowerCase():null,p.cursinho,p.trabalha==='Sim'?'Trabalha':null,p.atividade==='Sim'?'Atividade física':null,p.lingua?'Língua: '+p.lingua:null].filter(Boolean);
   const fixos=(p.fixos||[]).slice().sort((a,b)=>DS.indexOf((a.dias||[])[0])-DS.indexOf((b.dias||[])[0])||(tmin(a.ini)||0)-(tmin(b.ini)||0));
-  const alertas=[...ch.map(c=>'⚠ '+c),...(falt.length?['⏳ Tempo insuficiente: não coube '+falt.join(', ')]:[])];
+  const alertas=[...ch.map(c=>ICO3('alerta')+' '+c),...(falt.length?[ICO3('ampulheta')+' Tempo insuficiente: não coube '+falt.join(', ')]:[])];
   return `<section class="dhead">
     <div class="dav">${esc((p.nome||r.email).trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div>
     <div class="dinfo"><h2>${esc(p.nome||r.email)}${r.email===EXEMPLO?' <span class="chip2 am">aluno exemplo</span>':''}</h2>
@@ -738,9 +741,9 @@ function dossie(r){const p=r.respostas;GID=0;
       <div class="chips2">${tags.map(t=>chip(t)).join('')}</div></div></section>
    ${alertas.length?`<section class="chart aten"><h3><i class="hi c"></i>Pontos de atenção</h3><ul class="alist">${alertas.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></section>`:''}
    <div class="kpis">
-    ${kpi(ico('📅'),'Estudo por semana',hfmt(sem),`seg–sex ${hfmt(DS.slice(0,5).reduce((a,d)=>a+(h[d]||0),0)/5)} por dia`,'k-a')}
-    ${kpi(ico('🌙'),'Sono',hfmt(sonoH),`dorme ${p.dorme||'?'} · acorda ${p.acorda||'?'}`)}
-    ${kpi(ico('🔁'),'Revisão por dia',esc(p.rev_tempo||p.anki||'—'),'Anki, caderno de erros, flashcards…')}
+    ${kpi(ico(ICO3('estudo_por_semana')),'Estudo por semana',hfmt(sem),`seg–sex ${hfmt(DS.slice(0,5).reduce((a,d)=>a+(h[d]||0),0)/5)} por dia`,'k-a')}
+    ${kpi(ico(ICO3('sono_por_noite')),'Sono',hfmt(sonoH),`dorme ${p.dorme||'?'} · acorda ${p.acorda||'?'}`)}
+    ${kpi(ico(ICO3('revisao')),'Revisão por dia',esc(p.rev_tempo||p.anki||'—'),'Anki, caderno de erros, flashcards…')}
     ${kpi(ringSVG(mediaDif/4,corDif(Math.round(mediaDif)),mediaDif?mediaDif.toFixed(1):'—'),'Dificuldade média',dificeis.length?`${dificeis.length} matéria(s) difíceis`:'nenhuma difícil','escala de 1 a 4')}
    </div>
    <div class="g2">
@@ -1048,7 +1051,7 @@ function desenhar(st){
   const sw=x=>x.tipo==='rev'?'background:#fff;border:2px solid #868E96':x.tipo==='sim'?'background:#212529;border:2px solid var(--amarelo)':`background:${CORD[x.k]||CORD.OUT}`;
   const resumo=`<table class="cr"><tr><th>Disciplina</th><th>Blocos na semana</th><th>Horas</th></tr>${ordem.map(x=>`<tr><td><i style="${sw(x)}"></i>${esc(x.n)}</td><td>${x.v}</td><td>${hfmt(x.min/60)}</td></tr>`).join('')}<tr class="tt"><td>Total de estudo na semana</td><td></td><td>${hfmt(tot/60)}</td></tr></table><p class="pend" style="margin:6px 0 0">As aulas ao vivo do PREPARA UFU (segunda e quinta, 19h–20h30) não contam como tempo de estudo: as suas horas de estudo são além delas.</p>`;
   const quem=st.info&&st.info.atualizado_por?(st.info.atualizado_por===ADMIN?(st.email===EXEMPLO?'você':'Prof. Jazz'):(st.info.atualizado_por===st.email?(st.quem==='prof'?'o aluno':'você'):st.info.atualizado_por===EMAIL?'você':(ASSNOMES[st.info.atualizado_por]?'assessor(a) '+ASSNOMES[st.info.atualizado_por].split(' ')[0]:'a assessoria'))):'';
-  st.el.innerHTML=`${choques(st.p).map(a=>`<div class="caviso choque">⚠ ${esc(a)} Não dá para estar nos dois ao mesmo tempo: corrija os compromissos no seu perfil de estudos.</div>`).join('')}${st.avisos.map(a=>`<div class="caviso">${esc(a)}</div>`).join('')}${(()=>{const L=opcoesMateria(st.p).filter(([k])=>GRUPO[k]&&!B.some(b=>b.k===k)).map(o=>o[1]);return L.length?`<div class="caviso">Atenção: ${esc(L.join(', '))} não aparece${L.length>1?'m':''} no cronograma. Toda matéria precisa aparecer pelo menos uma vez na semana.</div>`:'';})()}
+  st.el.innerHTML=`${choques(st.p).map(a=>`<div class="caviso choque">${ICO3('alerta')} ${esc(a)} Não dá para estar nos dois ao mesmo tempo: corrija os compromissos no seu perfil de estudos.</div>`).join('')}${st.avisos.map(a=>`<div class="caviso">${esc(a)}</div>`).join('')}${(()=>{const L=opcoesMateria(st.p).filter(([k])=>GRUPO[k]&&!B.some(b=>b.k===k)).map(o=>o[1]);return L.length?`<div class="caviso">Atenção: ${esc(L.join(', '))} não aparece${L.length>1?'m':''} no cronograma. Toda matéria precisa aparecer pelo menos uma vez na semana.</div>`:'';})()}
    ${conf.size?'<div class="caviso">Há blocos se sobrepondo a outros compromissos (contorno vermelho). Arraste-os para outro horário.</div>':''}
    <div class="ctb"><button class="btn pri" data-a="add">+ Adicionar bloco</button><button class="btn" data-a="refazer">Montar de novo pelo perfil de estudos</button><button class="btn" data-a="print">Imprimir / PDF</button><span class="cst">${st.info&&st.info.atualizado_em?`Última alteração: ${new Date(st.info.atualizado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}${quem?' por '+esc(quem):''}`:'Ainda não alterado'}</span></div>
    <p class="pend chint"><span class="sodesk">Arraste os blocos coloridos para outro dia ou horário: se cair sobre outro bloco, os de baixo descem sozinhos. Clique num bloco para alterar ou excluir, ou num horário vazio para adicionar um bloco ali.</span><span class="somob">Toque num bloco para mudar o dia, o horário ou excluir.</span> Escola, compromissos fixos e as aulas do PREPARA UFU vêm do perfil de estudos e não se movem.</p>
@@ -1233,7 +1236,7 @@ const PDEC={
  FIL:`<path d="M40 120 q -30 -10 -10 -40 q -10 -40 40 -40 q 20 -30 60 -10 q 50 -10 50 30 q 30 20 0 50 q 0 30 -50 20 q -30 25 -60 0 q -40 10 -30 -10 z" fill="none" stroke-width="3"/><text x="88" y="112" font-size="54" font-family="Georgia,serif">?</text><circle cx="40" cy="170" r="10" fill="none" stroke-width="3"/><circle cx="22" cy="198" r="6" fill="none" stroke-width="3"/><path d="M160 190 q 30 -10 50 10 M168 176 q 20 -22 46 -4" fill="none" stroke-width="2.5"/>`,
  SOC:`<circle cx="60" cy="70" r="16" fill="none" stroke-width="3"/><path d="M30 130 q 30 -50 60 0" fill="none" stroke-width="3"/><circle cx="120" cy="56" r="18" fill="none" stroke-width="3"/><path d="M86 124 q 34 -56 68 0" fill="none" stroke-width="3"/><circle cx="180" cy="70" r="16" fill="none" stroke-width="3"/><path d="M150 130 q 30 -50 60 0" fill="none" stroke-width="3"/><circle cx="50" cy="190" r="6"/><circle cx="120" cy="170" r="6"/><circle cx="190" cy="195" r="6"/><path d="M50 190 L120 170 L190 195 L50 190" fill="none" stroke-width="2"/>`,
  LE:`<path d="M20 40 h110 a14 14 0 0 1 14 14 v40 a14 14 0 0 1 -14 14 h-70 l-22 20 v-20 h-18 a14 14 0 0 1 -14 -14 v-40 a14 14 0 0 1 14 -14 z" fill="none" stroke-width="3"/><text x="38" y="84" font-size="26" font-family="Georgia,serif">Hello!</text><path d="M100 130 h110 a14 14 0 0 1 14 14 v40 a14 14 0 0 1 -14 14 h-18 v20 l-22 -20 h-70 a14 14 0 0 1 -14 -14 v-40 a14 14 0 0 1 14 -14 z" fill="none" stroke-width="3"/><text x="118" y="174" font-size="26" font-family="Georgia,serif">¡Hola!</text>`};
-const PICO={MAT:'π',FIS:'⚛',QUI:'⚗',BIO:'🧬',LP:'✎',HIS:'⏳',GEO:'🌎',FIL:'💭',SOC:'👥',LE:'💬'};
+const PICO={MAT:ICO3('matematica'),FIS:ICO3('fisica'),QUI:ICO3('quimica'),BIO:ICO3('biologia'),LP:ICO3('lingua_portuguesa'),HIS:ICO3('historia'),GEO:ICO3('geografia'),FIL:ICO3('filosofia'),SOC:ICO3('sociologia'),LE:ICO3('lingua_estrangeira')};
 const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pData=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
 const MESX=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -1275,7 +1278,7 @@ function reagendar(P){const {ini,L}=atrasados(P);const n=P.sem.length;
   if(!L.length){d.innerHTML=`<div class="box"><div class="top"><h3>Reagendar plano de estudos</h3><button class="x">×</button></div><div class="bd"><p><b>Nenhum assunto atrasado.</b> Você está em dia com o plano. Parabéns!</p></div></div>`;d.querySelector('.x').onclick=fecha;return;}
   const discs=[...new Set(L.map(discDe))].sort((a,b)=>PMAT.findIndex(z=>z[0]===a)-PMAT.findIndex(z=>z[0]===b));
   const sel=new Set(L.map(x=>x.id));
-  d.innerHTML=`<div class="box" style="max-width:760px"><div class="top"><div><h3>↻ Reagendar plano de estudos</h3><p>Os assuntos atrasados serão distribuídos da semana ${ini+1} até a semana ${n} (${dm(pData(P.sem[ini]))} a ${dm(new Date(pData(P.sem[n-1]).getTime()+6*864e5))}), sem sair do plano.</p></div><button class="x">×</button></div>
+  d.innerHTML=`<div class="box" style="max-width:760px"><div class="top"><div><h3>${ICO3('reagendar_plano')} Reagendar plano de estudos</h3><p>Os assuntos atrasados serão distribuídos da semana ${ini+1} até a semana ${n} (${dm(pData(P.sem[ini]))} a ${dm(new Date(pData(P.sem[n-1]).getTime()+6*864e5))}), sem sair do plano.</p></div><button class="x">×</button></div>
     <div class="bd"><div class="ralerta"><b>Atenção:</b> conteúdo atrasado significa <b>mais conteúdo nas semanas que restam</b>. Cuidado com o seu planejamento: reagendar não diminui o que falta estudar, só reorganiza.</div>
     <p class="pend" style="margin:0">Marque o que você quer reagendar. A ordem dos conteúdos é mantida: o que é pré-requisito continua vindo antes. O que você desmarcar continua atrasado na semana original; se for deixar algum assunto de lado, combine antes com o Prof. Jazz ou com a sua assessora.</p>
     <div id="rlist"></div><div id="rres"></div>
@@ -1321,10 +1324,10 @@ function desenhaPlano0(P){
    <div class="pgrid">${grupos.map(g=>{const f=g.L.filter(x=>P.feito.has(x.id)).length,cor=CORD[g.k==='LE'?'LE':g.k],nb=nBlocos(g.k);
       return `<section class="pcard${f===g.L.length?' done':''}" style="--c:${cor}"><svg class="pdec" viewBox="0 0 240 240" aria-hidden="true" stroke="currentColor" fill="currentColor">${PDEC[g.k]}</svg>
         <header><span class="pic">${PICO[g.k]}</span><div><h3>${esc(g.n)}</h3><small>${f} de ${g.L.length} estudado${g.L.length>1?'s':''}</small></div><span class="pbar"><em style="width:${Math.round(100*f/g.L.length)}%"></em></span></header>
-        <ul>${g.L.map(x=>`<li><label class="pit${P.feito.has(x.id)?' feito':''}"><input type="checkbox" data-id="${x.id}" ${P.feito.has(x.id)?'checked':''}><span class="pck"></span><span class="ptx">${x.frente?`<em>${esc(x.frente)}</em>`:''}<b>${esc(x.assunto)}</b>${x.semana0&&x.semana!==x.semana0?`<small class="prem">↻ reagendado da semana ${P.sem.indexOf(x.semana0)+1}</small>`:''}</span></label></li>`).join('')}</ul>
-        ${nb?`<footer>📅 ${nb} bloco${nb>1?'s':''} de ${esc(g.n)} no seu Cronograma Semanal</footer>`:''}</section>`;}).join('')}</div>
+        <ul>${g.L.map(x=>`<li><label class="pit${P.feito.has(x.id)?' feito':''}"><input type="checkbox" data-id="${x.id}" ${P.feito.has(x.id)?'checked':''}><span class="pck"></span><span class="ptx">${x.frente?`<em>${esc(x.frente)}</em>`:''}<b>${esc(x.assunto)}</b>${x.semana0&&x.semana!==x.semana0?`<small class="prem">${ICO3('reagendar_plano')} reagendado da semana ${P.sem.indexOf(x.semana0)+1}</small>`:''}</span></label></li>`).join('')}</ul>
+        ${nb?`<footer>${ICO3('esta_semana')} ${nb} bloco${nb>1?'s':''} de ${esc(g.n)} no seu Cronograma Semanal</footer>`:''}</section>`;}).join('')}</div>
    ${(()=>{const R=atrasados(P);return `<div class="preag"><div><b>${R.L.length?`${IS_ADMIN?'O aluno tem':'Você tem'} ${R.L.length} assunto${R.L.length>1?'s':''} atrasado${R.L.length>1?'s':''}.`:'Nenhum assunto atrasado.'}</b><span>${R.L.length?'Ao fim de cada semana, use “Reagendar plano de estudos” para redistribuir o que ficou para trás nas semanas que restam, sem quebrar a ordem dos conteúdos.':'Continue marcando cada assunto quando terminar de estudar.'}</span></div>
-     <div class="preb">${P.temHist?'<button class="btn" id="pUndo">↶ Desfazer último reagendamento</button>':''}${P.nRem?'<button class="btn" id="pDesf">Voltar ao plano original</button>':''}<button class="btn pri" id="pReag">↻ Reagendar plano de estudos</button></div></div>`;})()}
+     <div class="preb">${P.temHist?'<button class="btn" id="pUndo">'+ICO3('desfazer')+' Desfazer último reagendamento</button>':''}${P.nRem?'<button class="btn" id="pDesf">Voltar ao plano original</button>':''}<button class="btn pri" id="pReag">${ICO3('reagendar_plano')} Reagendar plano de estudos</button></div></div>`;})()}
    ${htmlFora(P,IS_ADMIN,IS_ADMIN?'O aluno':'Você')}
    <p class="pend" style="text-align:center;margin:4px 0 0">Marque cada assunto quando terminar de estudar. O Prof. Jazz acompanha o seu progresso.</p>`;
   $('app').querySelectorAll('[data-devolve]').forEach(b=>b.onclick=async()=>{if(!confirm('Devolver este assunto ao plano? Ele volta para a semana original.'))return;b.disabled=true;try{await guardaCenario(P);const {error}=await SB.from('m_plano_remarcado').delete().eq('email',ALVO).eq('item',+b.dataset.devolve);if(error)throw error;telaPlano(P.sem[P.sel]);}catch(e){alert(e.message||e);b.disabled=false;}});
@@ -1389,7 +1392,7 @@ $('sair').onclick=async()=>{try{Object.keys(sessionStorage).filter(x=>x.startsWi
 const abas=()=>{},ligaCab=()=>{},telaSala=()=>{location.href="../estudos/";};
 const tlist=t=>String(t||'').split(',').filter(k=>TIPOS[k]);
 const TI=t=>{const L=tlist(t);if(!L.length)L.push('teoria');return [L.map(k=>TIPOS[k][0]).join(' + '),L.map(k=>TIPOS[k][1]).join(''),'',TIPOS[L[0]][3]];};
-const TIPOS={teoria:['Teoria','📖','Assistir aula, ler e resumir','#3A8CCB'],questoes:['Questões','✏️','Resolver listas e provas','#EB6834'],revisao:['Revisão','🔁','Flashcards, Anki, caderno de erros','#1BAF7A'],correcao:['Correção de simulado','✅','Corrigir e entender os erros','#7B4FC9']};
+const TIPOS={teoria:['Teoria',ICO3('teoria'),'Assistir aula, ler e resumir','#3A8CCB'],questoes:['Questões',ICO3('questoes'),'Resolver listas e provas','#EB6834'],revisao:['Revisão',ICO3('revisao'),'Flashcards, Anki, caderno de erros','#1BAF7A'],correcao:['Correção de simulado',ICO3('correcao_de_simulado'),'Corrigir e entender os erros','#7B4FC9']};
 const TERR=[['lacuna','Lacuna teórica','Não sabia o conteúdo','#E5484D'],['interpretacao','Interpretação','Entendeu errado o enunciado','#EB6834'],['distracao','Distração','Sabia, mas errou por desatenção','#C9A227'],['tempo','Gestão de tempo','Faltou tempo ou chutou','#7B4FC9']];
 const CORM={'Revisão geral':'#1BAF7A','Simulado':'#7B4FC9','Matemática':'#D9480F','Física':'#1864AB','Química':'#5F3DC4','Biologia':'#2B8A3E','Português':'#C92A2A','Literatura':'#A61E4D','Redação':'#C2255C','História':'#7F4F24','Geografia':'#5C7A0A','Filosofia':'#495057','Sociologia':'#8C6500','Inglês':'#0B7285','Espanhol':'#0B7285','Francês':'#0B7285'};
 const PROVA=new Date(2027,3,4);
@@ -1405,7 +1408,7 @@ async function telaPainel(email,cab){if(!cab)abas('tabPainel');$('app').innerHTM
   if(!error){try{const rb=await SB.from('banco_resp').select('materia,topico,correta,criado').eq('email',email);data=(data||[]).concat(bancoSessoes((rb.data||[]).map(x=>({...x,email})),data||[])).sort((a,b)=>a.inicio<b.inicio?-1:a.inicio>b.inicio?1:0);}catch(e){}}
   if(error){$('app').innerHTML=(cab||'')+`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;ligaCab();return;}
   const S=data||[];
-  const vazio=!S.length?`<div class="card vazio" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>${cab?'Este aluno ainda não registrou sessões de estudo.':'Seu dashboard ainda está zerado.'}</b><p class="pend" style="margin-top:4px">${cab?'Os números aparecem aqui assim que ele usar a Sala de Estudos.':'Cada sessão que você registrar na Sala de Estudos preenche os números e os gráficos abaixo.'}</p></div>${cab?'':'<button class="btn pri" id="irSala">⏱ Ir para a Sala de Estudos</button>'}</div>`:'';
+  const vazio=!S.length?`<div class="card vazio" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>${cab?'Este aluno ainda não registrou sessões de estudo.':'Seu dashboard ainda está zerado.'}</b><p class="pend" style="margin-top:4px">${cab?'Os números aparecem aqui assim que ele usar a Sala de Estudos.':'Cada sessão que você registrar na Sala de Estudos preenche os números e os gráficos abaixo.'}</p></div>${cab?'':'<button class="btn pri" id="irSala">'+ICO3('tempo_total_estudado')+' Ir para a Sala de Estudos</button>'}</div>`:'';
   const tot=S.reduce((t,x)=>t+x.segundos,0),Q=S.reduce((t,x)=>t+x.questoes,0),A=S.reduce((t,x)=>t+x.acertos,0),E=S.reduce((t,x)=>t+x.erros,0);
   const porDia={};S.forEach(x=>{const k=iso(new Date(x.inicio));porDia[k]=(porDia[k]||0)+x.segundos;});
   const dias=Object.keys(porDia).length;
@@ -1439,10 +1442,10 @@ async function telaPainel(email,cab){if(!cab)abas('tabPainel');$('app').innerHTM
   const T={};S.forEach(x=>{const L=tlist(x.tipo);L.forEach(k=>{T[k]=(T[k]||0)+x.segundos/L.length;});});
   let ang=0;const R=70,C=2*Math.PI*R;const segs=Object.entries(TIPOS).filter(([k])=>T[k]).map(([k,v])=>{const f=T[k]/tot,len=C*f;const el=`<circle cx="95" cy="95" r="${R}" fill="none" stroke="${v[3]}" stroke-width="26" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-ang).toFixed(1)}" transform="rotate(-90 95 95)"/>`;ang+=len;return el;}).join('');
   $('app').innerHTML=(cab||'')+vazio+`<div class="kpis">
-     <div class="kpi k-a"><div class="ico">⏱</div><div><span>Tempo total estudado</span><b>${hfmt(tot)}</b><small>${S.length} sessões · faltam ${faltam} dias para a UFU</small></div></div>
-     <div class="kpi"><div class="ico">📅</div><div><span>Esta semana</span><b>${hdec(semana)} <small>h</small></b><small>desde segunda-feira</small></div></div>
-     <div class="kpi"><div class="ico">🔥</div><div><span>Dias estudados</span><b>${dias}</b><small>${seq?`sequência atual: ${seq} dia${seq>1?'s':''} seguido${seq>1?'s':''}`:'comece uma sequência hoje'}</small></div></div>
-     <div class="kpi"><div class="ico">✏️</div><div><span>Questões feitas</span><b>${Q}</b><small><span style="color:#1BAF7A;font:inherit;text-transform:none;letter-spacing:0">${A} acertos</span> · <span style="color:#E5484D;font:inherit;text-transform:none;letter-spacing:0">${E} erros</span></small></div></div>
+     <div class="kpi k-a"><div class="ico">${ICO3('tempo_total_estudado')}</div><div><span>Tempo total estudado</span><b>${hfmt(tot)}</b><small>${S.length} sessões · faltam ${faltam} dias para a UFU</small></div></div>
+     <div class="kpi"><div class="ico">${ICO3('esta_semana')}</div><div><span>Esta semana</span><b>${hdec(semana)} <small>h</small></b><small>desde segunda-feira</small></div></div>
+     <div class="kpi"><div class="ico">${ICO3('dias_estudados_sequencia')}</div><div><span>Dias estudados</span><b>${dias}</b><small>${seq?`sequência atual: ${seq} dia${seq>1?'s':''} seguido${seq>1?'s':''}`:'comece uma sequência hoje'}</small></div></div>
+     <div class="kpi"><div class="ico">${ICO3('questoes_feitas')}</div><div><span>Questões feitas</span><b>${Q}</b><small><span style="color:#1BAF7A;font:inherit;text-transform:none;letter-spacing:0">${A} acertos</span> · <span style="color:#E5484D;font:inherit;text-transform:none;letter-spacing:0">${E} erros</span></small></div></div>
      <div class="kpi">${anel(pct||0,pct==null?'var(--soft)':pct>=70?'#1BAF7A':pct>=50?'#C9C91A':'#E5484D')}<div><span>Aproveitamento</span><b>${pct==null?'—':pct+'%'}</b><small>${melhor?`melhor: ${esc(melhor[0])}`:'registre questões para ver'}${pior?` · atenção: ${esc(pior[0])}`:''}</small></div></div></div>
    <div class="chart"><h3><i class="hi c"></i>Dias de estudo</h3><p class="sub">Cada quadradinho é um dia, de segunda a domingo. Quanto mais verde, mais tempo de estudo. O amarelo é o dia da prova.</p>
      <div class="heat"><div class="grid">${heat}</div></div><div class="hleg">Menos <span class="c" style="background:var(--soft)"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4" style="background:var(--verde)"></span> Mais</div></div>
@@ -1461,7 +1464,7 @@ let LINGUA='';
 window.dashM=async(email,cab)=>{try{const {data}=await SB.from('checkup').select('respostas').eq('email',email).maybeSingle();LINGUA=(data&&data.respostas&&data.respostas.lingua)||'';}catch(e){}return telaPainel(email,cab);};
 })();
 /* ===================== MENTORIA INDIVIDUAL ===================== */
-CORD.OUT='#3A8CCB';PICO.OUT='📘';PDEC.OUT='';PKEYS.OUT=[];
+CORD.OUT='#3A8CCB';PICO.OUT=ICO3('outros');PDEC.OUT='';PKEYS.OUT=[];
 (function(){const f=CAMPOS.find(x=>x.k==='aulas_mat');if(f){f.show=()=>false;f.req=0;}})();
 FAQ.unshift(['Mentoria individual',[
   ['O que tem na minha área da mentoria?','O seu Plano de Estudos individual (montado pelo Prof. Jazz só para você), o Cronograma Semanal, os seus encontros com o Prof. Jazz, os seus materiais e o perfil de estudos. A Sala de Estudos e o Banco de Questões ficam no menu de cima.'],
@@ -1508,8 +1511,8 @@ function desenhaPlano(P){
   else desenhaPlano0(P);
   if(IS_ADMIN)planoAdm(P);}
 function planoAdm(P){const box=document.createElement('section');box.className='mtools';
-  box.innerHTML=`<div class="mth"><b>🛠 Ferramentas do professor</b><span class="pend">${P.itens.length} assunto(s) em ${P.sem.length} semana(s). Só você vê esta caixa.</span></div>
-   <div class="mtb"><button class="btn" data-a="copiar">📋 Copiar o plano da turma</button><button class="btn" data-a="modelo">⬇ Baixar modelo (Excel)</button><label class="btn">⬆ Subir planilha (Excel)<input type="file" accept=".xlsx,.xls,.csv" hidden data-a="subir"></label>${P.itens.length?'<button class="btn" data-a="exportar">⬇ Baixar este plano (Excel)</button>':''}${P.sem.length?`<button class="btn${P.edit?' pri':''}" data-a="editar">${P.edit?'✓ Concluir edição':'✎ Editar esta semana'}</button>`:''}<button class="btn" data-a="novo">+ Assunto</button></div><p class="mmsg" id="pMsg"></p>`;
+  box.innerHTML=`<div class="mth"><b>${ICO3('ferramentas_do_professor')} Ferramentas do professor</b><span class="pend">${P.itens.length} assunto(s) em ${P.sem.length} semana(s). Só você vê esta caixa.</span></div>
+   <div class="mtb"><button class="btn" data-a="copiar">${ICO3('copiar_plano_da_turma')} Copiar o plano da turma</button><button class="btn" data-a="modelo">${ICO3('baixar_plano')} Baixar modelo (Excel)</button><label class="btn">${ICO3('enviar_arquivos')} Subir planilha (Excel)<input type="file" accept=".xlsx,.xls,.csv" hidden data-a="subir"></label>${P.itens.length?'<button class="btn" data-a="exportar">'+ICO3('baixar_plano')+' Baixar este plano (Excel)</button>':''}${P.sem.length?`<button class="btn${P.edit?' pri':''}" data-a="editar">${P.edit?'✓ Concluir edição':ICO3('editar')+' Editar esta semana'}</button>`:''}<button class="btn" data-a="novo">+ Assunto</button></div><p class="mmsg" id="pMsg"></p>`;
   $('app').prepend(box);
   const msg=t=>{$('pMsg').textContent=t;};const recarrega=()=>telaPlano(P.sem[P.sel]);
   box.querySelector('[data-a=copiar]').onclick=async()=>{if(P.itens.length&&!confirm(`Isso substitui o plano atual de ${ANOME} (${P.itens.length} assuntos, e as marcações de estudado) pela cópia do plano da turma. Continuar?`))return;msg('Copiando…');const {data,error}=await SB.rpc('m_copiar_plano',{p_email:ALVO,p_substituir:true});if(error){msg('Erro: '+error.message);return;}await SB.from('m_plano_remarcado').delete().eq('email',ALVO);await SB.from('plano_reag_hist').delete().eq('email',ALVO).eq('area','mentoria');msg(`✓ ${data} assuntos copiados.`);recarrega();};
@@ -1519,7 +1522,7 @@ function planoAdm(P){const box=document.createElement('section');box.className='
   const ed=box.querySelector('[data-a=editar]');if(ed)ed.onclick=()=>{P.edit=!P.edit;desenhaPlano(P);};
   box.querySelector('[data-a=novo]').onclick=()=>editaItem(null,P);
   if(P.edit&&P.sem.length){$('app').querySelectorAll('.pit input[data-id]').forEach(c=>{const it=P.itens.find(x=>x.id===+c.dataset.id);const li=c.closest('li');const b=document.createElement('span');b.className='mied';
-      b.innerHTML='<button title="Alterar">✎</button><button title="Excluir">✕</button>';li.appendChild(b);const [e1,e2]=b.querySelectorAll('button');
+      b.innerHTML='<button title="Alterar">'+ICO3('editar')+'</button><button title="Excluir">✕</button>';li.appendChild(b);const [e1,e2]=b.querySelectorAll('button');
       e1.onclick=ev=>{ev.preventDefault();editaItem(it,P);};
       e2.onclick=async ev=>{ev.preventDefault();if(!confirm('Excluir “'+it.assunto+'” do plano?'))return;const {error}=await SB.from('m_plano').delete().eq('id',it.id);if(error)alert(error.message);else recarrega();};});
     $('app').querySelectorAll('.pcard').forEach(card=>{const n=card.querySelector('h3').textContent;const b=document.createElement('button');b.className='btn madd';b.textContent='+ assunto em '+n;b.onclick=()=>editaItem({materia:n,semana:P.sem[P.sel]},P,true);card.appendChild(b);});}}
@@ -1588,7 +1591,7 @@ function editaMensal(a,depois){
 function cobrancasHTML(L){const C=L.filter(a=>a.email!==EXEMPLO&&a.vencimento&&['vencido','hoje','vence'].includes(stVenc(a.vencimento).tipo)).sort((x,y)=>x.vencimento<y.vencimento?-1:1);
   if(!C.length)return '';
   return `<section class="cobr"><div class="cobh"><span class="hico" style="background:#E5484D">${ICO.cal}</span><div><b>Mensalidades para renovar</b><small>${C.length} aluno${C.length>1?'s':''} com a mentoria vencendo ou vencida</small></div></div>
-   <div class="cobl">${C.map(a=>{const s=stVenc(a.vencimento),lk=linkWa(a);return `<div class="cobi ${s.tipo}"><div class="cobt"><b>${esc(a.nome)}</b><span>${s.tipo==='vencido'?'⚠ Mentoria vencida':'⏳ Mentoria vencendo'}: ${quandoVence(a.vencimento)}${a.valor!=null?' · '+brl(a.valor):''}</span></div>
+   <div class="cobl">${C.map(a=>{const s=stVenc(a.vencimento),lk=linkWa(a);return `<div class="cobi ${s.tipo}"><div class="cobt"><b>${esc(a.nome)}</b><span>${s.tipo==='vencido'?ICO3('alerta')+' Mentoria vencida':ICO3('ampulheta')+' Mentoria vencendo'}: ${quandoVence(a.vencimento)}${a.valor!=null?' · '+brl(a.valor):''}</span></div>
      <div class="mbt">${lk?`<a class="btn wa" href="${lk}" target="_blank" rel="noopener">${ICO.zap} Cobrar no WhatsApp</a>`:'<span class="pend">sem WhatsApp no cadastro</span>'}<button class="btn" data-pg="${esc(a.email)}">✓ Registrar pagamento</button></div></div>`;}).join('')}</div></section>`;}
 /* ---------- mentorados (professor) ---------- */
 /* desativar = perde o acesso, mas o histórico fica (ex.: mensalidade não paga); reativar devolve tudo como estava */
@@ -1735,7 +1738,7 @@ async function telaEnc(){abas('tabEnc');$('app').innerHTML='<p class="pend">Carr
   const hoje=isoD(new Date()),E=data||[],fut=E.filter(e=>e.data>=hoje),pas=E.filter(e=>e.data<hoje).reverse();
   const item=(e,futuro)=>`<article class="menc${futuro?' fut':''}"><span class="mdia"><b>${pData(e.data).getDate()}</b><small>${MESL[pData(e.data).getMonth()].slice(0,3)}</small></span><div class="mtx"><b>${e.data===hoje?'Hoje':esc(dataLonga(e.data))}${e.ini?` · ${hhm(e.ini)}${e.fim?'–'+hhm(e.fim):''}`:''}</b><span>${esc(e.titulo||'Encontro de mentoria')}</span>
      ${e.combinados?`<div class="mcomb"><small>Combinados</small><p>${esc(e.combinados)}</p></div>`:''}
-     <div class="mbt">${futuro&&linkOk(e.link)?`<a class="btn pri" href="${esc(e.link.trim())}" target="_blank" rel="noopener" style="text-decoration:none">🎥 Entrar no encontro</a>`:''}${IS_ADMIN?`<button class="btn" data-ed="${e.id}">✎ Alterar</button><button class="btn" data-del="${e.id}">Excluir</button>`:''}</div></div></article>`;
+     <div class="mbt">${futuro&&linkOk(e.link)?`<a class="btn pri" href="${esc(e.link.trim())}" target="_blank" rel="noopener" style="text-decoration:none">${ICO3('entrar_no_encontro')} Entrar no encontro</a>`:''}${IS_ADMIN?`<button class="btn" data-ed="${e.id}">${ICO3('editar')} Alterar</button><button class="btn" data-del="${e.id}">Excluir</button>`:''}</div></div></article>`;
   $('app').innerHTML=`<div class="intro"><h2>Encontros</h2><p>${IS_ADMIN?`Os encontros de mentoria de ${esc(ANOME)}. O aluno vê a data, o horário, o assunto, o link da reunião e os combinados.`:'Os seus encontros de mentoria com o Prof. Jazz. No dia, entre pelo botão “Entrar no encontro”. Os combinados de cada encontro ficam registrados aqui.'}</p>${IS_ADMIN?'<button class="btn pri" id="encNovo" style="margin-top:10px">+ Marcar encontro</button>':''}</div>
    <h3 class="msub">Próximos</h3>${fut.map(e=>item(e,true)).join('')||'<p class="pend">Nenhum encontro marcado.</p>'}
    ${pas.length?`<h3 class="msub">Encontros anteriores</h3>${pas.map(e=>item(e,false)).join('')}`:''}`;
@@ -1755,7 +1758,7 @@ function editaEnc(e){const novo=!e;e=e||{data:isoD(new Date()),ini:'19:00',fim:'
 
 /* ---------- materiais ---------- */
 const kb=n=>n>1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB';
-const icoArq=t=>/pdf/.test(t)?'📕':/image/.test(t)?'🖼':/sheet|excel|csv/.test(t)?'📊':/word|document/.test(t)?'📝':/video/.test(t)?'🎬':/audio/.test(t)?'🎧':/presentation|powerpoint/.test(t)?'📽':'📄';
+const icoArq=t=>/pdf/.test(t)?ICO3('pdf'):/image/.test(t)?ICO3('imagem'):/sheet|excel|csv/.test(t)?ICO3('planilha'):/word|document/.test(t)?ICO3('word'):/video/.test(t)?ICO3('video'):/audio/.test(t)?ICO3('audio'):/presentation|powerpoint/.test(t)?ICO3('apresentacao'):ICO3('outro');
 async function telaMat(){abas('tabMat');await listaPastas(false);}
 async function telaGerais(){abas('tabGerais');await listaPastas(true);}
 let MP=[],MA=[];
@@ -1763,7 +1766,7 @@ const mFilhos=id=>MP.filter(x=>(x.parent||null)===(id||null));
 function mDesc(id){const o=[id];for(let i=0;i<o.length;i++)MP.filter(x=>x.parent===o[i]).forEach(x=>o.push(x.id));return o;}
 const mCnt=id=>mDesc(id).reduce((t,d)=>t+MA.filter(f=>f.pasta===d).length,0);
 async function mCarrega(){const [p,a]=await Promise.all([SB.from('m_pastas').select('*').order('criado'),SB.from('m_arquivos').select('id,pasta')]);MP=p.data||[];MA=a.data||[];}
-const cardMP=x=>{const ns=mFilhos(x.id).length;return `<button class="mpasta" data-p="${x.id}"><span class="mpi">📁</span><b>${esc(x.nome)}</b>${x.descricao?`<small>${esc(x.descricao)}</small>`:''}<span class="mpc">${ns?ns+' subpasta(s) · ':''}${mCnt(x.id)} arquivo(s) · ${x.email?'só '+(IS_ADMIN?'deste aluno':'sua'):'para todos'}</span></button>`;};
+const cardMP=x=>{const ns=mFilhos(x.id).length;return `<button class="mpasta" data-p="${x.id}"><span class="mpi">${ICO3('pasta')}</span><b>${esc(x.nome)}</b>${x.descricao?`<small>${esc(x.descricao)}</small>`:''}<span class="mpc">${ns?ns+' subpasta(s) · ':''}${mCnt(x.id)} arquivo(s) · ${x.email?'só '+(IS_ADMIN?'deste aluno':'sua'):'para todos'}</span></button>`;};
 async function listaPastas(gerais){$('app').innerHTML='<p class="pend">Carregando…</p>';await mCarrega();
   const L=mFilhos(null).filter(x=>gerais?!x.email:(!x.email||x.email===ALVO)).sort((x,y)=>(x.email?0:1)-(y.email?0:1));
   $('app').innerHTML=`<div class="intro"><h2>${gerais?'Materiais para todos os mentorados':'Materiais'}</h2><p>${gerais?'Pastas que aparecem para todos os alunos da mentoria individual.':IS_ADMIN?`Pastas só de ${esc(ANOME)} e as pastas para todos os mentorados.`:'Os seus materiais da mentoria: os arquivos só seus e os materiais para todos os alunos da mentoria.'}</p>${IS_ADMIN?`<button class="btn pri" id="pNova" style="margin-top:10px">+ Nova pasta ${gerais?'para todos':'só para '+esc((ANOME||'').split(' ')[0])}</button>`:''}</div>
@@ -1778,7 +1781,7 @@ function editaPasta(p,gerais,pai){const novo=!p;const ppai=pai?MP.find(x=>x.id==
 async function abrePastaM(p,gerais){$('app').innerHTML='<p class="pend">Carregando…</p>';if(!MP.length)await mCarrega();
   const {data}=await SB.from('m_arquivos').select('*').eq('pasta',p.id).order('criado',{ascending:false});const L=data||[];const S=mFilhos(p.id);
   const cam=[];let q=p;while(q){cam.unshift(q);q=MP.find(x=>x.id===q.parent);}
-  $('app').innerHTML=`<div class="intro"><div class="mmig"><button class="btn" data-ir="">‹ ${gerais?'Materiais para todos':'Materiais'}</button>${cam.slice(0,-1).map(x=>`<span>›</span><button class="btn" data-ir="${x.id}">${esc(x.nome)}</button>`).join('')}</div><h2 style="margin-top:10px">📁 ${esc(p.nome)}</h2>${p.descricao?`<p>${esc(p.descricao)}</p>`:''}${IS_ADMIN?`<div class="mbt" style="margin-top:10px"><label class="btn pri">⬆ Enviar arquivos<input type="file" multiple hidden id="pUp"></label><button class="btn" id="pTur">📎 Usar documento das turmas</button><button class="btn" id="pSub">+ Subpasta</button><button class="btn" id="pEd">✎ Alterar pasta</button><button class="btn" id="pDel">Excluir pasta</button></div><p class="mmsg" id="pMsg"></p>`:''}</div>
+  $('app').innerHTML=`<div class="intro"><div class="mmig"><button class="btn" data-ir="">‹ ${gerais?'Materiais para todos':'Materiais'}</button>${cam.slice(0,-1).map(x=>`<span>›</span><button class="btn" data-ir="${x.id}">${esc(x.nome)}</button>`).join('')}</div><h2 style="margin-top:10px">${ICO3('pasta')} ${esc(p.nome)}</h2>${p.descricao?`<p>${esc(p.descricao)}</p>`:''}${IS_ADMIN?`<div class="mbt" style="margin-top:10px"><label class="btn pri">${ICO3('enviar_arquivos')} Enviar arquivos<input type="file" multiple hidden id="pUp"></label><button class="btn" id="pTur">${ICO3('material_anexado')} Usar documento das turmas</button><button class="btn" id="pSub">+ Subpasta</button><button class="btn" id="pEd">${ICO3('editar')} Alterar pasta</button><button class="btn" id="pDel">Excluir pasta</button></div><p class="mmsg" id="pMsg"></p>`:''}</div>
    ${S.length?`<div class="mpastas" style="margin-bottom:14px">${S.map(cardMP).join('')}</div>`:''}
    <div class="marqs">${L.map(f=>`<div class="marq"><span class="mai">${icoArq(f.tipo||'')}</span><div><b>${esc(f.nome)}</b><small>${kb(f.tamanho||0)} · ${new Date(f.criado).toLocaleDateString('pt-BR')}${IS_ADMIN&&f.origem==='materiais'?' · do material das turmas (sem cópia)':''}</small></div>${visorBotoes(f.id,{nome:f.nome,tipo:f.tipo})}${IS_ADMIN?`<button class="btn" data-rm="${f.id}">${f.origem==='materiais'?'Tirar daqui':'Excluir'}</button>`:''}</div><div class="visor" data-vis="${f.id}" hidden></div>`).join('')||(S.length?'':'<p class="pend">Esta pasta ainda está vazia.</p>')}</div>`;
   $('app').querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>b.dataset.ir?abrePastaM(MP.find(x=>x.id===b.dataset.ir),gerais):(gerais?telaGerais():telaMat()));
@@ -1805,7 +1808,7 @@ async function puxaTurmas(p,gerais){const [a,b,c]=await Promise.all([SB.from('pa
   const cam=id=>{const L=[];let x=P.find(z=>z.id===id);while(x){L.unshift(x.nome);x=P.find(z=>z.id===x.parent);}return L.join(' › ');};
   const G={};F.forEach(f=>{const k=cam(f.pasta);(G[k]=G[k]||[]).push(f);});
   const [d,fecha]=mdlg(`<div class="mtop"><h3>Usar documento das turmas</h3><p>Escolha os documentos dos Materiais das turmas para aparecer em “${esc(p.nome)}”. O arquivo não é enviado de novo: é o mesmo, sem ocupar espaço a mais.</p></div>
-   <div class="mfm"><input type="search" id="ptBusca" placeholder="Buscar pelo nome do documento"><div class="ptl" id="ptL">${Object.keys(G).sort().map(k=>`<div class="ptg"><b>📁 ${esc(k)}</b>${G[k].map(f=>`<label class="pti" data-n="${esc((f.nome+' '+k).toLowerCase())}"><input type="checkbox" value="${f.id}"${ja.has(f.path)?' checked disabled':''}> ${icoArq(f.tipo||'')} ${esc(f.nome)} <small>${kb(f.tamanho||0)}${ja.has(f.path)?' · já está aqui':''}</small></label>`).join('')}</div>`).join('')||'<p class="pend">Ainda não há documentos nos Materiais das turmas.</p>'}</div>
+   <div class="mfm"><input type="search" id="ptBusca" placeholder="Buscar pelo nome do documento"><div class="ptl" id="ptL">${Object.keys(G).sort().map(k=>`<div class="ptg"><b>${ICO3('pasta')} ${esc(k)}</b>${G[k].map(f=>`<label class="pti" data-n="${esc((f.nome+' '+k).toLowerCase())}"><input type="checkbox" value="${f.id}"${ja.has(f.path)?' checked disabled':''}> ${icoArq(f.tipo||'')} ${esc(f.nome)} <small>${kb(f.tamanho||0)}${ja.has(f.path)?' · já está aqui':''}</small></label>`).join('')}</div>`).join('')||'<p class="pend">Ainda não há documentos nos Materiais das turmas.</p>'}</div>
    <p class="mmsg"></p><div class="mbt"><button class="btn pri" id="ptOk">Adicionar à pasta</button><button class="btn" type="button" data-fecha>Cancelar</button></div></div>`);
   d.querySelector('#ptBusca').oninput=e=>{const q=e.target.value.toLowerCase().trim();d.querySelectorAll('.pti').forEach(l=>l.hidden=q&&!l.dataset.n.includes(q));};
   d.querySelector('#ptOk').onclick=async()=>{const ids=[...d.querySelectorAll('.pti input:checked:not(:disabled)')].map(x=>x.value);if(!ids.length){d.querySelector('.mmsg').textContent='Marque pelo menos um documento.';return;}
@@ -2008,8 +2011,8 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1796430470" defer></script>
-<script src="../js/gamificacao.js?v=1796430470" defer></script>
-<script src="../js/menu.js?v=1796430470" defer></script>
+<script src="../js/presenca.js?v=1796433604" defer></script>
+<script src="../js/gamificacao.js?v=1796433604" defer></script>
+<script src="../js/menu.js?v=1796433604" defer></script>
 </body>
 </html>

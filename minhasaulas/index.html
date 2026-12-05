@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#16304F">
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/mentoria/*"}},{"not":{"href_matches":"/*\\?*area=*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/mentoria/*"}]},"eagerness":"moderate"}]}</script>
 <style>@view-transition{navigation:auto}header{view-transition-name:cab}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}.vpdfs h3{margin:18px 0 10px}.vpdf{margin-bottom:12px}.vpdf-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.vpdf-h b{flex:1;min-width:0}.vpdf-i{flex:none;width:34px;height:38px;border-radius:6px;background:#E5484D;color:#fff;display:grid;place-items:center;font:800 10px var(--body)}.vbts{display:flex;gap:6px}.vpdf .visor .vtopo b{visibility:hidden}.prow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.prow .x{flex:none}.prow span{flex:1;font-size:14px}.prow small{color:var(--muted)}
+.ico3d{width:1.35em;height:1.35em;vertical-align:-.32em;object-fit:contain;display:inline-block;flex:none;-webkit-user-drag:none;user-select:none}.ico .ico3d{width:42px;height:42px}.pic:has(.ico3d){background:none!important}.pic .ico3d{width:40px;height:40px}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minhas Aulas · PREPARA UFU</title>
@@ -269,7 +270,7 @@ main.va{max-width:1440px}
 </header>
 <main id="app" class="va"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796430470';var K='bqufu-recarga-';
+<script>(function(){var V='1796433604';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -295,8 +296,10 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796430470"></script>
+<script src="../js/visor.js?v=1796433604"></script>
 <script>
+function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 (function(){let m=null;try{m=localStorage.getItem('bqufu-tema-v2');}catch(e){}
@@ -660,7 +663,7 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
     r.querySelector('.x').onclick=()=>r.remove();$('lrows').appendChild(r);return r;};
   links.forEach(addRow);if(!links.length)addRow();
   let pdfs=[];if(!novo){const r=await SB.from('va_pdfs').select('*').eq('aula',a.id).order('ordem').order('criado');pdfs=r.data||[];}const tirar=[],novos=[];
-  const desenhaP=()=>{$('prows').innerHTML=pdfs.filter(x=>!tirar.includes(x)).map(x=>`<div class="prow"><span>📄 ${esc(x.nome)}</span><button type="button" class="x" data-px="${x.id}" aria-label="Remover PDF">×</button></div>`).join('')+novos.map((x,i)=>`<div class="prow"><span>📄 ${esc(x.name)} <small>(será enviado ao salvar)</small></span><button type="button" class="x" data-pn="${i}" aria-label="Remover PDF">×</button></div>`).join('');
+  const desenhaP=()=>{$('prows').innerHTML=pdfs.filter(x=>!tirar.includes(x)).map(x=>`<div class="prow"><span>${ICO3('pdf')} ${esc(x.nome)}</span><button type="button" class="x" data-px="${x.id}" aria-label="Remover PDF">×</button></div>`).join('')+novos.map((x,i)=>`<div class="prow"><span>${ICO3('pdf')} ${esc(x.name)} <small>(será enviado ao salvar)</small></span><button type="button" class="x" data-pn="${i}" aria-label="Remover PDF">×</button></div>`).join('');
     $('prows').querySelectorAll('[data-px]').forEach(b=>b.onclick=()=>{tirar.push(pdfs.find(x=>x.id===b.dataset.px));desenhaP();});$('prows').querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>{novos.splice(+b.dataset.pn,1);desenhaP();});};
   desenhaP();$('pAdd').onchange=e=>{[...e.target.files].forEach(x=>{if(x.size>200*1048576)alert(x.name+' passa de 200 MB.');else novos.push(x);});e.target.value='';desenhaP();};
   $('lAdd').onclick=()=>addRow().querySelector('.ln').focus();
@@ -687,8 +690,8 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
 }
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796430470" defer></script>
-<script src="../js/gamificacao.js?v=1796430470" defer></script>
-<script src="../js/menu.js?v=1796430470" defer></script>
+<script src="../js/presenca.js?v=1796433604" defer></script>
+<script src="../js/gamificacao.js?v=1796433604" defer></script>
+<script src="../js/menu.js?v=1796433604" defer></script>
 </body>
 </html>

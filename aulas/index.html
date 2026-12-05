@@ -41,6 +41,7 @@
 .subps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}.subp{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;text-align:left;transition:border-color .15s,transform .15s}.subp:hover{border-color:var(--amarelo,#E3D51F);transform:translateY(-1px)}.subp svg{width:40px;height:34px;flex:none}.subp b{display:block;font-size:15px;line-height:1.25}.subp small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .quem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.quem label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:14px}.quem label:has(input:checked){border-color:var(--azul);background:rgba(58,140,203,.1)}.quem input{width:18px;height:18px}@media(max-width:600px){.quem{grid-template-columns:1fr}}
 .qarqs{margin:0 0 6px;padding-left:18px;max-height:140px;overflow:auto;font-size:14px}.qarqs small{color:var(--muted)}
+.ico3d{width:1.35em;height:1.35em;vertical-align:-.32em;object-fit:contain;display:inline-block;flex:none;-webkit-user-drag:none;user-select:none}.ico .ico3d{width:42px;height:42px}.pic:has(.ico3d){background:none!important}.pic .ico3d{width:40px;height:40px}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aulas e materiais · PREPARA UFU</title>
@@ -215,7 +216,7 @@ textarea{min-height:70px;resize:vertical}
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1796430470';var K='bqufu-recarga-';
+<script>(function(){var V='1796433604';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -241,8 +242,10 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796430470"></script>
+<script src="../js/visor.js?v=1796433604"></script>
 <script>
+function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 (function(){let m=null;try{m=localStorage.getItem('bqufu-tema-v2');}catch(e){}
@@ -387,7 +390,7 @@ function desenhaAgenda(){
   const dias=[];for(let i=0;i<42;i++){const d=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+i);if(i>=35&&d.getMonth()!==m)break;dias.push(d);}
   const doMes=AULAS.filter(a=>{const d=parse(a.data);return d.getFullYear()===y&&d.getMonth()===m;});
   const cls=a=>a.tipo==='aula'?(a.titulo?'':'prev'):a.tipo;
-  const ev=a=>{const nf=ARQ.filter(f=>f.aula===a.id).length;return `<button class="ev ${cls(a)}" data-id="${a.id}" title="${esc(titulo(a))}">${esc(a.tipo==='aula'&&!a.titulo?(IS_ADMIN?'Aula prevista':'Aula ao vivo'):titulo(a))}<small>${esc(faixa(a))}${a.professor?' · '+esc(a.professor):''}</small>${nf?`<span class="clip">📎 ${nf} material${nf>1?'is':''}</span>`:''}</button>`;};
+  const ev=a=>{const nf=ARQ.filter(f=>f.aula===a.id).length;return `<button class="ev ${cls(a)}" data-id="${a.id}" title="${esc(titulo(a))}">${esc(a.tipo==='aula'&&!a.titulo?(IS_ADMIN?'Aula prevista':'Aula ao vivo'):titulo(a))}<small>${esc(faixa(a))}${a.professor?' · '+esc(a.professor):''}</small>${nf?`<span class="clip">${ICO3('material_anexado')} ${nf} material${nf>1?'is':''}</span>`:''}</button>`;};
   const proxAt=ATS.filter(x=>new Date(x.fim)>new Date())[0];
   $('app').innerHTML=`${proxAt?cardAtend(proxAt):''}${prox?`<div class="prox"><div class="dt"><b>${parse(prox.data).getDate()}</b><span>${MESES[parse(prox.data).getMonth()].slice(0,3)}</span></div>
      <div class="inf"><div class="k">${prox.data===HOJE?'Hoje':'Próxima aula'} · ${DSEM[parse(prox.data).getDay()]}, ${esc(faixa(prox))}</div><h3>${esc(prox.titulo||'Aula ao vivo · tema em breve')}</h3><p>${prox.professor?'com '+esc(prox.professor):'PREPARA UFU'}</p></div>
@@ -400,7 +403,7 @@ function desenhaAgenda(){
    ${IS_ADMIN?'':'<p class="pend" style="margin:10px 0 0">Dica: clique em um dia para planejar os seus horários de estudo, com a matéria e o assunto do seu Plano de Estudos. É opcional.</p>'}
    <div class="leg"><span><i style="background:var(--azul)"></i>Aula ao vivo</span><span><i style="border:1.5px dashed var(--azul)"></i>Aula com tema a definir</span><span><i style="border:2px solid var(--roxo)"></i>Revisão final</span><span><i style="background:var(--amarelo)"></i>Simulado PREPARA UFU</span><span><i style="background:#111;border:2px solid var(--amarelo)"></i>Prova UFU</span><span><i style="background:var(--verm)"></i>Feriado</span><span><i style="background:rgba(217,67,79,.25)"></i>Recesso das aulas</span></div></div>
    <div class="card evm"><h2 class="t" style="font-size:19px;margin-bottom:10px">Eventos de ${MESES[m]}</h2><div class="lista">${doMes.length?doMes.map(a=>{const d=parse(a.data);const nf=ARQ.filter(f=>f.aula===a.id).length;const cor=a.tipo==='simulado'?'var(--amarelo)':a.tipo==='revisao'?'var(--roxo)':a.tipo==='prova'?'#111':a.tipo==='outro'?'var(--verde)':'var(--azul)';
-      return `<div class="li${a.data<HOJE?' passou':''}" data-id="${a.id}" style="border-left-color:${cor}"><div class="dd"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b>${esc(titulo(a))}</b><span>${esc(faixa(a))}${a.professor?' · '+esc(a.professor):''}${nf?' · 📎 '+nf:''}${IS_ADMIN&&a.turmas.length<2?' · só '+esc((TURMAS.find(t=>t[0]===a.turmas[0])||['',''])[1]):''}</span></div>${linkOk(a.link)&&a.data>=HOJE?'<span class="tg ma">Meet</span>':''}</div>`;}).join(''):'<p class="pend" style="margin:0">Nenhum evento neste mês.</p>'}</div></div>`;
+      return `<div class="li${a.data<HOJE?' passou':''}" data-id="${a.id}" style="border-left-color:${cor}"><div class="dd"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b>${esc(titulo(a))}</b><span>${esc(faixa(a))}${a.professor?' · '+esc(a.professor):''}${nf?' · '+ICO3('material_anexado')+' '+nf:''}${IS_ADMIN&&a.turmas.length<2?' · só '+esc((TURMAS.find(t=>t[0]===a.turmas[0])||['',''])[1]):''}</span></div>${linkOk(a.link)&&a.data>=HOJE?'<span class="tg ma">Meet</span>':''}</div>`;}).join(''):'<p class="pend" style="margin:0">Nenhum evento neste mês.</p>'}</div></div>`;
   $('mAnt').onclick=()=>{MES=new Date(y,m-1,1);desenhaAgenda();};$('mProx').onclick=()=>{MES=new Date(y,m+1,1);desenhaAgenda();};
   $('mHoje').onclick=()=>{const d=new Date();MES=new Date(d.getFullYear(),d.getMonth(),1);desenhaAgenda();};
   $('app').querySelectorAll('[data-id]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();verEvento(AULAS.find(a=>a.id===b.dataset.id));});
@@ -591,7 +594,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   try{const d=a.dataset.d,ini=new Date(d+'T'+(a.dataset.i||'00:00').slice(0,5)+':00'),fim=new Date(d+'T'+(a.dataset.f||'23:59').slice(0,5)+':00'),ag=new Date();
     if(ag>=new Date(ini.getTime()-30*60000)&&ag<=new Date(fim.getTime()+15*60000))SB.auth.getSession().then(r=>{const em=r&&r.data&&r.data.session&&(r.data.session.user.email||'').toLowerCase();if(em&&!sessionStorage.getItem('bqufu-exemplo'))SB.from('gam_eventos').insert({email:em,tipo:'ao_vivo',ref:String(a.dataset.aov)}).then(()=>{});});}catch(err){}});
 </script>
-<script src="../js/presenca.js?v=1796430470" defer></script>
-<script src="../js/menu.js?v=1796430470" defer></script>
+<script src="../js/presenca.js?v=1796433604" defer></script>
+<script src="../js/menu.js?v=1796433604" defer></script>
 </body>
 </html>

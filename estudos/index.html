@@ -94,6 +94,7 @@
 .rres{min-height:24px;font-size:15px}.rres .btn{padding:6px 14px}.rres .gpede .btn{padding:4px 11px;margin:2px}.rres .btn.ok{background:#1BAF7A;border-color:#1BAF7A;color:#fff}.rres .lnk{border:0;background:none;color:#3A8CCB;text-decoration:underline;cursor:pointer;font:inherit}
 .rnav{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}.rnav span{text-align:center;color:var(--muted);font-weight:700}
 .cnota{margin-top:6px;background:#FFF1A8;color:#3D3200;border-radius:4px 4px 12px 4px;padding:7px 10px;font:500 13.5px/1.4 var(--body);white-space:pre-wrap;box-shadow:0 2px 6px rgba(0,0,0,.15)}.cnota b{display:block;font:800 11px var(--body);text-transform:uppercase;letter-spacing:.04em;opacity:.7;margin-bottom:2px}
+.ico3d{width:1.35em;height:1.35em;vertical-align:-.32em;object-fit:contain;display:inline-block;flex:none;-webkit-user-drag:none;user-select:none}.ico .ico3d{width:42px;height:42px}.pic:has(.ico3d){background:none!important}.pic .ico3d{width:40px;height:40px}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sala de Estudos · PREPARA UFU</title>
@@ -367,8 +368,8 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1796430470"></script>
-<script>(function(){var V='1796430470';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1796433604"></script>
+<script>(function(){var V='1796433604';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -395,6 +396,8 @@ window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
+function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 (function(){let m=null;try{m=localStorage.getItem('bqufu-tema-v2');}catch(e){}
@@ -406,7 +409,7 @@ let REC=[];
 let EMAIL='',REAL_ADMIN=false,STAFF=false,MENTORADO=false,MVER=false,ASSESSORIA=false,ALVO='',EXMODO=false,PLANO=null,LINGUA='';
 const tlist=t=>String(t||'').split(',').filter(k=>TIPOS[k]);
 const TI=t=>{const L=tlist(t);if(!L.length)L.push('teoria');return [L.map(k=>TIPOS[k][0]).join(' + '),L.map(k=>TIPOS[k][1]).join(''),'',TIPOS[L[0]][3]];};
-const TIPOS={teoria:['Teoria','📖','Assistir aula, ler e resumir','#3A8CCB'],questoes:['Questões','✏️','Resolver listas e provas','#EB6834'],revisao:['Revisão','🔁','Flashcards, Anki, caderno de erros','#1BAF7A'],correcao:['Correção de simulado','✅','Corrigir e entender os erros','#7B4FC9']};
+const TIPOS={teoria:['Teoria',ICO3('teoria'),'Assistir aula, ler e resumir','#3A8CCB'],questoes:['Questões',ICO3('questoes'),'Resolver listas e provas','#EB6834'],revisao:['Revisão',ICO3('revisao'),'Flashcards, Anki, caderno de erros','#1BAF7A'],correcao:['Correção de simulado',ICO3('correcao_de_simulado'),'Corrigir e entender os erros','#7B4FC9']};
 const MATS=['Matemática','Física','Química','Biologia','Português','Literatura','Redação','História','Geografia','Filosofia','Sociologia','Inglês','Espanhol','Francês'];
 const REVG='Revisão geral';
 const SIMG='Simulado';
@@ -505,7 +508,7 @@ function desenhaSala(s){abas('tabSala');clearInterval(TICK);
   const minhas=MATS.filter(m=>!(m==='Inglês'&&LINGUA==='Espanhol')&&!(m==='Espanhol'&&LINGUA==='Inglês')&&!(m==='Francês'&&LINGUA!=='Francês'));
   const cor=s?TI(s.tipo)[3]:'#3A8CCB';
   $('app').innerHTML=`<div class="sala"><section class="cron" id="cron" style="--c:${cor}">
-     <div class="cronh"><span>⏱ Cronômetro</span>${s?`<span class="chip">${TI(s.tipo)[1]} ${esc(TI(s.tipo)[0])}</span>`:''}</div>
+     <div class="cronh"><span>${ICO3('tempo_total_estudado')} Cronômetro</span>${s?`<span class="chip">${TI(s.tipo)[1]} ${esc(TI(s.tipo)[0])}</span>`:''}</div>
      ${dialHTML('visor','tempo','estado',s?(s.reg?'Regressiva':'Progressiva'):'')}
      ${s?`<div class="sessao"><b>${esc(s.materia)}</b><span>${esc(s.assunto||'')}</span></div>
        <div class="rbtns"><button class="btn" id="pp"></button><button class="btn fim" id="fim">■ Encerrar</button></div>
@@ -652,7 +655,7 @@ async function desenhaHoje(){const ini=new Date();ini.setHours(0,0,0,0);
   box.innerHTML=`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><h3 style="margin:0;font:800 18px var(--display)">Hoje</h3>${pode?'<button class="btn avbtn" id="avAdd">+ Estudos Extras</button>':''}</div>
    <div class="hstat"><div><b>${L.length?hfmt(tot):'0 min'}</b><span>estudados</span></div><div><b>${q}</b><span>questões</span></div><div><b>${q?Math.round(100*a/q)+'%':'—'}</b><span>de acerto</span></div></div>
    ${L.length?'':'<p class="pend" style="margin:12px 2px 0">Nenhuma sessão hoje. Quando você encerrar uma sessão, ela aparece aqui.</p>'}
-   <div class="hoje">${L.map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':hfmt(x.segundos)}</span>${pode&&!x.banco?`${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">✎</button>`}`:''}</div>`;}).join('')}</div>`;
+   <div class="hoje">${L.map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':hfmt(x.segundos)}</span>${pode&&!x.banco?`${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}`:''}</div>`;}).join('')}</div>`;
   if($('avAdd'))$('avAdd').onclick=()=>formSessao(null,desenhaHoje);
   box.querySelectorAll('.edt').forEach(b=>b.onclick=()=>formSessao(L.find(x=>String(x.id)===b.dataset.id),desenhaHoje));}
 /* registrar questões avulsas / corrigir uma sessão */
@@ -661,7 +664,7 @@ function formSessao(x,depois){const novo=!x;const simu=!!(x&&x.detalhe&&x.detalh
   const mats=x&&!minhas.includes(x.materia)?minhas.concat([x.materia]):minhas;
   const dt=x?new Date(x.inicio):new Date();const dIso=iso(dt),hh=String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0');
   const d=document.createElement('div');d.className='dlg';
-  d.innerHTML=`<div class="box" style="--c:#EB6834"><div class="top"><h3>${novo?'➕ Estudos Extras':'✎ Corrigir sessão'}</h3><p>${novo?'Para o que você estudou fora da plataforma ou sem o cronômetro (outra lista, outro material). Conta nas suas estatísticas, mas não marca nada no Plano de Estudos.':'Ajuste o que ficou errado nesta sessão.'}</p></div>
+  d.innerHTML=`<div class="box" style="--c:#EB6834"><div class="top"><h3>${novo?ICO3('estudos_extras')+' Estudos Extras':ICO3('editar')+' Corrigir sessão'}</h3><p>${novo?'Para o que você estudou fora da plataforma ou sem o cronômetro (outra lista, outro material). Conta nas suas estatísticas, mas não marca nada no Plano de Estudos.':'Ajuste o que ficou errado nesta sessão.'}</p></div>
    <form class="bd"><div class="row2"><label class="f">Matéria<select name="mat" required${simu?' disabled':''}><option value="">Selecione</option>${mats.map(m=>`<option${x&&x.materia===m?' selected':''}>${esc(m)}</option>`).join('')}</select></label>
      <label class="f">Dia<input type="date" name="dia" value="${dIso}" max="${iso(new Date())}" required></label></div>
     <label class="f">Assunto<input type="text" name="top" maxlength="200" placeholder="ex.: lista de funções do 1º grau do cursinho" value="${esc(x?x.assunto||'':'')}"${simu?' disabled':''}${novo?' required':''}></label>
@@ -669,7 +672,7 @@ function formSessao(x,depois){const novo=!x;const simu=!!(x&&x.detalhe&&x.detalh
     <label class="f"><span>Quanto tempo você estudou? <span class="opc">(em minutos)</span></span><input type="number" name="min" min="0" max="720" inputmode="numeric" value="${x&&x.segundos?Math.round(x.segundos/60):''}" placeholder="ex.: 50"${novo?' required':''}></label>
     <p class="msg"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit" style="flex:1">${novo?'Registrar':'Salvar correção'}</button><button class="btn" type="button" data-x="fecha">Cancelar</button></div>
-    ${!novo&&!simu&&x.erros>0?'<button class="btn" type="button" data-x="cad">📒 Anotar os erros desta sessão no Caderno</button>':''}
+    ${!novo&&!simu&&x.erros>0?'<button class="btn" type="button" data-x="cad">'+ICO3('caderno_de_erros')+' Anotar os erros desta sessão no Caderno</button>':''}
     ${novo?'':'<button class="btn del" type="button" data-x="apaga" style="background:none;border:0">Apagar esta sessão</button>'}</form></div>`;
   document.body.appendChild(d);const f=d.querySelector('form'),msg=t=>d.querySelector('.msg').textContent=t,fecha=()=>d.remove();
   d.querySelector('[data-x=fecha]').onclick=fecha;d.addEventListener('mousedown',e=>{if(e.target===d)fecha();});
@@ -712,10 +715,10 @@ async function anotaErros(o,depois){try{await carregaPlano();}catch(e){}
   const edit=o.edit,mats=cadMats();let nq=0;
   const discE=o.disc?Object.entries(o.disc).filter(([,v])=>v&&v.e>0).map(([m,v])=>[m,v.e]):[];
   const d=document.createElement('div');d.className='dlg';
-  d.innerHTML=`<div class="box" style="--c:#E5484D;max-width:620px"><div class="top"><h3>📒 ${edit?'Editar erro':'Caderno de Erros'}</h3><p>${edit?'Ajuste o assunto, o motivo ou a foto desta questão.':o.n?`Você errou ${o.n} quest${o.n>1?'ões':'ão'}. Anote de que assunto era cada uma e por que errou: é assim que o seu caderno mostra o que você precisa rever. Pode anotar só algumas, ou só mandar a foto.`:'Anote uma questão que você errou: o assunto e o motivo, ou só a foto.'}</p></div>
+  d.innerHTML=`<div class="box" style="--c:#E5484D;max-width:620px"><div class="top"><h3>${ICO3('caderno_de_erros')} ${edit?'Editar erro':'Caderno de Erros'}</h3><p>${edit?'Ajuste o assunto, o motivo ou a foto desta questão.':o.n?`Você errou ${o.n} quest${o.n>1?'ões':'ão'}. Anote de que assunto era cada uma e por que errou: é assim que o seu caderno mostra o que você precisa rever. Pode anotar só algumas, ou só mandar a foto.`:'Anote uma questão que você errou: o assunto e o motivo, ou só a foto.'}</p></div>
    <div class="bd" style="display:flex;flex-direction:column;gap:12px;padding:16px 18px">
     <div class="ane" id="aneL"></div>
-    ${edit?'':`<div class="anb"><button class="btn" type="button" id="aneMais">+ Outra questão</button><label class="btn">📷 Várias fotos de uma vez<input type="file" accept="image/*" multiple id="aneFotos"></label></div>`}
+    ${edit?'':`<div class="anb"><button class="btn" type="button" id="aneMais">+ Outra questão</button><label class="btn">${ICO3('tirar_foto')} Várias fotos de uma vez<input type="file" accept="image/*" multiple id="aneFotos"></label></div>`}
     <p class="msg" style="margin:0"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="button" id="aneOk" style="flex:1">${edit?'Salvar':'Salvar no Caderno de Erros'}</button><button class="btn" type="button" id="aneNao">${edit?'Cancelar':'Agora não'}</button></div>
     ${edit?'<button class="btn del" type="button" id="aneDel" style="background:none;border:0">Apagar esta questão do caderno</button>':''}</div></div>`;
@@ -728,7 +731,7 @@ async function anotaErros(o,depois){try{await carregaPlano();}catch(e){}
      <input type="text" class="qo" maxlength="140" placeholder="Qual assunto?" hidden>
      <div class="mot">${TERR.map(([k,n,dd,c])=>`<button type="button" data-k="${k}" style="--m:${c}" title="${esc(dd)}"${pre.motivo===k?' class="on"':''}>${n}</button>`).join('')}</div>
      <div class="r2"><input type="text" class="qf" maxlength="120" placeholder="Onde está a questão? ex.: Lista 3, questão 12 (opcional)" value="${esc(pre.fonte||'')}"><select class="qg" title="Gabarito da questão"><option value="">Gabarito da questão</option>${['A','B','C','D','E'].map(l=>`<option${pre.gabarito===l?' selected':''}>${l}</option>`).join('')}</select></div>
-     <div class="ft"><label class="fcam">📷 Tirar foto<input type="file" accept="image/*" capture="environment"></label><label class="fgal">🖼 Galeria ou arquivo<input type="file" accept="image/*"></label><span class="pv"></span></div><small class="gdica">Com foto, informe o gabarito. A foto fica guardada por 2 meses.</small>`;
+     <div class="ft"><label class="fcam">${ICO3('tirar_foto')} Tirar foto<input type="file" accept="image/*" capture="environment"></label><label class="fgal">${ICO3('galeria_ou_arquivo')} Galeria ou arquivo<input type="file" accept="image/*"></label><span class="pv"></span></div><small class="gdica">Com foto, informe o gabarito. A foto fica guardada por 2 meses.</small>`;
     L.appendChild(q);q._file=pre.file||null;q._img=pre.img||null;q._mot=pre.motivo||null;
     const qm=q.querySelector('.qm'),qa=q.querySelector('.qa'),qo=q.querySelector('.qo');
     qm.onchange=()=>{q.style.setProperty('--c',CORM[qm.value]||'#E5484D');qa.disabled=!qm.value;qa.innerHTML=qm.value?optsAss(qm.value):'<option value="">Escolha antes a matéria</option>';qo.hidden=true;};
@@ -782,7 +785,7 @@ async function telaCaderno(email,cab){if(!cab)abas('tabCad');const meu=!cab&&!VE
   const F=T.filter(x=>CADV.f==='todos'||(CADV.f==='rev'?!x.revisada:x.revisada));
   const grp=(L,k)=>{const g={};L.forEach(x=>{const v=x[k]||'';(g[v]=g[v]||[]).push(x);});return g;};
   let corpo='';
-  if(!T.length){corpo=`<div class="card vazio" style="text-align:center;padding:30px 20px"><div style="font-size:40px">📒</div><b style="font:800 19px var(--display)">${meu?'Seu caderno de erros está vazio':'O caderno de erros ainda está vazio'}</b><p class="pend" style="max-width:520px;margin:8px auto 0">${meu?'Quando você encerrar uma sessão com questões erradas, o site pergunta de que assunto era cada uma e por que você errou (ou você manda só a foto da questão). Também dá para anotar agora mesmo pelo botão abaixo.':'Os erros aparecem aqui quando o aluno anotar as questões que errou.'}</p>${meu?'<button class="btn pri" id="cdAdd2" style="margin-top:14px">+ Anotar erro</button>':''}</div>`;}
+  if(!T.length){corpo=`<div class="card vazio" style="text-align:center;padding:30px 20px"><div style="font-size:40px">${ICO3('caderno_de_erros')}</div><b style="font:800 19px var(--display)">${meu?'Seu caderno de erros está vazio':'O caderno de erros ainda está vazio'}</b><p class="pend" style="max-width:520px;margin:8px auto 0">${meu?'Quando você encerrar uma sessão com questões erradas, o site pergunta de que assunto era cada uma e por que você errou (ou você manda só a foto da questão). Também dá para anotar agora mesmo pelo botão abaixo.':'Os erros aparecem aqui quando o aluno anotar as questões que errou.'}</p>${meu?'<button class="btn pri" id="cdAdd2" style="margin-top:14px">+ Anotar erro</button>':''}</div>`;}
   else if(!CADV.m){const G=grp(F,'materia');const ks=Object.keys(G).sort((a,b)=>G[b].length-G[a].length);
     corpo=ks.length?`<div class="cdg">${ks.map(m=>{const all=T.filter(x=>x.materia===m),ok=all.filter(x=>x.revisada).length,na=new Set(all.map(x=>x.assunto||'')).size;
       return `<button class="cdc" data-m="${esc(m)}" style="--c:${CORM[m]||'#3A8CCB'}"><h4>${esc(m)}<em>›</em></h4><div class="n">${G[m].length}<small>${CADV.f==='rev'?'a revisar':CADV.f==='ok'?'revisados':'erros'}</small></div><span class="ft">${na} assunto${na>1?'s':''} · ${ok} de ${all.length} revisados</span><span class="pb"><i style="width:${Math.round(100*ok/all.length)}%"></i></span></button>`;}).join('')}</div>`
@@ -795,7 +798,7 @@ async function telaCaderno(email,cab){if(!cab)abas('tabCad');const meu=!cab&&!VE
     corpo=Q.length?`<div class="cdq">${Q.map(x=>{const mv=MOTV[x.motivo];return `<div class="cdi${x.revisada?' ok':''}" data-id="${x.id}">${x.img?`<img class="im" data-img="${esc(x.img)}" alt="Questão errada" loading="lazy">`:`<div class="sem">Sem foto${x.fonte?'<br>'+esc(x.fonte):''}</div>`}
       <div class="tx">${mv?`<span class="cmt" style="--c:${mv.c}">${mv.n}</span>`:'<span class="cmt" style="--c:var(--line)">Sem motivo</span>'}${x.obs?`<p style="color:var(--ink);font-weight:700">${esc(x.obs)}</p>`:''}<p>${x.questao?'<b style="color:#3A8CCB">Banco de Questões</b> · ':''}${x.fonte?esc(x.fonte)+' · ':''}errou em ${dm(new Date(x.criado))}${x.revisada&&x.revisada_em?' · revisada em '+dm(new Date(x.revisada_em)):''}</p>${x.questao&&NOTAS[x.questao]?`<div class="cnota"><b>Seu post-it</b>${esc(NOTAS[x.questao])}</div>`:''}</div>
       ${(x.tentativas||[]).length?`<p class="tent">Refeita ${x.tentativas.length}× · última: ${x.tentativas[x.tentativas.length-1].ok?'<b style="color:#1BAF7A">acertou</b>':'<b style="color:#E5484D">errou</b>'}</p>`:''}
-      ${meu?`<div class="cres"><div class="ralt"><span>Resolver de novo:</span>${(x.questao?['A','B','C','D']:['A','B','C','D','E']).map(l=>`<button data-l="${l}">${l}</button>`).join('')}</div><div class="rres"></div></div><div class="ac"><button class="rv">${x.revisada?'✓ Revisada':'Marcar como revisada'}</button><button class="ed" title="Editar">✎</button><button class="dl" title="Apagar">🗑</button></div>`:''}</div>`;}).join('')}</div>`
+      ${meu?`<div class="cres"><div class="ralt"><span>Resolver de novo:</span>${(x.questao?['A','B','C','D']:['A','B','C','D','E']).map(l=>`<button data-l="${l}">${l}</button>`).join('')}</div><div class="rres"></div></div><div class="ac"><button class="rv">${x.revisada?'✓ Revisada':'Marcar como revisada'}</button><button class="ed" title="Editar">${ICO3('editar')}</button><button class="dl" title="Apagar">${ICO3('apagar')}</button></div>`:''}</div>`;}).join('')}</div>`
       :`<div class="card"><p class="pend" style="margin:0">Nenhuma questão neste filtro.</p></div>`;}
   const migalha=CADV.m?`<button class="vol" id="cdVol">← ${CADV.a!==null?esc(CADV.m):'Todas as matérias'}</button><b style="font:800 17px var(--display)">${CADV.a!==null?(CADV.a?esc(CADV.a):'Só pela foto'):esc(CADV.m)}</b>`:(cab?`<button class="vol" id="cdDash">← Dashboard do aluno</button>`:'')+`<b style="font:800 18px var(--display)">${cab?'Caderno de erros':'Meu Caderno de Erros'}</b>`;
   $('app').innerHTML=(cab||'')+`<div class="cdk"><div><span>Questões no caderno</span><b>${T.length}</b><small>${errS>T.length?`de ${errS} erros registrados nas sessões`:'anotadas com assunto ou foto'}</small></div>
@@ -1008,7 +1011,7 @@ async function telaPainel(email,cab){if(!cab)abas('tabPainel');$('app').innerHTM
   if(error){$('app').innerHTML=(cab||'')+`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;ligaCab();return;}
   let BR=[];try{const rb=await SB.from('banco_resp').select('materia,topico,correta,criado').eq('email',email);BR=(rb.data||[]).map(x=>({...x,email}));}catch(e){}
   const S=(data||[]).concat(bancoSessoes(BR,data||[])).sort((a,b)=>a.inicio<b.inicio?-1:a.inicio>b.inicio?1:0);
-  const vazio=!S.length?`<div class="card vazio" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>${cab?'Este aluno ainda não registrou sessões de estudo.':'Seu dashboard ainda está zerado.'}</b><p class="pend" style="margin-top:4px">${cab?'Os números aparecem aqui assim que ele usar a Sala de Estudos.':'Cada sessão que você registrar na Sala de Estudos preenche os números e os gráficos abaixo.'}</p></div>${cab?'':'<button class="btn pri" id="irSala">⏱ Ir para a Sala de Estudos</button>'}</div>`:'';
+  const vazio=!S.length?`<div class="card vazio" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>${cab?'Este aluno ainda não registrou sessões de estudo.':'Seu dashboard ainda está zerado.'}</b><p class="pend" style="margin-top:4px">${cab?'Os números aparecem aqui assim que ele usar a Sala de Estudos.':'Cada sessão que você registrar na Sala de Estudos preenche os números e os gráficos abaixo.'}</p></div>${cab?'':'<button class="btn pri" id="irSala">'+ICO3('tempo_total_estudado')+' Ir para a Sala de Estudos</button>'}</div>`:'';
   const tot=S.reduce((t,x)=>t+x.segundos,0),Q=S.reduce((t,x)=>t+x.questoes,0),A=S.reduce((t,x)=>t+x.acertos,0),E=S.reduce((t,x)=>t+x.erros,0);
   const porDia={};S.forEach(x=>{const k=iso(new Date(x.inicio));porDia[k]=(porDia[k]||0)+x.segundos;});
   const dias=Object.keys(porDia).length;
@@ -1043,10 +1046,10 @@ async function telaPainel(email,cab){if(!cab)abas('tabPainel');$('app').innerHTM
   const T={};S.forEach(x=>{const L=tlist(x.tipo);L.forEach(k=>{T[k]=(T[k]||0)+x.segundos/L.length;});});
   let ang=0;const R=70,C=2*Math.PI*R;const segs=Object.entries(TIPOS).filter(([k])=>T[k]).map(([k,v])=>{const f=T[k]/tot,len=C*f;const el=`<circle cx="95" cy="95" r="${R}" fill="none" stroke="${v[3]}" stroke-width="26" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-ang).toFixed(1)}" transform="rotate(-90 95 95)"/>`;ang+=len;return el;}).join('');
   $('app').innerHTML=(cab||'')+vazio+`<div class="kpis">
-     <div class="kpi k-a"><div class="ico">⏱</div><div><span>Tempo total estudado</span><b>${hfmt(tot)}</b><small>${S.length} sessões · faltam ${faltam} dias para a UFU</small></div></div>
-     <div class="kpi"><div class="ico">📅</div><div><span>Esta semana</span><b>${hdec(semana)} <small>h</small></b><small>desde segunda-feira</small></div></div>
-     <div class="kpi"><div class="ico">🔥</div><div><span>Dias estudados</span><b>${dias}</b><small>${seq?`sequência atual: ${seq} dia${seq>1?'s':''} seguido${seq>1?'s':''}`:'comece uma sequência hoje'}</small></div></div>
-     <div class="kpi"><div class="ico">✏️</div><div><span>Questões feitas</span><b>${Q}</b><small><span style="color:#1BAF7A;font:inherit;text-transform:none;letter-spacing:0">${A} acertos</span> · <span style="color:#E5484D;font:inherit;text-transform:none;letter-spacing:0">${E} erros</span>${BR.length?' · '+BR.length+' no Banco':''}</small></div></div>
+     <div class="kpi k-a"><div class="ico">${ICO3('tempo_total_estudado')}</div><div><span>Tempo total estudado</span><b>${hfmt(tot)}</b><small>${S.length} sessões · faltam ${faltam} dias para a UFU</small></div></div>
+     <div class="kpi"><div class="ico">${ICO3('esta_semana')}</div><div><span>Esta semana</span><b>${hdec(semana)} <small>h</small></b><small>desde segunda-feira</small></div></div>
+     <div class="kpi"><div class="ico">${ICO3('dias_estudados_sequencia')}</div><div><span>Dias estudados</span><b>${dias}</b><small>${seq?`sequência atual: ${seq} dia${seq>1?'s':''} seguido${seq>1?'s':''}`:'comece uma sequência hoje'}</small></div></div>
+     <div class="kpi"><div class="ico">${ICO3('questoes_feitas')}</div><div><span>Questões feitas</span><b>${Q}</b><small><span style="color:#1BAF7A;font:inherit;text-transform:none;letter-spacing:0">${A} acertos</span> · <span style="color:#E5484D;font:inherit;text-transform:none;letter-spacing:0">${E} erros</span>${BR.length?' · '+BR.length+' no Banco':''}</small></div></div>
      <div class="kpi">${anel(pct||0,pct==null?'var(--soft)':pct>=70?'#1BAF7A':pct>=50?'#C9C91A':'#E5484D')}<div><span>Aproveitamento</span><b>${pct==null?'—':pct+'%'}</b><small>${melhor?`melhor: ${esc(melhor[0])}`:'registre questões para ver'}${pior?` · atenção: ${esc(pior[0])}`:''}</small></div></div></div>
    <div class="chart"><h3><i class="hi c"></i>Dias de estudo</h3><p class="sub">Cada quadradinho é um dia, de segunda a domingo. Quanto mais verde, mais tempo de estudo. O amarelo é o dia da prova.</p>
      <div class="heat"><div class="grid">${heat}</div></div><div class="hleg">Menos <span class="c" style="background:var(--soft)"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4" style="background:var(--verde)"></span> Mais</div></div>
@@ -1060,14 +1063,14 @@ async function telaPainel(email,cab){if(!cab)abas('tabPainel');$('app').innerHTM
      ${ML.map(([n,m])=>{const p=m.q?Math.round(100*m.a/m.q):null;const cor=CORM[n]||'#3A8CCB';return `<tr><td><span class="nm"><i style="background:${cor}"></i>${esc(n)}</span></td><td style="white-space:nowrap;font-weight:700">${hfmt(m.s)}</td><td class="opt" style="width:28%"><div class="tbar"><em style="width:${Math.round(100*m.s/smax)}%;background:${cor}"></em></div></td><td style="font-weight:700">${m.q||'—'}</td><td>${m.q?`<div class="ae" title="${m.a} acertos · ${m.e} erros"><span class="a" style="width:${100*m.a/m.q}%"></span><span class="e" style="width:${100*m.e/m.q}%"></span></div><small class="pend">${m.a} ✓ · ${m.e} ✗</small>`:'<small class="pend">sem questões</small>'}</td><td><span class="pc ${pcCls(p)}">${p==null?'—':p+'%'}</span></td></tr>`;}).join('')}</tbody></table></div></div>
    ${cardErros}
    ${cardCad}
-   <div class="chart"><h3 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><i class="hi c"></i>Atividade recente${!cab&&!VER_REAL()?'<span style="margin-left:auto;display:flex;gap:8px"><button class="btn avbtn" id="dAv">+ Estudos Extras</button>'+(S.length>8?'<button class="btn avbtn" id="dTodas">Ver todas as sessões</button>':'')+'</span>':''}</h3><div class="hoje" style="margin-top:10px">${S.length?'':'<p class="pend">Nenhuma sessão registrada ainda. As últimas sessões aparecem aqui.</p>'}${S.slice(-8).reverse().map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${dm(h)} às ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':hfmt(x.segundos)}</span>${!cab&&!VER_REAL()?`${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">✎</button>`}`:''}</div>`;}).join('')}</div></div>`;
+   <div class="chart"><h3 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><i class="hi c"></i>Atividade recente${!cab&&!VER_REAL()?'<span style="margin-left:auto;display:flex;gap:8px"><button class="btn avbtn" id="dAv">+ Estudos Extras</button>'+(S.length>8?'<button class="btn avbtn" id="dTodas">Ver todas as sessões</button>':'')+'</span>':''}</h3><div class="hoje" style="margin-top:10px">${S.length?'':'<p class="pend">Nenhuma sessão registrada ainda. As últimas sessões aparecem aqui.</p>'}${S.slice(-8).reverse().map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${dm(h)} às ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':hfmt(x.segundos)}</span>${!cab&&!VER_REAL()?`${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}`:''}</div>`;}).join('')}</div></div>`;
   const recar=()=>telaPainel(email,cab);
   $('app').querySelectorAll('.cdc[data-cm]').forEach(b=>b.onclick=()=>{CADV={f:'todos',m:b.dataset.cm,a:null};if(cab)telaCaderno(email,cab);else{history.replaceState(null,'','#caderno');abas('tabCad');telaCaderno(email);}});
   if($('dCad'))$('dCad').onclick=()=>{CADV={f:'rev',m:null,a:null};if(cab)telaCaderno(email,cab);else{history.replaceState(null,'','#caderno');telaCaderno(email);}};
   if($('dAv'))$('dAv').onclick=async()=>{try{await carregaPlano();}catch(e){}formSessao(null,recar);};
   $('app').querySelectorAll('.edt').forEach(b=>b.onclick=async()=>{try{await carregaPlano();}catch(e){}formSessao(S.find(x=>String(x.id)===b.dataset.id),recar);});
   if($('dTodas'))$('dTodas').onclick=()=>{const d=document.createElement('div');d.className='dlg';
-    d.innerHTML=`<div class="box" style="max-width:640px"><div class="top"><h3>Todas as sessões</h3><p>Toque em ✎ para corrigir uma sessão.</p></div><div class="bd"><div class="hoje" style="max-height:60vh;overflow:auto">${S.slice().reverse().map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${dm(h)} às ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':hfmt(x.segundos)}</span>${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">✎</button>`}</div>`;}).join('')}</div><button class="btn" type="button" data-x="f">Fechar</button></div></div>`;
+    d.innerHTML=`<div class="box" style="max-width:640px"><div class="top"><h3>Todas as sessões</h3><p>Toque em ${ICO3('editar')} para corrigir uma sessão.</p></div><div class="bd"><div class="hoje" style="max-height:60vh;overflow:auto">${S.slice().reverse().map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${dm(h)} às ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':hfmt(x.segundos)}</span>${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}</div>`;}).join('')}</div><button class="btn" type="button" data-x="f">Fechar</button></div></div>`;
     document.body.appendChild(d);d.querySelector('[data-x=f]').onclick=()=>d.remove();d.addEventListener('mousedown',e=>{if(e.target===d)d.remove();});
     d.querySelectorAll('.edt').forEach(b=>b.onclick=async()=>{try{await carregaPlano();}catch(e){}d.remove();formSessao(S.find(x=>String(x.id)===b.dataset.id),recar);});};
   { /* conquistas + simulados (aluno, equipe e Ver como aluno) */
@@ -1101,8 +1104,8 @@ async function desenhaVivo(){const box=$('vivoBox');if(!box)return;
   const outros=L.filter(x=>!x.eu),est=outros.filter(x=>x.estudando),on=outros.filter(x=>!x.estudando);
   const euEst=L.some(x=>x.eu&&x.estudando);
   const pessoa=x=>{const t=x.tipo?TI(x.tipo):null;const min=x.desde?Math.max(1,Math.round((Date.now()-new Date(x.desde))/60000)):0;
-    return `<button class="viv" data-u="${x.uid}" data-n="${esc(x.nome)}" title="Mandar mensagem para ${esc(x.nome)}"><span class="av" style="--c:${x.estudando&&t?t[3]:'#6B7393'}">${AVM[x.uid]?`<img src="${Gami.avUrl(AVM[x.uid])}" alt="">`:esc(iniN(x.nome))}<i class="${x.estudando?'on':'idle'}"></i></span><span class="tx"><b>${esc(x.nome)}</b><small>${x.estudando?`${esc(x.materia||'')}${t?' · '+esc(t[0]):''} · há ${min<60?min+' min':hfmt(min*60)}`:'online no site'}</small></span><span class="mi">💬</span></button>`;};
-  box.innerHTML=`<div class="vh"><h3>Estudando agora</h3><span class="vcount" title="estudando agora"><i></i>${est.length+(euEst?1:0)}</span><button class="btn sm" id="caixa">💬 Mensagens${nl?` <em class="bdg">${nl}</em>`:''}</button></div>
+    return `<button class="viv" data-u="${x.uid}" data-n="${esc(x.nome)}" title="Mandar mensagem para ${esc(x.nome)}"><span class="av" style="--c:${x.estudando&&t?t[3]:'#6B7393'}">${AVM[x.uid]?`<img src="${Gami.avUrl(AVM[x.uid])}" alt="">`:esc(iniN(x.nome))}<i class="${x.estudando?'on':'idle'}"></i></span><span class="tx"><b>${esc(x.nome)}</b><small>${x.estudando?`${esc(x.materia||'')}${t?' · '+esc(t[0]):''} · há ${min<60?min+' min':hfmt(min*60)}`:'online no site'}</small></span><span class="mi">${ICO3('mensagens')}</span></button>`;};
+  box.innerHTML=`<div class="vh"><h3>Estudando agora</h3><span class="vcount" title="estudando agora"><i></i>${est.length+(euEst?1:0)}</span><button class="btn sm" id="caixa">${ICO3('mensagens')} Mensagens${nl?` <em class="bdg">${nl}</em>`:''}</button></div>
     <p class="vsubt">${euEst?(est.length?`Você e mais ${est.length} ${est.length>1?'colegas estão':'colega está'} estudando agora.`:'Só você por enquanto: os colegas que começarem aparecem aqui.'):(est.length?'Os colegas que estão com o cronômetro ligado agora. Toque em alguém para mandar uma mensagem.':'Ninguém com o cronômetro ligado agora. Comece a sua sessão!')}</p>
     ${est.map(pessoa).join('')}
     ${on.length?`<div class="vsub">Online no site · ${on.length}</div>${on.map(pessoa).join('')}`:''}
@@ -1112,14 +1115,14 @@ async function desenhaVivo(){const box=$('vivoBox');if(!box)return;
   $('vOc').onchange=async()=>{await SB.rpc('set_oculto',{p:!$('vOc').checked});desenhaVivo();};}
 function fechaChat(){if(CHAT){clearInterval(CHAT.t);CHAT.d.remove();CHAT=null;}desenhaVivo();}
 async function abreCaixa(){if(CHAT)fechaChat();
-  const d=document.createElement('div');d.className='dlg chat';d.innerHTML=`<div class="box" style="--c:#3A8CCB"><div class="top"><button class="x" data-x aria-label="Fechar">✕</button><h3>💬 Mensagens</h3><p>Suas conversas com os colegas</p></div><div class="lst" id="cxL"><p class="pend">Carregando…</p></div></div>`;
+  const d=document.createElement('div');d.className='dlg chat';d.innerHTML=`<div class="box" style="--c:#3A8CCB"><div class="top"><button class="x" data-x aria-label="Fechar">✕</button><h3>${ICO3('mensagens')} Mensagens</h3><p>Suas conversas com os colegas</p></div><div class="lst" id="cxL"><p class="pend">Carregando…</p></div></div>`;
   document.body.appendChild(d);CHAT={d,t:null};d.onclick=e=>{if(e.target===d||e.target.closest('[data-x]'))fechaChat();};
   const {data}=await SB.rpc('minhas_conversas');const L=data||[];const AVM=window.Gami?await Gami.avUids(L.map(x=>x.uid)):{};
   $('cxL').innerHTML=L.length?L.map(x=>`<button class="viv" data-u="${x.uid}" data-n="${esc(x.nome)}"><span class="av" style="--c:${x.estudando?'#1BAF7A':'#6B7393'}">${AVM[x.uid]?`<img src="${Gami.avUrl(AVM[x.uid])}" alt="">`:esc(iniN(x.nome))}${x.online?`<i class="${x.estudando?'on':'idle'}"></i>`:''}</span><span class="tx"><b>${esc(x.nome)}</b><small>${esc(x.ultima||'')}</small></span><span class="qd">${quandoMsg(x.quando)}${x.nao_lidas?`<em class="bdg">${x.nao_lidas}</em>`:''}</span></button>`).join(''):'<p class="pend" style="padding:6px 4px">Nenhuma conversa ainda. Em “Estudando agora”, toque num colega para mandar um oi.</p>';
   $('cxL').querySelectorAll('.viv').forEach(x=>x.onclick=()=>abreChat(x.dataset.u,x.dataset.n));}
 async function abreChat(uid,nome){if(CHAT){clearInterval(CHAT.t);CHAT.d.remove();CHAT=null;}
   const d=document.createElement('div');d.className='dlg chat';d.innerHTML=`<div class="box" style="--c:#16304F"><div class="top"><button class="x" data-x aria-label="Fechar">✕</button><div class="cht"><span class="av" style="--c:#3A8CCB">${esc(iniN(nome))}</span><div><h3>${esc(nome)}</h3><p>${nome==='Prof. Jazz'?'Professor do PREPARA UFU':'Colega do PREPARA UFU'}</p></div></div>
-    <div class="chops"><button type="button" data-a="blq">🚫 Bloquear</button><button type="button" data-a="den">⚑ Denunciar</button></div></div>
+    <div class="chops"><button type="button" data-a="blq">${ICO3('bloquear_colega')} Bloquear</button><button type="button" data-a="den">${ICO3('denunciar')} Denunciar</button></div></div>
     <div class="blqbar" id="blqBar" hidden>Você bloqueou esta pessoa: ela não pode te mandar mensagens. <button type="button" data-a="desb">Desbloquear</button></div>
     <div class="msgs" id="msgs"><p class="pend" style="text-align:center">Carregando…</p></div>
     <form class="cin"><input name="t" maxlength="500" placeholder="Escreva uma mensagem…" autocomplete="off" aria-label="Mensagem"><button class="btn pri" type="submit">Enviar</button></form>
@@ -1157,8 +1160,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796430470" defer></script>
-<script src="../js/gamificacao.js?v=1796430470" defer></script>
-<script src="../js/menu.js?v=1796430470" defer></script>
+<script src="../js/presenca.js?v=1796433604" defer></script>
+<script src="../js/gamificacao.js?v=1796433604" defer></script>
+<script src="../js/menu.js?v=1796433604" defer></script>
 </body>
 </html>

@@ -38,6 +38,7 @@
 .f.novo{outline:3px solid #F2C811;outline-offset:4px;border-radius:12px}.f.falta{outline:3px solid #E5484D;outline-offset:4px;border-radius:12px}
 .avnovo{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(242,200,17,.15);border:1px solid #F2C811;font-weight:600}
 .toastfalta{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;max-width:min(620px,92vw);background:#E5484D;color:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);font-size:15px;line-height:1.4}.toastfalta[hidden]{display:none}
+.ico3d{width:1.35em;height:1.35em;vertical-align:-.32em;object-fit:contain;display:inline-block;flex:none;-webkit-user-drag:none;user-select:none}.ico .ico3d{width:42px;height:42px}.pic:has(.ico3d){background:none!important}.pic .ico3d{width:40px;height:40px}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Assessoria PREPARA UFU</title>
@@ -450,9 +451,9 @@ body{}@keyframes fadein{from{opacity:0}to{opacity:1}}
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796430470"></script>
-<script src="../js/estatisticas.js?v=1796430470"></script>
-<script>(function(){var V='1796430470';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796433604"></script>
+<script src="../js/estatisticas.js?v=1796433604"></script>
+<script>(function(){var V='1796433604';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -479,6 +480,8 @@ window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
+function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 (function(){let m=null;try{m=localStorage.getItem('bqufu-tema-v2');}catch(e){}
@@ -604,7 +607,7 @@ function preencher(r){const fm=$('ck');
     else if(f.type==='fixos'){$('fx').innerHTML='';(v.length?v:[{}]).forEach(fxLinha);}
     else if(f.type==='scale')AREAS.forEach((a,i)=>fm.querySelectorAll(`input[name="nivel_${i}"]`).forEach(x=>x.checked=+x.value===(v||{})[a]));
     else fm.querySelector(`[name="${f.k}"]`).value=v;});}
-function visiveis(){const r=ler();const cx=document.getElementById('choqueBox');if(cx){const c=choques(r);cx.hidden=!c.length;cx.innerHTML=c.map(t=>'⚠ '+esc(t)).join('<br>')+(c.length?'<br>Não dá para estar nos dois ao mesmo tempo: ajuste o horário de um deles.':'');}CAMPOS.forEach(f=>{if(f.show){const el=document.querySelector(`.f[data-k="${f.k}"]`);el.hidden=!f.show(r);}});}
+function visiveis(){const r=ler();const cx=document.getElementById('choqueBox');if(cx){const c=choques(r);cx.hidden=!c.length;cx.innerHTML=c.map(t=>ICO3('alerta')+' '+esc(t)).join('<br>')+(c.length?'<br>Não dá para estar nos dois ao mesmo tempo: ajuste o horário de um deles.':'');}CAMPOS.forEach(f=>{if(f.show){const el=document.querySelector(`.f[data-k="${f.k}"]`);el.hidden=!f.show(r);}});}
 function faltando(r){const L=[];CAMPOS.forEach(f=>{if(!f.req)return;if(f.show&&!f.show(r))return;
   const v=r[f.k];const vazio=f.type==='horasdia'?(DS.some(d=>!(v||{})[d])||DS.slice(0,6).every(d=>(v||{})[d]==='Não estudo')):f.type==='scale'?AREAS.some(a=>!(v||{})[a]):Array.isArray(v)?!v.length:!v;if(vazio)L.push(f);});return L;}
 
@@ -727,9 +730,9 @@ async function telaGeral(){abas('tabGeral');$('app').innerHTML='<p class="pend">
   $('app').innerHTML=`<div class="intro"><h2>Comportamento da turma</h2><p>Em tempo real: o que a turma está estudando, a partir da Sala de Estudos e dos acessos. Mais abaixo, o retrato da turma a partir dos perfis de estudos.</p></div><div id="aoVivo"></div><h3 class="gsec" style="margin-top:14px">Perfil de estudos da turma</h3>
   <div class="kpis">
    ${kpi(ringSVG(N/Math.max(T,1),'#DDDD24',pctBR(N,T)),'Perfis enviados',`${N} <em class="of">de ${T}</em>`,T>N?`faltam ${T-N} aluno(s)`:'toda a turma respondeu','k-a')}
-   ${kpi(ico('⏱'),'Estudo por dia (seg–sex)',hfmt(segsex),`sábado ${hfmt(medDia('Sáb'))} · domingo ${hfmt(medDia('Dom'))}`)}
-   ${kpi(ico('📅'),'Estudo por semana',hfmt(semana),'média da turma')}
-   ${kpi(ico('🌙'),'Sono por noite',hfmt(sonoM),'média da turma')}
+   ${kpi(ico(ICO3('estudo_por_dia')),'Estudo por dia (seg–sex)',hfmt(segsex),`sábado ${hfmt(medDia('Sáb'))} · domingo ${hfmt(medDia('Dom'))}`)}
+   ${kpi(ico(ICO3('estudo_por_semana')),'Estudo por semana',hfmt(semana),'média da turma')}
+   ${kpi(ico(ICO3('sono_por_noite')),'Sono por noite',hfmt(sonoM),'média da turma')}
    ${kpi(ringSVG(comChoque.length/N,'#D33A2C',String(comChoque.length)),'Com choque de horário',`${comChoque.length} aluno(s)`,'compromissos que se sobrepõem')}
    ${kpi(ringSVG(curtos.length/N,'#EB6834',String(curtos.length)),'Tempo insuficiente',`${curtos.length} aluno(s)`,'alguma matéria não coube no cronograma')}
   </div>
@@ -866,7 +869,7 @@ async function telaResp(){abas('tabResp');
     <button class="btn" id="antAl" title="Aluno anterior">‹</button><button class="btn" id="proxAl" title="Próximo aluno">›</button><span class="pend">${RESP.length} perfil(is) enviados${pend.length?` · ${pend.length} ainda não enviaram`:''}</span><button class="btn" id="csv" style="margin-left:auto">Baixar planilha (CSV)</button></div>
     <div id="dossie"></div>
     ${pend.length?`<details class="pendl"><summary>Ainda não enviaram (${pend.length})</summary><p>${pend.map(x=>esc(x.nome||x.email)).join(' · ')}</p></details>`:''}`;
-  const sel=$('selAluno');const mostra=()=>{const r=LST[+sel.value];$('dossie').innerHTML=dossie(r);if(window.Gami)Gami.avMapa().then(m=>{if(LST[+sel.value]!==r)return;const h=document.createElement('div');h.className='avhd';h.innerHTML=Gami.avHtml(m[String(r.email).toLowerCase()],nome(r),56)+'<b>'+esc(r.email===EXEMPLO?'Aluno exemplo':nome(r))+'</b>';$('dossie').prepend(h);});requestAnimationFrame(()=>encaixa($('dossie')));montarCrono($('dossie').querySelector('.cronoBox'),r.respostas,r.email,'prof');const em=r.email;planoResumo(em).then(h=>{if(h&&LST[+sel.value]&&LST[+sel.value].email===em){const d=document.createElement('div');d.innerHTML=h;const alvo=$('dossie').querySelector('.dhead');const a=document.createElement('a');a.href='../estudos/?aluno='+encodeURIComponent(em)+'#alunos';a.className='btn';a.style.cssText='align-self:flex-start;text-decoration:none';a.textContent='📊 Ver o dashboard de estudos deste aluno';const p=d.firstChild;(alvo?alvo.after(p):$('dossie').prepend(p));p.after(a);}});};
+  const sel=$('selAluno');const mostra=()=>{const r=LST[+sel.value];$('dossie').innerHTML=dossie(r);if(window.Gami)Gami.avMapa().then(m=>{if(LST[+sel.value]!==r)return;const h=document.createElement('div');h.className='avhd';h.innerHTML=Gami.avHtml(m[String(r.email).toLowerCase()],nome(r),56)+'<b>'+esc(r.email===EXEMPLO?'Aluno exemplo':nome(r))+'</b>';$('dossie').prepend(h);});requestAnimationFrame(()=>encaixa($('dossie')));montarCrono($('dossie').querySelector('.cronoBox'),r.respostas,r.email,'prof');const em=r.email;planoResumo(em).then(h=>{if(h&&LST[+sel.value]&&LST[+sel.value].email===em){const d=document.createElement('div');d.innerHTML=h;const alvo=$('dossie').querySelector('.dhead');const a=document.createElement('a');a.href='../estudos/?aluno='+encodeURIComponent(em)+'#alunos';a.className='btn';a.style.cssText='align-self:flex-start;text-decoration:none';a.innerHTML=ICO3('dashboard_do_aluno')+' Ver o dashboard de estudos deste aluno';const p=d.firstChild;(alvo?alvo.after(p):$('dossie').prepend(p));p.after(a);}});};
   sel.onchange=mostra;$('antAl').onclick=()=>{sel.value=String(Math.max(0,+sel.value-1));mostra();};$('proxAl').onclick=()=>{sel.value=String(Math.min(LST.length-1,+sel.value+1));mostra();};
   $('csv').onclick=csv;mostra();}
 function dossie(r){const p=r.respostas;GID=0;
@@ -880,7 +883,7 @@ function dossie(r){const p=r.respostas;GID=0;
   const corDif=v=>v>=4?'#D33A2C':v===3?'#EB6834':v===2?'#C9A227':'#1BAF7A';
   const tags=[p.situacao,p.escola_turno&&p.escola_turno!=='Não frequento escola'?'Escola: '+p.escola_turno.toLowerCase():null,p.cursinho,p.trabalha==='Sim'?'Trabalha':null,p.atividade==='Sim'?'Atividade física':null,p.lingua?'Língua: '+p.lingua:null].filter(Boolean);
   const fixos=(p.fixos||[]).slice().sort((a,b)=>DS.indexOf((a.dias||[])[0])-DS.indexOf((b.dias||[])[0])||(tmin(a.ini)||0)-(tmin(b.ini)||0));
-  const alertas=[...ch.map(c=>'⚠ '+c),...(falt.length?['⏳ Tempo insuficiente: não coube '+falt.join(', ')]:[])];
+  const alertas=[...ch.map(c=>ICO3('alerta')+' '+c),...(falt.length?[ICO3('ampulheta')+' Tempo insuficiente: não coube '+falt.join(', ')]:[])];
   return `<section class="dhead">
     <div class="dav">${esc((p.nome||r.email).trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div>
     <div class="dinfo"><h2>${esc(p.nome||r.email)}${r.email===EXEMPLO?' <span class="chip2 am">aluno exemplo</span>':''}</h2>
@@ -889,9 +892,9 @@ function dossie(r){const p=r.respostas;GID=0;
       <div class="chips2">${tags.map(t=>chip(t)).join('')}</div></div></section>
    ${alertas.length?`<section class="chart aten"><h3><i class="hi c"></i>Pontos de atenção</h3><ul class="alist">${alertas.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></section>`:''}
    <div class="kpis">
-    ${kpi(ico('📅'),'Estudo por semana',hfmt(sem),`seg–sex ${hfmt(DS.slice(0,5).reduce((a,d)=>a+(h[d]||0),0)/5)} por dia`,'k-a')}
-    ${kpi(ico('🌙'),'Sono',hfmt(sonoH),`dorme ${p.dorme||'?'} · acorda ${p.acorda||'?'}`)}
-    ${kpi(ico('🔁'),'Revisão por dia',esc(p.rev_tempo||p.anki||'—'),'Anki, caderno de erros, flashcards…')}
+    ${kpi(ico(ICO3('estudo_por_semana')),'Estudo por semana',hfmt(sem),`seg–sex ${hfmt(DS.slice(0,5).reduce((a,d)=>a+(h[d]||0),0)/5)} por dia`,'k-a')}
+    ${kpi(ico(ICO3('sono_por_noite')),'Sono',hfmt(sonoH),`dorme ${p.dorme||'?'} · acorda ${p.acorda||'?'}`)}
+    ${kpi(ico(ICO3('revisao')),'Revisão por dia',esc(p.rev_tempo||p.anki||'—'),'Anki, caderno de erros, flashcards…')}
     ${kpi(ringSVG(mediaDif/4,corDif(Math.round(mediaDif)),mediaDif?mediaDif.toFixed(1):'—'),'Dificuldade média',dificeis.length?`${dificeis.length} matéria(s) difíceis`:'nenhuma difícil','escala de 1 a 4')}
    </div>
    <div class="g2">
@@ -1199,7 +1202,7 @@ function desenhar(st){
   const sw=x=>x.tipo==='rev'?'background:#fff;border:2px solid #868E96':x.tipo==='sim'?'background:#212529;border:2px solid var(--amarelo)':`background:${CORD[x.k]||CORD.OUT}`;
   const resumo=`<table class="cr"><tr><th>Disciplina</th><th>Blocos na semana</th><th>Horas</th></tr>${ordem.map(x=>`<tr><td><i style="${sw(x)}"></i>${esc(x.n)}</td><td>${x.v}</td><td>${hfmt(x.min/60)}</td></tr>`).join('')}<tr class="tt"><td>Total de estudo na semana</td><td></td><td>${hfmt(tot/60)}</td></tr></table><p class="pend" style="margin:6px 0 0">As aulas ao vivo do PREPARA UFU (segunda e quinta, 19h–20h30) não contam como tempo de estudo: as suas horas de estudo são além delas.</p>`;
   const quem=st.info&&st.info.atualizado_por?(st.info.atualizado_por===ADMIN?(st.email===EXEMPLO?'você':'Prof. Jazz'):(st.info.atualizado_por===st.email?(st.quem==='prof'?'o aluno':'você'):st.info.atualizado_por===EMAIL?'você':(ASSNOMES[st.info.atualizado_por]?'assessor(a) '+ASSNOMES[st.info.atualizado_por].split(' ')[0]:'a assessoria'))):'';
-  st.el.innerHTML=`${choques(st.p).map(a=>`<div class="caviso choque">⚠ ${esc(a)} Não dá para estar nos dois ao mesmo tempo: corrija os compromissos no seu perfil de estudos.</div>`).join('')}${st.avisos.map(a=>`<div class="caviso">${esc(a)}</div>`).join('')}${(()=>{const L=opcoesMateria(st.p).filter(([k])=>GRUPO[k]&&!B.some(b=>b.k===k)).map(o=>o[1]);return L.length?`<div class="caviso">Atenção: ${esc(L.join(', '))} não aparece${L.length>1?'m':''} no cronograma. Toda matéria precisa aparecer pelo menos uma vez na semana.</div>`:'';})()}
+  st.el.innerHTML=`${choques(st.p).map(a=>`<div class="caviso choque">${ICO3('alerta')} ${esc(a)} Não dá para estar nos dois ao mesmo tempo: corrija os compromissos no seu perfil de estudos.</div>`).join('')}${st.avisos.map(a=>`<div class="caviso">${esc(a)}</div>`).join('')}${(()=>{const L=opcoesMateria(st.p).filter(([k])=>GRUPO[k]&&!B.some(b=>b.k===k)).map(o=>o[1]);return L.length?`<div class="caviso">Atenção: ${esc(L.join(', '))} não aparece${L.length>1?'m':''} no cronograma. Toda matéria precisa aparecer pelo menos uma vez na semana.</div>`:'';})()}
    ${conf.size?'<div class="caviso">Há blocos se sobrepondo a outros compromissos (contorno vermelho). Arraste-os para outro horário.</div>':''}
    <div class="ctb"><button class="btn pri" data-a="add">+ Adicionar bloco</button><button class="btn" data-a="refazer">Montar de novo pelo perfil de estudos</button><button class="btn" data-a="print">Imprimir / PDF</button><span class="cst">${st.info&&st.info.atualizado_em?`Última alteração: ${new Date(st.info.atualizado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}${quem?' por '+esc(quem):''}`:'Ainda não alterado'}</span></div>
    <p class="pend chint"><span class="sodesk">Arraste os blocos coloridos para outro dia ou horário: se cair sobre outro bloco, os de baixo descem sozinhos. Clique num bloco para alterar ou excluir, ou num horário vazio para adicionar um bloco ali.</span><span class="somob">Toque num bloco para mudar o dia, o horário ou excluir.</span> Escola, compromissos fixos e as aulas do PREPARA UFU vêm do perfil de estudos e não se movem.</p>
@@ -1412,7 +1415,7 @@ const PDEC={
  FIL:`<path d="M40 120 q -30 -10 -10 -40 q -10 -40 40 -40 q 20 -30 60 -10 q 50 -10 50 30 q 30 20 0 50 q 0 30 -50 20 q -30 25 -60 0 q -40 10 -30 -10 z" fill="none" stroke-width="3"/><text x="88" y="112" font-size="54" font-family="Georgia,serif">?</text><circle cx="40" cy="170" r="10" fill="none" stroke-width="3"/><circle cx="22" cy="198" r="6" fill="none" stroke-width="3"/><path d="M160 190 q 30 -10 50 10 M168 176 q 20 -22 46 -4" fill="none" stroke-width="2.5"/>`,
  SOC:`<circle cx="60" cy="70" r="16" fill="none" stroke-width="3"/><path d="M30 130 q 30 -50 60 0" fill="none" stroke-width="3"/><circle cx="120" cy="56" r="18" fill="none" stroke-width="3"/><path d="M86 124 q 34 -56 68 0" fill="none" stroke-width="3"/><circle cx="180" cy="70" r="16" fill="none" stroke-width="3"/><path d="M150 130 q 30 -50 60 0" fill="none" stroke-width="3"/><circle cx="50" cy="190" r="6"/><circle cx="120" cy="170" r="6"/><circle cx="190" cy="195" r="6"/><path d="M50 190 L120 170 L190 195 L50 190" fill="none" stroke-width="2"/>`,
  LE:`<path d="M20 40 h110 a14 14 0 0 1 14 14 v40 a14 14 0 0 1 -14 14 h-70 l-22 20 v-20 h-18 a14 14 0 0 1 -14 -14 v-40 a14 14 0 0 1 14 -14 z" fill="none" stroke-width="3"/><text x="38" y="84" font-size="26" font-family="Georgia,serif">Hello!</text><path d="M100 130 h110 a14 14 0 0 1 14 14 v40 a14 14 0 0 1 -14 14 h-18 v20 l-22 -20 h-70 a14 14 0 0 1 -14 -14 v-40 a14 14 0 0 1 14 -14 z" fill="none" stroke-width="3"/><text x="118" y="174" font-size="26" font-family="Georgia,serif">¡Hola!</text>`};
-const PICO={MAT:'π',FIS:'⚛',QUI:'⚗',BIO:'🧬',LP:'✎',HIS:'⏳',GEO:'🌎',FIL:'💭',SOC:'👥',LE:'💬'};
+const PICO={MAT:ICO3('matematica'),FIS:ICO3('fisica'),QUI:ICO3('quimica'),BIO:ICO3('biologia'),LP:ICO3('lingua_portuguesa'),HIS:ICO3('historia'),GEO:ICO3('geografia'),FIL:ICO3('filosofia'),SOC:ICO3('sociologia'),LE:ICO3('lingua_estrangeira')};
 const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pData=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
 const MESX=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -1448,10 +1451,10 @@ function desenhaPlano(P){
    <div class="pgrid">${grupos.map(g=>{const f=g.L.filter(x=>P.feito.has(x.id)).length,cor=CORD[g.k==='LE'?'LE':g.k],nb=nBlocos(g.k);
       return `<section class="pcard${f===g.L.length?' done':''}" style="--c:${cor}"><svg class="pdec" viewBox="0 0 240 240" aria-hidden="true" stroke="currentColor" fill="currentColor">${PDEC[g.k]}</svg>
         <header><span class="pic">${PICO[g.k]}</span><div><h3>${esc(g.n)}</h3><small>${f} de ${g.L.length} estudado${g.L.length>1?'s':''}</small></div><span class="pbar"><em style="width:${Math.round(100*f/g.L.length)}%"></em></span></header>
-        <ul>${g.L.map(x=>`<li><label class="pit${P.feito.has(x.id)?' feito':''}"><input type="checkbox" data-id="${x.id}" ${P.feito.has(x.id)?'checked':''}><span class="pck"></span><span class="ptx">${x.frente?`<em>${esc(x.frente)}</em>`:''}<b>${esc(x.assunto)}</b>${x.semana!==x.semana0?`<small class="prem">↻ reagendado da semana ${P.sem.indexOf(x.semana0)+1}</small>`:''}</span></label></li>`).join('')}</ul>
-        ${nb?`<footer>📅 ${nb} bloco${nb>1?'s':''} de ${esc(g.n)} no seu Cronograma Semanal</footer>`:''}</section>`;}).join('')}</div>
+        <ul>${g.L.map(x=>`<li><label class="pit${P.feito.has(x.id)?' feito':''}"><input type="checkbox" data-id="${x.id}" ${P.feito.has(x.id)?'checked':''}><span class="pck"></span><span class="ptx">${x.frente?`<em>${esc(x.frente)}</em>`:''}<b>${esc(x.assunto)}</b>${x.semana!==x.semana0?`<small class="prem">${ICO3('reagendar_plano')} reagendado da semana ${P.sem.indexOf(x.semana0)+1}</small>`:''}</span></label></li>`).join('')}</ul>
+        ${nb?`<footer>${ICO3('esta_semana')} ${nb} bloco${nb>1?'s':''} de ${esc(g.n)} no seu Cronograma Semanal</footer>`:''}</section>`;}).join('')}</div>
    ${(()=>{const R=atrasados(P);return `<div class="preag"><div><b>${R.L.length?`Você tem ${R.L.length} assunto${R.L.length>1?'s':''} atrasado${R.L.length>1?'s':''}.`:'Nenhum assunto atrasado.'}</b><span>${R.L.length?'Ao fim de cada semana, use “Reagendar plano de estudos” para redistribuir o que ficou para trás nas semanas que restam, sem quebrar a ordem dos conteúdos.':'Continue marcando cada assunto quando terminar de estudar.'}</span></div>
-     <div class="preb">${P.temHist?'<button class="btn" id="pUndo">↶ Desfazer último reagendamento</button>':''}${P.nRem?'<button class="btn" id="pDesf">Voltar ao plano original</button>':''}<button class="btn pri" id="pReag">↻ Reagendar plano de estudos</button></div></div>`;})()}
+     <div class="preb">${P.temHist?'<button class="btn" id="pUndo">'+ICO3('desfazer')+' Desfazer último reagendamento</button>':''}${P.nRem?'<button class="btn" id="pDesf">Voltar ao plano original</button>':''}<button class="btn pri" id="pReag">${ICO3('reagendar_plano')} Reagendar plano de estudos</button></div></div>`;})()}
    ${htmlFora(P,IS_STAFF,IS_STAFF&&!EXMODO?'O aluno':'Você')}
    <p class="pend" style="text-align:center;margin:4px 0 0">Marque cada assunto quando terminar de estudar. O Prof. Jazz acompanha o seu progresso.</p>`;
   $('app').querySelectorAll('[data-devolve]').forEach(b=>b.onclick=async()=>{if(!confirm('Devolver este assunto ao plano? Ele volta para a semana original.'))return;b.disabled=true;try{await guardaCenario(P);const {error}=await SB.from('plano_remarcado').delete().eq('email',ALVO).eq('item',+b.dataset.devolve);if(error)throw error;telaPlano();}catch(e){alert(e.message||e);b.disabled=false;}});
@@ -1492,7 +1495,7 @@ function reagendar(P){const {ini,L}=atrasados(P);const n=P.sem.length;
   if(!L.length){d.innerHTML=`<div class="box"><div class="top"><h3>Reagendar plano de estudos</h3><button class="x">×</button></div><div class="bd"><p><b>Nenhum assunto atrasado.</b> Você está em dia com o plano. Parabéns!</p></div></div>`;d.querySelector('.x').onclick=fecha;return;}
   const discs=[...new Set(L.map(discDe))].sort((a,b)=>PMAT.findIndex(z=>z[0]===a)-PMAT.findIndex(z=>z[0]===b));
   const sel=new Set(L.map(x=>x.id));
-  d.innerHTML=`<div class="box" style="max-width:760px"><div class="top"><div><h3>↻ Reagendar plano de estudos</h3><p>Os assuntos atrasados serão distribuídos da semana ${ini+1} até a semana ${n} (${dm(pData(P.sem[ini]))} a ${dm(new Date(pData(P.sem[n-1]).getTime()+6*864e5))}), sem sair do plano.</p></div><button class="x">×</button></div>
+  d.innerHTML=`<div class="box" style="max-width:760px"><div class="top"><div><h3>${ICO3('reagendar_plano')} Reagendar plano de estudos</h3><p>Os assuntos atrasados serão distribuídos da semana ${ini+1} até a semana ${n} (${dm(pData(P.sem[ini]))} a ${dm(new Date(pData(P.sem[n-1]).getTime()+6*864e5))}), sem sair do plano.</p></div><button class="x">×</button></div>
     <div class="bd"><div class="ralerta"><b>Atenção:</b> conteúdo atrasado significa <b>mais conteúdo nas semanas que restam</b>. Cuidado com o seu planejamento: reagendar não diminui o que falta estudar, só reorganiza.</div>
     <p class="pend" style="margin:0">Marque o que você quer reagendar. A ordem dos conteúdos é mantida: o que é pré-requisito continua vindo antes. O que você desmarcar continua atrasado na semana original; se for deixar algum assunto de lado, combine antes com o Prof. Jazz ou com a sua assessora.</p>
     <div id="rlist"></div><div id="rres"></div>
@@ -1568,8 +1571,8 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796430470" defer></script>
-<script src="../js/gamificacao.js?v=1796430470" defer></script>
-<script src="../js/menu.js?v=1796430470" defer></script>
+<script src="../js/presenca.js?v=1796433604" defer></script>
+<script src="../js/gamificacao.js?v=1796433604" defer></script>
+<script src="../js/menu.js?v=1796433604" defer></script>
 </body>
 </html>

@@ -43,6 +43,7 @@
 .errl{display:flex;flex-direction:column;gap:10px}.erri{background:var(--card);border:1px solid var(--line);border-left:5px solid #E8C33A;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.erri.corrigido{border-left-color:#1BAF7A;opacity:.85}.erri.nao_erro{border-left-color:var(--line);opacity:.8}
 .erri .eh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}.erri .et{font:700 12.5px var(--body);padding:2px 9px;border-radius:999px;background:rgba(229,72,77,.14);color:#E5484D}.erri small{color:var(--muted);margin-left:auto}.erri p{margin:0;white-space:pre-wrap}.erri textarea{border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:7px;font:500 14px var(--body);min-height:44px}.erri .eb{display:flex;gap:8px;align-items:center}.erri .ef{font-weight:700;font-size:13.5px}
 .folha p.ln{position:relative;white-space:pre;text-indent:0}.folha p.ln span:not(.lnum){font-size:inherit!important}.folha p.ln .lnum{position:absolute;left:0;top:0;text-align:right;font-size:.9em}.folha.estreita p.ln{white-space:pre-wrap}
+.ico3d{width:1.35em;height:1.35em;vertical-align:-.32em;object-fit:contain;display:inline-block;flex:none;-webkit-user-drag:none;user-select:none}.ico .ico3d{width:42px;height:42px}.pic:has(.ico3d){background:none!important}.pic .ico3d{width:40px;height:40px}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banco de Questões UFU</title>
@@ -330,7 +331,7 @@ td.h{font-weight:700}.z{color:var(--line)}
 </header>
 <div class="wrap">
  <div class="lado"><div class="ltabs" role="tablist"><button type="button" id="ltF" class="on">Filtros</button><button type="button" id="ltL">Minha lista <b id="ltN">0</b></button><button type="button" id="ltP">Post-its <b id="ltPN">0</b></button></div>
-  <button type="button" class="btn" id="btnErros" hidden style="width:100%;margin:8px 0 0">⚑ Erros reportados pelos alunos <b id="nErros" class="nerr">0</b></button>
+  <button type="button" class="btn" id="btnErros" hidden style="width:100%;margin:8px 0 0"><img class="ico3d" src="/img/icones/denunciar.webp" alt="" aria-hidden="true" draggable="false"> Erros reportados pelos alunos <b id="nErros" class="nerr">0</b></button>
   <aside class="panel" id="pFil" aria-label="Filtros">
     <h2>Filtros</h2>
     <div><label class="t" for="fBusca">Busca</label><input id="fBusca" type="search" placeholder="palavra do enunciado ou tópico"></div>
@@ -365,7 +366,7 @@ td.h{font-weight:700}.z{color:var(--line)}
   </main>
 
 </div>
-<script>(function(){var V='1796430470';var K='bqufu-recarga-';
+<script>(function(){var V='1796433604';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -391,10 +392,12 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796430470"></script>
+<script src="../js/qtexto.js?v=1796433604"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
+function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
+
 let B=[],shown=20,cart=[];
 (function(){let m=null;try{m=localStorage.getItem('bqufu-tema-v2');}catch(e){}
   const set=t=>{document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('bqufu-tema-v2',t);}catch(e){}};
@@ -630,7 +633,7 @@ function renderI(L){
   const K=kpiData(L,ctx);
   const card=(k,c)=>k.v?`<div class="kpi">${ring(k.f,c,Math.round(k.f*100)+'%')}<div><span>${k.l}</span><b class="nm" title="${esc(k.v)}">${esc(k.v)}</b><small>${pct(k.n,ctx.tot)} das questões · ${k.n} quest${k.n>1?'ões':'ão'}</small></div></div>`
     :`<div class="kpi"><span class="ico dash">—</span><div><span>${k.l}</span><b class="nm">—</b><small>${k.hint}</small></div></div>`;
-  let h=`<div class="kpis"><div class="kpi k-a"><span class="ico">📚</span><div><span>Questões analisadas</span><b>${ctx.tot}</b><small>${esc(ctx.anos)}</small></div></div>
+  let h=`<div class="kpis"><div class="kpi k-a"><span class="ico">${ICO3('questoes_analisadas')}</span><div><span>Questões analisadas</span><b>${ctx.tot}</b><small>${esc(ctx.anos)}</small></div></div>
   <div class="kpi"><span class="ico disc">${ctx.d?esc(ctx.d.slice(0,2).toUpperCase()):'—'}</span><div><span>Disciplina</span><b class="nm">${ctx.d?esc(ctx.d):'—'}</b><small>${ctx.d?'filtro escolhido':'escolha uma disciplina no filtro'}</small></div></div>
   ${card(K.t,'#3A8CCB')}${card(K.s,'#DDDD24')}</div>
   <div class="anbar"><p class="note">Os gráficos seguem os filtros da esquerda. ${ctx.d?'':'Escolha uma disciplina para ver tópicos e subtópicos.'}</p><span class="anact"><span class="msg" id="anMsg" role="status"></span><button class="btn pri" id="anPdf">Baixar análise em PDF</button></span></div>`;
@@ -733,7 +736,7 @@ const IC_C='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="
 const IC_M='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>';
 const IC_B='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l10-10a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L13 19"/><path d="M22 21H7M5 11l9 9"/></svg>';
 const IC_P='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5z"/><path d="M15 3v6h6"/></svg>';
-function barraFerr(o){return `<div class="ferr"><button type="button" class="fb" data-f="c" title="Caneta: riscar e anotar">${IC_C}<span>Caneta</span></button><button type="button" class="fb" data-f="m" title="Marca-texto">${IC_M}<span>Marca-texto</span></button><button type="button" class="fb" data-f="b" title="Borracha: toque no traço para apagar">${IC_B}<span>Borracha</span></button><span class="pal" hidden></span><button type="button" class="fb so" data-f="u" title="Desfazer o último traço">↶</button><button type="button" class="fb so" data-f="x" title="Apagar todos os traços desta questão">Limpar</button><span style="flex:1"></span><button type="button" class="fb pi${ANOT[o.i]&&ANOT[o.i].nota?' tem':''}" data-f="p" title="Post-it: anotação que fica salva">${IC_P}<span>Post-it</span></button></div>`;}
+function barraFerr(o){return `<div class="ferr"><button type="button" class="fb" data-f="c" title="Caneta: riscar e anotar">${IC_C}<span>Caneta</span></button><button type="button" class="fb" data-f="m" title="Marca-texto">${IC_M}<span>Marca-texto</span></button><button type="button" class="fb" data-f="b" title="Borracha: toque no traço para apagar">${IC_B}<span>Borracha</span></button><span class="pal" hidden></span><button type="button" class="fb so" data-f="u" title="Desfazer o último traço">${ICO3('desfazer')}</button><button type="button" class="fb so" data-f="x" title="Apagar todos os traços desta questão">Limpar</button><span style="flex:1"></span><button type="button" class="fb pi${ANOT[o.i]&&ANOT[o.i].nota?' tem':''}" data-f="p" title="Post-it: anotação que fica salva">${IC_P}<span>Post-it</span></button></div>`;}
 /* cores do post-it: sempre claras (fundo, borda, letra) */
 const PCORES=[['amarelo','Amarelo','#FFF1A8','#E8C33A','#3D3200'],['azul','Azul','#D9ECFF','#7FB2E5','#14324F'],['verde','Verde','#DBF5DF','#7CC98A','#173F21'],['rosa','Rosa','#FFE0EC','#EE9DBB','#4A1B2E'],['lilas','Lilás','#ECE3FF','#AE93E8','#2E1D52'],['pessego','Pêssego','#FFE6D1','#F2AE73','#4A2A10']];
 const pcorDe=k=>PCORES.find(c=>c[0]===k)||PCORES[0],pcorCSS=k=>{const c=pcorDe(k);return `--pb:${c[2]};--pl:${c[3]};--pt:${c[4]}`;};
@@ -1103,7 +1106,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796430470" defer></script>
-<script src="../js/menu.js?v=1796430470" defer></script>
+<script src="../js/presenca.js?v=1796433604" defer></script>
+<script src="../js/menu.js?v=1796433604" defer></script>
 </body>
 </html>
