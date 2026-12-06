@@ -173,13 +173,13 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .rdial::before{content:'';position:absolute;inset:-7%;border-radius:50%;z-index:-1;background:conic-gradient(from 210deg,#38BDF8,#3A8CCB,#8B5CF6,#EC4899,#38BDF8);filter:blur(30px);opacity:.32;transition:opacity .4s}
 .rdial.idle::before{animation:rdGira 60s linear infinite;opacity:.42}
 @keyframes rdGira{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.rdial.idle .cometa,.rdial.idle::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.rdial.idle .cometa circle,.rdial.idle::before{animation:none}}
 .rdial .f1{stop-color:#1E3A64}.rdial .f2{stop-color:#0A1324}
 .rdial .borda{fill:none;stroke-width:1.6;opacity:.55}
 .rdial .fant{fill:none;stroke-width:9;opacity:.16}
 .rdial .miolo{fill:none;stroke:rgba(255,255,255,.06);stroke-width:1;stroke-dasharray:2 5}
-.rdial .cometa{transform-origin:110px 110px;opacity:0;transition:opacity .4s}.rdial .cometa circle{fill:none;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(139,92,246,.7))}
-.rdial.idle .cometa{opacity:.7;animation:rdGira 40s linear infinite}
+.rdial .cometa{opacity:0;transition:opacity .4s}.rdial .cometa circle{fill:none;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(139,92,246,.7))}
+.rdial.idle .cometa{opacity:.7}.rdial.idle .cometa circle{animation:rdCorre 40s linear infinite}@keyframes rdCorre{to{stroke-dashoffset:-603.19}}
 /* modo claro: rosto claro, marcações e números em azul-marinho */
 :root:not([data-theme="dark"]) .rdial .f1{stop-color:#FFFFFF}:root:not([data-theme="dark"]) .rdial .f2{stop-color:#DCE8F6}
 :root:not([data-theme="dark"]) .rdial::before{opacity:.45}:root:not([data-theme="dark"]) .rdial.idle::before{opacity:.55}
@@ -382,8 +382,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1796592011"></script>
-<script>(function(){var V='1796592011';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1796592544"></script>
+<script>(function(){var V='1796592544';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -1233,8 +1233,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796592011" defer></script>
-<script src="../js/gamificacao.js?v=1796592011" defer></script>
-<script src="../js/menu.js?v=1796592011" defer></script>
+<script src="../js/presenca.js?v=1796592544" defer></script>
+<script src="../js/gamificacao.js?v=1796592544" defer></script>
+<script src="../js/menu.js?v=1796592544" defer></script>
 </body>
 </html>
