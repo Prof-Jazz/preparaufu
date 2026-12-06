@@ -229,7 +229,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1796506644';var K='bqufu-recarga-';
+<script>(function(){var V='1796564097';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -255,7 +255,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796506644"></script>
+<script src="../js/visor.js?v=1796564097"></script>
+<script src="../js/miniaturas.js?v=1796506644"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -387,7 +388,7 @@ function renomeiaInline(b,nomeAtual,salva){const row=b.closest('.arq,.marq'),tit
   inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok();}else if(e.key==='Escape'){e.preventDefault();sai();}};}
 async function usadoMentoria(paths){if(!paths.length)return new Set();const {data}=await SB.from('m_arquivos').select('path').eq('origem','materiais').in('path',paths);return new Set((data||[]).map(x=>x.path));}
 async function apagarArq(f){const usa=await usadoMentoria([f.path]);if(!usa.has(f.path))await SB.storage.from('materiais').remove([f.path]);const {error}=await SB.from('arquivos').delete().eq('id',f.id);if(error)alert(error.message);}
-function linhaArq(f,adm){return `<div class="arq">${fic(f.nome)}<div class="tx"><b>${esc(f.nome)}</b><span>${tamanho(f.tamanho)}${f.criado_em?' · enviado em '+new Date(f.criado_em).toLocaleDateString('pt-BR'):''}</span>${adm&&f.pasta?`<span class="lib">Liberado para: ${TURMAS.map(([k,n])=>`<label><input type="checkbox" data-lib="${f.id}" value="${k}"${(f.turmas||[]).includes(k)?' checked':''}> ${k==='assessoria'?'Assessoria':'Curso de Matemática'}</label>`).join('')}<label><input type="checkbox" data-ment="${f.id}"${temMent(f)?' checked':''}> Mentoria individual</label>${(f.turmas||[]).length||temMent(f)?'':'<em> · ninguém vê ainda</em>'}</span>`:''}</div><div class="bt">${visorBotoes(f.id,f)}${adm?`<button class="btn ren" data-ren="${f.id}" title="Renomear" aria-label="Renomear ${esc(f.nome)}">${ICO3('editar')}</button><button class="btn del" data-apaga="${f.id}">Excluir</button>`:''}</div></div><div class="visor" data-vis="${f.id}" hidden></div>`;}
+function linhaArq(f,adm){return `<div class="arq">${Mini.th(SB,f)}${fic(f.nome)}<div class="tx"><b>${esc(f.nome)}</b><span>${tamanho(f.tamanho)}${f.criado_em?' · enviado em '+new Date(f.criado_em).toLocaleDateString('pt-BR'):''}</span>${adm&&f.pasta?`<span class="lib">Liberado para: ${TURMAS.map(([k,n])=>`<label><input type="checkbox" data-lib="${f.id}" value="${k}"${(f.turmas||[]).includes(k)?' checked':''}> ${k==='assessoria'?'Assessoria':'Curso de Matemática'}</label>`).join('')}<label><input type="checkbox" data-ment="${f.id}"${temMent(f)?' checked':''}> Mentoria individual</label>${(f.turmas||[]).length||temMent(f)?'':'<em> · ninguém vê ainda</em>'}</span>`:''}</div><div class="bt">${visorBotoes(f.id,f)}${adm?`<button class="btn ren" data-ren="${f.id}" title="Renomear" aria-label="Renomear ${esc(f.nome)}">${ICO3('editar')}</button><button class="btn del" data-apaga="${f.id}">Excluir</button>`:''}</div></div><div class="visor" data-vis="${f.id}" hidden></div>`;}
 function emLib(c){const box=c.closest('.lib'),em=box.querySelector('em'),algum=!!box.querySelector('input:checked');if(!algum&&!em)box.insertAdjacentHTML('beforeend','<em> · ninguém vê ainda</em>');if(algum&&em)em.remove();}
 function ligaArqs(root,depois){root.querySelectorAll('[data-lib]').forEach(c=>c.onchange=async()=>{const f=ARQ.find(x=>x.id===c.dataset.lib);const t=[...root.querySelectorAll(`[data-lib="${f.id}"]:checked`)].map(x=>x.value);
     const {error}=await SB.from('arquivos').update({turmas:t}).eq('id',f.id);if(error){alert(error.message);c.checked=!c.checked;return;}f.turmas=t;emLib(c);});
@@ -584,10 +585,11 @@ function abrePasta(id){history.replaceState(null,'',location.search+'#materiais/
    <div class="card"><div class="mhead"><div class="phd" style="flex:1;min-width:220px">${p.capa?`<img src="${esc(capaURL(p.capa))}" alt="">`:''}<div><h2 class="t">${esc(p.nome)}</h2>${p.descricao?`<p class="pend" style="margin:2px 0 0">${esc(p.descricao)}</p>`:''}</div></div>${IS_ADMIN?'<button class="btn" id="novaSub">+ Subpasta</button><button class="btn" id="edPasta">Editar pasta</button>':''}</div>
    ${S.length?`<div class="subps">${S.map(cardSub).join('')}</div>`:''}
    ${IS_ADMIN?`<div id="upP" style="margin-top:14px"></div>`:''}
-   <div class="arqs" style="margin-top:14px">${L.length?L.map(f=>linhaArq(f,IS_ADMIN)).join(''):(S.length?'':'<p class="pend" style="margin:0">Esta pasta ainda está vazia.</p>')}</div></div>`;
+   ${L.length?Mini.barra():''}<div class="arqs${Mini.classe()}" style="margin-top:14px">${L.length?L.map(f=>linhaArq(f,IS_ADMIN)).join(''):(S.length?'':'<p class="pend" style="margin:0">Esta pasta ainda está vazia.</p>')}</div></div>`;
   $('app').querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>b.dataset.ir?abrePasta(b.dataset.ir):desenhaPastas());
   $('app').querySelectorAll('.subps [data-p]').forEach(b=>b.onclick=()=>abrePasta(b.dataset.p));
   ligaArqs($('app'),()=>abrePasta(id));
+  Mini.liga($('app'),SB,L,{admin:IS_ADMIN,bucket:()=>'materiais',salva:(f,capa)=>SB.from('arquivos').update({capa}).eq('id',f.id).then(()=>SB.from('m_arquivos').update({capa}).eq('path',f.path))});
   if(IS_ADMIN){
     zonaUpload($('upP'),'pasta',id,()=>abrePasta(id));$('edPasta').onclick=()=>editarPasta(p,p.parent||null);$('novaSub').onclick=()=>editarPasta(null,id);}}
 function editarPasta(p,pai){const nova=!p;p=p||{nome:'',descricao:''};const nomePai=pai?(PASTAS.find(x=>x.id===pai)||{}).nome:'';
@@ -621,7 +623,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   try{const d=a.dataset.d,ini=new Date(d+'T'+(a.dataset.i||'00:00').slice(0,5)+':00'),fim=new Date(d+'T'+(a.dataset.f||'23:59').slice(0,5)+':00'),ag=new Date();
     if(ag>=new Date(ini.getTime()-30*60000)&&ag<=new Date(fim.getTime()+15*60000))SB.auth.getSession().then(r=>{const em=r&&r.data&&r.data.session&&(r.data.session.user.email||'').toLowerCase();if(em&&!sessionStorage.getItem('bqufu-exemplo'))SB.from('gam_eventos').insert({email:em,tipo:'ao_vivo',ref:String(a.dataset.aov)}).then(()=>{});});}catch(err){}});
 </script>
-<script src="../js/presenca.js?v=1796506644" defer></script>
-<script src="../js/menu.js?v=1796506644" defer></script>
+<script src="../js/presenca.js?v=1796564097" defer></script>
+<script src="../js/menu.js?v=1796564097" defer></script>
 </body>
 </html>

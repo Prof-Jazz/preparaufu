@@ -434,9 +434,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos mentorados</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796506644"></script>
-<script src="../js/estatisticas.js?v=1796506644"></script>
-<script>(function(){var V='1796506644';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796564097"></script>
+<script src="../js/estatisticas.js?v=1796564097"></script>
+<script>(function(){var V='1796564097';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -462,7 +462,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796506644"></script>
+<script src="../js/visor.js?v=1796564097"></script>
+<script src="../js/miniaturas.js?v=1796506644"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1812,12 +1813,13 @@ async function abrePastaM(p,gerais){if(p)history.replaceState(null,'',(gerais?'#
   const cam=[];let q=p;while(q){cam.unshift(q);q=MP.find(x=>x.id===q.parent);}
   $('app').innerHTML=`<div class="intro"><div class="mmig"><button class="btn" data-ir="">‹ ${gerais?'Materiais para todos':'Materiais'}</button>${cam.slice(0,-1).map(x=>`<span>›</span><button class="btn" data-ir="${x.id}">${esc(x.nome)}</button>`).join('')}</div><h2 style="margin-top:10px">${ICO3('pasta')} ${esc(p.nome)}</h2>${p.descricao?`<p>${esc(p.descricao)}</p>`:''}${IS_ADMIN?`<div class="mbt" style="margin-top:10px"><label class="btn pri">${ICO3('enviar_arquivos')} Enviar arquivos<input type="file" multiple hidden id="pUp"></label><button class="btn" id="pTur">${ICO3('material_anexado')} Usar documento das turmas</button><button class="btn" id="pSub">+ Subpasta</button><button class="btn" id="pEd">${ICO3('editar')} Alterar pasta</button><button class="btn" id="pDel">Excluir pasta</button></div><p class="mmsg" id="pMsg"></p>`:''}</div>
    ${S.length?`<div class="mpastas" style="margin-bottom:14px">${S.map(cardMP).join('')}</div>`:''}
-   <div class="marqs">${L.map(f=>`<div class="marq"><span class="mai">${icoArq(f.tipo||'')}</span><div><b>${esc(f.nome)}</b><small>${kb(f.tamanho||0)} · ${new Date(f.criado).toLocaleDateString('pt-BR')}${IS_ADMIN&&f.origem==='materiais'?' · do material das turmas (sem cópia)':''}</small></div>${visorBotoes(f.id,{nome:f.nome,tipo:f.tipo})}${IS_ADMIN?`<button class="btn ren" data-ren="${f.id}" title="Renomear" aria-label="Renomear ${esc(f.nome)}">${ICO3('editar')}</button>`:''}${IS_ADMIN?`<button class="btn" data-rm="${f.id}">${f.origem==='materiais'?'Tirar daqui':'Excluir'}</button>`:''}</div><div class="visor" data-vis="${f.id}" hidden></div>`).join('')||(S.length?'':'<p class="pend">Esta pasta ainda está vazia.</p>')}</div>`;
+   ${L.length?Mini.barra():''}<div class="marqs${Mini.classe()}">${L.map(f=>`<div class="marq">${Mini.th(SB,f)}<span class="mai">${icoArq(f.tipo||'')}</span><div><b>${esc(f.nome)}</b><small>${kb(f.tamanho||0)} · ${new Date(f.criado).toLocaleDateString('pt-BR')}${IS_ADMIN&&f.origem==='materiais'?' · do material das turmas (sem cópia)':''}</small></div><div class="bt">${visorBotoes(f.id,{nome:f.nome,tipo:f.tipo})}${IS_ADMIN?`<button class="btn ren" data-ren="${f.id}" title="Renomear" aria-label="Renomear ${esc(f.nome)}">${ICO3('editar')}</button>`:''}${IS_ADMIN?`<button class="btn" data-rm="${f.id}">${f.origem==='materiais'?'Tirar daqui':'Excluir'}</button>`:''}</div></div><div class="visor" data-vis="${f.id}" hidden></div>`).join('')||(S.length?'':'<p class="pend">Esta pasta ainda está vazia.</p>')}</div>`;
   $('app').querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>b.dataset.ir?abrePastaM(MP.find(x=>x.id===b.dataset.ir),gerais):(gerais?telaGerais():telaMat()));
   $('app').querySelectorAll('.mpastas [data-p]').forEach(b=>b.onclick=()=>abrePastaM(MP.find(x=>x.id===b.dataset.p),gerais));
   const blobDe=async f=>{const {data,error}=await SB.storage.from(f.origem==='materiais'?'materiais':'mentoria').download(f.path);if(error||!data)throw new Error(error?error.message:'arquivo não encontrado');return data;};
   $('app').querySelectorAll('[data-ver]').forEach(b=>b.onclick=async()=>{const f=L.find(x=>x.id===b.dataset.ver),box=$('app').querySelector(`[data-vis="${f.id}"]`);if(!box.hidden){box.hidden=true;box.innerHTML='';return;}await visorQuem(SB);visorMostra(box,()=>blobDe(f),f);});
   $('app').querySelectorAll('[data-baixa]').forEach(b=>b.onclick=async()=>{const f=L.find(x=>x.id===b.dataset.baixa);b.disabled=true;try{await visorQuem(SB);await visorBaixa(await blobDe(f),f);}catch(e){alert('Não foi possível baixar: '+(e.message||e));}b.disabled=false;});
+  Mini.liga($('app'),SB,L,{admin:IS_ADMIN,bucket:f=>f.origem==='materiais'?'materiais':'mentoria',salva:(f,capa)=>SB.from('m_arquivos').update({capa}).eq('id',f.id).then(()=>f.origem==='materiais'?SB.from('arquivos').update({capa}).eq('path',f.path):null)});
   if(!IS_ADMIN)return;
   $('app').querySelectorAll('[data-ren]').forEach(b=>b.onclick=()=>{const f=L.find(x=>x.id===b.dataset.ren);renomeiaInline(b,f.nome,async n=>{const {error}=await SB.from('m_arquivos').update({nome:n}).eq('id',f.id);if(error)throw error;abrePastaM(p,gerais);});});
   $('pEd').onclick=()=>editaPasta(p,gerais,null);$('pSub').onclick=()=>editaPasta(null,gerais,p.id);$('pTur').onclick=()=>puxaTurmas(p,gerais);
@@ -1901,7 +1903,7 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .msub{margin:14px 0 8px;font:800 16px var(--display)}
 .matal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mat1{display:flex;flex-direction:column;gap:4px;text-align:left;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font:inherit;cursor:pointer}.mat1:hover{border-color:var(--azul)}.mat1 span{font-size:24px}.mat1 b{font-size:15.5px}.mat1 small{color:var(--muted);font-size:13px}
 .mpastas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.mpasta{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);font:inherit;cursor:pointer}.mpasta:hover{border-color:var(--azul)}.mpi{font-size:30px}.mpasta b{font-size:16px}.mpasta small{color:var(--muted)}.mpc{font-size:12.5px;color:var(--muted)}
-.marqs{display:flex;flex-direction:column;gap:8px}.marq{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.marq>div{flex:1;min-width:0;display:flex;flex-direction:column}.marq small{color:var(--muted)}.mai{font-size:24px}.marq .btn{padding:7px 12px;font-size:13.5px}
+.marqs{display:flex;flex-direction:column;gap:8px}.marq{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.marq>div{flex:1;min-width:0;display:flex;flex-direction:column}.marq small{color:var(--muted)}.mai{font-size:24px}.marq .btn{padding:7px 12px;font-size:13.5px}.marq>.th{display:none}.vgrade>.marq>.th{display:grid;flex:none}.marq>.bt{flex:none;flex-direction:row;align-items:center;gap:6px;flex-wrap:wrap}
 #exBar button{margin-left:6px}
 @media (max-width:760px){.mk{grid-template-columns:repeat(2,1fr)}.mg2{grid-template-columns:1fr}.matal{grid-template-columns:repeat(2,1fr)}.m3{grid-template-columns:1fr 1fr}.mhero h2{font-size:24px}}
 
@@ -2043,8 +2045,8 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1796506644" defer></script>
-<script src="../js/gamificacao.js?v=1796506644" defer></script>
-<script src="../js/menu.js?v=1796506644" defer></script>
+<script src="../js/presenca.js?v=1796564097" defer></script>
+<script src="../js/gamificacao.js?v=1796564097" defer></script>
+<script src="../js/menu.js?v=1796564097" defer></script>
 </body>
 </html>
