@@ -338,7 +338,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div style="overflow:auto"><table><thead><tr><th>Aluno</th><th>Situação</th><th>Tipo</th><th></th></tr></thead><tbody id="admList"></tbody></table></div></div></div>
 <header>
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU" style="text-decoration:none"><img class="j" src="logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="logo/prepara_transp.png" alt="Prepara UFU"><span class="sep"></span><img class="u" src="logo/ufu_branco.png" alt="Universidade Federal de Uberlândia"></a>
-  <div class="ttl"><h1>Banco de Questões</h1><p>Provas oficiais da UFU e da FUVEST, com gabarito e questões inéditas</p></div>
+  <div class="ttl"><h1>Banco de Questões</h1><p>Questões de vestibulares para você estudar e praticar</p></div>
   <nav class="tabs" aria-label="Conta"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="lkAul" href="../minhasaulas/" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Minhas Aulas</a><a class="lkAul" href="../estudos/" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Sala de Estudos</a><a class="lkAul" href="../aulas/#agenda" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Agenda</a><a class="lkAul" href="../aulas/#materiais" hidden style="font:600 14px var(--body);border:1px solid #4A4F55;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">Materiais</a><a id="ckBtn" href="../assessoria/" hidden style="font:600 14px var(--body);border:1px solid var(--amarelo);color:var(--amarelo);padding:7px 14px;border-radius:999px;text-decoration:none">Assessoria</a><button id="admBtn" hidden>Alunos</button><button class="sair" id="sairBtn" title="Sair"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4M19 12H9"/></svg>Sair</button></nav>
   <nav class="vis" aria-label="Visões do banco"><button id="tabQ" aria-pressed="true">Questões</button><button id="tabI" aria-pressed="false">Análise de Incidência</button></nav>
 </header>
@@ -379,7 +379,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796591725';var K='bqufu-recarga-';
+<script>(function(){var V='1796592011';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -405,7 +405,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796591725"></script>
+<script src="../js/qtexto.js?v=1796592011"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -1126,7 +1126,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796591725" defer></script>
-<script src="../js/menu.js?v=1796591725" defer></script>
+<script src="../js/presenca.js?v=1796592011" defer></script>
+<script src="../js/menu.js?v=1796592011" defer></script>
 </body>
 </html>
