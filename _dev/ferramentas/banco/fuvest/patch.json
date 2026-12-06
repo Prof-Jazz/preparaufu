@@ -1,0 +1,461 @@
+{
+"F2024_42": {
+"quebras": [
+[
+"minhocas o que eu vejo de repente?”",
+"“Peixinho, peixinho, deixe-me alertar!"
+]
+]
+},
+"F2024_53": {
+"quebras": [
+[
+"[necessidades mais simples.",
+"Se quer fumar um charuto"
+]
+]
+},
+"F2025_37": {
+"quebras": [
+[
+"esse abismo, onde só",
+"um fala e o outro"
+]
+]
+},
+"F2025_38": {
+"quebras": [
+[
+"esse abismo, onde só",
+"um fala e o outro"
+],
+[
+"meus pensamentos em",
+"guerra cessaram,"
+],
+[
+"entendi que meu",
+"corpo é meu lar"
+]
+]
+},
+"F2025_41": {
+"quebras": [
+[
+"body of a finance guy",
+"Tell me all your secrets"
+]
+]
+},
+"F2025_42": {
+"quebras": [
+[
+"body of a finance guy",
+"Tell me all your secrets"
+]
+]
+},
+"F2026_47": {
+"blocos": [
+[
+"auto",
+[
+0,
+0,
+"pl"
+]
+],
+[
+"pl",
+""
+],
+[
+"auto",
+[
+1,
+4,
+"pl"
+]
+],
+[
+"pl",
+""
+],
+[
+"auto",
+[
+5,
+14,
+"pl"
+]
+],
+[
+"pl",
+""
+],
+[
+"auto",
+[
+15,
+32
+]
+]
+]
+},
+"F2026_87": {
+"obs": "coordenador: refeita a extração (hífen inseparável tratado como fórmula)"
+},
+"F2025_84": {
+"estilos": [
+[
+"No ",
+"nu"
+],
+[
+"fogoso,",
+"nu"
+],
+[
+"Pégaso",
+"u"
+]
+]
+},
+"F2021_83": {
+"blocos": [
+[
+"p",
+"Um dos indicadores de qualidade de mel é a presença do composto orgânico hidroximetilfurfural (HMF), formado a partir de certos açúcares, como a frutose (C_{6}H_{12}O_{6}). A tabela resume os teores de HMF permitidos de acordo com a legislação brasileira e recomendações internacionais."
+],
+[
+"tbl",
+[
+[
+"Teor de HMF (mg de HMF por kg de mel)",
+"Utilização conforme legislação"
+],
+[
+"Conforme a legislação brasileira (Portaria Nº 6 do Ministério da Agricultura de 1985).",
+""
+],
+[
+"**Até 40 mg/kg**",
+"Mel de mesa, utilizado para consumo humano direto."
+],
+[
+"**Até 60 mg/kg**",
+"Mel industrial e/ou subprodutos."
+],
+[
+"Conforme a recomendação internacional contida no \\it{Codex Alimentarius} (FAO).",
+""
+],
+[
+"**Até 80 mg/kg**",
+"Para utilização de mel produzido em países com clima tropical."
+]
+]
+],
+[
+"p",
+"Uma das possíveis rotas para a formação do HMF a partir da frutose é mostrada, de forma simplificada, no esquema:"
+],
+[
+"fig",
+[
+"X1",
+250
+]
+],
+[
+"p",
+"Nas setas, são mostradas as perdas de moléculas ou grupos químicos em cada etapa. Por exemplo, entre as espécies 1 e 2, ocorrem a saída de uma molécula de água e a formação de uma ligação dupla entre carbonos."
+],
+[
+"p",
+"De acordo com o esquema mostrado, as perdas indicadas como I e II correspondem a:"
+],
+[
+"alt",
+"A 1 × H_{2}O e 1 × –CH_{2}"
+],
+[
+"alt",
+"B 2 × OH^{–}"
+],
+[
+"alt",
+"C 2 × H_{2}O"
+],
+[
+"alt",
+"D 1 × –CH_{2} e 1 × OH^{–}"
+],
+[
+"alt",
+"E 1 × H_{2}O e 1 × OH^{–}"
+]
+],
+"recortes_ext": {
+"X1": [
+"F2021_82",
+[
+30,
+2135,
+535,
+2470
+]
+]
+}
+},
+"F2021_84": {
+"blocos": [
+[
+"p",
+"Um dos indicadores de qualidade de mel é a presença do composto orgânico hidroximetilfurfural (HMF), formado a partir de certos açúcares, como a frutose (C_{6}H_{12}O_{6}). A tabela resume os teores de HMF permitidos de acordo com a legislação brasileira e recomendações internacionais."
+],
+[
+"tbl",
+[
+[
+"Teor de HMF (mg de HMF por kg de mel)",
+"Utilização conforme legislação"
+],
+[
+"Conforme a legislação brasileira (Portaria Nº 6 do Ministério da Agricultura de 1985).",
+""
+],
+[
+"**Até 40 mg/kg**",
+"Mel de mesa, utilizado para consumo humano direto."
+],
+[
+"**Até 60 mg/kg**",
+"Mel industrial e/ou subprodutos."
+],
+[
+"Conforme a recomendação internacional contida no \\it{Codex Alimentarius} (FAO).",
+""
+],
+[
+"**Até 80 mg/kg**",
+"Para utilização de mel produzido em países com clima tropical."
+]
+]
+],
+[
+"p",
+"Uma das possíveis rotas para a formação do HMF a partir da frutose é mostrada, de forma simplificada, no esquema:"
+],
+[
+"fig",
+[
+"X1",
+250
+]
+],
+[
+"p",
+"Nas setas, são mostradas as perdas de moléculas ou grupos químicos em cada etapa. Por exemplo, entre as espécies 1 e 2, ocorrem a saída de uma molécula de água e a formação de uma ligação dupla entre carbonos."
+],
+[
+"p",
+"Um frasco contendo 500 g de mel produzido no Brasil foi analisado e concluiu-se que 0,2 milimol de frutose foi convertido em HMF. Considerando apenas esse parâmetro de qualidade e tendo como referência os teores recomendados por órgãos nacionais e internacionais, mostrados na tabela, é correto afirmar que esse mel"
+],
+[
+"alt",
+"A é recomendado como mel de mesa, assim como para outros usos que se façam necessários, segundo a legislação brasileira."
+],
+[
+"alt",
+"B não pode ser usado como mel de mesa, mas pode ser usado para fins industriais, segundo a legislação brasileira."
+],
+[
+"alt",
+"C pode ser usado para fins industriais, segundo a legislação brasileira, mas não deveria ser usado para nenhum fim, segundo a recomendação internacional."
+],
+[
+"alt",
+"D não pode ser usado nem como mel de mesa nem para fins industriais, segundo a legislação brasileira, mas poderia ser utilizado segundo a recomendação internacional."
+],
+[
+"alt",
+"E não pode ser usado para qualquer aplicação, tanto segundo a legislação brasileira quanto segundo a recomendação internacional."
+],
+[
+"tbl",
+[
+[
+"Note e adote:"
+],
+[
+"Massa molar (g/mol): HMF = 126"
+],
+[
+"Desconsidere qualquer possibilidade de contaminação do mel por fonte externa de HMF."
+]
+]
+]
+],
+"recortes_ext": {
+"X1": [
+"F2021_82",
+[
+30,
+2135,
+535,
+2470
+]
+]
+}
+},
+"F2026_05": {
+"recortes": {
+"R4": [
+312,
+693,
+512,
+884
+],
+"R5": [
+312,
+908,
+512,
+1097
+]
+}
+},
+"F2021_29": {
+"recortes": {
+"R1": [
+85,
+100,
+318,
+295
+],
+"R4": [
+355,
+100,
+585,
+295
+],
+"R2": [
+85,
+282,
+318,
+470
+],
+"R5": [
+355,
+282,
+585,
+470
+],
+"R3": [
+85,
+452,
+318,
+642
+]
+}
+},
+"F2021_18": {
+"recortes": {
+"R1": [
+190,
+240,
+945,
+505
+],
+"R2": [
+190,
+499,
+945,
+766
+],
+"R3": [
+190,
+758,
+945,
+1020
+],
+"R4": [
+190,
+1013,
+945,
+1280
+],
+"R5": [
+190,
+1272,
+945,
+1541
+]
+}
+},
+"F2021_15": {
+"blocos": [
+[
+"p",
+"\\it{A criação do Banco da Amazônia e da Superintendência do Desenvolvimento da Amazônia (SUDAM) preconizou uma política de concessão de incentivos fiscais aos empresários, especialmente das regiões mais ricas do país, para que deixassem de pagar 50% do imposto de renda, desde que o dinheiro fosse depositado naquele banco para financiar projetos de desenvolvimento no estado do Amazonas. Os investimentos orientaram-se de preferência para a agropecuária, de modo que um grande número de empresários e de empresas, especialmente do Sudeste do Brasil, sem tradição no ramo, tornaram-se proprietários de terras e empresários rurais. Em princípio a aquisição de terras pelos grandes capitalistas do Sudeste animou o mercado imobiliário.}"
+],
+[
+"ref",
+"José de Sousa Martins. \\it{O Poder do Atraso.} Adaptado."
+],
+[
+"p",
+"Assinale a alternativa que apresenta a combinação correta entre o período a que se refere o texto e as implicações, territoriais e sociais, observadas nas áreas onde a política de incentivos fiscais entrou em operação."
+],
+[
+"tbl",
+[
+[
+[
+"",
+"Período",
+"Implicações territoriais",
+"Implicações sociais"
+],
+[
+"(A)",
+"Brasil Império",
+"Expansão dos sistemas agroflorestais e preservação da vegetação nativa",
+"Aprovação do direito de sindicalização do trabalhador rural"
+],
+[
+"(B)",
+"Primeira República",
+"Expansão da área voltada à pecuária e redução da Mata Atlântica",
+"Aumento do número de assalariados no campo"
+],
+[
+"(C)",
+"Estado Novo",
+"Expansão da economia extrativista e concentração fundiária",
+"Eliminação dos direitos trabalhistas na cidade e no campo"
+],
+[
+"(D)",
+"Ditadura Militar",
+"Aumento da grilagem e avanço do desmatamento",
+"Aumento dos conflitos violentos no campo"
+],
+[
+"(E)",
+"Nova República",
+"Aumento da área de vegetação nativa e reforma agrária massiva",
+"Melhora na distribuição fundiária e dos níveis de consumo interno"
+]
+],
+[
+1,
+3,
+5,
+5
+]
+]
+]
+]
+}
+}

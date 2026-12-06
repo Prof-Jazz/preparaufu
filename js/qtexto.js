@@ -75,7 +75,8 @@
   function mnode(c,ctx){var ln=c.localName;if(c.namespaceURI!==M){if(ln==='r')return '<mtext>'+esc(c.textContent)+'</mtext>';return '';}
     switch(ln){
       case 'r':{var rp=kid(c,'rPr'),sty=rp&&kid(rp,'sty'),nor=rp&&kid(rp,'nor');var t='';kids(c,'t').forEach(function(x){t+=x.textContent;});
-        if(nor)return '<mtext>'+esc(t)+'</mtext>';return tokens(t,sty&&val(sty)==='p');}
+        var wr=kid(c,'rPr'),wrs=[];for(var z=c.firstChild;z;z=z.nextSibling)if(z.nodeType===1&&z.localName==='rPr'&&z.namespaceURI===W)wrs.push(z);var cor=null,neg=sty&&val(sty)==='b';wrs.forEach(function(w){var cc=kid(w,'color');if(cc&&val(cc)&&val(cc)!=='auto'&&val(cc)!=='000000')cor=val(cc);if(kid(w,'b'))neg=true;});
+        var o=nor?'<mtext>'+esc(t)+'</mtext>':tokens(t,sty&&(val(sty)==='p'||val(sty)==='b'));if(neg)o='<mstyle mathvariant="bold">'+o.replace(/<mi>/g,'<mi mathvariant="bold">')+'</mstyle>';if(cor&&/^[0-9A-Fa-f]{6}$/.test(cor))o='<mstyle mathcolor="#'+cor+'">'+o+'</mstyle>';return o;}
       case 'e':case 'num':case 'den':case 'sub':case 'sup':case 'deg':case 'lim':case 'fName':return mrow(c,ctx);
       case 'f':{var ty=prop(c,'fPr','type');if(ty==='lin')return '<mrow>'+arg(c,'num',ctx)+'<mo>/</mo>'+arg(c,'den',ctx)+'</mrow>';
         return '<mfrac displaystyle="true"'+(ty==='noBar'?' linethickness="0"':'')+'>'+arg(c,'num',ctx)+arg(c,'den',ctx)+'</mfrac>';}

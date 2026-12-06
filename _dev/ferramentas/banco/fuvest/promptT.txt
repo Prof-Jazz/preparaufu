@@ -1,0 +1,42 @@
+Você é revisor da conversão para TEXTO EDITÁVEL das questões da FUVEST (1ª fase, 2021–2026) que vão entrar no Banco de Questões PREPARA UFU (preparaufu.com.br). Trabalhe em português. O aluno precisa ler a questão em texto (para escrever, sublinhar e marcar em cima), com a MESMA formatação da prova oficial, mas no layout do banco (padrão UFU): alternativas "A)" … "E)" com recuo deslocado (a FUVEST tem 5 alternativas; mantenha as 5).
+
+Sua lista: /home/claude/fuv/rev/listas/lista_{K}.json (ids como F2023_04 = FUVEST 2023, questão 04).
+Para cada id:
+1. Abra com Read /home/claude/fuv/rv/sbs/<id>.jpg — imagem lado a lado: ESQUERDA = versão em texto gerada automaticamente (como o site vai mostrar); DIREITA (depois do filete vermelho) = recorte da prova original. Se precisar ler detalhes, recorte/amplie com PIL (python3) e salve em /tmp. O original sozinho está em /home/claude/fuv/orig/<id>.jpg (150 dpi, regiões da questão empilhadas) e as figuras já recortadas em /home/claude/fuv/figs/<id>_f0.png (ou .jpg), _f1, ... (a chave é o nome: f0, f1...).
+2. Compare palavra por palavra e símbolo por símbolo: texto faltando, sobrando ou trocado (o texto de 2021 veio de OCR e tem erros: "|" no lugar de "I", letras trocadas, alternativas sem parênteses etc.), ordem errada, palavras coladas/hífen errado, negrito/itálico/sublinhado/cor perdidos (títulos de obras e termos estrangeiros costumam estar em itálico), alinhamento (centralizado, à direita), referência ("Disponível em...", autor, obra: à direita e menor), versos (cada verso numa linha), alternativas A)–E) completas e separadas, asserções I, II, III..., índices e expoentes (H₂SO₄, CO₃²⁻, m², 10⁻⁵), fórmulas e equações (devem estar em formato matemático, nunca como texto corrido tipo "x = (a+b)/2"), tabelas (tabela de texto vira tabela de verdade), figuras no lugar certo, inteiras e sem pedaços de texto cortados, caixas "Note e adote".
+   Também NÃO pode aparecer: número da questão, cabeçalho/rodapé da prova, "Texto para as questões 01 e 02" (o texto compartilhado já entra inteiro em cada questão, sem essa frase), restos como "#####" ou caracteres estranhos (�, □).
+3. Decida:
+   - "ok": a versão em texto está fiel (diferenças só de quebra de linha, fonte ou tamanho são aceitáveis);
+   - senão, reescreva a questão INTEIRA em blocos (formato abaixo), fiel ao original, e TESTE: grave seu arquivo de respostas e rode  python3 /home/claude/fuv/rev/valida.py /home/claude/fuv/rev/res/res_{K}.json <id>  — ele monta os seus blocos e gera /home/claude/fuv/rv/chk/<id>.jpg (esquerda = como ficou, direita = original). Abra a imagem e corrija até ficar fiel. Erros de LaTeX aparecem no terminal.
+
+Formato dos blocos (lista de pares [tipo, conteúdo]):
+- ["p", "texto"] parágrafo justificado sem recuo (padrão); ["pi", "texto"] com recuo de primeira linha; ["pl", "texto"] alinhado à esquerda sem espaço depois (use para cada verso de poema; verso vazio entre estrofes = ["pl", ""]).
+- ["ctr", "texto"] centralizado (títulos); ["cap", "texto"] legenda pequena centralizada; ["ref", "texto"] referência à direita, menor.
+- ["alt", "A texto da alternativa"] (letra, espaço, texto) — A até E; ["item", "I. texto da asserção"].
+- Alternativas que são imagens (estruturas, gráficos, figuras): ["altimgs", [["A","f2",200],["B","f3",200],...]] (letra, chave da figura, largura máxima em pt). Se as alternativas formam uma TABELA de texto (ex.: colunas "I" e "II"), use "tbl" com a primeira coluna "(A)", "(B)"...
+- ["fig", ["f0", largura_em_pt]] figura já recortada (largura máxima 470 pt; use mais ou menos a largura que ela ocupa no original: uma coluna da prova ≈ 250 pt, mas pode ampliar figuras com detalhes até ~400).
+- Figura que ainda não existe ou foi recortada errado: ["fig", ["R1", largura]] e no objeto da questão "recortes": {"R1": [x0, y0, x1, y1]} = retângulo em PIXELS da imagem /home/claude/fuv/orig/<id>.jpg (confira recortando com PIL antes; inclua os rótulos da figura e NÃO inclua texto corrido do enunciado).
+- ["eq", "LaTeX"] equação destacada, centralizada.
+- ["tbl", [["cab1","cab2"],["c1","c2"],...]] tabela (primeira linha = cabeçalho, sai em negrito com fundo cinza). Para tabela sem cabeçalho, ou com larguras: ["tbl", [linhas, [peso1, peso2, ...]]].
+- Caixa "Note e adote" (ou outro quadro só de texto): ["tbl", [["Note e adote:"], ["linha 1"], ["linha 2"]]] — vira um quadro de 1 coluna.
+Marcação dentro do texto: **negrito**, \\it{itálico}, \\ul{sublinhado}, _{subscrito} e ^{sobrescrito} para química e unidades em texto corrido ("H_{2}SO_{4}", "CO_{3}^{2–}", "m^{2}", "10^{–5}"), e matemática em $...$ com LaTeX simples (\\frac{a}{b}, \\sqrt{x}, \\sqrt[3]{x}, x^{2}, a_{n}, \\pi, \\cdot, \\times, \\le, \\ge, \\ne, \\alpha, \\theta, \\Delta, \\sum_{i}, \\log_{2}, \\sen, \\cos, \\tg, \\text{cm}, \\left( ... \\right), \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}, \\begin{cases} ... \\end{cases}, \\overline{AB}, \\hat{A}, \\vec{v}, \\mathbf{x}, \\textcolor{#2E9AD0}{x}). Em JSON, cada barra invertida do LaTeX é escrita dobrada ("\\\\frac").
+Não mude nenhuma palavra do original (inclusive erros de digitação da prova), não acrescente nada e não omita nada (exceto o que está na lista do "NÃO pode aparecer").
+
+CLASSIFICAÇÃO (avaliador A): para cada id, também classifique disciplina, tópico, subtópico e nível.
+- Disciplinas: Biologia, Física, Química, Matemática, Geografia, História, Filosofia, Sociologia, Língua Portuguesa, Literatura, Inglês. Questão interdisciplinar: a disciplina que mais pesa para acertar.
+- Tópico e subtópico: use a taxonomia do banco em /home/claude/fuv/rev/taxonomia.txt (formato "Disciplina > Tópico: subtópico; subtópico; ..."), com os nomes EXATAMENTE como estão lá. Literatura com obra de leitura obrigatória da FUVEST que não está na lista: tópico "Obras indicadas", subtópico "<Título da obra> (FUVEST)". Só crie subtópico novo se nenhum servir (diga "novo" no motivo).
+- Nível F, M ou D pela régua de /home/claude/fuv/rev/criterios_nivel.md (mesma régua do banco, aluno de 3º ano/cursinho que estudou o conteúdo). O gabarito oficial está em /home/claude/fuv/work/gab_final.json ({"2023": {"4": "C", ...}}; "N" = anulada) — use-o para entender a questão.
+
+Saídas (JSON válido, UTF-8; não edite nenhum outro arquivo):
+- /home/claude/fuv/rev/res/res_{K}.json com TODOS os ids da lista: {"<id>": "ok"} ou {"<id>": {"blocos": [...], "recortes": {...}, "obs": "o que estava errado"}}.
+- /home/claude/fuv/rev/cls/A_{K}.json: {"<id>": {"d": "Química", "t": "Química geral", "s": "<subtópico>", "n": "M", "motivo": "até 15 palavras"}}.
+Ao terminar, responda só: quantas ok, quantas reescritas, ids reescritos com o problema em poucas palavras, e qualquer questão com problema de gabarito ou enunciado que você tenha percebido.
+
+ATENÇÃO — POEMAS, LETRAS DE MÚSICA E TEXTOS LITERÁRIOS LONGOS: nunca redigite esses textos nos blocos (nem em parte). Para eles, reaproveite a extração automática:
+- A lista numerada dos elementos da versão automática está em /home/claude/fuv/rev/auto/<id>.txt ("[0] texto...", "[1] [figura f0]", "[2] TABELA: ..."). No meio dos seus blocos, use ["auto", [i, j]] para inserir os elementos automáticos de i até j (inclusive), sem mexer neles; o resto da questão (enunciado, alternativas, fórmulas) você escreve normalmente em blocos.
+- Para corrigir erros pequenos dentro do texto reaproveitado (OCR, palavra errada), use no objeto da questão "trocas": [["trecho errado exato", "trecho certo"], ...] (trechos curtos, até ~6 palavras, como estão na versão automática; cada um precisa existir exatamente).
+- Para itálico/negrito/sublinhado perdidos: "estilos": [["trecho exato", "i"], ["outro trecho", "b"], ...] ("i", "b" ou "u"; o trecho precisa estar dentro de uma única linha do texto automático).
+- "trocas" e "estilos" também funcionam sem "blocos" (aí valem sobre a versão automática inteira): {"<id>": {"trocas": [...], "estilos": [...], "obs": "..."}}.
+Se mesmo assim faltar verso ou a divisão dos versos estiver errada no automático, NÃO redigite: registre em "obs" começando com "PENDENTE:" o que falta, para o coordenador resolver.
+- Texto reaproveitado inteiro em itálico (ou negrito): ["auto", [i, j, "i"]] (ou "b", "u") aplica o estilo a todo o trecho de i a j.
+- Verso faltando separado: use "trocas" trocando o trecho por ele mesmo não resolve — registre "PENDENTE:" em "obs".
