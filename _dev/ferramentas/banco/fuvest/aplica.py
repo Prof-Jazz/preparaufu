@@ -55,6 +55,11 @@ import re as _re
 def frac_gap(x):  # alternativas com fração: espaço entre elas para os termos não encostarem
     return _re.sub(r'(<w:p><w:pPr><w:keepNext/><w:keepLines/><w:tabs><w:tab w:val="left" w:pos="397"/></w:tabs><w:spacing w:after=")0("/>.*?</w:p>)', lambda m: m.group(1) + ('120' if '<m:f>' in m.group(2) or '<m:f ' in m.group(2) else '0') + m.group(2), x)
 for k in out: out[k]['x'] = frac_gap(out[k]['x'])
+# textos com referência a linhas (L. n): linhas numeradas com a quebra da prova (OCR da coluna)
+from numera_linhas import numera, ocr_lines
+LC = ocr_lines(18, 0, 60, 330)[:16]; LE = ocr_lines(16, 1, 55, 400)[:26]
+for k in ('F2021_63', 'F2021_64', 'F2021_65'): out[k]['x'] = numera(out[k]['x'], 0, 0, LC, False)
+for k in ('F2021_56', 'F2021_57', 'F2021_58'): out[k]['x'] = numera(out[k]['x'], 0, 6, LE, True)
 json.dump(out, open('work/final.json', 'w'), ensure_ascii=False)
 print('questões', len(out), 'manuais', nman, 'revisadas', sum(1 for v in out.values() if v['rev']), 'erros', len(erros))
 for e in erros: print(' ', e)
