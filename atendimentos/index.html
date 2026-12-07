@@ -247,6 +247,7 @@ textarea{min-height:70px;resize:vertical}
 .resp i{width:12px;height:12px;border-radius:50%;background:var(--c)}
 .dlg .row3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
 @media (max-width:560px){.dlg .row3{grid-template-columns:1fr}}
+.btn.avisa{border-color:#3A8CCB;color:#3A8CCB;font-weight:700}.avst.nao{color:#C97A06;font-weight:600}
 .avisochoque{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.5);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13.5px}
 .negado{max-width:520px;margin:40px auto;text-align:center}
 .verq{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.verq>span{font-weight:700;font-size:13px;color:var(--mut,#8a93a6)}.vgrid{display:grid;grid-template-columns:repeat(var(--n),minmax(110px,1fr));gap:8px;flex:1;max-width:560px}.vb{border:1.5px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:8px 10px;font:700 13px var(--body,inherit);cursor:pointer;text-align:center}.vb.on{background:var(--c);border-color:var(--c);color:#fff}@media(max-width:560px){.vgrid{grid-template-columns:repeat(3,1fr)}}
@@ -286,7 +287,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796613696';var K='bqufu-recarga-';
+<script>(function(){var V='1796666739';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -371,19 +372,19 @@ function desenha(){const y=MES.getFullYear(),m=MES.getMonth(),agora=new Date(),h
   const sem0=new Date(agora.getFullYear(),agora.getMonth(),agora.getDate()-agora.getDay()),sem1=new Date(sem0.getTime()+7*864e5);
   const nHoje=ativos.filter(a=>iso(ini(a))===hk).length,nSem=ativos.filter(a=>ini(a)>=sem0&&ini(a)<sem1).length;
   const prox=ativos.filter(a=>fim(a)>agora).slice(0,8);
-  const pend=ativos.filter(a=>a.origem==='atend'&&!livre(a)&&fim(a)>agora&&!a.visto_em).length;
+  const pend=ativos.filter(a=>a.origem==='atend'&&!livre(a)&&fim(a)>agora&&!a.avisado_em).length;
   const nLiv=ativos.filter(a=>livre(a)&&fim(a)>agora).length;
   const nChk=ativos.filter(a=>a.origem==='atend'&&a.email&&!a.realizado_em&&fim(a)<=agora).length;
   const c0=new Date(y,m,1-new Date(y,m,1).getDay());const dias=[];for(let i=0;i<42;i++){const d=new Date(c0.getFullYear(),c0.getMonth(),c0.getDate()+i);if(i>=35&&d.getMonth()!==m)break;dias.push(d);}
   if(MODO==='fichas'){fichas();return;}
-  $('app').innerHTML=`${abas()}<div class="at-top"><div class="kpi"><b>${nHoje}</b><span>atendimento${nHoje===1?'':'s'} hoje</span></div><div class="kpi"><b>${nSem}</b><span>nesta semana</span></div><div class="kpi"><b>${nLiv}</b><span>horário${nLiv===1?'':'s'} livre${nLiv===1?'':'s'} sem aluno</span></div><div class="kpi"><b>${pend}</b><span>aviso${pend===1?'':'s'} ainda não visto${pend===1?'':'s'} pelo aluno</span></div><div class="kpi${nChk?' alerta':''}"><b>${nChk}</b><span>já passaram e aguardam o check de realizado</span></div></div>
+  $('app').innerHTML=`${abas()}<div class="at-top"><div class="kpi"><b>${nHoje}</b><span>atendimento${nHoje===1?'':'s'} hoje</span></div><div class="kpi"><b>${nSem}</b><span>nesta semana</span></div><div class="kpi"><b>${nLiv}</b><span>horário${nLiv===1?'':'s'} livre${nLiv===1?'':'s'} sem aluno</span></div><div class="kpi"><b>${pend}</b><span>atendimento${pend===1?'':'s'} ainda sem aviso ao aluno</span></div><div class="kpi${nChk?' alerta':''}"><b>${nChk}</b><span>já passaram e aguardam o check de realizado</span></div></div>
   <div class="verq"><button type="button" class="btn pri" id="msgLivres" style="order:2;margin-left:auto">Mensagem com horários livres</button><span>Ver a agenda de</span><div class="vgrid" style="--n:${EQUIPE.length+1}">${[{email:'',nome:'Todos'}].concat(EQUIPE).map(p=>`<button type="button" class="vb${VER===p.email?' on':''}" data-ver="${esc(p.email)}" style="--c:${p.email?corResp(p.email):'#5B6475'}">${esc(p.nome)}</button>`).join('')}</div></div>
   <div class="at-grid"><div style="display:flex;flex-direction:column;gap:16px">
    <div class="card"><div class="calh"><h2>${MESES[m]} <small>${y}</small></h2><div class="nav"><button class="hoje" id="mHoje">Hoje</button><button id="mAnt" aria-label="Mês anterior">‹</button><button id="mProx" aria-label="Próximo mês">›</button></div></div>
     <div class="cal">${['dom','seg','ter','qua','qui','sex','sáb'].map(d=>`<div class="dw">${d}</div>`).join('')}
     ${dias.map(d=>{const k=iso(d),L=doDia(k).filter(a=>!a.cancelado);return `<div class="d${d.getMonth()!==m?' fora':''}${k===hk?' hoje':''}${k===SEL?' sel':''}" data-dia="${k}"><div class="n"><span>${d.getDate()}</span>${L.length?`<span class="cnt">${L.length}</span>`:''}</div><div class="dots">${L.slice(0,8).map(a=>`<i class="${livre(a)?'lv':''}" style="--c:${corResp(a.responsavel)}" title="${esc(hTxt(ini(a))+' · '+nomeA(a))}"></i>`).join('')}</div></div>`;}).join('')}</div>
     <div class="leg">${EQUIPE.map(p=>`<span><i style="background:${corResp(p.email)}"></i>${esc(p.nome)}</span>`).join('')}<span><i style="background:transparent;border:2px solid #888;box-sizing:border-box"></i>horário livre (sem aluno)</span><span><i style="background:repeating-linear-gradient(135deg,#888 0 3px,#bbb 3px 6px)"></i>encontro cadastrado na área da mentoria</span></div></div>
-   <div class="card proxl"><h2 class="t" style="font:800 19px var(--display);margin:0 0 6px">Próximos atendimentos</h2>${prox.length?prox.map(a=>{const d=ini(a);return `<div class="li" data-go="${iso(d)}" data-id="${a.id||''}"><div class="dd" style="--c:${corResp(a.responsavel)}"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b>${esc(nomeA(a))}</b><span>${hTxt(d)} às ${hTxt(fim(a))} · ${esc(a.resp_nome)}${linkOk(a.link)?' · com link':' · sem link'}</span></div>${livre(a)?'<span class="tag lv">atribuir aluno</span>':a.origem==='encontro'?'<span class="tag vis">mentoria</span>':a.visto_em?'<span class="tag vis">aluno viu</span>':'<span class="tag nao">aviso enviado</span>'}</div>`;}).join(''):'<p class="pend">Nenhum atendimento marcado daqui para frente. Clique num dia do calendário e num horário para reservar.</p>'}</div>
+   <div class="card proxl"><h2 class="t" style="font:800 19px var(--display);margin:0 0 6px">Próximos atendimentos</h2>${prox.length?prox.map(a=>{const d=ini(a);return `<div class="li" data-go="${iso(d)}" data-id="${a.id||''}"><div class="dd" style="--c:${corResp(a.responsavel)}"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b>${esc(nomeA(a))}</b><span>${hTxt(d)} às ${hTxt(fim(a))} · ${esc(a.resp_nome)}${linkOk(a.link)?' · com link':' · sem link'}</span></div>${livre(a)?'<span class="tag lv">atribuir aluno</span>':a.origem==='encontro'?'<span class="tag vis">mentoria</span>':!a.avisado_em?'<span class="tag lv">avisar aluno</span>':a.visto_em?'<span class="tag vis">aluno viu</span>':'<span class="tag nao">aviso enviado</span>'}</div>`;}).join(''):'<p class="pend">Nenhum atendimento marcado daqui para frente. Clique num dia do calendário e num horário para reservar.</p>'}</div>
   </div><div class="card dia" id="painelDia"></div></div>`;
   $('msgLivres').onclick=msgLivres;ligaAbas();
   $('app').querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{VER=b.dataset.ver;desenha();});
@@ -479,11 +480,11 @@ const semAc=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase
 const mm=t=>{const [h,m]=String(t).split(':').map(Number);return h*60+(m||0);};
 const hm=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 
-function editar(a,dia,minIni,pre){const novo=!a;
+function editar(a,dia,minIni,pre,msg0){const novo=!a;
   const k=novo?dia:iso(ini(a)),i0=novo?minIni:ini(a).getHours()*60+ini(a).getMinutes(),f0=novo?Math.min(i0+30,23*60+59):fim(a).getHours()*60+fim(a).getMinutes();
   let esc_al=novo?(pre?ALUNOS.find(x=>x.email===pre)||null:null):!a.email?null:ALUNOS.find(x=>x.email===a.email)||{email:a.email,nome:a.nome,tipo:''};let todos=false;
   const resp0=novo?(VER||EMAIL):a.responsavel;
-  const [dl,fecha]=dialogo(`<div class="top"><div><h3>${novo?'Reservar horário':livre(a)?'Horário livre':'Atendimento'}</h3><p>${novo?'Escolha o aluno agora ou deixe o horário livre e atribua depois.':livre(a)?'Escolha o aluno para este horário; ele será avisado.':'Alterar, remarcar ou cancelar. O aluno é avisado de qualquer mudança.'}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
+  const [dl,fecha]=dialogo(`<div class="top"><div><h3>${novo?'Reservar horário':livre(a)?'Horário livre':'Atendimento'}</h3><p>${novo?'Escolha o aluno agora ou deixe o horário livre e atribua depois.':livre(a)?'Escolha o aluno para este horário. Depois de salvar, use "Avisar aluno" quando quiser.':'Alterar, remarcar ou cancelar. Salvar não avisa o aluno: use "Avisar aluno" quando quiser.'}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
    <form class="bd" autocomplete="off">
     <div class="f busca"><b style="font-size:14px">Aluno <span class="pend" style="font-weight:400;margin:0">(opcional: sem aluno, o horário fica livre para atribuir depois)</span></b><input type="search" id="bAl" placeholder="Digite para buscar o nome do aluno…" value="${esc_al?esc(esc_al.nome):''}"><div class="lst" id="lAl"></div><label class="chk"><input type="checkbox" id="todosAl"> mostrar também quem já tem atendimento marcado</label></div>
     <div class="row3"><label class="f">Dia<input type="date" name="dia" value="${k}" required></label><label class="f">Começa<input type="time" name="ini" step="300" value="${hm(i0)}" required></label><label class="f">Termina<input type="time" name="fim" step="300" value="${hm(f0)}" required></label></div>
@@ -494,15 +495,16 @@ function editar(a,dia,minIni,pre){const novo=!a;
       <label class="f">Registro do atendimento <span class="pend" style="font-weight:400;margin:0">(o que foi discutido · só a equipe vê)</span><textarea name="reg" rows="4" placeholder="Pontos conversados, combinados, próximos passos…">${esc(a.registro||'')}</textarea></label></div>`}
     <label class="f">Observação interna <span class="pend" style="font-weight:400;margin:0">(só a equipe vê)</span><textarea name="obs" rows="2" placeholder="ex.: revisar o plano de Química; falar sobre o simulado">${novo?'':esc(a.obs||'')}</textarea></label>
     <div id="chq"></div><p class="msg"></p>
-    <div class="btns"><button class="btn pri" type="submit" id="btSalva"></button>${novo||livre(a)?'':a.cancelado?'<button class="btn" type="button" data-x="reat">Reativar</button>':'<button class="btn del" type="button" data-x="canc">Cancelar atendimento</button>'}${novo?'':'<button class="btn del" type="button" data-x="del" title="Apaga sem avisar o aluno">Excluir</button>'}<button class="btn" type="button" data-fecha>Fechar</button></div>
-    ${novo||!a.visto_em?'':`<p class="pend" style="margin:0">O aluno viu o aviso em ${new Date(a.visto_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.</p>`}
+    <div class="btns"><button class="btn pri" type="submit" id="btSalva"></button>${novo||livre(a)||a.cancelado?'':`<button class="btn avisa" type="button" data-x="avisa">${a.avisado_em?'Avisar de novo':'Avisar aluno'}</button>`}${novo||livre(a)?'':a.cancelado?'<button class="btn" type="button" data-x="reat">Reativar</button>':'<button class="btn del" type="button" data-x="canc">Cancelar atendimento</button>'}${novo?'':'<button class="btn del" type="button" data-x="del" title="Apaga sem avisar o aluno">Excluir</button>'}<button class="btn" type="button" data-fecha>Fechar</button></div>
+    ${novo||livre(a)||a.cancelado?'':`<p class="pend avst${a.avisado_em?'':' nao'}" style="margin:0">${!a.avisado_em?'O aluno ainda não foi avisado deste atendimento.':a.visto_em?'O aluno viu o aviso em '+new Date(a.visto_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'.':'Aviso enviado em '+new Date(a.avisado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'; o aluno ainda não viu.'}</p>`}
    </form>`);
   dl.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=fecha);
   const f=dl.querySelector('form'),inp=dl.querySelector('#bAl'),lst=dl.querySelector('#lAl'),msg=t=>dl.querySelector('.msg').textContent=t;
-  /* o aluno só recebe aviso quando muda algo que ele vê (aluno, dia/horário, link, quem atende); check de realizado, registro e observação são só da equipe */
+  /* Salvar NÃO avisa o aluno: o aviso sai só pelo botão "Avisar aluno" (grava avisado_em; ver _dev/sql/atendimentos_avisar.sql).
+     avisa() = mudou algo que o aluno vê (aluno, dia/horário, link, quem atende) e ainda não foi salvo: aí pede para salvar antes de avisar */
   const avisa=()=>{if(novo||livre(a)||!esc_al)return true;if(esc_al.email!==a.email)return true;let v;try{v=valores();}catch(e){return true;}
     return !v.ok||Math.abs(v.s-ini(a))>=60000||Math.abs(v.e-fim(a))>=60000||((f.link.value.trim()||null)!==(a.link||null))||(v.resp&&v.resp!==a.responsavel);};
-  const rotBt=()=>{const bt=dl.querySelector('#btSalva');bt.textContent=esc_al?(novo||livre(a)?'Reservar e avisar o aluno':avisa()?'Salvar e avisar o aluno':'Salvar (sem avisar o aluno)'):(novo?'Reservar horário livre':'Salvar horário livre');};
+  const rotBt=()=>{const bt=dl.querySelector('#btSalva');bt.textContent=esc_al?(novo||livre(a)?'Reservar':'Salvar'):(novo?'Reservar horário livre':'Salvar horário livre');};
   f.addEventListener('input',rotBt);f.addEventListener('change',rotBt);
   const lista=()=>{const q=semAc(inp.value);const L=ALUNOS.filter(x=>!q||(esc_al&&q===semAc(esc_al.nome))||semAc(x.nome).includes(q)||semAc(x.email).includes(q))
       .filter(x=>{if(todos||(esc_al&&esc_al.email===x.email)||(!novo&&a.email===x.email))return true;const m=marcado(x.email);return !m||(!novo&&m.id===a.id);});
@@ -533,19 +535,27 @@ function editar(a,dia,minIni,pre){const novo=!a;
     /* reserva nova COM aluno em cima de um horário livre da mesma pessoa: ocupa o horário livre (não fica duplicado nem continua na mensagem) */
     const sobre=novo&&esc_al?AT.filter(b=>b.id&&livre(b)&&!b.cancelado&&b.responsavel===v.resp&&ini(b)<v.e&&fim(b)>v.s):[];
     const alvoId=sobre.length?sobre[0].id:null;
-    const r=alvoId?await SB.from('atendimentos').update(row).eq('id',alvoId):novo?await SB.from('atendimentos').insert(row):await SB.from('atendimentos').update(row).eq('id',a.id);
+    const r=alvoId?await SB.from('atendimentos').update(row).eq('id',alvoId):novo?await SB.from('atendimentos').insert(row).select('id'):await SB.from('atendimentos').update(row).eq('id',a.id);
+    const idSalvo=alvoId||(novo?((Array.isArray(r.data)?r.data[0]:r.data)||{}).id:a.id);
     if(!r.error&&sobre.length>1){const dentro=sobre.slice(1).filter(b=>ini(b)>=v.s&&fim(b)<=v.e).map(b=>b.id);if(dentro.length)await SB.from('atendimentos').delete().in('id',dentro);}
     bt.disabled=false;if(r.error){msg('Não foi possível salvar: '+r.error.message);return;}
-    fecha();if(MODO==='agenda'){SEL=v.di;const d=parse(v.di);MES=new Date(d.getFullYear(),d.getMonth(),1);}await carregar();desenha();};
+    fecha();if(MODO==='agenda'){SEL=v.di;const d=parse(v.di);MES=new Date(d.getFullYear(),d.getMonth(),1);}await carregar();desenha();
+    /* salvo com aluno e ainda sem aviso: reabre o atendimento para o professor decidir se avisa agora */
+    const sv=esc_al&&idSalvo?AT.find(b=>b.id===idSalvo):null;if(sv&&!sv.avisado_em&&!sv.cancelado)editar(sv,null,null,null,'Salvo. O aluno ainda não foi avisado: clique em "Avisar aluno" quando quiser.');};
+  if(msg0)msg(msg0);
+  const ax=dl.querySelector('[data-x=avisa]');if(ax)ax.onclick=async()=>{if(avisa()){msg('Salve as mudanças antes de avisar o aluno.');return;}
+    ax.disabled=true;const r=await SB.from('atendimentos').update({avisado_em:new Date().toISOString(),visto_em:null}).eq('id',a.id);ax.disabled=false;
+    if(r.error){msg('Não foi possível avisar: '+r.error.message);return;}
+    fecha();await carregar();desenha();const sv=AT.find(b=>b.id===a.id);if(sv)editar(sv,null,null,null,'Aviso enviado. '+(sv.nome||'O aluno')+' verá o aviso na próxima vez que entrar na plataforma.');};
   const cx=dl.querySelector('[data-x=canc]');if(cx)cx.onclick=async()=>{if(!confirm('Cancelar o atendimento de '+a.nome+'? O aluno recebe um aviso de cancelamento.'))return;
-    const r=await SB.from('atendimentos').update({cancelado:true}).eq('id',a.id);if(r.error){msg(r.error.message);return;}fecha();await carregar();desenha();};
+    const r=await SB.from('atendimentos').update({cancelado:true,avisado_em:new Date().toISOString()}).eq('id',a.id);if(r.error){msg(r.error.message);return;}fecha();await carregar();desenha();};
   const rx=dl.querySelector('[data-x=reat]');if(rx)rx.onclick=async()=>{const r=await SB.from('atendimentos').update({cancelado:false}).eq('id',a.id);if(r.error){msg(r.error.message);return;}fecha();await carregar();desenha();};
   const dx=dl.querySelector('[data-x=del]');if(dx)dx.onclick=async()=>{if(!confirm('Excluir de vez este atendimento? O aluno NÃO recebe aviso. Para avisar, use "Cancelar atendimento".'))return;
     const r=await SB.from('atendimentos').delete().eq('id',a.id);if(r.error){msg(r.error.message);return;}fecha();await carregar();desenha();};}
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796613696" defer></script>
-<script src="../js/menu.js?v=1796613696" defer></script>
+<script src="../js/presenca.js?v=1796666739" defer></script>
+<script src="../js/menu.js?v=1796666739" defer></script>
 </body>
 </html>
