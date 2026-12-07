@@ -18,7 +18,7 @@
   Q.prototype.maybeSingle=function(){this.sg=true;return this;};
   Q.prototype.insert=function(row){this.op='insert';this.payload=row;return this;};
   Q.prototype.delete=function(){this.op='delete';return this;};
-  Q.prototype.upsert=function(row){this.op='insert';this.payload=row;return this;};Q.prototype.update=function(row){this.op='update';this.payload=row;return this;};Q.prototype.limit=function(){return this;};Q.prototype.single=function(){this.sg=true;return this;};
+  Q.prototype.upsert=function(row){this.op='insert';this.payload=row;return this;};Q.prototype.update=function(row){this.op='update';this.payload=row;return this;};Q.prototype.limit=function(){return this;};Q.prototype.range=function(){return this;};Q.prototype.single=function(){this.sg=true;return this;};
   Q.prototype.then=function(res,rej){const T=DB[this.t]=DB[this.t]||[];let out;
     if(this.op==='insert'){const L=Array.isArray(this.payload)?this.payload:[this.payload];const rs=L.map((x,k)=>Object.assign({id:Date.now()+k,criado:new Date().toISOString()},x));rs.forEach(r=>T.push(r));out={data:rs[0],error:null};}
     else if(this.op==='update'){const p=this.payload;T.filter(r=>this.f.every(f=>f(r))).forEach(r=>Object.assign(r,p));out={data:null,error:null};}
