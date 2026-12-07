@@ -434,9 +434,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos mentorados</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796592544"></script>
-<script src="../js/estatisticas.js?v=1796592544"></script>
-<script>(function(){var V='1796592544';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796613053"></script>
+<script src="../js/estatisticas.js?v=1796613053"></script>
+<script>(function(){var V='1796613053';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -462,7 +462,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796592544"></script>
+<script src="../js/visor.js?v=1796613053"></script>
 <script src="../js/miniaturas.js?v=1796506644"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
@@ -1305,7 +1305,7 @@ function reagendar(P){const {ini,L}=atrasados(P);const n=P.sem.length;
   const desenha=()=>{const {res,prob}=calc();plano=prob.length?null:res;
     $('rlist').innerHTML=discs.map(ds=>{const it=L.filter(x=>discDe(x)===ds),r=res[ds];const cor=CORD[(PMAT.find(z=>z[0]===ds)||PMAT.find(z=>z[0]==='Português'))[1]]||'#3A8CCB';
       return `<details class="rdisc${r.ok?'':' ruim'}" open style="--c:${cor}"><summary><b>${esc(ds)}</b><span>${it.filter(x=>sel.has(x.id)).length} de ${it.length} marcado${it.length>1?'s':''}</span>${r.ok?(r.n?`<em class="rok">ok · até ${r.r.max} por semana${r.cortes?' · '+r.cortes.length+(r.cortes.length>1?' saem':' sai')+' do plano':''}</em>`:''):`<em class="rbad">não cabe: desmarque ${r.n-r.cabe}</em>`}</summary>
-        <div class="ritens">${it.map(x=>`<label><input type="checkbox" data-id="${x.id}"${sel.has(x.id)?' checked':''}><span><small>Semana ${P.sem.indexOf(x.semana)+1}${x.frente?' · '+esc(x.frente):''}</small>${esc(x.assunto)}</span></label>`).join('')}</div>${r.cortes?htmlCortes(r.cortes):''}</details>`;}).join('');
+        <div class="ritens">${it.map(x=>`<label><input type="checkbox" data-id="${x.id}"${sel.has(x.id)?' checked':''}><span><small>Semana ${P.sem.indexOf(x.semana)+1}${x.frente?' · '+esc(x.frente):''}</small>${esc(x.assunto)}${incidTag(x)}</span></label>`).join('')}</div>${r.cortes?htmlCortes(r.cortes):''}</details>`;}).join('');
     $('rlist').querySelectorAll('input[data-id]').forEach(c=>c.onchange=()=>{c.checked?sel.add(+c.dataset.id):sel.delete(+c.dataset.id);desenha();});
     const tot=sel.size,nTir=L.length-tot;const nC=prob.length?0:Object.values(res).reduce((t,r)=>t+(r.cortes?r.cortes.length:0),0);const nSai=nC+nTir;
     $('rres').innerHTML=prob.length?`<div class="rerro"><b>Não é possível reagendar com essa quantidade de assuntos atrasados.</b> Em ${prob.map(esc).join(', ')}, a semana ficaria com mais de ${MAXSEM} assuntos da mesma disciplina. Selecione uma quantidade menor de assuntos para reorganizar. É hora de definir as suas prioridades: converse com o Prof. Jazz ou com a sua assessora para decidir o que fica de fora.</div>`
@@ -1338,10 +1338,11 @@ function desenhaPlano0(P){
       return `<button class="pw${i===P.sel?' on':''}${i===P.cur?' cur':''}${p===100?' ok':''}" data-i="${i}"><b>S${i+1}</b><span>${dm(pData(x))}</span><i><em style="width:${p}%"></em></i>${i===P.cur?'<small>agora</small>':''}</button>`;}).join('')}</div><button class="pnav" id="pProx" aria-label="Próxima semana" ${P.sel===P.sem.length-1?'disabled':''}>›</button></div>
    ${P.lingua==='Francês'?'<p class="pend" style="margin:0">Francês: use os assuntos de leitura de Inglês e Espanhol como guia de estratégias; o Prof. Jazz orienta o material no encontro.</p>':''}
    ${grupos.length?'':`<div class="pvazio">${P.sel<P.cur?'Nesta semana não ficou nenhum assunto: o que não foi estudado foi reagendado para as próximas semanas ou retirado do plano.':'Nenhum assunto nesta semana.'}</div>`}
+   ${grupos.length?incidLegenda():''}
    <div class="pgrid">${grupos.map(g=>{const f=g.L.filter(x=>P.feito.has(x.id)).length,cor=CORD[g.k==='LE'?'LE':g.k],nb=nBlocos(g.k);
       return `<section class="pcard${f===g.L.length?' done':''}" style="--c:${cor}"><svg class="pdec" viewBox="0 0 240 240" aria-hidden="true" stroke="currentColor" fill="currentColor">${PDEC[g.k]}</svg>
         <header><span class="pic">${PICO[g.k]}</span><div><h3>${esc(g.n)}</h3><small>${f} de ${g.L.length} estudado${g.L.length>1?'s':''}</small></div><span class="pbar"><em style="width:${Math.round(100*f/g.L.length)}%"></em></span></header>
-        <ul>${g.L.map(x=>`<li><label class="pit${P.feito.has(x.id)?' feito':''}"><input type="checkbox" data-id="${x.id}" ${P.feito.has(x.id)?'checked':''}><span class="pck"></span><span class="ptx">${x.frente?`<em>${esc(x.frente)}</em>`:''}<b>${esc(x.assunto)}</b>${x.semana0&&x.semana!==x.semana0?`<small class="prem">${ICO3('reagendar_plano')} reagendado da semana ${P.sem.indexOf(x.semana0)+1}</small>`:''}</span></label></li>`).join('')}</ul>
+        <ul>${g.L.map(x=>`<li><label class="pit${P.feito.has(x.id)?' feito':''}"><input type="checkbox" data-id="${x.id}" ${P.feito.has(x.id)?'checked':''}><span class="pck"></span><span class="ptx">${x.frente?`<em>${esc(x.frente)}</em>`:''}<b>${esc(x.assunto)}</b>${incidTag(x)}${x.semana0&&x.semana!==x.semana0?`<small class="prem">${ICO3('reagendar_plano')} reagendado da semana ${P.sem.indexOf(x.semana0)+1}</small>`:''}</span></label></li>`).join('')}</ul>
         ${nb?`<footer>${ICO3('esta_semana')} ${nb} bloco${nb>1?'s':''} de ${esc(g.n)} no seu Cronograma Semanal</footer>`:''}</section>`;}).join('')}</div>
    ${(()=>{const R=atrasados(P);return `<div class="preag"><div><b>${R.L.length?`${IS_ADMIN?'O aluno tem':'Você tem'} ${R.L.length} assunto${R.L.length>1?'s':''} atrasado${R.L.length>1?'s':''}.`:'Nenhum assunto atrasado.'}</b><span>${R.L.length?'Ao fim de cada semana, use “Reagendar plano de estudos” para redistribuir o que ficou para trás nas semanas que restam, sem quebrar a ordem dos conteúdos.':'Continue marcando cada assunto quando terminar de estudar.'}</span></div>
      <div class="preb">${P.temHist?'<button class="btn" id="pUndo">'+ICO3('desfazer')+' Desfazer último reagendamento</button>':''}${P.nRem?'<button class="btn" id="pDesf">Voltar ao plano original</button>':''}<button class="btn pri" id="pReag">${ICO3('reagendar_plano')} Reagendar plano de estudos</button></div></div>`;})()}
@@ -2045,8 +2046,8 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1796592544" defer></script>
-<script src="../js/gamificacao.js?v=1796592544" defer></script>
-<script src="../js/menu.js?v=1796592544" defer></script>
+<script src="../js/presenca.js?v=1796613053" defer></script>
+<script src="../js/gamificacao.js?v=1796613053" defer></script>
+<script src="../js/menu.js?v=1796613053" defer></script>
 </body>
 </html>

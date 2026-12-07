@@ -5,9 +5,26 @@
    Assunto cortado = linha em plano_remarcado / m_plano_remarcado com semana NULL ("Fora do plano"). */
 (function(){
   var MAPA=null;
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   window.carregaIncid=async function(SB){if(MAPA)return MAPA;var M={};
     try{var r=await SB.from('incidencia').select('materia,assunto,valor');(r.data||[]).forEach(function(x){M[x.materia+'|'+x.assunto]=x.valor;});if(r.data&&r.data.length)MAPA=M;}catch(e){}
     return M;};
+  /* ---------- Faixas de incidência para o aluno priorizar (Alta / Média), por disciplina ----------
+     Conta das provas oficiais da UFU 2020–2026 no Banco (tabela incidencia). Como cada disciplina tem um volume diferente,
+     a faixa é relativa à própria disciplina: Alta = o maior valor q (≥ 2) em que no máximo ~30% dos assuntos da disciplina
+     têm q ou mais; Média = no máximo ~65% (≥ 2), ou 3+ vezes. Abaixo disso, sem etiqueta. 'n' = novo no edital 2027. */
+  var FX=null;
+  function corte(v,frac,min){var u=[];v.forEach(function(x){if(u.indexOf(x)<0)u.push(x);});u.sort(function(a,b){return a-b;});
+    for(var i=0;i<u.length;i++){if(u[i]<min)continue;var c=v.filter(function(x){return x>=u[i];}).length;if(c<=frac*v.length)return u[i];}return null;}
+  function faixas(){if(FX||!MAPA)return FX;var por={};Object.keys(MAPA).forEach(function(k){var v=MAPA[k];if(!/^\d+$/.test(v))return;var m=k.split('|')[0];(por[m]=por[m]||[]).push(+v);});
+    FX={};Object.keys(por).forEach(function(m){var v=por[m],a=corte(v,0.30,2);if(a==null)a=Math.max.apply(null,v.concat([2]));var b=corte(v,0.65,2);b=Math.min(b==null?3:b,3);if(b>=a)b=Math.max(2,a-1);if(b>=a)b=null;FX[m]={a:a,b:b};});return FX;}
+  window.incidNivel=function(x){if(!MAPA)return null;var v=MAPA[x.materia+'|'+x.assunto];if(v==null)return null;if(v==='n')return 'novo';if(!/^\d+$/.test(v))return null;
+    var f=(faixas()||{})[x.materia];if(!f)return null;v=+v;return v>=f.a?'alta':(f.b!=null&&v>=f.b?'media':null);};
+  window.incidTag=function(x){var n=incidNivel(x);if(!n)return '';var t=incidTxt(x);
+    var R={alta:['Alta incidência','#E5484D'],media:['Média incidência','#E8A317'],novo:['Novo no edital','#3A8CCB']}[n];
+    return '<span class="pinc pinc-'+n+'" style="--ic:'+R[1]+'" title="'+esc(t?t.charAt(0).toUpperCase()+t.slice(1):R[0])+'">'+R[0]+'</span>';};
+  window.incidLegenda=function(){return '<div class="pleg" aria-label="Legenda de incidência"><span class="pinc pinc-alta" style="--ic:#E5484D">Alta incidência</span><span class="pinc pinc-media" style="--ic:#E8A317">Média incidência</span><span class="pinc pinc-novo" style="--ic:#3A8CCB">Novo no edital</span><small>nas provas da UFU de 2020 a 2026: priorize esses assuntos ao estudar e ao reagendar</small></div>';};
+  (function(){var st=document.createElement('style');st.textContent='.pinc{display:inline-flex;align-items:center;gap:5px;margin-top:4px;width:max-content;padding:2px 8px 2px 7px;border-radius:999px;font:700 11.5px/1.35 var(--body,system-ui);color:var(--ic);background:color-mix(in srgb,var(--ic) 13%,transparent);border:1px solid color-mix(in srgb,var(--ic) 38%,transparent);letter-spacing:.01em;white-space:nowrap}.pinc::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ic)}.pit.feito .pinc{opacity:.55}.pleg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}.pleg .pinc{margin:0}.pleg small{color:var(--muted);font-size:12.5px}.ritens .pinc{margin:3px 0 0}';document.head.appendChild(st);})();
   window.incidVal=function(x){var v=MAPA&&MAPA[x.materia+'|'+x.assunto];return (v!=null&&/^\d+$/.test(v))?+v:(v||'p');};
   window.incidTxt=function(x){var v=incidVal(x);if(typeof v!=='number')return v==='n'?'novo no edital 2027':'';
     return v===0?'não caiu na UFU desde 2020':'caiu '+v+' vez'+(v>1?'es':'')+' na UFU desde 2020';};
@@ -17,7 +34,7 @@
         .sort(function(a,b){return incidVal(a)-incidVal(b)||String(b.semana0).localeCompare(String(a.semana0))||b.id-a.id;});
       if(!C.length)return null;var x=C[0];cortes.push(x);L=L.filter(function(y){return y!==x;});F=F.filter(function(y){return y!==x;});
       var r=planeja(P,ini,L,F);if(r)return {r:r,cortes:cortes};}};
-  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+
   window.htmlCortes=function(C){return '<div class="rcorte"><b>Para caber, '+(C.length>1?'estes '+C.length+' assuntos saem':'este assunto sai')+' do plano (os de menor incidência na UFU desde 2020):</b><ul>'+
     C.map(function(x){return '<li>'+esc(x.assunto)+' <small>'+esc(incidTxt(x))+'</small></li>';}).join('')+'</ul></div>';};
   window.htmlFora=function(P,podeDevolver,quem){if(!P.fora||!P.fora.length)return '';
