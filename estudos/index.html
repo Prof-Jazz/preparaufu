@@ -382,8 +382,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1796671643"></script>
-<script>(function(){var V='1796671643';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1796686780"></script>
+<script>(function(){var V='1796686780';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -869,7 +869,7 @@ async function telaCaderno(email,cab){if(!cab)abas('tabCad');const meu=!cab&&!VE
       :`<div class="card"><p class="pend" style="margin:0">Nenhuma questão de ${esc(CADV.m)} neste filtro.</p></div>`;}
   else{const Q=F.filter(x=>x.materia===CADV.m&&(x.assunto||'')===CADV.a);
     corpo=Q.length?`<div class="cdq">${Q.map(x=>{const mv=MOTV[x.motivo];return `<div class="cdi${x.revisada?' ok':''}" data-id="${x.id}">${x.img?`<img class="im" data-img="${esc(x.img)}" alt="Questão errada" loading="lazy">`:`<div class="sem">Sem foto${x.fonte?'<br>'+esc(x.fonte):''}</div>`}
-      <div class="tx">${mv?`<span class="cmt" style="--c:${mv.c}">${mv.n}</span>`:'<span class="cmt" style="--c:var(--line)">Sem motivo</span>'}${x.obs?`<p style="color:var(--ink);font-weight:700">${esc(x.obs)}</p>`:''}<p>${x.questao?'<b style="color:#3A8CCB">Banco de Questões</b> · ':''}${x.fonte?esc(x.fonte)+' · ':''}errou em ${dm(new Date(x.criado))}${x.revisada&&x.revisada_em?' · revisada em '+dm(new Date(x.revisada_em)):''}</p>${x.questao&&NOTAS[x.questao]?`<div class="cnota"><b>Seu post-it</b>${esc(NOTAS[x.questao])}</div>`:''}</div>
+      <div class="tx">${mv?`<span class="cmt" style="--c:${mv.c}">${mv.n}</span>`:'<span class="cmt" style="--c:var(--line)">Sem motivo</span>'}${obsCad(x.obs)?`<p style="color:var(--ink);font-weight:700">${esc(obsCad(x.obs))}</p>`:''}<p>${x.questao?'<b style="color:#3A8CCB">Banco de Questões</b> · ':''}${x.fonte?esc(x.fonte)+' · ':''}errou em ${dm(new Date(x.criado))}${x.revisada&&x.revisada_em?' · revisada em '+dm(new Date(x.revisada_em)):''}</p>${x.questao&&NOTAS[x.questao]?`<div class="cnota"><b>Seu post-it</b>${esc(NOTAS[x.questao])}</div>`:''}</div>
       ${(x.tentativas||[]).length?`<p class="tent">Refeita ${x.tentativas.length}× · última: ${x.tentativas[x.tentativas.length-1].ok?'<b style="color:#1BAF7A">acertou</b>':'<b style="color:#E5484D">errou</b>'}</p>`:''}
       ${meu?`<div class="cres"><div class="ralt"><span>Resolver de novo:</span>${(x.questao&&!/^F\d/.test(x.questao)?['A','B','C','D']:['A','B','C','D','E']).map(l=>`<button data-l="${l}">${l}</button>`).join('')}</div><div class="rres"></div></div><div class="ac"><button class="rv">${x.revisada?'✓ Revisada':'Marcar como revisada'}</button><button class="ed" title="Editar">${ICO3('editar')}</button><button class="dl" title="Apagar">${ICO3('apagar')}</button></div>`:''}</div>`;}).join('')}</div>`
       :`<div class="card"><p class="pend" style="margin:0">Nenhuma questão neste filtro.</p></div>`;}
@@ -914,7 +914,7 @@ function ligaResolver(box,x,cb){const res=box.querySelector('.rres');
       const up={tentativas:t};if(ok&&!x.revisada){up.revisada=true;up.revisada_em=new Date().toISOString();x.revisada=true;}
       await SB.from('caderno_erros').update(up).eq('id',x.id);
       if(x.questao&&l)SB.from('banco_resp').insert({questao:x.questao,materia:x.materia,topico:x.assunto,escolha:l,correta:ok}).then(()=>{});
-      res.innerHTML=ok?`<b style="color:#1BAF7A">Você acertou!</b> A questão foi marcada como revisada.${up.revisada?' <button class="lnk" data-x="desf">Manter a revisar</button>':''}`:`<b style="color:#E5484D">Ainda não foi desta vez.</b>${x.gabarito?' Gabarito: <b>'+x.gabarito+'</b>.':''} Ela continua no caderno para revisar.`;
+      res.innerHTML=ok?`<b style="color:#1BAF7A">Você acertou!</b> A questão foi marcada como revisada.${up.revisada?' <button class="lnk" data-x="desf">Manter a revisar</button>':''}`:`<b style="color:#E5484D">Ainda não foi desta vez.</b> Ela continua no caderno para você tentar de novo.`;
       const df=res.querySelector('[data-x=desf]');if(df)df.onclick=async()=>{await SB.from('caderno_erros').update({revisada:false,revisada_em:null}).eq('id',x.id);x.revisada=false;df.replaceWith('Ela continua a revisar.');};
       const rv=box.querySelector&&box.closest&&box.closest('.cdi');if(rv){const b=rv.querySelector('.rv');if(b&&x.revisada){b.textContent='✓ Revisada';rv.classList.add('ok');}}};
     box.querySelectorAll('.ralt button').forEach(b=>b.onclick=()=>{if(box.querySelector('.ralt').dataset.ok)return;box.querySelector('.ralt').dataset.ok=1;const l=b.dataset.l;
@@ -922,7 +922,7 @@ function ligaResolver(box,x,cb){const res=box.querySelector('.rres');
       /* questão do Banco: o gabarito é sempre o oficial (gravado na criação e no texto "Gabarito X"), nunca o que o aluno digitar */
       if(x.questao){const go=(String(x.obs||'').match(/Gabarito ([A-D])/)||[])[1];if(go)x.gabarito=go;
         if(!x.gabarito){b.classList.add('sel');res.innerHTML='Não encontrei o gabarito oficial desta questão aqui. Responda-a no Banco de Questões para corrigir.';return;}}
-      if(x.gabarito){const ok=l===x.gabarito;b.classList.add(ok?'ok':'err');if(!ok){const c=box.querySelector(`.ralt button[data-l="${x.gabarito}"]`);if(c)c.classList.add('cor');}registra(l,ok);}
+      if(x.gabarito){const ok=l===x.gabarito;b.classList.add(ok?'ok':'err');registra(l,ok);}
       else{b.classList.add('sel');const lt=[...box.querySelectorAll('.ralt button')].map(z=>z.dataset.l);
         res.innerHTML='Você marcou <b>'+l+'</b>. Qual é o gabarito correto desta questão? <span class="gpede">'+lt.map(g=>`<button class="btn" data-g="${g}">${g}</button>`).join(' ')+'</span><br><small style="color:var(--muted)">Ele fica guardado: da próxima vez o site corrige sozinho.</small>';
         res.querySelectorAll('[data-g]').forEach(gb=>gb.onclick=async()=>{const g=gb.dataset.g;x.gabarito=g;await SB.from('caderno_erros').update({gabarito:g}).eq('id',x.id);
@@ -935,6 +935,9 @@ async function limpaFotos(email){const k='bqufu-limpa-'+(email||'todos');try{if(
   for(let i=0;i<data.length;i+=50){const L=data.slice(i,i+50);const r=await SB.storage.from('caderno').remove(L.map(x=>x.img));if(r.error)return;
     for(const x of L)await SB.from('caderno_erros').update({img:null,obs:((x.obs?x.obs+' · ':'')+'foto apagada após 2 meses').slice(0,300)}).eq('id',x.id);}
   try{localStorage.setItem(k,new Date().toDateString());}catch(e){}}
+/* O Caderno de Erros não mostra o gabarito nem a letra que o aluno marcou (pedido dos alunos, 07/12/2026): o gabarito fica só na
+   coluna gabarito e aparece depois que ele responde na revisão. Registros antigos tinham "Gabarito X · você marcou Y" em obs: some na tela. */
+function obsCad(o){return String(o||'').replace(/Gabarito [A-E](\s*·\s*você marcou [A-E])?\s*(·\s*)?/i,'').trim();}
 async function cardCaderno(email,cab){const {data}=await SB.from('caderno_erros').select('materia,assunto,revisada').eq('email',email);const T=data||[];
   const G={};T.forEach(x=>{const k=x.materia+'|'+(x.assunto||'');const g=G[k]=G[k]||{m:x.materia,a:x.assunto,n:0,r:0};g.n++;if(!x.revisada)g.r++;});
   const L=Object.values(G).sort((a,b)=>b.r-a.r||b.n-a.n).slice(0,7);const mx=Math.max(1,...L.map(x=>x.n));
@@ -1244,8 +1247,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796671643" defer></script>
-<script src="../js/gamificacao.js?v=1796671643" defer></script>
-<script src="../js/menu.js?v=1796671643" defer></script>
+<script src="../js/presenca.js?v=1796686780" defer></script>
+<script src="../js/gamificacao.js?v=1796686780" defer></script>
+<script src="../js/menu.js?v=1796686780" defer></script>
 </body>
 </html>

@@ -379,7 +379,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796671643';var K='bqufu-recarga-';
+<script>(function(){var V='1796686780';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -405,7 +405,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796671643"></script>
+<script src="../js/qtexto.js?v=1796686780"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -548,7 +548,7 @@ async function responde(c,o,l){const box=c.querySelector('.resp');if(box.dataset
   if(error){const t=document.createElement('div');t.innerHTML=linhaResp(o);box.replaceWith(t.firstElementChild);const m2=c.querySelector('.resp .rmsg');m2.className='rmsg err';m2.innerHTML='Não foi possível salvar a resposta<small>'+esc(error.message)+'</small>';return;}
   RESP[o.i]={...row,criado:new Date().toISOString()};atualizaStat();if(sim)simbAtualiza();
   if(!ok){let cid=null;try{const {data:ja}=await SB.from('caderno_erros').select('id').eq('email',EMAIL_B).eq('questao',o.i).eq('revisada',false).limit(1);
-      if(ja&&ja.length)cid=ja[0].id;else{const r2=await SB.from('caderno_erros').insert({materia:MATB(o.d),assunto:o.t,item:null,motivo:null,fonte:label(o)+' · '+o.s,obs:'Gabarito '+o.g+' · você marcou '+l,gabarito:o.g,img:'banco:q/'+o.i+'.jpg',questao:o.i}).select('id').single();cid=r2.data&&r2.data.id;}}catch(e){}
+      if(ja&&ja.length)cid=ja[0].id;else{const r2=await SB.from('caderno_erros').insert({materia:MATB(o.d),assunto:o.t,item:null,motivo:null,fonte:label(o)+' · '+o.s,obs:null,gabarito:o.g,img:'banco:q/'+o.i+'.jpg',questao:o.i}).select('id').single();cid=r2.data&&r2.data.id;}}catch(e){}
     if(sim)return;
     const mt=document.createElement('div');mt.className='mot';mt.innerHTML='<b>Por que você errou?</b>'+MOTB.map(([k,n,cc])=>`<button type="button" data-k="${k}" style="--m:${cc}">${n}</button>`).join('');box.appendChild(mt);
     mt.querySelectorAll('button').forEach(b=>b.onclick=async()=>{mt.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(cid)await SB.from('caderno_erros').update({motivo:b.dataset.k}).eq('id',cid);});}}
@@ -1126,7 +1126,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796671643" defer></script>
-<script src="../js/menu.js?v=1796671643" defer></script>
+<script src="../js/presenca.js?v=1796686780" defer></script>
+<script src="../js/menu.js?v=1796686780" defer></script>
 </body>
 </html>
