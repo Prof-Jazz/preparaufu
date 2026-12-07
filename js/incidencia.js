@@ -4,10 +4,11 @@
    'p' = nunca corta (revisão, Redação, obras, língua estrangeira). Assunto sem linha na tabela = nunca corta.
    Assunto cortado = linha em plano_remarcado / m_plano_remarcado com semana NULL ("Fora do plano"). */
 (function(){
-  var MAPA=null;
+  var MAPA=null,NIV={},GTX={};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   window.carregaIncid=async function(SB){if(MAPA)return MAPA;var M={};
-    try{var r=await SB.from('incidencia').select('materia,assunto,valor');(r.data||[]).forEach(function(x){M[x.materia+'|'+x.assunto]=x.valor;});if(r.data&&r.data.length)MAPA=M;}catch(e){}
+    try{var r=await SB.from('incidencia').select('materia,assunto,valor,grupo,nivel,gtxt');if(r.error)r=await SB.from('incidencia').select('materia,assunto,valor');
+      (r.data||[]).forEach(function(x){var k=x.materia+'|'+x.assunto;M[k]=x.valor;if('nivel' in x){NIV[k]=x.nivel||'';if(x.gtxt)GTX[k]=x.gtxt;}});if(r.data&&r.data.length)MAPA=M;}catch(e){}
     return M;};
   /* ---------- Faixas de incidência para o aluno priorizar (Alta / Média), por disciplina ----------
      Conta das provas oficiais da UFU 2020–2026 no Banco (tabela incidencia). Como cada disciplina tem um volume diferente,
@@ -18,9 +19,15 @@
     for(var i=0;i<u.length;i++){if(u[i]<min)continue;var c=v.filter(function(x){return x>=u[i];}).length;if(c<=frac*v.length)return u[i];}return null;}
   function faixas(){if(FX||!MAPA)return FX;var por={};Object.keys(MAPA).forEach(function(k){var v=MAPA[k];if(!/^\d+$/.test(v))return;var m=k.split('|')[0];(por[m]=por[m]||[]).push(+v);});
     FX={};Object.keys(por).forEach(function(m){var v=por[m],a=corte(v,0.30,2);if(a==null)a=Math.max.apply(null,v.concat([2]));var b=corte(v,0.65,2);b=Math.min(b==null?3:b,3);if(b>=a)b=Math.max(2,a-1);if(b>=a)b=null;FX[m]={a:a,b:b};});return FX;}
-  window.incidNivel=function(x){if(!MAPA)return null;var v=MAPA[x.materia+'|'+x.assunto];if(v==null)return null;if(v==='n')return 'novo';if(!/^\d+$/.test(v))return null;
+  /* Nível gravado na tabela (coluna nivel) = maior entre o do próprio assunto e o da UNIDADE DE ESTUDO (coluna grupo):
+     o aluno estuda Análise combinatória inteira, então se a unidade cai muito, todos os subtópicos dela sobem de faixa.
+     Áreas muito amplas (Química orgânica, Mecânica, Geometria plana, Fisiologia, Ecologia) ficam fragmentadas de propósito.
+     Recalcular: _dev/sql/incidencia_grupos.sql. Sem a coluna, volta ao cálculo por assunto abaixo. */
+  window.incidNivel=function(x){if(!MAPA)return null;var k=x.materia+'|'+x.assunto,v=MAPA[k];if(v==null)return null;
+    if(k in NIV){if(NIV[k])return NIV[k];return v==='n'?'novo':null;}
+    if(v==='n')return 'novo';if(!/^\d+$/.test(v))return null;
     var f=(faixas()||{})[x.materia];if(!f)return null;v=+v;return v>=f.a?'alta':(f.b!=null&&v>=f.b?'media':null);};
-  window.incidTag=function(x){var n=incidNivel(x);if(!n)return '';var t=incidTxt(x);
+  window.incidTag=function(x){var n=incidNivel(x);if(!n)return '';var t=incidTxt(x),g=GTX[x.materia+'|'+x.assunto];if(g)t=g+(t?'. Este assunto: '+t:'');
     var R={alta:['Alta incidência','#E5484D'],media:['Média incidência','#E8A317'],novo:['Novo no edital','#3A8CCB']}[n];
     return '<span class="pinc pinc-'+n+'" style="--ic:'+R[1]+'" title="'+esc(t?t.charAt(0).toUpperCase()+t.slice(1):R[0])+'">'+R[0]+'</span>';};
   window.incidLegenda=function(){return '<div class="pleg" aria-label="Legenda de incidência"><span class="pinc pinc-alta" style="--ic:#E5484D">Alta incidência</span><span class="pinc pinc-media" style="--ic:#E8A317">Média incidência</span><span class="pinc pinc-novo" style="--ic:#3A8CCB">Novo no edital</span><small>nas provas da UFU de 2020 a 2026: priorize esses assuntos ao estudar e ao reagendar</small></div>';};
