@@ -35,10 +35,10 @@
   window.incidVal=function(x){var v=MAPA&&MAPA[x.materia+'|'+x.assunto];return (v!=null&&/^\d+$/.test(v))?+v:(v||'p');};
   window.incidTxt=function(x){var v=incidVal(x);if(typeof v!=='number')return v==='n'?'novo no edital 2027':'';
     return v===0?'não caiu na UFU desde 2020':'caiu '+v+' vez'+(v>1?'es':'')+' na UFU desde 2020';};
-  /* tira, um por vez, o assunto de menor incidência (empate: o que vem mais tarde no plano) até a disciplina caber */
+  /* tira, um por vez, o assunto de menor incidência (primeiro os sem etiqueta, depois Média, por último Alta da unidade) (empate: o que vem mais tarde no plano) até a disciplina caber */
   window.cortaDisc=function(P,ini,late,fut,planeja){var L=late.slice(),F=fut.slice(),cortes=[];
     for(;;){var C=L.concat(F).filter(function(x){return typeof incidVal(x)==='number'&&!P.feito.has(x.id);})
-        .sort(function(a,b){return incidVal(a)-incidVal(b)||String(b.semana0).localeCompare(String(a.semana0))||b.id-a.id;});
+        .sort(function(a,b){var rk=function(x){return {alta:2,media:1}[incidNivel(x)]||0;};return rk(a)-rk(b)||incidVal(a)-incidVal(b)||String(b.semana0).localeCompare(String(a.semana0))||b.id-a.id;});
       if(!C.length)return null;var x=C[0];cortes.push(x);L=L.filter(function(y){return y!==x;});F=F.filter(function(y){return y!==x;});
       var r=planeja(P,ini,L,F);if(r)return {r:r,cortes:cortes};}};
 
