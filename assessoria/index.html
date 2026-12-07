@@ -39,8 +39,6 @@
 .avnovo{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(242,200,17,.15);border:1px solid #F2C811;font-weight:600}
 .toastfalta{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;max-width:min(620px,92vw);background:#E5484D;color:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);font-size:15px;line-height:1.4}.toastfalta[hidden]{display:none}
 .ico3d{width:1.35em;height:1.35em;vertical-align:-.32em;object-fit:contain;display:inline-block;flex:none;-webkit-user-drag:none;user-select:none}.ico .ico3d{width:42px;height:42px}.pic:has(.ico3d){background:none!important}.pic .ico3d{width:40px;height:40px}
-.pver{display:grid;grid-template-columns:auto minmax(240px,420px) 1fr;align-items:center;gap:6px 12px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.pver label{font-weight:700}.pver small{color:var(--muted);font-size:13px}@media(max-width:760px){.pver{grid-template-columns:1fr}}
-.pit.ptur{cursor:default}.pnum{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1;background:conic-gradient(var(--c) calc(var(--p)*1%),color-mix(in srgb,var(--c) 14%,transparent) 0);position:relative}.pnum::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card)}.pnum b,.pnum small{position:relative}.pnum b{font-size:15px}.pnum small{font-size:10px;color:var(--muted)}.pquem{display:block;color:var(--muted);font-size:12px;margin-top:3px}
 .pvazio{padding:22px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center;font-size:15px}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -466,9 +464,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796670805"></script>
-<script src="../js/estatisticas.js?v=1796670805"></script>
-<script>(function(){var V='1796670805';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796671643"></script>
+<script src="../js/estatisticas.js?v=1796671643"></script>
+<script>(function(){var V='1796671643';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -1449,54 +1447,38 @@ async function carregaPlano(email){
   await carregaIncid(SB);const fora=itens.filter(x=>x.id in OV&&OV[x.id]===null);for(let i=itens.length-1;i>=0;i--)if(itens[i].id in OV&&OV[itens[i].id]===null)itens.splice(i,1);const sem=[...new Set(itens.concat(fora).flatMap(x=>[x.semana,x.semana0]))].sort();
   const hoje=isoD(new Date());let cur=sem.findIndex((s,i)=>hoje>=s&&(i===sem.length-1||hoje<sem[i+1]));if(cur<0)cur=hoje<sem[0]?0:sem.length-1;
   return {itens,fora,sem,cur,nRem:Object.keys(OV).length,temHist:!!(hs.data&&hs.data.length),OV,feito:new Set((f.data||[]).map(x=>x.item)),blocos:(c.data&&c.data.blocos)||[],lingua};}
-/* Equipe (fora do Ver como aluno): escolhe de quem ver o plano. PVER '' = resumo da turma (quantos alunos marcaram cada assunto
-   e quem); e-mail = plano daquele aluno como ele marcou (só leitura; para marcar/reagendar por ele, Ver como aluno). Usa o aluno em foco. */
-let PVER=null,PALUNOS=null;
 async function telaPlano(){abas('tabPlano');$('app').innerHTML='<p class="pend">Carregando o plano de estudos…</p>';
-  const staffV=IS_STAFF&&!EXMODO;
-  let P;try{
-    if(staffV&&!PALUNOS){const {data}=await SB.rpc('admin_lista');PALUNOS=(data||[]).filter(a=>a.email!==ADMIN&&a.email!==EXEMPLO&&a.assessoria).sort((a,b)=>(a.nome||a.email).localeCompare(b.nome||b.email,'pt-BR',{sensitivity:'base'}));}
-    if(staffV&&PVER===null){const fo=focoGet();PVER=fo&&PALUNOS.some(a=>a.email===fo.email)?fo.email:'';}
-    P=await carregaPlano(staffV?(PVER||ALVO):ALVO);
-    if(staffV){P.staffV=true;P.alunos=PALUNOS;
-      if(PVER){P.leitura=true;P.dono=(PALUNOS.find(a=>a.email===PVER)||{}).nome||PVER;}
-      else{const ok=new Set(PALUNOS.map(a=>a.email)),R=await todasLinhas(()=>SB.from('plano_feito').select('email,item'));P.turma={};
-        R.forEach(r=>{if(ok.has(r.email))(P.turma[r.item]=P.turma[r.item]||[]).push(r.email);});P.nAl=PALUNOS.length;P.feito=new Set();}}
-  }catch(e){$('app').innerHTML=`<div class="aviso"><h2>Não foi possível carregar o plano</h2><p>${esc(e.message)}</p></div>`;return;}
+  let P;try{P=await carregaPlano(ALVO);}catch(e){$('app').innerHTML=`<div class="aviso"><h2>Não foi possível carregar o plano</h2><p>${esc(e.message)}</p></div>`;return;}
   P.sel=P.cur;desenhaPlano(P);}
 function desenhaPlano(P){
   const s=P.sem[P.sel],ini=pData(s),fim=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+6);
-  const TU=P.turma,NT=P.nAl||0,quem=id=>TU?(TU[id]||[]):[],fr=id=>TU?(NT?quem(id).length/NT:0):(P.feito.has(id)?1:0),
-    soma=L=>L.reduce((a,x)=>a+fr(x.id),0),nomeA=e=>((P.alunos||[]).find(a=>a.email===e)||{}).nome||e;
-  const W=P.itens.filter(x=>x.semana===s),feitosW=TU?Math.round(soma(W)):W.filter(x=>P.feito.has(x.id)).length;
-  const tot=P.itens.length,feitosT=TU?Math.round(soma(P.itens)):P.itens.filter(x=>P.feito.has(x.id)).length;
+  const W=P.itens.filter(x=>x.semana===s),feitosW=W.filter(x=>P.feito.has(x.id)).length;
+  const tot=P.itens.length,feitosT=P.itens.filter(x=>P.feito.has(x.id)).length;
   const prova=new Date(2027,3,4),hojeD=new Date();hojeD.setHours(0,0,0,0);const dias=Math.max(0,Math.round((prova-hojeD)/864e5));
   const obs=[...new Set(W.map(x=>x.obs).filter(Boolean))];
-  const pct=W.length?Math.round(100*soma(W)/W.length):0,R=34,C=2*Math.PI*R;
+  const pct=W.length?Math.round(100*feitosW/W.length):0,R=34,C=2*Math.PI*R;
   const grupos=PMAT.map(([n,k])=>({n,k,L:W.filter(x=>x.materia===n)})).filter(g=>g.L.length);
   const nBlocos=k=>P.blocos.filter(b=>PKEYS[k].includes(b.k)).length;
   const fmtIni=`${String(ini.getDate()).padStart(2,'0')} de ${MESL[ini.getMonth()]}`,fmtFim=`${String(fim.getDate()).padStart(2,'0')} de ${MESL[fim.getMonth()]}`;
-  $('app').innerHTML=`${P.staffV?`<div class="pver"><label for="pVer">Ver o plano de</label><select id="pVer"><option value="">Turma toda (resumo do que os alunos marcaram)</option>${(P.alunos||[]).map(a=>`<option value="${esc(a.email)}"${a.email===PVER?' selected':''}>${esc(a.nome||a.email)}</option>`).join('')}</select>
-     <small>${TU?`Cada assunto mostra quantos dos ${NT} alunos da Assessoria já marcaram como estudado, e quem.`:P.leitura?`Marcações feitas por ${esc(P.dono)}. Para marcar ou reagendar por ele, use Ver como aluno.`:''}</small></div>`:''}<div class="phero"><div class="phx"><div class="pk">${P.sel===P.cur?'Esta semana':P.sel<P.cur?'Semana anterior':'Próxima semana'}</div><h2>Semana ${P.sel+1} <small>de ${P.sem.length}</small></h2><p>${fmtIni} a ${fmtFim}</p>${obs.map(o=>`<span class="pobs">${esc(o)}</span>`).join('')}</div>
-     <div class="pring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9"/><circle cx="42" cy="42" r="${R}" fill="none" stroke="var(--amarelo)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/></svg><div><b>${pct}%</b><span>${TU?'média da turma':feitosW+' de '+W.length}</span></div></div>
-     <div class="pstat"><div><b>${dias}</b><span>dias para a 1ª fase da UFU</span></div><div><b>${feitosT}<small>/${tot}</small></b><span>${TU?'assuntos estudados no total (média por aluno)':P.leitura?'assuntos estudados por '+esc(P.dono)+' no total':'assuntos estudados no total'}</span></div></div></div>
-   <div class="pweeks"><button class="pnav" id="pAnt" aria-label="Semana anterior" ${P.sel===0?'disabled':''}>‹</button><div class="pstrip" id="pStrip">${P.sem.map((x,i)=>{const L=P.itens.filter(y=>y.semana===x),p=L.length?Math.round(100*soma(L)/L.length):0;
+  $('app').innerHTML=`<div class="phero"><div class="phx"><div class="pk">${P.sel===P.cur?'Esta semana':P.sel<P.cur?'Semana anterior':'Próxima semana'}</div><h2>Semana ${P.sel+1} <small>de ${P.sem.length}</small></h2><p>${fmtIni} a ${fmtFim}</p>${obs.map(o=>`<span class="pobs">${esc(o)}</span>`).join('')}</div>
+     <div class="pring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9"/><circle cx="42" cy="42" r="${R}" fill="none" stroke="var(--amarelo)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/></svg><div><b>${pct}%</b><span>${feitosW} de ${W.length}</span></div></div>
+     <div class="pstat"><div><b>${dias}</b><span>dias para a 1ª fase da UFU</span></div><div><b>${feitosT}<small>/${tot}</small></b><span>assuntos estudados no total</span></div></div></div>
+   <div class="pweeks"><button class="pnav" id="pAnt" aria-label="Semana anterior" ${P.sel===0?'disabled':''}>‹</button><div class="pstrip" id="pStrip">${P.sem.map((x,i)=>{const L=P.itens.filter(y=>y.semana===x),f=L.filter(y=>P.feito.has(y.id)).length,p=L.length?Math.round(100*f/L.length):0;
       return `<button class="pw${i===P.sel?' on':''}${i===P.cur?' cur':''}${p===100?' ok':''}" data-i="${i}"><b>S${i+1}</b><span>${dm(pData(x))}</span><i><em style="width:${p}%"></em></i>${i===P.cur?'<small>agora</small>':''}</button>`;}).join('')}</div><button class="pnav" id="pProx" aria-label="Próxima semana" ${P.sel===P.sem.length-1?'disabled':''}>›</button></div>
    ${P.lingua==='Francês'?'<p class="pend" style="margin:0">Francês: use os assuntos de leitura de Inglês e Espanhol como guia de estratégias; o Prof. Jazz orienta o material no encontro.</p>':''}
    ${grupos.length?'':`<div class="pvazio">${P.sel<P.cur?'Nesta semana não ficou nenhum assunto: o que não foi estudado foi reagendado para as próximas semanas ou retirado do plano.':'Nenhum assunto nesta semana.'}</div>`}
    ${grupos.length?incidLegenda():''}
-   <div class="pgrid">${grupos.map(g=>{const f=TU?soma(g.L):g.L.filter(x=>P.feito.has(x.id)).length,cor=CORD[g.k==='LE'?'LE':g.k],nb=nBlocos(g.k);
-      return `<section class="pcard${!TU&&f===g.L.length?' done':''}" style="--c:${cor}"><svg class="pdec" viewBox="0 0 240 240" aria-hidden="true" stroke="currentColor" fill="currentColor">${PDEC[g.k]}</svg>
-        <header><span class="pic">${PICO[g.k]}</span><div><h3>${esc(g.n)}</h3><small>${TU?Math.round(100*f/g.L.length)+'% da turma':f+' de '+g.L.length+' estudado'+(g.L.length>1?'s':'')}</small></div><span class="pbar"><em style="width:${Math.round(100*f/g.L.length)}%"></em></span></header>
-        <ul>${g.L.map(x=>TU?`<li><div class="pit ptur"><span class="pnum" style="--p:${Math.round(100*fr(x.id))}"><b>${quem(x.id).length}</b><small>/${NT}</small></span><span class="ptx">${x.frente?`<em>${esc(x.frente)}</em>`:''}<b>${esc(x.assunto)}</b>${incidTag(x)}<small class="pquem"${quem(x.id).length?` title="${esc(quem(x.id).map(nomeA).join(', '))}"`:''}>${quem(x.id).length?(quem(x.id).length===NT?'Todos marcaram':'Marcaram: '+esc(quem(x.id).map(e=>String(nomeA(e)).split(' ')[0]).slice(0,6).join(', '))+(quem(x.id).length>6?' e mais '+(quem(x.id).length-6):'')):'Ninguém marcou ainda'}</small></span></div></li>`:`<li><label class="pit${P.feito.has(x.id)?' feito':''}"><input type="checkbox" data-id="${x.id}" ${P.feito.has(x.id)?'checked':''}${P.leitura?' disabled':''}><span class="pck"></span><span class="ptx">${x.frente?`<em>${esc(x.frente)}</em>`:''}<b>${esc(x.assunto)}</b>${incidTag(x)}${x.semana!==x.semana0?`<small class="prem">${ICO3('reagendar_plano')} reagendado da semana ${P.sem.indexOf(x.semana0)+1}</small>`:''}</span></label></li>`).join('')}</ul>
-        ${nb&&!P.staffV?`<footer>${ICO3('esta_semana')} ${nb} bloco${nb>1?'s':''} de ${esc(g.n)} no seu Cronograma Semanal</footer>`:''}</section>`;}).join('')}</div>
-   ${TU?'':(()=>{const R=atrasados(P);if(P.leitura)return `<div class="preag"><div><b>${R.L.length?`${esc(P.dono)} tem ${R.L.length} assunto${R.L.length>1?'s':''} atrasado${R.L.length>1?'s':''}.`:'Nenhum assunto atrasado.'}</b><span>${P.nRem?'Este aluno já reagendou o plano.':'Este aluno ainda não reagendou o plano.'}</span></div></div>`;return `<div class="preag"><div><b>${R.L.length?`Você tem ${R.L.length} assunto${R.L.length>1?'s':''} atrasado${R.L.length>1?'s':''}.`:'Nenhum assunto atrasado.'}</b><span>${R.L.length?'Ao fim de cada semana, use “Reagendar plano de estudos” para redistribuir o que ficou para trás nas semanas que restam, sem quebrar a ordem dos conteúdos.':'Continue marcando cada assunto quando terminar de estudar.'}</span></div>
+   <div class="pgrid">${grupos.map(g=>{const f=g.L.filter(x=>P.feito.has(x.id)).length,cor=CORD[g.k==='LE'?'LE':g.k],nb=nBlocos(g.k);
+      return `<section class="pcard${f===g.L.length?' done':''}" style="--c:${cor}"><svg class="pdec" viewBox="0 0 240 240" aria-hidden="true" stroke="currentColor" fill="currentColor">${PDEC[g.k]}</svg>
+        <header><span class="pic">${PICO[g.k]}</span><div><h3>${esc(g.n)}</h3><small>${f} de ${g.L.length} estudado${g.L.length>1?'s':''}</small></div><span class="pbar"><em style="width:${Math.round(100*f/g.L.length)}%"></em></span></header>
+        <ul>${g.L.map(x=>`<li><label class="pit${P.feito.has(x.id)?' feito':''}"><input type="checkbox" data-id="${x.id}" ${P.feito.has(x.id)?'checked':''}><span class="pck"></span><span class="ptx">${x.frente?`<em>${esc(x.frente)}</em>`:''}<b>${esc(x.assunto)}</b>${incidTag(x)}${x.semana!==x.semana0?`<small class="prem">${ICO3('reagendar_plano')} reagendado da semana ${P.sem.indexOf(x.semana0)+1}</small>`:''}</span></label></li>`).join('')}</ul>
+        ${nb?`<footer>${ICO3('esta_semana')} ${nb} bloco${nb>1?'s':''} de ${esc(g.n)} no seu Cronograma Semanal</footer>`:''}</section>`;}).join('')}</div>
+   ${(()=>{const R=atrasados(P);return `<div class="preag"><div><b>${R.L.length?`Você tem ${R.L.length} assunto${R.L.length>1?'s':''} atrasado${R.L.length>1?'s':''}.`:'Nenhum assunto atrasado.'}</b><span>${R.L.length?'Ao fim de cada semana, use “Reagendar plano de estudos” para redistribuir o que ficou para trás nas semanas que restam, sem quebrar a ordem dos conteúdos.':'Continue marcando cada assunto quando terminar de estudar.'}</span></div>
      <div class="preb">${P.temHist?'<button class="btn" id="pUndo">'+ICO3('desfazer')+' Desfazer último reagendamento</button>':''}${P.nRem?'<button class="btn" id="pDesf">Voltar ao plano original</button>':''}<button class="btn pri" id="pReag">${ICO3('reagendar_plano')} Reagendar plano de estudos</button></div></div>`;})()}
-   ${TU?'':htmlFora(P,IS_STAFF&&!P.leitura,IS_STAFF&&!EXMODO?(P.leitura?esc(P.dono):'O aluno'):'Você')}
-   ${P.staffV?'':'<p class="pend" style="text-align:center;margin:4px 0 0">Marque cada assunto quando terminar de estudar. O Prof. Jazz acompanha o seu progresso.</p>'}`;
-  if($('pVer'))$('pVer').onchange=e=>{PVER=e.target.value;if(PVER){const a=(P.alunos||[]).find(x=>x.email===PVER);focoSet(PVER,a&&a.nome);}telaPlano();};
+   ${htmlFora(P,IS_STAFF,IS_STAFF&&!EXMODO?'O aluno':'Você')}
+   <p class="pend" style="text-align:center;margin:4px 0 0">Marque cada assunto quando terminar de estudar. O Prof. Jazz acompanha o seu progresso.</p>`;
   $('app').querySelectorAll('[data-devolve]').forEach(b=>b.onclick=async()=>{if(!confirm('Devolver este assunto ao plano? Ele volta para a semana original.'))return;b.disabled=true;try{await guardaCenario(P);const {error}=await SB.from('plano_remarcado').delete().eq('email',ALVO).eq('item',+b.dataset.devolve);if(error)throw error;telaPlano();}catch(e){alert(e.message||e);b.disabled=false;}});
-  if($('pReag'))$('pReag').onclick=()=>reagendar(P);
+  $('pReag').onclick=()=>reagendar(P);
   if($('pDesf'))$('pDesf').onclick=async ev=>{const b=ev.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar: voltar ao plano original';return;}
     b.disabled=true;try{await guardaCenario(P);const {error}=await SB.from('plano_remarcado').delete().eq('email',ALVO);if(error)throw error;telaPlano();}catch(e){alert(e.message||e);b.disabled=false;}};
   if($('pUndo'))$('pUndo').onclick=async ev=>{const b=ev.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar: voltar ao cenário anterior';return;}
@@ -1610,8 +1592,8 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796670805" defer></script>
-<script src="../js/gamificacao.js?v=1796670805" defer></script>
-<script src="../js/menu.js?v=1796670805" defer></script>
+<script src="../js/presenca.js?v=1796671643" defer></script>
+<script src="../js/gamificacao.js?v=1796671643" defer></script>
+<script src="../js/menu.js?v=1796671643" defer></script>
 </body>
 </html>

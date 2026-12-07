@@ -285,7 +285,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 /* dashboard (mesma linguagem da Análise de Incidência) */
 .dtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .dtop h2{margin:0;font:800 24px var(--display)}.dtop select{width:auto;min-width:260px;font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.kpis.k6{grid-template-columns:repeat(3,1fr)}@media(max-width:900px){.kpis.k6{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.kpis.k6{grid-template-columns:1fr}}
 .kpi{border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
 .kpi>div{min-width:0;display:flex;flex-direction:column}
 .kpi span{font:600 12px var(--body);text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
@@ -382,8 +382,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1796670805"></script>
-<script>(function(){var V='1796670805';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1796671643"></script>
+<script>(function(){var V='1796671643';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -1079,9 +1079,19 @@ function simForm(st){const box=$('simAcao');const man=st.origem==='manual';clear
     simGuarda(null);telaSim();};
   tot();}
 
+/* Dashboard do aluno (visão da equipe): % do Plano de Estudos concluído. Mentorado com plano próprio usa m_plano/m_plano_feito;
+   os demais, o plano da turma (sem a língua estrangeira que ele não escolheu). "Esperado" = assuntos das semanas já começadas. */
+async function planoPct(email){try{
+  const m=await SB.from('m_plano').select('id,semana').eq('email',email);let itens,feito;
+  if(m.data&&m.data.length){itens=m.data;const f=await SB.from('m_plano_feito').select('item').eq('email',email);feito=f.data||[];}
+  else{const [p,f,k]=await Promise.all([SB.from('plano_itens').select('id,semana,materia').range(0,4999),SB.from('plano_feito').select('item').eq('email',email),SB.from('checkup').select('respostas').eq('email',email).maybeSingle()]);
+    const lg=(k.data&&k.data.respostas&&k.data.respostas.lingua)||'';itens=(p.data||[]).filter(x=>!(x.materia==='Inglês'&&lg==='Espanhol')&&!(x.materia==='Espanhol'&&lg==='Inglês'));feito=f.data||[];}
+  if(!itens.length)return null;const ids=new Set(itens.map(x=>x.id)),F=new Set(feito.map(x=>x.item).filter(i=>ids.has(i))),hj=iso(new Date());
+  return {tot:itens.length,feitos:F.size,ate:itens.filter(x=>String(x.semana)<=hj).length};}catch(e){return null;}}
 async function telaPainel(email,cab){if(!cab)abas('tabPainel');$('app').innerHTML=(cab||'')+'<p class="pend">Carregando o dashboard…</p>';
   const {data,error}=await SB.from('sessoes').select('*').eq('email',email).order('inicio');
   if(error){$('app').innerHTML=(cab||'')+`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;ligaCab();return;}
+  const PL=cab?await planoPct(email):null;
   let BR=[];try{const rb=await SB.from('banco_resp').select('materia,topico,correta,criado').eq('email',email);BR=(rb.data||[]).map(x=>({...x,email}));}catch(e){}
   const S=(data||[]).concat(bancoSessoes(BR,data||[])).sort((a,b)=>a.inicio<b.inicio?-1:a.inicio>b.inicio?1:0);
   const vazio=!S.length?`<div class="card vazio" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>${cab?'Este aluno ainda não registrou sessões de estudo.':'Seu dashboard ainda está zerado.'}</b><p class="pend" style="margin-top:4px">${cab?'Os números aparecem aqui assim que ele usar a Sala de Estudos.':'Cada sessão que você registrar na Sala de Estudos preenche os números e os gráficos abaixo.'}</p></div>${cab?'':'<button class="btn pri" id="irSala">'+ICO3('tempo_total_estudado')+' Ir para a Sala de Estudos</button>'}</div>`:'';
@@ -1118,12 +1128,13 @@ async function telaPainel(email,cab){if(!cab)abas('tabPainel');$('app').innerHTM
   // tipos
   const T={};S.forEach(x=>{const L=tlist(x.tipo);L.forEach(k=>{T[k]=(T[k]||0)+x.segundos/L.length;});});
   let ang=0;const R=70,C=2*Math.PI*R;const segs=Object.entries(TIPOS).filter(([k])=>T[k]).map(([k,v])=>{const f=T[k]/tot,len=C*f;const el=`<circle cx="95" cy="95" r="${R}" fill="none" stroke="${v[3]}" stroke-width="26" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-ang).toFixed(1)}" transform="rotate(-90 95 95)"/>`;ang+=len;return el;}).join('');
-  $('app').innerHTML=(cab||'')+vazio+`<div class="kpis">
+  $('app').innerHTML=(cab||'')+vazio+`<div class="kpis${PL?' k6':''}">
      <div class="kpi k-a"><div class="ico">${ICO3('tempo_total_estudado')}</div><div><span>Tempo total estudado</span><b>${hfmt(tot)}</b><small>${S.length} sessões · faltam ${faltam} dias para a UFU</small></div></div>
      <div class="kpi"><div class="ico">${ICO3('esta_semana')}</div><div><span>Esta semana</span><b>${hdec(semana)} <small>h</small></b><small>desde segunda-feira</small></div></div>
      <div class="kpi"><div class="ico">${ICO3('dias_estudados_sequencia')}</div><div><span>Dias estudados</span><b>${dias}</b><small>${seq?`sequência atual: ${seq} dia${seq>1?'s':''} seguido${seq>1?'s':''}`:'comece uma sequência hoje'}</small></div></div>
      <div class="kpi"><div class="ico">${ICO3('questoes_feitas')}</div><div><span>Questões feitas</span><b>${Q}</b><small><span style="color:#1BAF7A;font:inherit;text-transform:none;letter-spacing:0">${A} acertos</span> · <span style="color:#E5484D;font:inherit;text-transform:none;letter-spacing:0">${E} erros</span>${BR.length?' · '+BR.length+' no Banco':''}</small></div></div>
-     <div class="kpi">${anel(pct||0,pct==null?'var(--soft)':pct>=70?'#1BAF7A':pct>=50?'#C9C91A':'#E5484D')}<div><span>Aproveitamento</span><b>${pct==null?'—':pct+'%'}</b><small>${melhor?`melhor: ${esc(melhor[0])}`:'registre questões para ver'}${pior?` · atenção: ${esc(pior[0])}`:''}</small></div></div></div>
+     <div class="kpi">${anel(pct||0,pct==null?'var(--soft)':pct>=70?'#1BAF7A':pct>=50?'#C9C91A':'#E5484D')}<div><span>Aproveitamento</span><b>${pct==null?'—':pct+'%'}</b><small>${melhor?`melhor: ${esc(melhor[0])}`:'registre questões para ver'}${pior?` · atenção: ${esc(pior[0])}`:''}</small></div></div>${PL?(()=>{const pp=Math.round(100*PL.feitos/PL.tot),pe=Math.round(100*PL.ate/PL.tot);return `
+     <div class="kpi">${anel(pp,pp>=pe?'#1BAF7A':pp>=pe*0.7?'#E8A317':'#E5484D')}<div><span>Plano de estudos</span><b>${pp}%</b><small>${PL.feitos} de ${PL.tot} assuntos · esperado até esta semana: ${pe}%</small></div></div>`;})():''}</div>
    <div class="chart"><h3><i class="hi c"></i>Dias de estudo</h3><p class="sub">Cada quadradinho é um dia, de segunda a domingo. Quanto mais verde, mais tempo de estudo. O amarelo é o dia da prova.</p>
      <div class="heat"><div class="grid">${heat}</div></div><div class="hleg">Menos <span class="c" style="background:var(--soft)"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4" style="background:var(--verde)"></span> Mais</div></div>
    <div class="duo"><div class="chart"><h3><i class="hi a"></i>Horas por semana</h3><p class="sub">As últimas 8 semanas (a amarela é a atual).</p>
@@ -1233,8 +1244,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796670805" defer></script>
-<script src="../js/gamificacao.js?v=1796670805" defer></script>
-<script src="../js/menu.js?v=1796670805" defer></script>
+<script src="../js/presenca.js?v=1796671643" defer></script>
+<script src="../js/gamificacao.js?v=1796671643" defer></script>
+<script src="../js/menu.js?v=1796671643" defer></script>
 </body>
 </html>
