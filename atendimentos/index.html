@@ -178,7 +178,7 @@ textarea{min-height:70px;resize:vertical}
 .dlg .chk{display:flex;gap:14px;flex-wrap:wrap}.dlg .chk label{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;font-weight:500;font-size:14px;background:var(--bg)}
 .dlg .chk label:has(input:checked){border-color:var(--azul);background:rgba(58,140,203,.14)}
 .dlg .btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.dlg .msg{font-size:14px;color:var(--bad);min-height:18px;margin:0}
+.dlg .msg{font-size:14px;color:var(--bad);min-height:18px;margin:0}.dlg .msg.ok{color:#1BAF7A;font-weight:700}
 @media (max-width:560px){.dlg .row{grid-template-columns:1fr}}
 /* login */
 #gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -287,7 +287,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796772871';var K='bqufu-recarga-';
+<script>(function(){var V='1796773230';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -499,7 +499,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
     ${novo||livre(a)||a.cancelado?'':`<p class="pend avst${a.avisado_em?'':' nao'}" style="margin:0">${!a.avisado_em?'O aluno ainda não foi avisado deste atendimento.':a.visto_em?'O aluno viu o aviso em '+new Date(a.visto_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'.':'Aviso enviado em '+new Date(a.avisado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'; o aluno ainda não viu.'}</p>`}
    </form>`);
   dl.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=fecha);
-  const f=dl.querySelector('form'),inp=dl.querySelector('#bAl'),lst=dl.querySelector('#lAl'),msg=t=>dl.querySelector('.msg').textContent=t;
+  const f=dl.querySelector('form'),inp=dl.querySelector('#bAl'),lst=dl.querySelector('#lAl'),msg=(t,ok)=>{const m=dl.querySelector('.msg');m.textContent=t;m.classList.toggle('ok',!!ok);};
   /* Salvar NÃO avisa o aluno: o aviso sai só pelo botão "Avisar aluno" (grava avisado_em; ver _dev/sql/atendimentos_avisar.sql).
      avisa() = mudou algo que o aluno vê (aluno, dia/horário, link, quem atende) e ainda não foi salvo: aí pede para salvar antes de avisar */
   const avisa=()=>{if(novo||livre(a)||!esc_al)return true;if(esc_al.email!==a.email)return true;let v;try{v=valores();}catch(e){return true;}
@@ -540,11 +540,16 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
     const sobre=novo&&esc_al?AT.filter(b=>b.id&&livre(b)&&!b.cancelado&&b.responsavel===v.resp&&ini(b)<v.e&&fim(b)>v.s):[];
     const alvoId=sobre.length?sobre[0].id:null;
     const r=alvoId?await SB.from('atendimentos').update(row).eq('id',alvoId):novo?await SB.from('atendimentos').insert(row).select('id'):await SB.from('atendimentos').update(row).eq('id',a.id);
+    const idSalvo=alvoId||(novo?((Array.isArray(r.data)?r.data[0]:r.data)||{}).id:a.id);
     if(!r.error&&sobre.length>1){const dentro=sobre.slice(1).filter(b=>ini(b)>=v.s&&fim(b)<=v.e).map(b=>b.id);if(dentro.length)await SB.from('atendimentos').delete().in('id',dentro);}
     bt.disabled=false;if(r.error){msg('Não foi possível salvar: '+r.error.message);return;}
-    fecha();if(MODO==='agenda'){SEL=v.di;const d=parse(v.di);MES=new Date(d.getFullYear(),d.getMonth(),1);}await carregar();desenha();};
+    /* A janela NÃO fecha (pedido do Prof. Jazz): reabre já no atendimento salvo (um novo vira edição, sem duplicar),
+       com a confirmação; assim tanto faz salvar antes ou avisar antes. Ele fecha quando quiser. */
+    if(MODO==='agenda'){SEL=v.di;const d=parse(v.di);MES=new Date(d.getFullYear(),d.getMonth(),1);}await carregar();desenha();
+    const sv=idSalvo?AT.find(b=>b.id===idSalvo):null;fecha();
+    if(sv)editar(sv,null,null,null,aviso?'Salvo e aviso enviado'+(sv.nome?' para '+sv.nome:'')+'.':'Salvo.'+(sv.email&&!sv.avisado_em?' O aluno ainda não foi avisado.':''));};
   f.onsubmit=ev=>{ev.preventDefault();salva(false);};
-  if(msg0)msg(msg0);
+  if(msg0)msg(msg0,true);
   const ax=dl.querySelector('[data-x=avisa]');if(ax)ax.onclick=()=>salva(true);
   const cx=dl.querySelector('[data-x=canc]');if(cx)cx.onclick=async()=>{if(!confirm('Cancelar o atendimento de '+a.nome+'? O aluno recebe um aviso de cancelamento.'))return;
     const r=await SB.from('atendimentos').update({cancelado:true,avisado_em:new Date().toISOString()}).eq('id',a.id);if(r.error){msg(r.error.message);return;}fecha();await carregar();desenha();};
@@ -554,7 +559,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796772871" defer></script>
-<script src="../js/menu.js?v=1796772871" defer></script>
+<script src="../js/presenca.js?v=1796773230" defer></script>
+<script src="../js/menu.js?v=1796773230" defer></script>
 </body>
 </html>
