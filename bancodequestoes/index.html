@@ -379,7 +379,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796690760';var K='bqufu-recarga-';
+<script>(function(){var V='1796691004';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -405,7 +405,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796690760"></script>
+<script src="../js/qtexto.js?v=1796691004"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -435,7 +435,7 @@ function msCria(id,muda){const el=$(id);el.innerHTML=`<button type="button" clas
   el.querySelector('.msl').addEventListener('change',ev=>{const i=ev.target;if(!i.matches('input[type=checkbox]'))return;i.checked?m.sel.add(i.value):m.sel.delete(i.value);msTopo(m);m.muda();});
   el.querySelector('.msc').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;m.sel.delete(b.dataset.v);msTopo(m);msLista(m);m.muda();};}
 function msFecha(m){if(m.cheio&&!m.sel.size){m.itens.forEach(([v])=>m.sel.add(v));msLista(m);m.muda();}m.el.classList.remove('on');m.el.querySelector('.msp').hidden=true;m.el.querySelector('.msb').setAttribute('aria-expanded','false');}
-const msNome=v=>v.includes(SEP)?v.split(SEP)[1]:v,BANCAS={U:'UFU (provas oficiais)',F:'FUVEST (provas oficiais)',P:'UNESP (provas oficiais)',I:'Inéditas'}; /* nova banca no futuro: acrescente aqui (valor de o.bc) */
+const msNome=v=>v.includes(SEP)?v.split(SEP)[1]:v,BANCAS={U:'UFU',F:'FUVEST',P:'UNESP',I:'Inéditas modelo UFU'}; /* nova banca no futuro: acrescente aqui (valor de o.bc) */
 const msRot=(m,v)=>m.rot?m.rot[v]||v:msNome(v);
 const msTodos=m=>m.cheio&&(!m.sel.size||m.sel.size>=m.itens.length);
 function msTopo(m){const n=m.sel.size,el=m.el,v=m.itens.map(([x])=>x).filter(x=>m.sel.has(x));if(m.cheio)el.querySelector('.mslim').textContent=n<m.itens.length?'Marcar todos':'Desmarcar todos';el.querySelector('.msb span').textContent=!n||msTodos(m)?el.dataset.tudo:n===1?msRot(m,v[0]):`${n} ${el.dataset.uns}`;
@@ -1126,7 +1126,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796690760" defer></script>
-<script src="../js/menu.js?v=1796690760" defer></script>
+<script src="../js/presenca.js?v=1796691004" defer></script>
+<script src="../js/menu.js?v=1796691004" defer></script>
 </body>
 </html>
