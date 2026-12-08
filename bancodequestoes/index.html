@@ -379,7 +379,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796701931';var K='bqufu-recarga-';
+<script>(function(){var V='1796702138';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -405,7 +405,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796701931"></script>
+<script src="../js/qtexto.js?v=1796702138"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -1075,7 +1075,7 @@ function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.jso
   if(!voltaBanco())render();renderCart();
 }).catch(()=>{$('viewQ').innerHTML='<div class="empty">Não foi possível carregar o banco. Recarregue a página.</div>';});}
 /* ===== Acesso restrito (Supabase) ===== */
-const SB=supabase.createClient('https://ygdlbhoqyqjsqoyyfizk.supabase.co','sb_publishable_jB2I59Ruw4MaMT63KLWtSA_O-DMf63b');
+const SB=supabase.createClient('https://ygdlbhoqyqjsqoyyfizk.supabase.co','sb_publishable_jB2I59Ruw4MaMT63KLWtSA_O-DMf63b',{global:{fetch:(u,o)=>fetch(u,String(u).includes('/storage/v1/object/')&&(!o||!o.method||o.method==='GET')?{...(o||{}),cache:'no-cache'}:o)}}); /* arquivos do bucket sempre revalidados (no-cache): banco atualizado aparece na hora, sem esperar o cache de 1 h do navegador */
 const ADMIN='jesrrael.santos@gmail.com';
 async function sbJSON(p){const {data,error}=await SB.storage.from('banco').download(p);if(error)throw error;return JSON.parse(await data.text());}
 let novo=false,iniciado=false;
@@ -1124,7 +1124,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796701931" defer></script>
-<script src="../js/menu.js?v=1796701931" defer></script>
+<script src="../js/presenca.js?v=1796702138" defer></script>
+<script src="../js/menu.js?v=1796702138" defer></script>
 </body>
 </html>
