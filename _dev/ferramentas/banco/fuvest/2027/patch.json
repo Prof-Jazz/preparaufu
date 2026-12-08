@@ -1,0 +1,29 @@
+{
+ "F2027_57": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    "auto",
+    [
+     2,
+     7,
+     "pl"
+    ]
+   ],
+   [
+    "auto",
+    [
+     8,
+     17
+    ]
+   ]
+  ],
+  "obs": "coordenador: versos sem espaço entre eles"
+ }
+}

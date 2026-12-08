@@ -1,0 +1,482 @@
+{
+"F2027_41": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Combustão",
+"n": "M"
+},
+"F2027_42": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Relatividade",
+"n": "M"
+},
+"F2027_43": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Totalitarismos e Holocausto",
+"n": "M"
+},
+"F2027_44": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Geopolítica dos países",
+"n": "D"
+},
+"F2027_45": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Degradação ambiental",
+"n": "F"
+},
+"F2027_46": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "M"
+},
+"F2027_47": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Fisiologia vegetal",
+"n": "F"
+},
+"F2027_48": {
+"d": "Biologia",
+"t": "Microbiologia e saúde",
+"s": "Parasitoses e doenças tropicais",
+"n": "M"
+},
+"F2027_49": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Urbanização e problemas urbanos",
+"n": "F"
+},
+"F2027_50": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Solos",
+"n": "F"
+},
+"F2027_51": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"F2027_52": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Recursos expressivos",
+"n": "M"
+},
+"F2027_53": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"F2027_54": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Astronomia e cosmologia",
+"n": "F"
+},
+"F2027_55": {
+"d": "Química",
+"t": "Química geral",
+"s": "Tabela periódica",
+"n": "M"
+},
+"F2027_56": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Astronomia e cosmologia",
+"n": "M"
+},
+"F2027_57": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Nebulosas (FUVEST)",
+"n": "M"
+},
+"F2027_58": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Citologia: organelas",
+"n": "D"
+},
+"F2027_59": {
+"d": "Matemática",
+"t": "Análise combinatória",
+"s": "Combinações",
+"n": "D"
+},
+"F2027_60": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Biotecnologia e engenharia genética",
+"n": "F"
+},
+"F2027_21": {
+"d": "História",
+"t": "América",
+"s": "Colonização da América",
+"n": "M"
+},
+"F2027_22": {
+"d": "Química",
+"t": "Química geral",
+"s": "Mudanças de estado",
+"n": "F"
+},
+"F2027_23": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Esfera",
+"n": "D"
+},
+"F2027_24": {
+"d": "História",
+"t": "História da África",
+"s": "Organização política africana antes da expansão europeia",
+"n": "M"
+},
+"F2027_25": {
+"d": "História",
+"t": "História antiga",
+"s": "Egito Antigo",
+"n": "M"
+},
+"F2027_26": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Cartografia social",
+"n": "F"
+},
+"F2027_27": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Geografia (FUVEST)",
+"n": "M"
+},
+"F2027_28": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Mudanças climáticas e conferências ambientais",
+"n": "F"
+},
+"F2027_29": {
+"d": "Biologia",
+"t": "Ecologia",
+"s": "Impactos ambientais",
+"n": "F"
+},
+"F2027_30": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Clima",
+"n": "M"
+},
+"F2027_31": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Trigonometria no triângulo",
+"n": "M"
+},
+"F2027_32": {
+"d": "Matemática",
+"t": "Sequências",
+"s": "Progressão geométrica",
+"n": "M"
+},
+"F2027_33": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Propriedades físicas dos compostos orgânicos",
+"n": "M"
+},
+"F2027_34": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Função exponencial",
+"n": "M"
+},
+"F2027_35": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Circuitos elétricos",
+"n": "D"
+},
+"F2027_36": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Energia e potência elétrica",
+"n": "F"
+},
+"F2027_37": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Energia e potência elétrica",
+"n": "D"
+},
+"F2027_38": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Propriedades físicas dos compostos orgânicos",
+"n": "F"
+},
+"F2027_39": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "M"
+},
+"F2027_40": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Combustão",
+"n": "F"
+},
+"F2027_61": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Leis de Mendel e heredogramas",
+"n": "F"
+},
+"F2027_62": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Mecanismos fisiológicos diversos",
+"n": "M"
+},
+"F2027_63": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Evolução",
+"n": "F"
+},
+"F2027_64": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Divisão celular",
+"n": "M"
+},
+"F2027_65": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "F"
+},
+"F2027_66": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"F2027_67": {
+"d": "Matemática",
+"t": "Análise combinatória",
+"s": "Combinações",
+"n": "D"
+},
+"F2027_68": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"F2027_69": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"F2027_70": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"F2027_71": {
+"d": "Artes",
+"t": "História da Arte Geral",
+"s": "Renascimento",
+"n": "M"
+},
+"F2027_72": {
+"d": "Sociologia",
+"t": "Antropologia e cultura",
+"s": "Esporte e sociedade",
+"n": "F"
+},
+"F2027_73": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Trabalho, energia e potência",
+"n": "M"
+},
+"F2027_74": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Movimento circular",
+"n": "M"
+},
+"F2027_75": {
+"d": "Física",
+"t": "Termologia",
+"s": "Calorimetria",
+"n": "D"
+},
+"F2027_76": {
+"d": "Sociologia",
+"t": "Antropologia e cultura",
+"s": "Esporte e sociedade",
+"n": "M"
+},
+"F2027_77": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Sistema nervoso",
+"n": "M"
+},
+"F2027_78": {
+"d": "Sociologia",
+"t": "Gênero e sexualidade",
+"s": "Gênero e sexualidade",
+"n": "F"
+},
+"F2027_79": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Canção para ninar menino grande (FUVEST)",
+"n": "M"
+},
+"F2027_80": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "A visão das plantas (FUVEST)",
+"n": "M"
+},
+"F2027_01": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Classes de palavras",
+"n": "M"
+},
+"F2027_02": {
+"d": "Língua Portuguesa",
+"t": "Variação linguística e norma",
+"s": "Variação linguística e norma-padrão",
+"n": "F"
+},
+"F2027_03": {
+"d": "Filosofia",
+"t": "Filosofia medieval",
+"s": "Agostinho",
+"n": "D"
+},
+"F2027_04": {
+"d": "Artes",
+"t": "Arte Moderna e Contemporânea",
+"s": "Fotografia e imagem digital",
+"n": "M"
+},
+"F2027_05": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Poema",
+"n": "F"
+},
+"F2027_06": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Figuras de linguagem em poema",
+"n": "D"
+},
+"F2027_07": {
+"d": "História",
+"t": "Brasil República",
+"s": "Primeira República",
+"n": "F"
+},
+"F2027_08": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Opúsculo Humanitário (FUVEST)",
+"n": "D"
+},
+"F2027_09": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Segundo Reinado",
+"n": "F"
+},
+"F2027_10": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Opúsculo Humanitário (FUVEST)",
+"n": "F"
+},
+"F2027_11": {
+"d": "Sociologia",
+"t": "Trabalho e economia",
+"s": "Marx",
+"n": "M"
+},
+"F2027_12": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Urbanização e problemas urbanos",
+"n": "F"
+},
+"F2027_13": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Razão, proporção e regra de três",
+"n": "M"
+},
+"F2027_14": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Memórias de Martha (FUVEST)",
+"n": "M"
+},
+"F2027_15": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Período joanino",
+"n": "F"
+},
+"F2027_16": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "A paixão segundo G.H. (FUVEST)",
+"n": "D"
+},
+"F2027_17": {
+"d": "História",
+"t": "História moderna",
+"s": "Absolutismo e Revoluções Inglesas",
+"n": "F"
+},
+"F2027_18": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "M"
+},
+"F2027_19": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "M"
+},
+"F2027_20": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Geopolítica dos países",
+"n": "M"
+}
+}
