@@ -244,6 +244,7 @@ main.va{max-width:1440px}
 .ply .menu .it.op::before{content:'';width:14px}
 .ply .menu .hd{display:flex;align-items:center;gap:8px;padding:8px 12px 10px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:4px;font-weight:700}
 .ply .menu .hd button{background:none;border:0;color:#fff;cursor:pointer;font-size:18px;padding:0 4px}
+.ply .somoff{position:absolute;left:14px;top:14px;z-index:6;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:9px 16px 9px 12px;background:rgba(5,8,18,.85);color:#fff;font:700 14px var(--body);cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4);animation:somPulsa 1.6s ease-in-out infinite}.ply .somoff[hidden]{display:none}.ply .somoff svg{width:20px;height:20px}@keyframes somPulsa{50%{transform:scale(1.05)}}
 .ply .erro{position:absolute;inset:0;z-index:7;background:#0B1020;color:#D6E0EE;display:grid;place-items:center;text-align:center;padding:20px;font-size:15px}
 @media (max-width:560px){.ply .ctl input[type=range]{display:none}.ply .ctl button{width:32px}.ply .ctl .tm{font-size:12px}.anav{grid-template-columns:1fr 1fr}.anav .feito{grid-column:1/-1;order:-1}}
 /* formulários */
@@ -282,7 +283,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app" class="va"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796704722';var K='bqufu-recarga-';
+<script>(function(){var V='1796746951';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -308,7 +309,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796704722"></script>
+<script src="../js/visor.js?v=1796746951"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -536,7 +537,7 @@ function montaPlayer(el,vid,op){paraPlayer();
       <div class="ctl"><button data-a="pp" title="Reproduzir / pausar (espaço)">${IC.play}</button><button data-a="b10" title="Voltar 10 segundos">${IC.back}</button><button data-a="f10" title="Avançar 10 segundos">${IC.fwd}</button>
       <button data-a="mu" title="Som">${IC.vol}</button><input type="range" min="0" max="100" value="100" aria-label="Volume"><span class="tm">00:00 / 00:00</span><span class="sp"></span>
       <span class="vel" hidden></span><button data-a="cfg" title="Configurações">${IC.gear}</button><button data-a="fs" title="Tela cheia">${IC.full}</button></div></div>
-    <div class="menu" hidden></div></div>`;
+    <div class="menu" hidden></div><button class="somoff" type="button" hidden>${IC.mudo}<span>Toque para ativar o som</span></button></div>`;
   const R=el.querySelector('.ply'),q=s=>R.querySelector(s),cov=q('.cov'),menu=q('.menu'),pp=q('[data-a=pp]'),vol=q('input[type=range]');
   const st={p:null,t:null,k:null,pronto:false,dur:0,arr:false,tOc:null,qual:'auto'};PLY=st;
   let pedido=false;
@@ -547,7 +548,7 @@ function montaPlayer(el,vid,op){paraPlayer();
       playerVars:{controls:0,disablekb:1,fs:0,modestbranding:1,rel:0,iv_load_policy:3,playsinline:1,cc_load_policy:0,showinfo:0,origin:location.origin},
       events:{onReady:()=>{st.pronto=true;st.dur=st.p.getDuration()||0;atualiza();if(pedido)st.p.playVideo();},
         onStateChange:e=>{const s=e.data;
-          if(s===1){R.classList.remove('ini');cov.hidden=true;cov.classList.remove('end');q('.load').hidden=true;pp.innerHTML=IC.pause;agendaOculta();}
+          if(s===1){R.classList.remove('ini');cov.hidden=true;cov.classList.remove('end');q('.load').hidden=true;pp.innerHTML=IC.pause;agendaOculta();if(st.sinc)st.sinc();}
           else if(s===3){q('.load').hidden=false;}
           else{q('.load').hidden=true;pp.innerHTML=IC.play;R.classList.remove('oculto');}
           if(s===0){cov.hidden=false;cov.classList.add('end');cov.innerHTML=`<div class="fim"><button class="big" aria-label="Assistir de novo">${IC.play}</button><span>Assistir de novo</span>${op.prox?'<button class="btn pri" id="fimProx">Próxima aula ›</button>':''}</div>`;
@@ -573,8 +574,15 @@ function montaPlayer(el,vid,op){paraPlayer();
   let toque=0;q('.hit').onclick=()=>{const agora=Date.now();if(agora-toque<300){tela();toque=0;return;}toque=agora;setTimeout(()=>{if(toque===agora){if(!menu.hidden){menu.hidden=true;return;}alterna();}},300);};
   pp.onclick=alterna;q('[data-a=b10]').onclick=()=>pula(-10);q('[data-a=f10]').onclick=()=>pula(10);
   const setVol=v=>{if(!st.pronto)return;st.p.setVolume(v);if(v>0)st.p.unMute();else st.p.mute();q('[data-a=mu]').innerHTML=v>0?IC.vol:IC.mudo;};
-  vol.oninput=()=>setVol(+vol.value);
-  q('[data-a=mu]').onclick=()=>{if(!st.pronto)return;if(st.p.isMuted()||+vol.value===0){vol.value=st.ult||100;setVol(+vol.value);}else{st.ult=+vol.value;vol.value=0;setVol(0);}};
+  /* O navegador (sobretudo Safari do iPhone/iPad e Chrome no celular) pode fazer o YouTube começar MUDO quando o play não sai
+     direto do toque do aluno (ex.: clicou antes do player carregar). Ao começar a tocar: se está mudo e o aluno não pediu mudo,
+     tenta ligar o som; se o navegador não deixar, mostra "Toque para ativar o som" e o ícone de mudo (antes mostrava som ligado). */
+  const somoff=q('.somoff');
+  st.sinc=()=>{if(!st.pronto||st.mutoUser)return;if(st.p.isMuted()){try{st.p.unMute();st.p.setVolume(+vol.value||100);}catch(e){}}
+    setTimeout(()=>{if(PLY!==st||!st.pronto)return;const m=st.p.isMuted();somoff.hidden=!m||!!st.mutoUser;q('[data-a=mu]').innerHTML=m?IC.mudo:IC.vol;if(m&&+vol.value===0)vol.value=100;},600);};
+  somoff.onclick=ev=>{ev.stopPropagation();st.mutoUser=false;if(+vol.value===0)vol.value=100;setVol(+vol.value);somoff.hidden=true;setTimeout(()=>st.sinc&&st.sinc(),300);};
+  vol.oninput=()=>{st.mutoUser=+vol.value===0;setVol(+vol.value);if(+vol.value>0)somoff.hidden=true;};
+  q('[data-a=mu]').onclick=()=>{if(!st.pronto)return;if(st.p.isMuted()||+vol.value===0){st.mutoUser=false;vol.value=st.ult||100;setVol(+vol.value);somoff.hidden=true;setTimeout(()=>st.sinc&&st.sinc(),300);}else{st.mutoUser=true;st.ult=+vol.value;vol.value=0;setVol(0);}};
   const tela=()=>{const fe=document.fullscreenElement||document.webkitFullscreenElement;
     if(fe)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(R.requestFullscreen||R.webkitRequestFullscreen||function(){}).call(R);};
   q('[data-a=fs]').onclick=tela;
@@ -702,8 +710,8 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
 }
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796704722" defer></script>
-<script src="../js/gamificacao.js?v=1796704722" defer></script>
-<script src="../js/menu.js?v=1796704722" defer></script>
+<script src="../js/presenca.js?v=1796746951" defer></script>
+<script src="../js/gamificacao.js?v=1796746951" defer></script>
+<script src="../js/menu.js?v=1796746951" defer></script>
 </body>
 </html>
