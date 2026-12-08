@@ -193,7 +193,7 @@ main{min-width:0;display:flex;flex-direction:column;gap:14px}
 .path{padding:8px 14px 0;font-weight:600}.path span{color:var(--muted);font-weight:400}
 .img{padding:12px 14px;background:#fff;border-radius:0}
 .img img{display:block;width:100%;min-height:60px;max-width:1040px;height:auto;margin:0 auto;cursor:zoom-in}
-.incb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.incb>span{font:700 13px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.incg{display:grid;grid-template-columns:repeat(2,minmax(110px,1fr));gap:8px}.incg button{padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 14px var(--display);cursor:pointer}.incg button.on{background:var(--azul,#3A8CCB);border-color:var(--azul,#3A8CCB);color:#fff}
+.incb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.incb>label{font:700 13px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}#incbSel{width:auto;min-width:200px;font:800 15px var(--display);padding:9px 12px;border:1.5px solid var(--azul,#3A8CCB);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
 .resp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid var(--line);background:var(--soft)}
 .resp .rl{font:700 14px var(--display);margin-right:2px}
 .resp .alt{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 18px var(--display);cursor:pointer;transition:transform .1s}
@@ -379,7 +379,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796700152';var K='bqufu-recarga-';
+<script>(function(){var V='1796700402';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -405,7 +405,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796700152"></script>
+<script src="../js/qtexto.js?v=1796700402"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -643,8 +643,8 @@ function kpiData(L,ctx){
   const t=ctx.t?[ctx.t,L.length]:top('t'),s=top('s');
   return {t:{l:ctx.t?'Tópico escolhido':'Tópico mais cobrado',v:t[0],n:t[1],f:t[1]/L.length},s:{l:'Subtópico mais cobrado',v:s[0],n:s[1],f:s[1]/L.length}};
 }
-function incSel(){return `<div class="incb" role="group" aria-label="Banca analisada"><span>Banca analisada</span><div class="incg">${Object.entries(INCB_NOME).map(([k,v])=>`<button type="button" class="${k===INCB?'on':''}" data-incb="${k}" aria-pressed="${k===INCB}">${v}</button>`).join('')}</div></div>`;}
-function ligaIncSel(){document.querySelectorAll('#viewI [data-incb]').forEach(b=>b.onclick=()=>{INCB=b.dataset.incb;try{localStorage.setItem('bqufu-incb',INCB);}catch(e){}render(false);});}
+function incSel(){return `<div class="incb"><label for="incbSel">Banca analisada</label><select id="incbSel">${Object.entries(INCB_NOME).map(([k,v])=>`<option value="${k}"${k===INCB?' selected':''}>${v}</option>`).join('')}</select></div>`;}
+function ligaIncSel(){const sel=document.querySelector('#viewI #incbSel');if(sel)sel.onchange=()=>{INCB=sel.value;try{localStorage.setItem('bqufu-incb',INCB);}catch(e){}render(false);};}
 function renderI(L){
   if(!analysis(L).L.length){$('viewI').innerHTML=incSel()+'<div class="empty">Nenhuma questão dessa banca com esses filtros.</div>';ligaIncSel();return;}
   const A=analysis(L);lastAnalysis=A;const {ctx}=A;
@@ -1126,7 +1126,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796700152" defer></script>
-<script src="../js/menu.js?v=1796700152" defer></script>
+<script src="../js/presenca.js?v=1796700402" defer></script>
+<script src="../js/menu.js?v=1796700402" defer></script>
 </body>
 </html>
