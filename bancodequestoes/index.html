@@ -358,7 +358,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
     <div><label class="t" for="fResp">Minhas respostas</label><select id="fResp"><option value="">Todas as questões</option><option value="nao">Ainda não respondi</option><option value="err">Que eu errei</option><option value="ok">Que eu acertei</option></select></div>
     <label class="chip"><input type="checkbox" id="fAnul" checked> Incluir anuladas</label>
     <button class="btn" id="reset">Limpar filtros</button>
-    <div class="gerar"><div class="row2"><select id="gQtd" aria-label="Quantidade de questões"><option value="10">10 questões</option><option value="15" selected>15 questões</option><option value="20">20 questões</option><option value="30">30 questões</option></select><button class="btn pri" id="gGera" type="button">Gerar lista aleatória</button></div>
+    <div class="gerar"><div class="row2"><select id="gQtd" aria-label="Quantidade de questões"><option value="10">10 questões</option><option value="15" selected>15 questões</option><option value="20">20 questões</option><option value="30">30 questões</option></select><button class="btn pri" id="gGera" type="button">Gerar lista</button></div>
       <p class="msg" id="gerMsg" role="status"></p></div>
   </aside>
   <aside class="panel" id="pPost" aria-label="Post-its" hidden><h2>Post-its</h2><p class="hint" style="margin:0">As anotações que você deixa nas questões ficam reunidas aqui, como um mural de revisão. Clique em “Ver questão” para voltar a ela.</p><div><label class="t" for="fPost">Disciplina</label><select id="fPost"><option value="">Todas</option></select></div></aside>
@@ -382,7 +382,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796753018';var K='bqufu-recarga-';
+<script>(function(){var V='1796753151';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -408,7 +408,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796753018"></script>
+<script src="../js/qtexto.js?v=1796753151"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -1148,7 +1148,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796753018" defer></script>
-<script src="../js/menu.js?v=1796753018" defer></script>
+<script src="../js/presenca.js?v=1796753151" defer></script>
+<script src="../js/menu.js?v=1796753151" defer></script>
 </body>
 </html>
