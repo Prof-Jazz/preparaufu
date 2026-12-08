@@ -1,0 +1,5942 @@
+{
+"U2022_61": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Sistemática e filogenia",
+"n": "M"
+},
+"U2022_62": {
+"d": "Biologia",
+"t": "Microbiologia e saúde",
+"s": "Bactérias",
+"n": "F"
+},
+"U2022_63": {
+"d": "Matemática",
+"t": "Análise combinatória",
+"s": "Combinações",
+"n": "M"
+},
+"U2022_64": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Membrana e transporte",
+"n": "M"
+},
+"U2022_65": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Cariótipo e número cromossômico",
+"n": "M"
+},
+"U2022_66": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Fisiologia vegetal",
+"n": "F"
+},
+"U2022_67": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Mecanismos fisiológicos diversos",
+"n": "D"
+},
+"U2022_68": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Herança ligada ao sexo",
+"n": "D"
+},
+"U2022_69": {
+"d": "Química",
+"t": "Química geral",
+"s": "Tabela periódica",
+"n": "M"
+},
+"U2022_70": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "M"
+},
+"U2022_71": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Propriedades coligativas",
+"n": "F"
+},
+"U2022_72": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "F"
+},
+"U2022_73": {
+"d": "Química",
+"t": "Química inorgânica",
+"s": "Funções inorgânicas",
+"n": "M"
+},
+"U2022_74": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"U2022_75": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Reações orgânicas",
+"n": "M"
+},
+"U2022_76": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Movimento circular",
+"n": "M"
+},
+"U2022_77": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Gravitação universal",
+"n": "M"
+},
+"U2022_78": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Impulso e quantidade de movimento",
+"n": "M"
+},
+"U2022_79": {
+"d": "Física",
+"t": "Termologia",
+"s": "Calorimetria",
+"n": "M"
+},
+"U2022_80": {
+"d": "Física",
+"t": "Óptica",
+"s": "Espelhos",
+"n": "M"
+},
+"U2024M_15": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Pré-Modernismo",
+"n": "F"
+},
+"U2024M_16": {
+"d": "Língua Portuguesa",
+"t": "Variação linguística e norma",
+"s": "Variação linguística e norma-padrão",
+"n": "F"
+},
+"U2024M_17": {
+"d": "Língua Portuguesa",
+"t": "Gêneros e intertextualidade",
+"s": "Intertextualidade e discurso citado",
+"n": "M"
+},
+"U2024M_18": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Pontuação e recursos gráficos",
+"n": "M"
+},
+"U2024M_19": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Formação de palavras",
+"n": "F"
+},
+"U2024M_20": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Vozes verbais",
+"n": "M"
+},
+"U2024M_21": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"U2024M_22": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"U2024M_23": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2024M_24": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2024M_25": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"U2024M_26": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"U2024M_27": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2024M_28": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"U2024M_29": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"U2024M_30": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2020_41": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Descolonização e apartheid",
+"n": "M"
+},
+"U2020_42": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Conflitos no Oriente Médio",
+"n": "F"
+},
+"U2020_43": {
+"d": "Sociologia",
+"t": "Trabalho e economia",
+"s": "Neoliberalismo",
+"n": "F"
+},
+"U2020_44": {
+"d": "Sociologia",
+"t": "Antropologia e cultura",
+"s": "Cultura, etnocentrismo e alteridade",
+"n": "F"
+},
+"U2020_45": {
+"d": "Sociologia",
+"t": "Trabalho e economia",
+"s": "Trabalho e precarização",
+"n": "F"
+},
+"U2020_46": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Transportes e logística",
+"n": "M"
+},
+"U2020_47": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Romance de 30 (regionalismo)",
+"n": "F"
+},
+"U2020_48": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Rede e hierarquia urbana",
+"n": "M"
+},
+"U2020_49": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Solos",
+"n": "F"
+},
+"U2020_50": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Clima",
+"n": "M"
+},
+"U2020_51": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Degradação ambiental",
+"n": "F"
+},
+"U2020_52": {
+"d": "Geografia",
+"t": "Geografia agrária e social",
+"s": "Modernização agrícola",
+"n": "F"
+},
+"U2020_53": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Mudanças climáticas e conferências ambientais",
+"n": "F"
+},
+"U2020_54": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Cartografia temática",
+"n": "D"
+},
+"U2020_55": {
+"d": "Filosofia",
+"t": "Filosofia antiga",
+"s": "Origem da filosofia",
+"n": "F"
+},
+"U2020_56": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Ética e tecnologia",
+"n": "F"
+},
+"U2020_57": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Montesquieu",
+"n": "F"
+},
+"U2020_58": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Estética",
+"n": "M"
+},
+"U2020_59": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Filosofia da ciência",
+"n": "F"
+},
+"U2020_60": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Revolução Científica",
+"n": "M"
+},
+"U2026M_11": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Figuras de linguagem em poema",
+"n": "M"
+},
+"U2026M_12": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Parnasianismo",
+"n": "M"
+},
+"U2026M_13": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Concordância nominal",
+"n": "D"
+},
+"U2026M_14": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "F"
+},
+"U2026M_15": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Foco narrativo e gêneros literários",
+"n": "M"
+},
+"U2026M_16": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Classes de palavras",
+"n": "F"
+},
+"U2026M_17": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Classes de palavras",
+"n": "M"
+},
+"U2026M_18": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Pontuação e recursos gráficos",
+"n": "M"
+},
+"U2026M_19": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Termos da oração",
+"n": "M"
+},
+"U2026M_20": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Arcadismo",
+"n": "F"
+},
+"U2026M_21": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Tema e ideia central",
+"n": "F"
+},
+"U2026M_22": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"U2026M_23": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"U2026M_24": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"U2026M_25": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"U2026M_26": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2026M_27": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2026M_28": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2026M_29": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"U2026M_30": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2025M_71": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Concentração e diluição",
+"n": "F"
+},
+"U2025M_72": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "M"
+},
+"U2025M_73": {
+"d": "Química",
+"t": "Química geral",
+"s": "Radioatividade",
+"n": "F"
+},
+"U2025M_74": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Isomeria",
+"n": "M"
+},
+"U2025M_75": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "M"
+},
+"U2025M_76": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "M"
+},
+"U2025M_77": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Hidrostática",
+"n": "F"
+},
+"U2025M_78": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "MHS e pêndulo",
+"n": "M"
+},
+"U2025M_79": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "M"
+},
+"U2025M_80": {
+"d": "Física",
+"t": "Óptica",
+"s": "Princípios da óptica geométrica",
+"n": "M"
+},
+"U2025M_81": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Velocidade e propagação das ondas",
+"n": "M"
+},
+"U2025M_82": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Energia e potência elétrica",
+"n": "D"
+},
+"U2025M_83": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Razão, proporção e regra de três",
+"n": "F"
+},
+"U2025M_84": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Trigonometria no triângulo",
+"n": "M"
+},
+"U2025M_85": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Sistemas lineares",
+"n": "M"
+},
+"U2025M_86": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Logaritmos e função logarítmica",
+"n": "M"
+},
+"U2025M_87": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Esfera",
+"n": "M"
+},
+"U2025M_88": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Probabilidade simples",
+"n": "M"
+},
+"U2025M_89": {
+"d": "Matemática",
+"t": "Estatística",
+"s": "Medidas de tendência central",
+"n": "F"
+},
+"U2025M_90": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Triângulo retângulo e Pitágoras",
+"n": "M"
+},
+"U2024_41": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Totalitarismos e Holocausto",
+"n": "M"
+},
+"U2024_42": {
+"d": "História",
+"t": "Brasil República",
+"s": "Nova República",
+"n": "M"
+},
+"U2024_43": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Geopolítica dos países",
+"n": "F"
+},
+"U2024_44": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Geopolítica dos países",
+"n": "F"
+},
+"U2024_45": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Industrialização",
+"n": "F"
+},
+"U2024_46": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Cartografia temática",
+"n": "M"
+},
+"U2024_47": {
+"d": "Geografia",
+"t": "Geografia agrária e social",
+"s": "Estrutura fundiária",
+"n": "M"
+},
+"U2024_48": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Estrutura e dinâmica populacional",
+"n": "F"
+},
+"U2024_49": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Estrutura geológica",
+"n": "M"
+},
+"U2024_50": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Solos",
+"n": "M"
+},
+"U2024_51": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Hidrografia",
+"n": "F"
+},
+"U2024_52": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Degradação ambiental",
+"n": "F"
+},
+"U2024_53": {
+"d": "Biologia",
+"t": "Ecologia",
+"s": "Impactos ambientais",
+"n": "F"
+},
+"U2024_54": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Escalas",
+"n": "M"
+},
+"U2024_55": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Filosofia da ciência",
+"n": "M"
+},
+"U2024_56": {
+"d": "Filosofia",
+"t": "Filosofia antiga",
+"s": "Origem da filosofia",
+"n": "M"
+},
+"U2024_57": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Pop Art",
+"n": "F"
+},
+"U2024_58": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Ética e tecnologia",
+"n": "F"
+},
+"U2024_59": {
+"d": "Sociologia",
+"t": "Trabalho e economia",
+"s": "Trabalho e precarização",
+"n": "F"
+},
+"U2024_60": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Ética e tecnologia",
+"n": "M"
+},
+"U2023_31": {
+"d": "História",
+"t": "História antiga",
+"s": "Grécia Antiga",
+"n": "M"
+},
+"U2023_32": {
+"d": "História",
+"t": "História medieval",
+"s": "Cultura medieval",
+"n": "M"
+},
+"U2023_33": {
+"d": "História",
+"t": "América",
+"s": "Colonização da América",
+"n": "M"
+},
+"U2023_34": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "M"
+},
+"U2023_35": {
+"d": "História",
+"t": "América",
+"s": "Colonização da América",
+"n": "M"
+},
+"U2023_36": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Primeiro Reinado",
+"n": "M"
+},
+"U2023_37": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Escravidão e resistência",
+"n": "M"
+},
+"U2023_38": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Imperialismo e neocolonialismo",
+"n": "M"
+},
+"U2023_39": {
+"d": "História",
+"t": "América",
+"s": "Revoluções e ditaduras na América Latina",
+"n": "M"
+},
+"U2023_40": {
+"d": "História",
+"t": "Brasil República",
+"s": "Era Vargas",
+"n": "F"
+},
+"U2023_41": {
+"d": "História",
+"t": "América",
+"s": "Mundo contemporâneo",
+"n": "M"
+},
+"U2023_42": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Urbanização e problemas urbanos",
+"n": "M"
+},
+"U2023_43": {
+"d": "Sociologia",
+"t": "Antropologia e cultura",
+"s": "Mercantilização da cultura",
+"n": "F"
+},
+"U2023_44": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Estado, nação e conflitos territoriais",
+"n": "F"
+},
+"U2023_45": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Industrialização",
+"n": "M"
+},
+"U2023_46": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Blocos econômicos e comércio internacional",
+"n": "F"
+},
+"U2023_47": {
+"d": "Geografia",
+"t": "Geografia agrária e social",
+"s": "Povos indígenas e territórios",
+"n": "M"
+},
+"U2023_48": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Migrações",
+"n": "M"
+},
+"U2023_49": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Clima",
+"n": "M"
+},
+"U2023_50": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Solos",
+"n": "F"
+},
+"U2025_61": {
+"d": "Biologia",
+"t": "Ecologia",
+"s": "Relações ecológicas",
+"n": "F"
+},
+"U2025_62": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Fisiologia vegetal",
+"n": "F"
+},
+"U2025_63": {
+"d": "Biologia",
+"t": "Microbiologia e saúde",
+"s": "Viroses",
+"n": "M"
+},
+"U2025_64": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Sistema circulatório e sangue",
+"n": "F"
+},
+"U2025_65": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Mecanismos fisiológicos diversos",
+"n": "M"
+},
+"U2025_66": {
+"d": "Biologia",
+"t": "Microbiologia e saúde",
+"s": "Parasitoses e doenças tropicais",
+"n": "M"
+},
+"U2025_67": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Membrana e transporte",
+"n": "M"
+},
+"U2025_68": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Evolução",
+"n": "M"
+},
+"U2025_69": {
+"d": "Química",
+"t": "Química geral",
+"s": "Misturas e separação",
+"n": "M"
+},
+"U2025_70": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "F"
+},
+"U2025_71": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Concentração e diluição",
+"n": "M"
+},
+"U2025_72": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Funções orgânicas",
+"n": "F"
+},
+"U2025_73": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"U2025_74": {
+"d": "Química",
+"t": "Química geral",
+"s": "Radioatividade",
+"n": "F"
+},
+"U2025_75": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "M"
+},
+"U2025_76": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Movimento circular",
+"n": "M"
+},
+"U2025_77": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "D"
+},
+"U2025_78": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Atrito",
+"n": "M"
+},
+"U2025_79": {
+"d": "Física",
+"t": "Termologia",
+"s": "Gases e 1ª lei da Termodinâmica",
+"n": "M"
+},
+"U2025_80": {
+"d": "Física",
+"t": "Óptica",
+"s": "Lentes e instrumentos ópticos",
+"n": "F"
+},
+"U2026_81": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Eletrostática",
+"n": "F"
+},
+"U2026_82": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Circuitos elétricos",
+"n": "M"
+},
+"U2026_83": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Porcentagem",
+"n": "F"
+},
+"U2026_84": {
+"d": "Matemática",
+"t": "Funções",
+"s": "Função afim",
+"n": "M"
+},
+"U2026_85": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Porcentagem",
+"n": "D"
+},
+"U2026_86": {
+"d": "Matemática",
+"t": "Funções",
+"s": "Função quadrática",
+"n": "M"
+},
+"U2026_87": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Áreas e perímetros",
+"n": "D"
+},
+"U2026_88": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Pirâmides e tetraedro",
+"n": "M"
+},
+"U2026_89": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Trigonometria no triângulo",
+"n": "M"
+},
+"U2026_90": {
+"d": "Matemática",
+"t": "Sequências",
+"s": "Progressão geométrica",
+"n": "M"
+},
+"U2026M_01": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "M"
+},
+"U2026M_02": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Período composto",
+"n": "M"
+},
+"U2026M_03": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "F"
+},
+"U2026M_04": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "M"
+},
+"U2026M_05": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "M"
+},
+"U2026M_06": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Conectivos e relações de sentido",
+"n": "F"
+},
+"U2026M_07": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Formação de palavras",
+"n": "M"
+},
+"U2026M_08": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "M"
+},
+"U2026M_09": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Parnasianismo",
+"n": "M"
+},
+"U2026M_10": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Figuras de linguagem em poema",
+"n": "M"
+},
+"U2027_01": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Figuras de linguagem em poema",
+"n": "M"
+},
+"U2027_02": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "F"
+},
+"U2027_03": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Relevo e domínios morfoclimáticos",
+"n": "M"
+},
+"U2027_04": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "M"
+},
+"U2027_05": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Versificação",
+"n": "M"
+},
+"U2027_06": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "M"
+},
+"U2027_07": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Foco narrativo e gêneros literários",
+"n": "M"
+},
+"U2027_08": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "M"
+},
+"U2027_09": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "M"
+},
+"U2027_10": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "M"
+},
+"U2027_11": {
+"d": "Língua Portuguesa",
+"t": "Gêneros e intertextualidade",
+"s": "Intertextualidade e discurso citado",
+"n": "M"
+},
+"U2027_12": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Período composto",
+"n": "M"
+},
+"U2027_13": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "M"
+},
+"U2027_14": {
+"d": "História",
+"t": "Brasil República",
+"s": "Primeira República",
+"n": "M"
+},
+"U2027_15": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Guimarães Rosa",
+"n": "F"
+},
+"U2027_16": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Classes de palavras",
+"n": "D"
+},
+"U2027_17": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Clima",
+"n": "M"
+},
+"U2027_18": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Termos da oração",
+"n": "M"
+},
+"U2027_19": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2027_20": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Números e operações",
+"n": "M"
+},
+"U2023_71": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "M"
+},
+"U2023_72": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "M"
+},
+"U2023_73": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"U2023_74": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Oxirredução",
+"n": "F"
+},
+"U2023_75": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Polímeros",
+"n": "F"
+},
+"U2023_76": {
+"d": "Física",
+"t": "Termologia",
+"s": "Termometria",
+"n": "M"
+},
+"U2023_77": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "M"
+},
+"U2023_78": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Impulso e quantidade de movimento",
+"n": "M"
+},
+"U2023_79": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Trabalho, energia e potência",
+"n": "M"
+},
+"U2023_80": {
+"d": "Física",
+"t": "Óptica",
+"s": "Refração da luz",
+"n": "M"
+},
+"U2023_81": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Velocidade e propagação das ondas",
+"n": "M"
+},
+"U2023_82": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Circuitos elétricos",
+"n": "M"
+},
+"U2023_83": {
+"d": "Matemática",
+"t": "Funções",
+"s": "Função afim",
+"n": "M"
+},
+"U2023_84": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Círculo e circunferência",
+"n": "M"
+},
+"U2023_85": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Porcentagem",
+"n": "F"
+},
+"U2023_86": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Trigonometria no triângulo",
+"n": "D"
+},
+"U2023_87": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "M"
+},
+"U2023_88": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "M"
+},
+"U2023_89": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Prismas",
+"n": "D"
+},
+"U2023_90": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Eventos independentes",
+"n": "M"
+},
+"U2027_41": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Mundo contemporâneo",
+"n": "M"
+},
+"U2027_42": {
+"d": "História",
+"t": "Brasil República",
+"s": "Nova República",
+"n": "F"
+},
+"U2027_43": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Meio técnico-científico-informacional e globalização",
+"n": "M"
+},
+"U2027_44": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Meio técnico-científico-informacional e globalização",
+"n": "D"
+},
+"U2027_45": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Economia brasileira",
+"n": "M"
+},
+"U2027_46": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Urbanização e problemas urbanos",
+"n": "F"
+},
+"U2027_47": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Geopolítica dos países",
+"n": "M"
+},
+"U2027_48": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Ética e tecnologia",
+"n": "F"
+},
+"U2027_49": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Fusos horários",
+"n": "M"
+},
+"U2027_50": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Fontes de energia",
+"n": "F"
+},
+"U2027_51": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Hidrografia",
+"n": "M"
+},
+"U2027_52": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Estrutura geológica",
+"n": "M"
+},
+"U2027_53": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Evolução",
+"n": "F"
+},
+"U2027_54": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Geopolítica dos países",
+"n": "M"
+},
+"U2027_55": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Filosofia da ciência",
+"n": "M"
+},
+"U2027_56": {
+"d": "Sociologia",
+"t": "Movimentos sociais e participação",
+"s": "Movimentos sociais",
+"n": "F"
+},
+"U2027_57": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Escola de Frankfurt",
+"n": "M"
+},
+"U2027_58": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Meio técnico-científico-informacional e globalização",
+"n": "F"
+},
+"U2027_59": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Estética",
+"n": "M"
+},
+"U2027_60": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Filosofia da ciência",
+"n": "F"
+},
+"U2025_41": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Mundo contemporâneo",
+"n": "M"
+},
+"U2025_42": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Mundo contemporâneo",
+"n": "M"
+},
+"U2025_43": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Geopolítica dos países",
+"n": "M"
+},
+"U2025_44": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Blocos econômicos e comércio internacional",
+"n": "M"
+},
+"U2025_45": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Urbanização e problemas urbanos",
+"n": "M"
+},
+"U2025_46": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Recursos hídricos",
+"n": "F"
+},
+"U2025_47": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Meio técnico-científico-informacional e globalização",
+"n": "M"
+},
+"U2025_48": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Transportes e logística",
+"n": "M"
+},
+"U2025_49": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Blocos econômicos e comércio internacional",
+"n": "M"
+},
+"U2025_50": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Relevo e domínios morfoclimáticos",
+"n": "F"
+},
+"U2025_51": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Degradação ambiental",
+"n": "F"
+},
+"U2025_52": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Clima",
+"n": "F"
+},
+"U2025_53": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Solos",
+"n": "F"
+},
+"U2025_54": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Projeções cartográficas",
+"n": "F"
+},
+"U2025_55": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Locke",
+"n": "M"
+},
+"U2025_56": {
+"d": "Sociologia",
+"t": "Raça e etnia",
+"s": "Racismo e relações étnico-raciais",
+"n": "M"
+},
+"U2025_57": {
+"d": "Sociologia",
+"t": "Desigualdade e estratificação",
+"s": "Desigualdade e estratificação",
+"n": "M"
+},
+"U2025_58": {
+"d": "Filosofia",
+"t": "Filosofia antiga",
+"s": "Origem da filosofia",
+"n": "M"
+},
+"U2025_59": {
+"d": "Filosofia",
+"t": "Filosofia antiga",
+"s": "Aristóteles",
+"n": "F"
+},
+"U2025_60": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Arte contemporânea",
+"n": "F"
+},
+"U2021_11": {
+"d": "História",
+"t": "Brasil República",
+"s": "Movimentos sociais na Primeira República",
+"n": "M"
+},
+"U2021_12": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Clima",
+"n": "F"
+},
+"U2021_13": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Pré-Modernismo",
+"n": "F"
+},
+"U2021_14": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "F"
+},
+"U2021_15": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Vozes verbais",
+"n": "M"
+},
+"U2021_16": {
+"d": "Língua Portuguesa",
+"t": "Gêneros e intertextualidade",
+"s": "Intertextualidade e discurso citado",
+"n": "M"
+},
+"U2021_17": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "M"
+},
+"U2021_18": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Conectivos e relações de sentido",
+"n": "F"
+},
+"U2021_19": {
+"d": "Língua Portuguesa",
+"t": "Gêneros e intertextualidade",
+"s": "Intertextualidade e discurso citado",
+"n": "M"
+},
+"U2021_20": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Neoclassicismo",
+"n": "M"
+},
+"U2021_21": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2021_22": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2021_23": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2021_24": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2021_25": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "D"
+},
+"U2021_26": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2021_27": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2021_28": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"U2021_29": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"U2021_30": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"U2025_21": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Gênero e finalidade do texto",
+"n": "F"
+},
+"U2025_22": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2025_23": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2025_24": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"U2025_25": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2025_26": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"U2025_27": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2025_28": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2025_29": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Tema e ideia central",
+"n": "F"
+},
+"U2025_30": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"U2025_31": {
+"d": "História",
+"t": "História da África",
+"s": "História da África",
+"n": "M"
+},
+"U2025_32": {
+"d": "História",
+"t": "História medieval",
+"s": "Cultura medieval",
+"n": "M"
+},
+"U2025_33": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "M"
+},
+"U2025_34": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "M"
+},
+"U2025_35": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Primeiro Reinado",
+"n": "F"
+},
+"U2025_36": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Segundo Reinado",
+"n": "M"
+},
+"U2025_37": {
+"d": "História",
+"t": "História da África",
+"s": "História da África",
+"n": "M"
+},
+"U2025_38": {
+"d": "História",
+"t": "História da África",
+"s": "História da África",
+"n": "M"
+},
+"U2025_39": {
+"d": "História",
+"t": "Brasil República",
+"s": "Primeira República",
+"n": "M"
+},
+"U2025_40": {
+"d": "História",
+"t": "Brasil República",
+"s": "Ditadura militar",
+"n": "M"
+},
+"U2022_01": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2022_02": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Texto dramático",
+"n": "M"
+},
+"U2022_03": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "M"
+},
+"U2022_04": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "F"
+},
+"U2022_05": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "F"
+},
+"U2022_06": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Conectivos e relações de sentido",
+"n": "M"
+},
+"U2022_07": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "M"
+},
+"U2022_08": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Termos da oração",
+"n": "D"
+},
+"U2022_09": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Modernismo português",
+"n": "M"
+},
+"U2022_10": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "F"
+},
+"U2022_11": {
+"d": "Sociologia",
+"t": "Sociologia clássica e conceitos",
+"s": "Norbert Elias",
+"n": "M"
+},
+"U2022_12": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Modalização",
+"n": "M"
+},
+"U2022_13": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Conectivos e relações de sentido",
+"n": "F"
+},
+"U2022_14": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Classes de palavras",
+"n": "M"
+},
+"U2022_15": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Romantismo",
+"n": "F"
+},
+"U2022_16": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "F"
+},
+"U2022_17": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Foco narrativo e gêneros literários",
+"n": "M"
+},
+"U2022_18": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "F"
+},
+"U2022_19": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Classes de palavras",
+"n": "M"
+},
+"U2022_20": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Vanguardas europeias",
+"n": "M"
+},
+"U2020_21": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2020_22": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"U2020_23": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2020_24": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2020_25": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2020_26": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2020_27": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"U2020_28": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"U2020_29": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"U2020_30": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2020_31": {
+"d": "História",
+"t": "Teoria e historiografia",
+"s": "Teoria da História e fontes",
+"n": "M"
+},
+"U2020_32": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Arquitetura",
+"n": "F"
+},
+"U2020_33": {
+"d": "História",
+"t": "História moderna",
+"s": "Renascimento",
+"n": "F"
+},
+"U2020_34": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Escravidão e resistência",
+"n": "M"
+},
+"U2020_35": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Escravidão e resistência",
+"n": "M"
+},
+"U2020_36": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Rousseau",
+"n": "F"
+},
+"U2020_37": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Primeiro Reinado",
+"n": "M"
+},
+"U2020_38": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Europa no século XIX",
+"n": "F"
+},
+"U2020_39": {
+"d": "História",
+"t": "América",
+"s": "Revoluções e ditaduras na América Latina",
+"n": "M"
+},
+"U2020_40": {
+"d": "História",
+"t": "Brasil República",
+"s": "República de 1946–1964",
+"n": "M"
+},
+"U2026M_31": {
+"d": "História",
+"t": "História antiga",
+"s": "Roma Antiga",
+"n": "M"
+},
+"U2026M_32": {
+"d": "História",
+"t": "História medieval",
+"s": "Expansão islâmica",
+"n": "F"
+},
+"U2026M_33": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "M"
+},
+"U2026M_34": {
+"d": "História",
+"t": "História moderna",
+"s": "Reformas religiosas",
+"n": "F"
+},
+"U2026M_35": {
+"d": "História",
+"t": "América",
+"s": "Colonização da América",
+"n": "M"
+},
+"U2026M_36": {
+"d": "História",
+"t": "América",
+"s": "Estados nacionais na América Latina (século XIX)",
+"n": "M"
+},
+"U2026M_37": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Segundo Reinado",
+"n": "F"
+},
+"U2026M_38": {
+"d": "História",
+"t": "História da África",
+"s": "História da África",
+"n": "F"
+},
+"U2026M_39": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Vanguardas europeias",
+"n": "M"
+},
+"U2026M_40": {
+"d": "História",
+"t": "Brasil República",
+"s": "Era Vargas",
+"n": "F"
+},
+"U2026M_41": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Mundo contemporâneo",
+"n": "F"
+},
+"U2026M_42": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Mundo contemporâneo",
+"n": "M"
+},
+"U2026M_43": {
+"d": "História",
+"t": "História da África",
+"s": "História da África",
+"n": "F"
+},
+"U2026M_44": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Conflitos no Oriente Médio",
+"n": "M"
+},
+"U2026M_45": {
+"d": "Sociologia",
+"t": "Trabalho e economia",
+"s": "Neoliberalismo",
+"n": "F"
+},
+"U2026M_46": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Industrialização",
+"n": "M"
+},
+"U2026M_47": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Estrutura e dinâmica populacional",
+"n": "F"
+},
+"U2026M_48": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Cartografia social",
+"n": "M"
+},
+"U2026M_49": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Coordenadas geográficas",
+"n": "M"
+},
+"U2026M_50": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Urbanização e problemas urbanos",
+"n": "F"
+},
+"U2026M_71": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "M"
+},
+"U2026M_72": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "pH e pOH",
+"n": "F"
+},
+"U2026M_73": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Eletrólise",
+"n": "M"
+},
+"U2026M_74": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Reações orgânicas",
+"n": "F"
+},
+"U2026M_75": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "F"
+},
+"U2026M_76": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Leis de Newton",
+"n": "D"
+},
+"U2026M_77": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Impulso e quantidade de movimento",
+"n": "M"
+},
+"U2026M_78": {
+"d": "Física",
+"t": "Termologia",
+"s": "Gases e 1ª lei da Termodinâmica",
+"n": "F"
+},
+"U2026M_79": {
+"d": "Física",
+"t": "Óptica",
+"s": "Princípios da óptica geométrica",
+"n": "F"
+},
+"U2026M_80": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Fenômenos ondulatórios",
+"n": "F"
+},
+"U2026M_81": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Circuitos elétricos",
+"n": "F"
+},
+"U2026M_82": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Indução eletromagnética",
+"n": "F"
+},
+"U2026M_83": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Razão, proporção e regra de três",
+"n": "M"
+},
+"U2026M_84": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Razão, proporção e regra de três",
+"n": "M"
+},
+"U2026M_85": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Prismas",
+"n": "M"
+},
+"U2026M_86": {
+"d": "Matemática",
+"t": "Análise combinatória",
+"s": "Permutações",
+"n": "M"
+},
+"U2026M_87": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Ângulos e polígonos",
+"n": "D"
+},
+"U2026M_88": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Triângulo retângulo e Pitágoras",
+"n": "M"
+},
+"U2026M_89": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Logaritmos e função logarítmica",
+"n": "M"
+},
+"U2026M_90": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Conjuntos",
+"n": "M"
+},
+"U2020_61": {
+"d": "Biologia",
+"t": "Ecologia",
+"s": "Impactos ambientais",
+"n": "M"
+},
+"U2020_62": {
+"d": "Biologia",
+"t": "Microbiologia e saúde",
+"s": "Bactérias",
+"n": "M"
+},
+"U2020_63": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Probabilidade condicional",
+"n": "D"
+},
+"U2020_64": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Sistema digestório",
+"n": "M"
+},
+"U2020_65": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Divisão celular",
+"n": "M"
+},
+"U2020_66": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Fisiologia vegetal",
+"n": "D"
+},
+"U2020_67": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Fisiologia vegetal",
+"n": "M"
+},
+"U2020_68": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Evolução",
+"n": "M"
+},
+"U2020_69": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Concentração e diluição",
+"n": "M"
+},
+"U2020_70": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "M"
+},
+"U2020_71": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Funções orgânicas",
+"n": "F"
+},
+"U2020_72": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Cinética química",
+"n": "M"
+},
+"U2020_73": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Eletrólise",
+"n": "D"
+},
+"U2020_74": {
+"d": "Química",
+"t": "Química ambiental",
+"s": "Poluição por mineração e metais",
+"n": "F"
+},
+"U2020_75": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Oxirredução",
+"n": "F"
+},
+"U2020_76": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "M"
+},
+"U2020_77": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Astronomia e cosmologia",
+"n": "F"
+},
+"U2020_78": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Trabalho, energia e potência",
+"n": "M"
+},
+"U2020_79": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "M"
+},
+"U2020_80": {
+"d": "Física",
+"t": "Óptica",
+"s": "Lentes e instrumentos ópticos",
+"n": "F"
+},
+"U2026_61": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Ácidos nucleicos e código genético",
+"n": "F"
+},
+"U2026_62": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Funções orgânicas",
+"n": "M"
+},
+"U2026_63": {
+"d": "Biologia",
+"t": "Microbiologia e saúde",
+"s": "Bactérias",
+"n": "M"
+},
+"U2026_64": {
+"d": "Biologia",
+"t": "Ecologia",
+"s": "Fluxo de energia",
+"n": "D"
+},
+"U2026_65": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Leis de Mendel e heredogramas",
+"n": "M"
+},
+"U2026_66": {
+"d": "Biologia",
+"t": "Zoologia",
+"s": "Embriologia",
+"n": "F"
+},
+"U2026_67": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Morfologia e histologia vegetal",
+"n": "M"
+},
+"U2026_68": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Sistema circulatório e sangue",
+"n": "M"
+},
+"U2026_69": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "M"
+},
+"U2026_70": {
+"d": "Química",
+"t": "Química geral",
+"s": "Radioatividade",
+"n": "M"
+},
+"U2026_71": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "F"
+},
+"U2026_72": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"U2026_73": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "F"
+},
+"U2026_74": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Reações orgânicas",
+"n": "M"
+},
+"U2026_75": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Bioquímica",
+"n": "M"
+},
+"U2026_76": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "MHS e pêndulo",
+"n": "M"
+},
+"U2026_77": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Movimento circular",
+"n": "D"
+},
+"U2026_78": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Trabalho, energia e potência",
+"n": "M"
+},
+"U2026_79": {
+"d": "Física",
+"t": "Óptica",
+"s": "Espelhos",
+"n": "M"
+},
+"U2026_80": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Fisiologia vegetal",
+"n": "M"
+},
+"U2027_81": {
+"d": "Química",
+"t": "Química geral",
+"s": "Tabela periódica",
+"n": "M"
+},
+"U2027_82": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Energia e potência elétrica",
+"n": "M"
+},
+"U2027_83": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Porcentagem",
+"n": "M"
+},
+"U2027_84": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Trigonometria no triângulo",
+"n": "D"
+},
+"U2027_85": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Razão, proporção e regra de três",
+"n": "M"
+},
+"U2027_86": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Probabilidade simples",
+"n": "D"
+},
+"U2027_87": {
+"d": "Matemática",
+"t": "Funções",
+"s": "Função quadrática",
+"n": "M"
+},
+"U2027_88": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Estudo da reta",
+"n": "M"
+},
+"U2027_89": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Logaritmos e função logarítmica",
+"n": "D"
+},
+"U2027_90": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Projeções cartográficas",
+"n": "M"
+},
+"U2023_11": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "M"
+},
+"U2023_12": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Classes de palavras",
+"n": "M"
+},
+"U2023_13": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Astronomia e cosmologia",
+"n": "F"
+},
+"U2023_14": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "F"
+},
+"U2023_15": {
+"d": "Língua Portuguesa",
+"t": "Gêneros e intertextualidade",
+"s": "Intertextualidade e discurso citado",
+"n": "M"
+},
+"U2023_16": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "M"
+},
+"U2023_17": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "M"
+},
+"U2023_18": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Conectivos e relações de sentido",
+"n": "F"
+},
+"U2023_19": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Pontuação e recursos gráficos",
+"n": "M"
+},
+"U2023_20": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Tema e ideia central",
+"n": "M"
+},
+"U2023_21": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2023_22": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2023_23": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Estado, nação e conflitos territoriais",
+"n": "M"
+},
+"U2023_24": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2023_25": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2023_26": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Mudanças climáticas e conferências ambientais",
+"n": "F"
+},
+"U2023_27": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"U2023_28": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2023_29": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"U2023_30": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2024M_71": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Cinética química",
+"n": "F"
+},
+"U2024M_72": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Pilhas e potenciais de redução",
+"n": "M"
+},
+"U2024M_73": {
+"d": "Química",
+"t": "Química inorgânica",
+"s": "Funções inorgânicas",
+"n": "M"
+},
+"U2024M_74": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Funções orgânicas",
+"n": "F"
+},
+"U2024M_75": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "M"
+},
+"U2024M_76": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Impulso e quantidade de movimento",
+"n": "D"
+},
+"U2024M_77": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Hidrostática",
+"n": "F"
+},
+"U2024M_78": {
+"d": "Física",
+"t": "Termologia",
+"s": "Propagação do calor",
+"n": "F"
+},
+"U2024M_79": {
+"d": "Física",
+"t": "Óptica",
+"s": "Princípios da óptica geométrica",
+"n": "M"
+},
+"U2024M_80": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Ondas eletromagnéticas",
+"n": "M"
+},
+"U2024M_81": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Energia e potência elétrica",
+"n": "M"
+},
+"U2024M_82": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Indução eletromagnética",
+"n": "F"
+},
+"U2024M_83": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Regiões do plano",
+"n": "M"
+},
+"U2024M_84": {
+"d": "Matemática",
+"t": "Estatística",
+"s": "Medidas de tendência central",
+"n": "M"
+},
+"U2024M_85": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Pirâmides e tetraedro",
+"n": "M"
+},
+"U2024M_86": {
+"d": "Matemática",
+"t": "Funções",
+"s": "Função quadrática",
+"n": "M"
+},
+"U2024M_87": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Áreas e perímetros",
+"n": "D"
+},
+"U2024M_88": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Razão, proporção e regra de três",
+"n": "M"
+},
+"U2024M_89": {
+"d": "Matemática",
+"t": "Análise combinatória",
+"s": "Combinações",
+"n": "D"
+},
+"U2024M_90": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Trabalho, energia e potência",
+"n": "M"
+},
+"U2026_41": {
+"d": "Sociologia",
+"t": "Desigualdade e estratificação",
+"s": "Desigualdade e estratificação",
+"n": "M"
+},
+"U2026_42": {
+"d": "Sociologia",
+"t": "Trabalho e economia",
+"s": "Sociedade em rede",
+"n": "F"
+},
+"U2026_43": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Geopolítica dos países",
+"n": "F"
+},
+"U2026_44": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Blocos econômicos e comércio internacional",
+"n": "M"
+},
+"U2026_45": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Economia brasileira",
+"n": "F"
+},
+"U2026_46": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Segundo Reinado",
+"n": "F"
+},
+"U2026_47": {
+"d": "Geografia",
+"t": "Geografia agrária e social",
+"s": "Modernização agrícola",
+"n": "M"
+},
+"U2026_48": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Meio técnico-científico-informacional e globalização",
+"n": "M"
+},
+"U2026_49": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Recursos hídricos",
+"n": "M"
+},
+"U2026_50": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Estrutura geológica",
+"n": "F"
+},
+"U2026_51": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Solos",
+"n": "M"
+},
+"U2026_52": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Mudanças climáticas e conferências ambientais",
+"n": "F"
+},
+"U2026_53": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Biomas e vegetação",
+"n": "M"
+},
+"U2026_54": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Geotecnologias e sensoriamento remoto",
+"n": "M"
+},
+"U2026_55": {
+"d": "Filosofia",
+"t": "Filosofia antiga",
+"s": "Origem da filosofia",
+"n": "D"
+},
+"U2026_56": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Filosofia da ciência",
+"n": "M"
+},
+"U2026_57": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Escola de Frankfurt",
+"n": "F"
+},
+"U2026_58": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Revolução Científica",
+"n": "M"
+},
+"U2026_59": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Ética e tecnologia",
+"n": "M"
+},
+"U2026_60": {
+"d": "Sociologia",
+"t": "Raça e etnia",
+"s": "Racismo e relações étnico-raciais",
+"n": "F"
+},
+"U2021_31": {
+"d": "História",
+"t": "História antiga",
+"s": "Roma Antiga",
+"n": "F"
+},
+"U2021_32": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Meio técnico-científico-informacional e globalização",
+"n": "M"
+},
+"U2021_33": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Renascimento",
+"n": "F"
+},
+"U2021_34": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "M"
+},
+"U2021_35": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "M"
+},
+"U2021_36": {
+"d": "História",
+"t": "História moderna",
+"s": "Revolução Industrial e trabalho",
+"n": "M"
+},
+"U2021_37": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Período Regencial",
+"n": "M"
+},
+"U2021_38": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Europa no século XIX",
+"n": "M"
+},
+"U2021_39": {
+"d": "História",
+"t": "América",
+"s": "Estados nacionais na América Latina (século XIX)",
+"n": "M"
+},
+"U2021_40": {
+"d": "História",
+"t": "Brasil República",
+"s": "Primeira República",
+"n": "M"
+},
+"U2021_41": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Europa no século XIX",
+"n": "F"
+},
+"U2021_42": {
+"d": "História",
+"t": "Brasil República",
+"s": "Ditadura militar",
+"n": "M"
+},
+"U2021_43": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Blocos econômicos e comércio internacional",
+"n": "F"
+},
+"U2021_44": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Geopolítica dos países",
+"n": "M"
+},
+"U2021_45": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Economia brasileira",
+"n": "M"
+},
+"U2021_46": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Estado, nação e conflitos territoriais",
+"n": "M"
+},
+"U2021_47": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Economia brasileira",
+"n": "M"
+},
+"U2021_48": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Degradação ambiental",
+"n": "M"
+},
+"U2021_49": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Clima",
+"n": "D"
+},
+"U2021_50": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Recursos hídricos",
+"n": "F"
+},
+"U2025M_31": {
+"d": "História",
+"t": "História antiga",
+"s": "Grécia Antiga",
+"n": "M"
+},
+"U2025M_32": {
+"d": "História",
+"t": "História medieval",
+"s": "Cultura medieval",
+"n": "F"
+},
+"U2025M_33": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "F"
+},
+"U2025M_34": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Igreja e indígenas na Colônia",
+"n": "F"
+},
+"U2025M_35": {
+"d": "História",
+"t": "História moderna",
+"s": "Revolução Francesa",
+"n": "M"
+},
+"U2025M_36": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Segundo Reinado",
+"n": "M"
+},
+"U2025M_37": {
+"d": "História",
+"t": "América",
+"s": "Expansão territorial dos EUA",
+"n": "F"
+},
+"U2025M_38": {
+"d": "História",
+"t": "Teoria e historiografia",
+"s": "Teoria da História e fontes",
+"n": "F"
+},
+"U2025M_39": {
+"d": "História",
+"t": "Brasil República",
+"s": "Primeira República",
+"n": "M"
+},
+"U2025M_40": {
+"d": "História",
+"t": "Brasil República",
+"s": "Ditadura militar",
+"n": "F"
+},
+"U2025M_41": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Meio técnico-científico-informacional e globalização",
+"n": "F"
+},
+"U2025M_42": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Estado, nação e conflitos territoriais",
+"n": "M"
+},
+"U2025M_43": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Conflitos no Oriente Médio",
+"n": "F"
+},
+"U2025M_44": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Geopolítica dos países",
+"n": "M"
+},
+"U2025M_45": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Estrutura e dinâmica populacional",
+"n": "M"
+},
+"U2025M_46": {
+"d": "Sociologia",
+"t": "Violência e segurança",
+"s": "Violência e controle social",
+"n": "F"
+},
+"U2025M_47": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Rede e hierarquia urbana",
+"n": "M"
+},
+"U2025M_48": {
+"d": "Geografia",
+"t": "Geografia agrária e social",
+"s": "Agropecuária brasileira",
+"n": "F"
+},
+"U2025M_49": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Estrutura geológica",
+"n": "F"
+},
+"U2025M_50": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Biomas e vegetação",
+"n": "M"
+},
+"U2025_81": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Velocidade e propagação das ondas",
+"n": "M"
+},
+"U2025_82": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Energia e potência elétrica",
+"n": "M"
+},
+"U2025_83": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Razão, proporção e regra de três",
+"n": "M"
+},
+"U2025_84": {
+"d": "Matemática",
+"t": "Funções",
+"s": "Função modular",
+"n": "M"
+},
+"U2025_85": {
+"d": "Matemática",
+"t": "Análise combinatória",
+"s": "Princípio da casa dos pombos",
+"n": "D"
+},
+"U2025_86": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Ângulos e polígonos",
+"n": "M"
+},
+"U2025_87": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Estudo da reta",
+"n": "D"
+},
+"U2025_88": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Cone",
+"n": "D"
+},
+"U2025_89": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Logaritmos e função logarítmica",
+"n": "M"
+},
+"U2025_90": {
+"d": "Matemática",
+"t": "Sequências",
+"s": "Progressão geométrica",
+"n": "M"
+},
+"U2025M_01": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "F"
+},
+"U2025M_02": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "F"
+},
+"U2025M_03": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Vanguardas europeias",
+"n": "M"
+},
+"U2025M_04": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Classes de palavras",
+"n": "M"
+},
+"U2025M_05": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "M"
+},
+"U2025M_06": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Argumentação",
+"n": "M"
+},
+"U2025M_07": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "F"
+},
+"U2025M_08": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Trovadorismo",
+"n": "F"
+},
+"U2025M_09": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "M"
+},
+"U2025M_10": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Conectivos e relações de sentido",
+"n": "F"
+},
+"U2027_61": {
+"d": "Química",
+"t": "Química ambiental",
+"s": "Efeito estufa e acidificação",
+"n": "F"
+},
+"U2027_62": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Sistema digestório",
+"n": "M"
+},
+"U2027_63": {
+"d": "Biologia",
+"t": "Microbiologia e saúde",
+"s": "Parasitoses e doenças tropicais",
+"n": "M"
+},
+"U2027_64": {
+"d": "Biologia",
+"t": "Ecologia",
+"s": "Biomas",
+"n": "F"
+},
+"U2027_65": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Oxirredução",
+"n": "M"
+},
+"U2027_66": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Leis de Mendel e heredogramas",
+"n": "M"
+},
+"U2027_67": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Reprodução das angiospermas",
+"n": "F"
+},
+"U2027_68": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Evolução",
+"n": "M"
+},
+"U2027_69": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "M"
+},
+"U2027_70": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "M"
+},
+"U2027_71": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "M"
+},
+"U2027_72": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Concentração e diluição",
+"n": "M"
+},
+"U2027_73": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"U2027_74": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Pilhas e potenciais de redução",
+"n": "F"
+},
+"U2027_75": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Funções orgânicas",
+"n": "F"
+},
+"U2027_76": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "M"
+},
+"U2027_77": {
+"d": "História",
+"t": "História moderna",
+"s": "Renascimento",
+"n": "M"
+},
+"U2027_78": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Trabalho, energia e potência",
+"n": "M"
+},
+"U2027_79": {
+"d": "Física",
+"t": "Termologia",
+"s": "Calorimetria",
+"n": "F"
+},
+"U2027_80": {
+"d": "Física",
+"t": "Óptica",
+"s": "Lentes e instrumentos ópticos",
+"n": "M"
+},
+"U2020_01": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2020_02": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "M"
+},
+"U2020_03": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coerência e progressão textual",
+"n": "M"
+},
+"U2020_04": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "F"
+},
+"U2020_05": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "M"
+},
+"U2020_06": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Termos da oração",
+"n": "M"
+},
+"U2020_07": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "M"
+},
+"U2020_14": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Clima",
+"n": "M"
+},
+"U2020_15": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "F"
+},
+"U2020_16": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Realismo",
+"n": "M"
+},
+"U2020_17": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Conectivos e relações de sentido",
+"n": "F"
+},
+"U2020_18": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Mudanças climáticas e conferências ambientais",
+"n": "M"
+},
+"U2020_19": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Parnasianismo",
+"n": "M"
+},
+"U2020_20": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Renascimento",
+"n": "M"
+},
+"U2020_81": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Física quântica",
+"n": "M"
+},
+"U2020_82": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Energia e potência elétrica",
+"n": "M"
+},
+"U2020_83": {
+"d": "Matemática",
+"t": "Estatística",
+"s": "Medidas de tendência central",
+"n": "F"
+},
+"U2020_84": {
+"d": "Química",
+"t": "Química geral",
+"s": "Modelos atômicos",
+"n": "M"
+},
+"U2020_85": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Porcentagem",
+"n": "D"
+},
+"U2020_86": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Razão, proporção e regra de três",
+"n": "M"
+},
+"U2020_87": {
+"d": "Química",
+"t": "Química geral",
+"s": "Densidade",
+"n": "D"
+},
+"U2020_88": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Trigonometria no triângulo",
+"n": "M"
+},
+"U2020_89": {
+"d": "Matemática",
+"t": "Sequências",
+"s": "Progressão aritmética",
+"n": "D"
+},
+"U2020_90": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Divisão de polinômios",
+"n": "M"
+},
+"U2021_01": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "F"
+},
+"U2021_02": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "F"
+},
+"U2021_03": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "D"
+},
+"U2021_04": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "M"
+},
+"U2021_05": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "M"
+},
+"U2021_06": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "M"
+},
+"U2021_07": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Modernismo português",
+"n": "F"
+},
+"U2021_08": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2021_09": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Pré-Modernismo",
+"n": "M"
+},
+"U2021_10": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Pré-Modernismo",
+"n": "M"
+},
+"U2026_21": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2026_22": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"U2026_23": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2026_24": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"U2026_25": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2026_26": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2026_27": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"U2026_28": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2026_29": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2026_30": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2026_31": {
+"d": "História",
+"t": "História antiga",
+"s": "Roma Antiga",
+"n": "M"
+},
+"U2026_32": {
+"d": "História",
+"t": "História medieval",
+"s": "Cultura medieval",
+"n": "F"
+},
+"U2026_33": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "M"
+},
+"U2026_34": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Escravidão e resistência",
+"n": "F"
+},
+"U2026_35": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Segundo Reinado",
+"n": "M"
+},
+"U2026_36": {
+"d": "História",
+"t": "Brasil República",
+"s": "Primeira República",
+"n": "M"
+},
+"U2026_37": {
+"d": "História",
+"t": "América",
+"s": "Expansão territorial dos EUA",
+"n": "M"
+},
+"U2026_38": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Segundo Reinado",
+"n": "D"
+},
+"U2026_39": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Descolonização e apartheid",
+"n": "M"
+},
+"U2026_40": {
+"d": "História",
+"t": "Brasil República",
+"s": "Primeira República",
+"n": "M"
+},
+"U2022_81": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Ondas eletromagnéticas",
+"n": "F"
+},
+"U2022_82": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Energia e potência elétrica",
+"n": "F"
+},
+"U2022_83": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Triângulo retângulo e Pitágoras",
+"n": "F"
+},
+"U2022_84": {
+"d": "Matemática",
+"t": "Estatística",
+"s": "Medidas de tendência central",
+"n": "M"
+},
+"U2022_85": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Função exponencial",
+"n": "M"
+},
+"U2022_86": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Regiões do plano",
+"n": "M"
+},
+"U2022_87": {
+"d": "Matemática",
+"t": "Funções",
+"s": "Leitura de gráficos de funções",
+"n": "F"
+},
+"U2022_88": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Probabilidade condicional",
+"n": "M"
+},
+"U2022_89": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Pirâmides e tetraedro",
+"n": "D"
+},
+"U2022_90": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Números e operações",
+"n": "M"
+},
+"U2023_01": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "F"
+},
+"U2023_02": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "M"
+},
+"U2023_03": {
+"d": "Língua Portuguesa",
+"t": "Gêneros e intertextualidade",
+"s": "Intertextualidade e discurso citado",
+"n": "M"
+},
+"U2023_04": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "M"
+},
+"U2023_05": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Guimarães Rosa",
+"n": "F"
+},
+"U2023_06": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Formação de palavras",
+"n": "M"
+},
+"U2023_07": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Vozes verbais",
+"n": "M"
+},
+"U2023_08": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2023_09": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Barroco",
+"n": "F"
+},
+"U2023_10": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "M"
+},
+"U2027_21": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Gênero e finalidade do texto",
+"n": "F"
+},
+"U2027_22": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"U2027_23": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2027_24": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Tema e ideia central",
+"n": "F"
+},
+"U2027_25": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2027_26": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2027_27": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"U2027_28": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2027_29": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"U2027_30": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"U2027_31": {
+"d": "História",
+"t": "História antiga",
+"s": "Grécia Antiga",
+"n": "M"
+},
+"U2027_32": {
+"d": "História",
+"t": "História medieval",
+"s": "Renascimento comercial e urbano",
+"n": "M"
+},
+"U2027_33": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "M"
+},
+"U2027_34": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Escravidão e resistência",
+"n": "M"
+},
+"U2027_35": {
+"d": "História",
+"t": "História moderna",
+"s": "Expansão marítima",
+"n": "M"
+},
+"U2027_36": {
+"d": "História",
+"t": "História moderna",
+"s": "Absolutismo e Revoluções Inglesas",
+"n": "M"
+},
+"U2027_37": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Primeiro Reinado",
+"n": "F"
+},
+"U2027_38": {
+"d": "História",
+"t": "América",
+"s": "Estados nacionais na América Latina (século XIX)",
+"n": "M"
+},
+"U2027_39": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Modernismo brasileiro",
+"n": "M"
+},
+"U2027_40": {
+"d": "Literatura",
+"t": "Intertextualidade e outras linguagens",
+"s": "Canção popular",
+"n": "M"
+},
+"U2021_51": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Resíduos sólidos",
+"n": "F"
+},
+"U2021_52": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Mudanças climáticas e conferências ambientais",
+"n": "F"
+},
+"U2021_53": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Fontes de energia",
+"n": "F"
+},
+"U2021_54": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Geotecnologias e sensoriamento remoto",
+"n": "F"
+},
+"U2021_55": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Rousseau",
+"n": "M"
+},
+"U2021_56": {
+"d": "História",
+"t": "História antiga",
+"s": "Grécia Antiga",
+"n": "F"
+},
+"U2021_57": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Peter Singer",
+"n": "F"
+},
+"U2021_58": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Filosofia da linguagem",
+"n": "M"
+},
+"U2021_59": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Descartes",
+"n": "F"
+},
+"U2021_60": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Filosofia da ciência",
+"n": "F"
+},
+"U2021_61": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Bioquímica",
+"n": "M"
+},
+"U2021_62": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Oxirredução",
+"n": "D"
+},
+"U2021_63": {
+"d": "Biologia",
+"t": "Microbiologia e saúde",
+"s": "Vacinas e imunidade",
+"n": "M"
+},
+"U2021_64": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Fisiologia vegetal",
+"n": "M"
+},
+"U2021_65": {
+"d": "Biologia",
+"t": "Ecologia",
+"s": "Dinâmica de populações",
+"n": "D"
+},
+"U2021_66": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Leis de Mendel e heredogramas",
+"n": "M"
+},
+"U2021_67": {
+"d": "Biologia",
+"t": "Zoologia",
+"s": "Diversidade animal",
+"n": "M"
+},
+"U2021_68": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Sistema endócrino",
+"n": "F"
+},
+"U2021_69": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Oxirredução",
+"n": "M"
+},
+"U2021_70": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "M"
+},
+"U2025M_51": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Clima",
+"n": "M"
+},
+"U2025M_52": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Recursos hídricos",
+"n": "M"
+},
+"U2025M_53": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Urbanização e problemas urbanos",
+"n": "F"
+},
+"U2025M_54": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Escalas",
+"n": "M"
+},
+"U2025M_55": {
+"d": "Filosofia",
+"t": "Filosofia antiga",
+"s": "Sócrates",
+"n": "F"
+},
+"U2025M_56": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Filosofia da ciência",
+"n": "M"
+},
+"U2025M_57": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Contratualistas",
+"n": "M"
+},
+"U2025M_58": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Foucault",
+"n": "F"
+},
+"U2025M_59": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Ética",
+"n": "M"
+},
+"U2025M_60": {
+"d": "Filosofia",
+"t": "Filosofia antiga",
+"s": "Ceticismo",
+"n": "M"
+},
+"U2025M_61": {
+"d": "Biologia",
+"t": "Ecologia",
+"s": "Dinâmica de populações",
+"n": "M"
+},
+"U2025M_62": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Citologia: organelas",
+"n": "F"
+},
+"U2025M_63": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Diversidade e ciclos de vida vegetais",
+"n": "D"
+},
+"U2025M_64": {
+"d": "Biologia",
+"t": "Zoologia",
+"s": "Fisiologia animal comparada",
+"n": "F"
+},
+"U2025M_65": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Bioquímica",
+"n": "F"
+},
+"U2025M_66": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Evolução",
+"n": "F"
+},
+"U2025M_67": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Divisão celular",
+"n": "M"
+},
+"U2025M_68": {
+"d": "Química",
+"t": "Química geral",
+"s": "Tabela periódica",
+"n": "M"
+},
+"U2025M_69": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "M"
+},
+"U2025M_70": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Concentração e diluição",
+"n": "F"
+},
+"U2024M_51": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Biomas e vegetação",
+"n": "F"
+},
+"U2024M_52": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Resíduos sólidos",
+"n": "M"
+},
+"U2024M_53": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Mudanças climáticas e conferências ambientais",
+"n": "F"
+},
+"U2024M_54": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Geotecnologias e sensoriamento remoto",
+"n": "F"
+},
+"U2024M_55": {
+"d": "Sociologia",
+"t": "Cidadania e direitos",
+"s": "Cidadania e direitos",
+"n": "F"
+},
+"U2024M_56": {
+"d": "Sociologia",
+"t": "Gênero e sexualidade",
+"s": "Gênero e sexualidade",
+"n": "M"
+},
+"U2024M_57": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Escola de Frankfurt",
+"n": "M"
+},
+"U2024M_58": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Ética",
+"n": "M"
+},
+"U2024M_59": {
+"d": "Filosofia",
+"t": "Filosofia antiga",
+"s": "Origem da filosofia",
+"n": "M"
+},
+"U2024M_60": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Hobbes",
+"n": "M"
+},
+"U2024M_61": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Sistemática e filogenia",
+"n": "F"
+},
+"U2024M_62": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Membrana e transporte",
+"n": "M"
+},
+"U2024M_63": {
+"d": "Biologia",
+"t": "Ecologia",
+"s": "Ciclos biogeoquímicos",
+"n": "M"
+},
+"U2024M_64": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Evolução",
+"n": "M"
+},
+"U2024M_65": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Fisiologia vegetal",
+"n": "D"
+},
+"U2024M_66": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Citologia: organelas",
+"n": "M"
+},
+"U2024M_67": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Herança ligada ao sexo",
+"n": "M"
+},
+"U2024M_68": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "F"
+},
+"U2024M_69": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Balanceamento de equações",
+"n": "F"
+},
+"U2024M_70": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "M"
+},
+"U2023_51": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Mudanças climáticas e conferências ambientais",
+"n": "M"
+},
+"U2023_52": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Degradação ambiental",
+"n": "F"
+},
+"U2023_53": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Urbanização e problemas urbanos",
+"n": "M"
+},
+"U2023_54": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Geotecnologias e sensoriamento remoto",
+"n": "M"
+},
+"U2023_55": {
+"d": "Filosofia",
+"t": "Filosofia antiga",
+"s": "Origem da filosofia",
+"n": "M"
+},
+"U2023_56": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Ética e tecnologia",
+"n": "M"
+},
+"U2023_57": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Descartes",
+"n": "M"
+},
+"U2023_58": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Hobbes",
+"n": "F"
+},
+"U2023_59": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Ética",
+"n": "M"
+},
+"U2023_60": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Lugar de fala",
+"n": "M"
+},
+"U2023_61": {
+"d": "Biologia",
+"t": "Ecologia",
+"s": "Dinâmica de populações",
+"n": "M"
+},
+"U2023_62": {
+"d": "Biologia",
+"t": "Ecologia",
+"s": "Biomas",
+"n": "M"
+},
+"U2023_63": {
+"d": "Biologia",
+"t": "Zoologia",
+"s": "Embriologia",
+"n": "M"
+},
+"U2023_64": {
+"d": "Biologia",
+"t": "Microbiologia e saúde",
+"s": "Bactérias",
+"n": "M"
+},
+"U2023_65": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Sistema circulatório e sangue",
+"n": "M"
+},
+"U2023_66": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Citologia: organelas",
+"n": "M"
+},
+"U2023_67": {
+"d": "Biologia",
+"t": "Zoologia",
+"s": "Fisiologia animal comparada",
+"n": "M"
+},
+"U2023_68": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Linkage e mapas genéticos",
+"n": "M"
+},
+"U2023_69": {
+"d": "Química",
+"t": "Química geral",
+"s": "Misturas e separação",
+"n": "F"
+},
+"U2023_70": {
+"d": "Física",
+"t": "Termologia",
+"s": "Gases e 1ª lei da Termodinâmica",
+"n": "F"
+},
+"U2024_01": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "F"
+},
+"U2024_02": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "M"
+},
+"U2024_03": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "F"
+},
+"U2024_04": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "F"
+},
+"U2024_05": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "M"
+},
+"U2024_06": {
+"d": "Língua Portuguesa",
+"t": "Gêneros e intertextualidade",
+"s": "Intertextualidade e discurso citado",
+"n": "M"
+},
+"U2024_07": {
+"d": "Literatura",
+"t": "Intertextualidade e outras linguagens",
+"s": "Canção popular",
+"n": "M"
+},
+"U2024_08": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Reescrita e paráfrase",
+"n": "M"
+},
+"U2024_09": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2024_10": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "M"
+},
+"U2024_11": {
+"d": "Língua Portuguesa",
+"t": "Gêneros e intertextualidade",
+"s": "Intertextualidade e discurso citado",
+"n": "M"
+},
+"U2024_12": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Classes de palavras",
+"n": "M"
+},
+"U2024_13": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Arcadismo",
+"n": "F"
+},
+"U2024_14": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Arcadismo",
+"n": "M"
+},
+"U2024_15": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Figuras de linguagem em poema",
+"n": "F"
+},
+"U2024_16": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Classes de palavras",
+"n": "D"
+},
+"U2024_17": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "F"
+},
+"U2024_18": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "M"
+},
+"U2024_19": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Realismo",
+"n": "M"
+},
+"U2024_20": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Conectivos e relações de sentido",
+"n": "F"
+},
+"U2022_41": {
+"d": "História",
+"t": "Brasil República",
+"s": "República de 1946–1964",
+"n": "M"
+},
+"U2022_42": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Descolonização e apartheid",
+"n": "M"
+},
+"U2022_43": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Mundo contemporâneo",
+"n": "M"
+},
+"U2022_44": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Estrutura e dinâmica populacional",
+"n": "M"
+},
+"U2022_45": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Transportes e logística",
+"n": "M"
+},
+"U2022_46": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "F"
+},
+"U2022_47": {
+"d": "Geografia",
+"t": "Geografia agrária e social",
+"s": "Agropecuária brasileira",
+"n": "M"
+},
+"U2022_48": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Meio técnico-científico-informacional e globalização",
+"n": "M"
+},
+"U2022_49": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Urbanização e problemas urbanos",
+"n": "F"
+},
+"U2022_50": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Relevo e domínios morfoclimáticos",
+"n": "M"
+},
+"U2022_51": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Degradação ambiental",
+"n": "F"
+},
+"U2022_52": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Legislação ambiental",
+"n": "F"
+},
+"U2022_53": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Fontes de energia",
+"n": "F"
+},
+"U2022_54": {
+"d": "Geografia",
+"t": "Cartografia",
+"s": "Cartografia temática",
+"n": "M"
+},
+"U2022_55": {
+"d": "Filosofia",
+"t": "Filosofia antiga",
+"s": "Lógica e argumentação",
+"n": "F"
+},
+"U2022_56": {
+"d": "Filosofia",
+"t": "Filosofia antiga",
+"s": "Platão",
+"n": "M"
+},
+"U2022_57": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Revolução Científica",
+"n": "M"
+},
+"U2022_58": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Maquiavel",
+"n": "M"
+},
+"U2022_59": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Foucault",
+"n": "F"
+},
+"U2022_60": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Filosofia da ciência",
+"n": "M"
+},
+"U2026_01": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "F"
+},
+"U2026_02": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "M"
+},
+"U2026_03": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Segundo Reinado",
+"n": "F"
+},
+"U2026_04": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Romantismo",
+"n": "F"
+},
+"U2026_05": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Período composto",
+"n": "F"
+},
+"U2026_06": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "M"
+},
+"U2026_07": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Sophia de Mello Breyner Andresen",
+"n": "F"
+},
+"U2026_08": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Sophia de Mello Breyner Andresen",
+"n": "M"
+},
+"U2026_09": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Sophia de Mello Breyner Andresen",
+"n": "F"
+},
+"U2026_10": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Sophia de Mello Breyner Andresen",
+"n": "M"
+},
+"U2026_11": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Figuras de linguagem em poema",
+"n": "F"
+},
+"U2026_12": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2026_13": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "F"
+},
+"U2026_14": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Modalização",
+"n": "M"
+},
+"U2026_15": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "F"
+},
+"U2026_16": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Realismo",
+"n": "M"
+},
+"U2026_17": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "M"
+},
+"U2026_18": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Modernismo brasileiro",
+"n": "F"
+},
+"U2026_19": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Versificação",
+"n": "M"
+},
+"U2026_20": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "F"
+},
+"U2020_08": {
+"d": "Língua Portuguesa",
+"t": "Variação linguística e norma",
+"s": "Variação linguística e norma-padrão",
+"n": "M"
+},
+"U2020_09": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Arcadismo",
+"n": "F"
+},
+"U2020_10": {
+"d": "Literatura",
+"t": "Intertextualidade e outras linguagens",
+"s": "Arcadismo × ensaios de interpretação do Brasil",
+"n": "M"
+},
+"U2020_11": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "M"
+},
+"U2020_12": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "F"
+},
+"U2020_13": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Reescrita e paráfrase",
+"n": "M"
+},
+"U2024M_10": {
+"d": "Língua Portuguesa",
+"t": "Gêneros e intertextualidade",
+"s": "Intertextualidade e discurso citado",
+"n": "M"
+},
+"U2024M_11": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Parnasianismo",
+"n": "M"
+},
+"U2024M_12": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Parnasianismo",
+"n": "M"
+},
+"U2024M_13": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Figuras de linguagem em poema",
+"n": "F"
+},
+"U2024M_14": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "M"
+},
+"U2021_71": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "M"
+},
+"U2021_72": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"U2021_73": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Oxirredução",
+"n": "F"
+},
+"U2021_74": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Sistema digestório",
+"n": "F"
+},
+"U2021_75": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Polímeros",
+"n": "F"
+},
+"U2021_76": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Triângulo retângulo e Pitágoras",
+"n": "M"
+},
+"U2021_77": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Mecanismos fisiológicos diversos",
+"n": "F"
+},
+"U2021_78": {
+"d": "Física",
+"t": "Termologia",
+"s": "Calorimetria",
+"n": "M"
+},
+"U2021_79": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Trabalho, energia e potência",
+"n": "F"
+},
+"U2021_80": {
+"d": "Física",
+"t": "Óptica",
+"s": "Espelhos",
+"n": "D"
+},
+"U2021_81": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Logaritmos e função logarítmica",
+"n": "M"
+},
+"U2021_82": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Energia e potência elétrica",
+"n": "M"
+},
+"U2021_83": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Leis de Mendel e heredogramas",
+"n": "M"
+},
+"U2021_84": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "F"
+},
+"U2021_85": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Trigonometria no triângulo",
+"n": "M"
+},
+"U2021_86": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Estudo da reta",
+"n": "D"
+},
+"U2021_87": {
+"d": "Matemática",
+"t": "Funções",
+"s": "Função quadrática",
+"n": "M"
+},
+"U2021_88": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Função exponencial",
+"n": "M"
+},
+"U2021_89": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Porcentagem",
+"n": "M"
+},
+"U2021_90": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Probabilidade condicional",
+"n": "M"
+},
+"U2025M_11": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "O cortiço",
+"n": "M"
+},
+"U2025M_12": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "M"
+},
+"U2025M_13": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "F"
+},
+"U2025M_14": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Termos da oração",
+"n": "D"
+},
+"U2025M_15": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2025M_16": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Poema",
+"n": "F"
+},
+"U2025M_17": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Funções da linguagem",
+"n": "F"
+},
+"U2025M_18": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Arcadismo",
+"n": "M"
+},
+"U2025M_19": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "M"
+},
+"U2025M_20": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Versificação",
+"n": "D"
+},
+"U2025M_21": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2025M_22": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2025M_23": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"U2025M_24": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Tema e ideia central",
+"n": "F"
+},
+"U2025M_25": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"U2025M_26": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"U2025M_27": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"U2025M_28": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2025M_29": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2025M_30": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2024M_31": {
+"d": "História",
+"t": "História antiga",
+"s": "Egito Antigo",
+"n": "F"
+},
+"U2024M_32": {
+"d": "História",
+"t": "História medieval",
+"s": "Feudalismo e Idade Média",
+"n": "M"
+},
+"U2024M_33": {
+"d": "História",
+"t": "História moderna",
+"s": "Expansão marítima",
+"n": "M"
+},
+"U2024M_34": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Segundo Reinado",
+"n": "M"
+},
+"U2024M_35": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Segundo Reinado",
+"n": "F"
+},
+"U2024M_36": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Segundo Reinado",
+"n": "F"
+},
+"U2024M_37": {
+"d": "História",
+"t": "América",
+"s": "Expansão territorial dos EUA",
+"n": "F"
+},
+"U2024M_38": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Europa no século XIX",
+"n": "M"
+},
+"U2024M_39": {
+"d": "História",
+"t": "Brasil República",
+"s": "Primeira República",
+"n": "M"
+},
+"U2024M_40": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Mundo contemporâneo",
+"n": "F"
+},
+"U2024M_41": {
+"d": "História",
+"t": "Brasil República",
+"s": "Nova República",
+"n": "M"
+},
+"U2024M_42": {
+"d": "Sociologia",
+"t": "Raça e etnia",
+"s": "Racismo e relações étnico-raciais",
+"n": "F"
+},
+"U2024M_43": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Blocos econômicos e comércio internacional",
+"n": "M"
+},
+"U2024M_44": {
+"d": "Geografia",
+"t": "Geopolítica e globalização",
+"s": "Conflitos no Oriente Médio",
+"n": "F"
+},
+"U2024M_45": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Urbanização e problemas urbanos",
+"n": "F"
+},
+"U2024M_46": {
+"d": "Geografia",
+"t": "Geografia econômica",
+"s": "Industrialização",
+"n": "F"
+},
+"U2024M_47": {
+"d": "Geografia",
+"t": "Geografia urbana e população",
+"s": "Estrutura e dinâmica populacional",
+"n": "M"
+},
+"U2024M_48": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Relevo e domínios morfoclimáticos",
+"n": "F"
+},
+"U2024M_49": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Degradação ambiental",
+"n": "M"
+},
+"U2024M_50": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Reprodução das angiospermas",
+"n": "M"
+},
+"U2026M_51": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Mudanças climáticas e conferências ambientais",
+"n": "M"
+},
+"U2026M_52": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Recursos hídricos",
+"n": "F"
+},
+"U2026M_53": {
+"d": "Geografia",
+"t": "Geografia física",
+"s": "Biomas e vegetação",
+"n": "M"
+},
+"U2026M_54": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Resíduos sólidos",
+"n": "F"
+},
+"U2026M_55": {
+"d": "Filosofia",
+"t": "Filosofia antiga",
+"s": "Platão",
+"n": "F"
+},
+"U2026M_56": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Hobbes",
+"n": "F"
+},
+"U2026M_57": {
+"d": "Filosofia",
+"t": "Filosofia moderna",
+"s": "Kant",
+"n": "D"
+},
+"U2026M_58": {
+"d": "Filosofia",
+"t": "Filosofia contemporânea",
+"s": "Beauvoir",
+"n": "F"
+},
+"U2026M_59": {
+"d": "Geografia",
+"t": "Questões ambientais",
+"s": "Mudanças climáticas e conferências ambientais",
+"n": "M"
+},
+"U2026M_60": {
+"d": "Sociologia",
+"t": "Sociologia clássica e conceitos",
+"s": "Modernidade e aceleração social",
+"n": "F"
+},
+"U2026M_61": {
+"d": "Biologia",
+"t": "Ecologia",
+"s": "Impactos ambientais",
+"n": "F"
+},
+"U2026M_62": {
+"d": "Biologia",
+"t": "Microbiologia e saúde",
+"s": "Vacinas e imunidade",
+"n": "F"
+},
+"U2026M_63": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Divisão celular",
+"n": "M"
+},
+"U2026M_64": {
+"d": "Biologia",
+"t": "Microbiologia e saúde",
+"s": "Viroses",
+"n": "M"
+},
+"U2026M_65": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Mecanismos fisiológicos diversos",
+"n": "M"
+},
+"U2026M_66": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Evolução",
+"n": "F"
+},
+"U2026M_67": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Sistema circulatório e sangue",
+"n": "M"
+},
+"U2026M_68": {
+"d": "Química",
+"t": "Química geral",
+"s": "Misturas e separação",
+"n": "F"
+},
+"U2026M_69": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Balanceamento de equações",
+"n": "M"
+},
+"U2026M_70": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Concentração e diluição",
+"n": "M"
+},
+"U2022_21": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Tema e ideia central",
+"n": "M"
+},
+"U2022_22": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"U2022_23": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"U2022_24": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2022_25": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"U2022_26": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"U2022_27": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"U2022_28": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2022_29": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2022_30": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2022_31": {
+"d": "História",
+"t": "História antiga",
+"s": "Roma Antiga",
+"n": "M"
+},
+"U2022_32": {
+"d": "História",
+"t": "História medieval",
+"s": "Feudalismo e Idade Média",
+"n": "M"
+},
+"U2022_33": {
+"d": "História",
+"t": "História moderna",
+"s": "Reformas religiosas",
+"n": "M"
+},
+"U2022_34": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Escravidão e resistência",
+"n": "F"
+},
+"U2022_35": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "M"
+},
+"U2022_36": {
+"d": "História",
+"t": "História moderna",
+"s": "Revolução Industrial e trabalho",
+"n": "F"
+},
+"U2022_37": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Europa no século XIX",
+"n": "M"
+},
+"U2022_38": {
+"d": "História",
+"t": "América",
+"s": "Estados nacionais na América Latina (século XIX)",
+"n": "M"
+},
+"U2022_39": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Crise de 1929",
+"n": "M"
+},
+"U2022_40": {
+"d": "História",
+"t": "Brasil República",
+"s": "Primeira República",
+"n": "M"
+},
+"U2025_01": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Conto contemporâneo",
+"n": "F"
+},
+"U2025_02": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Conto contemporâneo",
+"n": "M"
+},
+"U2025_03": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Conto contemporâneo",
+"n": "F"
+},
+"U2025_04": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Classes de palavras",
+"n": "M"
+},
+"U2025_05": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Reescrita e paráfrase",
+"n": "M"
+},
+"U2025_06": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "F"
+},
+"U2025_07": {
+"d": "Língua Portuguesa",
+"t": "Gêneros e intertextualidade",
+"s": "Intertextualidade e discurso citado",
+"n": "M"
+},
+"U2025_08": {
+"d": "Língua Portuguesa",
+"t": "Gêneros e intertextualidade",
+"s": "Intertextualidade e discurso citado",
+"n": "M"
+},
+"U2025_09": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Oswald de Andrade",
+"n": "F"
+},
+"U2025_10": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Oswald de Andrade",
+"n": "M"
+},
+"U2025_11": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Pontuação e recursos gráficos",
+"n": "M"
+},
+"U2025_12": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "F"
+},
+"U2025_13": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "F"
+},
+"U2025_14": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "F"
+},
+"U2025_15": {
+"d": "Artes",
+"t": "Artes visuais",
+"s": "Vanguardas europeias",
+"n": "M"
+},
+"U2025_16": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Funções da linguagem",
+"n": "F"
+},
+"U2025_17": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Concordância verbal",
+"n": "M"
+},
+"U2025_18": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Foco narrativo e gêneros literários",
+"n": "F"
+},
+"U2025_19": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Conectivos e relações de sentido",
+"n": "M"
+},
+"U2025_20": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "D"
+},
+"U2024_81": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Circuitos elétricos",
+"n": "M"
+},
+"U2024_82": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Ímãs e campo magnético",
+"n": "D"
+},
+"U2024_83": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Razão, proporção e regra de três",
+"n": "M"
+},
+"U2024_84": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Áreas e perímetros",
+"n": "M"
+},
+"U2024_85": {
+"d": "Matemática",
+"t": "Funções",
+"s": "Função quadrática",
+"n": "M"
+},
+"U2024_86": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Ponto e área no plano cartesiano",
+"n": "F"
+},
+"U2024_87": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Probabilidade simples",
+"n": "M"
+},
+"U2024_88": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Função exponencial",
+"n": "M"
+},
+"U2024_89": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Trigonometria no triângulo",
+"n": "M"
+},
+"U2024_90": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Números e operações",
+"n": "M"
+},
+"U2024M_01": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Figuras de linguagem",
+"n": "F"
+},
+"U2024M_02": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "M"
+},
+"U2024M_03": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "F"
+},
+"U2024M_04": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Inferência e implícitos",
+"n": "M"
+},
+"U2024M_05": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Modalização",
+"n": "M"
+},
+"U2024M_06": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "M"
+},
+"U2024M_07": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Conectivos e relações de sentido",
+"n": "F"
+},
+"U2024M_08": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Coesão referencial",
+"n": "M"
+},
+"U2024M_09": {
+"d": "Língua Portuguesa",
+"t": "Gramática em contexto",
+"s": "Classes de palavras",
+"n": "M"
+},
+"U2024_61": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Sistema digestório",
+"n": "F"
+},
+"U2024_62": {
+"d": "Biologia",
+"t": "Botânica",
+"s": "Reprodução das angiospermas",
+"n": "F"
+},
+"U2024_63": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Evolução",
+"n": "M"
+},
+"U2024_64": {
+"d": "Biologia",
+"t": "Citologia e bioquímica",
+"s": "Divisão celular",
+"n": "M"
+},
+"U2024_65": {
+"d": "Biologia",
+"t": "Fisiologia humana",
+"s": "Sistema circulatório e sangue",
+"n": "M"
+},
+"U2024_66": {
+"d": "Biologia",
+"t": "Zoologia",
+"s": "Fisiologia animal comparada",
+"n": "M"
+},
+"U2024_67": {
+"d": "Biologia",
+"t": "Genética e evolução",
+"s": "Herança ligada ao sexo",
+"n": "M"
+},
+"U2024_68": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Bioquímica",
+"n": "M"
+},
+"U2024_69": {
+"d": "Química",
+"t": "Química geral",
+"s": "Radioatividade",
+"n": "F"
+},
+"U2024_70": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "F"
+},
+"U2024_71": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Pilhas e potenciais de redução",
+"n": "M"
+},
+"U2024_72": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "D"
+},
+"U2024_73": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "M"
+},
+"U2024_74": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"U2024_75": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Isomeria",
+"n": "M"
+},
+"U2024_76": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "M"
+},
+"U2024_77": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Eletrostática",
+"n": "D"
+},
+"U2024_78": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Hidrostática",
+"n": "M"
+},
+"U2024_79": {
+"d": "Física",
+"t": "Óptica",
+"s": "Refração da luz",
+"n": "M"
+},
+"U2024_80": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Ondas eletromagnéticas",
+"n": "M"
+},
+"U2024_21": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Tema e ideia central",
+"n": "M"
+},
+"U2024_22": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"U2024_23": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"U2024_24": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2024_25": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"U2024_26": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"U2024_27": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2024_28": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "F"
+},
+"U2024_29": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"U2024_30": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"U2024_31": {
+"d": "História",
+"t": "História medieval",
+"s": "Cultura medieval",
+"n": "M"
+},
+"U2024_32": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Administração e economia colonial",
+"n": "F"
+},
+"U2024_33": {
+"d": "História",
+"t": "História da África",
+"s": "História da África",
+"n": "F"
+},
+"U2024_34": {
+"d": "História",
+"t": "Brasil Colônia",
+"s": "Sociedade colonial",
+"n": "M"
+},
+"U2024_35": {
+"d": "História",
+"t": "História moderna",
+"s": "Cultura popular na Idade Moderna",
+"n": "M"
+},
+"U2024_36": {
+"d": "História",
+"t": "Brasil Império",
+"s": "Segundo Reinado",
+"n": "F"
+},
+"U2024_37": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Europa no século XIX",
+"n": "M"
+},
+"U2024_38": {
+"d": "História",
+"t": "América",
+"s": "Estados nacionais na América Latina (século XIX)",
+"n": "M"
+},
+"U2024_39": {
+"d": "História",
+"t": "Brasil República",
+"s": "Era Vargas",
+"n": "F"
+},
+"U2024_40": {
+"d": "História",
+"t": "História contemporânea",
+"s": "Descolonização e apartheid",
+"n": "M"
+}
+}

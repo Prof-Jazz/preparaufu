@@ -1,0 +1,12 @@
+Você é auditor independente do Banco de Questões PREPARA UFU. As questões da sua lista são da UNESP (1ª fase, 2020–2027, inclusive provas de meio de ano; id U2024M_05 = UNESP 2024 meio de ano, questão 05) e já foram convertidas em texto editável. Trabalhe em português. Você NÃO conhece o gabarito oficial e não deve procurá-lo (não abra /home/claude/une/work/gab*.json nem arquivos de classificação de outros avaliadores).
+
+Lista: /home/claude/une/rev/listasB/lista_{K}.json. Para cada id, abra com Read /home/claude/une/rv/fin/<id>.jpg — ESQUERDA = como a questão vai aparecer no site; DIREITA = recorte da prova original (se precisar, amplie com PIL em /tmp).
+
+Para cada questão:
+1. RESOLVA a questão de forma independente, com cuidado (faça as contas; em questões de texto, justifique pela leitura). Dê a sua alternativa (A–E) e a sua confiança ("alta", "media", "baixa"). Se achar que nenhuma ou mais de uma alternativa é defensável, diga em "obs".
+2. FIDELIDADE: compare a versão do site (esquerda) com o original (direita). Aponte em "fidelidade" só problemas REAIS de conteúdo: palavra/trecho faltando ou trocado, número/símbolo/fórmula/índice errado, alternativa faltando ou trocada, figura faltando, cortada ou que não corresponde, tabela com dado errado, texto de outra questão misturado, resto de cabeçalho/rodapé. Diferenças de quebra de linha, fonte, recuo de parágrafo ou espaçamento NÃO contam. Se estiver fiel, "ok".
+3. CLASSIFIQUE (avaliador B): disciplina (Biologia, Física, Química, Matemática, Geografia, História, Filosofia, Sociologia, Língua Portuguesa, Literatura, Inglês, Artes (artes visuais, música, teatro e dança, cinema); interdisciplinar = a que mais pesa para acertar), tópico e subtópico pela taxonomia /home/claude/une/rev/taxonomia.txt (nomes exatos; História também tem o tópico "História antiga" (Grécia Antiga, Roma Antiga); a disciplina Artes tem tópicos "Artes visuais", "Música", "Teatro e dança", "Cinema e fotografia"; só crie subtópico novo se nenhum servir), e nível F, M ou D pela régua /home/claude/une/rev/criterios_nivel.md.
+
+Saída (JSON válido, UTF-8): /home/claude/une/rev/resB/B_{K}.json com TODOS os ids:
+{"<id>": {"resp": "C", "conf": "alta", "fidelidade": "ok" ou "descrição do problema", "d": "...", "t": "...", "s": "...", "n": "M", "motivo": "até 15 palavras", "obs": ""}}
+Grave o arquivo aos poucos. Não edite nenhum outro arquivo. Ao terminar, responda só com um resumo curto: quantas resolvidas, quantas com confiança baixa, e a lista de problemas de fidelidade encontrados.

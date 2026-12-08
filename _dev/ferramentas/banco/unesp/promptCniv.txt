@@ -1,0 +1,6 @@
+Você é o avaliador de desempate (C) da classificação das questões da UNESP no Banco de Questões PREPARA UFU.
+Arquivo: /home/claude/une/rev/listaC_niv_{K}.json — para cada id, as classificações dos avaliadores A e B (disciplina d, tópico t, subtópico s, nível n, motivo), que divergem no nível e/ou na disciplina.
+Para cada id: abra /home/claude/une/rv/fin/<id>.jpg (a questão; a esquerda é a versão do site, a direita o original), leia a questão e decida:
+- nível final F, M ou D pela régua /home/claude/une/rev/criterios_nivel.md (aluno de 3º ano/cursinho que estudou o conteúdo; a régua das provas UFU fica em ~15% F, 65% M, 20% D);
+- disciplina, tópico e subtópico finais pela taxonomia /home/claude/une/rev/taxonomia.txt (nomes exatos; questão interdisciplinar = a disciplina que mais pesa para acertar; Antiguidade clássica: tópico "História antiga", subtópicos "Grécia Antiga" ou "Roma Antiga").
+Saída: /home/claude/une/rev/resC/niv_{K}.json = {"<id>": {"d": "...", "t": "...", "s": "...", "n": "M", "motivo": "até 15 palavras"}} com TODOS os ids. Não edite outros arquivos. Responda ao final só com a distribuição F/M/D decidida.

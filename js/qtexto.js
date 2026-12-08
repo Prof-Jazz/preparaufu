@@ -90,8 +90,8 @@
         var es=kids(c,'e').map(function(e){return mrow(e,ctx);});var alto=es.some(function(h){return /<(mfrac|msqrt|mroot|mtable|munderover)/.test(h);});var st=alto?'':' stretchy="false"';
         return '<mrow>'+(bc?'<mo fence="true"'+st+'>'+esc(bc)+'</mo>':'')+es.join('<mo separator="true"'+st+'>'+esc(sc)+'</mo>')+(ec?'<mo fence="true"'+st+'>'+esc(ec)+'</mo>':'')+'</mrow>';}
       case 'acc':{var ch=prop(c,'accPr','chr');ch=ch==null?'̂':ch;var map={'̂':'^','̃':'~','̇':'˙','̈':'¨','⃗':'→','̄':'¯','̅':'¯'};
-        return '<mover accent="true">'+arg(c,'e',ctx)+'<mo>'+esc(map[ch]||ch)+'</mo></mover>';}
-      case 'bar':{var ps=prop(c,'barPr','pos');return ps==='top'?'<mover accent="true">'+arg(c,'e',ctx)+'<mo>¯</mo></mover>':'<munder>'+arg(c,'e',ctx)+'<mo>_</mo></munder>';}
+        var mc=map[ch]||ch;if(mc==='¯')return '<mrow style="border-top:0.06em solid currentColor;padding-top:0.06em">'+arg(c,'e',ctx)+'</mrow>';return '<mover accent="true">'+arg(c,'e',ctx)+'<mo>'+esc(mc)+'</mo></mover>';}
+      case 'bar':{var ps=prop(c,'barPr','pos');return ps==='top'?'<mrow style="border-top:0.06em solid currentColor;padding-top:0.06em">'+arg(c,'e',ctx)+'</mrow>':'<munder>'+arg(c,'e',ctx)+'<mo>_</mo></munder>';}
       case 'groupChr':{var gc=prop(c,'groupChrPr','chr')||'⏟',gp=prop(c,'groupChrPr','pos');return gp==='top'?'<mover>'+arg(c,'e',ctx)+'<mo>'+esc(gc)+'</mo></mover>':'<munder>'+arg(c,'e',ctx)+'<mo>'+esc(gc)+'</mo></munder>';}
       case 'limLow':return '<munder>'+arg(c,'e',ctx)+arg(c,'lim',ctx)+'</munder>';
       case 'limUpp':return '<mover>'+arg(c,'e',ctx)+arg(c,'lim',ctx)+'</mover>';
