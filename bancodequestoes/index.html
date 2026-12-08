@@ -193,7 +193,7 @@ main{min-width:0;display:flex;flex-direction:column;gap:14px}
 .path{padding:8px 14px 0;font-weight:600}.path span{color:var(--muted);font-weight:400}
 .img{padding:12px 14px;background:#fff;border-radius:0}
 .img img{display:block;width:100%;min-height:60px;max-width:1040px;height:auto;margin:0 auto;cursor:zoom-in}
-.incb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.incb>label{font:700 13px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}#incbSel{width:auto;min-width:200px;font:800 15px var(--display);padding:9px 12px;border:1.5px solid var(--azul,#3A8CCB);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.incb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.incb>span{font:700 13px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.incb>b{font:800 16px var(--display);color:var(--ink)}
 .resp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid var(--line);background:var(--soft)}
 .resp .rl{font:700 14px var(--display);margin-right:2px}
 .resp .alt{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 18px var(--display);cursor:pointer;transition:transform .1s}
@@ -379,7 +379,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796700402';var K='bqufu-recarga-';
+<script>(function(){var V='1796700640';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -405,7 +405,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796700402"></script>
+<script src="../js/qtexto.js?v=1796700640"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -609,13 +609,13 @@ const PAL=['#3A8CCB','#DDDD24','#EB6834','#1BAF7A','#7B61FF','#E0559B','#1F5F8F'
 const palText=c=>['#DDDD24','#C9A227','#2BB3C0','#8A93A6'].includes(c)?'#141A2E':'#FFFFFF';
 const lighten=(c,f=.45)=>{const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return `rgb(${[r,g,b].map(v=>Math.round(v+(255-v)*f)).join(',')})`;};
 let lastAnalysis=null;
-let INCB=(()=>{try{return localStorage.getItem('bqufu-incb')||'U';}catch(e){return 'U';}})(); /* banca da Análise de Incidência: U (UFU) ou F (FUVEST) */
+/* Análise de Incidência: a banca vem do filtro Banca da esquerda (uma, várias ou todas); inéditas nunca entram */
 const INCB_NOME={U:'UFU',F:'FUVEST',P:'UNESP',C:'UNICAMP',R:'FAMERP',M:'FAMEMA'};
-const incAnos=b=>{const a=B.filter(o=>o.bc===b&&(b!=='U'||o.a>=2015)).map(o=>o.a);return a.length?Math.min(...a)+' a '+Math.max(...a):'';};
-function analysis(L){L=L.filter(o=>o.bc===INCB&&(INCB!=='U'||(o.a>=2015&&o.p!=='2022-2C'))); /* a prova cancelada de 2022.2 não entra na incidência */ /* incidência = só provas oficiais da UFU de 2015 em diante (das provas antigas só entraram as questões que passaram na triagem) */
+const listaE=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+function analysis(L){L=L.filter(o=>INCB_NOME[o.bc]&&(o.bc!=='U'||(o.a>=2015&&o.p!=='2022-2C'))); /* a prova cancelada de 2022.2 não entra na incidência */ /* incidência = só provas oficiais da UFU de 2015 em diante (das provas antigas só entraram as questões que passaram na triagem) */
   const tot=L.length,cnt=k=>{const c={};L.forEach(o=>c[o[k]]=(c[o[k]]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]);};
   const d=$('fDisc').value,tt=topSel(),t=tt.length===1?tt[0]:'',anos=anoSel().map(String).sort();
-  const ctx={tot,d,t,anos:anos.length?anos.join(', '):incAnos(INCB),banca:INCB_NOME[INCB],niveis:nivSel().map(k=>LV[k]).join(', ')};
+  const ctx={tot,d,t,anos:anos.length?anos.join(', '):(L.length?Math.min(...L.map(o=>o.a))+' a '+Math.max(...L.map(o=>o.a)):''),banca:(()=>{const bs=Object.keys(INCB_NOME).filter(k=>L.some(o=>o.bc===k)).map(k=>INCB_NOME[k]);return bs.length===Object.keys(INCB_NOME).length?'todas as bancas':listaE(bs);})(),niveis:nivSel().map(k=>LV[k]).join(', ')};
   const charts=[];
   if(!d)charts.push({title:'Questões por disciplina',kind:'bars',rows:cnt('d')});
   else if(!t){charts.push({title:'Tópicos mais cobrados',kind:'donut',rows:cnt('t')});charts.push({title:'Subtópicos mais cobrados',kind:'bars',rows:cnt('s').slice(0,15)});}
@@ -643,19 +643,17 @@ function kpiData(L,ctx){
   const t=ctx.t?[ctx.t,L.length]:top('t'),s=top('s');
   return {t:{l:ctx.t?'Tópico escolhido':'Tópico mais cobrado',v:t[0],n:t[1],f:t[1]/L.length},s:{l:'Subtópico mais cobrado',v:s[0],n:s[1],f:s[1]/L.length}};
 }
-function incSel(){return `<div class="incb"><label for="incbSel">Banca analisada</label><select id="incbSel">${Object.entries(INCB_NOME).map(([k,v])=>`<option value="${k}"${k===INCB?' selected':''}>${v}</option>`).join('')}</select></div>`;}
-function ligaIncSel(){const sel=document.querySelector('#viewI #incbSel');if(sel)sel.onchange=()=>{INCB=sel.value;try{localStorage.setItem('bqufu-incb',INCB);}catch(e){}render(false);};}
 function renderI(L){
-  if(!analysis(L).L.length){$('viewI').innerHTML=incSel()+'<div class="empty">Nenhuma questão dessa banca com esses filtros.</div>';ligaIncSel();return;}
+  if(!analysis(L).L.length){$('viewI').innerHTML='<div class="empty">Nenhuma questão de prova oficial com esses filtros (as inéditas não entram na análise).</div>';return;}
   const A=analysis(L);lastAnalysis=A;const {ctx}=A;
   const ring=(f,c,lab)=>{const r=26,C=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" class="rv">${lab}</text></svg>`;};
   const K=kpiData(L,ctx);
   const card=(k,c)=>k.v?`<div class="kpi">${ring(k.f,c,Math.round(k.f*100)+'%')}<div><span>${k.l}</span><b class="nm" title="${esc(k.v)}">${esc(k.v)}</b><small>${pct(k.n,ctx.tot)} das questões · ${k.n} quest${k.n>1?'ões':'ão'}</small></div></div>`
     :`<div class="kpi"><span class="ico dash">—</span><div><span>${k.l}</span><b class="nm">—</b><small>${k.hint}</small></div></div>`;
-  let h=incSel()+`<div class="kpis"><div class="kpi k-a"><span class="ico">${ICO3('questoes_analisadas')}</span><div><span>Questões analisadas</span><b>${ctx.tot}</b><small>${esc(ctx.anos)}</small></div></div>
+  let h=`<div class="incb"><span>Banca analisada</span><b>${esc(ctx.banca)}</b></div><div class="kpis"><div class="kpi k-a"><span class="ico">${ICO3('questoes_analisadas')}</span><div><span>Questões analisadas</span><b>${ctx.tot}</b><small>${esc(ctx.anos)}</small></div></div>
   <div class="kpi"><span class="ico disc">${ctx.d?esc(ctx.d.slice(0,2).toUpperCase()):'—'}</span><div><span>Disciplina</span><b class="nm">${ctx.d?esc(ctx.d):'—'}</b><small>${ctx.d?'filtro escolhido':'escolha uma disciplina no filtro'}</small></div></div>
   ${card(K.t,'#3A8CCB')}${card(K.s,'#DDDD24')}</div>
-  <div class="anbar"><p class="note">Os gráficos seguem os filtros da esquerda. ${ctx.d?'':'Escolha uma disciplina para ver tópicos e subtópicos.'}</p><span class="anact"><span class="msg" id="anMsg" role="status"></span><button class="btn pri" id="anPdf">Baixar análise em PDF</button></span></div>`;
+  <div class="anbar"><p class="note">Os gráficos seguem os filtros da esquerda, inclusive o de Banca. ${ctx.d?'':'Escolha uma disciplina para ver tópicos e subtópicos.'}</p><span class="anact"><span class="msg" id="anMsg" role="status"></span><button class="btn pri" id="anPdf">Baixar análise em PDF</button></span></div>`;
   A.charts.forEach(c=>{
     if(c.kind==='donut'){const D=donutSVG(c.rows,ctx.tot);
       h+=`<section class="chart"><h3><i class="hi a"></i>${esc(c.title)}</h3><div class="dwrap">${D.svg}<div class="legend">${D.rows.map(([k,n],i)=>`<div class="lg"><i style="background:${PAL[i%PAL.length]}"></i><span>${esc(k)}</span><b>${pct(n,ctx.tot)}</b><small>${n}</small></div>`).join('')}</div></div></section>`;}
@@ -663,7 +661,7 @@ function renderI(L){
       h+=`<section class="chart"><h3><i class="hi b"></i>${esc(c.title)}</h3><div class="bars">${c.rows.map(([k,n],i)=>{const col=PAL[i%PAL.length];
         return `<div class="bar"><span class="bl" title="${esc(k)}">${esc(k)}</span><span class="bt"><span class="bf" style="width:${Math.max(n/mx*100,8)}%;background:linear-gradient(90deg,${lighten(col,.35)},${col});color:${palText(col)}">${pct(n,ctx.tot)}</span></span><span class="bv">${n} quest${n>1?'ões':'ão'}</span></div>`}).join('')}</div></section>`;}
   });
-  $('viewI').innerHTML=h;ligaIncSel();
+  $('viewI').innerHTML=h;
   $('anPdf').onclick=()=>savePdf(analysisPdf,'Análise de incidência '+ctx.banca+(ctx.d?' - '+ctx.d:'')+(ctx.t?' - '+ctx.t:''),$('anPdf'));
 }
 
@@ -673,7 +671,7 @@ async function svgToPng(svg,px){const blob=new Blob([svg],{type:'image/svg+xml'}
 async function analysisPdf(defName){
   const A=lastAnalysis,{ctx}=A,L0an=A.L;const F=await pdfFrame(defName),{doc,M,CW,BOT}=F;
   doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(94,102,112);
-  const info=`Questões objetivas da ${ctx.banca} · ${ctx.d||'todas as disciplinas'}${ctx.t?' · '+ctx.t:''} · anos: ${ctx.anos} · dificuldade: ${ctx.niveis}`;
+  const info=`Questões objetivas · ${ctx.banca} · ${ctx.d||'todas as disciplinas'}${ctx.t?' · '+ctx.t:''} · anos: ${ctx.anos} · dificuldade: ${ctx.niveis}`;
   const il=doc.splitTextToSize(info,CW);doc.text(il,F.W/2,F.y-2,{align:'center'});F.y+=il.length*4+4;
   // KPIs
   const KD=kpiData(L0an,ctx);const K=[['QUESTÕES',String(ctx.tot),'#222322'],['DISCIPLINA',ctx.d||'—','#3A8CCB']];
@@ -717,7 +715,7 @@ function render(reset=true){if(reset)shown=20;
     atualizaStatL(L);renderQ(L);if($('lsSim'))$('lsSim').onclick=simbComeca;$('lsSai').onclick=()=>modoLista(false);$('lsMis').onclick=()=>{for(let i=cart.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cart[i],cart[j]]=[cart[j],cart[i]];}renderCart();render();};return;}
   const L=filtered();
   if($('viewI').hidden&&semFiltro()&&!TODAS){{const bs=bancaSel(),bc=bs.length===1?bs[0]:'',n=B.filter(bancaOk).length;$('count').innerHTML=`<b>${n}</b><span>${bc==='I'?'questões inéditas':bc==='U'?'questões das provas da UFU':bc==='F'?'questões das provas da FUVEST':bc==='P'?'questões das provas da UNESP':bc==='C'?'questões das provas da UNICAMP':bc==='R'?'questões das provas da FAMERP':bc==='M'?'questões das provas da FAMEMA':'questões no banco'} · escolha a disciplina para começar</span>`;}telaDiscs();return;}
-  $('count').innerHTML=`<b>${L.length}</b><span>questões encontradas<span class="stq" id="stq"></span></span>`;atualizaStat();$('viewI').hidden?renderQ(L):renderI(filtered(true));}
+  $('count').innerHTML=`<b>${L.length}</b><span>questões encontradas<span class="stq" id="stq"></span></span>`;atualizaStat();$('viewI').hidden?renderQ(L):renderI(L);}
 function renderCart(){
   $('cartList').innerHTML=cart.map((id,n)=>{const o=B.find(x=>x.i===id);return `<div class="li"><b>${n+1}</b><span title="${esc(label(o)+' · '+o.s)}">${esc(o.d)} · ${esc(o.s)}</span><button aria-label="Subir" data-m="up" data-i="${id}">↑</button><button aria-label="Remover" data-m="rm" data-i="${id}">×</button></div>`}).join('');
   $('cartInfo').textContent=cart.length?`${cart.length} ${cart.length>1?'questões selecionadas':'questão selecionada'}.`:'Clique em “Adicionar à lista” nas questões. Elas saem numeradas 1, 2, 3… na ordem em que você escolher.';
@@ -1126,7 +1124,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796700402" defer></script>
-<script src="../js/menu.js?v=1796700402" defer></script>
+<script src="../js/presenca.js?v=1796700640" defer></script>
+<script src="../js/menu.js?v=1796700640" defer></script>
 </body>
 </html>
