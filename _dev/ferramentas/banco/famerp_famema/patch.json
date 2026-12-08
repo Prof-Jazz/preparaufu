@@ -1,0 +1,184 @@
+{
+ "M2020_25": {
+  "blocos": [
+   [
+    "fig",
+    [
+     "R1",
+     240
+    ]
+   ],
+   [
+    "ref",
+    "(www.mymodernmet.com)"
+   ],
+   [
+    "p",
+    "Considerado um dos maiores do mundo, o mapa de Urbano Monte, elaborado no século XVI, apresenta como particularidade a"
+   ],
+   [
+    "alt",
+    "A exatidão das distâncias."
+   ],
+   [
+    "alt",
+    "B conservação das formas continentais."
+   ],
+   [
+    "alt",
+    "C ausência de deformações."
+   ],
+   [
+    "alt",
+    "D projeção polar."
+   ],
+   [
+    "alt",
+    "E precisão da região Antártida."
+   ]
+  ],
+  "obs": "coordenador: mapa recortado da página",
+  "recortes_pag": {
+   "R1": [
+    7,
+    52,
+    48,
+    298,
+    294
+   ]
+  }
+ },
+ "R2021_70": {
+  "blocos": [
+   [
+    "p",
+    "Em certos exames de medicina nuclear, uma substância radioativa é administrada ao paciente que, posteriormente, é acomodado em um aparelho. Quando o elemento radioativo decai, os detectores do aparelho captam parte dos fótons emitidos."
+   ],
+   [
+    "fig",
+    [
+     "f0",
+     160
+    ]
+   ],
+   [
+    "ref",
+    "(www.radiologycafe.com. Adaptado.)"
+   ],
+   [
+    "p",
+    "Sabe-se que a energia associada a um fóton está relacionada com a frequência da radiação pela expressão E_{f} = h · f, sendo h a constante de Planck, cujo valor é 6,63 × 10^{–34} J·s. Suponha que o elemento radioativo utilizado em um desses exames seja o tecnécio-99m, que emite radiação cujos fótons têm energia associada de 2,24 × 10^{–14}J, e considere os detectores de radiação sensíveis às faixas de frequência indicadas na tabela."
+   ],
+   [
+    "tbl",
+    [
+     [
+      "Detector",
+      "Faixa de sensibilidade (Hz)"
+     ],
+     [
+      "I",
+      "$10^{12}$ a $10^{13}$"
+     ],
+     [
+      "V",
+      "$10^{13}$ a $10^{14}$"
+     ],
+     [
+      "U",
+      "$10^{16}$ a $10^{17}$"
+     ],
+     [
+      "X",
+      "$10^{17}$ a $10^{18}$"
+     ],
+     [
+      "G",
+      "$10^{19}$ a $10^{20}$"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Para que possam captar os fótons emitidos pelo tecnécio-99m, os detectores utilizados no aparelho devem ser do tipo"
+   ],
+   [
+    "alt",
+    "A X."
+   ],
+   [
+    "alt",
+    "B G."
+   ],
+   [
+    "alt",
+    "C V."
+   ],
+   [
+    "alt",
+    "D I."
+   ],
+   [
+    "alt",
+    "E U."
+   ]
+  ]
+ },
+ "R2020_60": {
+  "blocos": [
+   [
+    "p",
+    "Um hidrocarboneto insaturado, ao sofrer oxidação com permanganato de potássio em meio ácido, produziu três compostos diferentes, conforme a equação:"
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     360
+    ]
+   ],
+   [
+    "p",
+    "A fórmula estrutural desse hidrocarboneto é"
+   ],
+   [
+    "altimgs",
+    [
+     [
+      "A",
+      "f1",
+      200
+     ],
+     [
+      "B",
+      "R2",
+      140
+     ],
+     [
+      "C",
+      "f3",
+      200
+     ],
+     [
+      "D",
+      "f4",
+      200
+     ],
+     [
+      "E",
+      "f5",
+      200
+     ]
+    ]
+   ]
+  ],
+  "recortes": {
+   "R2": [
+    45,
+    272,
+    395,
+    330
+   ]
+  }
+ }
+}

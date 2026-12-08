@@ -1,0 +1,4 @@
+- R2021_70: tabela com limite inferior "1012" em vez de 10^12.
+- R2020_60: alternativa B com estrutura errada (recorte trocado).
+- R2023_72: falta "n" em "as n filas de assentos".
+- R2023_78: retas PR, PQ, QR sem a seta dupla.
