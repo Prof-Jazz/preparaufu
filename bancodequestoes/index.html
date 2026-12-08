@@ -352,7 +352,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
     <div><label class="t" for="fDisc">Disciplina</label><select id="fDisc"></select></div>
     <div><label class="t" id="lTop">Tópico <span class="hint">(pode marcar vários)</span></label><div class="ms" id="fTop" data-lbl="lTop" data-tudo="Todos" data-um="tópico" data-uns="tópicos"></div></div>
     <div id="boxSub" hidden><label class="t" id="lSub">Subtópico <span class="hint">(pode marcar vários)</span></label><div class="ms" id="fSub" data-lbl="lSub" data-tudo="Todos" data-um="subtópico" data-uns="subtópicos"></div></div>
-    <div><label class="t" id="lAno">Ano <span class="hint">(desmarque os que não quer)</span></label><div class="ms" id="fAno" data-lbl="lAno" data-cheio="1" data-tudo="Todos os anos" data-um="ano" data-uns="anos"></div></div>
+    <div><label class="t" id="lAno">Ano <span class="hint">(pode marcar vários)</span></label><div class="ms" id="fAno" data-lbl="lAno" data-tudo="Todos os anos" data-um="ano" data-uns="anos"></div></div>
     <div><label class="t" id="lNivel">Dificuldade <span class="hint">(desmarque as que não quer)</span></label><div class="ms" id="fNivel" data-lbl="lNivel" data-cheio="1" data-tudo="Todas" data-um="nível" data-uns="níveis"></div></div>
     <div><label class="t" for="fResp">Minhas respostas</label><select id="fResp"><option value="">Todas as questões</option><option value="nao">Ainda não respondi</option><option value="err">Que eu errei</option><option value="ok">Que eu acertei</option></select></div>
     <label class="chip"><input type="checkbox" id="fAnul" checked> Incluir anuladas</label>
@@ -379,7 +379,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796700640';var K='bqufu-recarga-';
+<script>(function(){var V='1796700965';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -405,7 +405,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796700640"></script>
+<script src="../js/qtexto.js?v=1796700965"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -572,7 +572,7 @@ window.__estado=()=>({bancas:bancaSel(),disc:$('fDisc').value,tops:topSel(),subs
 function voltaBanco(){const V=window.__volta;if(!V||!V.x)return false;const x=V.x;window.__volta=null;
   try{MS.fBanca.sel.clear();(x.bancas||(x.banca?[x.banca]:[])).forEach(v=>MS.fBanca.sel.add(v));$('fDisc').value=x.disc||'';msLimpa();cascade();(x.tops||(x.top?[x.top]:[])).forEach(v=>MS.fTop.sel.add(v));cascade();(x.subs||[]).forEach(v=>MS.fSub.sel.add(v));cascade();
     $('fBusca').value=x.busca||'';$('fResp').value=x.resp||'';$('fAnul').checked=x.anul!==false;
-    MS.fAno.sel.clear();(x.anos&&x.anos.length?x.anos.map(String):MS.fAno.itens.map(([v])=>v)).forEach(v=>MS.fAno.sel.add(v));msLista(MS.fAno);
+    MS.fAno.sel.clear();(x.anos||[]).map(String).forEach(v=>MS.fAno.sel.add(v));msLista(MS.fAno);msTopo(MS.fAno);
     MS.fNivel.sel.clear();(x.niveis&&x.niveis.length?x.niveis:['F','M','D']).forEach(v=>MS.fNivel.sel.add(v));msLista(MS.fNivel);
     TODAS=!!x.TODAS;LISTA=!!x.LISTA;MURAL=!!x.MURAL;ERROS=!!x.ERROS;VERQ=x.VERQ||null;
     const k=x.aba||'ltF';['ltF','ltL','ltP'].forEach(z=>$(z).classList.toggle('on',z===k));$('pFil').hidden=k!=='ltF';$('pCart').hidden=k!=='ltL';$('pPost').hidden=k!=='ltP';
@@ -1070,7 +1070,7 @@ function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.jso
   ['fBusca','fAnul','fResp'].forEach(id=>$(id).addEventListener('input',()=>render()));
   $('fDisc').addEventListener('input',()=>{msLimpa();cascade();render();});
   document.addEventListener('mousedown',ev=>{Object.values(MS).forEach(m=>{if(!m.el.contains(ev.target))msFecha(m);});});
-  $('reset').onclick=()=>{TODAS=false;msLimpa();MS.fBanca.sel.clear();['fBusca','fDisc','fResp'].forEach(i=>$(i).value='');msEnche(MS.fAno);msEnche(MS.fNivel);$('fAnul').checked=true;cascade();render();};
+  $('reset').onclick=()=>{TODAS=false;msLimpa();MS.fBanca.sel.clear();['fBusca','fDisc','fResp'].forEach(i=>$(i).value='');MS.fAno.sel.clear();msLista(MS.fAno);msTopo(MS.fAno);msEnche(MS.fNivel);$('fAnul').checked=true;cascade();render();};
   lerLista();
   if(!voltaBanco())render();renderCart();
 }).catch(()=>{$('viewQ').innerHTML='<div class="empty">Não foi possível carregar o banco. Recarregue a página.</div>';});}
@@ -1124,7 +1124,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796700640" defer></script>
-<script src="../js/menu.js?v=1796700640" defer></script>
+<script src="../js/presenca.js?v=1796700965" defer></script>
+<script src="../js/menu.js?v=1796700965" defer></script>
 </body>
 </html>
