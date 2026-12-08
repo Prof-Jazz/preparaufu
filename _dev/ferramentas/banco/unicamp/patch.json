@@ -1,0 +1,175 @@
+{
+ "C2022_32": {
+  "quebras": [
+   [
+    "UN resolutions.",
+    "But still"
+   ],
+   [
+    "occupied.",
+    "And a hundred"
+   ],
+   [
+    "thousand dead.",
+    "And between"
+   ]
+  ]
+ },
+ "C2024_06": {
+  "vazio_apos": [
+   [
+    "je ne parle pas bien",
+    4
+   ]
+  ]
+ },
+ "C2027_71": {
+  "paralin": [
+   [
+    "(Adaptado de WEIL",
+    "ref"
+   ]
+  ]
+ },
+ "C2026_64": {
+  "paralin": [
+   [
+    "(ASSIS, M. de. Casa Velha",
+    "ref"
+   ]
+  ]
+ },
+ "C2025_19": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    "autoext",
+    [
+     "C2025_18",
+     10,
+     36,
+     "pl"
+    ]
+   ],
+   [
+    "auto",
+    [
+     3,
+     8
+    ]
+   ]
+  ],
+  "estilos": [
+   [
+    "Parable of the Talents.",
+    "i"
+   ]
+  ],
+  "obs": "coordenador: Texto 2 (poema) trazido da extração da 18, sem redigitar"
+ },
+ "C2020_63": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     0
+    ]
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     230
+    ]
+   ],
+   [
+    "ref",
+    "(Arnaldo Antunes, \\it{Psia}. São Paulo: Iluminuras, 2012.)"
+   ],
+   [
+    "auto",
+    [
+     5,
+     5
+    ]
+   ],
+   [
+    "auto",
+    [
+     7,
+     10
+    ]
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    16,
+    60,
+    409,
+    460
+   ]
+  },
+  "obs": "coordenador: poema visual mantido como recorte do quadro (disposição espacial dos versos)"
+ },
+ "C2027_61": {
+  "centraliza_tabela": true
+ },
+ "C2022_25": {
+  "blocos": [
+   [
+    "p",
+    "A palavra “\\it{cringe}” viralizou nas redes sociais no Brasil em 2021. Observe sua definição, em português, apontada pelo “Dicionário Informal” on-line:"
+   ],
+   [
+    "quadro",
+    [
+     "Vergonha alheia;",
+     "**Exemplo de uso da palavra cringe:**",
+     "\\it{A cena que presenciamos ontem foi muito} **\\it{cringe}**\\it{.}",
+     "\\it{É cada situação} **\\it{cringe}** \\it{que presenciamos.}",
+     "\\it{Não consigo nem ver, de tão} **\\it{cringe}**\\it{.}"
+    ]
+   ],
+   [
+    "p",
+    "Veja, agora, a definição da mesma palavra pelo “Cambridge Dictionary”, também em versão on-line:"
+   ],
+   [
+    "quadro",
+    [
+     "to suddenly move away from someone or something because you are frightened",
+     "to feel very embarrassed:",
+     "• \\it{I} **\\it{cringed}** \\it{at the sight of my dad dancing.}"
+    ]
+   ],
+   [
+    "ref",
+    "(Disponível em: https://www.dicionarioinformal.com.br/diferenca-entre/cringe/inglês/; https://dictionary.cambridge.org/us/dictionary/english/cringe. Acessado em 05/07/2021.)"
+   ],
+   [
+    "auto",
+    [
+     15,
+     20
+    ]
+   ]
+  ]
+ },
+ "C2026_17": {
+  "cores_tabela": [
+   "7AC143",
+   "FDD27E",
+   "F8F5C0",
+   "D9A0A0",
+   "E0C6E2",
+   "D9D9D9"
+  ]
+ }
+}

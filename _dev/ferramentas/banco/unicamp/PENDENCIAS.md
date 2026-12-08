@@ -1,0 +1,22 @@
+- Instrução de seção de Física ("use g = 10 m/s², π = 3"): acrescentada só em algumas (C2024_38, C2021_33, C2021_37). Padronizar: incluir em TODAS as questões da seção que trazem o quadro, sem citar números de questões.
+- C2024_33: espaço dentro da URL da referência ("cartografia/ convenc").
+- Subtópicos novos a conferir: Leitura de gráficos (Mat>Estatística), Período joanino, Classicismo, Quinhentismo, Niketche (Paulina Chiziane), Combustão e triângulo do fogo, Estudo dos gases.
+- Literatura: obras da lista UNICAMP -> "Obras indicadas" > "<obra> (UNICAMP)".
+- C2023_04 (Stella do Patrocínio) talvez LP; C2020_30, C2020_20 dúvida.
+- Física 2023 (29–36) e outros anos: quadro "Use os valores aproximados..." — padronizar (ver item 1).
+- mathx.runs: parágrafo começando com "**" perde asteriscos (C2023_34 contornado). Subtópicos novos: Estética (Fil antiga), Desigualdade e concentração de renda (Geo econômica).
+- C2022_38: tabela sem fundo preto nas 2 linhas (aceitável).
+- C2023_03 (LP) x C2023_04 (Lit/Stella): mesmo texto; decidir pelo comando de cada uma. C2022_57: conferir se "Sempre que necessário aproxime π = 3." entrou nela (veio presa à 56). Subtópico novo: Fungos (Bio).
+- C2025_18: revisor retirou Texto 2 (poema Octavia Butler) e "Para responder questão 19..." — auditoria confirmar que pertencem só à 19 e que a 19 os tem. Subtópicos novos: Filosofia política, Lógica matemática, Variação linguística (Ing), Dilatação térmica.
+- Lote 17: C2024_24 recorte fora da região (conferir no aplica final); C2024_20 Química x Matemática; subtópicos novos "Antiguidade Tardia e clima" (provavelmente trocar por Roma Antiga) e "Povos e comunidades tradicionais".
+- C2020_63: poema visual de Arnaldo Antunes sem 4 versos e sem disposição espacial -> usar o recorte do quadro como figura (não redigitar).
+- C2020_70: recorte da alternativa D passa da região (conferir no aplica).
+- C2024_06: falta linha em branco entre 1ª e 2ª estrofe (PENDENTE). C2024_02: texto comum faltava (revisor incluiu) — conferir extração dos compartilhados nos outros anos.
+- Obras UNICAMP citadas: Olhos d'Água (Conceição Evaristo), Casa Velha (Machado), Niketche, Quinhentismo? (Carta de Achamento) — padronizar como "Obras indicadas > <obra> (UNICAMP)". Subtópico novo "Epígrafe e paratexto".
+- C2022_32 PENDENTE: dividir versos com "quebras": [3] após "UN resolutions." ; [10] após "occupied." e após "thousand dead.".
+- C2022_25: quadros de definição sem cabeçalho -> usar ["tbl",[linhas,[1]]] (forma sem cabeçalho).
+- !! C2025_18/19: lote 20 tirou da 18 o Texto 2 (poema Octavia Butler); a 19 não tem o poema (PENDENTE no lote 21). Montar a 19 com o texto comum + Texto 2 copiados do XML automático da 18 (sem redigitar). Subtópico novo: Mary Wollstonecraft.
+- BUG aplica_lib estilos: em alternativa automática casa o run "D)\t" e duplica texto -> depois do aplica, varrer final.json por texto duplicado em alternativas; consertar estilos.
+- C2026_17: legenda colorida (Zona) virou tabela sem cores — considerar recortar a legenda junto com o mapa. Subtópico novo: Natureza e sociedade (Soc).
+- Ligaduras (ﬁ ﬂ ﬀ ﬃ ﬄ): normalizar globalmente no aplica.
+- C2027_61: versos centralizados no original; conferir verso "For those who bled". C2027_71: referência do Texto 2 em parágrafo próprio mas sem alinhamento à direita/menor -> aplicar estilo ref ao parágrafo.
