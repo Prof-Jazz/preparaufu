@@ -348,12 +348,12 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   <aside class="panel" id="pFil" aria-label="Filtros">
     <h2>Filtros</h2>
     <div><label class="t" for="fBusca">Busca</label><input id="fBusca" type="search" placeholder="palavra do enunciado ou tópico"></div>
-    <div><label class="t" id="lBanca">Banca <span class="hint">(pode marcar várias)</span></label><div class="ms" id="fBanca" data-lbl="lBanca" data-tudo="Todas" data-um="banca" data-uns="bancas"></div></div>
+    <div><label class="t" id="lBanca">Banca</label><div class="ms" id="fBanca" data-lbl="lBanca" data-tudo="Todas" data-um="banca" data-uns="bancas"></div></div>
     <div><label class="t" for="fDisc">Disciplina</label><select id="fDisc"></select></div>
-    <div><label class="t" id="lTop">Tópico <span class="hint">(pode marcar vários)</span></label><div class="ms" id="fTop" data-lbl="lTop" data-tudo="Todos" data-um="tópico" data-uns="tópicos"></div></div>
-    <div id="boxSub" hidden><label class="t" id="lSub">Subtópico <span class="hint">(pode marcar vários)</span></label><div class="ms" id="fSub" data-lbl="lSub" data-tudo="Todos" data-um="subtópico" data-uns="subtópicos"></div></div>
-    <div><label class="t" id="lAno">Ano <span class="hint">(pode marcar vários)</span></label><div class="ms" id="fAno" data-lbl="lAno" data-tudo="Todos os anos" data-um="ano" data-uns="anos"></div></div>
-    <div><label class="t" id="lNivel">Dificuldade <span class="hint">(desmarque as que não quer)</span></label><div class="ms" id="fNivel" data-lbl="lNivel" data-cheio="1" data-tudo="Todas" data-um="nível" data-uns="níveis"></div></div>
+    <div><label class="t" id="lTop">Tópico</label><div class="ms" id="fTop" data-lbl="lTop" data-tudo="Todos" data-um="tópico" data-uns="tópicos"></div></div>
+    <div id="boxSub" hidden><label class="t" id="lSub">Subtópico</label><div class="ms" id="fSub" data-lbl="lSub" data-tudo="Todos" data-um="subtópico" data-uns="subtópicos"></div></div>
+    <div><label class="t" id="lAno">Ano</label><div class="ms" id="fAno" data-lbl="lAno" data-tudo="Todos os anos" data-um="ano" data-uns="anos"></div></div>
+    <div><label class="t" id="lNivel">Dificuldade</label><div class="ms" id="fNivel" data-lbl="lNivel" data-cheio="1" data-tudo="Todas" data-um="nível" data-uns="níveis"></div></div>
     <div><label class="t" for="fResp">Minhas respostas</label><select id="fResp"><option value="">Todas as questões</option><option value="nao">Ainda não respondi</option><option value="err">Que eu errei</option><option value="ok">Que eu acertei</option></select></div>
     <label class="chip"><input type="checkbox" id="fAnul" checked> Incluir anuladas</label>
     <button class="btn" id="reset">Limpar filtros</button>
@@ -379,7 +379,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796700965';var K='bqufu-recarga-';
+<script>(function(){var V='1796701103';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -405,7 +405,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796700965"></script>
+<script src="../js/qtexto.js?v=1796701103"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -1124,7 +1124,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796700965" defer></script>
-<script src="../js/menu.js?v=1796700965" defer></script>
+<script src="../js/presenca.js?v=1796701103" defer></script>
+<script src="../js/menu.js?v=1796701103" defer></script>
 </body>
 </html>
