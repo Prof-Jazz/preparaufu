@@ -673,7 +673,7 @@
 },
 "U2024_57": {
 "d": "Artes",
-"t": "Artes visuais",
+"t": "Arte Moderna e Contemporânea",
 "s": "Pop Art",
 "n": "F"
 },
@@ -1531,8 +1531,8 @@
 },
 "U2025_60": {
 "d": "Artes",
-"t": "Artes visuais",
-"s": "Arte contemporânea",
+"t": "Arte Moderna e Contemporânea",
+"s": "Arte conceitual",
 "n": "F"
 },
 "U2021_11": {
@@ -1591,7 +1591,7 @@
 },
 "U2021_20": {
 "d": "Artes",
-"t": "Artes visuais",
+"t": "História da Arte Geral",
 "s": "Neoclassicismo",
 "n": "M"
 },
@@ -1861,7 +1861,7 @@
 },
 "U2022_15": {
 "d": "Artes",
-"t": "Artes visuais",
+"t": "História da Arte Geral",
 "s": "Romantismo",
 "n": "F"
 },
@@ -1891,8 +1891,8 @@
 },
 "U2022_20": {
 "d": "Artes",
-"t": "Artes visuais",
-"s": "Vanguardas europeias",
+"t": "Arte Moderna e Contemporânea",
+"s": "Surrealismo",
 "n": "M"
 },
 "U2020_21": {
@@ -1963,8 +1963,8 @@
 },
 "U2020_32": {
 "d": "Artes",
-"t": "Artes visuais",
-"s": "Arquitetura",
+"t": "História da Arte Geral",
+"s": "Arte Gótica",
 "n": "F"
 },
 "U2020_33": {
@@ -2065,8 +2065,8 @@
 },
 "U2026M_39": {
 "d": "Artes",
-"t": "Artes visuais",
-"s": "Vanguardas europeias",
+"t": "Arte Brasileira",
+"s": "Semana de Arte Moderna de 1922",
 "n": "M"
 },
 "U2026M_40": {
@@ -2929,7 +2929,7 @@
 },
 "U2021_33": {
 "d": "Artes",
-"t": "Artes visuais",
+"t": "História da Arte Geral",
 "s": "Renascimento",
 "n": "F"
 },
@@ -3229,8 +3229,8 @@
 },
 "U2025M_03": {
 "d": "Artes",
-"t": "Artes visuais",
-"s": "Vanguardas europeias",
+"t": "Arte Moderna e Contemporânea",
+"s": "Arte conceitual",
 "n": "M"
 },
 "U2025M_04": {
@@ -3475,7 +3475,7 @@
 },
 "U2020_20": {
 "d": "Artes",
-"t": "Artes visuais",
+"t": "História da Arte Geral",
 "s": "Renascimento",
 "n": "M"
 },
@@ -3949,8 +3949,8 @@
 },
 "U2027_39": {
 "d": "Artes",
-"t": "Artes visuais",
-"s": "Modernismo brasileiro",
+"t": "Arte Brasileira",
+"s": "Semana de Arte Moderna de 1922",
 "n": "M"
 },
 "U2027_40": {
@@ -4771,7 +4771,7 @@
 },
 "U2026_16": {
 "d": "Artes",
-"t": "Artes visuais",
+"t": "História da Arte Geral",
 "s": "Realismo",
 "n": "M"
 },
@@ -5551,8 +5551,8 @@
 },
 "U2025_15": {
 "d": "Artes",
-"t": "Artes visuais",
-"s": "Vanguardas europeias",
+"t": "Arte Moderna e Contemporânea",
+"s": "Surrealismo",
 "n": "M"
 },
 "U2025_16": {
