@@ -29,15 +29,30 @@
     ctx.fillStyle='rgba(40,52,74,0.14)';ctx.textAlign='center';ctx.textBaseline='middle';ctx.translate(w/2,h/2);ctx.rotate(-Math.PI/6);ctx.fillText(t,0,0);
     ctx.restore();ctx.save();var fr=Math.max(10,Math.round(w/70));ctx.font='600 '+fr+'px Arial, sans-serif';ctx.fillStyle='rgba(40,52,74,0.55)';ctx.textAlign='center';
     ctx.fillText('Material exclusivo de '+t+' · PREPARA UFU',w/2,h-fr*0.9);ctx.restore();}
-  window.visorMostra=async function(box,obterBlob,info){box.hidden=false;box.innerHTML='<p class="vmsg">Abrindo…</p>';
+  /* PDF: só as páginas perto da tela ficam desenhadas (IntersectionObserver); as que saem de perto são apagadas.
+     Antes desenhava TODAS as páginas em resolução dobrada: numa apostila grande passava de 1 GB e o Safari do iPad
+     derrubava a página ("Um problema ocorreu repetidamente", 08/12/2026). Cada página também tem teto de pixels. */
+  var DOCV=null;
+  function fechaDoc(){if(DOCV){try{DOCV.obs.disconnect();}catch(e){}try{DOCV.doc.destroy();}catch(e){}DOCV=null;}}
+  function solta(d){var c=d.querySelector('canvas');if(c){c.width=0;c.height=0;c.remove();}d._ok=false;}
+  window.visorMostra=async function(box,obterBlob,info){fechaDoc();box.hidden=false;box.innerHTML='<p class="vmsg">Abrindo…</p>';
     try{var blob=await obterBlob();
-      if(visorEhPdf(info)){var lib=await libPdf();var doc=await lib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;
+      if(visorEhPdf(info)){var lib=await libPdf();var doc=await lib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;blob=null;
         box.innerHTML='<div class="vtopo"><b>'+esc(info.nome)+'</b><span>'+doc.numPages+' página'+(doc.numPages>1?'s':'')+'</span><button class="btn vfecha" type="button">Fechar</button></div><div class="vpags"></div>';
-        box.querySelector('.vfecha').onclick=function(){box.hidden=true;box.innerHTML='';};
-        var pags=box.querySelector('.vpags'),larg=Math.min(pags.clientWidth||box.clientWidth||800,1100),dpr=Math.min(2,window.devicePixelRatio||1);
-        for(var i=1;i<=doc.numPages;i++){if(!box.isConnected||box.hidden)return;var pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),esc_=larg/v0.width,vp=pg.getViewport({scale:esc_*dpr});
-          var c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);c.style.width='100%';c.oncontextmenu=function(e){e.preventDefault();};pags.appendChild(c);
-          var ctx=c.getContext('2d');await pg.render({canvasContext:ctx,viewport:vp}).promise;}
+        box.querySelector('.vfecha').onclick=function(){fechaDoc();box.hidden=true;box.innerHTML='';};
+        var pags=box.querySelector('.vpags'),larg=Math.min(pags.clientWidth||box.clientWidth||800,1100),dpr=Math.min(2,window.devicePixelRatio||1),MAXPX=4e6;
+        var p1=await doc.getPage(1),r1=p1.getViewport({scale:1});
+        var desenha=async function(d){if(d._ok||d._indo)return;d._indo=true;
+          try{var pg=await doc.getPage(+d.dataset.p),v0=pg.getViewport({scale:1});d.style.aspectRatio=v0.width+'/'+v0.height;
+            var s=(d.clientWidth||larg)/v0.width*dpr,px=v0.width*v0.height*s*s;if(px>MAXPX)s*=Math.sqrt(MAXPX/px);
+            var vp=pg.getViewport({scale:s}),c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);c.oncontextmenu=function(e){e.preventDefault();};
+            await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;try{pg.cleanup();}catch(e){}
+            if(!d._vis||!d.isConnected){c.width=0;c.height=0;}else{solta(d);d.appendChild(c);d._ok=true;}
+          }catch(e){}finally{d._indo=false;}
+          if(d._vis&&!d._ok&&d.isConnected&&DOCV&&DOCV.doc===doc)desenha(d);};
+        var obs=new IntersectionObserver(function(es){es.forEach(function(e){var d=e.target;d._vis=e.isIntersecting;if(e.isIntersecting)desenha(d);else solta(d);});},{root:pags,rootMargin:'1400px 0px'});
+        DOCV={doc:doc,obs:obs};
+        for(var i=1;i<=doc.numPages;i++){var d=document.createElement('div');d.className='vpg';d.dataset.p=i;d.style.aspectRatio=r1.width+'/'+r1.height;pags.appendChild(d);obs.observe(d);}
       }else if(visorEhImg(info)){var bmp=await createImageBitmap(blob);var c2=document.createElement('canvas');c2.width=bmp.width;c2.height=bmp.height;var x2=c2.getContext('2d');x2.drawImage(bmp,0,0);
         c2.style.maxWidth='100%';c2.oncontextmenu=function(e){e.preventDefault();};
         box.innerHTML='<div class="vtopo"><b>'+esc(info.nome)+'</b><button class="btn vfecha" type="button">Fechar</button></div><div class="vpags"></div>';box.querySelector('.vpags').appendChild(c2);
@@ -63,6 +78,7 @@
     '.vbt{display:inline-grid;place-items:center;width:40px;height:40px;padding:0}'+
     '.visor{border:1px solid var(--line,#3a4256);border-radius:14px;background:var(--card,#101a2b);padding:10px;margin:-2px 0 4px}.visor[hidden]{display:none}'+
     '.visor .vtopo{display:flex;align-items:center;gap:10px;margin:0 2px 10px}.visor .vtopo b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.visor .vtopo span{color:var(--muted,#8a94a6);font-size:13px}'+
+    '.visor .vpg{width:100%;max-width:1100px;flex:none;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}.visor .vpg canvas{display:block;width:100%;height:100%;box-shadow:none}'+
     '.visor .vpags{display:flex;flex-direction:column;gap:10px;align-items:center;max-height:80vh;overflow:auto;border-radius:10px;background:#525659;padding:10px}.visor canvas{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35);border-radius:2px;user-select:none}'+
     '.visor .vmsg{margin:6px 4px;color:var(--muted,#8a94a6)}';
   document.head.appendChild(css);
