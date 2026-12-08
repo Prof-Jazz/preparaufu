@@ -247,7 +247,7 @@ textarea{min-height:70px;resize:vertical}
 .resp i{width:12px;height:12px;border-radius:50%;background:var(--c)}
 .dlg .row3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
 @media (max-width:560px){.dlg .row3{grid-template-columns:1fr}}
-.btn.avisa{border-color:#3A8CCB;color:#3A8CCB;font-weight:700}.avst.nao{color:#C97A06;font-weight:600}
+.btn.avisa{border-color:#3A8CCB;color:#3A8CCB;font-weight:700}.btn.avisa[hidden]{display:none}.avst.nao{color:#C97A06;font-weight:600}
 .avisochoque{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.5);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13.5px}
 .negado{max-width:520px;margin:40px auto;text-align:center}
 .verq{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.verq>span{font-weight:700;font-size:13px;color:var(--mut,#8a93a6)}.vgrid{display:grid;grid-template-columns:repeat(var(--n),minmax(110px,1fr));gap:8px;flex:1;max-width:560px}.vb{border:1.5px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:8px 10px;font:700 13px var(--body,inherit);cursor:pointer;text-align:center}.vb.on{background:var(--c);border-color:var(--c);color:#fff}@media(max-width:560px){.vgrid{grid-template-columns:repeat(3,1fr)}}
@@ -287,7 +287,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796753875';var K='bqufu-recarga-';
+<script>(function(){var V='1796772871';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -484,7 +484,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
   const k=novo?dia:iso(ini(a)),i0=novo?minIni:ini(a).getHours()*60+ini(a).getMinutes(),f0=novo?Math.min(i0+30,23*60+59):fim(a).getHours()*60+fim(a).getMinutes();
   let esc_al=novo?(pre?ALUNOS.find(x=>x.email===pre)||null:null):!a.email?null:ALUNOS.find(x=>x.email===a.email)||{email:a.email,nome:a.nome,tipo:''};let todos=false;
   const resp0=novo?(VER||EMAIL):a.responsavel;
-  const [dl,fecha]=dialogo(`<div class="top"><div><h3>${novo?'Reservar horário':livre(a)?'Horário livre':'Atendimento'}</h3><p>${novo?'Escolha o aluno agora ou deixe o horário livre e atribua depois.':livre(a)?'Escolha o aluno para este horário. Depois de salvar, use "Avisar aluno" quando quiser.':'Alterar, remarcar ou cancelar. Salvar não avisa o aluno: use "Avisar aluno" quando quiser.'}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
+  const [dl,fecha]=dialogo(`<div class="top"><div><h3>${novo?'Reservar horário':livre(a)?'Horário livre':'Atendimento'}</h3><p>${novo?'Escolha o aluno agora ou deixe o horário livre e atribua depois.':livre(a)?'Escolha o aluno para este horário. "Avisar aluno" salva e já avisa; "Salvar" só salva.':'Alterar, remarcar ou cancelar. "Avisar aluno" salva e já avisa; "Salvar" só salva.'}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
    <form class="bd" autocomplete="off">
     <div class="f busca"><b style="font-size:14px">Aluno <span class="pend" style="font-weight:400;margin:0">(opcional: sem aluno, o horário fica livre para atribuir depois)</span></b><input type="search" id="bAl" placeholder="Digite para buscar o nome do aluno…" value="${esc_al?esc(esc_al.nome):''}"><div class="lst" id="lAl"></div><label class="chk"><input type="checkbox" id="todosAl"> mostrar também quem já tem atendimento marcado</label></div>
     <div class="row3"><label class="f">Dia<input type="date" name="dia" value="${k}" required></label><label class="f">Começa<input type="time" name="ini" step="300" value="${hm(i0)}" required></label><label class="f">Termina<input type="time" name="fim" step="300" value="${hm(f0)}" required></label></div>
@@ -495,7 +495,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
       <label class="f">Registro do atendimento <span class="pend" style="font-weight:400;margin:0">(o que foi discutido · só a equipe vê)</span><textarea name="reg" rows="4" placeholder="Pontos conversados, combinados, próximos passos…">${esc(a.registro||'')}</textarea></label></div>`}
     <label class="f">Observação interna <span class="pend" style="font-weight:400;margin:0">(só a equipe vê)</span><textarea name="obs" rows="2" placeholder="ex.: revisar o plano de Química; falar sobre o simulado">${novo?'':esc(a.obs||'')}</textarea></label>
     <div id="chq"></div><p class="msg"></p>
-    <div class="btns"><button class="btn pri" type="submit" id="btSalva"></button>${novo||livre(a)||a.cancelado?'':`<button class="btn avisa" type="button" data-x="avisa">${a.avisado_em?'Avisar de novo':'Avisar aluno'}</button>`}${novo||livre(a)?'':a.cancelado?'<button class="btn" type="button" data-x="reat">Reativar</button>':'<button class="btn del" type="button" data-x="canc">Cancelar atendimento</button>'}${novo?'':'<button class="btn del" type="button" data-x="del" title="Apaga sem avisar o aluno">Excluir</button>'}<button class="btn" type="button" data-fecha>Fechar</button></div>
+    <div class="btns"><button class="btn pri" type="submit" id="btSalva"></button>${!novo&&a.cancelado?'':`<button class="btn avisa" type="button" data-x="avisa">${!novo&&a.avisado_em?'Avisar de novo':'Avisar aluno'}</button>`}${novo||livre(a)?'':a.cancelado?'<button class="btn" type="button" data-x="reat">Reativar</button>':'<button class="btn del" type="button" data-x="canc">Cancelar atendimento</button>'}${novo?'':'<button class="btn del" type="button" data-x="del" title="Apaga sem avisar o aluno">Excluir</button>'}<button class="btn" type="button" data-fecha>Fechar</button></div>
     ${novo||livre(a)||a.cancelado?'':`<p class="pend avst${a.avisado_em?'':' nao'}" style="margin:0">${!a.avisado_em?'O aluno ainda não foi avisado deste atendimento.':a.visto_em?'O aluno viu o aviso em '+new Date(a.visto_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'.':'Aviso enviado em '+new Date(a.avisado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'; o aluno ainda não viu.'}</p>`}
    </form>`);
   dl.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=fecha);
@@ -504,7 +504,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
      avisa() = mudou algo que o aluno vê (aluno, dia/horário, link, quem atende) e ainda não foi salvo: aí pede para salvar antes de avisar */
   const avisa=()=>{if(novo||livre(a)||!esc_al)return true;if(esc_al.email!==a.email)return true;let v;try{v=valores();}catch(e){return true;}
     return !v.ok||Math.abs(v.s-ini(a))>=60000||Math.abs(v.e-fim(a))>=60000||((f.link.value.trim()||null)!==(a.link||null))||(v.resp&&v.resp!==a.responsavel);};
-  const rotBt=()=>{const bt=dl.querySelector('#btSalva');bt.textContent=esc_al?(novo||livre(a)?'Reservar':'Salvar'):(novo?'Reservar horário livre':'Salvar horário livre');};
+  const rotBt=()=>{const ax_=dl.querySelector('[data-x=avisa]');if(ax_)ax_.hidden=!esc_al;const bt=dl.querySelector('#btSalva');bt.textContent=esc_al?(novo||livre(a)?'Reservar':'Salvar'):(novo?'Reservar horário livre':'Salvar horário livre');};
   f.addEventListener('input',rotBt);f.addEventListener('change',rotBt);
   const lista=()=>{const q=semAc(inp.value);const L=ALUNOS.filter(x=>!q||(esc_al&&q===semAc(esc_al.nome))||semAc(x.nome).includes(q)||semAc(x.email).includes(q))
       .filter(x=>{if(todos||(esc_al&&esc_al.email===x.email)||(!novo&&a.email===x.email))return true;const m=marcado(x.email);return !m||(!novo&&m.id===a.id);});
@@ -522,7 +522,10 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
     const D=esc_al?AT.filter(b=>(novo||b.id!==a.id)&&!b.cancelado&&b.email&&b.email===esc_al.email&&new Date(b.inicio)<v.e&&new Date(b.fim)>v.s):[];
     box.innerHTML=(C.length?`<div class="avisochoque">Choque de horário: ${esc(nomeResp(v.resp))} já tem ${C.map(b=>esc(nomeA(b))+' ('+hTxt(ini(b))+'–'+hTxt(fim(b))+')').join(', ')}.</div>`:'')+(D.length?`<div class="avisochoque" style="margin-top:6px">Este aluno já tem atendimento nesse horário.</div>`:'');};
   ['dia','ini','fim'].forEach(n=>f[n].addEventListener('input',checa));f.querySelectorAll('[name=resp]').forEach(r=>r.onchange=checa);checa();rotBt();
-  f.onsubmit=async ev=>{ev.preventDefault();const v=valores();
+  /* "Avisar aluno" (aparece assim que há aluno escolhido) = salva E avisa num clique só (avisado_em); "Salvar" só salva.
+     Pedido do Prof. Jazz (08/12): escolher o aluno, avisar e pronto, sem salvar e reabrir. */
+  const salva=async aviso=>{const v=valores();
+    if(aviso&&!esc_al){msg('Escolha o aluno antes de avisar.');inp.focus();return;}
     if(!esc_al&&inp.value.trim()){msg('Escolha o aluno na lista (ou apague o nome para deixar o horário livre).');inp.focus();return;}
     if(!v.ok){msg('O horário de término precisa ser depois do início.');return;}
     const link=f.link.value.trim();if(link&&!linkOk(link)){msg('O link precisa começar com https://');return;}
@@ -530,23 +533,19 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
     if(!novo&&a.email&&!esc_al&&!confirm('Tirar '+a.nome+' deste horário? O horário fica livre e o aluno deixa de ver o atendimento.'))return;
     const row={email:esc_al?esc_al.email:null,inicio:v.s.toISOString(),fim:v.e.toISOString(),link:link||null,responsavel:v.resp,obs:f.obs.value.trim()||null};
     if(!novo&&Math.abs(v.s-ini(a))<60000&&Math.abs(v.e-fim(a))<60000){row.inicio=a.inicio;row.fim=a.fim;} /* mesmo horário: não mexe (não gera aviso novo) */
+    if(aviso){row.avisado_em=new Date().toISOString();row.visto_em=null;}
     if(!novo&&f.real){const r_=f.real.checked&&esc_al;row.realizado_em=r_?(a.realizado_em||new Date().toISOString()):null;row.realizado_por=r_?(a.realizado_em?a.realizado_por||EMAIL:EMAIL):null;row.registro=f.reg.value.trim()||null;}
-    const bt=f.querySelector('[type=submit]');bt.disabled=true;msg('');
+    const bt=aviso?dl.querySelector('[data-x=avisa]'):f.querySelector('[type=submit]');bt.disabled=true;msg('');
     /* reserva nova COM aluno em cima de um horário livre da mesma pessoa: ocupa o horário livre (não fica duplicado nem continua na mensagem) */
     const sobre=novo&&esc_al?AT.filter(b=>b.id&&livre(b)&&!b.cancelado&&b.responsavel===v.resp&&ini(b)<v.e&&fim(b)>v.s):[];
     const alvoId=sobre.length?sobre[0].id:null;
     const r=alvoId?await SB.from('atendimentos').update(row).eq('id',alvoId):novo?await SB.from('atendimentos').insert(row).select('id'):await SB.from('atendimentos').update(row).eq('id',a.id);
-    const idSalvo=alvoId||(novo?((Array.isArray(r.data)?r.data[0]:r.data)||{}).id:a.id);
     if(!r.error&&sobre.length>1){const dentro=sobre.slice(1).filter(b=>ini(b)>=v.s&&fim(b)<=v.e).map(b=>b.id);if(dentro.length)await SB.from('atendimentos').delete().in('id',dentro);}
     bt.disabled=false;if(r.error){msg('Não foi possível salvar: '+r.error.message);return;}
-    fecha();if(MODO==='agenda'){SEL=v.di;const d=parse(v.di);MES=new Date(d.getFullYear(),d.getMonth(),1);}await carregar();desenha();
-    /* salvo com aluno e ainda sem aviso: reabre o atendimento para o professor decidir se avisa agora */
-    const sv=esc_al&&idSalvo?AT.find(b=>b.id===idSalvo):null;if(sv&&!sv.avisado_em&&!sv.cancelado)editar(sv,null,null,null,'Salvo. O aluno ainda não foi avisado: clique em "Avisar aluno" quando quiser.');};
+    fecha();if(MODO==='agenda'){SEL=v.di;const d=parse(v.di);MES=new Date(d.getFullYear(),d.getMonth(),1);}await carregar();desenha();};
+  f.onsubmit=ev=>{ev.preventDefault();salva(false);};
   if(msg0)msg(msg0);
-  const ax=dl.querySelector('[data-x=avisa]');if(ax)ax.onclick=async()=>{if(avisa()){msg('Salve as mudanças antes de avisar o aluno.');return;}
-    ax.disabled=true;const r=await SB.from('atendimentos').update({avisado_em:new Date().toISOString(),visto_em:null}).eq('id',a.id);ax.disabled=false;
-    if(r.error){msg('Não foi possível avisar: '+r.error.message);return;}
-    fecha();await carregar();desenha();const sv=AT.find(b=>b.id===a.id);if(sv)editar(sv,null,null,null,'Aviso enviado. '+(sv.nome||'O aluno')+' verá o aviso na próxima vez que entrar na plataforma.');};
+  const ax=dl.querySelector('[data-x=avisa]');if(ax)ax.onclick=()=>salva(true);
   const cx=dl.querySelector('[data-x=canc]');if(cx)cx.onclick=async()=>{if(!confirm('Cancelar o atendimento de '+a.nome+'? O aluno recebe um aviso de cancelamento.'))return;
     const r=await SB.from('atendimentos').update({cancelado:true,avisado_em:new Date().toISOString()}).eq('id',a.id);if(r.error){msg(r.error.message);return;}fecha();await carregar();desenha();};
   const rx=dl.querySelector('[data-x=reat]');if(rx)rx.onclick=async()=>{const r=await SB.from('atendimentos').update({cancelado:false}).eq('id',a.id);if(r.error){msg(r.error.message);return;}fecha();await carregar();desenha();};
@@ -555,7 +554,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796753875" defer></script>
-<script src="../js/menu.js?v=1796753875" defer></script>
+<script src="../js/presenca.js?v=1796772871" defer></script>
+<script src="../js/menu.js?v=1796772871" defer></script>
 </body>
 </html>
