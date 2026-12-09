@@ -89,6 +89,7 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
 .cm.eu{align-self:flex-end;flex-direction:row-reverse}
 .cm.eu .bal{background:#2C6FA6;border-color:#2C6FA6;color:#fff;border-radius:16px 16px 5px 16px}
 .cnome{display:flex;align-items:center;gap:6px;font:700 13px var(--body);margin-bottom:2px}
+.espera{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:rgba(232,163,23,.16);color:#E8A317;font:700 12px var(--body)}
 .badge{font:700 10.5px var(--body);padding:2px 7px;border-radius:999px}
 .badge.prof{background:rgba(221,221,36,.2);color:#C9C91E}.badge.equipe{background:rgba(58,140,203,.2);color:#6FB2E6}
 :root:not([data-theme="dark"]) .badge.prof{color:#8A8A00}
@@ -167,7 +168,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="on" href="./">Salinha de Apoio</a><a href="../estudos/">Sala de Estudos</a><a href="../bancodequestoes/">Banco de Questões</a><button id="sair">Sair</button></nav>
 </header>
 <main id="app" class="ap"><p class="pend">Carregando…</p></main>
-<script>(function(){var V='1796777747';var K='bqufu-recarga-';
+<script>(function(){var V='1796780798';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -206,7 +207,7 @@ const MIC='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="c
 const MAXSEG=180;  /* áudio de até 3 minutos */
 const fmtSeg=n=>`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}`;
 const CAM='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
-let UID='',EX=false,audio=null,REC=null,STAFF=false,ACAO=null,EDIT=null,DIA=null,DIAS=[],ARQ=false,MSGS=[],ONLINE=[],URLS={},ASSIN='',TEM_ANTIGAS=false,foto=null;
+let UID='',ADM=false,EX=false,audio=null,REC=null,STAFF=false,ACAO=null,EDIT=null,DIA=null,DIAS=[],ARQ=false,MSGS=[],ONLINE=[],URLS={},ASSIN='',TEM_ANTIGAS=false,foto=null;
 const hora=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 const diaTxt=t=>{const d=new Date(t),h=new Date();const k=x=>x.toDateString();const o=new Date(h);o.setDate(h.getDate()-1);
   if(k(d)===k(h))return 'Hoje';if(k(d)===k(o))return 'Ontem';return d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});};
@@ -218,7 +219,7 @@ async function entrar(){
   if(!session){location.replace('/?volta='+encodeURIComponent(location.pathname));return;}
   UID=session.user.id;
   const [{data:ar},{data:pap}]=await Promise.all([SB.rpc('minhas_areas'),SB.rpc('meu_papel')]);
-  STAFF=pap==='admin'||pap==='assessor';
+  STAFF=pap==='admin'||pap==='assessor';ADM=pap==='admin';
   if(!STAFF&&!(ar&&(ar.turma||ar.mentoria))){$('app').innerHTML='<div class="card vazio">Seu acesso não está liberado. Fale com o Prof. Jazz.</div>';return;}
   try{EX=STAFF&&!!sessionStorage.getItem('bqufu-exemplo');}catch(e){}
   limpaFotos();
@@ -247,17 +248,22 @@ function desenhaBase(){
    <aside class="side"><div class="card"><h3 class="st">Online agora <small id="nOn"></small></h3><div class="onl" id="onl"><p class="pend">…</p></div></div></aside></div>`;
   $('msgs').addEventListener('scroll',()=>{if(pertoDoFim()){const p=$('pill');if(p)p.remove();}});
   if(!EX)ligaEscrever();desenhaDia();}
-/* dia de estudo: a Salinha recomeça todo dia às 6h; os dias anteriores ficam no arquivo (só leitura) por 7 dias */
+/* Arquivamento MANUAL (pedido do Prof. Jazz, 08/12): a conversa fica aberta até ele clicar em "Arquivar esta conversa" (só ele vê;
+   apoio_arquivar). O arquivado fica em "Conversas arquivadas", por dia, só leitura, por 7 dias. Ver _dev/sql/apoio_arquivar.sql. */
 const diaNome=d=>{const [y,m,dd]=d.split('-').map(Number);const x=new Date(y,m-1,dd);const t=x.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});return t.charAt(0).toUpperCase()+t.slice(1);};
 function desenhaDia(){const b=$('dbar');if(!b)return;
-  b.innerHTML=DIA?`<span><b>Arquivo: ${esc(diaNome(DIA))}</b><br><small>Conversa daquele dia, só para leitura</small></span><span class="dir"><button type="button" class="btn" id="dArq">Dias anteriores</button><button type="button" class="btn pri" id="dHoje">Voltar para hoje</button></span>`
-    :`<span><b>Hoje</b><br><small>A conversa recomeça todo dia às 6h. Os dias anteriores ficam no arquivo por 7 dias.</small></span><span class="dir"><button type="button" class="btn" id="dArq">Dias anteriores</button></span>`;
+  b.innerHTML=DIA?`<span><b>Arquivada: ${esc(diaNome(DIA))}</b><br><small>Mensagens arquivadas daquele dia, só para leitura</small></span><span class="dir"><button type="button" class="btn" id="dArq">Conversas arquivadas</button><button type="button" class="btn pri" id="dHoje">Voltar para a conversa</button></span>`
+    :`<span><b>Conversa</b><br><small>As conversas arquivadas ficam disponíveis para leitura por 7 dias.</small></span><span class="dir">${ADM&&!EX?'<button type="button" class="btn" id="dArqv">Arquivar esta conversa</button>':''}<button type="button" class="btn" id="dArq">Conversas arquivadas</button></span>`;
+  const av_=$('dArqv');if(av_)av_.onclick=async()=>{if(!MSGS.length){alert('A conversa está vazia: não há nada para arquivar.');return;}
+    if(!confirm('Arquivar esta conversa? Ela sai da Salinha e fica em "Conversas arquivadas" (só leitura) por 7 dias. A Salinha começa uma conversa nova.'))return;
+    av_.disabled=true;const {data,error}=await SB.rpc('apoio_arquivar');av_.disabled=false;
+    if(error){alert('Não foi possível arquivar: '+error.message);return;}MSGS=[];ASSIN='';TEM_ANTIGAS=false;await carrega();};
   $('dArq').onclick=async()=>{ARQ=!ARQ;if(ARQ){try{const {data}=await SB.rpc('apoio_dias');DIAS=data||[];}catch(e){DIAS=[];}}desenhaArq();};
   const h=$('dHoje');if(h)h.onclick=()=>abreDia(null);
-  $('compw').hidden=!!DIA;$('arqav').innerHTML=DIA?'<div class="arqaviso">Este dia já passou: aqui é só para reler as explicações. Para perguntar ou responder, volte para hoje.</div>':'';}
+  $('compw').hidden=!!DIA;$('arqav').innerHTML=DIA?'<div class="arqaviso">Conversa arquivada: aqui é só para reler as explicações. Para perguntar ou responder, volte para a conversa.</div>':'';}
 function desenhaArq(){const a=$('arq');if(!ARQ){a.innerHTML='';return;}
   a.className='arq';a.innerHTML=DIAS.length?DIAS.map(d=>`<button type="button" data-dia="${d.dia}" class="${DIA===d.dia?'on':''}"><b>${esc(diaNome(d.dia))}</b><small>${d.mensagens} mensage${d.mensagens==1?'m':'ns'}</small></button>`).join('')
-    :'<p class="pend" style="grid-column:1/-1;margin:0">Ainda não há conversas dos últimos 7 dias no arquivo.</p>';
+    :'<p class="pend" style="grid-column:1/-1;margin:0">Ainda não há conversas arquivadas nos últimos 7 dias.</p>';
   a.querySelectorAll('[data-dia]').forEach(b=>b.onclick=()=>abreDia(b.dataset.dia));}
 async function abreDia(d){DIA=d;ARQ=false;ACAO=null;EDIT=null;$('arq').className='';desenhaArq();desenhaDia();$('msgs').innerHTML='<p class="pend" style="margin:auto">Carregando…</p>';await carrega();}
 
@@ -334,7 +340,7 @@ async function carrega(){const {data,error}=await SB.rpc('apoio_chat',{p_antes:n
 /* novas mensagens a cada 8 s: junta as últimas 60 com as mais antigas já abertas */
 async function atualiza(minha){if(DIA)return;const {data,error}=await SB.rpc('apoio_chat',{p_antes:null,p_lim:60,p_dia:null});if(error||!data)return;
   const s=JSON.stringify(data);if(s===ASSIN&&!minha)return;
-  const min=data.length?data[0].id:Infinity;const antes=data.length>=60?MSGS.filter(m=>m.id<min):[];  /* virou o dia (6h): a conversa recomeça */
+  const min=data.length?data[0].id:Infinity;const antes=data.length>=60?MSGS.filter(m=>m.id<min):[];  /* conversa arquivada pelo professor: a lista recomeça */
   if(data.length<60)TEM_ANTIGAS=false;const novas=data.filter(m=>!MSGS.some(x=>x.id===m.id));
   MSGS=antes.concat(data);ASSIN=s;await assina(data);const fim=pertoDoFim();
   if(EDIT&&!minha){return;}
@@ -354,7 +360,7 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
     /* mensagens seguidas da mesma pessoa (até 5 min) ficam agrupadas, sem repetir avatar e nome */
     const seq=ant&&ant.nome===m.nome&&ant.eu===m.eu&&(new Date(m.criado)-new Date(ant.criado))<300000;
     h+=`<div class="cm ${m.eu?'eu':m.papel}${seq?' seq':''}" data-id="${m.id}"><span class="mav">${m.eu?'':av(m.av,m.nome,36)}</span><div class="bal">
-      ${m.eu?'':`<div class="cnome">${esc(m.nome)} ${papelTag(m.papel)}</div>`}${corpo(m)}
+      ${m.eu?'':`<div class="cnome">${esc(m.nome)} ${papelTag(m.papel)}</div>`}${corpo(m)}${m.espera&&!DIA?'<div class="espera">Aguardando resposta</div>':''}
       ${EDIT===m.id?`<div class="ed"><textarea maxlength="2000" id="edTxt">${esc(m.texto)}</textarea><div class="acs"><span class="err" id="edErr"></span><button type="button" data-edc>Cancelar</button><button type="button" data-eds="${m.id}">Salvar</button></div></div>`:''}
       <div class="ctempo">${!EX&&STAFF&&!m.eu?`<button type="button" data-del="${m.id}">apagar</button>`:''}<span>${m.editado?'<span class="editada">editada · </span>':''}${hora(m.criado)}</span></div>
       ${!EX&&m.eu&&ACAO===m.id&&EDIT!==m.id?`<div class="acs"><button type="button" data-ed="${m.id}">Editar</button><button type="button" class="del" data-del="${m.id}">Apagar</button></div>`:''}</div></div>`;ant=m;});
@@ -376,8 +382,8 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
   B.scrollTop=rolaFim?B.scrollHeight:top;}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796777747" defer></script>
-<script src="../js/gamificacao.js?v=1796777747" defer></script>
-<script src="../js/menu.js?v=1796777747" defer></script>
+<script src="../js/presenca.js?v=1796780798" defer></script>
+<script src="../js/gamificacao.js?v=1796780798" defer></script>
+<script src="../js/menu.js?v=1796780798" defer></script>
 </body>
 </html>

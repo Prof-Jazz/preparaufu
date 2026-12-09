@@ -115,6 +115,7 @@
     return {L:L,al:al,ex:ex};}
 
   var CSS='\
+ #mnSide a.it,#mnTop .dd a{position:relative}.mnEsp{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#E5484D;color:#fff;font:800 11px/20px var(--body,system-ui);text-align:center;flex:none}body.mn-mini #mnSide .mnEsp{position:absolute;top:4px;right:8px;min-width:16px;height:16px;line-height:16px;font-size:10px;padding:0 4px}.mnEspG{display:inline-block;width:8px;height:8px;border-radius:50%;background:#E5484D;margin-left:4px;vertical-align:middle}\
 body.mn{padding-left:248px}body.mn>header{margin-left:-248px}\
 body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
 #mnSide{position:fixed;left:0;top:0;bottom:0;width:248px;z-index:40;background:var(--card,#132238);border-right:1px solid var(--line,#2a3a55);display:flex;flex-direction:column;font-family:var(--body,system-ui)}\
@@ -172,12 +173,17 @@ body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
       if(!it.ver)try{history.replaceState(null,'',it.href.replace(/^[^#]*/,'')||location.pathname);}catch(e){}
       document.body.classList.remove('mn-aberto');setTimeout(marca,60);return;}
     document.body.classList.remove('mn-aberto');}
+  /* Balãozinho da Salinha de Apoio: quantas mensagens de aluno estão esperando alguém responder (apoio_espera; não aparece
+     para quem escreveu). Atualiza a cada 60 s. Ver _dev/sql/apoio_espera.sql. */
+  var NESP=0;function bEsp(x){return x.k==='apoio'&&NESP>0&&!x.lock?'<b class="mnEsp" title="'+NESP+' mensage'+(NESP>1?'ns':'m')+' esperando resposta na Salinha de Apoio">'+NESP+'</b>':'';}
+  function gEsp(g){return NESP>0&&M.L.some(function(x){return x.g===g&&x.k==='apoio'&&!x.lock;})?'<span class="mnEspG" aria-hidden="true"></span>':'';}
+  function espera(){if(typeof SB==='undefined'||!SB||!SB.rpc||document.hidden)return;SB.rpc('apoio_espera').then(function(r){var d=r&&r.data&&r.data[0];var n=d&&!d.autor_eu?(d.n|0):0;if(n!==NESP){NESP=n;try{desenha();}catch(e){}}},function(){});}
   function desenha(){var s=el('mnSide');var gs=[];M.L.forEach(function(x){if(gs.indexOf(x.g)<0)gs.push(x.g);});
     if(!GRP||gs.indexOf(GRP)<0){var a=M.L.filter(function(x){return !x.dup&&ativo(x);})[0];GRP=a?a.g:gs[0];}
     s.innerHTML='<div class="hd"><span>Menu</span><button type="button" aria-label="Fechar menu">✕</button></div>'+
       (M.ex?'<div class="ex">Você está vendo a plataforma como aluno: o menu Equipe some, como para ele.<button type="button" id="mnSaiEx" title="Voltar à visão do professor"><span class="sa">←</span><span class="st"> Voltar à visão do professor</span></button></div>':'')+
-      (gs.length>1?'<div class="tb" style="grid-template-columns:repeat('+(gs.length>3?2:gs.length)+',minmax(0,1fr))">'+gs.map(function(g){return '<button type="button" data-g="'+g+'" title="'+g+'"'+(g===GRP?' class="on"':'')+'><span class="gi">'+svg(GI[g])+'</span><span class="gt">'+g+'</span></button>';}).join('')+'</div>':'<div style="height:10px"></div>')+
-      '<nav class="ls" aria-label="Menu da plataforma">'+M.L.filter(function(x){return x.g===GRP;}).map(function(x,i){return '<a class="it'+(x.lock?' lock':'')+'" href="'+x.href+'" title="'+x.t+'" data-i="'+M.L.indexOf(x)+'">'+svg(x.lock?'lock':x.k)+'<span>'+x.t+'</span></a>';}).join('')+'</nav><button type="button" class="mnMini" id="mnMini" title="'+(mini()?'Abrir o menu':'Recolher o menu')+'">'+(mini()?'»':'« Recolher menu')+'</button>';
+      (gs.length>1?'<div class="tb" style="grid-template-columns:repeat('+(gs.length>3?2:gs.length)+',minmax(0,1fr))">'+gs.map(function(g){return '<button type="button" data-g="'+g+'" title="'+g+'"'+(g===GRP?' class="on"':'')+'><span class="gi">'+svg(GI[g])+'</span><span class="gt">'+g+(g!==GRP?gEsp(g):'')+'</span></button>';}).join('')+'</div>':'<div style="height:10px"></div>')+
+      '<nav class="ls" aria-label="Menu da plataforma">'+M.L.filter(function(x){return x.g===GRP;}).map(function(x,i){return '<a class="it'+(x.lock?' lock':'')+'" href="'+x.href+'" title="'+x.t+'" data-i="'+M.L.indexOf(x)+'">'+svg(x.lock?'lock':x.k)+'<span>'+x.t+'</span>'+bEsp(x)+'</a>';}).join('')+'</nav><button type="button" class="mnMini" id="mnMini" title="'+(mini()?'Abrir o menu':'Recolher o menu')+'">'+(mini()?'»':'« Recolher menu')+'</button>';
     s.querySelectorAll('.tb button').forEach(function(b){b.onclick=function(){GRP=b.dataset.g;GRPU=true;desenha();};});
     s.querySelectorAll('a.it').forEach(function(a){a.onclick=function(ev){vaiPara(M.L[+a.dataset.i],ev);};});
     var mb=el('mnMini');if(mb)mb.onclick=function(){try{localStorage.setItem('bqufu-menu-mini-'+PG,mini()?'0':'1');}catch(e){}document.body.classList.toggle('mn-mini',mini());desenha();};
@@ -190,7 +196,7 @@ body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
     localStorage.setItem('bqufu-mnpre',JSON.stringify(c));}catch(e){}}
   function desenhaTopo(){var t=el('mnTop');if(!t)return;var gs=[];M.L.forEach(function(x){if(gs.indexOf(x.g)<0)gs.push(x.g);});
     t.innerHTML=gs.map(function(g){var its=M.L.filter(function(x){return x.g===g;});var on=its.some(function(x){return !x.dup&&ativo(x);});
-      return '<div class="gr"><button type="button" class="gb'+(on?' on':'')+'" data-g="'+g+'">'+svg(GI[g])+g+' <i>▾</i></button><div class="dd">'+its.map(function(x){return '<a href="'+x.href+'" data-i="'+M.L.indexOf(x)+'"'+(ativo(x)?' class="on"':'')+'>'+svg(x.lock?'lock':x.k)+'<span>'+x.t+'</span></a>';}).join('')+'</div></div>';}).join('')+
+      return '<div class="gr"><button type="button" class="gb'+(on?' on':'')+'" data-g="'+g+'">'+svg(GI[g])+g+gEsp(g)+' <i>▾</i></button><div class="dd">'+its.map(function(x){return '<a href="'+x.href+'" data-i="'+M.L.indexOf(x)+'"'+(ativo(x)?' class="on"':'')+'>'+svg(x.lock?'lock':x.k)+'<span>'+x.t+'</span>'+bEsp(x)+'</a>';}).join('')+'</div></div>';}).join('')+
       (M.ex?'<button type="button" class="vx" id="mnSaiEx2">← Voltar à visão do professor</button>':'');
     t.querySelectorAll('.gb').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();var gr=b.parentNode,ab=gr.classList.contains('ab');t.querySelectorAll('.gr').forEach(function(x){x.classList.remove('ab');});if(!ab)gr.classList.add('ab');};});
     t.querySelectorAll('.dd a').forEach(function(a){a.onclick=function(ev){t.querySelectorAll('.gr').forEach(function(x){x.classList.remove('ab');});vaiPara(M.L[+a.dataset.i],ev);};});
@@ -219,7 +225,7 @@ body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
     document.body.classList.add('mn');document.body.classList.toggle('mn-mini',mini());desenha();posiciona();abreHash();
     addEventListener('hashchange',function(){abreHash();setTimeout(function(){GRP=null;GRPU=false;desenha();},500);});
     addEventListener('scroll',posiciona,{passive:true});addEventListener('resize',posiciona);
-    setInterval(function(){marca();posiciona();},700);
+    setInterval(function(){marca();posiciona();},700);espera();setInterval(espera,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)espera();});
     try{var gs=document.createElement('script');gs.src='/js/gamificacao.js?v='+MYV;gs.onload=function(){if(window.Gami)window.Gami.inicia({email:email,staff:!!R.staff});};document.head.appendChild(gs);}catch(e){}
     window.menuPlataforma={redesenha:function(){ss('bqufu-menu-'+email,null);papel(email).then(function(r){R=r;M=itens(r);GRP=null;desenha();});}};}
   // o "Ver como aluno" muda o menu: observa o sessionStorage

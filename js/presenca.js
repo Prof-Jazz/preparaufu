@@ -66,7 +66,8 @@
           if(antes===null&&n>0){SB.rpc('minhas_conversas').then(function(c){var L=(c&&c.data)||[];var u=L.find(function(z){return z.nao_lidas>0;});toastMsg(u?u.nome:'',n,u?u.uid:null);},function(){});}
           if(antes!==null&&n>+antes){somMsg();
             SB.rpc('minhas_conversas').then(function(c){var L=(c&&c.data)||[];var u=L.find(function(z){return z.nao_lidas>0;});toastMsg(u?u.nome:'',n,u?u.uid:null);},function(){toastMsg('',n);});}
-          document.querySelectorAll('header nav a[href*="estudos/"]').forEach(function(l){var b=l.querySelector('.msgbdg');
+          /* só no link da Sala de Estudos (antes pegava todo link para /estudos/: Caderno de Erros, Simulados, Dashboard...) */
+          document.querySelectorAll('header nav a[href$="estudos/#sala"],header nav a[href$="estudos/"]').forEach(function(l){var b=l.querySelector('.msgbdg');
             if(!n){if(b)b.remove();return;}
             if(!b){b=document.createElement('em');b.className='msgbdg';b.style.cssText='display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:999px;background:#E5484D;color:#fff;font:800 11px system-ui;font-style:normal;vertical-align:middle';l.appendChild(b);}
             b.textContent=n;b.title=n+' mensagem(ns) nova(s) na Sala de Estudos';});
