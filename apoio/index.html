@@ -167,7 +167,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="on" href="./">Salinha de Apoio</a><a href="../estudos/">Sala de Estudos</a><a href="../bancodequestoes/">Banco de Questões</a><button id="sair">Sair</button></nav>
 </header>
 <main id="app" class="ap"><p class="pend">Carregando…</p></main>
-<script>(function(){var V='1796781067';var K='bqufu-recarga-';
+<script>(function(){var V='1796784933';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -206,7 +206,7 @@ const MIC='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="c
 const MAXSEG=180;  /* áudio de até 3 minutos */
 const fmtSeg=n=>`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}`;
 const CAM='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
-let UID='',ADM=false,EX=false,audio=null,REC=null,STAFF=false,ACAO=null,EDIT=null,DIA=null,DIAS=[],ARQ=false,MSGS=[],ONLINE=[],URLS={},ASSIN='',TEM_ANTIGAS=false,foto=null;
+let UID='',LIDO=0,ADM=false,EX=false,audio=null,REC=null,STAFF=false,ACAO=null,EDIT=null,DIA=null,DIAS=[],ARQ=false,MSGS=[],ONLINE=[],URLS={},ASSIN='',TEM_ANTIGAS=false,foto=null;
 const hora=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 const diaTxt=t=>{const d=new Date(t),h=new Date();const k=x=>x.toDateString();const o=new Date(h);o.setDate(h.getDate()-1);
   if(k(d)===k(h))return 'Hoje';if(k(d)===k(o))return 'Ontem';return d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});};
@@ -333,15 +333,20 @@ async function carregaOnline(){try{const {data}=await SB.rpc('apoio_online');ONL
 async function assina(L){const P=[];L.forEach(m=>{if(m.img&&!URLS[m.img])P.push(m.img);if(m.audio&&!URLS[m.audio])P.push(m.audio);});if(!P.length)return;
   try{const {data}=await SB.storage.from('apoio').createSignedUrls(P,3600);(data||[]).forEach(x=>{if(x.signedUrl)URLS[x.path]=x.signedUrl;});}catch(e){}}
 const pertoDoFim=()=>{const b=$('msgs');return !b||b.scrollHeight-b.scrollTop-b.clientHeight<140;};
+/* Lidas: com a Salinha aberta e visível na conversa atual, marca até a última mensagem como lida (apoio_li) e atualiza o
+   balãozinho do menu na hora (window.mnEspera, de menu.js). */
+function marcaLidas(){if(DIA||document.hidden||!MSGS.length)return;const mx=Math.max(...MSGS.map(m=>m.id));if(mx<=LIDO)return;LIDO=mx;
+  SB.rpc('apoio_li',{p_ate:mx}).then(()=>{if(window.mnEspera)window.mnEspera();},()=>{});}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)marcaLidas();});
 async function carrega(){const {data,error}=await SB.rpc('apoio_chat',{p_antes:null,p_lim:60,p_dia:DIA});
   if(error){$('msgs').innerHTML=`<p class="pend" style="margin:auto">Não foi possível carregar a Salinha: ${esc(error.message)}</p>`;return;}
-  MSGS=data||[];TEM_ANTIGAS=MSGS.length>=60;ASSIN=JSON.stringify(MSGS);await assina(MSGS);desenhaMsgs(true);}
+  MSGS=data||[];TEM_ANTIGAS=MSGS.length>=60;ASSIN=JSON.stringify(MSGS);await assina(MSGS);desenhaMsgs(true);marcaLidas();}
 /* novas mensagens a cada 8 s: junta as últimas 60 com as mais antigas já abertas */
 async function atualiza(minha){if(DIA)return;const {data,error}=await SB.rpc('apoio_chat',{p_antes:null,p_lim:60,p_dia:null});if(error||!data)return;
   const s=JSON.stringify(data);if(s===ASSIN&&!minha)return;
   const min=data.length?data[0].id:Infinity;const antes=data.length>=60?MSGS.filter(m=>m.id<min):[];  /* conversa arquivada pelo professor: a lista recomeça */
   if(data.length<60)TEM_ANTIGAS=false;const novas=data.filter(m=>!MSGS.some(x=>x.id===m.id));
-  MSGS=antes.concat(data);ASSIN=s;await assina(data);const fim=pertoDoFim();
+  MSGS=antes.concat(data);ASSIN=s;await assina(data);marcaLidas();const fim=pertoDoFim();
   if(EDIT&&!minha){return;}
   desenhaMsgs(fim||minha);
   if(!fim&&!minha&&novas.some(m=>!m.eu)&&!$('pill')){const b=document.createElement('button');b.id='pill';b.className='pill';b.textContent='Mensagens novas ↓';
@@ -381,8 +386,8 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
   B.scrollTop=rolaFim?B.scrollHeight:top;}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796781067" defer></script>
-<script src="../js/gamificacao.js?v=1796781067" defer></script>
-<script src="../js/menu.js?v=1796781067" defer></script>
+<script src="../js/presenca.js?v=1796784933" defer></script>
+<script src="../js/gamificacao.js?v=1796784933" defer></script>
+<script src="../js/menu.js?v=1796784933" defer></script>
 </body>
 </html>

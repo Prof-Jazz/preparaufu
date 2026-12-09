@@ -173,11 +173,13 @@ body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
       if(!it.ver)try{history.replaceState(null,'',it.href.replace(/^[^#]*/,'')||location.pathname);}catch(e){}
       document.body.classList.remove('mn-aberto');setTimeout(marca,60);return;}
     document.body.classList.remove('mn-aberto');}
-  /* Balãozinho da Salinha de Apoio: quantas mensagens de aluno estão esperando alguém responder (apoio_espera; não aparece
-     para quem escreveu). Atualiza a cada 60 s. Ver _dev/sql/apoio_espera.sql. */
-  var NESP=0;function bEsp(x){return x.k==='apoio'&&NESP>0&&!x.lock?'<b class="mnEsp" title="'+NESP+' mensage'+(NESP>1?'ns':'m')+' esperando resposta na Salinha de Apoio">'+NESP+'</b>':'';}
+  /* Balãozinho da Salinha de Apoio: mensagens que ESTA pessoa ainda não leu (como no WhatsApp; apoio_nao_lidas; as próprias
+     não contam). Some quando ela abre a Salinha (a página chama apoio_li e window.mnEspera). Atualiza a cada 60 s.
+     Ver _dev/sql/apoio_lidas.sql. */
+  var NESP=0;function bEsp(x){return x.k==='apoio'&&NESP>0&&!x.lock?'<b class="mnEsp" title="'+NESP+' mensage'+(NESP>1?'ns novas':'m nova')+' na Salinha de Apoio">'+NESP+'</b>':'';}
   function gEsp(g){return NESP>0&&M.L.some(function(x){return x.g===g&&x.k==='apoio'&&!x.lock;})?'<span class="mnEspG" aria-hidden="true"></span>':'';}
-  function espera(){if(typeof SB==='undefined'||!SB||!SB.rpc||document.hidden)return;SB.rpc('apoio_espera').then(function(r){var d=r&&r.data&&r.data[0];var n=d&&!d.autor_eu?(d.n|0):0;if(n!==NESP){NESP=n;try{desenha();}catch(e){}}},function(){});}
+  function espera(){if(typeof SB==='undefined'||!SB||!SB.rpc||document.hidden)return;SB.rpc('apoio_nao_lidas').then(function(r){var n=r&&!r.error?(r.data|0):0;if(n!==NESP){NESP=n;try{desenha();}catch(e){}}},function(){});}
+  window.mnEspera=espera;
   function desenha(){var s=el('mnSide');var gs=[];M.L.forEach(function(x){if(gs.indexOf(x.g)<0)gs.push(x.g);});
     if(!GRP||gs.indexOf(GRP)<0){var a=M.L.filter(function(x){return !x.dup&&ativo(x);})[0];GRP=a?a.g:gs[0];}
     s.innerHTML='<div class="hd"><span>Menu</span><button type="button" aria-label="Fechar menu">✕</button></div>'+
