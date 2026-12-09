@@ -233,6 +233,18 @@ for k in out:
     if n: REC[k] = n
 print('recuo de 1a linha:', len(REC), 'questões', sum(REC.values()), 'parágrafos')
 json.dump(REC, open('work/recuo_log.json', 'w'))
+def sem_convencoes(x):  # pedido do Prof. Jazz (08/12/2026): sem o quadro de Convenções/Notações da Matemática (constantes de Física e Química continuam)
+    def f(m):
+        t = re.sub(r'<[^>]+>', '', m.group(0))
+        return '' if re.match(r'\s*(Convenções|Notações)', t) else m.group(0)
+    y = re.sub(r'<w:tbl>.*?</w:tbl>', f, x, flags=re.S)
+    if y != x: y = re.sub(r'^(\s*<w:p>(?:<w:pPr>(?:(?!</w:pPr>).)*</w:pPr>)?</w:p>)+', '', y, flags=re.S)  # parágrafo vazio que sobrava no topo
+    return y
+NCONV = 0
+for k in out:
+    y = sem_convencoes(out[k]['x'])
+    if y != out[k]['x']: out[k]['x'] = y; NCONV += 1
+print('sem quadro de convenções:', NCONV)
 for k in out: out[k]['x'] = esp2(out[k]['x'])
 # texto comum que a extração não repetiu na questão seguinte: copia os elementos já revisados da questão-base
 PREFIXO = {}
