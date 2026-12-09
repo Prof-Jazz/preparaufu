@@ -148,7 +148,7 @@ header .tabs>.sair{display:inline-flex;align-items:center;gap:6px;white-space:no
 .panel h2{font:700 15px var(--display);margin:0}
 label.t{display:block;font:600 12px var(--display);text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:4px}
 select,input[type=search],input[type=text]{width:100%;font:15px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-#boxSub[hidden]{display:none}.msb{border:1px solid var(--line)}#fDisc{border:2px solid var(--azul)}#fTop .msb{border:2px solid var(--amarelo)}#fSub .msb{border:2px solid var(--verde)}
+#boxSub[hidden]{display:none}.msb{border:1px solid var(--line)}#fDisc .msb{border:2px solid var(--azul)}#fTop .msb{border:2px solid var(--amarelo)}#fSub .msb{border:2px solid var(--verde)}
 .ms{display:flex;flex-direction:column;gap:6px}
 .msb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;font:15px var(--body);padding:8px 10px;border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
 .msb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.msb::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .15s}
@@ -350,7 +350,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
     <h2>Filtros</h2>
     <div><label class="t" for="fBusca">Busca</label><input id="fBusca" type="search" placeholder="palavra do enunciado ou tópico"></div>
     <div><label class="t" id="lBanca">Banca</label><div class="ms" id="fBanca" data-lbl="lBanca" data-tudo="Todas" data-um="banca" data-uns="bancas"></div></div>
-    <div><label class="t" for="fDisc">Disciplina</label><select id="fDisc"></select></div>
+    <div><label class="t" id="lDisc">Disciplina</label><div class="ms" id="fDisc" data-lbl="lDisc" data-tudo="Todas" data-um="disciplina" data-uns="disciplinas"></div></div>
     <div><label class="t" id="lTop">Tópico</label><div class="ms" id="fTop" data-lbl="lTop" data-tudo="Todos" data-um="tópico" data-uns="tópicos"></div></div>
     <div id="boxSub" hidden><label class="t" id="lSub">Subtópico</label><div class="ms" id="fSub" data-lbl="lSub" data-tudo="Todos" data-um="subtópico" data-uns="subtópicos"></div></div>
     <div><label class="t" id="lAno">Ano</label><div class="ms" id="fAno" data-lbl="lAno" data-tudo="Todos os anos" data-um="ano" data-uns="anos"></div></div>
@@ -384,7 +384,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796784933';var K='bqufu-recarga-';
+<script>(function(){var V='1796822969';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -410,7 +410,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796784933"></script>
+<script src="../js/qtexto.js?v=1796822969"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -440,39 +440,43 @@ function msCria(id,muda){const el=$(id);el.innerHTML=`<button type="button" clas
   el.querySelector('.msl').addEventListener('change',ev=>{const i=ev.target;if(!i.matches('input[type=checkbox]'))return;i.checked?m.sel.add(i.value):m.sel.delete(i.value);msTopo(m);m.muda();});
   el.querySelector('.msc').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;m.sel.delete(b.dataset.v);msTopo(m);msLista(m);m.muda();};}
 function msFecha(m){if(m.cheio&&!m.sel.size){m.itens.forEach(([v])=>m.sel.add(v));msLista(m);m.muda();}m.el.classList.remove('on');m.el.querySelector('.msp').hidden=true;m.el.querySelector('.msb').setAttribute('aria-expanded','false');}
-const msNome=v=>v.includes(SEP)?v.split(SEP)[1]:v,BANCAS={M:'FAMEMA',R:'FAMERP',F:'FUVEST',I:'Inéditas modelo UFU',T:'ITA',J:'UERJ',U:'UFU',P:'UNESP',C:'UNICAMP'}; /* nova banca no futuro: acrescente aqui (valor de o.bc), em ordem alfabética do nome */
+const msNome=v=>v.includes(SEP)?v.split(SEP).pop():v,msGrupo=(m,v)=>m.gfmt?m.gfmt(v):v.split(SEP).slice(0,-1).join(' · '),BANCAS={M:'FAMEMA',R:'FAMERP',F:'FUVEST',I:'Inéditas modelo UFU',T:'ITA',J:'UERJ',U:'UFU',P:'UNESP',C:'UNICAMP'}; /* nova banca no futuro: acrescente aqui (valor de o.bc), em ordem alfabética do nome */
 const msRot=(m,v)=>m.rot?m.rot[v]||v:msNome(v);
 const msTodos=m=>m.cheio&&(!m.sel.size||m.sel.size>=m.itens.length);
 function msTopo(m){const n=m.sel.size,el=m.el,v=m.itens.map(([x])=>x).filter(x=>m.sel.has(x));if(m.cheio)el.querySelector('.mslim').textContent=n<m.itens.length?'Marcar todos':'Desmarcar todos';el.querySelector('.msb span').textContent=!n||msTodos(m)?el.dataset.tudo:n===1?msRot(m,v[0]):`${n} ${el.dataset.uns}`;
   el.querySelector('.msc').innerHTML=n>1&&!msTodos(m)?v.map(x=>`<button type="button" data-v="${esc(x)}" title="Tirar"><span>${esc(msRot(m,x))}</span><b>×</b></button>`).join(''):'';
   el.querySelector('.mscnt').textContent=n?`${n} marcado${n>1?'s':''}`:'';}
 function msLista(m){const q=norm(m.el.querySelector('.msq').value.trim()),L=m.el.querySelector('.msl');let h='',g0=null;
-  const vis=m.itens.filter(([v])=>!q||norm(msRot(m,v)).includes(q)||(m.grupos&&norm(v.split(SEP)[0]).includes(q)));
-  vis.forEach(([v,c])=>{if(m.grupos){const g=v.split(SEP)[0];if(g!==g0){h+=`<div class="msgr">${esc(g)}</div>`;g0=g;}}
+  const vis=m.itens.filter(([v])=>!q||norm(msRot(m,v)).includes(q)||(m.grupos&&norm(msGrupo(m,v)).includes(q)));
+  vis.forEach(([v,c])=>{if(m.grupos){const g=msGrupo(m,v);if(g!==g0){h+=`<div class="msgr">${esc(g)}</div>`;g0=g;}}
     h+=`<label><input type="checkbox" value="${esc(v)}"${m.sel.has(v)?' checked':''}><span>${esc(msRot(m,v))}</span><small>${c}</small></label>`;});
   const st=L.scrollTop;m.el.querySelector('.msq').hidden=m.itens.length<7;L.innerHTML=h||'<div class="msv">Nada encontrado.</div>';L.scrollTop=st;msTopo(m);}
 function msItens(m,lista,grupos){const c={};lista.forEach(v=>c[v]=(c[v]||0)+1);
-  const ord=m.ord||(m.rot?Object.keys(m.rot):null);const alf=(a,b)=>a.localeCompare(b,'pt',{sensitivity:'base'})||a.localeCompare(b,'pt');m.itens=Object.keys(c).sort((a,b)=>ord?(ord.indexOf(a)+1||99)-(ord.indexOf(b)+1||99):grupos?(alf(a.split(SEP)[0],b.split(SEP)[0])||alf(msNome(a),msNome(b))):alf(a,b)).map(v=>[v,c[v]]);m.grupos=grupos;
+  const ord=m.ord||(m.rot?Object.keys(m.rot):null);const alf=(a,b)=>a.localeCompare(b,'pt',{sensitivity:'base'})||a.localeCompare(b,'pt');m.itens=Object.keys(c).sort((a,b)=>ord?(ord.indexOf(a)+1||99)-(ord.indexOf(b)+1||99):grupos?(alf(a.split(SEP).slice(0,-1).join(SEP),b.split(SEP).slice(0,-1).join(SEP))||alf(msNome(a),msNome(b))):alf(a,b)).map(v=>[v,c[v]]);m.grupos=grupos;
   const ok=new Set(Object.keys(c));if(m.cheio&&m.novo){m.novo=false;ok.forEach(v=>m.sel.add(v));}[...m.sel].forEach(v=>{if(!ok.has(v))m.sel.delete(v);});msLista(m);}
-const topSel=()=>[...MS.fTop.sel],subSel=()=>[...MS.fSub.sel],bancaSel=()=>[...MS.fBanca.sel];
+const discSel=()=>[...MS.fDisc.sel],topSel=()=>[...MS.fTop.sel],subSel=()=>[...MS.fSub.sel],bancaSel=()=>[...MS.fBanca.sel];
 const anoSel=()=>msTodos(MS.fAno)?[]:[...MS.fAno.sel].map(Number),nivSel=()=>msTodos(MS.fNivel)?['F','M','D']:[...MS.fNivel.sel];
 function msEnche(m){m.itens.forEach(([v])=>m.sel.add(v));msLista(m);}
 const bancaOk=o=>!MS.fBanca.sel.size||MS.fBanca.sel.has(o.bc);
 function msLimpa(){MS.fTop.sel.clear();MS.fSub.sel.clear();}
-/* passa no filtro de tópico/subtópico: os tópicos marcados entram inteiros, a não ser que algum subtópico deles esteja marcado (aí só os subtópicos marcados) */
+/* Lista misturada (Física + Química + Biologia...): Disciplina é de múltipla escolha e as chaves levam a disciplina
+   (tópico = D␟T, subtópico = D␟T␟S). Em cada disciplina: se o aluno marcou tópicos, só eles entram (inteiros, a não ser que
+   algum subtópico deles esteja marcado: aí só os subtópicos marcados); se não marcou nenhum tópico dela, entram todos.
+   Acrescentar outra disciplina não apaga o que já foi escolhido nas outras. (Pedido do Prof. Jazz, 09/12/2026.) */
 function filtroTS(){const T=new Set(topSel()),S=new Set(subSel());if(!T.size&&!S.size)return null;
-  const comSub=new Set();S.forEach(k=>{const t=k.split(SEP)[0];comSub.add(t);T.add(t);});
-  return o=>T.has(o.t)&&(!comSub.has(o.t)||S.has(o.t+SEP+o.s));}
-function cascade(){const d=$('fDisc').value;MS.fBanca.rot=BANCAS;msItens(MS.fBanca,B.map(o=>o.bc),false);const b=B.filter(o=>bancaOk(o)&&(!d||o.d===d));
-  msItens(MS.fTop,b.map(o=>o.t),false);const T=new Set(topSel());
+  const comSub=new Set();S.forEach(k=>{const p=k.split(SEP),dt=p[0]+SEP+p[1];comSub.add(dt);T.add(dt);});
+  const comT=new Set([...T].map(k=>k.split(SEP)[0]));
+  return o=>{if(!comT.has(o.d))return true;const dt=o.d+SEP+o.t;return T.has(dt)&&(!comSub.has(dt)||S.has(dt+SEP+o.s));};}
+function cascade(){const ds=new Set(discSel());MS.fBanca.rot=BANCAS;msItens(MS.fBanca,B.map(o=>o.bc),false);const b=B.filter(o=>bancaOk(o)&&(!ds.size||ds.has(o.d)));
+  msItens(MS.fTop,b.map(o=>o.d+SEP+o.t),true);const T=new Set(topSel());
   /* o Subtópico só aparece depois que o aluno escolhe pelo menos um tópico */
   $('boxSub').hidden=!T.size;if(!T.size){MS.fSub.sel.clear();msFecha(MS.fSub);}
-  msItens(MS.fSub,b.filter(o=>T.has(o.t)).map(o=>o.t+SEP+o.s),true);}
+  msItens(MS.fSub,b.filter(o=>T.has(o.d+SEP+o.t)).map(o=>o.d+SEP+o.t+SEP+o.s),true);}
 function filtered(semBanca,semNivel){
-  const q=norm($('fBusca').value.trim()),d=$('fDisc').value,ts=filtroTS(),ys=anoSel(),an=$('fAnul').checked,
+  const q=norm($('fBusca').value.trim()),ds=new Set(discSel()),ts=filtroTS(),ys=anoSel(),an=$('fAnul').checked,
   lv=semNivel?['F','M','D']:nivSel();
   const fr=$('fResp').value;
-  return B.filter(o=>(semBanca||bancaOk(o))&&(!d||o.d===d)&&(!ts||ts(o))&&(!ys.length||ys.includes(o.a))&&(an||o.g!=='N')&&lv.includes(o.n)&&(!q||o._s.includes(q))&&(!fr||(fr==='nao'?!RESP[o.i]:RESP[o.i]&&RESP[o.i].correta===(fr==='ok'))));
+  return B.filter(o=>(semBanca||bancaOk(o))&&(!ds.size||ds.has(o.d))&&(!ts||ts(o))&&(!ys.length||ys.includes(o.a))&&(an||o.g!=='N')&&lv.includes(o.n)&&(!q||o._s.includes(q))&&(!fr||(fr==='nao'?!RESP[o.i]:RESP[o.i]&&RESP[o.i].correta===(fr==='ok'))));
 }
 function card(o){const on=cart.includes(o.i);
   return `<article class="card${on?' on':''}" data-i="${o.i}">
@@ -564,18 +568,18 @@ function telaDiscs(){const v=$('viewQ');const BB=B.filter(bancaOk);const ds=uniq
   v.innerHTML=`<div class="discs">${ds.map(d=>{const L=BB.filter(o=>o.d===d&&o.g!=='N'),R=L.filter(o=>RESP[o.i]),A=R.filter(o=>RESP[o.i].correta).length;
     return `<button class="dcard" data-d="${esc(d)}" style="--c:${CORD[d]||'#3A8CCB'}"><h4>${esc(d)}</h4><div class="n">${L.length}<small>questões</small></div><span class="ft">${R.length?`você respondeu ${R.length} · ${Math.round(100*A/R.length)}% de acerto`:'nenhuma respondida ainda'}</span><span class="pb"><i style="width:${Math.round(100*R.length/Math.max(1,L.length))}%"></i></span></button>`;}).join('')}</div>
     <button class="btn more" id="verTodas" style="margin-top:6px">Ver todas as questões, de todas as disciplinas</button>`;
-  v.querySelectorAll('.dcard').forEach(b=>b.onclick=()=>{$('fDisc').value=b.dataset.d;msLimpa();cascade();render();window.scrollTo({top:0,behavior:'smooth'});});
+  v.querySelectorAll('.dcard').forEach(b=>b.onclick=()=>{MS.fDisc.sel.clear();MS.fDisc.sel.add(b.dataset.d);msLista(MS.fDisc);msLimpa();cascade();render();window.scrollTo({top:0,behavior:'smooth'});});
   $('verTodas').onclick=()=>{TODAS=true;render();};}
 let TODAS=false,LISTA=false,MURAL=false,VERQ=null;
 const LK=()=>'bqufu-lista-'+(EMAIL_B||'');
 function guardaLista(){try{localStorage.setItem(LK(),JSON.stringify(cart));}catch(e){}}
 function lerLista(){try{const v=JSON.parse(localStorage.getItem(LK())||'[]');if(Array.isArray(v))cart=v.filter(id=>B.some(o=>o.i===id));}catch(e){}}
 /* estado do Banco para voltar ao mesmo lugar depois de atualizar a plataforma pelo aviso */
-window.__estado=()=>({bancas:bancaSel(),disc:$('fDisc').value,tops:topSel(),subs:subSel(),busca:$('fBusca').value,resp:$('fResp').value,anul:$('fAnul').checked,
+window.__estado=()=>({bancas:bancaSel(),discs:discSel(),tops:topSel(),subs:subSel(),busca:$('fBusca').value,resp:$('fResp').value,anul:$('fAnul').checked,
   anos:anoSel().map(String),niveis:nivSel(),
-  TODAS,LISTA,MURAL,ERROS,VERQ,shown,an:!$('viewI').hidden,aba:['ltF','ltL','ltP'].find(x=>$(x).classList.contains('on'))||'ltF'});
+  TODAS,LISTA,MURAL,ERROS,VERQ,shown,an:!$('viewI').hidden,aba:['ltF','ltG','ltL','ltP'].find(x=>$(x).classList.contains('on'))||'ltF'});
 function voltaBanco(){const V=window.__volta;if(!V||!V.x)return false;const x=V.x;window.__volta=null;
-  try{MS.fBanca.sel.clear();(x.bancas||(x.banca?[x.banca]:[])).forEach(v=>MS.fBanca.sel.add(v));$('fDisc').value=x.disc||'';msLimpa();cascade();(x.tops||(x.top?[x.top]:[])).forEach(v=>MS.fTop.sel.add(v));cascade();(x.subs||[]).forEach(v=>MS.fSub.sel.add(v));cascade();
+  try{MS.fBanca.sel.clear();(x.bancas||(x.banca?[x.banca]:[])).forEach(v=>MS.fBanca.sel.add(v));MS.fDisc.sel.clear();(x.discs||(x.disc?[x.disc]:[])).forEach(v=>MS.fDisc.sel.add(v));msLista(MS.fDisc);msLimpa();cascade();(x.tops||(x.top?[x.top]:[])).forEach(v=>MS.fTop.sel.add(v));cascade();(x.subs||[]).forEach(v=>MS.fSub.sel.add(v));cascade();
     $('fBusca').value=x.busca||'';$('fResp').value=x.resp||'';$('fAnul').checked=x.anul!==false;
     MS.fAno.sel.clear();(x.anos||[]).map(String).forEach(v=>MS.fAno.sel.add(v));msLista(MS.fAno);msTopo(MS.fAno);
     MS.fNivel.sel.clear();(x.niveis&&x.niveis.length?x.niveis:['F','M','D']).forEach(v=>MS.fNivel.sel.add(v));msLista(MS.fNivel);
@@ -585,7 +589,7 @@ function voltaBanco(){const V=window.__volta;if(!V||!V.x)return false;const x=V.
     const y=V.y||0;if(y>0){const t0=Date.now();(function rola(){if(document.documentElement.scrollHeight>=y+innerHeight*.5){scrollTo(0,y);if(Date.now()-t0<3000)setTimeout(rola,500);return;}if(Date.now()-t0<12000)setTimeout(rola,300);})();}
     return true;}catch(e){return false;}}
 function modoLista(on){LISTA=on;window.scrollTo({top:0,behavior:'smooth'});render();}
-function semFiltro(){return !$('fDisc').value&&!$('fBusca').value.trim()&&!$('fResp').value&&!anoSel().length;}
+function semFiltro(){return !discSel().length&&!$('fBusca').value.trim()&&!$('fResp').value&&!anoSel().length;}
 /* Aba "Gerar lista": os campos Disciplina, Tópico e Subtópico dos Filtros são MOVIDOS para a aba (mesmo estado, sem duplicar)
    e voltam ao painel Filtros quando o aluno sai dela. */
 function camposGer(na){const F=[$('fDisc').parentElement,$('fTop').parentElement,$('boxSub')],dest=$('gCampos');
@@ -624,7 +628,7 @@ const INCB_NOME={M:'FAMEMA',R:'FAMERP',F:'FUVEST',T:'ITA',J:'UERJ',U:'UFU',P:'UN
 const listaE=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
 function analysis(L){L=L.filter(o=>INCB_NOME[o.bc]&&(o.bc!=='U'||(o.a>=2015&&o.p!=='2022-2C'))); /* a prova cancelada de 2022.2 não entra na incidência */ /* incidência = só provas oficiais da UFU de 2015 em diante (das provas antigas só entraram as questões que passaram na triagem) */
   const tot=L.length,cnt=k=>{const c={};L.forEach(o=>c[o[k]]=(c[o[k]]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]);};
-  const d=$('fDisc').value,tt=topSel(),t=tt.length===1?tt[0]:'',anos=anoSel().map(String).sort();
+  const dd=discSel(),d=dd.length===1?dd[0]:'',tt=topSel(),t=d&&tt.length===1?msNome(tt[0]):'',anos=anoSel().map(String).sort();
   const ctx={tot,d,t,anos:anos.length?anos.join(', '):(L.length?Math.min(...L.map(o=>o.a))+' a '+Math.max(...L.map(o=>o.a)):''),banca:(()=>{const bs=Object.keys(INCB_NOME).filter(k=>L.some(o=>o.bc===k)).map(k=>INCB_NOME[k]);return bs.length===Object.keys(INCB_NOME).length?'todas as bancas':listaE(bs);})(),niveis:nivSel().map(k=>LV[k]).join(', ')};
   const charts=[];
   if(!d)charts.push({title:'Questões por disciplina',kind:'bars',rows:cnt('d')});
@@ -739,9 +743,12 @@ $('resLista').onclick=()=>modoLista(true);
    filtro de Dificuldade e as anuladas, na proporção 20% fáceis, 60% médias, 20% difíceis (faltou num nível, completa com
    médias e depois com o que houver). Prefere questões que o aluno ainda não respondeu. Ordem: fáceis, médias, difíceis. */
 function sorteia(L){L=L.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]];}
-  return L.sort((a,b)=>(RESP[a.i]?1:0)-(RESP[b.i]?1:0));}
+  L.sort((a,b)=>(RESP[a.i]?1:0)-(RESP[b.i]?1:0));
+  /* lista misturada: alterna as disciplinas (uma de cada por vez), para a lista não sair quase toda de uma só */
+  const G={};L.forEach(o=>(G[o.d]=G[o.d]||[]).push(o));const K=Object.keys(G);if(K.length<2)return L;const R_=[];
+  for(let k=0;R_.length<L.length;k++)K.forEach(d=>{if(G[d][k])R_.push(G[d][k]);});return R_;}
 $('gGera').onclick=()=>{const n=+$('gQtd').value,msg=$('gerMsg');
-  if(!$('fDisc').value){msg.textContent='Escolha primeiro a disciplina (e, se quiser, os tópicos e subtópicos).';return;}
+  if(!discSel().length){msg.textContent='Escolha primeiro a disciplina (e, se quiser, os tópicos e subtópicos).';return;}
   const pool=filtered(false,true).filter(o=>o.g!=='N');
   if(!pool.length){msg.textContent='Nenhuma questão com esses filtros. Mude os filtros e tente de novo.';return;}
   const por={F:sorteia(pool.filter(o=>o.n==='F')),M:sorteia(pool.filter(o=>o.n==='M')),D:sorteia(pool.filter(o=>o.n==='D'))};
@@ -752,7 +759,7 @@ $('gGera').onclick=()=>{const n=+$('gQtd').value,msg=$('gerMsg');
   const ids=[...pega.F,...pega.M,...pega.D].map(o=>o.i);
   if(cart.length&&!confirm(`Sua lista atual tem ${cart.length} questão(ões). Trocar pela lista gerada?`))return;
   cart=ids;
-  const ts=topSel(),nm=$('fDisc').value+(ts.length===1?' – '+ts[0]:ts.length>1?' – '+ts.length+' tópicos':'');$('pdfName').value='Lista de '+nm;
+  const dd=discSel(),ts=topSel(),nm=dd.length>1?dd.join(', ').replace(/, ([^,]*)$/,' e $1'):dd[0]+(ts.length===1?' – '+msNome(ts[0]):ts.length>1?' – '+ts.length+' tópicos':'');$('pdfName').value='Lista de '+nm;
   renderCart();render(false);abaLado('ltL');
   $('cartInfo').textContent=`Lista gerada: ${ids.length} questões${ids.length<n?` (só havia ${ids.length} com esses filtros)`:''}.`;
   msg.textContent='';};
@@ -1093,15 +1100,15 @@ function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.jso
   /* antigas.json: questões oficiais de provas anteriores a 2015 (2011-2, 2012-2, 2013-2), só como imagem da prova (sem pacote de texto) */
   B=d.concat(da||[],dc||[]).map(o=>({...o,bc:'U'})).concat(di||[],(df||[]).map(o=>({...o,bc:'F',na:5})),(dp||[]).map(o=>({...o,bc:'P',na:5})),(du||[]).map(o=>({...o,bc:'C',na:4})),(dr||[]).map(o=>({...o,bc:'R',na:5})),(dm||[]).map(o=>({...o,bc:'M',na:5})),(dj||[]).map(o=>({...o,bc:'J',na:4})),(dt||[]).map(o=>({...o,bc:'T',na:5}))).map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d+(o.bc==='I'?' inedita':o.bc==='F'?' fuvest':o.bc==='P'?' unesp':o.bc==='C'?' unicamp':o.bc==='R'?' famerp':o.bc==='M'?' famema':o.bc==='J'?' uerj':o.bc==='T'?' ita':''))})); /* uerj.json: UERJ 2020 (1º e 2º EQ), 2021–2023 (Exame Único), 2024 (1º EQ), bc='J', 4 alternativas; ita.json: ITA 1ª fase 2020–2027, bc='T', 5 alternativas */ /* famerp.json / famema.json: provas objetivas FAMERP 2020–2026 (bc='R') e FAMEMA 2020–2027 (bc='M'), 5 alternativas */ /* unicamp.json: UNICAMP 1ª fase 2020–2027, bc='C', 4 alternativas */ /* unesp.json: UNESP 1ª fase 2020–2027 (e meio de ano, p='2024M'), bc='P', 5 alternativas */ /* fuvest.json: FUVEST 1ª fase 2021–2026, 5 alternativas (na=5), em texto como as demais */
   B.sort((a,b)=>b.a-a.a||a.p.localeCompare(b.p)||a.q-b.q||a.d.localeCompare(b.d));
-  opts($('fDisc'),uniq(B.map(o=>o.d)),'Todas');
   const ys=uniq(B.filter(o=>o.a).map(o=>o.a)).reverse();msCria('fAno',()=>render());MS.fAno.ord=ys.map(String);msItens(MS.fAno,B.filter(o=>o.a).map(o=>String(o.a)),false);
   msCria('fNivel',()=>render());MS.fNivel.rot=LV;msItens(MS.fNivel,B.map(o=>o.n).filter(k=>LV[k]),false);
+  msCria('fDisc',()=>{cascade();render();});msItens(MS.fDisc,B.map(o=>o.d),false);
   msCria('fBanca',()=>{cascade();render();});msCria('fTop',()=>{cascade();render();});msCria('fSub',()=>render());
+  MS.fSub.gfmt=v=>{const p=v.split(SEP);return MS.fDisc.sel.size>1?p[0]+' · '+p[1]:p[1];}; /* com uma disciplina só, o grupo do subtópico é só o tópico */
   cascade();
   ['fBusca','fAnul','fResp'].forEach(id=>$(id).addEventListener('input',()=>render()));
-  $('fDisc').addEventListener('input',()=>{msLimpa();cascade();render();});
   document.addEventListener('mousedown',ev=>{Object.values(MS).forEach(m=>{if(!m.el.contains(ev.target))msFecha(m);});});
-  $('reset').onclick=()=>{TODAS=false;msLimpa();MS.fBanca.sel.clear();['fBusca','fDisc','fResp'].forEach(i=>$(i).value='');MS.fAno.sel.clear();msLista(MS.fAno);msTopo(MS.fAno);msEnche(MS.fNivel);$('fAnul').checked=true;cascade();render();};
+  $('reset').onclick=()=>{TODAS=false;msLimpa();MS.fBanca.sel.clear();MS.fDisc.sel.clear();msLista(MS.fDisc);['fBusca','fResp'].forEach(i=>$(i).value='');MS.fAno.sel.clear();msLista(MS.fAno);msTopo(MS.fAno);msEnche(MS.fNivel);$('fAnul').checked=true;cascade();render();};
   lerLista();
   if(!voltaBanco())render();renderCart();
 }).catch(()=>{$('viewQ').innerHTML='<div class="empty">Não foi possível carregar o banco. Recarregue a página.</div>';});}
@@ -1155,8 +1162,8 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796784933" defer></script>
-<script src="../js/menu.js?v=1796784933" defer></script>
+<script src="../js/presenca.js?v=1796822969" defer></script>
+<script src="../js/menu.js?v=1796822969" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
