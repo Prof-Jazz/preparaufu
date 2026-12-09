@@ -306,6 +306,13 @@ td.h{font-weight:700}.z{color:var(--line)}
 #simbBar .btn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)}#simbBar .btn.pri{background:#fff;color:#7b2ff7;border-color:#fff}
 .alt.simsel{background:#7b2ff7!important;color:#fff!important;border-color:#7b2ff7!important}
 .simbRes{position:fixed;inset:0;z-index:90;background:rgba(5,10,20,.6);display:grid;place-items:center;padding:16px}.simbRes .bx{width:min(460px,100%);border-radius:22px;background:var(--card,#fff);color:var(--ink,#222);padding:22px;text-align:center}
+.finL{position:fixed;inset:0;z-index:90;background:rgba(5,10,20,.6);display:grid;place-items:center;padding:16px}.finL .bx{width:min(680px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;gap:10px;border-radius:22px;background:var(--card,#fff);color:var(--ink,#222);padding:22px}
+.finL h3{margin:0}.finL .fl{overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px}.finL .fr{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.finL .fn{font:800 15px var(--display,inherit);text-align:center}.finL .fo{font-size:13.5px;line-height:1.3}.finL .fo small{display:block;color:var(--muted);font-size:12px}
+.finL .fa{display:flex;gap:5px;align-items:center}.finL .fa button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:800;cursor:pointer}.finL .fa button.on{background:var(--azul,#3A8CCB);border-color:var(--azul,#3A8CCB);color:#fff}
+.finL .fa b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}.finL .fa b.ok{background:var(--ok,#1BAF7A)}.finL .fa b.err{background:var(--bad,#E5484D)}.finL .fa em{font-size:12px;color:var(--muted);font-style:normal}
+.finL .fbt{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.finL .msg{color:var(--bad);margin:0}.finL .msg:empty{display:none}.finL .big{font:900 34px var(--display,inherit);margin:0;text-align:center}.finL .dl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.finL .dl span{padding:4px 9px;border-radius:99px;background:var(--soft,#eee);font-size:12.5px}
+.finL .ferr{display:flex;flex-direction:column;gap:4px;max-height:40vh;overflow:auto;font-size:13.5px}.finL .ferr span{padding:6px 10px;border-radius:10px;background:var(--soft,#eee)}
 .simbRes .big{font:900 34px var(--display,inherit);margin:6px 0}.simbRes .dl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.simbRes .dl span{padding:4px 9px;border-radius:99px;background:var(--soft,#eee);font-size:12.5px}
 </style>
 </head>
@@ -372,6 +379,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
     <label class="chip"><input type="checkbox" id="pdfGab" checked> Gabarito no final</label>
     <label class="chip"><input type="checkbox" id="pdfSrc" checked> Mostrar a prova de origem</label>
     <button class="btn pri" id="resLista" disabled style="background:var(--verde,#1BAF7A);border-color:var(--verde,#1BAF7A);padding:10px 12px">Resolver a lista aqui</button>
+    <button class="btn" id="finLista" disabled style="border-width:2px;border-color:var(--verde,#1BAF7A);font-weight:800">Finalizar lista</button>
     <div class="row2"><button class="btn pri" id="pdfBtn" disabled>Baixar PDF</button><button class="btn pri word" id="docBtn" disabled>Baixar Word</button></div>
     <button class="btn" id="cartClear">Esvaziar lista</button>
     <p class="msg" id="pdfMsg" role="status"></p>
@@ -384,7 +392,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796822969';var K='bqufu-recarga-';
+<script>(function(){var V='1796828049';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -410,7 +418,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796822969"></script>
+<script src="../js/qtexto.js?v=1796828049"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -533,6 +541,40 @@ async function simbEncerra(){if(!SIMB)return;const F=simbFeitas();if(!F.length){
     <p class="pend">As questões agora mostram a correção. As que você errou foram para o Caderno de Erros.</p><button class="btn pri">Ver a correção</button></div>`;
   d.onclick=e=>{if(e.target===d||e.target.tagName==='BUTTON')d.remove();};document.body.appendChild(d);}
 function simbRetoma(){try{const v=JSON.parse(localStorage.getItem(simbKey())||'null');if(v&&v.ids&&Date.now()-v.inicio<12*3600e3){SIMB=v;simbBarra();}else localStorage.removeItem(simbKey());}catch(e){}}
+/* ===== Finalizar lista (pedido dos alunos, 09/12/2026) =====
+   Folha de respostas da Minha lista: as questões respondidas na plataforma desde que a lista começou (LIST_T) vêm preenchidas;
+   quem resolveu no papel (PDF/Word) marca as letras. "Finalizar e corrigir" grava cada resposta nova como no Banco (banco_resp:
+   conta no Dashboard e nas estatísticas; erro vai para o Caderno de Erros) e mostra o resultado. Em branco não conta. */
+async function gravaResp(o,l){const ok=l===o.g,row={questao:o.i,materia:MATB(o.d),topico:o.t,subtopico:o.s,escolha:l,correta:ok,tempo:null};
+  const {error}=await SB.from('banco_resp').insert(row);if(error)return {erro:error.message};
+  RESP[o.i]={...row,criado:new Date().toISOString()};
+  if(!ok){try{const {data:ja}=await SB.from('caderno_erros').select('id').eq('email',EMAIL_B).eq('questao',o.i).eq('revisada',false).limit(1);
+    if(!(ja&&ja.length))await SB.from('caderno_erros').insert({materia:MATB(o.d),assunto:o.t,item:null,motivo:null,fonte:label(o)+' · '+o.s,obs:null,gabarito:o.g,img:'banco:q/'+o.i+'.jpg',questao:o.i});}catch(e){}}
+  return {ok};}
+function finalizaLista(){const L=cart.map(id=>B.find(o=>o.i===id)).filter(Boolean);if(!L.length)return;
+  const feita=o=>{const r=RESP[o.i];return r&&LIST_T&&new Date(r.criado).getTime()>=LIST_T-1000?r:null;};
+  const esc_={};const d=document.createElement('div');d.className='finL';
+  const linhas=L.map((o,i)=>{const r=feita(o),an=o.g==='N';return `<div class="fr" data-i="${o.i}"><span class="fn">${i+1}</span><span class="fo">${esc(label(o))} · ${esc(o.d)}<small>${esc(o.t)}</small></span><span class="fa">${an?'<em>anulada</em>':r?`<b class="${r.correta?'ok':'err'}">${r.escolha}</b><em>já respondida</em>`:letras(o).map(l=>`<button type="button" data-l="${l}">${l}</button>`).join('')}</span></div>`;}).join('');
+  d.innerHTML=`<div class="bx"><h3>Finalizar lista</h3><p class="pend">Marque a letra que você escolheu em cada questão (as que você já respondeu aqui na plataforma vêm preenchidas). Em branco não conta.</p><div class="fl">${linhas}</div>
+    <div class="fbt"><button type="button" class="btn" data-x="fecha">Cancelar</button><button type="button" class="btn pri" data-x="fim">Finalizar e corrigir</button></div><p class="msg" role="status"></p></div>`;
+  d.querySelectorAll('.fa button').forEach(b=>b.onclick=()=>{const id=b.closest('.fr').dataset.i;const on=esc_[id]===b.dataset.l;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(on)delete esc_[id];else{esc_[id]=b.dataset.l;b.classList.add('on');}});
+  d.querySelector('[data-x=fecha]').onclick=()=>d.remove();
+  d.querySelector('[data-x=fim]').onclick=async ev=>{const bt=ev.target,novos=Object.keys(esc_),branco=L.filter(o=>o.g!=='N'&&!feita(o)&&!esc_[o.i]).length;
+    if(branco&&!confirm(branco+' questão(ões) ficaram em branco e não vão contar. Finalizar mesmo assim?'))return;
+    bt.disabled=true;bt.textContent='Corrigindo…';let falha='';
+    for(const id of novos){const o=B.find(x=>x.i===id);const r=await gravaResp(o,esc_[id]);if(r.erro){falha=r.erro;break;}}
+    if(falha){bt.disabled=false;bt.textContent='Finalizar e corrigir';d.querySelector('.msg').textContent='Não foi possível salvar tudo: '+falha;return;}
+    const R_=L.map(o=>({o,r:feita(o)})).filter(x=>x.r),ac=R_.filter(x=>x.r.correta).length,n=R_.length,disc={};R_.forEach(({o,r})=>{const k=MATB(o.d);disc[k]=disc[k]||{q:0,a:0};disc[k].q++;if(r.correta)disc[k].a++;});
+    const er=L.map((o,i)=>({o,i,r:feita(o)})).filter(x=>x.r&&!x.r.correta);
+    d.querySelector('.bx').innerHTML=`<h3>Lista finalizada</h3><p class="big">${ac} de ${n} <small>(${n?Math.round(100*ac/n):0}%)</small></p>
+      <div class="dl">${Object.entries(disc).map(([k,v])=>`<span><b>${esc(k)}</b> ${v.a}/${v.q}</span>`).join('')}</div>
+      ${er.length?`<div class="ferr"><b>Para revisar</b>${er.map(x=>`<span>Questão ${x.i+1} · ${esc(label(x.o))}: você marcou ${x.r.escolha}, gabarito ${x.o.g}</span>`).join('')}</div>`:'<p><b>Nenhum erro. Parabéns!</b></p>'}
+      <p class="pend">${er.length?'Os erros foram para o seu Caderno de Erros. ':''}O resultado já conta no seu Dashboard e nas suas estatísticas.</p>
+      <div class="fbt"><button type="button" class="btn" data-x="nova">Começar nova lista</button><button type="button" class="btn pri" data-x="cor">Ver a correção</button></div>`;
+    d.querySelector('[data-x=cor]').onclick=()=>{d.remove();if(!LISTA)modoLista(true);else render();};
+    d.querySelector('[data-x=nova]').onclick=()=>{d.remove();cart=[];renderCart();if(LISTA)modoLista(false);else render();abaLado('ltG');};
+    atualizaStat();};
+  d.onclick=e=>{if(e.target===d)d.remove();};document.body.appendChild(d);}
 /* ===== Responder direto no banco ===== */
 let RESP={},EMAIL_B='';const LETRAS=['A','B','C','D'],LETRAS5=['A','B','C','D','E'],letras=o=>o&&o.na===5?LETRAS5:LETRAS; /* FUVEST: 5 alternativas (o.na=5) */
 const nomeBanca=o=>o.bc==='F'?'FUVEST':o.bc==='P'?'UNESP':o.bc==='C'?'UNICAMP':o.bc==='R'?'FAMERP':o.bc==='M'?'FAMEMA':o.bc==='J'?'UERJ':o.bc==='T'?'ITA':'UFU';
@@ -570,10 +612,10 @@ function telaDiscs(){const v=$('viewQ');const BB=B.filter(bancaOk);const ds=uniq
     <button class="btn more" id="verTodas" style="margin-top:6px">Ver todas as questões, de todas as disciplinas</button>`;
   v.querySelectorAll('.dcard').forEach(b=>b.onclick=()=>{MS.fDisc.sel.clear();MS.fDisc.sel.add(b.dataset.d);msLista(MS.fDisc);msLimpa();cascade();render();window.scrollTo({top:0,behavior:'smooth'});});
   $('verTodas').onclick=()=>{TODAS=true;render();};}
-let TODAS=false,LISTA=false,MURAL=false,VERQ=null;
+let TODAS=false,LISTA=false,MURAL=false,VERQ=null,LIST_T=0; /* LIST_T: quando a lista atual começou (respostas depois disso contam nela) */
 const LK=()=>'bqufu-lista-'+(EMAIL_B||'');
 function guardaLista(){try{localStorage.setItem(LK(),JSON.stringify(cart));}catch(e){}}
-function lerLista(){try{const v=JSON.parse(localStorage.getItem(LK())||'[]');if(Array.isArray(v))cart=v.filter(id=>B.some(o=>o.i===id));}catch(e){}}
+function lerLista(){try{LIST_T=+(localStorage.getItem(LK()+'-t')||0);}catch(e){}try{const v=JSON.parse(localStorage.getItem(LK())||'[]');if(Array.isArray(v))cart=v.filter(id=>B.some(o=>o.i===id));}catch(e){}}
 /* estado do Banco para voltar ao mesmo lugar depois de atualizar a plataforma pelo aviso */
 window.__estado=()=>({bancas:bancaSel(),discs:discSel(),tops:topSel(),subs:subSel(),busca:$('fBusca').value,resp:$('fResp').value,anul:$('fAnul').checked,
   anos:anoSel().map(String),niveis:nivSel(),
@@ -725,7 +767,8 @@ function render(reset=true){if(reset)shown=20;
   if(MURAL&&$('viewI').hidden){telaMural();return;}
   if(ERROS&&$('viewI').hidden){telaErros();return;}
   if(LISTA&&$('viewI').hidden){const L=cart.map(id=>B.find(o=>o.i===id)).filter(Boolean);shown=Math.max(shown,L.length);
-    $('count').innerHTML=`<b>${L.length}</b><span>questões na sua lista<span class="stq" id="stq"></span></span><span style="flex:1"></span>${SIMB?'':'<button class="btn" id="lsSim">Modo simulado</button>'}<button class="btn" id="lsMis">Embaralhar</button><button class="btn pri" id="lsSai">Voltar ao banco</button>`;
+    $('count').innerHTML=`<b>${L.length}</b><span>questões na sua lista<span class="stq" id="stq"></span></span><span style="flex:1"></span>${SIMB?'':'<button class="btn" id="lsSim">Modo simulado</button>'}<button class="btn" id="lsMis">Embaralhar</button>${SIMB?'':'<button class="btn" id="lsFin" style="border-color:var(--verde,#1BAF7A);color:var(--verde,#1BAF7A);font-weight:800">Finalizar lista</button>'}<button class="btn pri" id="lsSai">Voltar ao banco</button>`;
+    if($('lsFin'))$('lsFin').onclick=finalizaLista;
     atualizaStatL(L);renderQ(L);if($('lsSim'))$('lsSim').onclick=simbComeca;$('lsSai').onclick=()=>modoLista(false);$('lsMis').onclick=()=>{for(let i=cart.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cart[i],cart[j]]=[cart[j],cart[i]];}renderCart();render();};return;}
   const L=filtered();
   if($('viewI').hidden&&semFiltro()&&!TODAS){{const bs=bancaSel(),bc=bs.length===1?bs[0]:'',n=B.filter(bancaOk).length;$('count').innerHTML=`<b>${n}</b><span>${bc==='I'?'questões inéditas':bc==='U'?'questões das provas da UFU':bc==='F'?'questões das provas da FUVEST':bc==='P'?'questões das provas da UNESP':bc==='C'?'questões das provas da UNICAMP':bc==='R'?'questões das provas da FAMERP':bc==='M'?'questões das provas da FAMEMA':bc==='J'?'questões das provas da UERJ':bc==='T'?'questões das provas do ITA':'questões no banco'} · escolha a disciplina para começar</span>`;}telaDiscs();return;}
@@ -733,12 +776,15 @@ function render(reset=true){if(reset)shown=20;
 function renderCart(){
   $('cartList').innerHTML=cart.map((id,n)=>{const o=B.find(x=>x.i===id);return `<div class="li"><b>${n+1}</b><span title="${esc(label(o)+' · '+o.s)}">${esc(o.d)} · ${esc(o.s)}</span><button aria-label="Subir" data-m="up" data-i="${id}">↑</button><button aria-label="Remover" data-m="rm" data-i="${id}">×</button></div>`}).join('');
   $('cartInfo').textContent=cart.length?`${cart.length} ${cart.length>1?'questões selecionadas':'questão selecionada'}.`:'Clique em “Adicionar à lista” nas questões. Elas saem numeradas 1, 2, 3… na ordem em que você escolher.';
-  $('pdfBtn').disabled=!cart.length;$('docBtn').disabled=!cart.length;$('ltN').textContent=cart.length;$('resLista').disabled=!cart.length;guardaLista();if(LISTA&&!cart.length)modoLista(false);
+  $('pdfBtn').disabled=!cart.length;$('docBtn').disabled=!cart.length;$('ltN').textContent=cart.length;$('resLista').disabled=!cart.length;$('finLista').disabled=!cart.length;
+  if(cart.length&&!LIST_T){LIST_T=Date.now();try{localStorage.setItem(LK()+'-t',String(LIST_T));}catch(e){}}
+  if(!cart.length&&LIST_T){LIST_T=0;try{localStorage.removeItem(LK()+'-t');}catch(e){}}
+  guardaLista();if(LISTA&&!cart.length)modoLista(false);
 }
 $('cartList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=cart.indexOf(b.dataset.i);
   if(b.dataset.m==='rm')cart.splice(i,1);if(b.dataset.m==='up'&&i>0)[cart[i-1],cart[i]]=[cart[i],cart[i-1]];renderCart();render(false);});
 $('cartClear').onclick=()=>{cart=[];renderCart();render(false);};
-$('resLista').onclick=()=>modoLista(true);
+$('resLista').onclick=()=>modoLista(true);$('finLista').onclick=finalizaLista;
 /* Gerar lista automática (pedido do Prof. Jazz, 08/12/2026): sorteia N questões (10/15/20/30) dentro dos filtros, ignorando o
    filtro de Dificuldade e as anuladas, na proporção 20% fáceis, 60% médias, 20% difíceis (faltou num nível, completa com
    médias e depois com o que houver). Prefere questões que o aluno ainda não respondeu. Ordem: fáceis, médias, difíceis. */
@@ -758,7 +804,7 @@ $('gGera').onclick=()=>{const n=+$('gQtd').value,msg=$('gerMsg');
   for(const k of ['M','F','D']){while(falta>0&&por[k].length){pega[k].push(por[k].shift());falta--;}}
   const ids=[...pega.F,...pega.M,...pega.D].map(o=>o.i);
   if(cart.length&&!confirm(`Sua lista atual tem ${cart.length} questão(ões). Trocar pela lista gerada?`))return;
-  cart=ids;
+  cart=ids;LIST_T=Date.now();try{localStorage.setItem(LK()+'-t',String(LIST_T));}catch(e){}
   const dd=discSel(),ts=topSel(),nm=dd.length>1?dd.join(', ').replace(/, ([^,]*)$/,' e $1'):dd[0]+(ts.length===1?' – '+msNome(ts[0]):ts.length>1?' – '+ts.length+' tópicos':'');$('pdfName').value='Lista de '+nm;
   renderCart();render(false);abaLado('ltL');
   $('cartInfo').textContent=`Lista gerada: ${ids.length} questões${ids.length<n?` (só havia ${ids.length} com esses filtros)`:''}.`;
@@ -1162,8 +1208,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796822969" defer></script>
-<script src="../js/menu.js?v=1796822969" defer></script>
+<script src="../js/presenca.js?v=1796828049" defer></script>
+<script src="../js/menu.js?v=1796828049" defer></script>
+<script src="../js/barras.js?v=1796828049" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */

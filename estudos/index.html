@@ -266,6 +266,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .rbtns .fim{background:var(--verm);border-color:var(--verm);color:#fff}
 .pulse{animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.6}}
 .hoje{display:flex;flex-direction:column;gap:8px}
+.lanq:disabled,.avbtn:disabled{opacity:.5;cursor:not-allowed}
 .lanq{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 2px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font:500 13.5px var(--body);cursor:pointer;text-align:left;transition:border-color .2s,background .2s,color .2s}.lanq .ico3d{width:22px;height:22px}.lanq b{margin-left:auto;color:var(--azul);font-weight:700;white-space:nowrap}.lanq:hover,.lanq:focus-visible{border-color:var(--azul);background:var(--soft);color:var(--ink)}
 .lqbox .bd{display:flex;flex-direction:column;gap:12px}.lqts{display:flex;flex-direction:column;gap:12px}.lqts[hidden],.lqts [hidden]{display:none!important}.lqmais summary{cursor:pointer;font-size:13.5px;color:var(--muted)}.lqmais[open] summary{margin-bottom:8px}
 .ses{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--bg)}
@@ -382,8 +383,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1796822969"></script>
-<script>(function(){var V='1796822969';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1796828049"></script>
+<script>(function(){var V='1796828049';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -661,6 +662,12 @@ function focoSet(email,nome){try{if(email&&email!==EXEMPLO)localStorage.setItem(
 function verGet(){const fo=focoGet();if(fo&&fo.email)return fo;try{return JSON.parse(sessionStorage.getItem('bqufu-ver')||'null');}catch(e){return null;}}
 function verSet(v){try{v?sessionStorage.setItem('bqufu-ver',JSON.stringify(v)):sessionStorage.removeItem('bqufu-ver');}catch(e){}if(v&&v.email)focoSet(v.email,v.nome);}
 const VER_REAL=()=>EXMODO&&!MVER&&ALVO!==EXEMPLO;
+/* "Ver como aluno" com aluno de verdade (pedido do Prof. Jazz, 09/12): ele vê tudo o que o aluno vê. Lançar questões e Estudos
+   Extras aparecem e gravam no histórico DO ALUNO (o botão diz "no nome de Fulano"). Só o admin pode gravar em nome do aluno
+   (RLS is_admin); para a assessora os botões aparecem desativados. O cronômetro continua desativado nessa visão. */
+const PODE_AGIR=()=>!VER_REAL()||REAL_ADMIN;
+const NO_NOME=()=>{if(!VER_REAL())return '';const v=verGet(),n=v&&v.nome?String(v.nome).split(' ')[0]:'do aluno';return 'no nome de '+n;};
+const BT_AL=()=>VER_REAL()&&!REAL_ADMIN?' disabled title="Só o Prof. Jazz lança no nome do aluno"':VER_REAL()?` title="Vai entrar no histórico ${esc(NO_NOME().replace('no nome de ','de '))}"`:'';
 async function verOpcoes(){const sel=$('exAluno');if(!sel)return;const {data}=await SB.rpc('admin_lista');let L=(data||[]).filter(a=>a.email!==ADMIN&&a.email!==EXEMPLO);if(!REAL_ADMIN)L=L.filter(a=>a.assessoria);
   L.sort((a,b)=>(a.nome||a.email).localeCompare(b.nome||b.email,'pt-BR',{sensitivity:'base'}));
   sel.innerHTML=`<option value="${EXEMPLO}">★ Aluno exemplo</option>`+L.map(a=>`<option value="${esc(a.email)}">${esc(a.nome||a.email)}${a.assessoria?'':' (Curso de Matemática)'}</option>`).join('');
@@ -671,10 +678,10 @@ function ASSESSORIA_ALVO(){return EXMODO||ASSESSORIA||REC.includes('plano');}
 async function desenhaHoje(){const ini=new Date();ini.setHours(0,0,0,0);
   const [{data},rb]=await Promise.all([SB.from('sessoes').select('*').eq('email',ALVO).gte('inicio',ini.toISOString()).order('inicio',{ascending:false}),SB.from('banco_resp').select('materia,topico,correta,criado').eq('email',ALVO).gte('criado',ini.toISOString())]);
   const box=$('hojeBox');if(!box)return;const L=(data||[]).concat(bancoSessoes(((rb&&rb.data)||[]).map(x=>({...x,email:ALVO})),data||[])).sort((a,b)=>a.inicio<b.inicio?1:-1);const tot=L.reduce((t,x)=>t+x.segundos,0),q=L.reduce((t,x)=>t+x.questoes,0),a=L.reduce((t,x)=>t+x.acertos,0);
-  const pode=!VER_REAL();
-  box.innerHTML=`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><h3 style="margin:0;font:800 18px var(--display)">Hoje</h3>${pode?'<button class="btn avbtn" id="avAdd">+ Estudos Extras</button>':''}</div>
+  const pode=true;
+  box.innerHTML=`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><h3 style="margin:0;font:800 18px var(--display)">Hoje</h3>${pode?`<button class="btn avbtn" id="avAdd"${BT_AL()}>+ Estudos Extras${VER_REAL()?` <small style="opacity:.75;font-weight:600">${esc(NO_NOME())}</small>`:''}</button>`:''}</div>
    <div class="hstat"><div><b>${L.length?hfmt(tot):'0 min'}</b><span>estudados</span></div><div><b>${q}</b><span>questões</span></div><div><b>${q?Math.round(100*a/q)+'%':'—'}</b><span>de acerto</span></div></div>
-   ${pode?`<button type="button" class="lanq" id="lanQ">${ICO3('questoes')}<span>Fez questões sem o cronômetro?</span><b>Lançar questões</b></button>`:''}
+   ${pode?`<button type="button" class="lanq" id="lanQ"${BT_AL()}>${ICO3('questoes')}<span>Fez questões sem o cronômetro?</span><b>Lançar questões${VER_REAL()?' '+esc(NO_NOME()):''}</b></button>`:''}
    ${L.length?'':'<p class="pend" style="margin:12px 2px 0">Nenhuma sessão hoje. Quando você encerrar uma sessão, ela aparece aqui.</p>'}
    <div class="hoje">${L.map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&x.detalhe.lanc?'Questões lançadas':x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':x.detalhe&&x.detalhe.lanc&&!x.segundos?'—':hfmt(x.segundos)}</span>${pode&&!x.banco?`${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}`:''}</div>`;}).join('')}</div>`;
   if($('avAdd'))$('avAdd').onclick=()=>formSessao(null,desenhaHoje);
@@ -846,7 +853,7 @@ async function anotaErros(o,depois){try{await carregaPlano();}catch(e){}
     if(r.error){msg('Não foi possível salvar: '+r.error.message);bt.disabled=false;bt.textContent='Tentar de novo';return;}
     fecha();depois&&depois();};}
 let CADV={f:'rev',m:null,a:null};
-async function telaCaderno(email,cab){if(!cab)abas('tabCad');const meu=!cab&&!VER_REAL();
+async function telaCaderno(email,cab){if(!cab)abas('tabCad');const meu=!cab&&PODE_AGIR();
   if(meu&&email===EMAIL){try{await limpaFotos(EMAIL);}catch(e){}}
   $('app').innerHTML=(cab||'')+'<p class="pend">Abrindo o caderno…</p>';
   const [r,s,nt]=await Promise.all([SB.from('caderno_erros').select('*').eq('email',email).order('criado',{ascending:false}),SB.from('sessoes').select('erros').eq('email',email),SB.from('banco_anot').select('questao,nota').eq('email',email).not('nota','is',null)]);const NOTAS={};((nt&&nt.data)||[]).forEach(z=>{if(z.nota)NOTAS[z.questao]=z.nota;});
@@ -1150,7 +1157,7 @@ async function telaPainel(email,cab){if(!cab)abas('tabPainel');$('app').innerHTM
      ${ML.map(([n,m])=>{const p=m.q?Math.round(100*m.a/m.q):null;const cor=CORM[n]||'#3A8CCB';return `<tr><td><span class="nm"><i style="background:${cor}"></i>${esc(n)}</span></td><td style="white-space:nowrap;font-weight:700">${hfmt(m.s)}</td><td class="opt" style="width:28%"><div class="tbar"><em style="width:${Math.round(100*m.s/smax)}%;background:${cor}"></em></div></td><td style="font-weight:700">${m.q||'—'}</td><td>${m.q?`<div class="ae" title="${m.a} acertos · ${m.e} erros"><span class="a" style="width:${100*m.a/m.q}%"></span><span class="e" style="width:${100*m.e/m.q}%"></span></div><small class="pend">${m.a} ✓ · ${m.e} ✗</small>`:'<small class="pend">sem questões</small>'}</td><td><span class="pc ${pcCls(p)}">${p==null?'—':p+'%'}</span></td></tr>`;}).join('')}</tbody></table></div></div>
    ${cardErros}
    ${cardCad}
-   <div class="chart"><h3 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><i class="hi c"></i>Atividade recente${!cab&&!VER_REAL()?'<span style="margin-left:auto;display:flex;gap:8px"><button class="btn avbtn" id="dAv">+ Estudos Extras</button>'+(S.length>8?'<button class="btn avbtn" id="dTodas">Ver todas as sessões</button>':'')+'</span>':''}</h3><div class="hoje" style="margin-top:10px">${S.length?'':'<p class="pend">Nenhuma sessão registrada ainda. As últimas sessões aparecem aqui.</p>'}${S.slice(-8).reverse().map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&x.detalhe.lanc?'Questões lançadas':x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${dm(h)} às ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':x.detalhe&&x.detalhe.lanc&&!x.segundos?'—':hfmt(x.segundos)}</span>${!cab&&!VER_REAL()?`${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}`:''}</div>`;}).join('')}</div></div>`;
+   <div class="chart"><h3 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><i class="hi c"></i>Atividade recente${!cab?'<span style="margin-left:auto;display:flex;gap:8px"><button class="btn avbtn" id="dAv"'+BT_AL()+'>+ Estudos Extras</button>'+(S.length>8?'<button class="btn avbtn" id="dTodas">Ver todas as sessões</button>':'')+'</span>':''}</h3><div class="hoje" style="margin-top:10px">${S.length?'':'<p class="pend">Nenhuma sessão registrada ainda. As últimas sessões aparecem aqui.</p>'}${S.slice(-8).reverse().map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&x.detalhe.lanc?'Questões lançadas':x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${dm(h)} às ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':x.detalhe&&x.detalhe.lanc&&!x.segundos?'—':hfmt(x.segundos)}</span>${!cab&&!VER_REAL()?`${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}`:''}</div>`;}).join('')}</div></div>`;
   const recar=()=>telaPainel(email,cab);
   $('app').querySelectorAll('.cdc[data-cm]').forEach(b=>b.onclick=()=>{CADV={f:'todos',m:b.dataset.cm,a:null};if(cab)telaCaderno(email,cab);else{history.replaceState(null,'','#caderno');abas('tabCad');telaCaderno(email);}});
   if($('dCad'))$('dCad').onclick=()=>{CADV={f:'rev',m:null,a:null};if(cab)telaCaderno(email,cab);else{history.replaceState(null,'','#caderno');telaCaderno(email);}};
@@ -1247,8 +1254,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796822969" defer></script>
-<script src="../js/gamificacao.js?v=1796822969" defer></script>
-<script src="../js/menu.js?v=1796822969" defer></script>
+<script src="../js/presenca.js?v=1796828049" defer></script>
+<script src="../js/gamificacao.js?v=1796828049" defer></script>
+<script src="../js/menu.js?v=1796828049" defer></script>
 </body>
 </html>
