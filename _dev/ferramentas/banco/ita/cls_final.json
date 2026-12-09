@@ -1,0 +1,2750 @@
+{
+"T2024_42": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Relações de Girard",
+"n": "M"
+},
+"T2024_43": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Cilindro",
+"n": "M"
+},
+"T2024_44": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Poliedros e relação de Euler",
+"n": "M"
+},
+"T2024_45": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Áreas e perímetros",
+"n": "D"
+},
+"T2024_46": {
+"d": "Matemática",
+"t": "Números complexos",
+"s": "Forma trigonométrica",
+"n": "M"
+},
+"T2024_47": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Estudo da reta",
+"n": "D"
+},
+"T2024_48": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Cônicas",
+"n": "D"
+},
+"T2024_49": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Combustão",
+"n": "M"
+},
+"T2024_50": {
+"d": "Química",
+"t": "Química ambiental",
+"s": "Ciclos biogeoquímicos",
+"n": "M"
+},
+"T2024_51": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "F"
+},
+"T2024_52": {
+"d": "Química",
+"t": "Química geral",
+"s": "Modelos atômicos",
+"n": "D"
+},
+"T2024_53": {
+"d": "Química",
+"t": "Química geral",
+"s": "Misturas e separação",
+"n": "M"
+},
+"T2024_54": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Funções orgânicas",
+"n": "D"
+},
+"T2024_55": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Oxirredução",
+"n": "M"
+},
+"T2024_56": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "pH e pOH",
+"n": "M"
+},
+"T2024_57": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Reações orgânicas",
+"n": "D"
+},
+"T2024_58": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Propriedades coligativas",
+"n": "D"
+},
+"T2024_59": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Pilhas e potenciais de redução",
+"n": "D"
+},
+"T2024_60": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "M"
+},
+"T2025_01": {
+"d": "Matemática",
+"t": "Números complexos",
+"s": "Forma algébrica e plano de Argand-Gauss",
+"n": "M"
+},
+"T2025_02": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Poliedros e relação de Euler",
+"n": "D"
+},
+"T2025_03": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Binômio de Newton",
+"n": "M"
+},
+"T2025_04": {
+"d": "Matemática",
+"t": "Funções",
+"s": "Função composta e inversa",
+"n": "D"
+},
+"T2021_27": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Teoria do medalhão (ITA)",
+"n": "M"
+},
+"T2021_28": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "M"
+},
+"T2021_29": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "D"
+},
+"T2021_30": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "M"
+},
+"T2021_31": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2021_32": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2021_34": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "D"
+},
+"T2021_35": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2021_36": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2021_37": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2021_38": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Recursos expressivos",
+"n": "M"
+},
+"T2021_39": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2021_40": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"T2021_41": {
+"d": "Matemática",
+"t": "Matrizes e determinantes",
+"s": "Operações com matrizes",
+"n": "D"
+},
+"T2021_42": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Função exponencial",
+"n": "D"
+},
+"T2021_43": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Circunferência",
+"n": "M"
+},
+"T2021_44": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Cônicas",
+"n": "M"
+},
+"T2021_45": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Leis dos senos e dos cossenos",
+"n": "D"
+},
+"T2021_46": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Função exponencial",
+"n": "D"
+},
+"T2021_47": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Logaritmos e função logarítmica",
+"n": "M"
+},
+"T2021_48": {
+"d": "Matemática",
+"t": "Matrizes e determinantes",
+"s": "Operações com matrizes",
+"n": "M"
+},
+"T2021_49": {
+"d": "Matemática",
+"t": "Sequências",
+"s": "Progressão aritmética",
+"n": "M"
+},
+"T2021_50": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Ângulos e polígonos",
+"n": "D"
+},
+"T2020_01": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Grandezas e análise dimensional",
+"n": "D"
+},
+"T2020_02": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "D"
+},
+"T2020_03": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "MHS e pêndulo",
+"n": "M"
+},
+"T2020_04": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Hidrodinâmica",
+"n": "M"
+},
+"T2020_05": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Gravitação universal",
+"n": "D"
+},
+"T2020_06": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Trabalho, energia e potência",
+"n": "M"
+},
+"T2020_07": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Física quântica",
+"n": "D"
+},
+"T2020_08": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "MHS e pêndulo",
+"n": "M"
+},
+"T2020_09": {
+"d": "Física",
+"t": "Termologia",
+"s": "Gases e 1ª lei da Termodinâmica",
+"n": "M"
+},
+"T2020_10": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Força magnética",
+"n": "D"
+},
+"T2020_11": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Fenômenos ondulatórios",
+"n": "M"
+},
+"T2020_13": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Eletrostática",
+"n": "D"
+},
+"T2020_14": {
+"d": "Física",
+"t": "Óptica",
+"s": "Refração da luz",
+"n": "M"
+},
+"T2020_15": {
+"d": "Física",
+"t": "Termologia",
+"s": "2ª lei da Termodinâmica e máquinas térmicas",
+"n": "M"
+},
+"T2020_16": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "O alienista (ITA)",
+"n": "M"
+},
+"T2020_17": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "S. Bernardo (ITA)",
+"n": "M"
+},
+"T2020_18": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "S. Bernardo (ITA)",
+"n": "M"
+},
+"T2020_19": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Comparação entre obras indicadas",
+"n": "M"
+},
+"T2020_20": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "A hora e vez de Augusto Matraga (ITA)",
+"n": "M"
+},
+"T2020_21": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "M"
+},
+"T2020_22": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "O alienista (ITA)",
+"n": "M"
+},
+"T2020_23": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "O alienista (ITA)",
+"n": "D"
+},
+"T2020_24": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Foco narrativo e gêneros literários",
+"n": "M"
+},
+"T2023_55": {
+"d": "Química",
+"t": "Química geral",
+"s": "Leis ponderais",
+"n": "D"
+},
+"T2023_56": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"T2023_57": {
+"d": "Química",
+"t": "Química geral",
+"s": "Tabela periódica",
+"n": "M"
+},
+"T2023_58": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Bioquímica",
+"n": "M"
+},
+"T2023_59": {
+"d": "Química",
+"t": "Química inorgânica",
+"s": "Funções inorgânicas",
+"n": "M"
+},
+"T2023_60": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "D"
+},
+"T2024_01": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Trabalho, energia e potência",
+"n": "D"
+},
+"T2024_02": {
+"d": "Física",
+"t": "Óptica",
+"s": "Princípios da óptica geométrica",
+"n": "D"
+},
+"T2024_03": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Impulso e quantidade de movimento",
+"n": "D"
+},
+"T2024_04": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Gravitação universal",
+"n": "D"
+},
+"T2024_05": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Gravitação universal",
+"n": "D"
+},
+"T2024_06": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "MHS e pêndulo",
+"n": "D"
+},
+"T2024_07": {
+"d": "Física",
+"t": "Óptica",
+"s": "Lentes e instrumentos ópticos",
+"n": "M"
+},
+"T2024_08": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Fenômenos ondulatórios",
+"n": "D"
+},
+"T2024_09": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Eletrostática",
+"n": "D"
+},
+"T2024_11": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Indução eletromagnética",
+"n": "M"
+},
+"T2024_12": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Relatividade",
+"n": "D"
+},
+"T2024_13": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Nós matamos o Cão Tinhoso (FUVEST)",
+"n": "M"
+},
+"T2024_14": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Nós matamos o Cão Tinhoso (FUVEST)",
+"n": "M"
+},
+"T2024_15": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Nós matamos o Cão Tinhoso (FUVEST)",
+"n": "M"
+},
+"T2024_16": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Nós matamos o Cão Tinhoso (FUVEST)",
+"n": "M"
+},
+"T2024_17": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "O avesso da pele (ITA)",
+"n": "M"
+},
+"T2024_18": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "O avesso da pele (ITA)",
+"n": "D"
+},
+"T2025_05": {
+"d": "Matemática",
+"t": "Sequências",
+"s": "Progressão geométrica",
+"n": "D"
+},
+"T2025_06": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Função exponencial",
+"n": "M"
+},
+"T2025_07": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Sistemas lineares",
+"n": "D"
+},
+"T2025_08": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Equações e inequações trigonométricas",
+"n": "D"
+},
+"T2025_10": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Equações polinomiais",
+"n": "M"
+},
+"T2025_11": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Cônicas",
+"n": "D"
+},
+"T2025_12": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Números e operações",
+"n": "D"
+},
+"T2025_13": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "D"
+},
+"T2025_14": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Impulso e quantidade de movimento",
+"n": "M"
+},
+"T2025_15": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Gravitação universal",
+"n": "M"
+},
+"T2025_16": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "MHS e pêndulo",
+"n": "M"
+},
+"T2025_17": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Hidrostática",
+"n": "D"
+},
+"T2025_19": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Fenômenos ondulatórios",
+"n": "M"
+},
+"T2025_20": {
+"d": "Física",
+"t": "Óptica",
+"s": "Refração da luz",
+"n": "M"
+},
+"T2025_21": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Eletrostática",
+"n": "D"
+},
+"T2025_22": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Circuitos elétricos",
+"n": "M"
+},
+"T2025_23": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Indução eletromagnética",
+"n": "D"
+},
+"T2025_24": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Física quântica",
+"n": "D"
+},
+"T2025_25": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Combustão",
+"n": "M"
+},
+"T2025_26": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Reações orgânicas",
+"n": "M"
+},
+"T2025_27": {
+"d": "Química",
+"t": "Química geral",
+"s": "Tabela periódica",
+"n": "M"
+},
+"T2025_28": {
+"d": "Química",
+"t": "Química geral",
+"s": "Gases",
+"n": "F"
+},
+"T2025_29": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Oxirredução",
+"n": "D"
+},
+"T2021_51": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Geometria de posição",
+"n": "D"
+},
+"T2021_52": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Probabilidade simples",
+"n": "M"
+},
+"T2021_53": {
+"d": "Matemática",
+"t": "Análise combinatória",
+"s": "Combinações",
+"n": "D"
+},
+"T2021_54": {
+"d": "Matemática",
+"t": "Números complexos",
+"s": "Forma algébrica e plano de Argand-Gauss",
+"n": "D"
+},
+"T2021_55": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Divisão de polinômios",
+"n": "D"
+},
+"T2021_56": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Propriedades físicas dos compostos orgânicos",
+"n": "M"
+},
+"T2021_57": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Pilhas e potenciais de redução",
+"n": "D"
+},
+"T2021_58": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Isomeria",
+"n": "M"
+},
+"T2021_59": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Cinética química",
+"n": "M"
+},
+"T2021_60": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "M"
+},
+"T2021_61": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Concentração e diluição",
+"n": "D"
+},
+"T2021_62": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "D"
+},
+"T2021_63": {
+"d": "Física",
+"t": "Termologia",
+"s": "2ª lei da Termodinâmica e máquinas térmicas",
+"n": "D"
+},
+"T2021_64": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "M"
+},
+"T2021_65": {
+"d": "Química",
+"t": "Química geral",
+"s": "Modelos atômicos",
+"n": "M"
+},
+"T2021_66": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Oxirredução",
+"n": "D"
+},
+"T2021_67": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Pilhas e potenciais de redução",
+"n": "M"
+},
+"T2021_68": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Funções orgânicas",
+"n": "M"
+},
+"T2021_69": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "D"
+},
+"T2021_70": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Concentração e diluição",
+"n": "M"
+},
+"T2022_01": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Grandezas e análise dimensional",
+"n": "D"
+},
+"T2022_02": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Impulso e quantidade de movimento",
+"n": "D"
+},
+"T2022_04": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Movimento circular",
+"n": "M"
+},
+"T2020_25": {
+"d": "Língua Portuguesa",
+"t": "Leitura e interpretação",
+"s": "Compreensão e interpretação de texto",
+"n": "M"
+},
+"T2020_26": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Guimarães Rosa",
+"n": "M"
+},
+"T2020_27": {
+"d": "Língua Portuguesa",
+"t": "Coesão e coerência",
+"s": "Conectivos e relações de sentido",
+"n": "F"
+},
+"T2020_28": {
+"d": "Língua Portuguesa",
+"t": "Semântica e estilística",
+"s": "Semântica e sentido das palavras",
+"n": "F"
+},
+"T2020_29": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "A hora e vez de Augusto Matraga (ITA)",
+"n": "F"
+},
+"T2020_30": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Comparação entre obras indicadas",
+"n": "M"
+},
+"T2020_31": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2020_33": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2020_34": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2020_35": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"T2020_36": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"T2020_37": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"T2020_38": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2020_39": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2020_40": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2020_41": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Logaritmos e função logarítmica",
+"n": "M"
+},
+"T2020_42": {
+"d": "Matemática",
+"t": "Sequências",
+"s": "Progressão geométrica",
+"n": "M"
+},
+"T2020_43": {
+"d": "Matemática",
+"t": "Números complexos",
+"s": "Forma trigonométrica",
+"n": "D"
+},
+"T2020_44": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Ponto e área no plano cartesiano",
+"n": "M"
+},
+"T2020_45": {
+"d": "Matemática",
+"t": "Sequências",
+"s": "Progressão aritmética",
+"n": "M"
+},
+"T2020_46": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Círculo e circunferência",
+"n": "M"
+},
+"T2020_47": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Equações e inequações trigonométricas",
+"n": "D"
+},
+"T2020_48": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Equações polinomiais",
+"n": "D"
+},
+"T2023_08": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Ondas eletromagnéticas",
+"n": "D"
+},
+"T2023_09": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Circuitos elétricos",
+"n": "M"
+},
+"T2023_10": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Força magnética",
+"n": "D"
+},
+"T2023_11": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Indução eletromagnética",
+"n": "D"
+},
+"T2023_12": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Relatividade",
+"n": "M"
+},
+"T2023_13": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Os ratos (FUVEST)",
+"n": "M"
+},
+"T2023_14": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Os ratos (FUVEST)",
+"n": "M"
+},
+"T2023_15": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Antologia poética (ITA)",
+"n": "M"
+},
+"T2023_16": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Mário de Andrade",
+"n": "D"
+},
+"T2023_17": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Antologia poética (ITA)",
+"n": "M"
+},
+"T2023_19": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Os ratos (FUVEST)",
+"n": "F"
+},
+"T2023_20": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Mário de Andrade",
+"n": "M"
+},
+"T2023_21": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Antologia poética (ITA)",
+"n": "M"
+},
+"T2023_22": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Os ratos (FUVEST)",
+"n": "F"
+},
+"T2023_23": {
+"d": "Literatura",
+"t": "Escolas literárias e historiografia",
+"s": "Mário de Andrade",
+"n": "M"
+},
+"T2023_24": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Antologia poética (ITA)",
+"n": "M"
+},
+"T2023_25": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"T2023_26": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"T2023_27": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"T2023_28": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2023_29": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2023_30": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Recursos expressivos",
+"n": "M"
+},
+"T2023_31": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2027_28": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Propriedades coligativas",
+"n": "M"
+},
+"T2027_29": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Cinética química",
+"n": "M"
+},
+"T2027_30": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"T2027_31": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "M"
+},
+"T2027_32": {
+"d": "Química",
+"t": "Química geral",
+"s": "Radioatividade",
+"n": "D"
+},
+"T2027_33": {
+"d": "Química",
+"t": "Química geral",
+"s": "Misturas e separação",
+"n": "F"
+},
+"T2027_34": {
+"d": "Química",
+"t": "Química geral",
+"s": "Gases",
+"n": "D"
+},
+"T2027_35": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "M"
+},
+"T2027_36": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "F"
+},
+"T2027_37": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2027_38": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"T2027_39": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2027_40": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"T2027_41": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2027_42": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2027_43": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2027_44": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"T2027_45": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Tempos verbais",
+"n": "M"
+},
+"T2027_46": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"T2027_47": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "D"
+},
+"T2027_48": {
+"d": "Inglês",
+"t": "Texto multimodal",
+"s": "Texto multimodal",
+"n": "M"
+},
+"T2026_05": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Áreas e perímetros",
+"n": "M"
+},
+"T2026_07": {
+"d": "Matemática",
+"t": "Matrizes e determinantes",
+"s": "Operações com matrizes",
+"n": "M"
+},
+"T2026_08": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Equações polinomiais",
+"n": "D"
+},
+"T2026_09": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Estudo da reta",
+"n": "D"
+},
+"T2026_10": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Equações e inequações trigonométricas",
+"n": "D"
+},
+"T2026_11": {
+"d": "Matemática",
+"t": "Análise combinatória",
+"s": "Permutações",
+"n": "M"
+},
+"T2026_12": {
+"d": "Matemática",
+"t": "Sequências",
+"s": "Progressão geométrica",
+"n": "D"
+},
+"T2026_13": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Circuitos elétricos",
+"n": "F"
+},
+"T2026_14": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "M"
+},
+"T2026_15": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Trabalho, energia e potência",
+"n": "D"
+},
+"T2026_16": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Gravitação universal",
+"n": "D"
+},
+"T2026_17": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "MHS e pêndulo",
+"n": "D"
+},
+"T2026_18": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Hidrostática",
+"n": "M"
+},
+"T2026_19": {
+"d": "Física",
+"t": "Termologia",
+"s": "2ª lei da Termodinâmica e máquinas térmicas",
+"n": "M"
+},
+"T2026_20": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Fenômenos ondulatórios",
+"n": "D"
+},
+"T2026_21": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Circuitos elétricos",
+"n": "D"
+},
+"T2026_22": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Indução eletromagnética",
+"n": "D"
+},
+"T2026_23": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Fenômenos ondulatórios",
+"n": "D"
+},
+"T2026_24": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Física quântica",
+"n": "M"
+},
+"T2026_25": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Cinética química",
+"n": "D"
+},
+"T2026_26": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "M"
+},
+"T2026_27": {
+"d": "Física",
+"t": "Termologia",
+"s": "Calorimetria",
+"n": "M"
+},
+"T2026_28": {
+"d": "Química",
+"t": "Química ambiental",
+"s": "Efeito estufa e acidificação",
+"n": "M"
+},
+"T2022_05": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Gravitação universal",
+"n": "M"
+},
+"T2022_06": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Hidrodinâmica",
+"n": "M"
+},
+"T2022_07": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "MHS e pêndulo",
+"n": "D"
+},
+"T2022_09": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Velocidade e propagação das ondas",
+"n": "M"
+},
+"T2022_10": {
+"d": "Física",
+"t": "Óptica",
+"s": "Lentes e instrumentos ópticos",
+"n": "D"
+},
+"T2022_11": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Fenômenos ondulatórios",
+"n": "D"
+},
+"T2022_12": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Força magnética",
+"n": "M"
+},
+"T2022_13": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Eletrostática",
+"n": "D"
+},
+"T2022_14": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Indução eletromagnética",
+"n": "D"
+},
+"T2022_15": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Astronomia e cosmologia",
+"n": "D"
+},
+"T2022_16": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Numa e a ninfa (ITA)",
+"n": "F"
+},
+"T2022_17": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Numa e a ninfa (ITA)",
+"n": "M"
+},
+"T2022_18": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Numa e a ninfa (ITA)",
+"n": "M"
+},
+"T2022_19": {
+"d": "Literatura",
+"t": "Teoria literária e gêneros",
+"s": "Foco narrativo e gêneros literários",
+"n": "D"
+},
+"T2022_20": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Numa e a ninfa (ITA)",
+"n": "M"
+},
+"T2022_21": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Antologia poética (ITA)",
+"n": "M"
+},
+"T2022_22": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Antologia poética (ITA)",
+"n": "M"
+},
+"T2022_23": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Antologia poética (ITA)",
+"n": "M"
+},
+"T2022_25": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Antologia poética (ITA)",
+"n": "F"
+},
+"T2022_26": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "M"
+},
+"T2022_27": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "M"
+},
+"T2022_28": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "M"
+},
+"T2022_29": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "M"
+},
+"T2020_49": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Números e operações",
+"n": "M"
+},
+"T2020_50": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Relações de Girard",
+"n": "D"
+},
+"T2020_51": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Ponto e área no plano cartesiano",
+"n": "D"
+},
+"T2020_52": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Números e operações",
+"n": "D"
+},
+"T2020_53": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Poliedros e relação de Euler",
+"n": "D"
+},
+"T2020_54": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Geometria de posição",
+"n": "D"
+},
+"T2020_55": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Probabilidade simples",
+"n": "D"
+},
+"T2020_56": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Reações orgânicas",
+"n": "M"
+},
+"T2020_57": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Pilhas e potenciais de redução",
+"n": "D"
+},
+"T2020_58": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"T2020_59": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Combustão",
+"n": "M"
+},
+"T2020_61": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "pH e pOH",
+"n": "D"
+},
+"T2020_62": {
+"d": "Química",
+"t": "Química geral",
+"s": "Gases",
+"n": "M"
+},
+"T2020_63": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Polímeros",
+"n": "M"
+},
+"T2020_64": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"T2020_65": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Cálculo estequiométrico",
+"n": "M"
+},
+"T2020_66": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "M"
+},
+"T2020_67": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Reações orgânicas",
+"n": "M"
+},
+"T2020_68": {
+"d": "Química",
+"t": "Estequiometria",
+"s": "Balanceamento de equações",
+"n": "D"
+},
+"T2020_69": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"T2020_70": {
+"d": "Química",
+"t": "Química inorgânica",
+"s": "Funções inorgânicas",
+"n": "M"
+},
+"T2021_01": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Grandezas e análise dimensional",
+"n": "D"
+},
+"T2021_02": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Trabalho, energia e potência",
+"n": "M"
+},
+"T2026_29": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Pilhas e potenciais de redução",
+"n": "D"
+},
+"T2026_30": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Propriedades coligativas",
+"n": "D"
+},
+"T2026_31": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Propriedades coligativas",
+"n": "D"
+},
+"T2026_32": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Funções orgânicas",
+"n": "M"
+},
+"T2026_33": {
+"d": "Química",
+"t": "Química geral",
+"s": "Modelos atômicos",
+"n": "M"
+},
+"T2026_34": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Reações orgânicas",
+"n": "D"
+},
+"T2026_35": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Polímeros",
+"n": "M"
+},
+"T2026_36": {
+"d": "Química",
+"t": "Química geral",
+"s": "Gases",
+"n": "M"
+},
+"T2026_37": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2026_38": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Gramática em contexto",
+"n": "M"
+},
+"T2026_39": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2026_40": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2026_41": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2026_42": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"T2026_43": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2026_44": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Gramática em contexto",
+"n": "F"
+},
+"T2026_45": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Gramática em contexto",
+"n": "F"
+},
+"T2026_46": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Tema e ideia central",
+"n": "M"
+},
+"T2026_47": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"T2026_48": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Gramática em contexto",
+"n": "M"
+},
+"T2027_01": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Cônicas",
+"n": "D"
+},
+"T2027_02": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Triângulo retângulo e Pitágoras",
+"n": "M"
+},
+"T2027_03": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Circunferência",
+"n": "M"
+},
+"T2025_30": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "M"
+},
+"T2025_31": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Cinética química",
+"n": "M"
+},
+"T2025_32": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "D"
+},
+"T2025_33": {
+"d": "Química",
+"t": "Química geral",
+"s": "Misturas e separação",
+"n": "M"
+},
+"T2025_34": {
+"d": "Química",
+"t": "Termoquímica",
+"s": "Entalpia e diagramas de energia",
+"n": "D"
+},
+"T2025_35": {
+"d": "Química",
+"t": "Eletroquímica",
+"s": "Oxirredução",
+"n": "M"
+},
+"T2025_36": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Física quântica",
+"n": "M"
+},
+"T2025_37": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2025_38": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"T2025_39": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2025_40": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"T2025_41": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2025_42": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"T2025_43": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"T2025_44": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2025_45": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2025_46": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2025_47": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "D"
+},
+"T2025_48": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"T2026_01": {
+"d": "Matemática",
+"t": "Números complexos",
+"s": "Forma trigonométrica",
+"n": "M"
+},
+"T2026_02": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Logaritmos e função logarítmica",
+"n": "D"
+},
+"T2026_03": {
+"d": "Matemática",
+"t": "Matrizes e determinantes",
+"s": "Determinantes",
+"n": "M"
+},
+"T2026_04": {
+"d": "Matemática",
+"t": "Números complexos",
+"s": "Forma trigonométrica",
+"n": "D"
+},
+"T2023_32": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2023_33": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"T2023_34": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"T2023_35": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Tema e ideia central",
+"n": "M"
+},
+"T2023_36": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"T2023_37": {
+"d": "Matemática",
+"t": "Matrizes e determinantes",
+"s": "Determinantes",
+"n": "D"
+},
+"T2023_38": {
+"d": "Matemática",
+"t": "Números complexos",
+"s": "Forma algébrica e plano de Argand-Gauss",
+"n": "M"
+},
+"T2023_39": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Ângulos e polígonos",
+"n": "M"
+},
+"T2023_40": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Relações de Girard",
+"n": "F"
+},
+"T2023_41": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Função exponencial",
+"n": "M"
+},
+"T2023_42": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Triângulo retângulo e Pitágoras",
+"n": "M"
+},
+"T2023_43": {
+"d": "Matemática",
+"t": "Números complexos",
+"s": "Forma trigonométrica",
+"n": "D"
+},
+"T2023_44": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Cônicas",
+"n": "M"
+},
+"T2023_45": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Eventos independentes",
+"n": "M"
+},
+"T2023_46": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Cone",
+"n": "M"
+},
+"T2023_47": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Equações e inequações trigonométricas",
+"n": "D"
+},
+"T2023_48": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Binômio de Newton",
+"n": "D"
+},
+"T2023_49": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "pH e pOH",
+"n": "M"
+},
+"T2023_50": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Cinética química",
+"n": "M"
+},
+"T2023_51": {
+"d": "Química",
+"t": "Química geral",
+"s": "Tabela periódica",
+"n": "D"
+},
+"T2023_52": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Cinética química",
+"n": "M"
+},
+"T2023_53": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Polímeros",
+"n": "M"
+},
+"T2023_54": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"T2024_19": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Comparação entre obras indicadas",
+"n": "M"
+},
+"T2024_20": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "O avesso da pele (ITA)",
+"n": "D"
+},
+"T2024_21": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "A falecida (ITA)",
+"n": "F"
+},
+"T2024_22": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "A falecida (ITA)",
+"n": "M"
+},
+"T2024_23": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "A falecida (ITA)",
+"n": "M"
+},
+"T2024_24": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "A falecida (ITA)",
+"n": "M"
+},
+"T2024_25": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Gênero e finalidade do texto",
+"n": "M"
+},
+"T2024_26": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2024_27": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2024_28": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"T2024_29": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"T2024_30": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2024_31": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Tema e ideia central",
+"n": "F"
+},
+"T2024_32": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"T2024_33": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2024_34": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "F"
+},
+"T2024_35": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2024_36": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2024_37": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Conjuntos",
+"n": "M"
+},
+"T2024_38": {
+"d": "Matemática",
+"t": "Matrizes e determinantes",
+"s": "Determinantes",
+"n": "D"
+},
+"T2024_39": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Adição e arco duplo",
+"n": "M"
+},
+"T2024_40": {
+"d": "Matemática",
+"t": "Análise combinatória",
+"s": "Princípio da casa dos pombos",
+"n": "M"
+},
+"T2024_41": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Relações de Girard",
+"n": "D"
+},
+"T2022_53": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Adição e arco duplo",
+"n": "D"
+},
+"T2022_54": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Equações e inequações trigonométricas",
+"n": "M"
+},
+"T2022_56": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Propriedades coligativas",
+"n": "M"
+},
+"T2022_57": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "M"
+},
+"T2022_55": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Leis dos senos e dos cossenos",
+"n": "D"
+},
+"T2022_58": {
+"d": "Química",
+"t": "Química geral",
+"s": "Radioatividade",
+"n": "F"
+},
+"T2022_59": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Bioquímica",
+"n": "M"
+},
+"T2022_61": {
+"d": "Química",
+"t": "Química ambiental",
+"s": "Ciclos biogeoquímicos",
+"n": "M"
+},
+"T2022_62": {
+"d": "Química",
+"t": "Química geral",
+"s": "Mudanças de estado",
+"n": "D"
+},
+"T2022_63": {
+"d": "Química",
+"t": "Química geral",
+"s": "Modelos atômicos",
+"n": "M"
+},
+"T2022_64": {
+"d": "Química",
+"t": "Química geral",
+"s": "Método científico",
+"n": "F"
+},
+"T2022_65": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"T2022_66": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Reações orgânicas",
+"n": "D"
+},
+"T2022_67": {
+"d": "Física",
+"t": "Termologia",
+"s": "Gases e 1ª lei da Termodinâmica",
+"n": "M"
+},
+"T2022_68": {
+"d": "Química",
+"t": "Cinética e equilíbrio",
+"s": "Equilíbrio químico",
+"n": "M"
+},
+"T2022_69": {
+"d": "Química",
+"t": "Química geral",
+"s": "Ligações e propriedades dos materiais",
+"n": "M"
+},
+"T2022_70": {
+"d": "Química",
+"t": "Soluções e propriedades coligativas",
+"s": "Propriedades coligativas",
+"n": "D"
+},
+"T2023_01": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "D"
+},
+"T2023_02": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Estática",
+"n": "D"
+},
+"T2023_03": {
+"d": "Física",
+"t": "Termologia",
+"s": "Gases e 1ª lei da Termodinâmica",
+"n": "D"
+},
+"T2023_04": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Trabalho, energia e potência",
+"n": "D"
+},
+"T2023_05": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Hidrostática",
+"n": "D"
+},
+"T2023_07": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Velocidade e propagação das ondas",
+"n": "M"
+},
+"T2022_30": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "F"
+},
+"T2022_31": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2022_32": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "F"
+},
+"T2022_33": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Referência e coesão",
+"n": "M"
+},
+"T2022_34": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2022_35": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2022_36": {
+"d": "Inglês",
+"t": "Recursos linguísticos",
+"s": "Vocabulário em contexto",
+"n": "M"
+},
+"T2022_37": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "F"
+},
+"T2022_38": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2022_39": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2022_40": {
+"d": "Inglês",
+"t": "Compreensão de texto",
+"s": "Compreensão de detalhes e inferência",
+"n": "M"
+},
+"T2022_41": {
+"d": "Matemática",
+"t": "Funções exponencial e logarítmica",
+"s": "Logaritmos e função logarítmica",
+"n": "M"
+},
+"T2022_42": {
+"d": "Matemática",
+"t": "Geometria plana",
+"s": "Triângulo retângulo e Pitágoras",
+"n": "M"
+},
+"T2022_43": {
+"d": "Matemática",
+"t": "Aritmética e problemas",
+"s": "Sistemas lineares",
+"n": "D"
+},
+"T2022_44": {
+"d": "Matemática",
+"t": "Números complexos",
+"s": "Forma algébrica e plano de Argand-Gauss",
+"n": "M"
+},
+"T2022_45": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Equações polinomiais",
+"n": "M"
+},
+"T2022_46": {
+"d": "Matemática",
+"t": "Matrizes e determinantes",
+"s": "Operações com matrizes",
+"n": "D"
+},
+"T2022_47": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Adição e arco duplo",
+"n": "D"
+},
+"T2022_48": {
+"d": "Matemática",
+"t": "Geometria analítica",
+"s": "Cônicas",
+"n": "D"
+},
+"T2022_49": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Pirâmides e tetraedro",
+"n": "D"
+},
+"T2022_50": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Geometria de posição",
+"n": "M"
+},
+"T2022_51": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Probabilidade simples",
+"n": "M"
+},
+"T2022_52": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Probabilidade simples",
+"n": "M"
+},
+"T2021_03": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Impulso e quantidade de movimento",
+"n": "D"
+},
+"T2021_04": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Gravitação universal",
+"n": "M"
+},
+"T2021_05": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Hidrostática",
+"n": "D"
+},
+"T2021_06": {
+"d": "Física",
+"t": "Termologia",
+"s": "Gases e 1ª lei da Termodinâmica",
+"n": "M"
+},
+"T2021_07": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "MHS e pêndulo",
+"n": "D"
+},
+"T2021_08": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Velocidade e propagação das ondas",
+"n": "M"
+},
+"T2021_09": {
+"d": "Física",
+"t": "Óptica",
+"s": "Lentes e instrumentos ópticos",
+"n": "D"
+},
+"T2021_10": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Fenômenos ondulatórios",
+"n": "M"
+},
+"T2021_11": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Eletrostática",
+"n": "D"
+},
+"T2021_13": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Circuitos elétricos",
+"n": "D"
+},
+"T2021_14": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Ímãs e campo magnético",
+"n": "D"
+},
+"T2021_15": {
+"d": "Física",
+"t": "Eletromagnetismo",
+"s": "Indução eletromagnética",
+"n": "M"
+},
+"T2021_16": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Memórias de um sargento de milícias (ITA)",
+"n": "M"
+},
+"T2021_17": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Teoria do medalhão (ITA)",
+"n": "M"
+},
+"T2021_18": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Memórias de um sargento de milícias (ITA)",
+"n": "M"
+},
+"T2021_19": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Memórias de um sargento de milícias (ITA)",
+"n": "M"
+},
+"T2021_20": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "M"
+},
+"T2021_21": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "D"
+},
+"T2021_22": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Teoria do medalhão (ITA)",
+"n": "M"
+},
+"T2021_23": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "D"
+},
+"T2021_24": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Memórias de um sargento de milícias (ITA)",
+"n": "M"
+},
+"T2021_25": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "D"
+},
+"T2021_26": {
+"d": "Literatura",
+"t": "Obras indicadas",
+"s": "Seminário dos ratos (UNICAMP)",
+"n": "M"
+},
+"T2027_04": {
+"d": "Matemática",
+"t": "Matrizes e determinantes",
+"s": "Operações com matrizes",
+"n": "D"
+},
+"T2027_05": {
+"d": "Matemática",
+"t": "Probabilidade",
+"s": "Eventos independentes",
+"n": "D"
+},
+"T2027_06": {
+"d": "Matemática",
+"t": "Números complexos",
+"s": "Forma trigonométrica",
+"n": "M"
+},
+"T2027_07": {
+"d": "Matemática",
+"t": "Trigonometria",
+"s": "Equações e inequações trigonométricas",
+"n": "D"
+},
+"T2027_08": {
+"d": "Matemática",
+"t": "Funções",
+"s": "Função composta e inversa",
+"n": "D"
+},
+"T2027_09": {
+"d": "Matemática",
+"t": "Análise combinatória",
+"s": "Princípio da casa dos pombos",
+"n": "D"
+},
+"T2027_10": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Grau de polinômios",
+"n": "D"
+},
+"T2027_11": {
+"d": "Matemática",
+"t": "Geometria espacial",
+"s": "Pirâmides e tetraedro",
+"n": "M"
+},
+"T2027_12": {
+"d": "Matemática",
+"t": "Polinômios",
+"s": "Equações polinomiais",
+"n": "D"
+},
+"T2027_13": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Grandezas e análise dimensional",
+"n": "M"
+},
+"T2027_14": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Estática",
+"n": "D"
+},
+"T2027_15": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Cinemática",
+"n": "D"
+},
+"T2027_16": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Movimento circular",
+"n": "D"
+},
+"T2027_17": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Gravitação universal",
+"n": "D"
+},
+"T2027_18": {
+"d": "Física",
+"t": "Mecânica",
+"s": "Movimento circular",
+"n": "D"
+},
+"T2027_19": {
+"d": "Física",
+"t": "Termologia",
+"s": "Propagação do calor",
+"n": "D"
+},
+"T2027_20": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Velocidade e propagação das ondas",
+"n": "D"
+},
+"T2027_21": {
+"d": "Física",
+"t": "Óptica",
+"s": "Refração da luz",
+"n": "D"
+},
+"T2027_22": {
+"d": "Física",
+"t": "Ondulatória",
+"s": "Fenômenos ondulatórios",
+"n": "D"
+},
+"T2027_23": {
+"d": "Física",
+"t": "Eletricidade",
+"s": "Eletrostática",
+"n": "D"
+},
+"T2027_24": {
+"d": "Física",
+"t": "Física moderna e astronomia",
+"s": "Física quântica",
+"n": "M"
+},
+"T2027_25": {
+"d": "Química",
+"t": "Química geral",
+"s": "Densidade",
+"n": "M"
+},
+"T2027_27": {
+"d": "Química",
+"t": "Química orgânica",
+"s": "Funções orgânicas",
+"n": "M"
+}
+}
