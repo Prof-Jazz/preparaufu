@@ -173,7 +173,19 @@ select,input[type=search],input[type=text]{width:100%;font:15px var(--body);padd
 .years label{display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer;padding:2px 0}.years input{accent-color:var(--azul)}
 .hint{text-transform:none;letter-spacing:0;font-weight:400}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.gerar{display:flex;flex-direction:column;gap:8px;margin-top:4px}#gCampos{display:flex;flex-direction:column;gap:inherit}#pGer{gap:14px}.gerar .msg:empty{display:none}
+.gerar{display:flex;flex-direction:column;gap:8px;margin-top:4px}#gCampos{display:flex;flex-direction:column;gap:inherit}
+.gtops{display:flex;flex-direction:column;gap:2px;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px}
+.gtops .gtt{display:flex;align-items:center;gap:6px;padding:6px 4px;font-weight:800;font-size:13.5px;cursor:pointer;border-radius:8px}
+.gtops .gtt:hover{background:var(--soft)}.gtops .gtt .seta{margin-left:auto;font-size:11px;color:var(--muted);transition:transform .15s}.gtops .gtt.ab .seta{transform:rotate(90deg)}
+.gtops .gss{display:flex;flex-direction:column;padding:0 0 4px 24px}.gtops .gss[hidden]{display:none}
+.gtops label{display:flex;align-items:center;gap:6px;font-size:13px;padding:3px 2px;cursor:pointer}.gtops small{margin-left:auto;color:var(--muted);font-size:11.5px}
+.gtops .gall{font-size:12.5px;align-self:flex-start;background:none;border:0;color:var(--azul,#3A8CCB);font-weight:800;cursor:pointer;padding:4px}
+.gsel{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.gsel .gst{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:13.5px}.gsel .gst button{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline}
+.gsel .gd b{display:block;font-size:12.5px;margin-bottom:3px}.gsel .gch{display:flex;flex-wrap:wrap;gap:4px}
+.gsel .gch span{display:inline-flex;align-items:flex-start;font:600 12px var(--body);border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:3px 6px 3px 9px;line-height:1.3}
+.gsel .gch span button{border:0;background:none;color:var(--muted);font-size:11px;line-height:1;padding:0 0 0 3px;margin-top:-3px;cursor:pointer;font-weight:900}.gsel .gch span button:hover{color:var(--bad,#E5484D)}
+.gsel .gn{font-size:12.5px;color:var(--muted)}#pGer{gap:14px}.gerar .msg:empty{display:none}
 .btn{font:600 14px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
 .btn:hover{border-color:var(--azul)}
 .btn.pri{background:var(--azul);border-color:var(--azul);color:#fff}
@@ -366,7 +378,10 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
     <label class="chip"><input type="checkbox" id="fAnul" checked> Incluir anuladas</label>
     <button class="btn" id="reset">Limpar filtros</button>
   </aside>
-  <aside class="panel" id="pGer" aria-label="Gerar lista" hidden><h2>Gerar lista</h2><div id="gCampos"></div>
+  <aside class="panel" id="pGer" aria-label="Gerar lista" hidden><h2>Gerar lista</h2>
+    <div><label class="t" for="gDisc">Disciplina</label><select id="gDisc"></select></div>
+    <div id="gTops" class="gtops" hidden></div>
+    <div id="gSel" class="gsel" hidden></div>
     <div class="gerar"><div class="row2"><select id="gQtd" aria-label="Quantidade de questões"><option value="10">10 questões</option><option value="15" selected>15 questões</option><option value="20">20 questões</option><option value="30">30 questões</option></select><button class="btn pri" id="gGera" type="button">Gerar lista</button></div>
       <p class="msg" id="gerMsg" role="status"></p></div>
   </aside>
@@ -392,7 +407,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796828049';var K='bqufu-recarga-';
+<script>(function(){var V='1796841506';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -418,7 +433,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796828049"></script>
+<script src="../js/qtexto.js?v=1796841506"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -615,7 +630,7 @@ function telaDiscs(){const v=$('viewQ');const BB=B.filter(bancaOk);const ds=uniq
 let TODAS=false,LISTA=false,MURAL=false,VERQ=null,LIST_T=0; /* LIST_T: quando a lista atual começou (respostas depois disso contam nela) */
 const LK=()=>'bqufu-lista-'+(EMAIL_B||'');
 function guardaLista(){try{localStorage.setItem(LK(),JSON.stringify(cart));}catch(e){}}
-function lerLista(){try{LIST_T=+(localStorage.getItem(LK()+'-t')||0);}catch(e){}try{const v=JSON.parse(localStorage.getItem(LK())||'[]');if(Array.isArray(v))cart=v.filter(id=>B.some(o=>o.i===id));}catch(e){}}
+function lerLista(){gLe();if(!$('pGer').hidden)gerTela();try{LIST_T=+(localStorage.getItem(LK()+'-t')||0);}catch(e){}try{const v=JSON.parse(localStorage.getItem(LK())||'[]');if(Array.isArray(v))cart=v.filter(id=>B.some(o=>o.i===id));}catch(e){}}
 /* estado do Banco para voltar ao mesmo lugar depois de atualizar a plataforma pelo aviso */
 window.__estado=()=>({bancas:bancaSel(),discs:discSel(),tops:topSel(),subs:subSel(),busca:$('fBusca').value,resp:$('fResp').value,anul:$('fAnul').checked,
   anos:anoSel().map(String),niveis:nivSel(),
@@ -637,7 +652,7 @@ function semFiltro(){return !discSel().length&&!$('fBusca').value.trim()&&!$('fR
 function camposGer(na){const F=[$('fDisc').parentElement,$('fTop').parentElement,$('boxSub')],dest=$('gCampos');
   if(na){if(F[0].parentElement!==dest)F.forEach(x=>dest.appendChild(x));}
   else if(F[0].parentElement===dest){const ref=$('fAno').parentElement;F.forEach(x=>ref.parentElement.insertBefore(x,ref));}}
-function abaLado(k){['ltF','ltG','ltL','ltP'].forEach(x=>$(x).classList.toggle('on',x===k));camposGer(k==='ltG');$('pFil').hidden=k!=='ltF';$('pGer').hidden=k!=='ltG';$('pCart').hidden=k!=='ltL';$('pPost').hidden=k!=='ltP';
+function abaLado(k){['ltF','ltG','ltL','ltP'].forEach(x=>$(x).classList.toggle('on',x===k));if(k==='ltG')gerTela();$('pFil').hidden=k!=='ltF';$('pGer').hidden=k!=='ltG';$('pCart').hidden=k!=='ltL';$('pPost').hidden=k!=='ltP';
   const m=k==='ltP';if(m!==MURAL||VERQ){MURAL=m;VERQ=null;if(m)LISTA=false;window.scrollTo({top:0,behavior:'smooth'});render();}}
 $('btnErros').onclick=()=>{ERROS=true;VERQ=null;MURAL=false;LISTA=false;window.scrollTo({top:0,behavior:'smooth'});render();};
 if(location.hash==='#erros')ERROS=true;
@@ -793,9 +808,48 @@ function sorteia(L){L=L.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor
   /* lista misturada: alterna as disciplinas (uma de cada por vez), para a lista não sair quase toda de uma só */
   const G={};L.forEach(o=>(G[o.d]=G[o.d]||[]).push(o));const K=Object.keys(G);if(K.length<2)return L;const R_=[];
   for(let k=0;R_.length<L.length;k++)K.forEach(d=>{if(G[d][k])R_.push(G[d][k]);});return R_;}
+/* Gerar lista como "monte seu simulado" (Prof. Jazz, 09/12/2026): o aluno escolhe UMA disciplina por vez, marca os tópicos/
+   subtópicos dela, troca de disciplina e marca outros. O que ele marcou fica guardado (GSEL, chaves D␟T␟S) e aparece embaixo,
+   por disciplina, cada item com um × pequeno para tirar. Tópico inteiro marcado vira um item só. Gerar usa tudo o que está
+   marcado (respeita Banca e Anos dos Filtros; ignora Dificuldade e anuladas). Fica salvo no navegador (bqufu-lista-<email>-ger). */
+const GORD=['Matemática','Física','Química','Biologia','História','Geografia','Língua Portuguesa','Literatura','Filosofia','Sociologia','Inglês','Espanhol'];
+let GSEL=new Set(),GAB=new Set();
+const gK=o=>o.d+SEP+o.t+SEP+o.s;
+function gBase(){const ys=anoSel();return B.filter(o=>bancaOk(o)&&o.g!=='N'&&(!ys.length||ys.includes(o.a)));}
+function gGuarda(){try{localStorage.setItem(LK()+'-ger',JSON.stringify([...GSEL]));}catch(e){}}
+function gLe(){try{GSEL=new Set(JSON.parse(localStorage.getItem(LK()+'-ger')||'[]'));}catch(e){GSEL=new Set();}}
+function gerTela(){const sd=$('gDisc'),cur=sd.value,ds=[...new Set(gBase().map(o=>o.d))].sort((a,b)=>((GORD.indexOf(a)+1)||99)-((GORD.indexOf(b)+1)||99)||a.localeCompare(b,'pt'));
+  sd.innerHTML='<option value="">Escolha a disciplina</option>'+ds.map(d=>{const n=[...GSEL].filter(k=>k.split(SEP)[0]===d).length;return `<option value="${esc(d)}">${esc(d)}${n?' ✓':''}</option>`;}).join('');
+  if(ds.includes(cur))sd.value=cur;gTops();gResumo();}
+function gTops(){const d=$('gDisc').value,box=$('gTops');if(!d){box.hidden=true;box.innerHTML='';return;}
+  const T={};gBase().filter(o=>o.d===d).forEach(o=>{const t=T[o.t]=T[o.t]||{};t[o.s]=(t[o.s]||0)+1;});
+  const alf=(a,b)=>a.localeCompare(b,'pt',{sensitivity:'base'});
+  box.innerHTML=`<button type="button" class="gall" data-g="tudo">Marcar a disciplina inteira</button>`+Object.keys(T).sort(alf).map(t=>{const ss=Object.keys(T[t]).sort(alf),ks=ss.map(x=>d+SEP+t+SEP+x),m=ks.filter(k=>GSEL.has(k)).length,ab=GAB.has(d+SEP+t)||m>0&&m<ks.length;
+    return `<div class="gt" data-t="${esc(t)}"><div class="gtt${ab?' ab':''}"><input type="checkbox" data-t="${esc(t)}"${m===ks.length?' checked':''}${m>0&&m<ks.length?' data-meio="1"':''} aria-label="Tópico inteiro: ${esc(t)}"><span>${esc(t)}</span><span class="seta">▶</span></div>
+      <div class="gss"${ab?'':' hidden'}>${ss.map(x=>`<label><input type="checkbox" value="${esc(d+SEP+t+SEP+x)}"${GSEL.has(d+SEP+t+SEP+x)?' checked':''}><span>${esc(x)}</span><small>${T[t][x]}</small></label>`).join('')}</div></div>`;}).join('');
+  box.querySelectorAll('[data-meio]').forEach(i=>i.indeterminate=true);box.hidden=false;}
+function gResumo(){const box=$('gSel');if(!GSEL.size){box.hidden=true;box.innerHTML='';return;}
+  const base=gBase(),tot={};base.forEach(o=>{const k=o.d+SEP+o.t;(tot[k]=tot[k]||new Set()).add(gK(o));});
+  const P={};[...GSEL].forEach(k=>{const [d,t,x]=k.split(SEP);((P[d]=P[d]||{})[t]=P[d][t]||[]).push(x);});
+  const n=base.filter(o=>GSEL.has(gK(o))).length;
+  const ord=Object.keys(P).sort((a,b)=>((GORD.indexOf(a)+1)||99)-((GORD.indexOf(b)+1)||99)||a.localeCompare(b,'pt'));
+  box.innerHTML=`<div class="gst"><span>Sua seleção</span><button type="button" data-g="limpa">Limpar tudo</button></div>`+ord.map(d=>`<div class="gd"><b>${esc(d)}</b><div class="gch">${Object.keys(P[d]).sort((a,b)=>a.localeCompare(b,'pt')).map(t=>{const xs=P[d][t],todo=tot[d+SEP+t]&&xs.length>=tot[d+SEP+t].size;
+      return todo?`<span>${esc(t)}<button type="button" data-x="${esc(d+SEP+t)}" title="Tirar" aria-label="Tirar ${esc(t)}">×</button></span>`:xs.sort((a,b)=>a.localeCompare(b,'pt')).map(x=>`<span>${esc(x)}<button type="button" data-x="${esc(d+SEP+t+SEP+x)}" title="Tirar" aria-label="Tirar ${esc(x)}">×</button></span>`).join('');}).join('')}</div></div>`).join('')+`<p class="gn">${n} questões disponíveis nessa seleção</p>`;
+  box.hidden=false;}
+function gMuda(){gGuarda();const sd=$('gDisc'),v=sd.value;gerTela();sd.value=v;$('gerMsg').textContent='';}
+$('gDisc').onchange=()=>{GAB.clear();gTops();};
+$('gTops').addEventListener('click',e=>{const d=$('gDisc').value;
+  if(e.target.closest('[data-g=tudo]')){gBase().filter(o=>o.d===d).forEach(o=>GSEL.add(gK(o)));gMuda();return;}
+  const h=e.target.closest('.gtt');if(h&&e.target.tagName!=='INPUT'){const g=h.parentElement,k=d+SEP+g.dataset.t,ab=!h.classList.contains('ab');h.classList.toggle('ab',ab);g.querySelector('.gss').hidden=!ab;ab?GAB.add(k):GAB.delete(k);}});
+$('gTops').addEventListener('change',e=>{const i=e.target,d=$('gDisc').value;
+  if(i.dataset.t){const t=i.dataset.t;gBase().filter(o=>o.d===d&&o.t===t).forEach(o=>i.checked?GSEL.add(gK(o)):GSEL.delete(gK(o)));GAB.add(d+SEP+t);}
+  else i.checked?GSEL.add(i.value):GSEL.delete(i.value);gMuda();});
+$('gSel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.g==='limpa'){if(!confirm('Tirar tudo o que você marcou?'))return;GSEL.clear();}
+  else{const x=b.dataset.x;[...GSEL].forEach(k=>{if(k===x||k.startsWith(x+SEP))GSEL.delete(k);});}gMuda();});
 $('gGera').onclick=()=>{const n=+$('gQtd').value,msg=$('gerMsg');
-  if(!discSel().length){msg.textContent='Escolha primeiro a disciplina (e, se quiser, os tópicos e subtópicos).';return;}
-  const pool=filtered(false,true).filter(o=>o.g!=='N');
+  if(!GSEL.size){msg.textContent='Escolha a disciplina e marque os tópicos ou subtópicos que você quer na lista.';return;}
+  const pool=gBase().filter(o=>GSEL.has(gK(o)));
   if(!pool.length){msg.textContent='Nenhuma questão com esses filtros. Mude os filtros e tente de novo.';return;}
   const por={F:sorteia(pool.filter(o=>o.n==='F')),M:sorteia(pool.filter(o=>o.n==='M')),D:sorteia(pool.filter(o=>o.n==='D'))};
   const quer={F:Math.round(n*0.2),D:Math.round(n*0.2)};quer.M=n-quer.F-quer.D;
@@ -805,7 +859,7 @@ $('gGera').onclick=()=>{const n=+$('gQtd').value,msg=$('gerMsg');
   const ids=[...pega.F,...pega.M,...pega.D].map(o=>o.i);
   if(cart.length&&!confirm(`Sua lista atual tem ${cart.length} questão(ões). Trocar pela lista gerada?`))return;
   cart=ids;LIST_T=Date.now();try{localStorage.setItem(LK()+'-t',String(LIST_T));}catch(e){}
-  const dd=discSel(),ts=topSel(),nm=dd.length>1?dd.join(', ').replace(/, ([^,]*)$/,' e $1'):dd[0]+(ts.length===1?' – '+msNome(ts[0]):ts.length>1?' – '+ts.length+' tópicos':'');$('pdfName').value='Lista de '+nm;
+  const dd=[...new Set([...GSEL].map(k=>k.split(SEP)[0]))],ts=[...new Set([...GSEL].map(k=>k.split(SEP)[1]))],nm=dd.length>1?dd.join(', ').replace(/, ([^,]*)$/,' e $1'):dd[0]+(ts.length===1?' – '+ts[0]:' – '+ts.length+' tópicos');$('pdfName').value='Lista de '+nm;
   renderCart();render(false);abaLado('ltL');
   $('cartInfo').textContent=`Lista gerada: ${ids.length} questões${ids.length<n?` (só havia ${ids.length} com esses filtros)`:''}.`;
   msg.textContent='';};
@@ -1208,9 +1262,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796828049" defer></script>
-<script src="../js/menu.js?v=1796828049" defer></script>
-<script src="../js/barras.js?v=1796828049" defer></script>
+<script src="../js/presenca.js?v=1796841506" defer></script>
+<script src="../js/menu.js?v=1796841506" defer></script>
+<script src="../js/barras.js?v=1796841506" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
