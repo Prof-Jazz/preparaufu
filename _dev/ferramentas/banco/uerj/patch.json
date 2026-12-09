@@ -1,0 +1,105 @@
+{
+ "J2020A_17": {
+  "blocos": [
+   [
+    "auto",
+    [
+     41,
+     43
+    ]
+   ],
+   [
+    "autoext",
+    [
+     "J2020A_16",
+     44,
+     44
+    ]
+   ],
+   [
+    "fig",
+    [
+     "f9",
+     300
+    ]
+   ],
+   [
+    "autoext",
+    [
+     "J2020A_16",
+     46,
+     46
+    ]
+   ],
+   [
+    "auto",
+    [
+     44,
+     48
+    ]
+   ]
+  ],
+  "obs": "coordenador: quadro de Magritte incluído de J2020A_16"
+ },
+ "J2024_47": {
+  "trocas": [
+   [
+    "Parque IndígenaIanomâmi",
+    "Parque Indígena Ianomâmi"
+   ],
+   [
+    "ações de exploração da Amazônia",
+    "ações de exploração da Amazônia "
+   ]
+  ],
+  "obs": "coordenador: espaços"
+ },
+ "J2020A_33": {
+  "blocos": [
+   [
+    "p",
+    "Em uma fábrica, uma caixa com a forma de um paralelepípedo retângulo, com 25 cm de comprimento, 10 cm de largura e 8 cm de altura, é preenchida com pequenos cubos de 0,5 cm^{3}. Inicialmente, apenas um cubo é colocado na caixa. Em seguida, a cada minuto, duplica-se o número de cubos dentro dela. Considere a tabela:"
+   ],
+   [
+    "tbl",
+    [
+     [
+      "$x$",
+      "0,30",
+      "0,48",
+      "0,60",
+      "0,70"
+     ],
+     [
+      "$10^{x}$",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "O valor do tempo t, em minutos, necessário para a caixa ser totalmente preenchida, é igual a:"
+   ],
+   [
+    "alt",
+    "A 12"
+   ],
+   [
+    "alt",
+    "B 14"
+   ],
+   [
+    "alt",
+    "C 16"
+   ],
+   [
+    "alt",
+    "D 18"
+   ]
+  ],
+  "obs": "coordenador: 10^x em matemática"
+ }
+}

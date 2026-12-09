@@ -384,7 +384,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796773286';var K='bqufu-recarga-';
+<script>(function(){var V='1796775245';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -410,7 +410,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796773286"></script>
+<script src="../js/qtexto.js?v=1796775245"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -426,7 +426,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const uniq=a=>[...new Set(a)].sort((x,y)=>String(x).localeCompare(String(y),'pt'));
 const CAD={'Cursos Gerais':'Cursos Gerais','Medicina':'Medicina','1º dia':'1º dia','2º dia':'2º dia'};
-const label=o=>o.bc==='I'?'Inédita':o.bc==='F'?`FUVEST ${o.a}`:o.bc==='P'?`UNESP ${o.a}${/M$/.test(o.p||'')?' (meio de ano)':''}`:o.bc==='C'?`UNICAMP ${o.a}`:o.bc==='R'?`FAMERP ${o.a}`:o.bc==='M'?`FAMEMA ${o.a}`:o.p==='2022-2C'?'UFU 2022.2 · prova cancelada':`UFU ${o.a}`; /* só banca e ano: sem número da questão nem dia da prova; inéditas: "Inédita" */
+const label=o=>o.bc==='I'?'Inédita':o.bc==='F'?`FUVEST ${o.a}`:o.bc==='P'?`UNESP ${o.a}${/M$/.test(o.p||'')?' (meio de ano)':''}`:o.bc==='C'?`UNICAMP ${o.a}`:o.bc==='R'?`FAMERP ${o.a}`:o.bc==='M'?`FAMEMA ${o.a}`:o.bc==='J'?`UERJ ${o.a}`:o.bc==='T'?`ITA ${o.a}`:o.p==='2022-2C'?'UFU 2022.2 · prova cancelada':`UFU ${o.a}`; /* só banca e ano: sem número da questão nem dia da prova; inéditas: "Inédita" */
 function opts(sel,vals,all){const cur=sel.value;sel.innerHTML=(all?`<option value="">${all}</option>`:'')+vals.map(v=>`<option>${esc(v)}</option>`).join('');if(vals.map(String).includes(cur))sel.value=cur;}
 /* Tópico e Subtópico com seleção múltipla (lista miscelânea). Subtópico guarda "tópico\u0001subtópico" para não confundir nomes iguais em tópicos diferentes. */
 const SEP='\u0001',MS={};
@@ -440,7 +440,7 @@ function msCria(id,muda){const el=$(id);el.innerHTML=`<button type="button" clas
   el.querySelector('.msl').addEventListener('change',ev=>{const i=ev.target;if(!i.matches('input[type=checkbox]'))return;i.checked?m.sel.add(i.value):m.sel.delete(i.value);msTopo(m);m.muda();});
   el.querySelector('.msc').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;m.sel.delete(b.dataset.v);msTopo(m);msLista(m);m.muda();};}
 function msFecha(m){if(m.cheio&&!m.sel.size){m.itens.forEach(([v])=>m.sel.add(v));msLista(m);m.muda();}m.el.classList.remove('on');m.el.querySelector('.msp').hidden=true;m.el.querySelector('.msb').setAttribute('aria-expanded','false');}
-const msNome=v=>v.includes(SEP)?v.split(SEP)[1]:v,BANCAS={U:'UFU',F:'FUVEST',P:'UNESP',C:'UNICAMP',R:'FAMERP',M:'FAMEMA',I:'Inéditas modelo UFU'}; /* nova banca no futuro: acrescente aqui (valor de o.bc) */
+const msNome=v=>v.includes(SEP)?v.split(SEP)[1]:v,BANCAS={U:'UFU',F:'FUVEST',P:'UNESP',C:'UNICAMP',R:'FAMERP',M:'FAMEMA',J:'UERJ',T:'ITA',I:'Inéditas modelo UFU'}; /* nova banca no futuro: acrescente aqui (valor de o.bc) */
 const msRot=(m,v)=>m.rot?m.rot[v]||v:msNome(v);
 const msTodos=m=>m.cheio&&(!m.sel.size||m.sel.size>=m.itens.length);
 function msTopo(m){const n=m.sel.size,el=m.el,v=m.itens.map(([x])=>x).filter(x=>m.sel.has(x));if(m.cheio)el.querySelector('.mslim').textContent=n<m.itens.length?'Marcar todos':'Desmarcar todos';el.querySelector('.msb span').textContent=!n||msTodos(m)?el.dataset.tudo:n===1?msRot(m,v[0]):`${n} ${el.dataset.uns}`;
@@ -531,7 +531,7 @@ async function simbEncerra(){if(!SIMB)return;const F=simbFeitas();if(!F.length){
 function simbRetoma(){try{const v=JSON.parse(localStorage.getItem(simbKey())||'null');if(v&&v.ids&&Date.now()-v.inicio<12*3600e3){SIMB=v;simbBarra();}else localStorage.removeItem(simbKey());}catch(e){}}
 /* ===== Responder direto no banco ===== */
 let RESP={},EMAIL_B='';const LETRAS=['A','B','C','D'],LETRAS5=['A','B','C','D','E'],letras=o=>o&&o.na===5?LETRAS5:LETRAS; /* FUVEST: 5 alternativas (o.na=5) */
-const nomeBanca=o=>o.bc==='F'?'FUVEST':o.bc==='P'?'UNESP':o.bc==='C'?'UNICAMP':o.bc==='R'?'FAMERP':o.bc==='M'?'FAMEMA':'UFU';
+const nomeBanca=o=>o.bc==='F'?'FUVEST':o.bc==='P'?'UNESP':o.bc==='C'?'UNICAMP':o.bc==='R'?'FAMERP':o.bc==='M'?'FAMEMA':o.bc==='J'?'UERJ':o.bc==='T'?'ITA':'UFU';
 const MATB=d=>d==='Língua Portuguesa'?'Português':d;
 const MOTB=[['lacuna','Lacuna teórica','#E5484D'],['interpretacao','Interpretação','#EB6834'],['distracao','Distração','#C9A227'],['tempo','Gestão de tempo','#7B4FC9']];
 const CORD={'Matemática':'#D9480F','Física':'#1864AB','Química':'#5F3DC4','Biologia':'#2B8A3E','Língua Portuguesa':'#C92A2A','Literatura':'#A61E4D','História':'#7F4F24','Geografia':'#5C7A0A','Filosofia':'#495057','Sociologia':'#8C6500','Inglês':'#0B7285','Espanhol':'#0B7285','Artes':'#9C36B5'};
@@ -620,7 +620,7 @@ const palText=c=>['#DDDD24','#C9A227','#2BB3C0','#8A93A6'].includes(c)?'#141A2E'
 const lighten=(c,f=.45)=>{const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return `rgb(${[r,g,b].map(v=>Math.round(v+(255-v)*f)).join(',')})`;};
 let lastAnalysis=null;
 /* Análise de Incidência: a banca vem do filtro Banca da esquerda (uma, várias ou todas); inéditas nunca entram */
-const INCB_NOME={U:'UFU',F:'FUVEST',P:'UNESP',C:'UNICAMP',R:'FAMERP',M:'FAMEMA'};
+const INCB_NOME={U:'UFU',F:'FUVEST',P:'UNESP',C:'UNICAMP',R:'FAMERP',M:'FAMEMA',J:'UERJ',T:'ITA'};
 const listaE=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
 function analysis(L){L=L.filter(o=>INCB_NOME[o.bc]&&(o.bc!=='U'||(o.a>=2015&&o.p!=='2022-2C'))); /* a prova cancelada de 2022.2 não entra na incidência */ /* incidência = só provas oficiais da UFU de 2015 em diante (das provas antigas só entraram as questões que passaram na triagem) */
   const tot=L.length,cnt=k=>{const c={};L.forEach(o=>c[o[k]]=(c[o[k]]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]);};
@@ -724,7 +724,7 @@ function render(reset=true){if(reset)shown=20;
     $('count').innerHTML=`<b>${L.length}</b><span>questões na sua lista<span class="stq" id="stq"></span></span><span style="flex:1"></span>${SIMB?'':'<button class="btn" id="lsSim">Modo simulado</button>'}<button class="btn" id="lsMis">Embaralhar</button><button class="btn pri" id="lsSai">Voltar ao banco</button>`;
     atualizaStatL(L);renderQ(L);if($('lsSim'))$('lsSim').onclick=simbComeca;$('lsSai').onclick=()=>modoLista(false);$('lsMis').onclick=()=>{for(let i=cart.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cart[i],cart[j]]=[cart[j],cart[i]];}renderCart();render();};return;}
   const L=filtered();
-  if($('viewI').hidden&&semFiltro()&&!TODAS){{const bs=bancaSel(),bc=bs.length===1?bs[0]:'',n=B.filter(bancaOk).length;$('count').innerHTML=`<b>${n}</b><span>${bc==='I'?'questões inéditas':bc==='U'?'questões das provas da UFU':bc==='F'?'questões das provas da FUVEST':bc==='P'?'questões das provas da UNESP':bc==='C'?'questões das provas da UNICAMP':bc==='R'?'questões das provas da FAMERP':bc==='M'?'questões das provas da FAMEMA':'questões no banco'} · escolha a disciplina para começar</span>`;}telaDiscs();return;}
+  if($('viewI').hidden&&semFiltro()&&!TODAS){{const bs=bancaSel(),bc=bs.length===1?bs[0]:'',n=B.filter(bancaOk).length;$('count').innerHTML=`<b>${n}</b><span>${bc==='I'?'questões inéditas':bc==='U'?'questões das provas da UFU':bc==='F'?'questões das provas da FUVEST':bc==='P'?'questões das provas da UNESP':bc==='C'?'questões das provas da UNICAMP':bc==='R'?'questões das provas da FAMERP':bc==='M'?'questões das provas da FAMEMA':bc==='J'?'questões das provas da UERJ':bc==='T'?'questões das provas do ITA':'questões no banco'} · escolha a disciplina para começar</span>`;}telaDiscs();return;}
   $('count').innerHTML=`<b>${L.length}</b><span>questões encontradas<span class="stq" id="stq"></span></span>`;atualizaStat();$('viewI').hidden?renderQ(L):renderI(L);}
 function renderCart(){
   $('cartList').innerHTML=cart.map((id,n)=>{const o=B.find(x=>x.i===id);return `<div class="li"><b>${n+1}</b><span title="${esc(label(o)+' · '+o.s)}">${esc(o.d)} · ${esc(o.s)}</span><button aria-label="Subir" data-m="up" data-i="${id}">↑</button><button aria-label="Remover" data-m="rm" data-i="${id}">×</button></div>`}).join('');
@@ -1089,9 +1089,9 @@ $('docBtn').onclick=()=>savePdf(makeDocx,'',$('docBtn'));
 (async()=>{try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){dl=null;}
   renderCart();})();
 
-function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.json').catch(()=>[]),sbJSON('antigas.json').catch(()=>[]),sbJSON('canceladas.json').catch(()=>[]),sbJSON('fuvest.json').catch(()=>[]),sbJSON('unesp.json').catch(()=>[]),sbJSON('unicamp.json').catch(()=>[]),sbJSON('famerp.json').catch(()=>[]),sbJSON('famema.json').catch(()=>[]),carregaResp().then(()=>{simbRetoma();}).then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d,di,da,dc,df,dp,du,dr,dm])=>{
+function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.json').catch(()=>[]),sbJSON('antigas.json').catch(()=>[]),sbJSON('canceladas.json').catch(()=>[]),sbJSON('fuvest.json').catch(()=>[]),sbJSON('unesp.json').catch(()=>[]),sbJSON('unicamp.json').catch(()=>[]),sbJSON('famerp.json').catch(()=>[]),sbJSON('famema.json').catch(()=>[]),sbJSON('uerj.json').catch(()=>[]),sbJSON('ita.json').catch(()=>[]),carregaResp().then(()=>{simbRetoma();}).then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d,di,da,dc,df,dp,du,dr,dm,dj,dt])=>{
   /* antigas.json: questões oficiais de provas anteriores a 2015 (2011-2, 2012-2, 2013-2), só como imagem da prova (sem pacote de texto) */
-  B=d.concat(da||[],dc||[]).map(o=>({...o,bc:'U'})).concat(di||[],(df||[]).map(o=>({...o,bc:'F',na:5})),(dp||[]).map(o=>({...o,bc:'P',na:5})),(du||[]).map(o=>({...o,bc:'C',na:4})),(dr||[]).map(o=>({...o,bc:'R',na:5})),(dm||[]).map(o=>({...o,bc:'M',na:5}))).map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d+(o.bc==='I'?' inedita':o.bc==='F'?' fuvest':o.bc==='P'?' unesp':o.bc==='C'?' unicamp':o.bc==='R'?' famerp':o.bc==='M'?' famema':''))})); /* famerp.json / famema.json: provas objetivas FAMERP 2020–2026 (bc='R') e FAMEMA 2020–2027 (bc='M'), 5 alternativas */ /* unicamp.json: UNICAMP 1ª fase 2020–2027, bc='C', 4 alternativas */ /* unesp.json: UNESP 1ª fase 2020–2027 (e meio de ano, p='2024M'), bc='P', 5 alternativas */ /* fuvest.json: FUVEST 1ª fase 2021–2026, 5 alternativas (na=5), em texto como as demais */
+  B=d.concat(da||[],dc||[]).map(o=>({...o,bc:'U'})).concat(di||[],(df||[]).map(o=>({...o,bc:'F',na:5})),(dp||[]).map(o=>({...o,bc:'P',na:5})),(du||[]).map(o=>({...o,bc:'C',na:4})),(dr||[]).map(o=>({...o,bc:'R',na:5})),(dm||[]).map(o=>({...o,bc:'M',na:5})),(dj||[]).map(o=>({...o,bc:'J',na:4})),(dt||[]).map(o=>({...o,bc:'T',na:5}))).map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d+(o.bc==='I'?' inedita':o.bc==='F'?' fuvest':o.bc==='P'?' unesp':o.bc==='C'?' unicamp':o.bc==='R'?' famerp':o.bc==='M'?' famema':o.bc==='J'?' uerj':o.bc==='T'?' ita':''))})); /* uerj.json: UERJ 2020 (1º e 2º EQ), 2021–2023 (Exame Único), 2024 (1º EQ), bc='J', 4 alternativas; ita.json: ITA 1ª fase 2020–2027, bc='T', 5 alternativas */ /* famerp.json / famema.json: provas objetivas FAMERP 2020–2026 (bc='R') e FAMEMA 2020–2027 (bc='M'), 5 alternativas */ /* unicamp.json: UNICAMP 1ª fase 2020–2027, bc='C', 4 alternativas */ /* unesp.json: UNESP 1ª fase 2020–2027 (e meio de ano, p='2024M'), bc='P', 5 alternativas */ /* fuvest.json: FUVEST 1ª fase 2021–2026, 5 alternativas (na=5), em texto como as demais */
   B.sort((a,b)=>b.a-a.a||a.p.localeCompare(b.p)||a.q-b.q||a.d.localeCompare(b.d));
   opts($('fDisc'),uniq(B.map(o=>o.d)),'Todas');
   const ys=uniq(B.filter(o=>o.a).map(o=>o.a)).reverse();msCria('fAno',()=>render());MS.fAno.ord=ys.map(String);msItens(MS.fAno,B.filter(o=>o.a).map(o=>String(o.a)),false);
@@ -1155,7 +1155,7 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796773286" defer></script>
-<script src="../js/menu.js?v=1796773286" defer></script>
+<script src="../js/presenca.js?v=1796775245" defer></script>
+<script src="../js/menu.js?v=1796775245" defer></script>
 </body>
 </html>

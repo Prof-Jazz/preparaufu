@@ -382,8 +382,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1796773286"></script>
-<script>(function(){var V='1796773286';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1796775245"></script>
+<script>(function(){var V='1796775245';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -871,7 +871,7 @@ async function telaCaderno(email,cab){if(!cab)abas('tabCad');const meu=!cab&&!VE
     corpo=Q.length?`<div class="cdq">${Q.map(x=>{const mv=MOTV[x.motivo];return `<div class="cdi${x.revisada?' ok':''}" data-id="${x.id}">${x.img?`<img class="im" data-img="${esc(x.img)}" alt="Questão errada" loading="lazy">`:`<div class="sem">Sem foto${x.fonte?'<br>'+esc(x.fonte):''}</div>`}
       <div class="tx">${mv?`<span class="cmt" style="--c:${mv.c}">${mv.n}</span>`:'<span class="cmt" style="--c:var(--line)">Sem motivo</span>'}${obsCad(x.obs)?`<p style="color:var(--ink);font-weight:700">${esc(obsCad(x.obs))}</p>`:''}<p>${x.questao?'<b style="color:#3A8CCB">Banco de Questões</b> · ':''}${x.fonte?esc(x.fonte)+' · ':''}errou em ${dm(new Date(x.criado))}${x.revisada&&x.revisada_em?' · revisada em '+dm(new Date(x.revisada_em)):''}</p>${x.questao&&NOTAS[x.questao]?`<div class="cnota"><b>Seu post-it</b>${esc(NOTAS[x.questao])}</div>`:''}</div>
       ${(x.tentativas||[]).length?`<p class="tent">Refeita ${x.tentativas.length}× · última: ${x.tentativas[x.tentativas.length-1].ok?'<b style="color:#1BAF7A">acertou</b>':'<b style="color:#E5484D">errou</b>'}</p>`:''}
-      ${meu?`<div class="cres"><div class="ralt"><span>Resolver de novo:</span>${(x.questao&&!/^[FUMR]\d/.test(x.questao)?['A','B','C','D']:['A','B','C','D','E']).map(l=>`<button data-l="${l}">${l}</button>`).join('')}</div><div class="rres"></div></div><div class="ac"><button class="rv">${x.revisada?'✓ Revisada':'Marcar como revisada'}</button><button class="ed" title="Editar">${ICO3('editar')}</button><button class="dl" title="Apagar">${ICO3('apagar')}</button></div>`:''}</div>`;}).join('')}</div>`
+      ${meu?`<div class="cres"><div class="ralt"><span>Resolver de novo:</span>${(x.questao&&!/^[FUMRT]\d/.test(x.questao)?['A','B','C','D']:['A','B','C','D','E']).map(l=>`<button data-l="${l}">${l}</button>`).join('')}</div><div class="rres"></div></div><div class="ac"><button class="rv">${x.revisada?'✓ Revisada':'Marcar como revisada'}</button><button class="ed" title="Editar">${ICO3('editar')}</button><button class="dl" title="Apagar">${ICO3('apagar')}</button></div>`:''}</div>`;}).join('')}</div>`
       :`<div class="card"><p class="pend" style="margin:0">Nenhuma questão neste filtro.</p></div>`;}
   const migalha=CADV.m?`<button class="vol" id="cdVol">← ${CADV.a!==null?esc(CADV.m):'Todas as matérias'}</button><b style="font:800 17px var(--display)">${CADV.a!==null?(CADV.a?esc(CADV.a):'Só pela foto'):esc(CADV.m)}</b>`:(cab?`<button class="vol" id="cdDash">← Dashboard do aluno</button>`:'')+`<b style="font:800 18px var(--display)">${cab?'Caderno de erros':'Meu Caderno de Erros'}</b>`;
   $('app').innerHTML=(cab||'')+`<div class="cdk"><div><span>Questões no caderno</span><b>${T.length}</b><small>${errS>T.length?`de ${errS} erros registrados nas sessões`:'anotadas com assunto ou foto'}</small></div>
@@ -897,7 +897,7 @@ async function telaCaderno(email,cab){if(!cab)abas('tabCad');const meu=!cab&&!VE
 function resolveCad(L,depois){L=L.filter(Boolean);if(!L.length)return;let i=0,acertos=0,feitas=0,mudou=false;
   const d=document.createElement('div');d.className='dlg rcad';document.body.appendChild(d);
   const fecha=()=>{d.remove();if(mudou&&depois)depois();};
-  const passo=async()=>{const x=L[i];const letras=x.questao&&!/^[FUMR]\d/.test(x.questao)?['A','B','C','D']:['A','B','C','D','E'];const mv=MOTV[x.motivo];
+  const passo=async()=>{const x=L[i];const letras=x.questao&&!/^[FUMRT]\d/.test(x.questao)?['A','B','C','D']:['A','B','C','D','E'];const mv=MOTV[x.motivo];
     d.innerHTML=`<div class="box"><div class="top" style="--c:${CORM[x.materia]||'#3A8CCB'}"><button class="x" data-x="f" aria-label="Fechar">✕</button><h3>Questão ${i+1} de ${L.length}</h3><p>${esc(x.materia)}${x.assunto?' · '+esc(x.assunto):''}${x.fonte?' · '+esc(x.fonte):''}</p></div>
       <div class="bd">${x.img?`<img class="rim" alt="Questão" src="">`:`<div class="rsem">Esta questão foi anotada sem foto.${x.fonte?'<br>Abra no seu material: <b>'+esc(x.fonte)+'</b>':''}</div>`}
       ${mv?`<p class="rmot">Da última vez você errou por <b style="color:${mv.c}">${mv.n}</b>.</p>`:''}
@@ -1247,8 +1247,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796773286" defer></script>
-<script src="../js/gamificacao.js?v=1796773286" defer></script>
-<script src="../js/menu.js?v=1796773286" defer></script>
+<script src="../js/presenca.js?v=1796775245" defer></script>
+<script src="../js/gamificacao.js?v=1796775245" defer></script>
+<script src="../js/menu.js?v=1796775245" defer></script>
 </body>
 </html>
