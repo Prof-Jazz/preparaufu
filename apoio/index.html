@@ -89,7 +89,6 @@ h3.st small{font:600 13px var(--body);color:var(--muted)}
 .cm.eu{align-self:flex-end;flex-direction:row-reverse}
 .cm.eu .bal{background:#2C6FA6;border-color:#2C6FA6;color:#fff;border-radius:16px 16px 5px 16px}
 .cnome{display:flex;align-items:center;gap:6px;font:700 13px var(--body);margin-bottom:2px}
-.espera{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:rgba(232,163,23,.16);color:#E8A317;font:700 12px var(--body)}
 .badge{font:700 10.5px var(--body);padding:2px 7px;border-radius:999px}
 .badge.prof{background:rgba(221,221,36,.2);color:#C9C91E}.badge.equipe{background:rgba(58,140,203,.2);color:#6FB2E6}
 :root:not([data-theme="dark"]) .badge.prof{color:#8A8A00}
@@ -168,7 +167,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a class="on" href="./">Salinha de Apoio</a><a href="../estudos/">Sala de Estudos</a><a href="../bancodequestoes/">Banco de Questões</a><button id="sair">Sair</button></nav>
 </header>
 <main id="app" class="ap"><p class="pend">Carregando…</p></main>
-<script>(function(){var V='1796780798';var K='bqufu-recarga-';
+<script>(function(){var V='1796781067';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -360,7 +359,7 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
     /* mensagens seguidas da mesma pessoa (até 5 min) ficam agrupadas, sem repetir avatar e nome */
     const seq=ant&&ant.nome===m.nome&&ant.eu===m.eu&&(new Date(m.criado)-new Date(ant.criado))<300000;
     h+=`<div class="cm ${m.eu?'eu':m.papel}${seq?' seq':''}" data-id="${m.id}"><span class="mav">${m.eu?'':av(m.av,m.nome,36)}</span><div class="bal">
-      ${m.eu?'':`<div class="cnome">${esc(m.nome)} ${papelTag(m.papel)}</div>`}${corpo(m)}${m.espera&&!DIA?'<div class="espera">Aguardando resposta</div>':''}
+      ${m.eu?'':`<div class="cnome">${esc(m.nome)} ${papelTag(m.papel)}</div>`}${corpo(m)}
       ${EDIT===m.id?`<div class="ed"><textarea maxlength="2000" id="edTxt">${esc(m.texto)}</textarea><div class="acs"><span class="err" id="edErr"></span><button type="button" data-edc>Cancelar</button><button type="button" data-eds="${m.id}">Salvar</button></div></div>`:''}
       <div class="ctempo">${!EX&&STAFF&&!m.eu?`<button type="button" data-del="${m.id}">apagar</button>`:''}<span>${m.editado?'<span class="editada">editada · </span>':''}${hora(m.criado)}</span></div>
       ${!EX&&m.eu&&ACAO===m.id&&EDIT!==m.id?`<div class="acs"><button type="button" data-ed="${m.id}">Editar</button><button type="button" class="del" data-del="${m.id}">Apagar</button></div>`:''}</div></div>`;ant=m;});
@@ -382,8 +381,8 @@ function desenhaMsgs(rolaFim){const B=$('msgs');if(!B)return;const top=B.scrollT
   B.scrollTop=rolaFim?B.scrollHeight:top;}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796780798" defer></script>
-<script src="../js/gamificacao.js?v=1796780798" defer></script>
-<script src="../js/menu.js?v=1796780798" defer></script>
+<script src="../js/presenca.js?v=1796781067" defer></script>
+<script src="../js/gamificacao.js?v=1796781067" defer></script>
+<script src="../js/menu.js?v=1796781067" defer></script>
 </body>
 </html>
