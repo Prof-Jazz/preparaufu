@@ -384,7 +384,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796776882';var K='bqufu-recarga-';
+<script>(function(){var V='1796777747';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -410,7 +410,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796776882"></script>
+<script src="../js/qtexto.js?v=1796777747"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -1155,7 +1155,23 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796776882" defer></script>
-<script src="../js/menu.js?v=1796776882" defer></script>
+<script src="../js/presenca.js?v=1796777747" defer></script>
+<script src="../js/menu.js?v=1796777747" defer></script>
+<style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
+   sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
+   --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
+body>header{position:sticky!important;top:0;z-index:65}
+html{scroll-padding-top:calc(var(--hd,0px) + 10px)}
+.lado{top:calc(var(--hd,0px) + 12px)!important;max-height:calc(100vh - var(--hd,0px) - 24px)!important}
+body.hd-mini>header .ttl p,body.hd-mini>header .vis{display:none!important}
+body.hd-mini>header{padding-top:8px!important}
+@media(max-width:1000px){body.hd-mini>header .tabs>*:not(.theme){display:none!important}body.hd-mini>header .ttl h1{font-size:16px}}
+body.hd-mini>header .logos img.j{height:30px}body.hd-mini>header .logos img.p{height:22px}body.hd-mini>header .logos img.u{height:26px}body.hd-mini>header .logos .sep{height:26px}
+</style>
+<script>(function(){var h,mini=false;function upd(){if(h)document.documentElement.style.setProperty('--hd',h.offsetHeight+'px');}
+  function rola(){var y=scrollY;if(!mini&&y>160){mini=true;document.body.classList.add('hd-mini');upd();}else if(mini&&y<30){mini=false;document.body.classList.remove('hd-mini');upd();}}
+  function liga(){h=document.querySelector('body>header');if(!h)return;upd();addEventListener('scroll',rola,{passive:true});addEventListener('resize',upd);
+    if(window.ResizeObserver)new ResizeObserver(upd).observe(h);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',liga);else liga();})();</script>
 </body>
 </html>
