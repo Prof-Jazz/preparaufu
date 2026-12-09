@@ -382,8 +382,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1796776756"></script>
-<script>(function(){var V='1796776756';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1796776882"></script>
+<script>(function(){var V='1796776882';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -722,7 +722,7 @@ function formSessao(x,depois){const novo=!x;const simu=!!(x&&x.detalhe&&x.detalh
 /* ---------- Lançar questões (sem cronômetro): disciplina, tópico, subtópico, feitas e acertos; erros calculados ---------- */
 let TAXOP=null;
 function carregaTaxo(){if(window.TAXO)return Promise.resolve(window.TAXO);if(TAXOP)return TAXOP;
-  TAXOP=new Promise(res=>{const sc=document.createElement('script');sc.src='/js/taxonomia.js?v=20261205';sc.onload=()=>res(window.TAXO||{});sc.onerror=()=>{TAXOP=null;res({});};document.head.appendChild(sc);});return TAXOP;}
+  TAXOP=new Promise(res=>{const sc=document.createElement('script');sc.src='/js/taxonomia.js?v=20261208';sc.onload=()=>res(window.TAXO||{});sc.onerror=()=>{TAXOP=null;res({});};document.head.appendChild(sc);});return TAXOP;}
 const TXD=m=>m==='Português'?'Língua Portuguesa':m;
 async function lancaQ(depois){const TX=await carregaTaxo();
   const minhas=MATS.filter(m=>!(m==='Inglês'&&LINGUA==='Espanhol')&&!(m==='Espanhol'&&LINGUA==='Inglês')&&!(m==='Francês'&&LINGUA!=='Francês')&&m!=='Redação');
@@ -739,7 +739,7 @@ async function lancaQ(depois){const TX=await carregaTaxo();
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit" style="flex:1">Lançar</button><button class="btn" type="button" data-x="fecha">Cancelar</button></div></form></div>`;
   document.body.appendChild(d);const f=d.querySelector('form'),msg=t=>d.querySelector('.msg').textContent=t,fecha=()=>d.remove();
   d.querySelector('[data-x=fecha]').onclick=fecha;d.addEventListener('mousedown',e=>{if(e.target===d)fecha();});
-  const OUT='__outro',opt=(L,ph)=>`<option value="">${ph}</option>`+L.map(v=>`<option>${esc(v)}</option>`).join('')+`<option value="${OUT}">Outro (escrever)</option>`;
+  const OUT='__outro',opt=(L,ph)=>`<option value="">${ph}</option>`+[...L].sort((a,b)=>a.localeCompare(b,'pt')).map(v=>`<option>${esc(v)}</option>`).join('')+`<option value="${OUT}">Outro (escrever)</option>`;
   const box=d.querySelector('.lqts'),btop=d.querySelector('.lqtop'),bsub=d.querySelector('.lqsub'),bout=d.querySelector('.lqout');
   const vis=()=>{const T=TX[TXD(f.mat.value)];const t=f.top.value;bsub.hidden=!T||!t||t===OUT||!((T[t]||[]).length);
     const ab=!!f.mat.value&&(!T||t===OUT||f.sub.value===OUT);bout.hidden=!ab;if(ab&&!f.out.value)setTimeout(()=>f.out.focus(),0);};
@@ -1247,8 +1247,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796776756" defer></script>
-<script src="../js/gamificacao.js?v=1796776756" defer></script>
-<script src="../js/menu.js?v=1796776756" defer></script>
+<script src="../js/presenca.js?v=1796776882" defer></script>
+<script src="../js/gamificacao.js?v=1796776882" defer></script>
+<script src="../js/menu.js?v=1796776882" defer></script>
 </body>
 </html>
