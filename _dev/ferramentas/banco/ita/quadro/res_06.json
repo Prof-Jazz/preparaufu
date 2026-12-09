@@ -1,0 +1,140 @@
+{
+ "T2023_54": {
+  "manter": [
+   false,
+   false,
+   false
+  ],
+  "motivo": "Relação entre constantes de equilíbrio; sem constantes nem massas"
+ },
+ "T2023_55": {
+  "manter": [
+   false,
+   false,
+   true
+  ],
+  "motivo": "Razões de massa H/O em isótopos; tabela de massas pode servir"
+ },
+ "T2023_56": {
+  "manter": [
+   false,
+   false,
+   false
+  ],
+  "motivo": "Cálculo de equilíbrio só com dados do enunciado"
+ },
+ "T2023_57": {
+  "manter": [
+   false,
+   false,
+   true
+  ],
+  "motivo": "Números atômicos da tabela ajudam a localizar íons na tabela periódica"
+ },
+ "T2023_58": {
+  "manter": [
+   false,
+   false,
+   false
+  ],
+  "motivo": "Questão conceitual sobre óleos e gorduras, sem cálculo"
+ },
+ "T2023_59": {
+  "manter": [
+   false,
+   false,
+   false
+  ],
+  "motivo": "Questão conceitual sobre ácidos, sem cálculo"
+ },
+ "T2023_60": {
+  "manter": [
+   false,
+   true,
+   false
+  ],
+  "motivo": "Equilíbrio com dados do enunciado; definições de estados físicos usadas"
+ },
+ "T2024_01": {
+  "manter": [
+   false
+  ],
+  "motivo": "Energia cinética só com leituras das curvas de calibração"
+ },
+ "T2024_02": {
+  "manter": [
+   true
+  ],
+  "motivo": "Resposta em função de g, símbolo definido no quadro"
+ },
+ "T2024_03": {
+  "manter": [
+   false
+  ],
+  "motivo": "Alturas em função de R e coeficiente dado; nada do quadro"
+ },
+ "T2024_04": {
+  "manter": [
+   true
+  ],
+  "motivo": "Usa G, massa e raio da Terra para velocidades"
+ },
+ "T2024_05": {
+  "manter": [
+   true
+  ],
+  "motivo": "Usa aproximação da raiz de 60 dada no quadro"
+ },
+ "T2024_06": {
+  "manter": [
+   true
+  ],
+  "motivo": "Usa aproximação binomial (1+x)^n do quadro"
+ },
+ "T2024_07": {
+  "manter": [
+   false
+  ],
+  "motivo": "Óptica geométrica com dados do enunciado"
+ },
+ "T2024_08": {
+  "manter": [
+   false
+  ],
+  "motivo": "Interferência em forma literal, sem constantes"
+ },
+ "T2024_09": {
+  "manter": [
+   false
+  ],
+  "motivo": "Questão conceitual de eletrostática"
+ },
+ "T2024_11": {
+  "manter": [
+   false
+  ],
+  "motivo": "Indução em forma literal, sem constantes numéricas"
+ },
+ "T2024_12": {
+  "manter": [
+   true
+  ],
+  "motivo": "Relatividade da simultaneidade exige velocidade da luz c"
+ },
+ "T2024_49": {
+  "manter": [
+   false,
+   true,
+   true
+  ],
+  "motivo": "Cálculo de porcentagens em massa; condições ambientes citadas"
+ },
+ "T2024_50": {
+  "manter": [
+   false,
+   false,
+   false
+  ],
+  "motivo": "Questão conceitual sobre ciclo do nitrogênio"
+ }
+}

@@ -240,6 +240,37 @@ def sem_convencoes(x):  # pedido do Prof. Jazz (08/12/2026): sem o quadro de Con
     y = re.sub(r'<w:tbl>.*?</w:tbl>', f, x, flags=re.S)
     if y != x: y = re.sub(r'^(\s*<w:p>(?:<w:pPr>(?:(?!</w:pPr>).)*</w:pPr>)?</w:p>)+', '', y, flags=re.S)  # parágrafo vazio que sobrava no topo
     return y
+QD = {}
+for fn in sorted(glob.glob('rev/quadro/res_*.json')): QD.update(json.load(open(fn)))
+def _T(s): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip()
+def so_quadros_usados(k, x):  # pedido do Prof. Jazz (08/12/2026): quadro de constantes/massas molares só nas questões que o usam (rev/quadro/res_*.json)
+    if k not in QD: return x
+    man = QD[k]['manter']
+    bl = list(re.finditer(r'<w:tbl>.*?</w:tbl>|<w:p\b.*?</w:p>', x, re.S)); pre = []; i = 0
+    while i < len(bl):
+        g = bl[i].group(0); t = _T(g)
+        if (g.startswith('<w:tbl') and (i == 0 or pre)) or (not t and pre) or (t in ('Massas Molares', 'Definições') and pre): pre.append(i); i += 1
+        else: break
+    tabs = [j for j in pre if bl[j].group(0).startswith('<w:tbl')]
+    if len(tabs) != len(man): raise ValueError(f'{k}: {len(tabs)} quadros, {len(man)} decisões')
+    tira = set()
+    for j, m in zip(tabs, man):
+        if not m:
+            tira.add(j)
+            if j - 1 in pre and _T(bl[j - 1].group(0)) in ('Massas Molares', 'Definições'): tira.add(j - 1)
+    fica = [j for j in pre if j not in tira and _T(bl[j].group(0))]
+    if not fica: tira |= set(pre)  # nada do quadro fica: tira também os parágrafos vazios do topo
+    else:
+        for j in pre:  # parágrafo vazio entre dois blocos retirados
+            if not _T(bl[j].group(0)) and (j - 1 in tira or j - 1 < 0): tira.add(j)
+    out_ = []; ult = 0
+    for j in sorted(tira): out_.append(x[ult:bl[j].start()]); ult = bl[j].end()
+    out_.append(x[ult:]); return ''.join(out_)
+NQ = 0
+for k in out:
+    y = so_quadros_usados(k, out[k]['x'])
+    if y != out[k]['x']: out[k]['x'] = y; NQ += 1
+print('quadros de constantes retirados em', NQ, 'questões')
 NCONV = 0
 for k in out:
     y = sem_convencoes(out[k]['x'])

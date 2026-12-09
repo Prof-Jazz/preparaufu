@@ -1,0 +1,132 @@
+{
+ "T2022_05": {
+  "manter": [
+   false
+  ],
+  "motivo": "Expressão literal de G; nenhuma constante do quadro é usada"
+ },
+ "T2022_06": {
+  "manter": [
+   false
+  ],
+  "motivo": "Bernoulli em tubo horizontal, resposta literal; não usa g"
+ },
+ "T2022_07": {
+  "manter": [
+   false
+  ],
+  "motivo": "Centro de massa e oscilação, resposta literal; sem dados do quadro"
+ },
+ "T2022_09": {
+  "manter": [
+   false
+  ],
+  "motivo": "Questão conceitual sobre ondas em cordas"
+ },
+ "T2022_10": {
+  "manter": [
+   false
+  ],
+  "motivo": "Óptica geométrica com dados do enunciado; sem constantes"
+ },
+ "T2022_11": {
+  "manter": [
+   false
+  ],
+  "motivo": "Interferência com dados do enunciado; não usa c"
+ },
+ "T2022_12": {
+  "manter": [
+   true
+  ],
+  "motivo": "Usa g para o peso da partícula carregada"
+ },
+ "T2022_13": {
+  "manter": [
+   false
+  ],
+  "motivo": "Associação de capacitores, resposta literal"
+ },
+ "T2022_14": {
+  "manter": [
+   false
+  ],
+  "motivo": "Indução eletromagnética, resposta literal"
+ },
+ "T2022_15": {
+  "manter": [
+   true
+  ],
+  "motivo": "Usa c (E=mc²) e distância Terra–Sol para intensidade solar"
+ },
+ "T2022_56": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Conceitual sobre soluções ideais; sem cálculo"
+ },
+ "T2022_57": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Conceitual sobre energia reticular"
+ },
+ "T2022_58": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Meia-vida: 10 meias-vidas sobre massa dada; sem constantes nem massa molar"
+ },
+ "T2022_59": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Conceitual sobre aminoácidos"
+ },
+ "T2022_61": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Conceitual sobre ciclo do oxigênio"
+ },
+ "T2022_62": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Análise de gráfico com dados do enunciado; sem constantes"
+ },
+ "T2022_63": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Interpretação do experimento de Rutherford; conceitual"
+ },
+ "T2022_64": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Conceitual sobre método científico"
+ },
+ "T2022_65": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Le Chatelier e cinética qualitativos; sem cálculo"
+ },
+ "T2022_66": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Conceitual sobre substituição aromática"
+ }
+}

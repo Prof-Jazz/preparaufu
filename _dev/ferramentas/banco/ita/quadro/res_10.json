@@ -1,0 +1,133 @@
+{
+ "T2027_16": {
+  "manter": [
+   false
+  ],
+  "motivo": "g = 10 m/s² já dado no enunciado; demais dados no texto"
+ },
+ "T2027_17": {
+  "manter": [
+   false
+  ],
+  "motivo": "Resolução simbólica em G, M, R e D; nada do quadro"
+ },
+ "T2027_18": {
+  "manter": [
+   false
+  ],
+  "motivo": "Resolução simbólica em g e R; nada do quadro"
+ },
+ "T2027_19": {
+  "manter": [
+   true
+  ],
+  "motivo": "Usa densidade, calor latente da água, Stefan-Boltzmann e emissividade"
+ },
+ "T2027_20": {
+  "manter": [
+   false
+  ],
+  "motivo": "Resolução simbólica; dados no enunciado"
+ },
+ "T2027_21": {
+  "manter": [
+   true
+  ],
+  "motivo": "Usa n² = μr·εr para índice de refração negativo"
+ },
+ "T2027_22": {
+  "manter": [
+   false
+  ],
+  "motivo": "Índice e comprimento de onda dados no enunciado"
+ },
+ "T2027_23": {
+  "manter": [
+   false
+  ],
+  "motivo": "Resolução simbólica em k, Q, m, g"
+ },
+ "T2027_24": {
+  "manter": [
+   false
+  ],
+  "motivo": "Leitura do gráfico de energia de ligação; nada do quadro"
+ },
+ "T2027_25": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Densidades e solubilidades dadas; sem massa molar"
+ },
+ "T2027_27": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Identificação de funções orgânicas, conceitual"
+ },
+ "T2027_28": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Conceitual; usa notação (g) definida no quadro; sem massas"
+ },
+ "T2027_29": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Hipóteses conceituais de cinética"
+ },
+ "T2027_30": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Notação (s)/(aq); constantes dadas; sem massas molares"
+ },
+ "T2027_31": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Ligações químicas, conceitual"
+ },
+ "T2027_32": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Meias-vidas inteiras, frações de potências de 2"
+ },
+ "T2027_33": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Vidrarias de laboratório, conceitual"
+ },
+ "T2027_34": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Análise qualitativa de van der Waals"
+ },
+ "T2027_35": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Volume/área da mancha; dados no enunciado"
+ },
+ "T2027_36": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Polaridade, isomeria e geometria, conceitual"
+ }
+}

@@ -1,0 +1,16 @@
+Trabalhe em português. Você ajuda a ajustar questões do ITA (1ª fase) no Banco de Questões PREPARA UFU. Na prova, cada seção (Física, Química) começa com um quadro de dados: constantes, definições e tabela de massas molares. No banco, esse quadro foi repetido no início de todas as questões da seção. O professor decidiu que o quadro só deve ficar nas questões que o USAM. Nas outras, sai.
+
+Arquivo de entrada: /home/claude/ita/rev/quadro/lista_NN.json. Para cada id ele traz:
+- "d": a disciplina;
+- "quadros": a lista dos quadros que hoje estão no início da questão, em texto (quadro 0, 1, 2…; em Química costuma haver Constantes/Definições e a tabela de Massas Molares);
+- "questao": o texto da questão sem os quadros (enunciado e alternativas; a matemática aparece achatada em texto).
+
+Para CADA quadro de cada questão, decida se a resolução precisa de algum valor, constante, definição ou convenção que está nele. Use true para manter e false para tirar.
+- Mantenha (true) quando a resolução usa ou pode usar um dado do quadro. Exemplos: g, c, h, constante de Boltzmann, k_e ou ε₀, R, constante de Avogadro, constante de Faraday, carga elementar, massa ou raio da Terra, distância Terra–Sol, ln 2, log, condições-padrão ou CNTP, definições como "M = mol/L" ou "(s), (l), (g), (aq)", e a massa molar de qualquer elemento que aparece na questão quando há cálculo de massa ou de quantidade de matéria.
+- Tire (false) quando a questão é conceitual ou traz no próprio enunciado todos os dados de que precisa, e nada do quadro serve para resolvê-la. Exemplo: a tabela de Massas Molares numa questão sem nenhum cálculo de massa.
+- Na dúvida, mantenha (true).
+- Se o enunciado diz "use os dados" ou "consulte a tabela", ou usa um símbolo que só o quadro define, mantenha.
+
+Resolva mentalmente cada questão o suficiente para decidir. Não altere nenhum outro arquivo.
+
+Saída (JSON válido): /home/claude/ita/rev/quadro/res_NN.json no formato {"<id>": {"manter": [true, false, ...], "motivo": "até 15 palavras"}}. A lista "manter" tem uma posição por quadro, na mesma ordem de "quadros". Inclua TODOS os ids da lista. Ao terminar, responda só com quantos quadros foram mantidos e quantos foram retirados.

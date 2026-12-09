@@ -1,0 +1,137 @@
+{
+ "T2021_14": {
+  "manter": [
+   false
+  ],
+  "motivo": "Questão conceitual de gráfico; nenhum valor numérico do quadro é usado."
+ },
+ "T2021_15": {
+  "manter": [
+   false
+  ],
+  "motivo": "Dados no enunciado; fem = NBA/Δt não usa constantes do quadro."
+ },
+ "T2021_56": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Questão conceitual sobre interações intermoleculares; sem cálculo."
+ },
+ "T2021_57": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Usa EPH, condições padrão e relação ln/log do quadro; sem massas."
+ },
+ "T2021_58": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Química orgânica conceitual; nenhum dado do quadro é necessário."
+ },
+ "T2021_59": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Cinética com todos os dados na tabela do enunciado."
+ },
+ "T2021_60": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Ligações químicas conceituais; nenhum dado do quadro é necessário."
+ },
+ "T2021_61": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Razões de massas molares dadas no enunciado; quadro desnecessário."
+ },
+ "T2021_62": {
+  "manter": [
+   false,
+   true
+  ],
+  "motivo": "Perdas de massa do oxalato de cálcio conferíveis com massas molares."
+ },
+ "T2021_63": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Termodinâmica conceitual; nenhum dado do quadro é necessário."
+ },
+ "T2021_64": {
+  "manter": [
+   false,
+   true
+  ],
+  "motivo": "Comparação de Ar/Xe e Ga/Al/Ca pode usar números atômicos."
+ },
+ "T2021_65": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Proposições conceituais de estrutura atômica; sem uso do quadro."
+ },
+ "T2021_66": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Concentrações e volumes no enunciado; sem massas nem constantes."
+ },
+ "T2021_67": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Oxirredução e corrosão conceituais; nenhum dado do quadro é necessário."
+ },
+ "T2021_68": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Basicidade conceitual; nenhum dado do quadro é necessário."
+ },
+ "T2021_69": {
+  "manter": [
+   false,
+   true
+  ],
+  "motivo": "Contagem de elétrons de valência (VSEPR) pode usar números atômicos."
+ },
+ "T2021_70": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Leitura de curvas de solubilidade em gramas; sem massas molares."
+ },
+ "T2022_01": {
+  "manter": [
+   false
+  ],
+  "motivo": "Questão conceitual sobre redefinição do SI; sem cálculo."
+ },
+ "T2022_02": {
+  "manter": [
+   false
+  ],
+  "motivo": "Razão de velocidades literal; g e demais constantes não são usados."
+ },
+ "T2022_04": {
+  "manter": [
+   false
+  ],
+  "motivo": "Resposta literal em mg, H e R; valores numéricos não são usados."
+ }
+}

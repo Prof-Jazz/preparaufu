@@ -1,0 +1,134 @@
+{
+ "T2022_67": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Questão conceitual de termodinâmica; nenhum dado do quadro é usado"
+ },
+ "T2022_68": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Usa notação (g) definida no quadro; sem cálculo de massa"
+ },
+ "T2022_69": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Geometria molecular conceitual; sem constantes nem cálculo de massa"
+ },
+ "T2022_70": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Afirmações conceituais sobre propriedades coligativas; nada do quadro é necessário"
+ },
+ "T2023_01": {
+  "manter": [
+   false
+  ],
+  "motivo": "Análise qualitativa de gráfico; nenhuma constante é necessária"
+ },
+ "T2023_02": {
+  "manter": [
+   false
+  ],
+  "motivo": "Análise conceitual de equilíbrio; não usa constantes do quadro"
+ },
+ "T2023_03": {
+  "manter": [
+   true
+  ],
+  "motivo": "Resposta em função de g, símbolo definido no quadro"
+ },
+ "T2023_04": {
+  "manter": [
+   false
+  ],
+  "motivo": "Resposta literal; g definido no próprio enunciado"
+ },
+ "T2023_05": {
+  "manter": [
+   true
+  ],
+  "motivo": "Cálculo numérico da aceleração exige g = 10 m/s²"
+ },
+ "T2023_07": {
+  "manter": [
+   true
+  ],
+  "motivo": "Afirmação I sobre decibéis usa log 2 ≈ 0,30"
+ },
+ "T2023_08": {
+  "manter": [
+   false
+  ],
+  "motivo": "Polarização conceitual; nenhuma constante é usada"
+ },
+ "T2023_09": {
+  "manter": [
+   false
+  ],
+  "motivo": "Modelo conceitual de circuito; nenhum dado do quadro"
+ },
+ "T2023_10": {
+  "manter": [
+   false
+  ],
+  "motivo": "Resposta literal; g e demais grandezas dados no enunciado"
+ },
+ "T2023_11": {
+  "manter": [
+   false
+  ],
+  "motivo": "Indução eletromagnética conceitual; nenhum dado do quadro"
+ },
+ "T2023_12": {
+  "manter": [
+   true
+  ],
+  "motivo": "Cálculo relativístico da distância usa c = 3,0 × 10^8 m/s"
+ },
+ "T2023_49": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "pH usa convenções e condições ambientes do quadro; sem cálculo de massa"
+ },
+ "T2023_50": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Arrhenius exige R em cal e ln X = 2,3 log X"
+ },
+ "T2023_51": {
+  "manter": [
+   false,
+   false,
+   false
+  ],
+  "motivo": "Propriedades periódicas conceituais; nada do quadro é necessário"
+ },
+ "T2023_52": {
+  "manter": [
+   false,
+   false,
+   false
+  ],
+  "motivo": "Análise qualitativa de diagrama de energia; sem dados do quadro"
+ },
+ "T2023_53": {
+  "manter": [
+   false,
+   false,
+   false
+  ],
+  "motivo": "Identificação conceitual de monômeros de condensação; sem dados do quadro"
+ }
+}

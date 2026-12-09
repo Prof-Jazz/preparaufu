@@ -1,0 +1,134 @@
+{
+ "T2026_20": {
+  "manter": [
+   true
+  ],
+  "motivo": "Refração a 45° exige cos r com raiz de 7 do quadro"
+ },
+ "T2026_21": {
+  "manter": [
+   false
+  ],
+  "motivo": "Análise qualitativa de circuito, sem g nem raízes"
+ },
+ "T2026_22": {
+  "manter": [
+   false
+  ],
+  "motivo": "Indução eletromagnética conceitual, sem valores numéricos do quadro"
+ },
+ "T2026_23": {
+  "manter": [
+   false
+  ],
+  "motivo": "Doppler e Bernoulli literais; nenhuma constante do quadro"
+ },
+ "T2026_24": {
+  "manter": [
+   false
+  ],
+  "motivo": "Efeito fotoelétrico conceitual com gráficos; quadro não usado"
+ },
+ "T2026_25": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Arrhenius usa R e ln; sem cálculo de massa"
+ },
+ "T2026_26": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Periodicidade e geometria molecular conceituais"
+ },
+ "T2026_27": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Calorimetria com todos os dados no enunciado"
+ },
+ "T2026_28": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Efeito estufa conceitual"
+ },
+ "T2026_29": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Potenciais padrão e convenções (aq), condições padrão; sem cálculo de massa"
+ },
+ "T2026_30": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Ebulioscopia com Ke e entalpia dadas; nenhum dado do quadro"
+ },
+ "T2026_31": {
+  "manter": [
+   false,
+   true
+  ],
+  "motivo": "Mols de água (90 g) exigem massas molares de H e O"
+ },
+ "T2026_32": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Séries orgânicas conceituais"
+ },
+ "T2026_33": {
+  "manter": [
+   false,
+   true
+  ],
+  "motivo": "Item IV exige massas molares de C e H"
+ },
+ "T2026_34": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Reatividade de haloalcanos conceitual"
+ },
+ "T2026_35": {
+  "manter": [
+   false,
+   true
+  ],
+  "motivo": "Massas molares de C, H, O para unidade repetitiva e massa"
+ },
+ "T2026_36": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Pressões parciais proporcionais; sem R nem massas"
+ },
+ "T2027_13": {
+  "manter": [
+   false
+  ],
+  "motivo": "Análise dimensional literal; nenhum dado do quadro"
+ },
+ "T2027_14": {
+  "manter": [
+   false
+  ],
+  "motivo": "Estática literal, resposta em mg"
+ },
+ "T2027_15": {
+  "manter": [
+   true
+  ],
+  "motivo": "Lançamento oblíquo exige g = 10 m/s²"
+ }
+}

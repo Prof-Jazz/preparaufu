@@ -1,0 +1,130 @@
+{
+ "T2020_63": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Conceitual sobre polímeros e funções orgânicas; sem cálculo nem constantes."
+ },
+ "T2020_64": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Hidrólise de sais, análise qualitativa; nada do quadro é necessário."
+ },
+ "T2020_65": {
+  "manter": [
+   false,
+   true
+  ],
+  "motivo": "Razão mássica exige massas molares de C, H, O; constantes não usadas."
+ },
+ "T2020_66": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Conceitual sobre líquidos iônicos; sem cálculos."
+ },
+ "T2020_67": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Classificação de reações orgânicas; conceitual."
+ },
+ "T2020_68": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Estequiometria só em mols com dados do enunciado; sem massas."
+ },
+ "T2020_69": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Lei de Henry e pH: usa atm, [X] e logaritmos; sem massas."
+ },
+ "T2020_70": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Identificação qualitativa de precipitados de prata; sem cálculo."
+ },
+ "T2021_01": {
+  "manter": [
+   true
+  ],
+  "motivo": "Precisa dos valores de c, e, m0, K0 e ℏ."
+ },
+ "T2021_02": {
+  "manter": [
+   false
+  ],
+  "motivo": "Movimento horizontal; dados do enunciado bastam, g não entra."
+ },
+ "T2021_03": {
+  "manter": [
+   true
+  ],
+  "motivo": "Usa o símbolo g, definido apenas no quadro."
+ },
+ "T2021_04": {
+  "manter": [
+   true
+  ],
+  "motivo": "Usa o símbolo G, definido apenas no quadro."
+ },
+ "T2021_05": {
+  "manter": [
+   false
+  ],
+  "motivo": "Resposta só em grandezas do enunciado; g se cancela."
+ },
+ "T2021_06": {
+  "manter": [
+   false
+  ],
+  "motivo": "Expansão livre de gás ideal; conceitual."
+ },
+ "T2021_07": {
+  "manter": [
+   false
+  ],
+  "motivo": "Oscilador massa-mola simbólico; sem constantes do quadro."
+ },
+ "T2021_08": {
+  "manter": [
+   false
+  ],
+  "motivo": "Afirmações conceituais sobre cordas vibrantes."
+ },
+ "T2021_09": {
+  "manter": [
+   false
+  ],
+  "motivo": "Lentes com dados do enunciado; nenhuma constante do quadro."
+ },
+ "T2021_10": {
+  "manter": [
+   false
+  ],
+  "motivo": "Dupla fenda com dados do enunciado."
+ },
+ "T2021_11": {
+  "manter": [
+   false
+  ],
+  "motivo": "Divisão de cargas por raios; sem constantes numéricas."
+ },
+ "T2021_13": {
+  "manter": [
+   false
+  ],
+  "motivo": "Estimativa RC com dados do enunciado; sem constantes."
+ }
+}

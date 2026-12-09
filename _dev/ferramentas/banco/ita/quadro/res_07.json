@@ -1,0 +1,132 @@
+{
+ "T2024_51": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Questão conceitual sobre processos endotérmicos; nenhum dado do quadro."
+ },
+ "T2024_52": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Usa notações (g) e (s) definidas no quadro; sem cálculo de massa."
+ },
+ "T2024_53": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Conceitual sobre separação de misturas; nada do quadro é usado."
+ },
+ "T2024_54": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Comparação conceitual de pKa; sem constantes nem massas."
+ },
+ "T2024_55": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Cita condições ambientes, definidas no quadro; sem cálculo de massa."
+ },
+ "T2024_56": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Cálculo de pH com logaritmo; quadro traz relações de log; sem massas."
+ },
+ "T2024_57": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Reações orgânicas conceituais; nenhum dado do quadro."
+ },
+ "T2024_58": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Equilíbrio exige raiz de 3, dada no quadro; sem cálculo de massa."
+ },
+ "T2024_59": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Usa EPH, condições padrão e relação com F; sem massas."
+ },
+ "T2024_60": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Cálculo só com energias de ligação dadas no enunciado."
+ },
+ "T2025_13": {
+  "manter": [
+   false
+  ],
+  "motivo": "Cinemática algébrica sem constantes físicas."
+ },
+ "T2025_14": {
+  "manter": [
+   true
+  ],
+  "motivo": "Resposta em função de g, definido no quadro."
+ },
+ "T2025_15": {
+  "manter": [
+   true
+  ],
+  "motivo": "Terceira lei de Kepler exige G e massa da Terra."
+ },
+ "T2025_16": {
+  "manter": [
+   false
+  ],
+  "motivo": "Razão de frequências de molas; nenhuma constante do quadro."
+ },
+ "T2025_17": {
+  "manter": [
+   false
+  ],
+  "motivo": "Equilíbrio de barra literal; g se cancela."
+ },
+ "T2025_19": {
+  "manter": [
+   false
+  ],
+  "motivo": "Amplificação em dB literal; nenhuma constante do quadro."
+ },
+ "T2025_20": {
+  "manter": [
+   false
+  ],
+  "motivo": "Questão conceitual sobre arco-íris."
+ },
+ "T2025_21": {
+  "manter": [
+   true
+  ],
+  "motivo": "Capacitância expressa com ε0, definido no quadro."
+ },
+ "T2025_22": {
+  "manter": [
+   false
+  ],
+  "motivo": "Circuito com dados do enunciado e gráfico."
+ },
+ "T2025_23": {
+  "manter": [
+   false
+  ],
+  "motivo": "Indução com dados do enunciado; nenhuma constante do quadro."
+ }
+}

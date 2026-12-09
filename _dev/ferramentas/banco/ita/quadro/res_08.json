@@ -1,0 +1,140 @@
+{
+ "T2025_24": {
+  "manter": [
+   true
+  ],
+  "motivo": "Usa hc = 1240 eV·nm para converter comprimentos de onda em energia."
+ },
+ "T2025_25": {
+  "manter": [
+   false,
+   false,
+   false
+  ],
+  "motivo": "Questão conceitual sobre combustão; nenhum dado do quadro é usado."
+ },
+ "T2025_26": {
+  "manter": [
+   false,
+   true,
+   false
+  ],
+  "motivo": "Conceitual; Definições mantidas por notações de estado/condições na equação."
+ },
+ "T2025_27": {
+  "manter": [
+   false,
+   false,
+   true
+  ],
+  "motivo": "Tabela traz números atômicos de As, Se, P, S, Na, Mg."
+ },
+ "T2025_28": {
+  "manter": [
+   false,
+   true,
+   false
+  ],
+  "motivo": "Usa definição de condições ambiente (25 °C, 1 atm)."
+ },
+ "T2025_29": {
+  "manter": [
+   false,
+   true,
+   true
+  ],
+  "motivo": "Calcula massa de C6H8O6: precisa massas molares; notações (aq)."
+ },
+ "T2025_30": {
+  "manter": [
+   false,
+   true,
+   false
+  ],
+  "motivo": "Usa convenção de condições padrão (⊖); sem massas nem constantes."
+ },
+ "T2025_31": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Arrhenius: precisa de R = 8,31 J/(K·mol)."
+ },
+ "T2025_32": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Geometria/polaridade de PCl3F2; conceitual, sem dados do quadro."
+ },
+ "T2025_33": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Recristalização conceitual; nenhum dado do quadro necessário."
+ },
+ "T2025_34": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Termodinâmica conceitual; nenhum dado do quadro necessário."
+ },
+ "T2025_35": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Números de oxidação; conceitual, sem dados do quadro."
+ },
+ "T2025_36": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "E = hc/λ: precisa h, c e conversão J para eV."
+ },
+ "T2026_13": {
+  "manter": [
+   false
+  ],
+  "motivo": "Análise dimensional literal; nada do quadro é usado."
+ },
+ "T2026_14": {
+  "manter": [
+   false
+  ],
+  "motivo": "Resposta literal em g; nenhum valor numérico do quadro."
+ },
+ "T2026_15": {
+  "manter": [
+   true
+  ],
+  "motivo": "Cálculo numérico de altura e energia usa g = 10 m/s²."
+ },
+ "T2026_16": {
+  "manter": [
+   false
+  ],
+  "motivo": "Resposta literal com G simbólico; sem valores do quadro."
+ },
+ "T2026_17": {
+  "manter": [
+   false
+  ],
+  "motivo": "Relação literal entre parâmetros; nada do quadro é usado."
+ },
+ "T2026_18": {
+  "manter": [
+   false
+  ],
+  "motivo": "Equilíbrio hidrostático: g se cancela; dados no enunciado."
+ },
+ "T2026_19": {
+  "manter": [
+   false
+  ],
+  "motivo": "Carnot com temperaturas dadas; nada do quadro é usado."
+ }
+}

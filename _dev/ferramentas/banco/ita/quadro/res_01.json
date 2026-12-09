@@ -1,0 +1,128 @@
+{
+ "T2020_01": {
+  "manter": [
+   false
+  ],
+  "motivo": "Análise dimensional pura; g não é usado"
+ },
+ "T2020_02": {
+  "manter": [
+   false
+  ],
+  "motivo": "Questão conceitual de cinemática; nenhum dado do quadro"
+ },
+ "T2020_03": {
+  "manter": [
+   true
+  ],
+  "motivo": "Alternativas usam g, definido no quadro"
+ },
+ "T2020_04": {
+  "manter": [
+   true
+  ],
+  "motivo": "Alcance de 40 m exige g = 10 m/s²"
+ },
+ "T2020_05": {
+  "manter": [
+   false
+  ],
+  "motivo": "Gravitação literal; g não aparece"
+ },
+ "T2020_06": {
+  "manter": [
+   true
+  ],
+  "motivo": "Alternativas usam g, definido no quadro"
+ },
+ "T2020_07": {
+  "manter": [
+   false
+  ],
+  "motivo": "Questão conceitual de fotoelétrico e relatividade"
+ },
+ "T2020_08": {
+  "manter": [
+   false
+  ],
+  "motivo": "Variação percentual do período; g se cancela"
+ },
+ "T2020_09": {
+  "manter": [
+   false
+  ],
+  "motivo": "Termodinâmica literal; nenhum dado do quadro"
+ },
+ "T2020_10": {
+  "manter": [
+   true
+  ],
+  "motivo": "Alternativas usam mg; g definido no quadro"
+ },
+ "T2020_11": {
+  "manter": [
+   false
+  ],
+  "motivo": "Interferência com dados do enunciado; g não é usado"
+ },
+ "T2020_13": {
+  "manter": [
+   true
+  ],
+  "motivo": "Alternativas usam mg; g definido no quadro"
+ },
+ "T2020_14": {
+  "manter": [
+   false
+  ],
+  "motivo": "Óptica com dados do enunciado; g não é usado"
+ },
+ "T2020_15": {
+  "manter": [
+   false
+  ],
+  "motivo": "Máquinas térmicas com dados do enunciado"
+ },
+ "T2020_56": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Química orgânica conceitual; sem constantes nem cálculo de massa"
+ },
+ "T2020_57": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Nernst usa R, F e ln; sem cálculo de massa"
+ },
+ "T2020_58": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Usa notação (g) do quadro; sem cálculo de massa"
+ },
+ "T2020_59": {
+  "manter": [
+   false,
+   false
+  ],
+  "motivo": "Combustão conceitual; nenhum dado do quadro necessário"
+ },
+ "T2020_61": {
+  "manter": [
+   true,
+   false
+  ],
+  "motivo": "Cálculo de concentração em mol/L; sem cálculo de massa"
+ },
+ "T2020_62": {
+  "manter": [
+   true,
+   true
+  ],
+  "motivo": "Usa R (PV=nRT) e massas molares de N, O, C"
+ }
+}
