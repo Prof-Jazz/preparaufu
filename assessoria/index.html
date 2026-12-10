@@ -464,9 +464,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1796870153"></script>
-<script src="../js/estatisticas.js?v=1796870153"></script>
-<script>(function(){var V='1796870153';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1796907790"></script>
+<script src="../js/estatisticas.js?v=1796907790"></script>
+<script>(function(){var V='1796907790';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -480,7 +480,7 @@ function aviso(t){if(document.getElementById('novaVer'))return;try{if(sessionSto
   d.querySelector('[data-a]').onclick=function(){recarrega(t,true);};
   d.querySelector('[data-x]').onclick=function(){try{sessionStorage.setItem('bqufu-aviso-fechado-'+t,'1')}catch(e){}d.remove();};
   (document.body||document.documentElement).appendChild(d);}
-function confere(abrindo){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V)return;
+function confere(abrindo){fetch('/versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){t=t&&t.trim();if(!t||t===V||+t<+V)return;
   if(abrindo){try{if(sessionStorage.getItem(K+t))return;}catch(e){}recarrega(t);return;}
   aviso(t);}).catch(function(){});}
 try{var VO=JSON.parse(sessionStorage.getItem('bqufu-volta')||'null');sessionStorage.removeItem('bqufu-volta');
@@ -1592,9 +1592,9 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796870153" defer></script>
-<script src="../js/gamificacao.js?v=1796870153" defer></script>
-<script src="../js/menu.js?v=1796870153" defer></script>
-<script src="../js/barras.js?v=1796870153" defer></script>
+<script src="../js/presenca.js?v=1796907790" defer></script>
+<script src="../js/gamificacao.js?v=1796907790" defer></script>
+<script src="../js/menu.js?v=1796907790" defer></script>
+<script src="../js/barras.js?v=1796907790" defer></script>
 </body>
 </html>
