@@ -393,6 +393,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
     <div><label class="t" for="pdfName">Nome da lista</label><input id="pdfName" type="text" value="Lista de exercícios UFU"></div>
     <label class="chip"><input type="checkbox" id="pdfGab" checked> Gabarito no final</label>
     <label class="chip"><input type="checkbox" id="pdfSrc" checked> Mostrar a prova de origem</label>
+    <label class="chip"><input type="checkbox" id="pdfNiv"> Cores da dificuldade (fácil, média, difícil)</label>
     <button class="btn pri" id="resLista" disabled style="background:var(--verde,#1BAF7A);border-color:var(--verde,#1BAF7A);padding:10px 12px">Resolver a lista aqui</button>
     <button class="btn" id="finLista" disabled style="border-width:2px;border-color:var(--verde,#1BAF7A);font-weight:800">Finalizar lista</button>
     <div class="row2"><button class="btn pri" id="pdfBtn" disabled>Baixar PDF</button><button class="btn pri word" id="docBtn" disabled>Baixar Word</button></div>
@@ -407,7 +408,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796841506';var K='bqufu-recarga-';
+<script>(function(){var V='1796870153';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -433,7 +434,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796841506"></script>
+<script src="../js/qtexto.js?v=1796870153"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -1058,37 +1059,57 @@ const imgCache={};
 function loadImg(src){return imgCache[src]||(imgCache[src]=new Promise((res,rej)=>{const im=new Image();if(/^https?:/.test(src))im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=rej;im.src=src;}));}
 function toJpeg(im,sy=0,sh=im.naturalHeight){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=sh;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,sy,c.width,sh,0,0,c.width,sh);return c.toDataURL('image/jpeg',0.9);}
 function toPng(im){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return c.toDataURL('image/png');}
-async function pdfFrame(title){
+/* Cabeçalho das listas (PDF e Word) no estilo do material da UNICAMP (Prof. Jazz, 09/12/2026): logo do Jazz, "PREPARA UFU | Lista",
+   título grande (Archivo Black), tópicos em azul, faixa azul e amarela, caixa com o nome do aluno (rpc meu_nome).
+   Cabeçalho de cada questão: "QUESTÃO 01" em azul com ponta amarela e, à direita, banca/ano · disciplina · tópico;
+   com "Cores da dificuldade" marcado, esse texto fica verde (fácil), laranja (média) ou vermelho (difícil). */
+let NOME_L=null;
+async function nomeLista(){if(NOME_L===null){try{const r=await SB.rpc('meu_nome');NOME_L=(r&&r.data)||'';}catch(e){NOME_L='';}}return NOME_L;}
+const NIVCOR={F:[27,153,105],M:[235,104,52],D:[214,55,60]},NIVHEX={F:'1B9969',M:'EB6834',D:'D6373C'},NIVNOME={F:'Fácil',M:'Média',D:'Difícil'};
+function temaLista(L){const T=[];L.forEach(o=>{if(!T.includes(o.t))T.push(o.t);});return T.length>4?T.slice(0,4).join(' · ')+' e mais '+(T.length-4):T.join(' · ');}
+function assuntoQ(o,src){let t=(src?label(o).replace(/ · Q\d+$/,'')+' · ':'')+o.d+' · '+o.t;if(o.s&&o.s!==o.t&&(t+' · '+o.s).length<=95)t+=' · '+o.s;return t;}
+async function pdfFrame(title,info){info=info||{sub:'Banco de Questões',tag:'Análise',semCaixa:true};
   const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
-  const W=210,H=297,M=14,CW=W-2*M,TOP=28,BOT=H-16;
-  const jz=await loadImg('logo/jazz.png'),uf=await loadImg('logo/ufu.png');
-  const jzD=toPng(jz),ufD=toPng(uf);
-  const footer=()=>{doc.setDrawColor(58,140,203);doc.setLineWidth(.4);doc.line(M,H-12,W-M,H-12);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(34,35,34);
+  const W=210,H=297,M=14,CW=W-2*M,TOP=27,BOT=H-16,AZ=[58,130,196],AM=[221,221,36];
+  const jz=await loadImg('logo/jazz.png');const jzD=toPng(jz);
+  const footer=()=>{doc.setDrawColor(...AZ);doc.setLineWidth(.4);doc.line(M,H-12,W-M,H-12);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(34,35,34);
     doc.text('PREPARA UFU',M,H-7.5);doc.setFont('helvetica','normal');doc.text(' | Professor Jazz',M+doc.getTextWidth('PREPARA UFU'),H-7.5);doc.text(String(doc.getNumberOfPages()),W-M,H-7.5,{align:'right'});};
-  const header=()=>{const jh=10,jw=jh*jz.naturalWidth/jz.naturalHeight,uh=11;
-    doc.addImage(jzD,'PNG',M,9,jw,jh);doc.addImage(ufD,'PNG',W-M-uh,8.5,uh,uh);
-    doc.setDrawColor(221,221,36);doc.setLineWidth(.8);doc.line(M,22,W-M,22);};
+  const header=()=>{const jh=10,jw=jh*jz.naturalWidth/jz.naturalHeight;doc.addImage(jzD,'PNG',M,8.5,jw,jh);
+    doc.setFont('helvetica','bold');doc.setFontSize(10.5);const a='PREPARA UFU',b='|',c=info.tag||'Lista',wa=doc.getTextWidth(a)+1.6,wb=doc.getTextWidth(b)+1.6,wc=doc.getTextWidth(c);let x=W-M-wa-wb-wc;
+    doc.setTextColor(...AZ);doc.text(a,x,13);doc.setTextColor(34,35,34);doc.text(b,x+wa,13);doc.setTextColor(...AZ);doc.text(c,x+wa+wb,13);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(85,85,85);doc.text(info.sub,W-M,17.5,{align:'right'});};
   header();footer();
   try{if(!window.__abFont){const buf=await (await fetch('fonts/ArchivoBlack.ttf')).arrayBuffer();let bin='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));window.__abFont=btoa(bin);}
     doc.addFileToVFS('ArchivoBlack.ttf',window.__abFont);doc.addFont('ArchivoBlack.ttf','ArchivoBlack','normal');doc.setFont('ArchivoBlack','normal');}catch(e){doc.setFont('helvetica','bold');}
-  doc.setFontSize(19);doc.setTextColor(20,26,46);
-  const tl=doc.splitTextToSize(title,CW);doc.text(tl,W/2,33,{align:'center'});
-  const F={doc,W,H,M,CW,TOP,BOT,y:33+(tl.length-1)*7.5+8};
+  doc.setFontSize(22);doc.setTextColor(29,29,29);
+  const tl=doc.splitTextToSize(title,CW);let y=37;doc.text(tl,M,y);y+=(tl.length-1)*9+7.5;
+  if(info.tema){doc.setFont('helvetica','normal');doc.setFontSize(12);doc.setTextColor(...AZ);const sl=doc.splitTextToSize(info.tema,CW);doc.text(sl,M,y);y+=(sl.length-1)*5.2+5;}
+  doc.setFillColor(...AZ);doc.rect(M,y,46,1.4,'F');doc.setFillColor(...AM);doc.rect(M+46,y,23,1.4,'F');y+=6;
+  if(!info.semCaixa){const bh=info.niv?15:9.5;doc.setFillColor(246,245,207);doc.rect(M,y,CW,bh,'F');doc.setFillColor(...AM);doc.rect(M,y,1.3,bh,'F');
+  doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(34,35,34);doc.text('Nome:',M+5,y+6.2);const wn=doc.getTextWidth('Nome: ');
+  doc.setFont('helvetica','normal');if(info.nome)doc.text(info.nome,M+5+wn,y+6.2);else{doc.setDrawColor(120,120,120);doc.setLineWidth(.25);doc.line(M+5+wn,y+6.8,M+5+wn+95,y+6.8);}
+  doc.setTextColor(85,85,85);doc.setFontSize(9.5);doc.text(info.qtd,W-M-4,y+6.2,{align:'right'});
+  if(info.niv){doc.setFontSize(9);let x=M+5;doc.setTextColor(85,85,85);doc.text('Dificuldade:',x,y+11.8);x+=doc.getTextWidth('Dificuldade:  ');
+    ['F','M','D'].forEach(k=>{doc.setTextColor(...NIVCOR[k]);doc.setFont('helvetica','bold');doc.text(NIVNOME[k],x,y+11.8);x+=doc.getTextWidth(NIVNOME[k])+5;});}
+  y+=bh+8;}else y+=2;
+  const F={doc,W,H,M,CW,TOP,BOT,y,AZ,AM};
   F.newPage=()=>{doc.addPage();header();footer();F.y=TOP;};
+  F.qhead=(n,o,y)=>{doc.setFillColor(...AZ);doc.rect(M,y,31,7,'F');doc.setFillColor(...AM);doc.rect(M+31,y,2.2,7,'F');doc.setDrawColor(...AZ);doc.setLineWidth(.35);doc.line(M+33.2,y+7,W-M,y+7);
+    doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(255,255,255);doc.text('QUESTÃO '+String(n).padStart(2,'0'),M+15.5,y+4.9,{align:'center'});
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);if(info.niv&&NIVCOR[o.n]){doc.setTextColor(...NIVCOR[o.n]);doc.setFont('helvetica','bold');}else doc.setTextColor(85,85,85);
+    let t=assuntoQ(o,info.src);while(doc.getTextWidth(t)>CW-40&&t.length>20)t=t.slice(0,-2);doc.text(t,W-M,y+5.6,{align:'right'});};
   return F;
 }
 async function makePdf(){
-  const name=($('pdfName').value.trim()||'Lista de exercícios UFU');
-  const F=await pdfFrame(name),{doc,W,H,M,CW,TOP,BOT}=F;let y=F.y;
+  const name=($('pdfName').value.trim()||'Lista de exercícios UFU');const LQ=cart.map(id=>B.find(o=>o.i===id)).filter(Boolean);
+  const F=await pdfFrame(name,{sub:'Banco de Questões · '+LQ.length+' questões',tema:temaLista(LQ),nome:await nomeLista(),qtd:LQ.length+' questões',niv:$('pdfNiv').checked,src:$('pdfSrc').checked}),{doc,W,H,M,CW,TOP,BOT}=F;let y=F.y;
   const newPage=()=>{F.newPage();y=TOP;};
   for(let n=0;n<cart.length;n++){
     $('pdfMsg').textContent=`Montando questão ${n+1} de ${cart.length}…`;
     const o=B.find(x=>x.i===cart[n]),im=await loadImg(await imgURL(o));
-    const sc=CW/im.naturalWidth,hmm=im.naturalHeight*sc,lab=8;
+    const sc=CW/im.naturalWidth,hmm=im.naturalHeight*sc,lab=10;
     if(y+lab+Math.min(hmm,60)>BOT||(hmm+lab<=BOT-TOP&&y+lab+hmm>BOT))newPage();
-    doc.setFillColor(34,35,34);doc.roundedRect(M,y,24,6.2,1.2,1.2,'F');doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(255,255,255);
-    doc.text('QUESTÃO '+String(n+1).padStart(2,'0'),M+12,y+4.4,{align:'center'});
-    if($('pdfSrc').checked){doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(94,102,112);doc.text('('+label(o).replace(/ · Q\d+$/,'')+')',M+27,y+4.4);}
+    F.qhead(n+1,o,y);
     y+=lab;
     let sy=0;
     while(sy<im.naturalHeight){
@@ -1099,7 +1120,8 @@ async function makePdf(){
     y+=6;
   }
   if($('pdfGab').checked){
-    newPage();doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(34,35,34);doc.text('GABARITO',M,y+2);y+=6;doc.setFillColor(221,221,36);doc.rect(M,y,CW,1,'F');y+=8;
+    newPage();doc.setFillColor(...F.AZ);doc.rect(M,y,31,7,'F');doc.setFillColor(...F.AM);doc.rect(M+31,y,2.2,7,'F');doc.setDrawColor(...F.AZ);doc.setLineWidth(.35);doc.line(M+33.2,y+7,W-M,y+7);
+    doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(255,255,255);doc.text('GABARITO',M+15.5,y+4.9,{align:'center'});doc.setTextColor(34,35,34);y+=16;
     const cols=5,cw=CW/cols;doc.setFontSize(11);
     cart.forEach((id,n)=>{const o=B.find(x=>x.i===id),c=n%cols,r=Math.floor(n/cols);if(c===0&&y+r*8>BOT)newPage();
       const yy=y+r*8;doc.setFont('helvetica','bold');doc.text(String(n+1).padStart(2,'0')+'  ',M+c*cw,yy);doc.setFont('helvetica','normal');doc.text(o.g==='N'?'Anulada':o.g,M+c*cw+9,yy);});
@@ -1136,9 +1158,22 @@ function buildDocx(JSZip, tplBuf, titulo, questoes, op) {
     return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${n}" name="Figura ${n}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks ${A} noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic ${A}><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="${fn}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
   }
   const R = (t, rpr) => `<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${rpr || ''}</w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r>`;
-  let body = `<w:p><w:pPr><w:spacing w:before="120" w:after="240"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/><w:color w:val="141A2E"/><w:sz w:val="34"/><w:szCs w:val="34"/></w:rPr><w:t xml:space="preserve">${esc(titulo)}</w:t></w:r></w:p>`;
+  /* cabeçalho no estilo do material da UNICAMP: ver pdfFrame */
+  const AZ = '3A82C4', AM = 'DDDD24', NB = '<w:tcBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/></w:tcBorders>';
+  const cel = (w, fill, inner, extra) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${extra || NB}${fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : ''}<w:vAlign w:val="center"/></w:tcPr>${inner}</w:tc>`;
+  const tbl = (ws, row, h) => `<w:tbl><w:tblPr><w:tblW w:w="${ws.reduce((a, b) => a + b, 0)}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid><w:tr><w:trPr><w:cantSplit/>${h ? `<w:trHeight w:val="${h}" w:hRule="exact"/>` : ''}</w:trPr>${row}</w:tr></w:tbl>`;
+  const P0 = '<w:p><w:pPr><w:spacing w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>';
+  let body = `<w:p><w:pPr><w:spacing w:before="160" w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/><w:color w:val="1D1D1D"/><w:sz w:val="44"/><w:szCs w:val="44"/></w:rPr><w:t xml:space="preserve">${esc(titulo)}</w:t></w:r></w:p>`;
+  if (op.tema) body += `<w:p><w:pPr><w:spacing w:after="140"/></w:pPr>${R(op.tema, `<w:color w:val="${AZ}"/><w:sz w:val="24"/><w:szCs w:val="24"/>`)}</w:p>`;
+  body += tbl([2600, 1300], cel(2600, AZ, P0) + cel(1300, AM, P0), 80) + '<w:p><w:pPr><w:spacing w:after="0" w:line="200" w:lineRule="exact"/></w:pPr></w:p>';
+  const boxB = `<w:tcBorders><w:top w:val="nil"/><w:left w:val="single" w:sz="24" w:space="0" w:color="${AM}"/><w:bottom w:val="nil"/><w:right w:val="nil"/></w:tcBorders>`;
+  const linhaNome = `<w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="9400"/></w:tabs><w:spacing w:before="100" w:after="${op.niv ? 40 : 100}"/><w:ind w:left="200"/></w:pPr>${R('Nome: ', '<w:b/><w:sz w:val="21"/><w:szCs w:val="21"/>')}${op.nome ? R(op.nome, '<w:sz w:val="21"/><w:szCs w:val="21"/>') : R('______________________________________________', '<w:sz w:val="21"/>')}<w:r><w:tab/></w:r>${R(op.qtd || '', '<w:color w:val="555555"/><w:sz w:val="19"/><w:szCs w:val="19"/>')}</w:p>`;
+  const linhaNiv = op.niv ? `<w:p><w:pPr><w:spacing w:after="100"/><w:ind w:left="200"/></w:pPr>${R('Dificuldade:   ', '<w:color w:val="555555"/><w:sz w:val="18"/><w:szCs w:val="18"/>')}${['F', 'M', 'D'].map(k => R(NIVNOME[k] + '     ', `<w:b/><w:color w:val="${NIVHEX[k]}"/><w:sz w:val="18"/><w:szCs w:val="18"/>`)).join('')}</w:p>` : '';
+  body += tbl([9638], cel(9638, 'F6F5CF', linhaNome + linhaNiv, boxB)) + '<w:p><w:pPr><w:spacing w:after="120"/></w:pPr></w:p>';
+  const azB = `<w:tcBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="single" w:sz="8" w:space="0" w:color="${AZ}"/><w:right w:val="nil"/></w:tcBorders>`;
+  const qcab = (rot, txt, cor) => tbl([1750, 130, 7758], cel(1750, AZ, `<w:p><w:pPr><w:keepNext/><w:spacing w:before="50" w:after="50"/><w:jc w:val="center"/></w:pPr>${R(rot, '<w:b/><w:color w:val="FFFFFF"/><w:sz w:val="21"/><w:szCs w:val="21"/>')}</w:p>`) + cel(130, AM, `<w:p><w:pPr><w:keepNext/></w:pPr></w:p>`) + cel(7758, '', `<w:p><w:pPr><w:keepNext/><w:spacing w:before="80" w:after="0"/><w:jc w:val="right"/></w:pPr>${txt ? R(txt, `${cor ? '<w:b/>' : ''}<w:color w:val="${cor || '555555'}"/><w:sz w:val="17"/><w:szCs w:val="17"/>`) : ''}</w:p>`, azB));
   questoes.forEach((q, i) => {
-    body += `<w:p><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="120"/></w:pPr>${R(' QUESTÃO ' + String(i + 1).padStart(2, '0') + ' ', '<w:b/><w:color w:val="FFFFFF"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:shd w:val="clear" w:color="auto" w:fill="222322"/>')}${op.src === false ? '' : R('   ' + q.label, '<w:color w:val="5E6670"/><w:sz w:val="16"/><w:szCs w:val="16"/>')}</w:p>`;
+    body += `<w:p><w:pPr><w:keepNext/><w:spacing w:before="160" w:after="0"/></w:pPr></w:p>` + qcab('QUESTÃO ' + String(i + 1).padStart(2, '0'), q.assunto || '', op.niv ? NIVHEX[q.n] : '') + `<w:p><w:pPr><w:keepNext/><w:spacing w:after="80"/></w:pPr></w:p>`;
     const fr = q.frag;
     if (fr && fr.x && !fr.m) {
       body += fr.x.replace(/\{\{IMG:([^:}]+):(\d+):(\d+)\}\}/g, (_, k, cx, cy) => fr.img[k] ? drawing(fr.img[k], cx, cy) : '');
@@ -1150,7 +1185,7 @@ function buildDocx(JSZip, tplBuf, titulo, questoes, op) {
     }
   });
   if (op.gab !== false) {
-    body += `<w:p><w:pPr><w:pageBreakBefore/><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="DDDD24"/></w:pBdr><w:spacing w:after="160"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/><w:color w:val="141A2E"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr><w:t>GABARITO</w:t></w:r></w:p>`;
+    body += `<w:p><w:pPr><w:pageBreakBefore/><w:spacing w:after="0"/></w:pPr></w:p>` + qcab('GABARITO', '', '') + '<w:p><w:pPr><w:spacing w:after="200"/></w:pPr></w:p>';
     const cw = 1927, nb = '<w:tcBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/></w:tcBorders>';
     let rows = '';
     for (let r = 0; r < Math.ceil(questoes.length / 5); r++) {
@@ -1166,6 +1201,11 @@ function buildDocx(JSZip, tplBuf, titulo, questoes, op) {
   }
   return JSZip.loadAsync(tplBuf).then(async zip => {
     let doc = await zip.file('word/document.xml').async('string');
+    try { let hd = await zip.file('word/header1.xml').async('string');
+      const RH = (t, rp) => `<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${rp}</w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r>`;
+      const dir = `<w:r><w:tab/></w:r>${RH('PREPARA UFU', '<w:b/><w:color w:val="3A82C4"/><w:sz w:val="21"/>')}${RH(' | ', '<w:b/><w:color w:val="222222"/><w:sz w:val="21"/>')}${RH('Lista', '<w:b/><w:color w:val="3A82C4"/><w:sz w:val="21"/>')}<w:r><w:br/></w:r><w:r><w:tab/></w:r>${RH(op.sub || 'Banco de Questões', '<w:color w:val="555555"/><w:sz w:val="17"/>')}`;
+      hd = hd.replace(/<w:pBdr>.*?<\/w:pBdr>/, '').replace(/(<\/w:drawing><\/w:r>)<w:r><w:t xml:space="preserve">\t<\/w:t><\/w:r><w:r><w:drawing>.*?<\/w:drawing><\/w:r>/s, '$1' + dir);
+      zip.file('word/header1.xml', hd); } catch (e) {}
     doc = doc.replace(/<w:p>(?:(?!<w:p>).)*?\{\{BODY\}\}.*?<\/w:p>/s, body);
     if (!doc.includes('xmlns:m=')) doc = doc.replace('<w:document ', '<w:document xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" ');
     zip.file('word/document.xml', doc);
@@ -1188,8 +1228,9 @@ async function makeDocx(){
     const o=B.find(x=>x.i===cart[n]);let frag=null;if(o.b)try{frag=(await docxBundle(o.b))[o.i];}catch(e){}
     let fallback=null;if(!frag){const im=await loadImg(await imgURL(o));const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
       const w=Math.min(im.naturalWidth*72/100,481.9);fallback=[c.toDataURL('image/jpeg',.9),Math.round(w*12700),Math.round(w*im.naturalHeight/im.naturalWidth*12700)];}
-    qs.push({frag,fallback,label:'('+label(o).replace(/ · Q\d+$/,'')+')',gab:o.g});}
-  const blob=await buildDocx(JSZip,tpl,name,qs,{src:$('pdfSrc').checked,gab:$('pdfGab').checked});
+    qs.push({frag,fallback,label:'('+label(o).replace(/ · Q\d+$/,'')+')',assunto:assuntoQ(o,$('pdfSrc').checked),n:o.n,gab:o.g});}
+  const LQ=cart.map(id=>B.find(o=>o.i===id)).filter(Boolean);
+  const blob=await buildDocx(JSZip,tpl,name,qs,{src:$('pdfSrc').checked,gab:$('pdfGab').checked,niv:$('pdfNiv').checked,tema:temaLista(LQ),nome:await nomeLista(),qtd:LQ.length+' questões',sub:'Banco de Questões · '+LQ.length+' questões'});
   return {blob,name,ext:'docx'};
 }
 $('docBtn').onclick=()=>savePdf(makeDocx,'',$('docBtn'));
@@ -1262,9 +1303,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796841506" defer></script>
-<script src="../js/menu.js?v=1796841506" defer></script>
-<script src="../js/barras.js?v=1796841506" defer></script>
+<script src="../js/presenca.js?v=1796870153" defer></script>
+<script src="../js/menu.js?v=1796870153" defer></script>
+<script src="../js/barras.js?v=1796870153" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
