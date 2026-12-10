@@ -408,7 +408,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796870153';var K='bqufu-recarga-';
+<script>(function(){var V='1796870476';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -434,7 +434,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796870153"></script>
+<script src="../js/qtexto.js?v=1796870476"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -1066,7 +1066,7 @@ function toPng(im){const c=document.createElement('canvas');c.width=im.naturalWi
 let NOME_L=null;
 async function nomeLista(){if(NOME_L===null){try{const r=await SB.rpc('meu_nome');NOME_L=(r&&r.data)||'';}catch(e){NOME_L='';}}return NOME_L;}
 const NIVCOR={F:[27,153,105],M:[235,104,52],D:[214,55,60]},NIVHEX={F:'1B9969',M:'EB6834',D:'D6373C'},NIVNOME={F:'Fácil',M:'Média',D:'Difícil'};
-function temaLista(L){const T=[];L.forEach(o=>{if(!T.includes(o.t))T.push(o.t);});return T.length>4?T.slice(0,4).join(' · ')+' e mais '+(T.length-4):T.join(' · ');}
+function temaLista(L){const T=[];L.forEach(o=>{if(!T.includes(o.t))T.push(o.t);});if(T.length===1){const S=[];L.forEach(o=>{if(o.s&&!S.includes(o.s))S.push(o.s);});if(S.length)return T[0]+': '+(S.length>4?S.slice(0,4).join(' · ')+' e mais '+(S.length-4):S.join(' · '));}return T.length>4?T.slice(0,4).join(' · ')+' e mais '+(T.length-4):T.join(' · ');}
 function assuntoQ(o,src){let t=(src?label(o).replace(/ · Q\d+$/,'')+' · ':'')+o.d+' · '+o.t;if(o.s&&o.s!==o.t&&(t+' · '+o.s).length<=95)t+=' · '+o.s;return t;}
 async function pdfFrame(title,info){info=info||{sub:'Banco de Questões',tag:'Análise',semCaixa:true};
   const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
@@ -1303,9 +1303,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796870153" defer></script>
-<script src="../js/menu.js?v=1796870153" defer></script>
-<script src="../js/barras.js?v=1796870153" defer></script>
+<script src="../js/presenca.js?v=1796870476" defer></script>
+<script src="../js/menu.js?v=1796870476" defer></script>
+<script src="../js/barras.js?v=1796870476" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
