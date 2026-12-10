@@ -408,7 +408,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1796870476';var K='bqufu-recarga-';
+<script>(function(){var V='1796870695';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -434,7 +434,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1796870476"></script>
+<script src="../js/qtexto.js?v=1796870695"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -1075,9 +1075,7 @@ async function pdfFrame(title,info){info=info||{sub:'Banco de Questões',tag:'An
   const footer=()=>{doc.setDrawColor(...AZ);doc.setLineWidth(.4);doc.line(M,H-12,W-M,H-12);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(34,35,34);
     doc.text('PREPARA UFU',M,H-7.5);doc.setFont('helvetica','normal');doc.text(' | Professor Jazz',M+doc.getTextWidth('PREPARA UFU'),H-7.5);doc.text(String(doc.getNumberOfPages()),W-M,H-7.5,{align:'right'});};
   const header=()=>{const jh=10,jw=jh*jz.naturalWidth/jz.naturalHeight;doc.addImage(jzD,'PNG',M,8.5,jw,jh);
-    doc.setFont('helvetica','bold');doc.setFontSize(10.5);const a='PREPARA UFU',b='|',c=info.tag||'Lista',wa=doc.getTextWidth(a)+1.6,wb=doc.getTextWidth(b)+1.6,wc=doc.getTextWidth(c);let x=W-M-wa-wb-wc;
-    doc.setTextColor(...AZ);doc.text(a,x,13);doc.setTextColor(34,35,34);doc.text(b,x+wa,13);doc.setTextColor(...AZ);doc.text(c,x+wa+wb,13);
-    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(85,85,85);doc.text(info.sub,W-M,17.5,{align:'right'});};
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...AZ);doc.text('PREPARA UFU',W-M,15.2,{align:'right'});};
   header();footer();
   try{if(!window.__abFont){const buf=await (await fetch('fonts/ArchivoBlack.ttf')).arrayBuffer();let bin='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));window.__abFont=btoa(bin);}
     doc.addFileToVFS('ArchivoBlack.ttf',window.__abFont);doc.addFont('ArchivoBlack.ttf','ArchivoBlack','normal');doc.setFont('ArchivoBlack','normal');}catch(e){doc.setFont('helvetica','bold');}
@@ -1203,7 +1201,7 @@ function buildDocx(JSZip, tplBuf, titulo, questoes, op) {
     let doc = await zip.file('word/document.xml').async('string');
     try { let hd = await zip.file('word/header1.xml').async('string');
       const RH = (t, rp) => `<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${rp}</w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r>`;
-      const dir = `<w:r><w:tab/></w:r>${RH('PREPARA UFU', '<w:b/><w:color w:val="3A82C4"/><w:sz w:val="21"/>')}${RH(' | ', '<w:b/><w:color w:val="222222"/><w:sz w:val="21"/>')}${RH('Lista', '<w:b/><w:color w:val="3A82C4"/><w:sz w:val="21"/>')}<w:r><w:br/></w:r><w:r><w:tab/></w:r>${RH(op.sub || 'Banco de Questões', '<w:color w:val="555555"/><w:sz w:val="17"/>')}`;
+      const dir = `<w:r><w:tab/></w:r>${RH('PREPARA UFU', '<w:b/><w:color w:val="3A82C4"/><w:position w:val="16"/><w:sz w:val="22"/>')}`;
       hd = hd.replace(/<w:pBdr>.*?<\/w:pBdr>/, '').replace(/(<\/w:drawing><\/w:r>)<w:r><w:t xml:space="preserve">\t<\/w:t><\/w:r><w:r><w:drawing>.*?<\/w:drawing><\/w:r>/s, '$1' + dir);
       zip.file('word/header1.xml', hd); } catch (e) {}
     doc = doc.replace(/<w:p>(?:(?!<w:p>).)*?\{\{BODY\}\}.*?<\/w:p>/s, body);
@@ -1303,9 +1301,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796870476" defer></script>
-<script src="../js/menu.js?v=1796870476" defer></script>
-<script src="../js/barras.js?v=1796870476" defer></script>
+<script src="../js/presenca.js?v=1796870695" defer></script>
+<script src="../js/menu.js?v=1796870695" defer></script>
+<script src="../js/barras.js?v=1796870695" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
