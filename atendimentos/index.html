@@ -290,7 +290,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1797009028';var K='bqufu-recarga-';
+<script>(function(){var V='1797009264';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -352,7 +352,8 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
   const {data:staff}=await SB.rpc('is_staff');
   if(!staff){$('app').innerHTML='<div class="card negado"><h2 style="font:800 22px var(--display);margin:0 0 6px">Área da equipe</h2><p class="pend">Esta página é só do Prof. Jazz e da assessoria.</p><a class="btn pri" href="/">Voltar ao início</a></div>';return;}
   const [al,as]=await Promise.all([SB.rpc('atend_alunos'),SB.from('assessores').select('email,nome').order('nome')]);
-  ALUNOS=(al.data||[]).filter(x=>!/^exemplo(\.[a-z]+)?@preparaufu\.com\.br$/i.test(x.email||'')); /* alunos exemplo (Ver como aluno) não entram nos atendimentos */
+  const EQ=new Set([String(ADMIN).toLowerCase()].concat((as.data||[]).map(x=>String(x.email||'').toLowerCase())));
+  ALUNOS=(al.data||[]).filter(x=>!/^exemplo(\.[a-z]+)?@preparaufu\.com\.br$/i.test(x.email||'')&&!EQ.has(String(x.email||'').toLowerCase())); /* alunos exemplo (Ver como aluno) e a própria equipe (ex.: "Jazz (admin)") não entram nos atendimentos */
   EQUIPE=[{email:ADMIN,nome:'Prof. Jazz'}].concat((as.data||[]).map(x=>({email:x.email,nome:(x.nome||x.email).split(' ')[0]})));
   const h=new Date();MES=new Date(h.getFullYear(),h.getMonth(),1);SEL=iso(h);
   await carregar();desenha();}
@@ -589,7 +590,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797009028" defer></script>
-<script src="../js/menu.js?v=1797009028" defer></script>
+<script src="../js/presenca.js?v=1797009264" defer></script>
+<script src="../js/menu.js?v=1797009264" defer></script>
 </body>
 </html>
