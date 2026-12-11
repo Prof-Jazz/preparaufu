@@ -259,7 +259,9 @@ textarea{min-height:70px;resize:vertical}
 .real{display:flex;flex-direction:column;gap:8px;padding:12px;border:1.5px solid rgba(27,175,122,.45);border-radius:12px;background:rgba(27,175,122,.07)}
 .fbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.fbar input{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft,transparent);color:inherit;font:15px var(--body,inherit)}
 .fic.okv{border-color:rgba(27,175,122,.55);background:rgba(27,175,122,.10)}.fic.prec{border-color:rgba(229,72,77,.45);background:rgba(229,72,77,.06)}
-.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fic{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--soft,var(--card));color:inherit;border-radius:14px;padding:14px;cursor:pointer;font:inherit;height:100%}.fic:hover{border-color:#3A8CCB}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}header .ttl p{font-weight:400!important;font-size:12px!important;line-height:1.25!important;margin:1px 0 0!important;opacity:.85}
+.fic .tag{white-space:normal;max-width:100%;line-height:1.35}
+.fic{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--soft,var(--card));color:inherit;border-radius:14px;padding:14px;cursor:pointer;font:inherit;height:100%}.fic:hover{border-color:#3A8CCB}
 .fh{display:flex;flex-direction:column;gap:2px}.fh b{font-size:15px}.fh small{font-size:12px;opacity:.7}
 .fn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:auto}.fn div,.fst div{display:flex;flex-direction:column;align-items:center;border-radius:10px;background:rgba(127,127,127,.1);padding:6px 4px}.fn b{font-size:17px}.fn span,.fst span{font-size:11.5px;opacity:.75;text-align:center}
 .at .atx{position:absolute;top:1px;right:3px;z-index:2;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;font:700 14px/18px var(--body);cursor:pointer;opacity:.7}.at .atx:hover{opacity:1;background:rgba(229,72,77,.85);color:#fff}
@@ -292,12 +294,12 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 }catch(e){}})();</script>
 <header>
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU"><img class="j" src="../bancodequestoes/logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="../bancodequestoes/logo/prepara_transp.png" alt="Prepara UFU"></a>
-  <div class="ttl"><h1>Atendimentos</h1><p>Agenda de assessorias da equipe · só o Prof. Jazz e a assessoria veem</p></div>
+  <div class="ttl"><h1>Atendimentos</h1><p>Agenda de atendimentos da equipe</p></div>
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a href="../assessoria/">Assessoria</a><a href="../estudos/">Sala de Estudos</a><button id="sair">Sair</button></nav>
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1797025996';var K='bqufu-recarga-';
+<script>(function(){var V='1797027303';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -647,7 +649,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797025996" defer></script>
-<script src="../js/menu.js?v=1797025996" defer></script>
+<script src="../js/presenca.js?v=1797027303" defer></script>
+<script src="../js/menu.js?v=1797027303" defer></script>
 </body>
 </html>
