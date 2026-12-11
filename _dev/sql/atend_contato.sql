@@ -28,3 +28,6 @@ language sql stable security definer set search_path=public as $$
   ) x where is_staff() group by x.e order by 2
 $$;
 grant execute on function public.atend_alunos() to authenticated;
+
+-- 11/12/2026: por qual canal e por quem os horários foram enviados (cartão do aluno e filtro "Sem mensagem")
+alter table public.aluno_contato add column if not exists livres_wa_em timestamptz, add column if not exists livres_mail_em timestamptz;
