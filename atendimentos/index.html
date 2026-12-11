@@ -293,7 +293,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1797013991';var K='bqufu-recarga-';
+<script>(function(){var V='1797024671';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -357,8 +357,7 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
   const [al,as]=await Promise.all([SB.rpc('atend_alunos'),SB.from('assessores').select('email,nome').order('nome')]);
   const EQ=new Set([String(ADMIN).toLowerCase()].concat((as.data||[]).map(x=>String(x.email||'').toLowerCase())));
   ALUNOS=(al.data||[]).filter(x=>!/^exemplo(\.[a-z]+)?@preparaufu\.com\.br$/i.test(x.email||'')&&!EQ.has(String(x.email||'').toLowerCase())); /* alunos exemplo (Ver como aluno) e a própria equipe (ex.: "Jazz (admin)") não entram nos atendimentos */
-  try{const {data:ct}=await SB.from('aluno_contato').select('email,livres_wa_em,livres_mail_em,livres_por');const M=new Map((ct||[]).map(c=>[String(c.email).toLowerCase(),c]));
-    ALUNOS.forEach(x=>{const c=M.get(String(x.email).toLowerCase());if(c){x.wa_em=c.livres_wa_em;x.mail_em=c.livres_mail_em;x.liv_por=c.livres_por;}});}catch(e){}
+  await carregaEnvios();
   EQUIPE=[{email:ADMIN,nome:'Prof. Jazz'}].concat((as.data||[]).map(x=>({email:x.email,nome:(x.nome||x.email).split(' ')[0]})));
   const h=new Date();MES=new Date(h.getFullYear(),h.getMonth(),1);SEL=iso(h);
   await carregar();desenha();}
@@ -464,13 +463,28 @@ async function msgLivres(){const bt=$('msgLivres');if(bt)bt.disabled=true;try{aw
    WhatsApp: abre a conversa com o número dele (wa.me) já com o texto; e-mail: abre o Gmail já com destinatário, assunto e texto.
    O envio em si é um clique da equipe em cada app (o site não manda mensagem sozinho). Número vem de atend_alunos (aluno_contato >
    WhatsApp da mentoria > celular do formulário de envio); se faltar, digita aqui e fica salvo em aluno_contato. Grava livres_em. */
-const envTxt=x=>{const p=[];if(x.wa_em)p.push('WhatsApp '+dmy(new Date(x.wa_em)));if(x.mail_em)p.push('e-mail '+dmy(new Date(x.mail_em)));if(!p.length&&x.livres_em)p.push(dmy(new Date(x.livres_em)));return p.length?p.join(' · ')+(x.liv_por?' · por '+nomeResp(x.liv_por):''):'';};
+/* Registro de TODOS os envios de horários (livres_envios: email, canal, por, em), 12/12: antes só ficava o último em aluno_contato e
+   um envio apagava o do outro. Envio de outra pessoa da equipe nos últimos 7 dias TRANCA o envio na ficha (o admin pode mandar mesmo assim).
+   Os envios são relidos ao abrir a ficha e quando a aba volta ao foco, para ninguém trabalhar com a tela velha. */
+const TRAVA_DIAS=7;
+async function carregaEnvios(){try{const desde=new Date(Date.now()-60*864e5).toISOString();
+  const {data}=await SB.from('livres_envios').select('email,canal,por,em').gte('em',desde).order('em',{ascending:false});const M=new Map();
+  (data||[]).forEach(r=>{const k=String(r.email).toLowerCase();(M.get(k)||M.set(k,[]).get(k)).push(r);});ALUNOS.forEach(x=>{x.envs=M.get(String(x.email).toLowerCase())||[];});}catch(e){}}
+async function enviosDe(x){try{const {data}=await SB.from('livres_envios').select('email,canal,por,em').ilike('email',x.email).order('em',{ascending:false}).limit(20);if(data)x.envs=data;}catch(e){}return x.envs||[];}
+function desenhaFichaEnv(x){const el=document.getElementById('fEnvTxt');if(el)el.textContent=envTxt(x)?'Horários já enviados: '+envTxt(x):'Ainda não recebeu mensagem com horários.';}
+const travaDe=x=>(x.envs||[]).find(r=>r.por!==EMAIL&&Date.now()-new Date(r.em)<TRAVA_DIAS*864e5);
+window.addEventListener('focus',async()=>{if(MODO==='fichas'&&!document.querySelector('.dlg')){await carregaEnvios();desenha();}});
+const envTxt=x=>{const v=new Set(),p=[];(x.envs||[]).forEach(r=>{const k=r.por+'|'+r.canal;if(v.has(k))return;v.add(k);p.push((r.canal==='email'?'e-mail ':'WhatsApp ')+dmy(new Date(r.em))+' por '+nomeResp(r.por));});return p.slice(0,3).join(' · ');};
 const soDig=t=>String(t||'').replace(/\D/g,'');
 const waNum=t=>{let d=soDig(t);if(d.startsWith('00'))d=d.slice(2);if(d.length===10||d.length===11)d='55'+d;return d.length>=12?d:'';};
 async function enviaLivres(x,box){if(!box.hidden){box.hidden=true;return;}
   try{await carregar();}catch(e){}const {n,txt}=textoLivres();const pn=String(x.nome||'').trim().split(/\s+/)[0]||'';
   if(!n){box.innerHTML='<p class="pend">Não há horários livres sem aluno daqui para frente'+(VER?' de '+esc(nomeResp(VER)):'')+'. Reserve os horários na Agenda (sem aluno) e volte aqui.</p>';box.hidden=false;return;}
   const corpo=txt.replace(/^Olá!/,'Olá, '+pn+'!');
+  await enviosDe(x);const tv=travaDe(x);
+  if(tv&&!box.dataset.forca){const q=new Date(tv.em);box.innerHTML=`<p class="pend" style="color:var(--ink)"><b>Envio trancado.</b> ${esc(nomeResp(tv.por))} já mandou os horários para este aluno ${tv.canal==='email'?'por e-mail':'pelo WhatsApp'} em ${dmy(q)} às ${hTxt(q)}. Para o aluno não receber a mesma mensagem duas vezes, o envio fica trancado por ${TRAVA_DIAS} dias.</p>${EMAIL===ADMIN?'<button type="button" class="btn" id="lvForca">Enviar mesmo assim</button>':''}`;box.hidden=false;
+    const f=box.querySelector('#lvForca');if(f)f.onclick=()=>{box.dataset.forca='1';box.hidden=true;enviaLivres(x,box);};desenhaFichaEnv(x);return;}
+  delete box.dataset.forca;
   box.innerHTML=`<div class="fl1"><b style="font-size:13px">WhatsApp</b><input type="tel" id="lvW" placeholder="(34) 99999-9999" value="${esc(x.whatsapp||'')}"><b style="font-size:13px">E-mail</b><span style="font-size:13.5px">${esc(x.email)}</span></div>
     <textarea id="lvT" rows="11">${esc(corpo)}</textarea>
     <div class="fl1"><a class="btn pri" id="lvWa" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><a class="btn pri" id="lvEm" target="_blank" rel="noopener">Enviar por e-mail</a><span class="pend" id="lvMsg"></span></div>
@@ -480,7 +494,8 @@ async function enviaLivres(x,box){if(!box.hidden){box.hidden=true;return;}
     be.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(x.email)+'&su='+encodeURIComponent('Horários para o seu atendimento – PREPARA UFU')+'&body='+encodeURIComponent(T.value.replace(/\*/g,''));};
   W.oninput=T.oninput=monta;monta();
   const grava=async(extra,canal)=>{const t=new Date().toISOString(),row={email:x.email,livres_em:t,livres_por:EMAIL,atualizado:t,...extra};row[canal==='wa'?'livres_wa_em':'livres_mail_em']=t;
-    const {error}=await SB.from('aluno_contato').upsert(row,{onConflict:'email'});if(!error){x.livres_em=t;x.liv_por=EMAIL;if(canal==='wa')x.wa_em=t;else x.mail_em=t;if(extra.whatsapp)x.whatsapp=extra.whatsapp;}return error;};
+    const lg=await SB.from('livres_envios').insert({email:x.email,canal:canal==='wa'?'whatsapp':'email',por:EMAIL,em:t});
+    const {error}=await SB.from('aluno_contato').upsert(row,{onConflict:'email'});if(!lg.error){x.envs=[{email:x.email,canal:canal==='wa'?'whatsapp':'email',por:EMAIL,em:t}].concat(x.envs||[]);}if(extra.whatsapp)x.whatsapp=extra.whatsapp;desenhaFichaEnv(x);return lg.error||error;};
   bw.onclick=async ev=>{const num=waNum(W.value);if(!num){ev.preventDefault();M.textContent='Digite o WhatsApp do aluno com DDD.';W.focus();return;}
     const er=await grava(soDig(W.value)!==soDig(x.whatsapp)?{whatsapp:W.value.trim()}:{},'wa');M.textContent=er?'Abriu o WhatsApp, mas não registrei o envio: '+er.message:'WhatsApp aberto. Agora mande o e-mail também.';be.focus();};
   be.onclick=async()=>{const er=await grava({},'mail');M.textContent=er?'Abriu o e-mail, mas não registrei o envio: '+er.message:'E-mail aberto no Gmail.';};}
@@ -515,7 +530,7 @@ function fichaAluno(e){const x=ALUNOS.find(z=>z.email===e);if(!x)return;const r=
   const st=a=>a.cancelado?'<span class="tag cn">cancelado</span>':feito(a)?'<span class="tag vis">realizado</span>':fim(a)<=agora?'<span class="tag nao">aguarda check</span>':'<span class="tag lv">marcado</span>';
   const [dl,fecha]=dialogo(`<div class="top"><div><h3>${esc(x.nome)}</h3><p>${esc(x.tipo)} · ficha de atendimentos (só a equipe vê)</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
    <div class="bd" style="display:flex;flex-direction:column;gap:14px;max-height:72vh;overflow:auto">
-    <div class="btns" style="margin:0"><button type="button" class="btn pri" id="fLiv">Enviar horários livres</button><button type="button" class="btn" id="fAg2">Agendar atendimento</button>${envTxt(x)?`<span class="pend" style="margin:0;font-size:12.5px;align-self:center">Horários já enviados: ${esc(envTxt(x))}</span>`:'<span class="pend" style="margin:0;font-size:12.5px;align-self:center">Ainda não recebeu mensagem com horários.</span>'}</div>
+    <div class="btns" style="margin:0"><button type="button" class="btn pri" id="fLiv">Enviar horários livres</button><button type="button" class="btn" id="fAg2">Agendar atendimento</button><span class="pend" id="fEnvTxt" style="margin:0;font-size:12.5px;align-self:center">${envTxt(x)?'Horários já enviados: '+esc(envTxt(x)):'Ainda não recebeu mensagem com horários.'}</span></div>
     <div class="fliv" id="fLivBox" hidden></div>
     <div class="fst"><div><b>${r.mes}</b><span>neste mês</span></div><div><b>${r.total}</b><span>no total</span></div><div><b>${r.ult?dmy(ini(r.ult)):'—'}</b><span>último atendimento</span></div><div><b>${r.prox?dmy(ini(r.prox)):'—'}</b><span>${r.prox?(r.aguarda?'aguarda check':'próximo, às '+hTxt(ini(r.prox))):'nada marcado'}</span></div></div>
     <div class="fbars">${meses.map(m=>`<div class="fbc"><i style="height:${Math.round(m.n/mx*100)}%"></i><b>${m.n}</b><span>${MESES[m.d.getMonth()].slice(0,3)}</span></div>`).join('')}</div>
@@ -622,7 +637,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797013991" defer></script>
-<script src="../js/menu.js?v=1797013991" defer></script>
+<script src="../js/presenca.js?v=1797024671" defer></script>
+<script src="../js/menu.js?v=1797024671" defer></script>
 </body>
 </html>

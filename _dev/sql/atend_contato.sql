@@ -31,3 +31,13 @@ grant execute on function public.atend_alunos() to authenticated;
 
 -- 11/12/2026: por qual canal e por quem os horários foram enviados (cartão do aluno e filtro "Sem mensagem")
 alter table public.aluno_contato add column if not exists livres_wa_em timestamptz, add column if not exists livres_mail_em timestamptz;
+
+-- 11/12/2026 (noite): registro de TODOS os envios de horários (antes só ficava o último em aluno_contato e um envio apagava o outro).
+create table if not exists public.livres_envios(id bigserial primary key, email text not null, canal text not null, por text not null, em timestamptz not null default now());
+create index if not exists livres_envios_email on public.livres_envios(lower(email), em desc);
+alter table public.livres_envios enable row level security;
+drop policy if exists livres_envios_staff on public.livres_envios;
+create policy livres_envios_staff on public.livres_envios for all to authenticated using (public.is_staff()) with check (public.is_staff());
+grant select, insert on public.livres_envios to authenticated;
+grant usage on sequence public.livres_envios_id_seq to authenticated;
+-- (carga inicial a partir de aluno_contato feita na hora da criação)

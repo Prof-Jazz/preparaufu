@@ -11,6 +11,7 @@
   Q.prototype.select=function(){return this;};
   Q.prototype.eq=function(k,v){this.f.push(r=>r[k]==v);return this;};
   Q.prototype.gte=function(k,v){this.f.push(r=>r[k]>=v);return this;};
+  Q.prototype.ilike=function(k,v){const re=new RegExp('^'+String(v).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'.*')+'$','i');this.f.push(r=>re.test(String(r[k]??'')));return this;};
   Q.prototype.in=function(k,v){this.f.push(r=>v.includes(r[k]));return this;};
   Q.prototype.gt=function(k,v){this.f.push(r=>r[k]>v);return this;};Q.prototype.lt=function(k,v){this.f.push(r=>r[k]<v);return this;};Q.prototype.lte=function(k,v){this.f.push(r=>r[k]<=v);return this;};Q.prototype.neq=function(k,v){this.f.push(r=>r[k]!=v);return this;};
   Q.prototype.not=function(k,op,v){this.f.push(r=>op==='is'?r[k]!==v&&!(v===null&&r[k]==null):r[k]!=v);return this;};Q.prototype.is=function(k,v){this.f.push(r=>v===null?r[k]==null:r[k]===v);return this;};
