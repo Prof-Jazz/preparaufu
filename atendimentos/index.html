@@ -261,6 +261,7 @@ textarea{min-height:70px;resize:vertical}
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fic{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--soft,var(--card));color:inherit;border-radius:14px;padding:14px;cursor:pointer;font:inherit;height:100%}.fic:hover{border-color:#3A8CCB}
 .fh{display:flex;flex-direction:column;gap:2px}.fh b{font-size:15px}.fh small{font-size:12px;opacity:.7}
 .fn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:auto}.fn div,.fst div{display:flex;flex-direction:column;align-items:center;border-radius:10px;background:rgba(127,127,127,.1);padding:6px 4px}.fn b{font-size:17px}.fn span,.fst span{font-size:11.5px;opacity:.75;text-align:center}
+.at .atx{position:absolute;top:1px;right:3px;z-index:2;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;font:700 14px/18px var(--body);cursor:pointer;opacity:.7}.at .atx:hover{opacity:1;background:rgba(229,72,77,.85);color:#fff}
 .tliv{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:95;display:flex;gap:12px;align-items:center;background:var(--card,#16202f);color:var(--ink,#fff);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14px}
 .tag.env{background:rgba(58,140,203,.14);color:var(--azul,#3A8CCB);border:1px solid rgba(58,140,203,.45)}.fliv{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--soft,transparent)}
 .fliv .fl1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fliv input{flex:1;min-width:160px}.fliv .pend{margin:0;font-size:12.5px}.fliv textarea{width:100%;box-sizing:border-box;font:14px/1.5 var(--body,inherit);padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card,transparent);color:inherit;resize:vertical}
@@ -291,7 +292,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1797011575';var K='bqufu-recarga-';
+<script>(function(){var V='1797011844';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -410,7 +411,7 @@ function painelDia(){const k=SEL,d=parse(k),L=doDia(k),el=$('painelDia'),agora=n
       S.forEach(a=>{if(g.length&&ini(a)>=gf){grp.push(g);g=[];gf=0;}g.push(a);gf=Math.max(gf,+fim(a));});if(g.length)grp.push(g);
       grp.forEach(G=>{const fins=[];G.forEach(a=>{let c=fins.findIndex(f=>f<=+ini(a));if(c<0){c=fins.length;fins.push(0);}fins[c]=+fim(a);col.set(a,[c,0]);});G.forEach(a=>col.get(a)[1]=fins.length);});
       return S.map(a=>{const i=ini(a),f=fim(a);const t=((i.getHours()+i.getMinutes()/60)-H0)*HPX,h=Math.max(24,(f-i)/36e5*HPX);const ch=choques(a).length;const [c,n]=col.get(a);
-     return `<div class="at${h<40?' curto':''}${livre(a)?' livre':''}${feito(a)&&a.origem==='atend'?' ok':''}${a.cancelado?' canc':''}${a.origem==='encontro'?' enc':''}${ch?' choque':''}" style="top:${t}px;height:${h}px;left:calc(62px + (100% - 70px) * ${c/n});right:auto;width:calc((100% - 70px) / ${n} - 4px);--c:${corResp(a.responsavel)}" data-id="${a.id||''}" data-enc="${a.enc_id||''}" title="${esc(nomeA(a))}"><b>${esc(nomeA(a))}</b><small>${hTxt(i)}–${hTxt(f)} · ${esc(a.resp_nome)}${a.cancelado?' · cancelado':''}${a.origem==='atend'&&a.realizado_em?' · realizado':''}${a.origem==='encontro'?' · área da mentoria':''}</small></div>`;}).join('');})()}
+     return `<div class="at${h<40?' curto':''}${livre(a)?' livre':''}${feito(a)&&a.origem==='atend'?' ok':''}${a.cancelado?' canc':''}${a.origem==='encontro'?' enc':''}${ch?' choque':''}" style="top:${t}px;height:${h}px;left:calc(62px + (100% - 70px) * ${c/n});right:auto;width:calc((100% - 70px) / ${n} - 4px);--c:${corResp(a.responsavel)}" data-id="${a.id||''}" data-enc="${a.enc_id||''}" title="${esc(nomeA(a))}">${livre(a)&&!a.cancelado&&a.id?`<button type="button" class="atx" data-del="${a.id}" title="Excluir este horário livre" aria-label="Excluir este horário livre">×</button>`:''}<b>${esc(nomeA(a))}</b><small>${hTxt(i)}–${hTxt(f)} · ${esc(a.resp_nome)}${a.cancelado?' · cancelado':''}${a.origem==='atend'&&a.realizado_em?' · realizado':''}${a.origem==='encontro'?' · área da mentoria':''}</small></div>`;}).join('');})()}
    ${iso(agora)===k?`<div class="agora" style="top:${((agora.getHours()+agora.getMinutes()/60)-H0)*HPX}px"></div>`:''}</div></div>`;
   const tl=el.querySelector('#tl');const alvo=ativos.length?ini(ativos[0]).getHours():(iso(agora)===k?agora.getHours():8);tl.scrollTop=Math.max(0,(alvo-H0-1)*HPX);
   el.querySelector('#novoAt').onclick=()=>editar(null,k,9*60);
@@ -422,8 +423,16 @@ function painelDia(){const k=SEL,d=parse(k),L=doDia(k),el=$('painelDia'),agora=n
     const {data,error}=await SB.from('atendimentos').insert({email:null,inicio:s.toISOString(),fim:e.toISOString(),link:null,responsavel:resp,obs:null}).select('id');
     if(error){alert('Não foi possível reservar: '+error.message);return;}const id=((Array.isArray(data)?data[0]:data)||{}).id;
     await carregar();desenha();toastLivre(hTxt(s)+' às '+hTxt(e)+' · '+nomeResp(resp),id);});
+  /* × no canto do horário LIVRE: exclui direto (pedido do Prof. Jazz, 11/12), com "Desfazer" no aviso de baixo */
+  el.querySelectorAll('.atx').forEach(x=>x.onclick=async ev=>{ev.stopPropagation();const a=AT.find(z=>z.id===x.dataset.del);if(!a)return;x.disabled=true;
+    const {error}=await SB.from('atendimentos').delete().eq('id',a.id);if(error){x.disabled=false;alert('Não foi possível excluir: '+error.message);return;}
+    const row={email:null,inicio:a.inicio,fim:a.fim,link:a.link||null,responsavel:a.responsavel,obs:a.obs||null};
+    await carregar();desenha();toastMsg('Horário livre excluído: '+hTxt(ini(a))+' às '+hTxt(fim(a)),async()=>{const r=await SB.from('atendimentos').insert(row);if(r.error){alert('Não foi possível desfazer: '+r.error.message);return;}await carregar();desenha();});});
   el.querySelectorAll('.at').forEach(b=>b.onclick=ev=>{ev.stopPropagation();if(b.dataset.enc){alert('Este encontro foi cadastrado na área da Mentoria individual. Para alterá-lo, abra a Mentoria individual > mentorado > Encontros.');return;}const a=AT.find(x=>x.id===b.dataset.id);if(a)editar(a);});}
 
+function toastMsg(t,desfaz){const o=document.getElementById('tLiv');if(o)o.remove();const d=document.createElement('div');d.id='tLiv';d.className='tliv';
+  d.innerHTML=`<span>${esc(t)}</span><button type="button" class="btn">Desfazer</button>`;document.body.appendChild(d);
+  d.querySelector('button').onclick=async e=>{e.target.disabled=true;d.remove();await desfaz();};setTimeout(()=>{if(d.isConnected)d.remove();},6000);}
 function toastLivre(t,id){const o=document.getElementById('tLiv');if(o)o.remove();const d=document.createElement('div');d.id='tLiv';d.className='tliv';
   d.innerHTML=`<span>Horário livre reservado: ${esc(t)}</span>${id?'<button type="button" class="btn">Desfazer</button>':''}`;document.body.appendChild(d);
   const b=d.querySelector('button');if(b)b.onclick=async()=>{b.disabled=true;const {error}=await SB.from('atendimentos').delete().eq('id',id);d.remove();if(error){alert('Não foi possível desfazer: '+error.message);return;}await carregar();desenha();};
@@ -605,7 +614,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797011575" defer></script>
-<script src="../js/menu.js?v=1797011575" defer></script>
+<script src="../js/presenca.js?v=1797011844" defer></script>
+<script src="../js/menu.js?v=1797011844" defer></script>
 </body>
 </html>
