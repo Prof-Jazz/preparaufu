@@ -29,7 +29,7 @@
   function ss(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}
   function nomeTrofeu(t){if(t.cat==='brasoes'&&t.por_disc&&t.disc)return t.nome+' '+(ART[t.disc]||('de '+t.disc));
     if(t.id==='campus-mapa'&&t.disc)return 'Mapa de '+(t.disc==='Português'?'Língua Portuguesa':t.disc);return t.nome;}
-  /* quem está sendo visto: o próprio aluno, o aluno do "Ver como aluno" ou o mentorado aberto pelo admin */
+  /* quem está sendo visto: o próprio aluno, o aluno do "Ver como aluno" ou o aluno aberto pelo admin */
   function alvo(){var ex=ss('bqufu-exemplo');if(ex){try{var v=JSON.parse(ss('bqufu-ver')||'null');if(v&&v.email)return {email:v.email,nome:v.nome||'',ver:true};}catch(e){}return {email:EXEMPLO,nome:'Aluno exemplo',ver:true};}
     if(ss('bqufu-mentoria-puro')){try{var m=JSON.parse(ss('bqufu-mentoria-ver')||'null');if(m&&m.email)return {email:m.email,nome:m.nome||'',ver:true};}catch(e){}}
     return null;}
@@ -213,7 +213,7 @@
 
   /* cabeçalho: [avatar + nome] | [cápsula de troféus: 3 mais altos + "+N"] — no celular, 1 troféu + contador */
   var CHIPK=null;function chaveVer(){return ss('bqufu-exemplo')+'|'+ss('bqufu-ver')+'|'+ss('bqufu-mentoria-puro')+'|'+ss('bqufu-mentoria-ver');}
-  /* Conquistas só para Assessoria completa / mentoria individual / aluno exemplo (avatar é para todos) */
+  /* Conquistas só para Assessoria completa / assessoria individual / aluno exemplo (avatar é para todos) */
   var _lib={};function liberado(email){var k=email?String(email).toLowerCase():'eu';if(!_lib[k])_lib[k]=SB.rpc('conquistas_liberadas',email?{p_email:email}:{}).then(function(r){return !r.error&&!!r.data;},function(){return false;});return _lib[k];}
   async function chip(ctx){var hd=document.querySelector('body>header');if(!hd)return;CHIPK=chaveVer();
     var a=alvo(),email=a?a.email:ctx.email,nome=a?a.nome:'',eu=!a;

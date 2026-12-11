@@ -229,7 +229,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1797025239';var K='bqufu-recarga-';
+<script>(function(){var V='1797025996';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -255,8 +255,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1797025239"></script>
-<script src="../js/miniaturas.js?v=1797025239"></script>
+<script src="../js/visor.js?v=1797025996"></script>
+<script src="../js/miniaturas.js?v=1797025996"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -345,17 +345,17 @@ let MPG=[],MLINKS=[];
 const temMent=f=>MLINKS.some(x=>x.path===f.path);
 async function carregaMent(){MPG=[];MLINKS=[];if(!IS_ADMIN)return;const mp=await SB.from('m_pastas').select('id,nome,parent,email');MPG=(mp.data||[]).filter(x=>!x.email);
   const ids=MPG.map(x=>x.id);if(ids.length){const ma=await SB.from('m_arquivos').select('id,path,pasta').eq('origem','materiais').in('pasta',ids);MLINKS=ma.data||[];}}
-/* "Mentoria individual": o documento aparece, sem cópia, numa pasta para todos os mentorados com o mesmo nome da pasta das turmas */
+/* "Assessoria individual": o documento aparece, sem cópia, numa pasta para todos os alunos com o mesmo nome da pasta das turmas */
 async function ligaMent(f,on){if(on){if(temMent(f))return;const nome=(PASTAS.find(x=>x.id===f.pasta)||{}).nome||'Materiais das turmas';
     let mp=MPG.find(x=>!x.parent&&x.nome===nome);if(!mp){const r=await SB.from('m_pastas').insert({nome,email:null,parent:null}).select().single();if(r.error)throw r.error;mp=r.data;MPG.push(mp);}
     const r=await SB.from('m_arquivos').insert({pasta:mp.id,path:f.path,nome:f.nome,tipo:f.tipo||'',tamanho:f.tamanho||0,origem:'materiais'}).select().single();if(r.error)throw r.error;MLINKS.push(r.data);}
   else{const L=MLINKS.filter(x=>x.path===f.path);if(!L.length)return;const r=await SB.from('m_arquivos').delete().in('id',L.map(x=>x.id));if(r.error)throw r.error;MLINKS=MLINKS.filter(x=>x.path!==f.path);}}
-const QUEM=[['assessoria','Assessoria'],['matematica','Curso de Matemática'],['mentoria','Mentoria individual']];
+const QUEM=[['assessoria','Assessoria'],['matematica','Curso de Matemática'],['mentoria','Assessoria individual']];
 function perguntaQuem(fs){return new Promise(res=>{const L=[...fs];
   const [dl,fecha0]=dialogo(`<div class="top"><div><h3>Enviar ${L.length} arquivo${L.length>1?'s':''}</h3><p style="margin:2px 0 0;opacity:.9">${L.length>1?L.length+' arquivos selecionados':esc(L[0].name)}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
    <form class="bd">${L.length>1?`<ul class="qarqs">${L.map(f=>`<li>${esc(f.name)} <small>${tamanho(f.size)}</small></li>`).join('')}</ul>`:''}
    <div class="f"><b style="font-size:15px">Quem vai ver ${L.length>1?'estes arquivos':'este arquivo'}?</b><div class="quem">${QUEM.map(([k,n])=>`<label><input type="checkbox" name="quem" value="${k}"${k!=='mentoria'?' checked':''}> ${n}</label>`).join('')}</div>
-   <span class="pend" style="margin:0">Mentoria individual: o arquivo aparece, sem ocupar espaço a mais, numa pasta para todos os mentorados com o mesmo nome desta pasta. Sem nada marcado, só a equipe vê. Depois dá para mudar em cada arquivo.</span></div>
+   <span class="pend" style="margin:0">Assessoria individual: o arquivo aparece, sem ocupar espaço a mais, numa pasta para todos os alunos com o mesmo nome desta pasta. Sem nada marcado, só a equipe vê. Depois dá para mudar em cada arquivo.</span></div>
    <p class="msg"></p><div class="btns"><button class="btn pri" type="submit">Enviar</button><button class="btn" type="button" data-fecha>Cancelar</button></div></form>`);
   let ok=false;const f=dl.querySelector('form');
   const obs=new MutationObserver(()=>{if(!document.body.contains(dl)){obs.disconnect();if(!ok)res(null);}});obs.observe(document.body,{childList:true});
@@ -374,7 +374,7 @@ async function enviar(files,dono,id,prog,lib){for(const [i,f] of [...files].entr
     if(up.error){alert('Erro ao enviar '+f.name+': '+up.error.message);continue;}
     const row={nome:f.name,path,tipo:f.type||null,tamanho:f.size};row[dono]=id;if(dono==='pasta')row.turmas=lib?lib.turmas:[];
     const ins=await SB.from('arquivos').insert(row);if(ins.error){alert('Erro ao registrar '+f.name+': '+ins.error.message);await SB.storage.from('materiais').remove([path]);continue;}
-    if(lib&&lib.ment){try{await ligaMent(row,true);}catch(e){alert('O arquivo foi enviado, mas não entrou na mentoria: '+(e.message||e));}}}
+    if(lib&&lib.ment){try{await ligaMent(row,true);}catch(e){alert('O arquivo foi enviado, mas não entrou na assessoria: '+(e.message||e));}}}
   if(prog)prog('');}
 /* renomear arquivo direto na lista (lápis): troca o nome por um campo; Enter salva, Esc cancela; a extensão original é mantida */
 function renomeiaInline(b,nomeAtual,salva){const row=b.closest('.arq,.marq'),tit=row&&row.querySelector('.tx b, div>b');if(!tit||row.querySelector('.renin'))return;
@@ -388,7 +388,7 @@ function renomeiaInline(b,nomeAtual,salva){const row=b.closest('.arq,.marq'),tit
   inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok();}else if(e.key==='Escape'){e.preventDefault();sai();}};}
 async function usadoMentoria(paths){if(!paths.length)return new Set();const {data}=await SB.from('m_arquivos').select('path').eq('origem','materiais').in('path',paths);return new Set((data||[]).map(x=>x.path));}
 async function apagarArq(f){const usa=await usadoMentoria([f.path]);if(!usa.has(f.path))await SB.storage.from('materiais').remove([f.path]);const {error}=await SB.from('arquivos').delete().eq('id',f.id);if(error)alert(error.message);}
-function linhaArq(f,adm){return `<div class="arq">${Mini.th(SB,f)}${fic(f.nome)}<div class="tx"><b>${esc(f.nome)}</b><span>${tamanho(f.tamanho)}${f.criado_em?' · enviado em '+new Date(f.criado_em).toLocaleDateString('pt-BR'):''}</span>${adm&&f.pasta?`<span class="lib">Liberado para: ${TURMAS.map(([k,n])=>`<label><input type="checkbox" data-lib="${f.id}" value="${k}"${(f.turmas||[]).includes(k)?' checked':''}> ${k==='assessoria'?'Assessoria':'Curso de Matemática'}</label>`).join('')}<label><input type="checkbox" data-ment="${f.id}"${temMent(f)?' checked':''}> Mentoria individual</label>${(f.turmas||[]).length||temMent(f)?'':'<em> · ninguém vê ainda</em>'}</span>`:''}</div><div class="bt">${visorBotoes(f.id,f)}${adm?`<button class="btn ren" data-ren="${f.id}" title="Renomear" aria-label="Renomear ${esc(f.nome)}">${ICO3('editar')}</button><button class="btn del" data-apaga="${f.id}">Excluir</button>`:''}</div></div><div class="visor" data-vis="${f.id}" hidden></div>`;}
+function linhaArq(f,adm){return `<div class="arq">${Mini.th(SB,f)}${fic(f.nome)}<div class="tx"><b>${esc(f.nome)}</b><span>${tamanho(f.tamanho)}${f.criado_em?' · enviado em '+new Date(f.criado_em).toLocaleDateString('pt-BR'):''}</span>${adm&&f.pasta?`<span class="lib">Liberado para: ${TURMAS.map(([k,n])=>`<label><input type="checkbox" data-lib="${f.id}" value="${k}"${(f.turmas||[]).includes(k)?' checked':''}> ${k==='assessoria'?'Assessoria':'Curso de Matemática'}</label>`).join('')}<label><input type="checkbox" data-ment="${f.id}"${temMent(f)?' checked':''}> Assessoria individual</label>${(f.turmas||[]).length||temMent(f)?'':'<em> · ninguém vê ainda</em>'}</span>`:''}</div><div class="bt">${visorBotoes(f.id,f)}${adm?`<button class="btn ren" data-ren="${f.id}" title="Renomear" aria-label="Renomear ${esc(f.nome)}">${ICO3('editar')}</button><button class="btn del" data-apaga="${f.id}">Excluir</button>`:''}</div></div><div class="visor" data-vis="${f.id}" hidden></div>`;}
 function emLib(c){const box=c.closest('.lib'),em=box.querySelector('em'),algum=!!box.querySelector('input:checked');if(!algum&&!em)box.insertAdjacentHTML('beforeend','<em> · ninguém vê ainda</em>');if(algum&&em)em.remove();}
 function ligaArqs(root,depois){root.querySelectorAll('[data-lib]').forEach(c=>c.onchange=async()=>{const f=ARQ.find(x=>x.id===c.dataset.lib);const t=[...root.querySelectorAll(`[data-lib="${f.id}"]:checked`)].map(x=>x.value);
     const {error}=await SB.from('arquivos').update({turmas:t}).eq('id',f.id);if(error){alert(error.message);c.checked=!c.checked;return;}f.turmas=t;emLib(c);});
@@ -398,7 +398,7 @@ function ligaArqs(root,depois){root.querySelectorAll('[data-lib]').forEach(c=>c.
   root.querySelectorAll('[data-baixa]').forEach(b=>b.onclick=async()=>{const f=ARQ.find(x=>x.id===b.dataset.baixa);b.disabled=true;try{await visorQuem(SB);await visorBaixa(await blobDe(f),f);}catch(e){alert('Não foi possível baixar: '+(e.message||e));}b.disabled=false;});
   root.querySelectorAll('[data-ren]').forEach(b=>b.onclick=()=>{const f=ARQ.find(x=>x.id===b.dataset.ren);renomeiaInline(b,f.nome,async n=>{
     const {error}=await SB.from('arquivos').update({nome:n}).eq('id',f.id);if(error)throw error;
-    await SB.from('m_arquivos').update({nome:n}).eq('origem','materiais').eq('path',f.path); /* a cópia na mentoria acompanha o nome */
+    await SB.from('m_arquivos').update({nome:n}).eq('origem','materiais').eq('path',f.path); /* a cópia na assessoria acompanha o nome */
     f.nome=n;await carregar();depois();});});
   root.querySelectorAll('[data-apaga]').forEach(b=>b.onclick=async()=>{const f=ARQ.find(x=>x.id===b.dataset.apaga);if(!confirm('Excluir o arquivo “'+f.nome+'”?'))return;b.disabled=true;await apagarArq(f);await carregar();depois();});}
 function zonaUpload(el,dono,id,depois){el.innerHTML=`<div class="drop" tabindex="0"><b>+ Enviar arquivos</b><br><span style="font-size:13px">Clique ou arraste aqui PDFs, imagens, planilhas… (até 200 MB cada)</span><input type="file" multiple hidden></div><p class="pend up" style="margin:6px 0 0"></p>`;
@@ -427,7 +427,7 @@ function desenhaAgenda(){
    ${IS_ADMIN?'<p class="pend" style="margin:-4px 0 12px">Clique numa aula para cadastrar o tema, o professor, o link do Meet, os materiais e as turmas. Clique num dia vazio para criar outro evento.</p>':''}
    <div class="cal">${['dom','seg','ter','qua','qui','sex','sáb'].map(d=>`<div class="dw">${d}</div>`).join('')}
    ${dias.map(d=>{const k=iso(d);const L=AULAS.filter(a=>a.data===k);const fer=FERIADOS[k],rec=k>=RECESSO[0]&&k<=RECESSO[1];
-     return `<div class="d${d.getMonth()!==m?' fora':''}${k===HOJE?' hoje':''}${fer?' fer':''}${rec?' rec':''}${IS_ADMIN?' adm':''}" data-dia="${k}"><div class="n"><span>${d.getDate()}</span>${fer?`<i>${fer}</i>`:rec&&d.getDay()===1?'<i>recesso</i>':''}</div>${L.map(ev).join('')}${ATS.filter(x=>iso(new Date(x.inicio))===k).map(x=>`<button class="ev atd" data-at="${x.id}">Mentoria<small>${esc(hmD(new Date(x.inicio)))} · ${esc(x.resp_nome)}</small></button>`).join('')}${(()=>{const P=MEUS.filter(x=>x.data===k);if(!P.length)return '';const t=P.reduce((a,x)=>a+x.dur,0);return `<span class="ev meu" title="${P.length} estudo${P.length>1?'s':''} planejado${P.length>1?'s':''}">Meus estudos<small>${durTxt(t)}</small></span>`;})()}</div>`;}).join('')}</div>
+     return `<div class="d${d.getMonth()!==m?' fora':''}${k===HOJE?' hoje':''}${fer?' fer':''}${rec?' rec':''}${IS_ADMIN?' adm':''}" data-dia="${k}"><div class="n"><span>${d.getDate()}</span>${fer?`<i>${fer}</i>`:rec&&d.getDay()===1?'<i>recesso</i>':''}</div>${L.map(ev).join('')}${ATS.filter(x=>iso(new Date(x.inicio))===k).map(x=>`<button class="ev atd" data-at="${x.id}">Assessoria<small>${esc(hmD(new Date(x.inicio)))} · ${esc(x.resp_nome)}</small></button>`).join('')}${(()=>{const P=MEUS.filter(x=>x.data===k);if(!P.length)return '';const t=P.reduce((a,x)=>a+x.dur,0);return `<span class="ev meu" title="${P.length} estudo${P.length>1?'s':''} planejado${P.length>1?'s':''}">Meus estudos<small>${durTxt(t)}</small></span>`;})()}</div>`;}).join('')}</div>
    ${IS_ADMIN?'':'<p class="pend" style="margin:10px 0 0">Dica: clique em um dia para planejar os seus horários de estudo, com a matéria e o assunto do seu Plano de Estudos. É opcional.</p>'}
    <div class="leg"><span><i style="background:var(--azul)"></i>Aula ao vivo</span><span><i style="border:1.5px dashed var(--azul)"></i>Aula com tema a definir</span><span><i style="border:2px solid var(--roxo)"></i>Revisão final</span><span><i style="background:var(--amarelo)"></i>Simulado PREPARA UFU</span><span><i style="background:#111;border:2px solid var(--amarelo)"></i>Prova UFU</span><span><i style="background:var(--verm)"></i>Feriado</span><span><i style="background:rgba(217,67,79,.25)"></i>Recesso das aulas</span></div></div>
    <div class="card evm"><h2 class="t" style="font-size:19px;margin-bottom:10px">Eventos de ${MESES[m]}</h2><div class="lista">${doMes.length?doMes.map(a=>{const d=parse(a.data);const nf=ARQ.filter(f=>f.aula===a.id).length;const cor=a.tipo==='simulado'?'var(--amarelo)':a.tipo==='revisao'?'var(--roxo)':a.tipo==='prova'?'#111':a.tipo==='outro'?'var(--verde)':'var(--azul)';
@@ -517,15 +517,15 @@ function formEstudo(k,x,iniMin,depois,pre){const novo=!x;const d=parse(k);
 function dialogo(html){const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div class="box">${html}</div>`;document.body.appendChild(d);
   const fecha=()=>{d.remove();document.removeEventListener('keydown',esc_);};const esc_=e=>{if(e.key==='Escape')fecha();};document.addEventListener('keydown',esc_);
   d.onclick=e=>{if(e.target===d)fecha();};d.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=fecha);return [d,fecha];}
-/* atendimentos (mentorias marcadas pela equipe na área Atendimentos) */
+/* atendimentos (assessorias marcadas pela equipe na área Atendimentos) */
 const hmD=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 const dataAt=x=>{const d=new Date(x.inicio);return DSEM[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()]+' · '+hmD(d)+' às '+hmD(new Date(x.fim));};
 function cardAtend(x){const d=new Date(x.inicio),hoje=iso(d)===HOJE;
   return `<div class="prox atdc"><div class="dt"><b>${d.getDate()}</b><span>${MESES[d.getMonth()].slice(0,3)}</span></div>
-   <div class="inf"><div class="k">${hoje?'Hoje · ':''}Sua mentoria agendada</div><h3>Mentoria com ${esc(x.resp_nome)}</h3><p>${esc(dataAt(x))}</p></div>
+   <div class="inf"><div class="k">${hoje?'Hoje · ':''}Sua assessoria agendada</div><h3>Assessoria com ${esc(x.resp_nome)}</h3><p>${esc(dataAt(x))}</p></div>
    <div class="act">${linkOk(x.link)?`<a class="btn live" href="${esc(x.link)}" target="_blank" rel="noopener">Clique aqui para entrar</a>`:'<span class="pend" style="color:#D6E6F5">O link aparece aqui antes do horário.</span>'}<button class="btn" data-at="${x.id}">Detalhes</button></div></div>`;}
 function verAtend(x){if(!x)return;
-  dialogo(`<div class="top"><div><h3>Mentoria com ${esc(x.resp_nome)}</h3><p>${esc(dataAt(x))}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
+  dialogo(`<div class="top"><div><h3>Assessoria com ${esc(x.resp_nome)}</h3><p>${esc(dataAt(x))}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
    <div class="bd"><p style="margin:0">Horário reservado para você pela equipe do PREPARA UFU. Entre pelo link no dia e na hora marcados.</p>
    ${linkOk(x.link)?`<a class="btn live" href="${esc(x.link)}" target="_blank" rel="noopener" style="align-self:flex-start">Clique aqui para entrar</a>`:'<p class="pend" style="margin:0">O link da reunião aparece aqui antes do horário.</p>'}
    <div class="btns"><button class="btn" type="button" data-fecha>Fechar</button></div></div>`);}
@@ -623,7 +623,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   try{const d=a.dataset.d,ini=new Date(d+'T'+(a.dataset.i||'00:00').slice(0,5)+':00'),fim=new Date(d+'T'+(a.dataset.f||'23:59').slice(0,5)+':00'),ag=new Date();
     if(ag>=new Date(ini.getTime()-30*60000)&&ag<=new Date(fim.getTime()+15*60000))SB.auth.getSession().then(r=>{const em=r&&r.data&&r.data.session&&(r.data.session.user.email||'').toLowerCase();if(em&&!sessionStorage.getItem('bqufu-exemplo'))SB.from('gam_eventos').insert({email:em,tipo:'ao_vivo',ref:String(a.dataset.aov)}).then(()=>{});});}catch(err){}});
 </script>
-<script src="../js/presenca.js?v=1797025239" defer></script>
-<script src="../js/menu.js?v=1797025239" defer></script>
+<script src="../js/presenca.js?v=1797025996" defer></script>
+<script src="../js/menu.js?v=1797025996" defer></script>
 </body>
 </html>

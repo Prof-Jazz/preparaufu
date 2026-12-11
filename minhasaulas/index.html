@@ -283,7 +283,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app" class="va"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1797025239';var K='bqufu-recarga-';
+<script>(function(){var V='1797025996';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -309,7 +309,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1797025239"></script>
+<script src="../js/visor.js?v=1797025996"></script>
 <script>
 /* Material da videoaula aceita qualquer arquivo (11/12/2026): PDF e imagem abrem no visor com marca d'água; Word, PowerPoint, Excel etc. só baixam.
    O tipo sai da extensão guardada no path (va_pdfs não tem coluna de tipo). */
@@ -327,7 +327,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const SB=supabase.createClient('https://ygdlbhoqyqjsqoyyfizk.supabase.co','sb_publishable_jB2I59Ruw4MaMT63KLWtSA_O-DMf63b');
 const ADMIN='jesrrael.santos@gmail.com';
 let EMAIL='',REAL_ADMIN=false,IS_ADMIN=false,CURSOS=[],AULAS=[],FEITO=new Set();
-const PUBLICO=[['assessoria','Assessoria PREPARA UFU'],['matematica','Curso de Matemática'],['mentoria','Mentoria individual']];
+const PUBLICO=[['assessoria','Assessoria PREPARA UFU'],['matematica','Curso de Matemática'],['mentoria','Assessoria individual']];
 const IC={
   play:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>',
   pause:'<svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>',
@@ -716,8 +716,8 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
 }
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797025239" defer></script>
-<script src="../js/gamificacao.js?v=1797025239" defer></script>
-<script src="../js/menu.js?v=1797025239" defer></script>
+<script src="../js/presenca.js?v=1797025996" defer></script>
+<script src="../js/gamificacao.js?v=1797025996" defer></script>
+<script src="../js/menu.js?v=1797025996" defer></script>
 </body>
 </html>

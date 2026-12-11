@@ -32,7 +32,7 @@
     troca:'<path d="M7 4 3 8l4 4"/><path d="M3 8h13a4 4 0 0 1 4 4"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8a4 4 0 0 1-4-4"/>',
     lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
-  var GI={Estudar:'livro',Organizar:'agenda',Progresso:'dash',Equipe:'enc',Mentoria:'ment'};
+  var GI={Estudar:'livro',Organizar:'agenda',Progresso:'dash',Equipe:'enc',Assessoria:'ment'};
   var TOPO=PG==='bancodequestoes';
   function mini(){try{var v=localStorage.getItem('bqufu-menu-mini-'+PG);return v==='1';}catch(e){return false;}}
   function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[k]||'')+'</svg>';}
@@ -53,18 +53,18 @@
   function itens(r){
     var ex=r.staff&&!!ss('bqufu-exemplo');            // equipe no modo "Ver como aluno"
     var al=!r.staff||ex;                               // enxerga o menu de aluno
-    var mt=al&&r.ment&&!ex,ass=ex||r.asse||r.ment;    // mentorado / tem Assessoria
+    var mt=al&&r.ment&&!ex,ass=ex||r.asse||r.ment;    // aluno / tem Assessoria
     var rec=function(k){return ass||r.rec.indexOf(k)>=0;};
     var L=[];function I(g,k,t,href,pg,btn,o){L.push(Object.assign({g:g,k:k,t:t,href:href,pg:pg,btn:btn},o||{}));}
-    // Prof. Jazz na área da Mentoria individual: o menu só tem a mentoria; sai dela só por "Trocar de área"
+    // Prof. Jazz na área da Assessoria individual: o menu só tem a assessoria; sai dela só por "Trocar de área"
     if(r.adm&&!ex&&(PG==='mentoria'||ss('bqufu-area')==='mentoria')){
-      I('Mentoria','ment','Mentorados','/mentoria/#mentorados','mentoria','tabResp');
-      I('Mentoria','dash','Dashboard dos mentorados','/mentoria/#dashboards','mentoria','tabDashs');
-      I('Mentoria','cadastro','Cadastro','/mentoria/#cadastro','mentoria','tabCad');
-      I('Mentoria','mat','Materiais para todos','/mentoria/#gerais','mentoria','tabGerais');
-      I('Mentoria','agenda','Atendimentos','/atendimentos/','atendimentos',null,{fora:true});
-      I('Mentoria','ver','Ver como aluno','/mentoria/#exemplo','mentoria','tabExM');
-      I('Mentoria','troca','Trocar de área','/?area=escolher','',null,{fora:true});
+      I('Assessoria','ment','Mentorados','/mentoria/#mentorados','mentoria','tabResp');
+      I('Assessoria','dash','Dashboard dos alunos','/mentoria/#dashboards','mentoria','tabDashs');
+      I('Assessoria','cadastro','Cadastro','/mentoria/#cadastro','mentoria','tabCad');
+      I('Assessoria','mat','Materiais para todos','/mentoria/#gerais','mentoria','tabGerais');
+      I('Assessoria','agenda','Atendimentos','/atendimentos/','atendimentos',null,{fora:true});
+      I('Assessoria','ver','Ver como aluno','/mentoria/#exemplo','mentoria','tabExM');
+      I('Assessoria','troca','Trocar de área','/?area=escolher','',null,{fora:true});
       I('Estudar','banco','Banco de Questões','/bancodequestoes/','bancodequestoes');
       I('Estudar','aulas','Minhas Aulas','/minhasaulas/','minhasaulas');
       I('Estudar','apoio','Salinha de Apoio','/apoio/','apoio');
@@ -111,7 +111,7 @@
       I('Equipe','agenda','Atendimentos','/atendimentos/','atendimentos',null,{fora:true});
       I('Equipe','ver','Ver como aluno','/estudos/#ver','estudos','tabEx',{ver:true});
       if(r.adm)I('Equipe','den','Denúncias','/estudos/#denuncias','estudos','tabDen');
-      if(r.adm)I('Equipe','ment','Mentoria individual','/mentoria/','mentoria',null,{fora:true});}
+      if(r.adm)I('Equipe','ment','Assessoria individual','/mentoria/','mentoria',null,{fora:true});}
     return {L:L,al:al,ex:ex};}
 
   var CSS='\

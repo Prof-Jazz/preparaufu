@@ -21,7 +21,7 @@
           var navs=document.querySelectorAll('header nav');
           navs.forEach(function(nav){
             if(!a.turma){nav.querySelectorAll('a').forEach(function(l){var h=l.getAttribute('href')||'';if(/(^|[.\/])aulas\/|assessoria/.test(h))l.style.display='none';});}
-            if(!nav.querySelector('a[href="/mentoria/"]')){var l=document.createElement('a');l.href='/mentoria/';l.textContent='Minha Mentoria';var c=nav.querySelector('a');if(c)l.className=c.className;var sair=nav.querySelector('#sair,button:last-child');if(sair&&sair.parentNode===nav)nav.insertBefore(l,sair);else nav.appendChild(l);}
+            if(!nav.querySelector('a[href="/mentoria/"]')){var l=document.createElement('a');l.href='/mentoria/';l.textContent='Minha Assessoria';var c=nav.querySelector('a');if(c)l.className=c.className;var sair=nav.querySelector('#sair,button:last-child');if(sair&&sair.parentNode===nav)nav.insertBefore(l,sair);else nav.appendChild(l);}
           });
         },function(){});
       });
@@ -36,7 +36,7 @@
       SB.auth.getSession().then(function(r){
         if(!r||!r.data||!r.data.session)return;
         SB.rpc('minhas_areas').then(function(x){var a=x&&x.data;if(!a||!a.turma||!a.mentoria)return;
-          document.querySelectorAll('a.logos').forEach(function(l){l.href='/?area=escolher';l.title='Escolher a área: Turmas ou Mentoria individual';});
+          document.querySelectorAll('a.logos').forEach(function(l){l.href='/?area=escolher';l.title='Escolher a área: Turmas ou Assessoria individual';});
         },function(){});
       });
     }catch(e){}
@@ -114,7 +114,7 @@
   ativo(avisoErros,3500);setInterval(function(){if(!document.hidden)avisoErros();},60000);
   window.avisoMsgs=avisoMsgs;
   ativo(avisoMsgs,1500);setInterval(function(){if(!document.hidden)avisoMsgs();},20000);
-  /* Atendimentos: aviso ao aluno de mentoria marcada, remarcada ou cancelada pela equipe (fica até ele confirmar) */
+  /* Atendimentos: aviso ao aluno de assessoria marcada, remarcada ou cancelada pela equipe (fica até ele confirmar) */
   function avisoAtend(){
     try{
       if(typeof SB==='undefined'||!SB||/^\/atendimentos\//.test(location.pathname))return;
@@ -126,13 +126,13 @@
             var e=function(z){return String(z||'').replace(/[<>&"]/g,'');};
             var DS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],h=function(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
             var linhas=L.map(function(a){var d=new Date(a.inicio),f=new Date(a.fim);
-              return '<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.15)"><b style="display:block;font-size:15px;color:'+(a.cancelado?'#FF8A8F':'#DDDD24')+'">'+(a.cancelado?'Mentoria cancelada':'Mentoria agendada para você')+'</b>'+
+              return '<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.15)"><b style="display:block;font-size:15px;color:'+(a.cancelado?'#FF8A8F':'#DDDD24')+'">'+(a.cancelado?'Assessoria cancelada':'Assessoria agendada para você')+'</b>'+
                 '<span>'+DS[d.getDay()]+', '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+', das '+h(d)+' às '+h(f)+' · com '+e(a.resp_nome)+'</span></div>';}).join('');
             if(!box){box=document.createElement('div');box.id='atToast';
               box.style.cssText='position:fixed;left:18px;bottom:18px;z-index:210;max-width:380px;padding:14px 16px;border-radius:16px;background:#16304F;color:#fff;font:500 14px system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.45);border:2px solid #DDDD24';
               document.body.appendChild(box);}
             var ids=L.map(function(a){return a.id;});
-            box.innerHTML='<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:#DDDD24;color:#16304F;display:grid;place-items:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16304F" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b style="font-size:16px">'+(L.length>1?L.length+' avisos de mentoria':'Aviso de mentoria')+'</b></div>'+linhas+
+            box.innerHTML='<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:#DDDD24;color:#16304F;display:grid;place-items:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16304F" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b style="font-size:16px">'+(L.length>1?L.length+' avisos de assessoria':'Aviso de assessoria')+'</b></div>'+linhas+
               '<div style="display:flex;gap:8px;margin-top:10px"><a id="atVer" href="'+href+'" style="flex:1;text-align:center;background:#DDDD24;color:#16304F;border-radius:10px;padding:9px 10px;font-weight:700;text-decoration:none">Ver na agenda</a><button id="atOk" style="flex:1;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:9px 10px;font-weight:700;cursor:pointer">Ok, vi</button></div>';
             var marca=function(){SB.rpc('atend_visto',{p_ids:ids}).then(function(){},function(){});box.remove();};
             box.querySelector('#atOk').onclick=marca;box.querySelector('#atVer').onclick=function(){marca();};
@@ -145,7 +145,7 @@
   ativo(avisoAtend,2800);setInterval(function(){if(!document.hidden)avisoAtend();},120000);
   /* Lembrete do dia: na primeira vez que o aluno entra no dia do atendimento, um aviso no meio da tela
      ("Hoje você tem atendimento com ... às ..."). Uma vez por atendimento por dia (localStorage). Vale para
-     atendimentos (turmas e mentoria) e para encontros da mentoria individual marcados direto (m_encontros sem atend).
+     atendimentos (turmas e assessoria) e para encontros da assessoria individual marcados direto (m_encontros sem atend).
      No "Ver como aluno" mostra o do aluno visto (uma vez por sessão). Equipe, fora do Ver como aluno, não recebe. */
   function lembreteHoje(){
     try{
@@ -201,7 +201,7 @@
   }
   window.lembreteHoje=lembreteHoje;
   /* Aviso "material novo no ar": barra discreta no rodapé (igual à de atualização da plataforma) quando o professor libera
-     material para a turma do aluno (arquivos.liberado_em; RLS só devolve o que ele pode ver) ou põe na pasta da mentoria
+     material para a turma do aluno (arquivos.liberado_em; RLS só devolve o que ele pode ver) ou põe na pasta da assessoria
      (m_arquivos.criado). Visto = localStorage 'bqufu-mat-visto-<email>' (ao clicar ou fechar). Na primeira vez olha os
      últimos 7 dias. Aparece no máximo uma vez por sessão para o mesmo material. Equipe não recebe. */
   function avisoMaterial(){
@@ -257,7 +257,7 @@
       document.querySelectorAll('header nav').forEach(function(nav){
         nav.querySelectorAll('a').forEach(function(l){var h=l.getAttribute('href')||'';if(/(^|[.\/])aulas\/|assessoria|area=escolher/.test(h))l.style.display='none';});
         var c=nav.querySelector('a');var sair=nav.querySelector('#sair,button:last-child');
-        var m=document.createElement('a');m.href='/mentoria/';m.textContent='Minha Mentoria';if(c)m.className=c.className;
+        var m=document.createElement('a');m.href='/mentoria/';m.textContent='Minha Assessoria';if(c)m.className=c.className;
         var b=document.createElement('a');b.href='/mentoria/';b.textContent='Sair do modo aluno';if(c)b.className=c.className;b.style.borderColor='#DDDD24';b.style.color='#DDDD24';
         b.onclick=function(){try{sessionStorage.removeItem('bqufu-mentoria-puro');}catch(e){}};
         if(sair&&sair.parentNode===nav){nav.insertBefore(m,sair);nav.insertBefore(b,sair);}else{nav.appendChild(m);nav.appendChild(b);}

@@ -1,4 +1,4 @@
-/* Corte por incidência no reagendamento do Plano de Estudos (turmas e mentoria individual).
+/* Corte por incidência no reagendamento do Plano de Estudos (turmas e assessoria individual).
    Tabela public.incidencia (materia, assunto, valor): número = questões da UFU 2020–2026 no Banco;
    'n' = novo no edital 2027 (prioridade, nunca corta); 'b' = base/pré-requisito (nunca corta);
    'p' = nunca corta (revisão, Redação, obras, língua estrangeira). Assunto sem linha na tabela = nunca corta.

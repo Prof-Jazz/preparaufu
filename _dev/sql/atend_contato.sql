@@ -41,3 +41,7 @@ create policy livres_envios_staff on public.livres_envios for all to authenticat
 grant select, insert on public.livres_envios to authenticated;
 grant usage on sequence public.livres_envios_id_seq to authenticated;
 -- (carga inicial a partir de aluno_contato feita na hora da criação)
+
+-- 11/12/2026: "mentoria" virou "assessoria" na plataforma (pedido do Prof. Jazz). Textos do banco trocados sem mudar nomes de tabelas/chaves:
+--   atend_sync: título do encontro 'Assessoria com <nome>'; atend_alunos: tipo 'Assessoria individual'; nome do aluno exemplo 'Aluno Exemplo da Assessoria'.
+--   (feito com replace() em pg_get_functiondef; chaves internas 'mentoria', tabelas mentorados/m_*, URL /mentoria/ continuam iguais)

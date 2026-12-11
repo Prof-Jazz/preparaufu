@@ -129,7 +129,7 @@ body[data-tela]{animation:fadein .35s ease}@keyframes fadein{from{opacity:0}to{o
     <span class="kicker">Vestibular UFU 2027-2</span>
     <h1>Plataforma <span>PREPARA UFU</span></h1>
     <p class="lead">Área exclusiva dos alunos do <b>Professor Jazz</b>. Entre com o e-mail que foi liberado para você.</p>
-    <div class="itens"><span><i style="background:#EB6834"></i>Sala de Estudos</span><span><i style="background:var(--azul)"></i>Banco de Questões</span><span><i style="background:var(--amarelo)"></i>Assessoria</span><span><i style="background:#E5484D"></i>Aulas ao vivo</span><span><i style="background:#1BAF7A"></i>Materiais</span><span><i style="background:#7B4FC9"></i>Mentoria individual</span></div>
+    <div class="itens"><span><i style="background:#EB6834"></i>Sala de Estudos</span><span><i style="background:var(--azul)"></i>Banco de Questões</span><span><i style="background:var(--amarelo)"></i>Assessoria</span><span><i style="background:#E5484D"></i>Aulas ao vivo</span><span><i style="background:#1BAF7A"></i>Materiais</span><span><i style="background:#7B4FC9"></i>Assessoria individual</span></div>
   </div>
   <div class="cartao"><div class="faixa"></div>
     <form id="gForm" autocomplete="on">
@@ -164,7 +164,7 @@ body[data-tela]{animation:fadein .35s ease}@keyframes fadein{from{opacity:0}to{o
   <div class="logos"><img class="j" src="bancodequestoes/logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="bancodequestoes/logo/prepara_transp.png" alt="PREPARA UFU"></div>
   <h1 id="arTit">Olá! Para onde vamos?</h1><p class="lead">Escolha a área que você quer acessar agora. Dá para trocar depois.</p>
   <div class="areas2"><button class="area tu" id="arTurma" type="button"><img class="ai" src="img/area-turmas2.png" alt="" aria-hidden="true"><b>Turmas PREPARA UFU</b><small id="arTurmaTx">Assessoria e Curso de Matemática: Banco de Questões, Sala de Estudos, Agenda, Materiais, alunos, cadastro e assessores.</small><span class="ir">Entrar nas turmas ›</span></button>
-  <a class="area me" href="/mentoria/"><img class="ai" src="img/area-mentoria2.png" alt="" aria-hidden="true"><b>Mentoria individual</b><small id="arMentTx">Os seus alunos da mentoria individual: plano de estudos de cada um, encontros, cronograma, materiais e dashboard.</small><span class="ir">Entrar na mentoria ›</span></a></div>
+  <a class="area me" href="/mentoria/"><img class="ai" src="img/area-mentoria2.png" alt="" aria-hidden="true"><b>Assessoria individual</b><small id="arMentTx">Os seus alunos da assessoria individual: plano de estudos de cada um, encontros, cronograma, materiais e dashboard.</small><span class="ir">Entrar na assessoria ›</span></a></div>
   <button id="arSair" type="button" class="lnk" style="align-self:flex-start;background:none;border:0;color:var(--muted);cursor:pointer;font:600 14px var(--body)">Sair</button>
 </section>
 <a id="trocaArea" href="/?area=escolher" hidden>Trocar de área</a>
@@ -199,7 +199,7 @@ body[data-tela]{animation:fadein .35s ease}@keyframes fadein{from{opacity:0}to{o
   <div class="foto"><picture><source srcset="img/jazz.webp" type="image/webp"><img src="img/jazz.png" alt="Professor Jazz" width="644" height="900"></picture></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="js/gamificacao.js?v=1797025239"></script>
+<script src="js/gamificacao.js?v=1797025996"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -231,7 +231,7 @@ async function depois(){if(volta){location.replace(volta);return;}
   let ar=null;try{ar=(await SB.rpc('minhas_areas')).data;}catch(e){}
   if(ar&&ar.mentoria&&!ar.turma){location.replace('/mentoria/');return;}
   if(ar&&ar.mentoria&&ar.turma){$('trocaArea').hidden=false;
-    if(ar.papel==='admin'){$('arTit').textContent='Olá, Prof. Jazz! Para onde vamos?';}else{$('arTurmaTx').textContent='A sua turma do PREPARA UFU: Banco de Questões, Sala de Estudos, Agenda e Materiais.';$('arMentTx').textContent='A sua mentoria individual com o Prof. Jazz: plano de estudos, encontros, cronograma e materiais.';}
+    if(ar.papel==='admin'){$('arTit').textContent='Olá, Prof. Jazz! Para onde vamos?';}else{$('arTurmaTx').textContent='A sua turma do PREPARA UFU: Banco de Questões, Sala de Estudos, Agenda e Materiais.';$('arMentTx').textContent='A sua assessoria individual com o Prof. Jazz: plano de estudos, encontros, cronograma e materiais.';}
     let esc_=null;try{esc_=sessionStorage.getItem('bqufu-area');}catch(e){}
     const pede=new URLSearchParams(location.search).get('area')==='escolher';
     if(pede){history.replaceState(null,'','/');try{sessionStorage.removeItem('bqufu-area');}catch(e){}}
@@ -294,7 +294,7 @@ $('sairTopo').onclick=async()=>{try{Object.keys(sessionStorage).filter(x=>x.star
 inicio();
 })();
 </script>
-<script>(function(){var V='1797025239';var K='bqufu-recarga-';
+<script>(function(){var V='1797025996';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -319,6 +319,6 @@ addEventListener('pageshow',function(e){if(e.persisted)confere(false);});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')confere(false);});
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
-<script src="js/presenca.js?v=1797025239" defer></script>
+<script src="js/presenca.js?v=1797025996" defer></script>
 </body>
 </html>

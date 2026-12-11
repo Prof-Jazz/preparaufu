@@ -292,12 +292,12 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 }catch(e){}})();</script>
 <header>
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU"><img class="j" src="../bancodequestoes/logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="../bancodequestoes/logo/prepara_transp.png" alt="Prepara UFU"></a>
-  <div class="ttl"><h1>Atendimentos</h1><p>Agenda de mentorias da equipe · só o Prof. Jazz e a assessoria veem</p></div>
+  <div class="ttl"><h1>Atendimentos</h1><p>Agenda de assessorias da equipe · só o Prof. Jazz e a assessoria veem</p></div>
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a href="../assessoria/">Assessoria</a><a href="../estudos/">Sala de Estudos</a><button id="sair">Sair</button></nav>
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1797025239';var K='bqufu-recarga-';
+<script>(function(){var V='1797025996';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -346,7 +346,7 @@ const corResp=e=>{const i=EQUIPE.findIndex(x=>x.email===e);return CORES[i<0?0:i%
 const nomeResp=e=>(EQUIPE.find(x=>x.email===e)||{}).nome||'Equipe';
 const ini=a=>new Date(a.inicio),fim=a=>new Date(a.fim);
 const livre=a=>a.origem==='atend'&&!a.email;
-/* realizado: atendimento com check da equipe; encontro antigo da área da mentoria conta como realizado depois que passou */
+/* realizado: atendimento com check da equipe; encontro antigo da área da assessoria conta como realizado depois que passou */
 const feito=a=>!a.cancelado&&!!a.email&&(a.origem==='atend'?!!a.realizado_em:fim(a)<new Date());
 /* aluno "com horário": tem atendimento marcado ainda sem check de realizado — some da lista de quem pode ser agendado */
 const marcado=e=>AT.filter(a=>a.origem==='atend'&&a.email===e&&!a.cancelado&&!a.realizado_em).sort((x,y)=>ini(x)-ini(y))[0]||null;
@@ -396,8 +396,8 @@ function desenha(){const y=MES.getFullYear(),m=MES.getMonth(),agora=new Date(),h
    <div class="card"><div class="calh"><h2>${MESES[m]} <small>${y}</small></h2><div class="nav"><button class="hoje" id="mHoje">Hoje</button><button id="mAnt" aria-label="Mês anterior">‹</button><button id="mProx" aria-label="Próximo mês">›</button></div></div>
     <div class="cal">${['dom','seg','ter','qua','qui','sex','sáb'].map(d=>`<div class="dw">${d}</div>`).join('')}
     ${dias.map(d=>{const k=iso(d),L=doDia(k).filter(a=>!a.cancelado);return `<div class="d${d.getMonth()!==m?' fora':''}${k===hk?' hoje':''}${k===SEL?' sel':''}" data-dia="${k}"><div class="n"><span>${d.getDate()}</span>${L.length?`<span class="cnt">${L.length}</span>`:''}</div><div class="dots">${L.slice(0,8).map(a=>`<i class="${livre(a)?'lv':''}" style="--c:${corResp(a.responsavel)}" title="${esc(hTxt(ini(a))+' · '+nomeA(a))}"></i>`).join('')}</div></div>`;}).join('')}</div>
-    <div class="leg">${EQUIPE.map(p=>`<span><i style="background:${corResp(p.email)}"></i>${esc(p.nome)}</span>`).join('')}<span><i style="background:transparent;border:2px solid #888;box-sizing:border-box"></i>horário livre (sem aluno)</span><span><i style="background:repeating-linear-gradient(135deg,#888 0 3px,#bbb 3px 6px)"></i>encontro cadastrado na área da mentoria</span></div></div>
-   <div class="card proxl"><h2 class="t" style="font:800 19px var(--display);margin:0 0 6px">Próximos atendimentos</h2>${prox.length?prox.map(a=>{const d=ini(a);return `<div class="li" data-go="${iso(d)}" data-id="${a.id||''}"><div class="dd" style="--c:${corResp(a.responsavel)}"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b>${esc(nomeA(a))}</b><span>${hTxt(d)} às ${hTxt(fim(a))} · ${esc(a.resp_nome)}${linkOk(a.link)?' · com link':' · sem link'}</span></div>${livre(a)?'<span class="tag lv">atribuir aluno</span>':a.origem==='encontro'?'<span class="tag vis">mentoria</span>':!a.avisado_em?`<button type="button" class="tag lv avb" data-av="${a.id}" title="Envia o aviso para o aluno agora">avisar aluno</button>`:a.visto_em?'<span class="tag vis">aluno viu</span>':'<span class="tag nao">aviso enviado</span>'}</div>`;}).join(''):'<p class="pend">Nenhum atendimento marcado daqui para frente. Clique num dia do calendário e num horário para reservar.</p>'}</div>
+    <div class="leg">${EQUIPE.map(p=>`<span><i style="background:${corResp(p.email)}"></i>${esc(p.nome)}</span>`).join('')}<span><i style="background:transparent;border:2px solid #888;box-sizing:border-box"></i>horário livre (sem aluno)</span><span><i style="background:repeating-linear-gradient(135deg,#888 0 3px,#bbb 3px 6px)"></i>encontro cadastrado na área da assessoria</span></div></div>
+   <div class="card proxl"><h2 class="t" style="font:800 19px var(--display);margin:0 0 6px">Próximos atendimentos</h2>${prox.length?prox.map(a=>{const d=ini(a);return `<div class="li" data-go="${iso(d)}" data-id="${a.id||''}"><div class="dd" style="--c:${corResp(a.responsavel)}"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b>${esc(nomeA(a))}</b><span>${hTxt(d)} às ${hTxt(fim(a))} · ${esc(a.resp_nome)}${linkOk(a.link)?' · com link':' · sem link'}</span></div>${livre(a)?'<span class="tag lv">atribuir aluno</span>':a.origem==='encontro'?'<span class="tag vis">assessoria</span>':!a.avisado_em?`<button type="button" class="tag lv avb" data-av="${a.id}" title="Envia o aviso para o aluno agora">avisar aluno</button>`:a.visto_em?'<span class="tag vis">aluno viu</span>':'<span class="tag nao">aviso enviado</span>'}</div>`;}).join(''):'<p class="pend">Nenhum atendimento marcado daqui para frente. Clique num dia do calendário e num horário para reservar.</p>'}</div>
   </div><div class="card dia" id="painelDia"></div></div>`;
   $('msgLivres').onclick=msgLivres;ligaAbas();
   $('app').querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{VER=b.dataset.ver;desenha();});
@@ -421,7 +421,7 @@ function painelDia(){const k=SEL,d=parse(k),L=doDia(k),el=$('painelDia'),agora=n
       S.forEach(a=>{if(g.length&&ini(a)>=gf){grp.push(g);g=[];gf=0;}g.push(a);gf=Math.max(gf,+fim(a));});if(g.length)grp.push(g);
       grp.forEach(G=>{const fins=[];G.forEach(a=>{let c=fins.findIndex(f=>f<=+ini(a));if(c<0){c=fins.length;fins.push(0);}fins[c]=+fim(a);col.set(a,[c,0]);});G.forEach(a=>col.get(a)[1]=fins.length);});
       return S.map(a=>{const i=ini(a),f=fim(a);const t=((i.getHours()+i.getMinutes()/60)-H0)*HPX,h=Math.max(24,(f-i)/36e5*HPX);const ch=choques(a).length;const [c,n]=col.get(a);
-     return `<div class="at${h<40?' curto':''}${livre(a)?' livre':''}${feito(a)&&a.origem==='atend'?' ok':''}${a.cancelado?' canc':''}${a.origem==='encontro'?' enc':''}${ch?' choque':''}" style="top:${t}px;height:${h}px;left:calc(62px + (100% - 70px) * ${c/n});right:auto;width:calc((100% - 70px) / ${n} - 4px);--c:${corResp(a.responsavel)}" data-id="${a.id||''}" data-enc="${a.enc_id||''}" title="${esc(nomeA(a))}">${livre(a)&&!a.cancelado&&a.id?`<button type="button" class="atx" data-del="${a.id}" title="Excluir este horário livre" aria-label="Excluir este horário livre">×</button>`:''}<b>${esc(nomeA(a))}</b><small>${hTxt(i)}–${hTxt(f)} · ${esc(a.resp_nome)}${a.cancelado?' · cancelado':''}${a.origem==='atend'&&a.realizado_em?' · realizado':''}${a.origem==='encontro'?' · área da mentoria':''}</small></div>`;}).join('');})()}
+     return `<div class="at${h<40?' curto':''}${livre(a)?' livre':''}${feito(a)&&a.origem==='atend'?' ok':''}${a.cancelado?' canc':''}${a.origem==='encontro'?' enc':''}${ch?' choque':''}" style="top:${t}px;height:${h}px;left:calc(62px + (100% - 70px) * ${c/n});right:auto;width:calc((100% - 70px) / ${n} - 4px);--c:${corResp(a.responsavel)}" data-id="${a.id||''}" data-enc="${a.enc_id||''}" title="${esc(nomeA(a))}">${livre(a)&&!a.cancelado&&a.id?`<button type="button" class="atx" data-del="${a.id}" title="Excluir este horário livre" aria-label="Excluir este horário livre">×</button>`:''}<b>${esc(nomeA(a))}</b><small>${hTxt(i)}–${hTxt(f)} · ${esc(a.resp_nome)}${a.cancelado?' · cancelado':''}${a.origem==='atend'&&a.realizado_em?' · realizado':''}${a.origem==='encontro'?' · área da assessoria':''}</small></div>`;}).join('');})()}
    ${iso(agora)===k?`<div class="agora" style="top:${((agora.getHours()+agora.getMinutes()/60)-H0)*HPX}px"></div>`:''}</div></div>`;
   const tl=el.querySelector('#tl');const alvo=ativos.length?ini(ativos[0]).getHours():(iso(agora)===k?agora.getHours():8);tl.scrollTop=Math.max(0,(alvo-H0-1)*HPX);
   el.querySelector('#novoAt').onclick=()=>editar(null,k,9*60);
@@ -438,7 +438,7 @@ function painelDia(){const k=SEL,d=parse(k),L=doDia(k),el=$('painelDia'),agora=n
     const {error}=await SB.from('atendimentos').delete().eq('id',a.id);if(error){x.disabled=false;alert('Não foi possível excluir: '+error.message);return;}
     const row={email:null,inicio:a.inicio,fim:a.fim,link:a.link||null,responsavel:a.responsavel,obs:a.obs||null};
     await carregar();desenha();toastMsg('Horário livre excluído: '+hTxt(ini(a))+' às '+hTxt(fim(a)),async()=>{const r=await SB.from('atendimentos').insert(row);if(r.error){alert('Não foi possível desfazer: '+r.error.message);return;}await carregar();desenha();});});
-  el.querySelectorAll('.at').forEach(b=>b.onclick=ev=>{ev.stopPropagation();if(b.dataset.enc){alert('Este encontro foi cadastrado na área da Mentoria individual. Para alterá-lo, abra a Mentoria individual > mentorado > Encontros.');return;}const a=AT.find(x=>x.id===b.dataset.id);if(a)editar(a);});}
+  el.querySelectorAll('.at').forEach(b=>b.onclick=ev=>{ev.stopPropagation();if(b.dataset.enc){alert('Este encontro foi cadastrado na área da Assessoria individual. Para alterá-lo, abra a Assessoria individual > aluno > Encontros.');return;}const a=AT.find(x=>x.id===b.dataset.id);if(a)editar(a);});}
 
 function toastOk(t){const o=document.getElementById('tLiv');if(o)o.remove();const d=document.createElement('div');d.id='tLiv';d.className='tliv';d.innerHTML=`<span>${esc(t)}</span>`;document.body.appendChild(d);setTimeout(()=>{if(d.isConnected)d.remove();},3500);}
 function toastMsg(t,desfaz){const o=document.getElementById('tLiv');if(o)o.remove();const d=document.createElement('div');d.id='tLiv';d.className='tliv';
@@ -473,7 +473,7 @@ async function msgLivres(){const bt=$('msgLivres');if(bt)bt.disabled=true;try{aw
 /* Enviar horários livres a UM aluno (Fichas > aluno, 11/12/2026): mesma mensagem do "Mensagem com horários livres", com o nome do aluno.
    WhatsApp: abre a conversa com o número dele (wa.me) já com o texto; e-mail: abre o Gmail já com destinatário, assunto e texto.
    O envio em si é um clique da equipe em cada app (o site não manda mensagem sozinho). Número vem de atend_alunos (aluno_contato >
-   WhatsApp da mentoria > celular do formulário de envio); se faltar, digita aqui e fica salvo em aluno_contato. Grava livres_em. */
+   WhatsApp da assessoria > celular do formulário de envio); se faltar, digita aqui e fica salvo em aluno_contato. Grava livres_em. */
 /* Registro de TODOS os envios de horários (livres_envios: email, canal, por, em), 12/12: antes só ficava o último em aluno_contato e
    um envio apagava o do outro. Envio de outra pessoa da equipe nos últimos 7 dias TRANCA o envio na ficha (o admin pode mandar mesmo assim).
    Os envios são relidos ao abrir a ficha e quando a aba volta ao foco, para ninguém trabalhar com a tela velha. */
@@ -526,7 +526,7 @@ function fichas(){const agora=new Date();const Z=ALUNOS.map(x=>({x,r:resumoAluno
   const grupo=r=>r.prec?0:r.prox?1:2;
   const q=semAc(FQ);const V=Z.filter(z=>(!q||semAc(z.x.nome).includes(q))&&(!FF||(FF==='prec'?z.r.prec:FF==='sem'?!envTxt(z.x):FF==='ok'?(z.r.ok&&!z.r.prox):z.r.prox)))
     .sort((p,q2)=>(grupo(p.r)-grupo(q2.r))||((p.r.ult?+ini(p.r.ult):0)-(q2.r.ult?+ini(q2.r.ult):0))||p.x.nome.localeCompare(q2.x.nome));
-  $('app').innerHTML=`${abas()}<div class="at-top k4"><div class="kpi"><b>${ALUNOS.length}</b><span>alunos (Assessoria e mentoria)</span></div><div class="kpi${nPrec?' alerta':''}"><b>${nPrec}</b><span>precisam de atendimento</span></div><div class="kpi"><b>${nMarc}</b><span>com atendimento marcado</span></div><div class="kpi"><b>${nMes}</b><span>atendimento${nMes===1?'':'s'} realizado${nMes===1?'':'s'} em ${MESES[agora.getMonth()]}</span></div></div>
+  $('app').innerHTML=`${abas()}<div class="at-top k4"><div class="kpi"><b>${ALUNOS.length}</b><span>alunos da Assessoria</span></div><div class="kpi${nPrec?' alerta':''}"><b>${nPrec}</b><span>precisam de atendimento</span></div><div class="kpi"><b>${nMarc}</b><span>com atendimento marcado</span></div><div class="kpi"><b>${nMes}</b><span>atendimento${nMes===1?'':'s'} realizado${nMes===1?'':'s'} em ${MESES[agora.getMonth()]}</span></div></div>
    <div class="card" style="margin-top:16px"><div class="fbar"><input type="search" id="fq" placeholder="Buscar aluno…" value="${esc(FQ)}"><div class="vgrid" style="--n:5">${[['','Todos'],['prec','Precisam de atendimento'],['sem','Sem mensagem de horários'],['marc','Com horário marcado'],['ok','Atendidos (15 dias)']].map(([k,t])=>`<button type="button" class="vb${FF===k?' on':''}" data-ff="${k}" style="--c:#3A8CCB">${t}</button>`).join('')}</div></div>
    <div class="fgrid">${V.map(({x,r})=>`<button type="button" class="fic${r.prec?' prec':!r.prox&&r.ok?' okv':''}" data-fe="${esc(x.email)}"><div class="fh"><b>${esc(x.nome)}</b><small>${esc(x.tipo)}</small></div>
      ${r.prox?(r.aguarda?`<span class="tag nao">aguarda check · ${dmy(ini(r.prox))}</span>`:`<span class="tag lv">marcado ${dmy(ini(r.prox))} às ${hTxt(ini(r.prox))}</span>`):r.ok?`<span class="tag vis">atendido em ${dmy(ini(r.ult))} · volta a precisar em ${dmy(r.volta)}</span>`:'<span class="tag cn">precisa de atendimento</span>'}
@@ -548,7 +548,7 @@ function fichaAluno(e){const x=ALUNOS.find(z=>z.email===e);if(!x)return;const r=
     <h4 style="margin:4px 0 0;font:800 15px var(--display)">Histórico e registros</h4>
     ${H.length?H.map(a=>`<div class="hreg"><div class="hh"><b>${dmy(ini(a))}/${ini(a).getFullYear()} · ${hTxt(ini(a))}–${hTxt(fim(a))}</b><small>${esc(a.resp_nome||'')}</small>${st(a)}</div>
       ${a.origem==='atend'?`${a.registro?`<p class="pend" style="margin:0;font-size:13px">${esc(a.registro)}</p>`:''}${!a.cancelado&&!a.realizado_em&&fim(a)<=agora?`<div class="btns"><button type="button" class="btn pri" data-ok="${a.id}">Marcar como realizado</button><span class="pend" data-okmsg="${a.id}" style="margin:0;font-size:12.5px"></span></div>`:''}`
-        :`<p class="pend" style="margin:0;font-size:13px">${a.registro?esc(a.registro):'Encontro cadastrado na área da mentoria individual.'}</p>`}</div>`).join(''):'<p class="pend">Nenhum atendimento ainda.</p>'}
+        :`<p class="pend" style="margin:0;font-size:13px">${a.registro?esc(a.registro):'Encontro cadastrado na área da assessoria individual.'}</p>`}</div>`).join(''):'<p class="pend">Nenhum atendimento ainda.</p>'}
     <div class="btns"><button type="button" class="btn pri" id="fAg">Agendar atendimento</button><button type="button" class="btn" data-fecha>Fechar</button></div></div>`);
   dl.querySelector('#fAg').onclick=dl.querySelector('#fAg2').onclick=()=>{fecha();const h=new Date();editar(null,iso(h),Math.min(22*60,(h.getHours()+1)*60),e);};
   dl.querySelector('#fLiv').onclick=()=>enviaLivres(x,dl.querySelector('#fLivBox'));
@@ -647,7 +647,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797025239" defer></script>
-<script src="../js/menu.js?v=1797025239" defer></script>
+<script src="../js/presenca.js?v=1797025996" defer></script>
+<script src="../js/menu.js?v=1797025996" defer></script>
 </body>
 </html>

@@ -42,7 +42,7 @@
 .renin{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.renin input{flex:1;min-width:160px;font:600 14px var(--body);padding:6px 9px;border-radius:8px}.renin .rext{color:var(--muted);font-size:13px}.renin .btn{padding:6px 10px;font-size:13px}.btn.ren{padding:6px 8px}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mentoria Individual · Prof. Jazz</title>
+<title>Assessoria Individual · Prof. Jazz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -428,15 +428,15 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 
 <header>
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU" style="text-decoration:none"><img class="j" src="../bancodequestoes/logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="../bancodequestoes/logo/prepara_transp.png" alt="Prepara UFU"></a>
-  <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a href="../bancodequestoes/">Banco de Questões</a><a href="../minhasaulas/">Minhas Aulas</a><a href="../estudos/">Sala de Estudos</a><button type="button" id="hdVolta" class="hdp" hidden>‹ Mentorados</button><button type="button" id="hdPuro" class="hdp am" hidden>Ver como aluno</button><a href="/?area=escolher" id="lkAreas" hidden>Trocar de área</a><button id="sair">Sair</button></nav>
+  <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a href="../bancodequestoes/">Banco de Questões</a><a href="../minhasaulas/">Minhas Aulas</a><a href="../estudos/">Sala de Estudos</a><button type="button" id="hdVolta" class="hdp" hidden>‹ Alunos</button><button type="button" id="hdPuro" class="hdp am" hidden>Ver como aluno</button><a href="/?area=escolher" id="lkAreas" hidden>Trocar de área</a><button id="sair">Sair</button></nav>
 </header>
-<nav class="subnav" aria-label="Mentoria"><div class="in"><span id="snNome" hidden></span><button id="tabResp" hidden>Mentorados</button><button id="tabCad" hidden>Cadastro</button><button id="tabGerais" hidden>Materiais para todos</button><button id="tabInicio" hidden>Início</button><button id="tabDash" hidden>Meu Dashboard</button><button id="tabRaio" hidden>Raio-x do aluno</button><button id="tabPlano" hidden>Plano de Estudos</button><button id="tabCrono" hidden>Cronograma Semanal</button><button id="tabEnc" hidden>Encontros</button><button id="tabMat" hidden>Materiais</button><button id="tabForm" hidden>Perfil de estudos</button><button id="tabFaq" hidden>Dúvidas</button><button id="tabDashs" hidden>Dashboard dos mentorados</button><button id="tabExM" hidden>Ver como aluno</button><button id="tabGeral" hidden></button><button id="tabExemplo" hidden></button></div></nav>
-<div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos mentorados</button><button type="button" id="exTroca" hidden></button></div>
+<nav class="subnav" aria-label="Assessoria"><div class="in"><span id="snNome" hidden></span><button id="tabResp" hidden>Alunos</button><button id="tabCad" hidden>Cadastro</button><button id="tabGerais" hidden>Materiais para todos</button><button id="tabInicio" hidden>Início</button><button id="tabDash" hidden>Meu Dashboard</button><button id="tabRaio" hidden>Raio-x do aluno</button><button id="tabPlano" hidden>Plano de Estudos</button><button id="tabCrono" hidden>Cronograma Semanal</button><button id="tabEnc" hidden>Encontros</button><button id="tabMat" hidden>Materiais</button><button id="tabForm" hidden>Perfil de estudos</button><button id="tabFaq" hidden>Dúvidas</button><button id="tabDashs" hidden>Dashboard dos alunos</button><button id="tabExM" hidden>Ver como aluno</button><button id="tabGeral" hidden></button><button id="tabExemplo" hidden></button></div></nav>
+<div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos alunos</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1797025239"></script>
-<script src="../js/estatisticas.js?v=1797025239"></script>
-<script>(function(){var V='1797025239';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1797025996"></script>
+<script src="../js/estatisticas.js?v=1797025996"></script>
+<script>(function(){var V='1797025996';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -462,8 +462,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1797025239"></script>
-<script src="../js/miniaturas.js?v=1797025239"></script>
+<script src="../js/visor.js?v=1797025996"></script>
+<script src="../js/miniaturas.js?v=1797025996"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -941,11 +941,11 @@ function gerar0(p,aj,enxuto){
   let dom=[[Math.max(W+30,420),720]];fixosDia('Dom').forEach(f=>dom=subtrai(dom,f.ini-15,f.fim+15));
   const dm=dom.sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];
   const domMin=Math.round((HD['Dom']||0)*60);
-  if(domMin<60)out.avisos.push('Você não estuda no domingo. O domingo de manhã é o momento das provas antigas e dos simulados: converse sobre isso com o seu mentor.');
+  if(domMin<60)out.avisos.push('Você não estuda no domingo. O domingo de manhã é o momento das provas antigas e dos simulados: converse sobre isso com o seu assessor.');
   else if(dm&&dm[1]-dm[0]>=60)out.dias['Dom'].push({tipo:'sim',ini:dm[0],fim:Math.min(dm[1],dm[0]+Math.min(240,domMin)),label:'Simulado · provas antigas da UFU · matéria atrasada'});
-  else if(domMin>=60)out.avisos.push('Seus compromissos de domingo de manhã não deixam espaço para o simulado/provas antigas. Vamos ajustar isso no encontro com o mentor.');
+  else if(domMin>=60)out.avisos.push('Seus compromissos de domingo de manhã não deixam espaço para o simulado/provas antigas. Vamos ajustar isso no encontro com o assessor.');
   {const ok=new Set([...plano,red].filter(x=>x.feito>=x.v||x.feito===0).map(x=>x.n));const lst=[...new Set(falta.filter(n=>!ok.has(n)))];
-   if(lst.length)out.avisos.unshift('A quantidade de horas que você estuda é insuficiente para a quantidade de conteúdos que você precisa estudar: algumas matérias apareceriam mais vezes se você tivesse mais tempo ('+lst.join(', ')+'). Vamos rever o seu tempo de estudo no encontro com o mentor.');}
+   if(lst.length)out.avisos.unshift('A quantidade de horas que você estuda é insuficiente para a quantidade de conteúdos que você precisa estudar: algumas matérias apareceriam mais vezes se você tivesse mais tempo ('+lst.join(', ')+'). Vamos rever o seu tempo de estudo no encontro com o assessor.');}
   out.resumo=[...plano,red].map(x=>({n:x.n,k:x.k,v:x.feito,pedido:x.v,min:x.feito*x.dur,why:x.why}));
   out.revMin=DS.slice(0,6).reduce((s,d)=>s+out.dias[d].filter(b=>b.tipo==='rev').reduce((a,b)=>a+b.fim-b.ini,0),0);
   out.curso=pc;return {out,plano,red};}
@@ -966,7 +966,7 @@ function gerar(p){
   const tg={};trocas.forEach(([y,de,para])=>{tg[y]=tg[y]?[tg[y][0],para]:[de,para];});
   const ganharam=[...new Set(trocas.map(t=>t[3]))].filter(n=>!fim.includes(n));
   if(trocas.length&&ganharam.length)out.avisos.push('Precisamos diminuir '+Object.entries(tg).map(([y,[de,para]])=>`${y} (de ${vz(de)} para ${vz(para)})`).join(', ')+', porque faltou tempo para '+ganharam.join(', ')+'. Toda matéria precisa aparecer pelo menos uma vez na semana.');
-  if(fim.length)out.avisos.push(`Não coube ${fim.join(', ')} nem uma vez na semana. Toda matéria precisa aparecer pelo menos uma vez: aumente as suas horas de estudo no perfil ou fale com o seu mentor.`);
+  if(fim.length)out.avisos.push(`Não coube ${fim.join(', ')} nem uma vez na semana. Toda matéria precisa aparecer pelo menos uma vez: aumente as suas horas de estudo no perfil ou fale com o seu assessor.`);
   if(enxuto)out.avisos.push('Como o seu tempo de estudo está curto, os blocos ficaram de 1h para caber todas as matérias.');
   if(!totSem)out.avisos=['No Perfil de estudos, de segunda a sábado está marcado “Não estudo”, por isso o cronograma ficou sem matérias. Atualize as horas de estudo de cada dia no Perfil de estudos: o cronograma é montado de novo na hora.'];
   return out;}
@@ -1050,7 +1050,7 @@ function imprimir(st){
   const px=Math.floor(620/Math.max(1,H1-H0));
   const nm=(st.p&&st.p.nome)||'';
   const pa=document.createElement('div');pa.id='printArea';
-  pa.innerHTML=`<div class="phead"><b>Cronograma Semanal${nm?' — '+esc(nm):''}</b><span>Mentoria Individual · Prof. Jazz</span></div><div class="cgw">${gradeHTML(todos,conf,H0,H1,px)}</div>`;
+  pa.innerHTML=`<div class="phead"><b>Cronograma Semanal${nm?' — '+esc(nm):''}</b><span>Assessoria Individual · Prof. Jazz</span></div><div class="cgw">${gradeHTML(todos,conf,H0,H1,px)}</div>`;
   raiz.setAttribute('data-theme','light');document.body.appendChild(pa);document.body.classList.add('imprimindo');
   const fim=()=>{window.removeEventListener('afterprint',fim);pa.remove();document.body.classList.remove('imprimindo');raiz.setAttribute('data-theme',tema||'dark');};
   window.addEventListener('afterprint',fim);
@@ -1161,8 +1161,8 @@ async function exemploAcoes(){
     await SB.from('cronograma').delete().eq('email',EXEMPLO);await SB.from('checkup').delete().eq('email',EXEMPLO);$('tabCrono').hidden=true;telaForm();};}
 const FAQ=[
  ['Primeiros passos',[
-  ['O que é o perfil de estudos?','É o seu raio-x: a sua rotina, os seus compromissos, quantas horas você estuda em cada dia, as suas dificuldades e o seu curso. Com essas respostas o site monta o seu Cronograma Semanal, e o Prof. Jazz usa tudo isso no seu encontro de mentoria.'],
-  ['O que é o Cronograma Semanal?','É a sua semana de estudos já organizada, dia a dia e com horário: os seus compromissos (escola, cursinho, academia…) e, nos horários livres, as matérias que você vai estudar. É um ponto de partida: ele será totalmente validado no seu encontro com o mentor.'],
+  ['O que é o perfil de estudos?','É o seu raio-x: a sua rotina, os seus compromissos, quantas horas você estuda em cada dia, as suas dificuldades e o seu curso. Com essas respostas o site monta o seu Cronograma Semanal, e o Prof. Jazz usa tudo isso no seu encontro de assessoria.'],
+  ['O que é o Cronograma Semanal?','É a sua semana de estudos já organizada, dia a dia e com horário: os seus compromissos (escola, cursinho, academia…) e, nos horários livres, as matérias que você vai estudar. É um ponto de partida: ele será totalmente validado no seu encontro com o assessor.'],
   ['Como os horários das matérias são escolhidos?','A partir da hora em que você acorda, nos horários livres do seu dia (fora da escola, do cursinho e dos outros compromissos), de preferência de manhã e à tarde, respeitando as horas de estudo que você marcou para cada dia. Se um horário não funcionar para você, é só mudar o bloco de lugar.'],
   ['Por que umas matérias aparecem mais vezes que outras?','O cronograma dá mais espaço para as matérias que você marcou como difíceis e para as que pesam mais no seu curso. Matemática, Física e Química sempre aparecem mais vezes. Redação entra uma vez por semana, a revisão entra quase todos os dias e o domingo é para simulado, provas antigas da UFU e matéria atrasada.'],
 ]],
@@ -1184,7 +1184,7 @@ const FAQ=[
   ['Posso mudar os compromissos direto no cronograma?','Não. Compromissos vêm do seu perfil de estudos: para mudar, altere o perfil (veja "Mudou um compromisso").'],
   ['Como refaço o cronograma do zero?','Clique em "Montar de novo pelo perfil de estudos". Atenção: isso apaga todas as mudanças que você fez e monta tudo de novo a partir do seu perfil.'],
   ['As minhas mudanças ficam salvas?','Sim, salvam sozinhas: aparece "✓ Salvo às…" ao lado dos botões. O Prof. Jazz vê o seu cronograma e também pode ajustá-lo no seu encontro.'],
-  ['Apareceu "A quantidade de horas que você estuda é insuficiente". E agora?','Significa que as horas que você marcou não comportam todas as matérias de que você precisa. As que ficaram de fora aparecem no aviso. Você pode aumentar as horas no perfil ou conversar com o mentor no seu encontro.'],
+  ['Apareceu "A quantidade de horas que você estuda é insuficiente". E agora?','Significa que as horas que você marcou não comportam todas as matérias de que você precisa. As que ficaram de fora aparecem no aviso. Você pode aumentar as horas no perfil ou conversar com o assessor no seu encontro.'],
   ['Como imprimo ou salvo em PDF?','Clique em "Imprimir / PDF" e, na janela de impressão, escolha a impressora ou "Salvar como PDF".']]],
  ['Acesso',[
   ['Esqueci a minha senha. O que faço?','Na tela de entrada, clique em "Esqueci minha senha", digite o seu e-mail e abra o link que chega na sua caixa de entrada (confira também o spam). O link vale por 1 hora. Se não chegar, fale com o Prof. Jazz.'],
@@ -1484,11 +1484,11 @@ window.dashM=async(email,cab)=>{try{const {data}=await SB.from('checkup').select
 /* ===================== MENTORIA INDIVIDUAL ===================== */
 CORD.OUT='#3A8CCB';PICO.OUT=ICO3('outros');PDEC.OUT='';PKEYS.OUT=[];
 (function(){const f=CAMPOS.find(x=>x.k==='aulas_mat');if(f){f.show=()=>false;f.req=0;}})();
-FAQ.unshift(['Mentoria individual',[
-  ['O que tem na minha área da mentoria?','O seu Plano de Estudos individual (montado pelo Prof. Jazz só para você), o Cronograma Semanal, os seus encontros com o Prof. Jazz, os seus materiais e o perfil de estudos. A Sala de Estudos e o Banco de Questões ficam no menu de cima.'],
+FAQ.unshift(['Assessoria individual',[
+  ['O que tem na minha área da assessoria?','O seu Plano de Estudos individual (montado pelo Prof. Jazz só para você), o Cronograma Semanal, os seus encontros com o Prof. Jazz, os seus materiais e o perfil de estudos. A Sala de Estudos e o Banco de Questões ficam no menu de cima.'],
   ['Onde vejo o próximo encontro?','Na aba Início e na aba Encontros. No dia, aparece o botão "Entrar no encontro" com o link da reunião. Depois de cada encontro, os combinados ficam registrados ali.'],
   ['O meu plano é igual ao de outros alunos?','Não. O Prof. Jazz monta e ajusta o seu plano individualmente, semana a semana. Marque cada assunto quando terminar de estudar: ele acompanha o seu progresso.'],
-  ['Onde ficam os meus materiais?','Na aba Materiais. Há pastas só suas e pastas com materiais para todos os alunos da mentoria.']]]);
+  ['Onde ficam os meus materiais?','Na aba Materiais. Há pastas só suas e pastas com materiais para todos os alunos da assessoria.']]]);
 const MTABS=['tabDashs','tabDash','tabInicio','tabResp','tabCad','tabGerais','tabRaio','tabCrono','tabPlano','tabEnc','tabMat','tabForm','tabFaq'];
 let MLISTA=null,ANOME='',PURO=false;
 const DSEMC=['dom','seg','ter','qua','qui','sex','sáb'],DSEML=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
@@ -1506,7 +1506,7 @@ function menuM(){const adm=IS_ADMIN&&!EXMODO,aluno=!IS_ADMIN||EXMODO;
   document.body.classList.toggle('mprof',IS_ADMIN);$('lkAreas').hidden=PURO||!window.AMBAS;}
 function telaGeral(){telaMentorados();}
 function telaResp(){telaMentorados();}
-function modoExemplo(on){if(on)entraAluno(EXEMPLO,'Aluno Exemplo da Mentoria');else saiAluno();}
+function modoExemplo(on){if(on)entraAluno(EXEMPLO,'Aluno Exemplo da Assessoria');else saiAluno();}
 function mVerSet(v){sessionStorage.setItem('bqufu-mentoria-ver',JSON.stringify(v));try{if(v&&v.email&&v.email!==EXEMPLO)localStorage.setItem('bqufu-foco',JSON.stringify({email:v.email,nome:v.nome||v.email,t:Date.now()}));}catch(e){}}
 function entraAluno(email,nome){EXMODO=true;ALVO=email;ANOME=nome||email;try{mVerSet(({email,nome:ANOME}));}catch(e){}menuM();telaInicio();window.scrollTo(0,0);}
 function saiAluno(){if(PURO){PURO=false;IS_ADMIN=true;}try{sessionStorage.removeItem('bqufu-mentoria-puro');}catch(e){}EXMODO=false;ALVO=EMAIL;ANOME='';try{sessionStorage.removeItem('bqufu-mentoria-ver');}catch(e){}menuM();telaMentorados();}
@@ -1565,7 +1565,7 @@ let XLSXP=null;function xlsxLib(){if(window.XLSX)return Promise.resolve(window.X
 const CABEC=['Semana (segunda-feira)','Matéria','Frente','Assunto','Observação'];
 const brData=s=>{const d=pData(s);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();};
 function planilha(X,rows,nome){const wb=X.utils.book_new();const ws=X.utils.aoa_to_sheet([CABEC,...rows]);ws['!cols']=[{wch:22},{wch:14},{wch:30},{wch:60},{wch:36}];X.utils.book_append_sheet(wb,ws,'Plano');
-  const inst=[['Como preencher o plano de estudos da mentoria'],[''],['1. Uma linha por assunto. Não mude a ordem nem o nome das colunas da aba "Plano".'],['2. Semana: a data da segunda-feira da semana (dd/mm/aaaa). Se puser outro dia, o site usa a segunda-feira daquela semana.'],['3. Matéria: use de preferência um destes nomes: '+MMATS.join(', ')+'.'],['4. Frente: opcional (ex.: Álgebra, Físico-química).'],['5. Assunto: obrigatório.'],['6. Observação: opcional; aparece no topo da semana (ex.: "Simulado na sexta").'],[''],['Ao subir a planilha, ela SUBSTITUI o plano atual do aluno.']];
+  const inst=[['Como preencher o plano de estudos da assessoria'],[''],['1. Uma linha por assunto. Não mude a ordem nem o nome das colunas da aba "Plano".'],['2. Semana: a data da segunda-feira da semana (dd/mm/aaaa). Se puser outro dia, o site usa a segunda-feira daquela semana.'],['3. Matéria: use de preferência um destes nomes: '+MMATS.join(', ')+'.'],['4. Frente: opcional (ex.: Álgebra, Físico-química).'],['5. Assunto: obrigatório.'],['6. Observação: opcional; aparece no topo da semana (ex.: "Simulado na sexta").'],[''],['Ao subir a planilha, ela SUBSTITUI o plano atual do aluno.']];
   const wi=X.utils.aoa_to_sheet(inst);wi['!cols']=[{wch:110}];X.utils.book_append_sheet(wb,wi,'Como preencher');X.writeFile(wb,nome);}
 async function baixaModelo(){const X=await xlsxLib();const {data}=await SB.from('plano_itens').select('*').order('id').limit(48);
   planilha(X,(data||[]).map(x=>[brData(x.semana),x.materia,x.frente||'',x.assunto,x.obs||'']),'modelo-plano-mentoria.xlsx');}
@@ -1593,7 +1593,7 @@ const telWa=t=>{let d=String(t||'').replace(/\D/g,'');if(!d)return '';if(d.lengt
 function quandoVence(v){const s=stVenc(v),dt=brData(v);return s.dias<0?`venceu em ${dt}`:s.dias===0?`vence hoje (${dt})`:s.dias===1?`vence amanhã (${dt})`:`vence em ${dt}`;}
 function msgCobranca(a){const n=(a.nome||'').trim().split(/\s+/)[0];const v=stVenc(a.vencimento),dt=dm(pData(a.vencimento));
   const quando=v.dias<0?`venceu no dia ${dt}`:v.dias===0?`vence hoje (${dt})`:`vence no dia ${dt}`;
-  return `Olá, ${n}! Tudo bem?\n\nAqui é o Prof. Jazz. Passando para lembrar que a mensalidade da sua Mentoria Individual ${quando}, e o plano precisa ser renovado para seguirmos com o seu acompanhamento.\n\nO valor da renovação é de ${brl(a.valor)}.\n\nAssim que puder, me responda por aqui que eu te envio os dados para o pagamento. Se já tiver feito, por favor, me desconsidere e me mande o comprovante.\n\nObrigado pela confiança. Seguimos juntos rumo à aprovação!\n\nProf. Jazz`;}
+  return `Olá, ${n}! Tudo bem?\n\nAqui é o Prof. Jazz. Passando para lembrar que a mensalidade da sua Assessoria Individual ${quando}, e o plano precisa ser renovado para seguirmos com o seu acompanhamento.\n\nO valor da renovação é de ${brl(a.valor)}.\n\nAssim que puder, me responda por aqui que eu te envio os dados para o pagamento. Se já tiver feito, por favor, me desconsidere e me mande o comprovante.\n\nObrigado pela confiança. Seguimos juntos rumo à aprovação!\n\nProf. Jazz`;}
 const linkWa=a=>{const t=telWa(a.whatsapp);return t?`https://wa.me/${t}?text=${encodeURIComponent(msgCobranca(a))}`:'';};
 function maisMes(v){const d=pData(v||isoD(new Date()));const x=new Date(d.getFullYear(),d.getMonth()+1,d.getDate());if(x.getDate()!==d.getDate())x.setDate(0);return isoD(x);}
 function pagar(a,depois){const prox=maisMes(a.vencimento);
@@ -1603,22 +1603,22 @@ function pagar(a,depois){const prox=maisMes(a.vencimento);
     const a2=await SB.from('mentorados').update({vencimento:f.prox.value}).eq('email',a.email);
     if(a1.error||a2.error){d.querySelector('.mmsg').textContent=(a1.error||a2.error).message;return;}fecha();depois&&depois();};}
 function editaMensal(a,depois){
-  const [d,fecha]=mdlg(`<div class="mtop"><h3>Dados da mentoria</h3><p>${esc(a.nome)}</p></div><form class="mfm"><label>Nome completo<input name="nome" value="${esc(a.nome)}" required></label><div class="m3"><label>Valor mensal (R$)<input name="valor" inputmode="decimal" value="${a.valor!=null?String(a.valor).replace('.',','):''}" placeholder="700,00"></label><label>Próximo vencimento<input type="date" name="venc" value="${esc(a.vencimento||'')}"></label><label>WhatsApp<input name="whats" value="${esc(a.whatsapp||'')}" placeholder="(34) 99999-9999"></label></div><p class="pend" style="margin:0">O WhatsApp vem do perfil de estudos do aluno; preencha aqui se quiser usar outro número.</p><p class="mmsg"></p><div class="mbt"><button class="btn pri" type="submit">Salvar</button><button class="btn" type="button" data-fecha>Cancelar</button></div></form>`);
+  const [d,fecha]=mdlg(`<div class="mtop"><h3>Dados da assessoria</h3><p>${esc(a.nome)}</p></div><form class="mfm"><label>Nome completo<input name="nome" value="${esc(a.nome)}" required></label><div class="m3"><label>Valor mensal (R$)<input name="valor" inputmode="decimal" value="${a.valor!=null?String(a.valor).replace('.',','):''}" placeholder="700,00"></label><label>Próximo vencimento<input type="date" name="venc" value="${esc(a.vencimento||'')}"></label><label>WhatsApp<input name="whats" value="${esc(a.whatsapp||'')}" placeholder="(34) 99999-9999"></label></div><p class="pend" style="margin:0">O WhatsApp vem do perfil de estudos do aluno; preencha aqui se quiser usar outro número.</p><p class="mmsg"></p><div class="mbt"><button class="btn pri" type="submit">Salvar</button><button class="btn" type="button" data-fecha>Cancelar</button></div></form>`);
   const f=d.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const val=f.valor.value.trim()?parseFloat(f.valor.value.replace(/\./g,'').replace(',','.')):null;
     const {error}=await SB.from('mentorados').update({nome:f.nome.value.trim(),valor:isNaN(val)?null:val,vencimento:f.venc.value||null,whatsapp:f.whats.value.trim()||null}).eq('email',a.email);
     if(error){d.querySelector('.mmsg').textContent=error.message;return;}fecha();depois&&depois();};}
 function cobrancasHTML(L){const C=L.filter(a=>a.email!==EXEMPLO&&a.vencimento&&['vencido','hoje','vence'].includes(stVenc(a.vencimento).tipo)).sort((x,y)=>x.vencimento<y.vencimento?-1:1);
   if(!C.length)return '';
-  return `<section class="cobr"><div class="cobh"><span class="hico" style="background:#E5484D">${ICO.cal}</span><div><b>Mensalidades para renovar</b><small>${C.length} aluno${C.length>1?'s':''} com a mentoria vencendo ou vencida</small></div></div>
-   <div class="cobl">${C.map(a=>{const s=stVenc(a.vencimento),lk=linkWa(a);return `<div class="cobi ${s.tipo}"><div class="cobt"><b>${esc(a.nome)}</b><span>${s.tipo==='vencido'?ICO3('alerta')+' Mentoria vencida':ICO3('ampulheta')+' Mentoria vencendo'}: ${quandoVence(a.vencimento)}${a.valor!=null?' · '+brl(a.valor):''}</span></div>
+  return `<section class="cobr"><div class="cobh"><span class="hico" style="background:#E5484D">${ICO.cal}</span><div><b>Mensalidades para renovar</b><small>${C.length} aluno${C.length>1?'s':''} com a assessoria vencendo ou vencida</small></div></div>
+   <div class="cobl">${C.map(a=>{const s=stVenc(a.vencimento),lk=linkWa(a);return `<div class="cobi ${s.tipo}"><div class="cobt"><b>${esc(a.nome)}</b><span>${s.tipo==='vencido'?ICO3('alerta')+' Assessoria vencida':ICO3('ampulheta')+' Assessoria vencendo'}: ${quandoVence(a.vencimento)}${a.valor!=null?' · '+brl(a.valor):''}</span></div>
      <div class="mbt">${lk?`<a class="btn wa" href="${lk}" target="_blank" rel="noopener">${ICO.zap} Cobrar no WhatsApp</a>`:'<span class="pend">sem WhatsApp no cadastro</span>'}<button class="btn" data-pg="${esc(a.email)}">✓ Registrar pagamento</button></div></div>`;}).join('')}</div></section>`;}
-/* ---------- mentorados (professor) ---------- */
+/* ---------- alunos (professor) ---------- */
 /* desativar = perde o acesso, mas o histórico fica (ex.: mensalidade não paga); reativar devolve tudo como estava */
 function desativar(a,depois){
-  const [d,fecha]=mdlg(`<div class="mtop" style="--c:#E5484D"><h3>Desativar o acesso</h3><p>${esc(a.nome)}</p></div><div class="mfm"><p style="margin:0">O aluno deixa de entrar na plataforma (Sala de Estudos, Banco, Caderno, mentoria, tudo). Ao tentar entrar, ele vê: “Seu acesso está temporariamente desativado. Fale com o Prof. Jazz.”</p><p style="margin:0">Todo o histórico fica guardado: plano, sessões, questões, Caderno de Erros, encontros, pagamentos e conquistas. Quando ele pagar, é só clicar em <b>Reativar</b>.</p><p class="mmsg"></p><div class="mbt"><button class="btn pri" type="button" data-ok style="background:#E5484D;border-color:#E5484D">Desativar o acesso</button><button class="btn" type="button" data-fecha>Cancelar</button></div></div>`,'#E5484D');
+  const [d,fecha]=mdlg(`<div class="mtop" style="--c:#E5484D"><h3>Desativar o acesso</h3><p>${esc(a.nome)}</p></div><div class="mfm"><p style="margin:0">O aluno deixa de entrar na plataforma (Sala de Estudos, Banco, Caderno, assessoria, tudo). Ao tentar entrar, ele vê: “Seu acesso está temporariamente desativado. Fale com o Prof. Jazz.”</p><p style="margin:0">Todo o histórico fica guardado: plano, sessões, questões, Caderno de Erros, encontros, pagamentos e conquistas. Quando ele pagar, é só clicar em <b>Reativar</b>.</p><p class="mmsg"></p><div class="mbt"><button class="btn pri" type="button" data-ok style="background:#E5484D;border-color:#E5484D">Desativar o acesso</button><button class="btn" type="button" data-fecha>Cancelar</button></div></div>`,'#E5484D');
   d.querySelector('[data-ok]').onclick=async()=>{const {error}=await SB.from('mentorados').update({desativado_em:new Date().toISOString()}).eq('email',a.email);if(error){d.querySelector('.mmsg').textContent=error.message;return;}fecha();depois&&depois();};}
 function reativar(a,depois){const venc=a.vencimento&&stVenc(a.vencimento).tipo==='vencido';
-  const [d,fecha]=mdlg(`<div class="mtop" style="--c:#1BAF7A"><h3>Reativar o acesso</h3><p>${esc(a.nome)}</p></div><div class="mfm"><p style="margin:0">O aluno volta a entrar com o mesmo e-mail e a mesma senha, e encontra tudo como estava.</p>${venc?'<label style="display:flex;gap:8px;align-items:center;font-weight:600;margin:0"><input type="checkbox" data-pg checked style="width:18px;height:18px;margin:0"> Registrar o pagamento agora (a mentoria está vencida)</label>':''}<p class="mmsg"></p><div class="mbt"><button class="btn pri" type="button" data-ok>Reativar</button><button class="btn" type="button" data-fecha>Cancelar</button></div></div>`,'#1BAF7A');
+  const [d,fecha]=mdlg(`<div class="mtop" style="--c:#1BAF7A"><h3>Reativar o acesso</h3><p>${esc(a.nome)}</p></div><div class="mfm"><p style="margin:0">O aluno volta a entrar com o mesmo e-mail e a mesma senha, e encontra tudo como estava.</p>${venc?'<label style="display:flex;gap:8px;align-items:center;font-weight:600;margin:0"><input type="checkbox" data-pg checked style="width:18px;height:18px;margin:0"> Registrar o pagamento agora (a assessoria está vencida)</label>':''}<p class="mmsg"></p><div class="mbt"><button class="btn pri" type="button" data-ok>Reativar</button><button class="btn" type="button" data-fecha>Cancelar</button></div></div>`,'#1BAF7A');
   d.querySelector('[data-ok]').onclick=async()=>{const {error}=await SB.from('mentorados').update({desativado_em:null}).eq('email',a.email);if(error){d.querySelector('.mmsg').textContent=error.message;return;}
     const pg=d.querySelector('[data-pg]');fecha();if(pg&&pg.checked)pagar(a,depois);else depois&&depois();};}
 async function mLista(){const {data,error}=await SB.rpc('m_lista');if(error)throw error;MLISTA=data||[];return MLISTA;}
@@ -1632,10 +1632,10 @@ async function telaMentorados(){abas('tabResp');$('app').innerHTML='<p class="pe
     return `<button class="mcard" data-e="${esc(a.email)}" data-n="${esc(a.nome)}">${AVMM[String(a.email).toLowerCase()]&&window.Gami?Gami.avHtml(AVMM[String(a.email).toLowerCase()],a.nome,44):`<span class="mav">${esc(iniciais(a.nome))}</span>`}<span class="mci"><b>${esc(a.nome)}</b><small>${esc(a.email)}</small>
       <span class="mtags">${a.desativado_em?'<i class="t ruim">acesso desativado</i>':''}${(()=>{const v=stVenc(a.vencimento);return !v||a.email===EXEMPLO?'':v.tipo==='vencido'?`<i class="t ruim">vencida ${dm(pData(a.vencimento))}</i>`:v.tipo==='ok'?`<i class="t">vence ${dm(pData(a.vencimento))}</i>`:`<i class="t amv">vence ${dm(pData(a.vencimento))}</i>`;})()}${a.email===EXEMPLO?'<i class="t am">para testar</i>':a.cadastrado?'<i class="t ok">já entrou</i>':'<i class="t">ainda não entrou</i>'}${a.checkup_em?'<i class="t ok">perfil enviado</i>':'<i class="t">perfil pendente</i>'}</span>
       <span class="mbar"><em style="width:${pct}%"></em></span><small>${a.itens?`Plano: ${a.feitos} de ${a.itens} assuntos (${pct}%)`:'Plano ainda não montado'} · ${a.proximo?'próximo encontro '+dm(pData(a.proximo))+(a.proximo===hojeS?' (hoje)':''):'sem encontro marcado'}</small></span><span class="seta">›</span></button>`;};
-  $('app').innerHTML=`<div class="intro"><h2>Mentoria individual</h2><p>Os seus alunos da mentoria individual. Clique num aluno para entrar na área dele: você vê tudo como ele vê e, além disso, monta o plano, marca os encontros e envia os materiais.</p></div>
+  $('app').innerHTML=`<div class="intro"><h2>Assessoria individual</h2><p>Os seus alunos da assessoria individual. Clique num aluno para entrar na área dele: você vê tudo como ele vê e, além disso, monta o plano, marca os encontros e envia os materiais.</p></div>
    ${cobrancasHTML(L)}
-   <div class="mk"><div><b>${reais.length}</b><span>mentorados</span></div><div><b>${ent}</b><span>já entraram</span></div><div><b>${perf}</b><span>enviaram o perfil</span></div><div><b>${prox}</b><span>encontros nos próximos 7 dias</span></div></div>
-   <div class="mgrid">${reais.map(card).join('')||'<div class="intro"><p class="pend" style="margin:0">Nenhum mentorado ainda. Cadastre o primeiro na aba Cadastro.</p></div>'}</div>
+   <div class="mk"><div><b>${reais.length}</b><span>alunos</span></div><div><b>${ent}</b><span>já entraram</span></div><div><b>${perf}</b><span>enviaram o perfil</span></div><div><b>${prox}</b><span>encontros nos próximos 7 dias</span></div></div>
+   <div class="mgrid">${reais.map(card).join('')||'<div class="intro"><p class="pend" style="margin:0">Nenhum aluno ainda. Cadastre o primeiro na aba Cadastro.</p></div>'}</div>
    ${desat.length?`<h3 style="margin:18px 0 8px">Com acesso desativado (${desat.length})</h3><p class="pend" style="margin:0 0 8px">Não entram na plataforma, mas o histórico está guardado. Reative em Cadastro.</p><div class="mgrid" style="opacity:.72">${desat.map(card).join('')}</div>`:''}
    ${ex?`<div class="mgrid" style="margin-top:6px">${card(ex)}</div>`:''}`;
   $('app').querySelectorAll('.mcard').forEach(b=>b.onclick=()=>entraAluno(b.dataset.e,b.dataset.n));
@@ -1643,11 +1643,11 @@ async function telaMentorados(){abas('tabResp');$('app').innerHTML='<p class="pe
 async function telaCad(){abas('tabCad');$('app').innerHTML='<p class="pend">Carregando…</p>';
   let L;try{L=(await mLista()).filter(a=>a.email!==EXEMPLO);}catch(e){$('app').innerHTML=`<div class="aviso"><p>${esc(e.message)}</p></div>`;return;}
   const fdt=d=>d?new Date(d).toLocaleDateString('pt-BR'):'';
-  $('app').innerHTML=`<div class="cadbox"><h3>Cadastrar aluno da mentoria individual</h3><p class="pend" style="margin:0">O aluno entra pela primeira vez em “Primeiro acesso? Crie sua senha”, com o e-mail cadastrado aqui. Ele cai direto na área da mentoria, com o Banco de Questões e a Sala de Estudos. Ele não vê nada das turmas do PREPARA UFU.</p>
+  $('app').innerHTML=`<div class="cadbox"><h3>Cadastrar aluno da assessoria individual</h3><p class="pend" style="margin:0">O aluno entra pela primeira vez em “Primeiro acesso? Crie sua senha”, com o e-mail cadastrado aqui. Ele cai direto na área da assessoria, com o Banco de Questões e a Sala de Estudos. Ele não vê nada das turmas do PREPARA UFU.</p>
     <form class="cadf" id="mAdd"><input id="mNome" type="text" placeholder="nome completo do aluno" required><input id="mEmail" type="email" placeholder="e-mail do aluno" required><button class="btn pri" type="submit">Cadastrar</button>
     <label class="cadl">Valor mensal (R$)<input id="mValor" inputmode="decimal" placeholder="700,00"></label><label class="cadl">Próximo vencimento<input id="mVenc" type="date"></label>
     <label class="chk" style="grid-column:1/-1"><input type="checkbox" id="mCopia" checked> Já começar com uma cópia do plano de estudos da turma (você ajusta depois)</label></form><p class="cadmsg" id="cadMsg" role="status"></p></div>
-   <div class="cadbox"><h3>Alunos da mentoria (${L.length})</h3><div style="overflow:auto"><table class="cadt"><thead><tr><th>Aluno</th><th>Situação</th><th>Mensalidade</th><th>Plano</th><th></th></tr></thead><tbody>${L.map(a=>`<tr><td><b>${esc(a.nome)}</b><br><span class="em" style="color:var(--muted);font-size:13px">${esc(a.email)}</span></td>
+   <div class="cadbox"><h3>Alunos da assessoria (${L.length})</h3><div style="overflow:auto"><table class="cadt"><thead><tr><th>Aluno</th><th>Situação</th><th>Mensalidade</th><th>Plano</th><th></th></tr></thead><tbody>${L.map(a=>`<tr><td><b>${esc(a.nome)}</b><br><span class="em" style="color:var(--muted);font-size:13px">${esc(a.email)}</span></td>
      <td>${a.desativado_em?`<span class="tg ruim">acesso desativado</span><br><span style="font-size:12px;color:var(--muted)">desde ${fdt(a.desativado_em)}</span><br>`:''}${a.cadastrado?`<span class="tg ok">já criou senha</span>${a.ultimo_acesso?`<br><span style="font-size:12px;color:var(--muted)">último acesso ${fdt(a.ultimo_acesso)}</span>`:''}`:'<span class="tg">ainda não entrou</span>'}</td>
      <td>${a.valor!=null?`<b>${brl(a.valor)}</b>`:'<span style="color:var(--muted)">sem valor</span>'}<br>${a.vencimento?(()=>{const v=stVenc(a.vencimento);return `<span class="tg ${v.tipo==='vencido'?'ruim':v.tipo==='ok'?'':'amv'}">${v.tipo==='vencido'?'vencida em':'vence em'} ${dm(pData(a.vencimento))}</span>`;})():'<span style="font-size:12px;color:var(--muted)">sem vencimento</span>'}</td>
      <td>${a.itens?`${a.itens} assuntos`:'<span style="color:var(--muted)">—</span>'}</td>
@@ -1656,23 +1656,23 @@ async function telaCad(){abas('tabCad');$('app').innerHTML='<p class="pend">Carr
   $('mAdd').onsubmit=async ev=>{ev.preventDefault();const email=$('mEmail').value.trim().toLowerCase(),nome=$('mNome').value.trim().replace(/\s+/g,' ');
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msgf('E-mail inválido.');return;}if(nome.split(' ').length<2){msgf('Escreva o nome completo do aluno.');return;}
     const val=$('mValor').value.trim()?parseFloat($('mValor').value.replace(/\./g,'').replace(',','.')):null;
-    msgf('Cadastrando…');const {error}=await SB.from('mentorados').insert({email,nome,valor:isNaN(val)?null:val,vencimento:$('mVenc').value||null});if(error){msgf(/duplicate/i.test(error.message)?'Este e-mail já está na mentoria.':error.message);return;}
+    msgf('Cadastrando…');const {error}=await SB.from('mentorados').insert({email,nome,valor:isNaN(val)?null:val,vencimento:$('mVenc').value||null});if(error){msgf(/duplicate/i.test(error.message)?'Este e-mail já está na assessoria.':error.message);return;}
     if($('mCopia').checked){const c=await SB.rpc('m_copiar_plano',{p_email:email,p_substituir:true});if(c.error){msgf('Aluno cadastrado, mas o plano não foi copiado: '+c.error.message);return;}}
-    await telaCad();$('cadMsg').textContent='✓ '+nome+' cadastrado(a) na mentoria.';};
+    await telaCad();$('cadMsg').textContent='✓ '+nome+' cadastrado(a) na assessoria.';};
   $('app').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>entraAluno(b.dataset.o,b.dataset.n));
   $('app').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editaMensal(L.find(a=>a.email===b.dataset.ed),telaCad));
   $('app').querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>pagar(L.find(a=>a.email===b.dataset.pg),telaCad));
   $('app').querySelectorAll('[data-z]').forEach(b=>b.onclick=async()=>{const e=b.dataset.z;if(!confirm('Zerar a senha de '+e+'? O aluno vai criar uma nova em “Primeiro acesso”.'))return;const {error}=await SB.rpc('admin_zerar_senha',{e});await telaCad();$('cadMsg').textContent=error?error.message:'Senha zerada: '+e;});
   $('app').querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>desativar(L.find(a=>a.email===b.dataset.ds),telaCad));
   $('app').querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>reativar(L.find(a=>a.email===b.dataset.at),telaCad));
-  $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{const e=b.dataset.r;if(!confirm('Remover '+e+' da mentoria individual? Ele perde o acesso a esta área. O plano, os encontros e os materiais dele ficam guardados.'))return;const {error}=await SB.from('mentorados').delete().eq('email',e);await telaCad();$('cadMsg').textContent=error?error.message:'Removido da mentoria: '+e;});}
-/* Dashboard dos mentorados (professor): escolhe o aluno e abre o Dashboard dele, sem sair da área da mentoria */
+  $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{const e=b.dataset.r;if(!confirm('Remover '+e+' da assessoria individual? Ele perde o acesso a esta área. O plano, os encontros e os materiais dele ficam guardados.'))return;const {error}=await SB.from('mentorados').delete().eq('email',e);await telaCad();$('cadMsg').textContent=error?error.message:'Removido da assessoria: '+e;});}
+/* Dashboard dos alunos (professor): escolhe o aluno e abre o Dashboard dele, sem sair da área da assessoria */
 async function telaDashs(){abas('tabDashs');$('app').innerHTML='<p class="pend">Carregando…</p>';if(window.Gami){try{AVMM=await Gami.avMapa();}catch(e){}}
   let L;try{L=(await mLista()).filter(a=>a.email!==EXEMPLO);}catch(e){$('app').innerHTML=`<div class="aviso"><p>${esc(e.message)}</p></div>`;return;}
   const at=L.filter(a=>!a.desativado_em),ds=L.filter(a=>a.desativado_em);
   const cd=a=>`<button class="mcard" data-d="${esc(a.email)}" data-n="${esc(a.nome)}">${AVMM[String(a.email).toLowerCase()]&&window.Gami?Gami.avHtml(AVMM[String(a.email).toLowerCase()],a.nome,44):`<span class="mav">${esc(iniciais(a.nome))}</span>`}<span class="mci"><b>${esc(a.nome)}</b><small>${a.itens?`Plano: ${a.feitos} de ${a.itens} assuntos (${Math.round(100*a.feitos/a.itens)}%)`:'Plano ainda não montado'}</small>${a.desativado_em?'<span class="mtags"><i class="t ruim">acesso desativado</i></span>':''}</span><span class="seta">›</span></button>`;
-  $('app').innerHTML=`<div class="intro"><h2>Dashboard dos mentorados</h2><p>Escolha o aluno da mentoria individual para ver o Dashboard dele: tempo de estudo, questões, aproveitamento por matéria, plano, conquistas e simulados.</p></div>
-   <div class="mgrid">${at.map(cd).join('')||'<p class="pend">Nenhum mentorado ainda.</p>'}</div>${ds.length?`<h3 style="margin:18px 0 8px">Com acesso desativado</h3><div class="mgrid" style="opacity:.72">${ds.map(cd).join('')}</div>`:''}`;
+  $('app').innerHTML=`<div class="intro"><h2>Dashboard dos alunos</h2><p>Escolha o aluno da assessoria individual para ver o Dashboard dele: tempo de estudo, questões, aproveitamento por matéria, plano, conquistas e simulados.</p></div>
+   <div class="mgrid">${at.map(cd).join('')||'<p class="pend">Nenhum aluno ainda.</p>'}</div>${ds.length?`<h3 style="margin:18px 0 8px">Com acesso desativado</h3><div class="mgrid" style="opacity:.72">${ds.map(cd).join('')}</div>`:''}`;
   $('app').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{EXMODO=true;ALVO=b.dataset.d;ANOME=b.dataset.n;try{mVerSet(({email:ALVO,nome:ANOME}));}catch(e){}menuM();telaDash();window.scrollTo(0,0);});}
 async function telaDash(){abas('tabDash');
   await dashM(ALVO,'');if(!$('tabDash').classList.contains('on'))return;const app=$('app');const w=document.createElement('div');w.className='dashm';while(app.firstChild)w.appendChild(app.firstChild);app.appendChild(w);
@@ -1727,7 +1727,7 @@ async function telaInicio(){abas('tabInicio');$('app').innerHTML='<p class="pend
   if(prox){const d=pData(prox.data),eh=prox.data===hoje;
     encH=`<div class="hcard en"><div class="hh"><span class="hico" style="background:var(--azul)">${ICO.cal}</span><div><span class="hk">Próximo encontro</span><b>${eh?'É hoje!':esc(DSEML[d.getDay()])}</b><small>com o Prof. Jazz</small></div></div>
       <div class="enb"><div class="bigcal"><span>${MESL[d.getMonth()].slice(0,3)}</span><b>${d.getDate()}</b><small>${DSEMC[d.getDay()]}</small></div>
-      <div class="ent"><b>${prox.ini?hhm(prox.ini)+(prox.fim?' – '+hhm(prox.fim):''):'Horário a combinar'}</b><p>${esc(prox.titulo||'Encontro de mentoria')}</p></div></div>
+      <div class="ent"><b>${prox.ini?hhm(prox.ini)+(prox.fim?' – '+hhm(prox.fim):''):'Horário a combinar'}</b><p>${esc(prox.titulo||'Encontro de assessoria')}</p></div></div>
       ${linkOk(prox.link)?`<a class="hbtn pri" href="${esc(prox.link.trim())}" target="_blank" rel="noopener">${ICO.video} Entrar no encontro</a>`:'<p class="hp">O link da reunião aparece aqui.</p>'}</div>`;}
   else encH=`<div class="hcard en"><div class="hh"><span class="hico" style="background:var(--azul)">${ICO.cal}</span><div><span class="hk">Próximo encontro</span><b>Ainda não marcado</b></div></div><p class="hp">${IS_ADMIN?'Marque o primeiro encontro na aba Encontros.':'Assim que o Prof. Jazz marcar o seu próximo encontro, ele aparece aqui com o link da reunião.'}</p>${IS_ADMIN?`<button class="hbtn" data-go="enc">Marcar encontro ${ICO.seta}</button>`:''}</div>`;
   const tiles=[['sala','../estudos/',ICO.timer,'Sala de Estudos','Ligue o cronômetro e registre as suas sessões','#EB6834','#E5484D'],
@@ -1735,30 +1735,30 @@ async function telaInicio(){abas('tabInicio');$('app').innerHTML='<p class="pend
     ['crono',null,ICO.grade,'Cronograma Semanal','A sua semana de estudos organizada, dia a dia','#3A8CCB','#1F4E79'],
     ['plano',null,ICO.livro,'Plano de Estudos','Os assuntos de cada semana, feito só para você','#EB6834','#A8431D'],
     ['banco','../bancodequestoes/',ICO.lista,'Banco de Questões','Provas da UFU de 2011 a 2026, com gabarito','#7B4FC9','#4C2A8C'],
-    ['mat',null,ICO.pasta,'Materiais','Os seus arquivos e os materiais da mentoria','#1BAF7A','#0E7A55'],
+    ['mat',null,ICO.pasta,'Materiais','Os seus arquivos e os materiais da assessoria','#1BAF7A','#0E7A55'],
     ['enc',null,ICO.perfil,'Encontros','Datas, links e combinados com o Prof. Jazz','#7B4FC9','#4C2A8C'],
     ['aulasv','../minhasaulas/',ICO.video,'Minhas Aulas','Videoaulas com resoluções e materiais','#D9434F','#8E1F2A'],
     ['agenda','../aulas/#agenda',ICO.cal,'Agenda de estudos','Planeje cada dia com o seu cronograma e o seu plano','#2E7D74','#1B5049']];
-  $('app').innerHTML=`<section class="mh2"><div class="mhx"><span class="hk2">Mentoria individual · Prof. Jazz</span><h2>${nome?'Olá, '+esc(nome)+'!':'Olá!'}</h2><p>Este é o seu espaço da mentoria: o plano de estudos feito só para você, o cronograma, os encontros e os materiais.</p>
+  $('app').innerHTML=`<section class="mh2"><div class="mhx"><span class="hk2">Assessoria individual · Prof. Jazz</span><h2>${nome?'Olá, '+esc(nome)+'!':'Olá!'}</h2><p>Este é o seu espaço da assessoria: o plano de estudos feito só para você, o cronograma, os encontros e os materiais.</p>
       <div class="mpills"><span><b>${dias}</b> dias para a 1ª fase da UFU</span><span><b>${pctTot}%</b> do plano estudado</span><span><b>${nEnc}</b> encontro${nEnc===1?'':'s'} realizado${nEnc===1?'':'s'}</span></div></div>
     <div class="mhf"><picture><source srcset="../img/jazz.webp" type="image/webp"><img src="../img/jazz.png" alt="Prof. Jazz"></picture></div></section>
-   ${avisa?`<div class="mvenc ${sv.tipo}"><span class="hico">${ICO.alerta}</span><div><b>${sv.tipo==='vencido'?'A sua mentoria precisa ser renovada':sv.tipo==='hoje'?'A sua mentoria vence hoje':'A sua mentoria está perto de vencer'}</b><p>O seu plano da Mentoria Individual ${quandoVence(M.vencimento)}${M.valor!=null?` · renovação: <b>${brl(M.valor)}</b>`:''}. Para continuar com o seu plano de estudos, os encontros e o acompanhamento do Prof. Jazz, fale com ele para renovar.</p></div></div>`:''}
+   ${avisa?`<div class="mvenc ${sv.tipo}"><span class="hico">${ICO.alerta}</span><div><b>${sv.tipo==='vencido'?'A sua assessoria precisa ser renovada':sv.tipo==='hoje'?'A sua assessoria vence hoje':'A sua assessoria está perto de vencer'}</b><p>O seu plano da Assessoria Individual ${quandoVence(M.vencimento)}${M.valor!=null?` · renovação: <b>${brl(M.valor)}</b>`:''}. Para continuar com o seu plano de estudos, os encontros e o acompanhamento do Prof. Jazz, fale com ele para renovar.</p></div></div>`:''}
    ${ck.data?'':`<button class="mperf" data-go="form"><span class="hico" style="background:var(--amarelo);color:#16304F">${ICO.perfil}</span><div><b>Preencha o seu perfil de estudos</b><small>Leva uns 10 minutos. Com ele o Prof. Jazz monta o seu Cronograma Semanal.</small></div>${ICO.seta}</button>`}
    <div class="hgrid">${encH}${plano}</div>
    <div class="htiles">${tiles.map(([k,h,ic,t,d,c1,c2])=>`<${h?`a href="${h}"`:`button data-go="${k}"`} class="htile" style="--c1:${c1};--c2:${c2}"><span class="tic">${ic}</span><b>${t}</b><small>${d}</small><span class="tar">${ICO.seta}</span></${h?'a':'button'}>`).join('')}</div>`;
   if(avisa){const proprio=EMAIL===ALVO;const k='bqufu-aviso-venc-'+ALVO;let ja=null;try{ja=proprio?sessionStorage.getItem(k):null;}catch(e){}
     if(!ja){if(proprio){try{sessionStorage.setItem(k,'1');}catch(e){}}const nm=((M.nome||'').split(' ')[0]||'');
-      mdlg(`<div class="mtop" style="--c:${sv.tipo==='vencido'?'#E5484D':'#C9A227'}"><h3>${sv.tipo==='vencido'?'Hora de renovar a sua mentoria':'Sua mentoria está vencendo'}</h3><p>Mentoria Individual · Prof. Jazz</p></div><div class="mfm"><p style="margin:0;font-size:16px;line-height:1.55">${nm?esc(nm)+', o':'O'} seu plano da Mentoria Individual <b>${quandoVence(M.vencimento)}</b>.${M.valor!=null?` O valor da renovação é de <b>${brl(M.valor)}</b>.`:''}</p><p style="margin:0;color:var(--muted)">Para continuar com o seu plano de estudos, os encontros e todo o acompanhamento, fale com o Prof. Jazz para renovar. Seguimos juntos rumo à aprovação!</p><div class="mbt"><button class="btn pri" data-fecha>Entendi</button></div></div>`,sv.tipo==='vencido'?'#E5484D':'#C9A227');}}
+      mdlg(`<div class="mtop" style="--c:${sv.tipo==='vencido'?'#E5484D':'#C9A227'}"><h3>${sv.tipo==='vencido'?'Hora de renovar a sua assessoria':'Sua assessoria está vencendo'}</h3><p>Assessoria Individual · Prof. Jazz</p></div><div class="mfm"><p style="margin:0;font-size:16px;line-height:1.55">${nm?esc(nm)+', o':'O'} seu plano da Assessoria Individual <b>${quandoVence(M.vencimento)}</b>.${M.valor!=null?` O valor da renovação é de <b>${brl(M.valor)}</b>.`:''}</p><p style="margin:0;color:var(--muted)">Para continuar com o seu plano de estudos, os encontros e todo o acompanhamento, fale com o Prof. Jazz para renovar. Seguimos juntos rumo à aprovação!</p><div class="mbt"><button class="btn pri" data-fecha>Entendi</button></div></div>`,sv.tipo==='vencido'?'#E5484D':'#C9A227');}}
   const go={plano:()=>telaPlano(),form:telaForm,crono:telaCrono,mat:telaMat,enc:telaEnc,dash:telaDash};$('app').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go[b.dataset.go]());}
 
 /* ---------- encontros ---------- */
 async function telaEnc(){abas('tabEnc');$('app').innerHTML='<p class="pend">Carregando…</p>';
   const {data,error}=await SB.from('m_encontros').select('*').eq('email',ALVO).order('data').order('ini');if(error){$('app').innerHTML=`<div class="aviso"><p>${esc(error.message)}</p></div>`;return;}
   const hoje=isoD(new Date()),E=data||[],fut=E.filter(e=>e.data>=hoje),pas=E.filter(e=>e.data<hoje).reverse();
-  const item=(e,futuro)=>`<article class="menc${futuro?' fut':''}"><span class="mdia"><b>${pData(e.data).getDate()}</b><small>${MESL[pData(e.data).getMonth()].slice(0,3)}</small></span><div class="mtx"><b>${e.data===hoje?'Hoje':esc(dataLonga(e.data))}${e.ini?` · ${hhm(e.ini)}${e.fim?'–'+hhm(e.fim):''}`:''}</b><span>${esc(e.titulo||'Encontro de mentoria')}</span>
+  const item=(e,futuro)=>`<article class="menc${futuro?' fut':''}"><span class="mdia"><b>${pData(e.data).getDate()}</b><small>${MESL[pData(e.data).getMonth()].slice(0,3)}</small></span><div class="mtx"><b>${e.data===hoje?'Hoje':esc(dataLonga(e.data))}${e.ini?` · ${hhm(e.ini)}${e.fim?'–'+hhm(e.fim):''}`:''}</b><span>${esc(e.titulo||'Encontro de assessoria')}</span>
      ${e.combinados?`<div class="mcomb"><small>Combinados</small><p>${esc(e.combinados)}</p></div>`:''}
      <div class="mbt">${futuro&&linkOk(e.link)?`<a class="btn pri" href="${esc(e.link.trim())}" target="_blank" rel="noopener" style="text-decoration:none">${ICO3('entrar_no_encontro')} Entrar no encontro</a>`:''}${IS_ADMIN?`<button class="btn" data-ed="${e.id}">${ICO3('editar')} Alterar</button><button class="btn" data-del="${e.id}">Excluir</button>`:''}</div></div></article>`;
-  $('app').innerHTML=`<div class="intro"><h2>Encontros</h2><p>${IS_ADMIN?`Os encontros de mentoria de ${esc(ANOME)}. O aluno vê a data, o horário, o assunto, o link da reunião e os combinados.`:'Os seus encontros de mentoria com o Prof. Jazz. No dia, entre pelo botão “Entrar no encontro”. Os combinados de cada encontro ficam registrados aqui.'}</p>${IS_ADMIN?'<button class="btn pri" id="encNovo" style="margin-top:10px">+ Marcar encontro</button>':''}</div>
+  $('app').innerHTML=`<div class="intro"><h2>Encontros</h2><p>${IS_ADMIN?`Os encontros de assessoria de ${esc(ANOME)}. O aluno vê a data, o horário, o assunto, o link da reunião e os combinados.`:'Os seus encontros de assessoria com o Prof. Jazz. No dia, entre pelo botão “Entrar no encontro”. Os combinados de cada encontro ficam registrados aqui.'}</p>${IS_ADMIN?'<button class="btn pri" id="encNovo" style="margin-top:10px">+ Marcar encontro</button>':''}</div>
    <h3 class="msub">Próximos</h3>${fut.map(e=>item(e,true)).join('')||'<p class="pend">Nenhum encontro marcado.</p>'}
    ${pas.length?`<h3 class="msub">Encontros anteriores</h3>${pas.map(e=>item(e,false)).join('')}`:''}`;
   if(IS_ADMIN){$('encNovo').onclick=()=>editaEnc(null);$('app').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editaEnc(E.find(e=>e.id===+b.dataset.ed)));
@@ -1788,12 +1788,12 @@ async function mCarrega(){const [p,a]=await Promise.all([SB.from('m_pastas').sel
 const cardMP=x=>{const ns=mFilhos(x.id).length;return `<button class="mpasta" data-p="${x.id}"><span class="mpi">${ICO3('pasta')}</span><b>${esc(x.nome)}</b>${x.descricao?`<small>${esc(x.descricao)}</small>`:''}<span class="mpc">${ns?ns+' subpasta(s) · ':''}${mCnt(x.id)} arquivo(s) · ${x.email?'só '+(IS_ADMIN?'deste aluno':'sua'):'para todos'}</span></button>`;};
 async function listaPastas(gerais){$('app').innerHTML='<p class="pend">Carregando…</p>';if(/^#(materiais|gerais)\//.test(location.hash))history.replaceState(null,'',gerais?'#gerais':'#materiais');await mCarrega();
   const L=mFilhos(null).filter(x=>gerais?!x.email:(!x.email||x.email===ALVO)).sort((x,y)=>(x.email?0:1)-(y.email?0:1));
-  $('app').innerHTML=`<div class="intro"><h2>${gerais?'Materiais para todos os mentorados':'Materiais'}</h2><p>${gerais?'Pastas que aparecem para todos os alunos da mentoria individual.':IS_ADMIN?`Pastas só de ${esc(ANOME)} e as pastas para todos os mentorados.`:'Os seus materiais da mentoria: os arquivos só seus e os materiais para todos os alunos da mentoria.'}</p>${IS_ADMIN?`<button class="btn pri" id="pNova" style="margin-top:10px">+ Nova pasta ${gerais?'para todos':'só para '+esc((ANOME||'').split(' ')[0])}</button>`:''}</div>
+  $('app').innerHTML=`<div class="intro"><h2>${gerais?'Materiais para todos os alunos':'Materiais'}</h2><p>${gerais?'Pastas que aparecem para todos os alunos da assessoria individual.':IS_ADMIN?`Pastas só de ${esc(ANOME)} e as pastas para todos os alunos.`:'Os seus materiais da assessoria: os arquivos só seus e os materiais para todos os alunos da assessoria.'}</p>${IS_ADMIN?`<button class="btn pri" id="pNova" style="margin-top:10px">+ Nova pasta ${gerais?'para todos':'só para '+esc((ANOME||'').split(' ')[0])}</button>`:''}</div>
    <div class="mpastas">${L.map(cardMP).join('')||'<p class="pend">Nenhuma pasta ainda.</p>'}</div>`;
   if(IS_ADMIN)$('pNova').onclick=()=>editaPasta(null,gerais,null);
   $('app').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>abrePastaM(MP.find(x=>x.id===b.dataset.p),gerais));}
 function editaPasta(p,gerais,pai){const novo=!p;const ppai=pai?MP.find(x=>x.id===pai):null;
-  const [d,fecha]=mdlg(`<div class="mtop"><h3>${novo?(pai?'Nova subpasta':'Nova pasta'):'Alterar pasta'}</h3><p>${ppai?'dentro de '+esc(ppai.nome)+' · ':''}${(p?!p.email:(ppai?!ppai.email:gerais))?'Para todos os mentorados':'Só para '+esc(ANOME)}</p></div><form class="mfm"><label>Nome da ${pai?'subpasta':'pasta'}<input name="nome" value="${esc(p?p.nome:'')}" required></label><label>Descrição <small>(opcional)</small><input name="descricao" value="${esc(p&&p.descricao||'')}"></label><p class="mmsg"></p><div class="mbt"><button class="btn pri" type="submit">Salvar</button><button class="btn" type="button" data-fecha>Cancelar</button></div></form>`);
+  const [d,fecha]=mdlg(`<div class="mtop"><h3>${novo?(pai?'Nova subpasta':'Nova pasta'):'Alterar pasta'}</h3><p>${ppai?'dentro de '+esc(ppai.nome)+' · ':''}${(p?!p.email:(ppai?!ppai.email:gerais))?'Para todos os alunos':'Só para '+esc(ANOME)}</p></div><form class="mfm"><label>Nome da ${pai?'subpasta':'pasta'}<input name="nome" value="${esc(p?p.nome:'')}" required></label><label>Descrição <small>(opcional)</small><input name="descricao" value="${esc(p&&p.descricao||'')}"></label><p class="mmsg"></p><div class="mbt"><button class="btn pri" type="submit">Salvar</button><button class="btn" type="button" data-fecha>Cancelar</button></div></form>`);
   const f=d.querySelector('form');f.onsubmit=async ev=>{ev.preventDefault();const row={nome:f.nome.value.trim(),descricao:f.descricao.value.trim()||null};if(novo){row.email=ppai?ppai.email:(gerais?null:ALVO);row.parent=pai||null;}
     const r=novo?await SB.from('m_pastas').insert(row).select().single():await SB.from('m_pastas').update(row).eq('id',p.id).select().single();
     if(r.error){d.querySelector('.mmsg').textContent=r.error.message;return;}fecha();await mCarrega();abrePastaM(r.data,gerais);};}
@@ -1852,10 +1852,10 @@ async function puxaTurmas(p,gerais){const [a,b,c]=await Promise.all([SB.from('pa
 async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!session){location.replace('/?volta='+encodeURIComponent(location.pathname+location.hash));return;}
   EMAIL=(session.user.email||'').toLowerCase();IS_ADMIN=EMAIL===ADMIN;IS_STAFF=IS_ADMIN;$('gate').hidden=true;
   const {data:ar}=await SB.rpc('minhas_areas');
-  if(!ar||!ar.mentoria){let des=false;try{des=!!(await SB.rpc('acesso_desativado')).data;}catch(e){}$('app').innerHTML=`<div class="aviso"><h2>Área da Mentoria Individual</h2><p>${des?'Seu acesso está temporariamente desativado. Fale com o Prof. Jazz.':'Esta área é exclusiva dos alunos da mentoria individual com o Prof. Jazz.'}</p><p><a class="btn pri" href="/" style="text-decoration:none">Voltar ao início</a></p></div>`;return;}
+  if(!ar||!ar.mentoria){let des=false;try{des=!!(await SB.rpc('acesso_desativado')).data;}catch(e){}$('app').innerHTML=`<div class="aviso"><h2>Área da Assessoria Individual</h2><p>${des?'Seu acesso está temporariamente desativado. Fale com o Prof. Jazz.':'Esta área é exclusiva dos alunos da assessoria individual com o Prof. Jazz.'}</p><p><a class="btn pri" href="/" style="text-decoration:none">Voltar ao início</a></p></div>`;return;}
   window.AMBAS=!!(ar.turma&&ar.mentoria);$('lkAreas').hidden=!AMBAS;
   ALVO=EMAIL;
-  /* menu lateral da área da mentoria: estas abas saem da área do aluno que está aberta e voltam à visão de professor */
+  /* menu lateral da área da assessoria: estas abas saem da área do aluno que está aberta e voltam à visão de professor */
   const sai=f=>()=>{if(EXMODO||PURO){PURO=false;IS_ADMIN=EMAIL===ADMIN;EXMODO=false;ALVO=EMAIL;ANOME='';try{sessionStorage.removeItem('bqufu-mentoria-ver');sessionStorage.removeItem('bqufu-mentoria-puro');}catch(e){}menuM();}f();window.scrollTo(0,0);};
   $('tabResp').onclick=sai(telaMentorados);$('tabCad').onclick=sai(telaCad);$('tabGerais').onclick=sai(telaGerais);$('tabDashs').onclick=sai(telaDashs);$('tabExM').onclick=sai(()=>modoExemplo(true));$('tabInicio').onclick=telaInicio;$('tabRaio').onclick=telaRaio;$('tabDash').onclick=telaDash;$('tabPlano').onclick=()=>telaPlano();$('tabCrono').onclick=telaCrono;$('tabEnc').onclick=telaEnc;$('tabMat').onclick=telaMat;$('tabForm').onclick=telaForm;$('tabFaq').onclick=telaFaq;
   $('exSair').onclick=saiAluno;$('exTroca').onclick=saiAluno;
@@ -2046,9 +2046,9 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1797025239" defer></script>
-<script src="../js/gamificacao.js?v=1797025239" defer></script>
-<script src="../js/menu.js?v=1797025239" defer></script>
-<script src="../js/barras.js?v=1797025239" defer></script>
+<script src="../js/presenca.js?v=1797025996" defer></script>
+<script src="../js/gamificacao.js?v=1797025996" defer></script>
+<script src="../js/menu.js?v=1797025996" defer></script>
+<script src="../js/barras.js?v=1797025996" defer></script>
 </body>
 </html>

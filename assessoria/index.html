@@ -464,9 +464,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1797025239"></script>
-<script src="../js/estatisticas.js?v=1797025239"></script>
-<script>(function(){var V='1797025239';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1797025996"></script>
+<script src="../js/estatisticas.js?v=1797025996"></script>
+<script>(function(){var V='1797025996';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -1091,11 +1091,11 @@ function gerar0(p,aj,enxuto){
   let dom=[[Math.max(W+30,420),720]];fixosDia('Dom').forEach(f=>dom=subtrai(dom,f.ini-15,f.fim+15));
   const dm=dom.sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];
   const domMin=Math.round((HD['Dom']||0)*60);
-  if(domMin<60)out.avisos.push('Você não estuda no domingo. O domingo de manhã é o momento das provas antigas e dos simulados: converse sobre isso com o seu mentor.');
+  if(domMin<60)out.avisos.push('Você não estuda no domingo. O domingo de manhã é o momento das provas antigas e dos simulados: converse sobre isso com o seu assessor.');
   else if(dm&&dm[1]-dm[0]>=60)out.dias['Dom'].push({tipo:'sim',ini:dm[0],fim:Math.min(dm[1],dm[0]+Math.min(240,domMin)),label:'Simulado · provas antigas da UFU · matéria atrasada'});
-  else if(domMin>=60)out.avisos.push('Seus compromissos de domingo de manhã não deixam espaço para o simulado/provas antigas. Vamos ajustar isso no encontro com o mentor.');
+  else if(domMin>=60)out.avisos.push('Seus compromissos de domingo de manhã não deixam espaço para o simulado/provas antigas. Vamos ajustar isso no encontro com o assessor.');
   {const ok=new Set([...plano,red].filter(x=>x.feito>=x.v||x.feito===0).map(x=>x.n));const lst=[...new Set(falta.filter(n=>!ok.has(n)))];
-   if(lst.length)out.avisos.unshift('A quantidade de horas que você estuda é insuficiente para a quantidade de conteúdos que você precisa estudar: algumas matérias apareceriam mais vezes se você tivesse mais tempo ('+lst.join(', ')+'). Vamos rever o seu tempo de estudo no encontro com o mentor.');}
+   if(lst.length)out.avisos.unshift('A quantidade de horas que você estuda é insuficiente para a quantidade de conteúdos que você precisa estudar: algumas matérias apareceriam mais vezes se você tivesse mais tempo ('+lst.join(', ')+'). Vamos rever o seu tempo de estudo no encontro com o assessor.');}
   out.resumo=[...plano,red].map(x=>({n:x.n,k:x.k,v:x.feito,pedido:x.v,min:x.feito*x.dur,why:x.why}));
   out.revMin=DS.slice(0,6).reduce((s,d)=>s+out.dias[d].filter(b=>b.tipo==='rev').reduce((a,b)=>a+b.fim-b.ini,0),0);
   out.curso=pc;return {out,plano,red};}
@@ -1116,7 +1116,7 @@ function gerar(p){
   const tg={};trocas.forEach(([y,de,para])=>{tg[y]=tg[y]?[tg[y][0],para]:[de,para];});
   const ganharam=[...new Set(trocas.map(t=>t[3]))].filter(n=>!fim.includes(n));
   if(trocas.length&&ganharam.length)out.avisos.push('Precisamos diminuir '+Object.entries(tg).map(([y,[de,para]])=>`${y} (de ${vz(de)} para ${vz(para)})`).join(', ')+', porque faltou tempo para '+ganharam.join(', ')+'. Toda matéria precisa aparecer pelo menos uma vez na semana.');
-  if(fim.length)out.avisos.push(`Não coube ${fim.join(', ')} nem uma vez na semana. Toda matéria precisa aparecer pelo menos uma vez: aumente as suas horas de estudo no perfil ou fale com o seu mentor.`);
+  if(fim.length)out.avisos.push(`Não coube ${fim.join(', ')} nem uma vez na semana. Toda matéria precisa aparecer pelo menos uma vez: aumente as suas horas de estudo no perfil ou fale com o seu assessor.`);
   if(enxuto)out.avisos.push('Como o seu tempo de estudo está curto, os blocos ficaram de 1h para caber todas as matérias.');
   if(!totSem)out.avisos=['No Perfil de estudos, de segunda a sábado está marcado “Não estudo”, por isso o cronograma ficou sem matérias. Atualize as horas de estudo de cada dia no Perfil de estudos: o cronograma é montado de novo na hora.'];
   return out;}
@@ -1296,7 +1296,7 @@ const EXEMPLO_RESP={nome:'Aluno Exemplo',whats:'(34) 99999-0000',cidade:'Uberlâ
  aulas_mat:'Ao vivo',horas_dia:{Seg:'4 h 30',Ter:'4 h 30',Qua:'4 h',Qui:'4 h 30',Sex:'4 h 30',Sáb:'4 h',Dom:'3 h'},disp:['Segunda|Tarde','Segunda|Noite','Terça|Tarde','Terça|Noite','Quarta|Tarde','Quinta|Tarde','Quinta|Noite','Sexta|Tarde','Sexta|Noite','Sábado|Manhã','Sábado|Tarde','Domingo|Manhã'],melhor_periodo:['Tarde','Noite'],
  local_principal:'No meu quarto',rev_tempo:'30 min',simulados:'Às vezes',
  nivel:{'Matemática':4,'Física':3,'Química':3,'Biologia':2,'Língua Portuguesa':2,'Literatura':3,'Língua estrangeira':1,'História':2,'Geografia':2,'Filosofia':3,'Sociologia':2,'Redação':3},redacao_freq:'A cada 15 dias',obstaculos:['Celular e redes sociais','Cansaço']};
-/* aluno em foco da visão de professor: o último aluno escolhido em qualquer tela (Alunos, Dashboard, Ver como aluno, Mentoria) continua escolhido nas outras e ao atualizar a página */
+/* aluno em foco da visão de professor: o último aluno escolhido em qualquer tela (Alunos, Dashboard, Ver como aluno, Assessoria) continua escolhido nas outras e ao atualizar a página */
 function focoGet(){try{return JSON.parse(localStorage.getItem('bqufu-foco')||'null');}catch(e){return null;}}
 function focoSet(email,nome){try{if(email&&email!==EXEMPLO)localStorage.setItem('bqufu-foco',JSON.stringify({email,nome:nome||email,t:Date.now()}));}catch(e){}}
 function verGet(){const fo=focoGet();if(fo&&fo.email)return fo;try{return JSON.parse(sessionStorage.getItem('bqufu-ver')||'null');}catch(e){return null;}}
@@ -1322,8 +1322,8 @@ async function exemploAcoes(){
     await SB.from('cronograma').delete().eq('email',EXEMPLO);await SB.from('checkup').delete().eq('email',EXEMPLO);$('tabCrono').hidden=true;telaForm();};}
 const FAQ=[
  ['Primeiros passos',[
-  ['O que é o perfil de estudos?','É o seu raio-x: a sua rotina, os seus compromissos, quantas horas você estuda em cada dia, as suas dificuldades e o seu curso. Com essas respostas o site monta o seu Cronograma Semanal, e o Prof. Jazz usa tudo isso no seu encontro de mentoria.'],
-  ['O que é o Cronograma Semanal?','É a sua semana de estudos já organizada, dia a dia e com horário: os seus compromissos (escola, cursinho, academia, PREPARA UFU…) e, nos horários livres, as matérias que você vai estudar. É um ponto de partida: ele será totalmente validado no seu encontro com o mentor.'],
+  ['O que é o perfil de estudos?','É o seu raio-x: a sua rotina, os seus compromissos, quantas horas você estuda em cada dia, as suas dificuldades e o seu curso. Com essas respostas o site monta o seu Cronograma Semanal, e o Prof. Jazz usa tudo isso no seu encontro de assessoria.'],
+  ['O que é o Cronograma Semanal?','É a sua semana de estudos já organizada, dia a dia e com horário: os seus compromissos (escola, cursinho, academia, PREPARA UFU…) e, nos horários livres, as matérias que você vai estudar. É um ponto de partida: ele será totalmente validado no seu encontro com o assessor.'],
   ['Como os horários das matérias são escolhidos?','A partir da hora em que você acorda, nos horários livres do seu dia (fora da escola, do cursinho e dos outros compromissos), de preferência de manhã e à tarde, respeitando as horas de estudo que você marcou para cada dia. Se um horário não funcionar para você, é só mudar o bloco de lugar.'],
   ['Por que umas matérias aparecem mais vezes que outras?','O cronograma dá mais espaço para as matérias que você marcou como difíceis e para as que pesam mais no seu curso. Matemática, Física e Química sempre aparecem mais vezes. Redação entra uma vez por semana, a revisão entra quase todos os dias e o domingo é para simulado, provas antigas da UFU e matéria atrasada.'],
   ['As aulas do PREPARA UFU contam como tempo de estudo?','Não. As aulas ao vivo (segunda e quinta, 19h–20h30) aparecem como compromisso e não entram nas suas horas de estudo: o seu tempo de estudo é além delas.']]],
@@ -1345,7 +1345,7 @@ const FAQ=[
   ['Posso mudar os compromissos direto no cronograma?','Não. Compromissos vêm do seu perfil de estudos: para mudar, altere o perfil (veja "Mudou um compromisso").'],
   ['Como refaço o cronograma do zero?','Clique em "Montar de novo pelo perfil de estudos". Atenção: isso apaga todas as mudanças que você fez e monta tudo de novo a partir do seu perfil.'],
   ['As minhas mudanças ficam salvas?','Sim, salvam sozinhas: aparece "✓ Salvo às…" ao lado dos botões. O Prof. Jazz vê o seu cronograma e também pode ajustá-lo no seu encontro.'],
-  ['Apareceu "A quantidade de horas que você estuda é insuficiente". E agora?','Significa que as horas que você marcou não comportam todas as matérias de que você precisa. As que ficaram de fora aparecem no aviso. Você pode aumentar as horas no perfil ou conversar com o mentor no seu encontro.'],
+  ['Apareceu "A quantidade de horas que você estuda é insuficiente". E agora?','Significa que as horas que você marcou não comportam todas as matérias de que você precisa. As que ficaram de fora aparecem no aviso. Você pode aumentar as horas no perfil ou conversar com o assessor no seu encontro.'],
   ['Como imprimo ou salvo em PDF?','Clique em "Imprimir / PDF" e, na janela de impressão, escolha a impressora ou "Salvar como PDF".']]],
  ['Acesso',[
   ['Esqueci a minha senha. O que faço?','Fale com o Prof. Jazz: ele zera a sua senha e você cria uma nova em "Primeiro acesso? Crie sua senha", com o mesmo e-mail.'],
@@ -1592,9 +1592,9 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797025239" defer></script>
-<script src="../js/gamificacao.js?v=1797025239" defer></script>
-<script src="../js/menu.js?v=1797025239" defer></script>
-<script src="../js/barras.js?v=1797025239" defer></script>
+<script src="../js/presenca.js?v=1797025996" defer></script>
+<script src="../js/gamificacao.js?v=1797025996" defer></script>
+<script src="../js/menu.js?v=1797025996" defer></script>
+<script src="../js/barras.js?v=1797025996" defer></script>
 </body>
 </html>

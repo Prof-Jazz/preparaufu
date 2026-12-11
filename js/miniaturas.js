@@ -1,4 +1,4 @@
-/* Miniaturas dos documentos em Materiais (Aulas e materiais + pastas da mentoria).
+/* Miniaturas dos documentos em Materiais (Aulas e materiais + pastas da assessoria).
    - Dois modos: "grade" (miniaturas, padrão) e "lista" (como antes). Escolha guardada em localStorage 'bqufu-mat-modo'.
    - A miniatura é a 1ª página do PDF (ou a própria imagem), gerada no navegador do professor quando ele abre a pasta
      e o arquivo ainda não tem; vai para o bucket público "capas" em thumbs/<path>.webp e o caminho fica na coluna "capa".

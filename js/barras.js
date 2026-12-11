@@ -1,6 +1,6 @@
 /* Rótulo das barras dos gráficos (texto dentro da parte colorida: .bt > .bf). Quando o texto não cabe na parte colorida
    (barra curta: "Tranquila", "Fácil", horas do domingo...), ele sai para fora, logo à direita da parte colorida, na cor do
-   texto da página, em vez de aparecer cortado (pedido do Prof. Jazz, 09/12/2026). Vale para Assessoria, Mentoria e Banco. */
+   texto da página, em vez de aparecer cortado (pedido do Prof. Jazz, 09/12/2026). Vale para Assessoria, Assessoria e Banco. */
 (function(){
   var st=document.createElement('style');
   st.textContent='.bt{position:relative}.bt>.bfora{position:absolute;top:0;bottom:0;display:flex;align-items:center;font:700 12px var(--display,inherit);color:var(--ink);white-space:nowrap;pointer-events:none}';
