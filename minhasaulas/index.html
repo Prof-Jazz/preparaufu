@@ -283,7 +283,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app" class="va"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796961594';var K='bqufu-recarga-';
+<script>(function(){var V='1796961676';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -309,7 +309,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796961594"></script>
+<script src="../js/visor.js?v=1796961676"></script>
 <script>
 /* Material da videoaula aceita qualquer arquivo (11/12/2026): PDF e imagem abrem no visor com marca d'água; Word, PowerPoint, Excel etc. só baixam.
    O tipo sai da extensão guardada no path (va_pdfs não tem coluna de tipo). */
@@ -439,12 +439,12 @@ async function telaAula(id){const a=AULAS.find(x=>x.id===id),c=CURSOS.find(x=>x.
   app.innerHTML=`<a class="voltar" href="#c/${c.id}">‹ Voltar para ${esc(c.titulo)}</a>
     <div class="alay"><section class="apan">${a.modulo?`<div class="md">${esc(a.modulo)}</div>`:''}<h2>${esc(a.titulo)}</h2>
       <div id="player"></div>
+      ${IS_ADMIN?'<div style="display:flex;justify-content:flex-end;margin-top:-4px"><button class="btn" id="aEd">Editar aula</button></div>':''}
       <div class="anav"><button class="btn" id="aAnt"${ant?'':' disabled'}>‹ Anterior</button><button class="btn feito${FEITO.has(a.id)?' on':''}" id="aFeito"></button><button class="btn" id="aProx"${prox?'':' disabled'}>Próxima aula ›</button></div>
       <div class="aval" id="aval"></div>
       ${a.descricao?`<div class="adesc">${esc(a.descricao)}</div>`:''}
       <div class="duv" id="duv"></div>
-      <div class="vpdfs" id="vpdfs"></div>
-      ${IS_ADMIN?'<div><button class="btn" id="aEd">Editar aula</button></div>':''}</section>
+      <div class="vpdfs" id="vpdfs"></div></section>
     <aside class="apan side"><h3>Conteúdo da aula</h3><div class="sub">Resoluções, exercícios e materiais desta aula</div><div class="lks" id="lks"><p class="pend">Carregando…</p></div></aside></div>`;
   const marca=()=>{const on=FEITO.has(a.id);$('aFeito').className='btn feito'+(on?' on':'');$('aFeito').innerHTML=(on?'✓ Aula concluída':IC.ok.replace('<svg','<svg width="17" height="17"')+' Marcar como concluída');};marca();
   $('aFeito').onclick=async()=>{const on=FEITO.has(a.id);$('aFeito').disabled=true;
@@ -716,8 +716,8 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
 }
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796961594" defer></script>
-<script src="../js/gamificacao.js?v=1796961594" defer></script>
-<script src="../js/menu.js?v=1796961594" defer></script>
+<script src="../js/presenca.js?v=1796961676" defer></script>
+<script src="../js/gamificacao.js?v=1796961676" defer></script>
+<script src="../js/menu.js?v=1796961676" defer></script>
 </body>
 </html>
