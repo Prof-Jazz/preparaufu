@@ -297,7 +297,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1797025104';var K='bqufu-recarga-';
+<script>(function(){var V='1797025239';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -440,6 +440,7 @@ function painelDia(){const k=SEL,d=parse(k),L=doDia(k),el=$('painelDia'),agora=n
     await carregar();desenha();toastMsg('Horário livre excluído: '+hTxt(ini(a))+' às '+hTxt(fim(a)),async()=>{const r=await SB.from('atendimentos').insert(row);if(r.error){alert('Não foi possível desfazer: '+r.error.message);return;}await carregar();desenha();});});
   el.querySelectorAll('.at').forEach(b=>b.onclick=ev=>{ev.stopPropagation();if(b.dataset.enc){alert('Este encontro foi cadastrado na área da Mentoria individual. Para alterá-lo, abra a Mentoria individual > mentorado > Encontros.');return;}const a=AT.find(x=>x.id===b.dataset.id);if(a)editar(a);});}
 
+function toastOk(t){const o=document.getElementById('tLiv');if(o)o.remove();const d=document.createElement('div');d.id='tLiv';d.className='tliv';d.innerHTML=`<span>${esc(t)}</span>`;document.body.appendChild(d);setTimeout(()=>{if(d.isConnected)d.remove();},3500);}
 function toastMsg(t,desfaz){const o=document.getElementById('tLiv');if(o)o.remove();const d=document.createElement('div');d.id='tLiv';d.className='tliv';
   d.innerHTML=`<span>${esc(t)}</span><button type="button" class="btn">Desfazer</button>`;document.body.appendChild(d);
   d.querySelector('button').onclick=async e=>{e.target.disabled=true;d.remove();await desfaz();};setTimeout(()=>{if(d.isConnected)d.remove();},6000);}
@@ -631,11 +632,10 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
     const idSalvo=alvoId||(novo?((Array.isArray(r.data)?r.data[0]:r.data)||{}).id:a.id);
     if(!r.error&&sobre.length>1){const dentro=sobre.slice(1).filter(b=>ini(b)>=v.s&&fim(b)<=v.e).map(b=>b.id);if(dentro.length)await SB.from('atendimentos').delete().in('id',dentro);}
     bt.disabled=false;if(r.error){msg(/limite de atendimentos/i.test(r.error.message)?r.error.message:'Não foi possível salvar: '+r.error.message);return;}
-    /* A janela NÃO fecha (pedido do Prof. Jazz): reabre já no atendimento salvo (um novo vira edição, sem duplicar),
-       com a confirmação; assim tanto faz salvar antes ou avisar antes. Ele fecha quando quiser. */
     if(MODO==='agenda'){SEL=v.di;const d=parse(v.di);MES=new Date(d.getFullYear(),d.getMonth(),1);}await carregar();desenha();
     const sv=idSalvo?AT.find(b=>b.id===idSalvo):null;fecha();
-    if(sv)editar(sv,null,null,null,aviso?'Salvo e aviso enviado'+(sv.nome?' para '+sv.nome:'')+'.':'Salvo.');};
+    /* salvou → fecha a janela (pedido do Prof. Jazz, 11/12); só um aviso rápido embaixo */
+    if(sv)toastOk('Salvo'+(sv.nome?': '+sv.nome+' · '+dmy(ini(sv))+' '+hTxt(ini(sv)):'.'));};
   f.onsubmit=ev=>{ev.preventDefault();salva(false);};
   if(msg0)msg(msg0,true);
   const ax=dl.querySelector('[data-x=avisa]');if(ax)ax.onclick=()=>salva(true);
@@ -647,7 +647,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797025104" defer></script>
-<script src="../js/menu.js?v=1797025104" defer></script>
+<script src="../js/presenca.js?v=1797025239" defer></script>
+<script src="../js/menu.js?v=1797025239" defer></script>
 </body>
 </html>
