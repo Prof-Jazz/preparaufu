@@ -283,7 +283,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app" class="va"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1796907790';var K='bqufu-recarga-';
+<script>(function(){var V='1796961594';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -309,8 +309,14 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1796907790"></script>
+<script src="../js/visor.js?v=1796961594"></script>
 <script>
+/* Material da videoaula aceita qualquer arquivo (11/12/2026): PDF e imagem abrem no visor com marca d'água; Word, PowerPoint, Excel etc. só baixam.
+   O tipo sai da extensão guardada no path (va_pdfs não tem coluna de tipo). */
+const extArq=f=>((String(f.path||f.name||'').match(/\.([a-z0-9]{1,6})$/i)||[])[1]||'').toLowerCase();
+const MIMEX={pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',bmp:'image/bmp',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',txt:'text/plain',zip:'application/zip',mp3:'audio/mpeg',mp4:'video/mp4'};
+const infoArq=f=>{const e=extArq(f);return {nome:f.nome+(e&&e!=='pdf'?'.'+e:''),tipo:MIMEX[e]||'application/octet-stream'};};
+const icoArq=f=>{const e=extArq(f);return ICO3(e==='pdf'?'pdf':/^(png|jpe?g|gif|webp|bmp|svg|heic)$/.test(e)?'imagem':/^docx?$|^odt$|^rtf$/.test(e)?'word':/^pptx?$|^key$|^odp$/.test(e)?'apresentacao':/^xlsx?$|^csv$|^ods$/.test(e)?'planilha':/^(mp4|mov|webm)$/.test(e)?'video':/^(mp3|m4a|wav|ogg)$/.test(e)?'audio':'material_anexado');};
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
 const $=id=>document.getElementById(id);
@@ -459,13 +465,13 @@ async function telaAula(id){const a=AULAS.find(x=>x.id===id),c=CURSOS.find(x=>x.
 async function montaPdfs(a){const box=$('vpdfs');if(!box)return;const {data}=await SB.from('va_pdfs').select('*').eq('aula',a.id).order('ordem').order('criado');const L=data||[];
   if(location.hash!=='#a/'+a.id)return;if(!L.length){box.innerHTML='';return;}
   await visorQuem(SB);
-  box.innerHTML=`<h3>Material da aula</h3>${L.map(f=>`<div class="vpdf"><div class="vpdf-h"><span class="vpdf-i">PDF</span><b>${esc(f.nome)}</b><span class="vbts">${visorBotoes(f.id,{nome:f.nome,tipo:'application/pdf'})}</span></div><div class="visor" data-vis="${f.id}" hidden></div></div>`).join('')}`;
+  box.innerHTML=`<h3>Material da aula</h3>${L.map(f=>`<div class="vpdf"><div class="vpdf-h"><span class="vpdf-i">${esc((extArq(f)||'arq').toUpperCase())}</span><b>${esc(f.nome)}</b><span class="vbts">${visorBotoes(f.id,infoArq(f))}</span></div><div class="visor" data-vis="${f.id}" hidden></div></div>`).join('')}`;
   const blobDe=async f=>{const {data,error}=await SB.storage.from('materiais').download(f.path);if(error||!data)throw new Error(error?error.message:'arquivo não encontrado');return data;};
-  L.forEach((f,i)=>{const vb=box.querySelector(`[data-vis="${f.id}"]`);if(i<3)visorMostra(vb,()=>blobDe(f),{nome:f.nome,tipo:'application/pdf'});});
-  box.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{const f=L.find(x=>x.id===b.dataset.ver),vb=box.querySelector(`[data-vis="${f.id}"]`);if(!vb.hidden){vb.hidden=true;vb.innerHTML='';return;}visorMostra(vb,()=>blobDe(f),{nome:f.nome,tipo:'application/pdf'});});
-  box.querySelectorAll('[data-baixa]').forEach(b=>b.onclick=async()=>{const f=L.find(x=>x.id===b.dataset.baixa);b.disabled=true;try{await visorBaixa(await blobDe(f),{nome:f.nome,tipo:'application/pdf'});}catch(e){alert('Não foi possível baixar: '+(e.message||e));}b.disabled=false;});
-  const lk=$('lks');if(lk&&!lk.querySelector('.lkpdf')){const nada=lk.querySelector('.nada');if(nada)nada.remove();lk.insertAdjacentHTML('afterbegin',L.map(f=>`<a class="lk lkpdf" href="#" data-ir="${f.id}"><span class="i v" style="font:800 9px var(--body)">PDF</span><span>${esc(f.nome)}</span><span class="ar">↓</span></a>`).join(''));
-    lk.querySelectorAll('[data-ir]').forEach(x=>x.onclick=ev=>{ev.preventDefault();const vb=box.querySelector(`[data-vis="${x.dataset.ir}"]`);if(vb.hidden){const f=L.find(z=>z.id===x.dataset.ir);visorMostra(vb,()=>blobDe(f),{nome:f.nome,tipo:'application/pdf'});}vb.closest('.vpdf').scrollIntoView({behavior:'smooth',block:'start'});});}}
+  L.forEach((f,i)=>{const vb=box.querySelector(`[data-vis="${f.id}"]`);if(i<3&&visorPodeVer(infoArq(f)))visorMostra(vb,()=>blobDe(f),infoArq(f));});
+  box.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{const f=L.find(x=>x.id===b.dataset.ver),vb=box.querySelector(`[data-vis="${f.id}"]`);if(!vb.hidden){vb.hidden=true;vb.innerHTML='';return;}visorMostra(vb,()=>blobDe(f),infoArq(f));});
+  box.querySelectorAll('[data-baixa]').forEach(b=>b.onclick=async()=>{const f=L.find(x=>x.id===b.dataset.baixa);b.disabled=true;try{await visorBaixa(await blobDe(f),infoArq(f));}catch(e){alert('Não foi possível baixar: '+(e.message||e));}b.disabled=false;});
+  const lk=$('lks');if(lk&&!lk.querySelector('.lkpdf')){const nada=lk.querySelector('.nada');if(nada)nada.remove();lk.insertAdjacentHTML('afterbegin',L.map(f=>`<a class="lk lkpdf" href="#" data-ir="${f.id}"><span class="i v" style="font:800 9px var(--body)">${esc((extArq(f)||'arq').toUpperCase().slice(0,4))}</span><span>${esc(f.nome)}</span><span class="ar">↓</span></a>`).join(''));
+    lk.querySelectorAll('[data-ir]').forEach(x=>x.onclick=ev=>{ev.preventDefault();const vb=box.querySelector(`[data-vis="${x.dataset.ir}"]`);const f=L.find(z=>z.id===x.dataset.ir);if(!visorPodeVer(infoArq(f))){blobDe(f).then(b=>visorBaixa(b,infoArq(f))).catch(e=>alert('Não foi possível baixar: '+(e.message||e)));return;}if(vb.hidden)visorMostra(vb,()=>blobDe(f),infoArq(f));vb.closest('.vpdf').scrollIntoView({behavior:'smooth',block:'start'});});}}
 function alertaErro(e){const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div class="box"><div class="top"><h3>Algo deu errado</h3><button class="x">×</button></div><div class="bd"><p>${esc(e.message||e)}</p></div></div>`;document.body.appendChild(d);d.querySelector('.x').onclick=()=>d.remove();}
 
 
@@ -674,7 +680,7 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
     <p class="dica">O vídeo pode ficar como <b>Não listado</b> no YouTube, com a opção “Permitir incorporação” ligada. A miniatura do próprio vídeo aparece para o aluno.</p>
     <label class="f">Descrição (opcional)<textarea name="descricao" maxlength="2000" placeholder="Resumo do que é visto na aula">${esc(a.descricao||'')}</textarea></label>
     <div class="f"><b style="font-size:14px">Conteúdo da aula: links</b><p class="dica" style="margin:0">Resoluções, exercícios e materiais. Aparecem só como link, sem miniatura.</p><div id="lrows" style="display:flex;flex-direction:column;gap:8px"></div><div><button class="btn" type="button" id="lAdd">+ Adicionar link</button></div></div>
-    <div class="f"><b style="font-size:14px">Material em PDF</b><p class="dica" style="margin:0">Listas de exercícios e materiais em PDF. Aparecem abertos embaixo de “Dúvidas e comentários”, com o nome e o e-mail do aluno como marca d'água.</p><div id="prows" style="display:flex;flex-direction:column;gap:6px"></div><div><label class="btn" style="cursor:pointer">+ Adicionar PDF<input type="file" id="pAdd" accept="application/pdf,.pdf" multiple hidden></label></div></div>
+    <div class="f"><b style="font-size:14px">Material da aula (arquivos)</b><p class="dica" style="margin:0">PDF, imagem, Word, PowerPoint, Excel ou outro arquivo. Aparecem embaixo de “Dúvidas e comentários”. PDF e imagem abrem na própria página, com o nome e o e-mail do aluno como marca d'água; os outros o aluno baixa.</p><div id="prows" style="display:flex;flex-direction:column;gap:6px"></div><div><label class="btn" style="cursor:pointer">+ Adicionar arquivo<input type="file" id="pAdd" multiple hidden></label></div></div>
     <label class="f" style="max-width:200px">Posição na seção<input type="number" name="ordem" min="0" step="1" value="${a.ordem}"></label>
     <p class="msg"></p><div class="btns"><button class="btn pri" type="submit">Salvar aula</button>${novo?'':'<button class="btn del" type="button" id="dlA" style="margin-left:auto">Excluir aula</button>'}</div>`);
   const f=d.querySelector('form'),msg=t=>f.querySelector('.msg').textContent=t;
@@ -683,7 +689,7 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
     r.querySelector('.x').onclick=()=>r.remove();$('lrows').appendChild(r);return r;};
   links.forEach(addRow);if(!links.length)addRow();
   let pdfs=[];if(!novo){const r=await SB.from('va_pdfs').select('*').eq('aula',a.id).order('ordem').order('criado');pdfs=r.data||[];}const tirar=[],novos=[];
-  const desenhaP=()=>{$('prows').innerHTML=pdfs.filter(x=>!tirar.includes(x)).map(x=>`<div class="prow"><span>${ICO3('pdf')} ${esc(x.nome)}</span><button type="button" class="x" data-px="${x.id}" aria-label="Remover PDF">×</button></div>`).join('')+novos.map((x,i)=>`<div class="prow"><span>${ICO3('pdf')} ${esc(x.name)} <small>(será enviado ao salvar)</small></span><button type="button" class="x" data-pn="${i}" aria-label="Remover PDF">×</button></div>`).join('');
+  const desenhaP=()=>{$('prows').innerHTML=pdfs.filter(x=>!tirar.includes(x)).map(x=>`<div class="prow"><span>${icoArq(x)} ${esc(infoArq(x).nome)}</span><button type="button" class="x" data-px="${x.id}" aria-label="Remover arquivo">×</button></div>`).join('')+novos.map((x,i)=>`<div class="prow"><span>${icoArq(x)} ${esc(x.name)} <small>(será enviado ao salvar)</small></span><button type="button" class="x" data-pn="${i}" aria-label="Remover arquivo">×</button></div>`).join('');
     $('prows').querySelectorAll('[data-px]').forEach(b=>b.onclick=()=>{tirar.push(pdfs.find(x=>x.id===b.dataset.px));desenhaP();});$('prows').querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>{novos.splice(+b.dataset.pn,1);desenhaP();});};
   desenhaP();$('pAdd').onchange=e=>{[...e.target.files].forEach(x=>{if(x.size>200*1048576)alert(x.name+' passa de 200 MB.');else novos.push(x);});e.target.value='';desenhaP();};
   $('lAdd').onclick=()=>addRow().querySelector('.ln').focus();
@@ -702,16 +708,16 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
       if(ls.length){const r=await SB.from('va_links').insert(ls.map((l,i)=>({aula:id,nome:l.nome,url:l.url,ordem:i})));if(r.error)throw r.error;}
       if(tirar.length){await SB.storage.from('materiais').remove(tirar.map(x=>x.path));const r=await SB.from('va_pdfs').delete().in('id',tirar.map(x=>x.id));if(r.error)throw r.error;}
       for(const [i,x] of novos.entries()){msg(`Enviando ${i+1} de ${novos.length}: ${x.name}…`);const path=`videoaula/${id}/${Date.now()}-${x.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w.\-]+/g,'_').slice(-80)}`;
-        const up=await SB.storage.from('materiais').upload(path,x,{contentType:'application/pdf'});if(up.error)throw up.error;
-        const r=await SB.from('va_pdfs').insert({aula:id,nome:x.name.replace(/\.pdf$/i,''),path,tamanho:x.size,ordem:pdfs.length+i});if(r.error)throw r.error;}
+        const up=await SB.storage.from('materiais').upload(path,x,{contentType:x.type||MIMEX[extArq(x)]||'application/octet-stream'});if(up.error)throw up.error;
+        const r=await SB.from('va_pdfs').insert({aula:id,nome:x.name.replace(/\.[a-z0-9]{1,6}$/i,''),path,tamanho:x.size,ordem:pdfs.length+i});if(r.error)throw r.error;}
       d.remove();await carregar();if(novo)rota();else rota();
     }catch(e){msg('Não foi possível salvar: '+(e.message||e));bt.disabled=false;}};
   f.titulo.focus();
 }
 entrar();
 </script>
-<script src="../js/presenca.js?v=1796907790" defer></script>
-<script src="../js/gamificacao.js?v=1796907790" defer></script>
-<script src="../js/menu.js?v=1796907790" defer></script>
+<script src="../js/presenca.js?v=1796961594" defer></script>
+<script src="../js/gamificacao.js?v=1796961594" defer></script>
+<script src="../js/menu.js?v=1796961594" defer></script>
 </body>
 </html>
