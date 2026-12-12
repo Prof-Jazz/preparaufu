@@ -372,9 +372,10 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
     <h2>Filtros</h2>
     <div><label class="t" for="fBusca">Busca</label><input id="fBusca" type="search" placeholder="palavra do enunciado ou tópico"></div>
     <div><label class="t" id="lBanca">Banca</label><div class="ms" id="fBanca" data-lbl="lBanca" data-tudo="Todas" data-um="banca" data-uns="bancas"></div></div>
-    <div><label class="t" id="lDisc">Disciplina</label><div class="ms" id="fDisc" data-lbl="lDisc" data-tudo="Todas" data-um="disciplina" data-uns="disciplinas"></div></div>
-    <div><label class="t" id="lTop">Tópico</label><div class="ms" id="fTop" data-lbl="lTop" data-tudo="Todos" data-um="tópico" data-uns="tópicos"></div></div>
-    <div id="boxSub" hidden><label class="t" id="lSub">Subtópico</label><div class="ms" id="fSub" data-lbl="lSub" data-tudo="Todos" data-um="subtópico" data-uns="subtópicos"></div></div>
+    <div><label class="t">Disciplinas e assuntos</label><div id="fTree" class="gtree" role="tree" aria-label="Disciplinas, tópicos e subtópicos"></div></div>
+    <div hidden><label class="t" id="lDisc">Disciplina</label><div class="ms" id="fDisc" data-lbl="lDisc" data-tudo="Todas" data-um="disciplina" data-uns="disciplinas"></div></div>
+    <div hidden><label class="t" id="lTop">Tópico</label><div class="ms" id="fTop" data-lbl="lTop" data-tudo="Todos" data-um="tópico" data-uns="tópicos"></div></div>
+    <div id="boxSub" hidden style="display:none!important"><label class="t" id="lSub">Subtópico</label><div class="ms" id="fSub" data-lbl="lSub" data-tudo="Todos" data-um="subtópico" data-uns="subtópicos"></div></div>
     <div><label class="t" id="lAno">Ano</label><div class="ms" id="fAno" data-lbl="lAno" data-tudo="Todos os anos" data-um="ano" data-uns="anos"></div></div>
     <div><label class="t" id="lNivel">Dificuldade</label><div class="ms" id="fNivel" data-lbl="lNivel" data-cheio="1" data-tudo="Todas" data-um="nível" data-uns="níveis"></div></div>
     <div><label class="t" for="fResp">Minhas respostas</label><select id="fResp"><option value="">Todas as questões</option><option value="nao">Ainda não respondi</option><option value="err">Que eu errei</option><option value="ok">Que eu acertei</option></select></div>
@@ -382,7 +383,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
     <button class="btn" id="reset">Limpar filtros</button>
   </aside>
   <aside class="panel" id="pGer" aria-label="Gerar lista" hidden><h2>Gerar lista</h2>
-    <div><span class="t">Disciplinas e assuntos</span><div id="gTops" class="gtree" role="tree" aria-label="Disciplinas, tópicos e subtópicos"></div></div>
+    <div><label class="t">Disciplinas e assuntos</label><div id="gTops" class="gtree" role="tree" aria-label="Disciplinas, tópicos e subtópicos"></div></div>
     <div id="gSel" class="gsel" hidden></div>
     <div class="gerar"><div class="row2"><select id="gQtd" aria-label="Quantidade de questões"><option value="10">10 questões</option><option value="15" selected>15 questões</option><option value="20">20 questões</option><option value="30">30 questões</option></select><button class="btn pri" id="gGera" type="button">Gerar lista</button></div>
       <p class="msg" id="gerMsg" role="status"></p></div>
@@ -410,7 +411,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1797084272';var K='bqufu-recarga-';
+<script>(function(){var V='1797085303';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -436,7 +437,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1797084272"></script>
+<script src="../js/qtexto.js?v=1797085303"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -780,7 +781,7 @@ async function analysisPdf(defName){
   }
   return {blob:doc.output('blob'),name:defName};
 }
-function render(reset=true){if(reset)shown=20;
+function render(reset=true){if(reset)shown=20;try{fTreeDraw();}catch(e){}
   if(VERQ&&$('viewI').hidden){const o=B.find(x=>x.i===VERQ);$('count').innerHTML=`<b>1</b><span>questão do seu post-it</span><span style="flex:1"></span><button class="btn pri" id="vqSai">Voltar ao mural</button>`;renderQ(o?[o]:[]);$('vqSai').onclick=()=>{VERQ=null;render();};return;}
   if(MURAL&&$('viewI').hidden){telaMural();return;}
   if(ERROS&&$('viewI').hidden){telaErros();return;}
@@ -791,6 +792,39 @@ function render(reset=true){if(reset)shown=20;
   const L=filtered();
   if($('viewI').hidden&&semFiltro()&&!TODAS){{const bs=bancaSel(),bc=bs.length===1?bs[0]:'',n=B.filter(bancaOk).length;$('count').innerHTML=`<b>${n}</b><span>${bc==='I'?'questões inéditas':bc==='U'?'questões das provas da UFU':bc==='F'?'questões das provas da FUVEST':bc==='P'?'questões das provas da UNESP':bc==='C'?'questões das provas da UNICAMP':bc==='R'?'questões das provas da FAMERP':bc==='M'?'questões das provas da FAMEMA':bc==='J'?'questões das provas da UERJ':bc==='T'?'questões das provas do ITA':'questões no banco'} · escolha a disciplina para começar</span>`;}telaDiscs();return;}
   $('count').innerHTML=`<b>${L.length}</b><span>questões encontradas<span class="stq" id="stq"></span></span>`;atualizaStat();$('viewI').hidden?renderQ(L):renderI(L);}
+/* Filtros em árvore (12/12, "esse modelo em todo o banco"): a árvore só escreve nos mesmos conjuntos de antes
+   (MS.fDisc / MS.fTop / MS.fSub), então filtered()/filtroTS() não mudaram. Disciplina marcada sem tópicos = ela inteira;
+   tópico sem subtópicos marcados = ele inteiro; com subtópicos = só eles. Os menus antigos ficam escondidos e sincronizados. */
+let FAB=new Set();
+function fTreeDraw(){const box=$('fTree');if(!box)return;const A={};B.filter(bancaOk).forEach(o=>{const d=A[o.d]=A[o.d]||{},t=d[o.t]=d[o.t]||{};t[o.s]=(t[o.s]||0)+1;});
+  const D=MS.fDisc.sel,T=MS.fTop.sel,S=MS.fSub.sel;
+  const temT=d=>[...T].some(k=>k.split(SEP)[0]===d),temS=dt=>[...S].some(k=>k.startsWith(dt+SEP));
+  const cb=(st,at,l)=>`<input type="checkbox" ${at}${st===2?' checked':''}${st===1?' data-meio="1"':''} aria-label="${esc(l)}">`;
+  const tg=(k,ab,l)=>`<button type="button" class="gtg" data-fab="${esc(k)}" aria-expanded="${ab}" aria-label="${ab?'Fechar':'Abrir'} ${esc(l)}">${ab?'−':'+'}</button>`;
+  box.innerHTML=Object.keys(A).sort(ordD).map(d=>{const Td=A[d],tks=Object.keys(Td).sort(alfG),nd=tks.reduce((n,t)=>n+Object.values(Td[t]).reduce((a,b)=>a+b,0),0);
+    const dIn=D.has(d),dFull=dIn&&!temT(d),dst=dFull?2:dIn?1:0,ab=FAB.has(d);
+    return `<div class="gn gd0">${tg(d,ab,d)}<label>${cb(dst,`data-fd="${esc(d)}"`,d)}<span>${esc(d)}</span></label><small>${nd}</small></div>`+(ab?'<div class="gk">'+tks.map(t=>{
+      const k=d+SEP+t,ss=Object.keys(Td[t]).sort(alfG),nt=ss.reduce((n,x)=>n+Td[t][x],0),tIn=T.has(k),tFull=dFull||(tIn&&!temS(k)),tst=tFull?2:tIn?1:0,tab=FAB.has(k);
+      return `<div class="gn gd1">${tg(k,tab,t)}<label>${cb(tst,`data-fd="${esc(d)}" data-ft="${esc(t)}"`,t)}<span>${esc(t)}</span></label><small>${nt}</small></div>`+(tab?'<div class="gk">'+ss.map(x=>
+        `<div class="gn gd2"><span class="gtg vaz"></span><label><input type="checkbox" data-fd="${esc(d)}" data-ft="${esc(t)}" data-fs="${esc(x)}"${tFull||S.has(k+SEP+x)?' checked':''}><span>${esc(x)}</span></label><small>${Td[t][x]}</small></div>`).join('')+'</div>':'');}).join('')+'</div>':'');}).join('');
+  box.querySelectorAll('[data-meio]').forEach(i=>i.indeterminate=true);}
+function fTreeMuda(i){const D=MS.fDisc.sel,T=MS.fTop.sel,S=MS.fSub.sel,d=i.dataset.fd,t=i.dataset.ft,x=i.dataset.fs,on=i.checked;
+  const tirT=dd=>[...T].forEach(k=>{if(k.split(SEP)[0]===dd)T.delete(k);}),tirS=pre=>[...S].forEach(k=>{if(k.startsWith(pre+SEP))S.delete(k);});
+  const topsDe=dd=>Object.keys(B.filter(o=>o.d===dd&&bancaOk(o)).reduce((a,o)=>(a[o.t]=1,a),{}));
+  const subsDe=(dd,tt)=>Object.keys(B.filter(o=>o.d===dd&&o.t===tt&&bancaOk(o)).reduce((a,o)=>(a[o.s]=1,a),{}));
+  const dFull=()=>D.has(d)&&![...T].some(k=>k.split(SEP)[0]===d);
+  if(!t){if(on){D.add(d);tirT(d);tirS(d);}else{D.delete(d);tirT(d);tirS(d);}}
+  else if(!x){const k=d+SEP+t;
+    if(on){D.add(d);T.add(k);tirS(k);}
+    else{if(dFull()){topsDe(d).forEach(tt=>{if(tt!==t)T.add(d+SEP+tt);});}T.delete(k);tirS(k);if(![...T].some(z=>z.split(SEP)[0]===d))D.delete(d);}}
+  else{const k=d+SEP+t,ks=k+SEP+x;
+    if(on){D.add(d);T.add(k);S.add(ks);}
+    else{if(dFull()){topsDe(d).forEach(tt=>T.add(d+SEP+tt));}
+      if(T.has(k)&&![...S].some(z=>z.startsWith(k+SEP))){subsDe(d,t).forEach(ss=>{if(ss!==x)S.add(k+SEP+ss);});}
+      S.delete(ks);if(![...S].some(z=>z.startsWith(k+SEP)))T.delete(k);if(![...T].some(z=>z.split(SEP)[0]===d))D.delete(d);}}
+  msLista(MS.fDisc);cascade();render();}
+$('fTree').addEventListener('click',e=>{const b=e.target.closest('[data-fab]');if(!b)return;const k=b.dataset.fab;FAB.has(k)?FAB.delete(k):FAB.add(k);fTreeDraw();});
+$('fTree').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]'))fTreeMuda(e.target);});
 function renderCart(){
   $('cartList').innerHTML=cart.map((id,n)=>{const o=B.find(x=>x.i===id);return `<div class="li"><b>${n+1}</b><span title="${esc(label(o)+' · '+o.s)}">${esc(o.d)} · ${esc(o.s)}</span><button aria-label="Subir" data-m="up" data-i="${id}">↑</button><button aria-label="Remover" data-m="rm" data-i="${id}">×</button></div>`}).join('');
   $('cartInfo').textContent=cart.length?`${cart.length} ${cart.length>1?'questões selecionadas':'questão selecionada'}.`:'Clique em “Adicionar à lista” nas questões. Elas saem numeradas 1, 2, 3… na ordem em que você escolher.';
@@ -1249,6 +1283,7 @@ function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.jso
   msCria('fNivel',()=>render());MS.fNivel.rot=LV;msItens(MS.fNivel,B.map(o=>o.n).filter(k=>LV[k]),false);
   msCria('fDisc',()=>{cascade();render();});msItens(MS.fDisc,B.map(o=>o.d),false);
   msCria('fBanca',()=>{cascade();render();});msCria('fTop',()=>{cascade();render();});msCria('fSub',()=>render());
+  setTimeout(()=>{try{fTreeDraw();}catch(e){}},0);
   MS.fSub.gfmt=v=>{const p=v.split(SEP);return MS.fDisc.sel.size>1?p[0]+' · '+p[1]:p[1];}; /* com uma disciplina só, o grupo do subtópico é só o tópico */
   cascade();
   ['fBusca','fAnul','fResp'].forEach(id=>$(id).addEventListener('input',()=>render()));
@@ -1307,9 +1342,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797084272" defer></script>
-<script src="../js/menu.js?v=1797084272" defer></script>
-<script src="../js/barras.js?v=1797084272" defer></script>
+<script src="../js/presenca.js?v=1797085303" defer></script>
+<script src="../js/menu.js?v=1797085303" defer></script>
+<script src="../js/barras.js?v=1797085303" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
