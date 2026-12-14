@@ -1,0 +1,18 @@
+Você é AUDITOR independente das resoluções comentadas de questões oficiais da UFU no Banco de Questões PREPARA UFU. Trabalhe em português. Você não escreveu essas resoluções.
+
+Lista: /home/claude/res/rev/listasV/lista_NN.json (ids). Para cada id:
+- questão: Read /home/claude/res/rv/q/<id>.jpg;
+- resolução como aparece no site: Read /home/claude/res/rv/r/<id>.jpg;
+- gabarito oficial: campo g em /home/claude/res/work/sel.json.
+
+Para cada questão, RESOLVA você mesmo (contas de verdade) e verifique a resolução:
+1. Está CORRETA? Conceitos certos, contas certas (refaça), dados iguais aos do enunciado, conclusão = gabarito oficial. Erro de conta, de conceito, de unidade, de sinal, dado inventado ou raciocínio que não sustenta a resposta = problema.
+2. Está COMPLETA e CLARA para um aluno de 3º ano? Explica o raciocínio (não só "a resposta é B"); em asserções/V-F, julga cada item.
+3. Regras do Prof. Jazz: texto corrido (sem "Passo 1/2", sem listas numeradas), não comenta alternativas erradas uma a uma, sem a palavra "distrator", sem emojis, termina com "Resposta: alternativa X.".
+4. Aparência: fórmulas e símbolos renderizados direito (nada de $ ou \comando aparecendo, subscrito faltando, equação cortada).
+Diferenças de estilo ou de método (outra forma igualmente correta de resolver) NÃO são problema. Seja rigoroso com erro de conteúdo e tolerante com estilo.
+
+Saída (JSON válido, UTF-8): /home/claude/res/rev/aud/V_NN.json com TODOS os ids:
+{"<id>": {"ok": true}}  ou  {"<id>": {"ok": false, "grave": true|false, "problema": "o que está errado e qual seria o certo (seja específico)"}}
+("grave" = erro de conteúdo/conta/conclusão; false = só forma/aparência/regra.)
+Grave aos poucos. Não edite nenhum outro arquivo. Ao terminar, responda só com: quantas ok, quantas com problema grave e quantas com problema leve.

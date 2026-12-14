@@ -1,0 +1,133 @@
+{
+ "2026-2_29": {
+  "resp": "B",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "O gráfico mostra que, de $x = 0$ até $x = 4$, a função é representada por um segmento de reta que parte da origem e, a partir de $x = 4$, torna-se constante, valendo $d$. Como $f(8) = 6$ e $8 > 4$, o trecho constante tem altura $d = 6$; logo, o ponto do gráfico de abscissa 4 é $(4, 6)$.",
+   "No trecho inicial, a reta passa por $O(0, 0)$ e por $(4, 6)$, de modo que sua lei é $y = ax$ com coeficiente angular",
+   [
+    "eq",
+    "a = \\frac{6 - 0}{4 - 0} = \\frac{3}{2}"
+   ],
+   "O ponto B está sobre esse segmento e tem a mesma abscissa de $A(3, 0)$, pois o segmento AB é perpendicular ao eixo x. Assim, a ordenada de B é $f(3) = \\frac{3}{2} \\cdot 3 = \\frac{9}{2}$, ou seja, $B(3, \\frac{9}{2})$. O triângulo OAB é retângulo em A, com base $OA = 3$ e altura $AB = \\frac{9}{2}$, e sua área é",
+   [
+    "eq",
+    "S = \\frac{3 \\cdot \\frac{9}{2}}{2} = \\frac{27}{4}"
+   ],
+   "Resposta: alternativa B."
+  ]
+ },
+ "2026-2_30": {
+  "resp": "D",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "A média aritmética da tabela I é obtida somando as quatro quantidades e dividindo por 4:",
+   [
+    "eq",
+    "M_{I} = \\frac{3 + 15 + 12 + 10}{4} = \\frac{40}{4} = 10"
+   ],
+   "Dizer que a média da tabela II é 92,5% superior à média da tabela I significa que ela corresponde a $100\\% + 92,5\\% = 192,5\\%$ da média da tabela I. Portanto, a média da tabela II vale $1,925 \\cdot 10 = 19,25$, e a soma das quatro quantidades dessa tabela é $4 \\cdot 19,25 = 77$. Assim,",
+   [
+    "eq",
+    "x + 19 + 21 + 20 = 77 \\Rightarrow x = 17"
+   ],
+   "O número 17 só é divisível por 1 e por ele mesmo, portanto é primo.",
+   "Resposta: alternativa D."
+  ]
+ },
+ "2011-2D2_41": {
+  "resp": "D",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "A questão pede a afirmação incorreta. A separação magnética retira metais ferromagnéticos (como o ferro) da massa de resíduos sólidos, a catação é de fato uma etapa inicial, manual, de separação por tipo de material, e latas metálicas e plásticos seguem rotas de reciclagem diferentes porque têm propriedades distintas (os metais são refundidos; os plásticos são triturados, fundidos ou reprocessados de outras formas).",
+   "O erro está na afirmação sobre a destilação. A destilação fracionada separa líquidos **miscíveis** aproveitando a **diferença** entre seus pontos de ebulição; quanto mais próximos esses pontos, menos eficiente é a separação. Líquidos imiscíveis, por sua vez, são separados por decantação (funil de separação), e não por destilação. Além disso, o chorume é uma mistura complexa de água com substâncias orgânicas e inorgânicas dissolvidas e em suspensão, e não simplesmente uma mistura de líquidos imiscíveis. Portanto, a afirmação contém dois erros conceituais.",
+   "Resposta: alternativa D."
+  ]
+ },
+ "2011-2D2_42": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O iodo tem número atômico 53, isto é, todo átomo de iodo tem 53 prótons no núcleo; os isótopos iodo-131 e iodo-123 diferem apenas no número de nêutrons. O que a questão exige, porém, é o número de oxidação do iodo no iodeto de potássio.",
+   "No iodeto de potássio, KI, o potássio, metal alcalino, apresenta sempre número de oxidação $+1$. Como o composto é neutro, a soma dos números de oxidação deve ser zero. Chamando de $x$ o número de oxidação do iodo:",
+   [
+    "eq",
+    "+1 + x = 0"
+   ],
+   "Portanto, o iodo, presente como íon iodeto, I^{-}, tem número de oxidação $-1$.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2011-2D2_43": {
+  "resp": "B",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "O texto informa que a enzima polifenol oxidase tem pH ótimo entre 6 e 7 e que, abaixo de 3, não apresenta nenhuma atividade. Como toda enzima, ela depende de um pH adequado para manter a estrutura do sítio ativo; em meio mais ácido, sua atividade cai. O ácido ascórbico (vitamina C), ao ser adicionado aos sucos, diminui o pH do meio e, por isso, retarda o escurecimento enzimático. Vale lembrar que ele também atua como agente redutor, outra forma de inibição citada no texto.",
+   "Esse efeito do pH se explica pelo papel da enzima no processo: a polifenol oxidase é um catalisador, que acelera a oxidação dos compostos fenólicos sem ser consumida, e sua ação depende da conservação de sua estrutura. Por isso, qualquer fator que comprometa essa estrutura ou retire um dos três componentes necessários, como a acidificação do meio, a presença de redutores ou a redução da temperatura, diminui a velocidade do escurecimento.",
+   "Resposta: alternativa B."
+  ]
+ },
+ "2011-2D2_44": {
+  "resp": "C",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "O clorato de potássio, KClO_{3}, é um sal formado pelo cátion potássio, K^{+}, e pelo ânion poliatômico clorato, ClO_{3}^{-}. No estado sólido, esses íons se organizam em um retículo cristalino mantido por atração eletrostática, característica dos compostos iônicos. Dentro do ânion clorato, os átomos de cloro e oxigênio estão unidos por ligações covalentes, mas a interação entre K^{+} e ClO_{3}^{-} é iônica.",
+   "Os outros pontos do tema envolvem conceitos importantes. Os átomos de fósforo, por serem todos de um mesmo ametal, ligam-se por ligações covalentes, e não iônicas. Fósforo branco e fósforo vermelho são formas alotrópicas do elemento fósforo, ou seja, **substâncias simples diferentes** formadas pelo mesmo elemento, e não a mesma substância. E a queima do fósforo produz óxidos de fósforo, como o P_{4}O_{10}, e não gás carbônico, já que não há carbono no fósforo.",
+   "Resposta: alternativa C."
+  ]
+ },
+ "2011-2D2_45": {
+  "resp": "B",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "A chuva ácida se forma quando óxidos de enxofre e de nitrogênio lançados na atmosfera reagem com a água, originando ácidos como o ácido sulfúrico. O carbonato de cálcio, principal constituinte do calcário, é pouco solúvel em água, mas reage com ácidos, formando um sal de cálcio, água e gás carbônico. Com o ácido sulfúrico, a reação é",
+   [
+    "ctr",
+    "CaCO_{3}(s) + H_{2}SO_{4}(aq) → CaSO_{4}(s) + H_{2}O(ℓ) + CO_{2}(g)"
+   ],
+   "Ao longo do tempo, essa reação consome o material da superfície da estátua, e a exposição contínua às chuvas faz o desgaste avançar, alterando sua forma e seus detalhes, como mostra a imagem. Note que o carbonato de cálcio é o reagente, e não um produto da erosão, e que é justamente sua baixa solubilidade em água pura que permite usá-lo em esculturas.",
+   "Resposta: alternativa B."
+  ]
+ },
+ "2011-2D2_46": {
+  "resp": "A",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "Um carbono quiral (assimétrico) é um carbono saturado ligado a quatro grupos diferentes. No limoneno, isso acontece com o carbono 4 do anel, aquele que sustenta o grupo isopropenil: ele está ligado a um hidrogênio, ao grupo isopropenil e a dois caminhos diferentes do anel, já que, partindo dele, um lado chega à dupla ligação passando por um CH_{2} e o outro passando por dois CH_{2}. Os demais carbonos não são quirais: os CH_{2} têm dois hidrogênios iguais, e os carbonos da dupla ligação não são saturados.",
+   "Com um único carbono quiral, o número de isômeros ópticos é dado por $2^{n}$, com $n = 1$, ou seja, $2^{1} = 2$: os enantiômeros R-limoneno e S-limoneno representados nas figuras. Esses dois compostos são imagens especulares não sobreponíveis e não se convertem um no outro, como ocorre na tautomeria. Por serem enantiômeros, desviam o plano da luz polarizada no mesmo ângulo, em sentidos opostos, de modo que nenhum deles é mais opticamente ativo do que o outro.",
+   "Resposta: alternativa A."
+  ]
+ },
+ "2011-2D2_47": {
+  "resp": "D",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "O etanoato de butila é um éster. Os ésteres são obtidos pela reação de esterificação, em que um ácido carboxílico reage com um álcool, em meio ácido, formando o éster e água. O nome do éster indica a origem de cada parte: o prefixo do nome (etanoato) vem do ácido, com 2 carbonos, o ácido etanoico (acético); a segunda parte (butila) vem do álcool, com 4 carbonos, o butan-1-ol.",
+   [
+    "ctr",
+    "CH_{3}COOH + HO–CH_{2}CH_{2}CH_{2}CH_{3} ⇌ CH_{3}COO–CH_{2}CH_{2}CH_{2}CH_{3} + H_{2}O"
+   ],
+   "Aldeídos, como o etanal e o butanal, e cetonas não fornecem ésteres por essa reação, que exige especificamente um ácido carboxílico e um álcool.",
+   "Resposta: alternativa D."
+  ]
+ },
+ "2011-2D2_48": {
+  "resp": "B",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "A figura combina uma vidraria típica de laboratório químico, um frasco de Erlenmeyer, com uma árvore cheia de flores, folhas e animais que dele parece brotar. A leitura mais coerente é a de que o conhecimento químico pode estar a serviço da vida e da preservação ambiental, por exemplo no desenvolvimento de materiais mais facilmente biodegradáveis, de processos menos poluentes e de formas de tratamento de resíduos, ideia associada à chamada química verde.",
+   "Essa interpretação não restringe a química a um único objetivo nem a um único objeto de estudo. A química estuda tanto materiais naturais quanto sintéticos e tem aplicações em saúde, indústria, agricultura e energia, entre outras áreas; a figura destaca apenas uma de suas contribuições possíveis, a ambiental, sem limitar a ciência a ela.",
+   "Resposta: alternativa B."
+  ]
+ }
+}

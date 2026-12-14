@@ -1,0 +1,168 @@
+{
+ "2020-2_70": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O ponto de partida é fatorar a base da potência. Como $x^{2} + x^{3} = x^{2}(1 + x)$, temos",
+   [
+    "eq",
+    "p(x) = [x^{2}(1 + x)]^{20} = x^{40} \\cdot (1 + x)^{20}"
+   ],
+   "Nessa forma, as raízes aparecem diretamente: $p(x) = 0$ apenas quando $x = 0$ (com multiplicidade 40) ou $x = -1$ (com multiplicidade 20). Logo, há somente duas raízes distintas, e a afirmação I está correta. Como $-1$ é raiz, o polinômio é divisível por $x - (-1) = x + 1$, pelo teorema de D'Alembert, e a afirmação III também está correta. Já o grau é a soma $40 + 20 = 60$, e não 100; a afirmação II é falsa.",
+   "Para o coeficiente de $x^{43}$, observe que o fator $x^{40}$ apenas desloca os expoentes: o termo $x^{43}$ de $p(x)$ vem do termo $x^{3}$ do desenvolvimento de $(1 + x)^{20}$. Pelo binômio de Newton, o termo geral de $(1 + x)^{20}$ é $\\binom{20}{k} x^{k}$, de modo que o coeficiente procurado é $\\binom{20}{3}$, e não $\\binom{20}{2}$. Como esses binomiais são diferentes ($\\binom{20}{3} = 1140$ e $\\binom{20}{2} = 190$), a afirmação IV é falsa. Estão corretas apenas I e III.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2020-2_71": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "As raízes cúbicas de um número complexo têm todas o mesmo módulo $r$ e, no plano de Argand-Gauss, ocupam os vértices de um triângulo equilátero inscrito na circunferência de raio $r$ centrada na origem; seus argumentos diferem, portanto, de $\\frac{2\\pi}{3}$, isto é, de $120°$. Como $z_{2} = b \\cdot i$ com $b < 0$, esse ponto está sobre a parte negativa do eixo imaginário: $z_{2} = -r \\cdot i$, com argumento $270°$.",
+   "Somando e subtraindo $120°$ ao argumento de $z_{2}$, obtemos as outras duas raízes, de argumentos $150°$ (segundo quadrante) e $390° = 30°$ (primeiro quadrante). Como $z_{1}$ está no primeiro quadrante, seu argumento é $30°$:",
+   [
+    "eq",
+    "z_{1} = r(\\cos 30° + i \\sen 30°) = \\frac{r\\sqrt{3}}{2} + \\frac{r}{2}i"
+   ],
+   "Assim, os pontos que representam as raízes são $Z_{1} = \\left(\\frac{r\\sqrt{3}}{2}, \\frac{r}{2}\\right)$ e $Z_{2} = (0, -r)$. O coeficiente angular da reta que passa por eles é a razão entre a variação das ordenadas e a variação das abscissas:",
+   [
+    "eq",
+    "m = \\frac{\\frac{r}{2} - (-r)}{\\frac{r\\sqrt{3}}{2} - 0} = \\frac{\\frac{3r}{2}}{\\frac{r\\sqrt{3}}{2}} = \\frac{3}{\\sqrt{3}} = \\sqrt{3}"
+   ],
+   "Observe que o resultado não depende de $r$, ou seja, de qual é o número $w$; ele depende apenas da posição relativa das raízes.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2020-2_72": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A média aritmética pode ser obtida diretamente, pois o total de medalhas de ouro é conhecido: $m_{a} = \\frac{182}{10} = 18,2$. Para a mediana e a moda, é preciso descobrir as medalhas da Alemanha e da Itália. A soma das oito quantidades conhecidas é $46 + 27 + 26 + 19 + 12 + 10 + 9 + 8 = 157$, então Alemanha e Itália juntas somam $182 - 157 = 25$ medalhas.",
+   "Como a tabela está em ordem decrescente, a Itália, em 9º lugar, tem entre 8 e 9 medalhas, e a Alemanha, em 5º, tem entre 12 e 19. Se a Itália tiver 9, a Alemanha terá 16; se tiver 8, a Alemanha terá 17. Nos dois casos, os dez valores já estão ordenados, e a mediana é a média do 5º e do 6º valores, isto é, $\\frac{16 + 12}{2} = 14$ ou $\\frac{17 + 12}{2} = 14,5$. A moda é o único valor repetido: 9 no primeiro caso e 8 no segundo.",
+   "Em qualquer das duas possibilidades, vale $m_{a} = 18,2$, $m_{d}$ igual a 14 ou 14,5 e $m_{o}$ igual a 9 ou 8, de modo que a ordem decrescente é sempre $m_{a} > m_{d} > m_{o}$.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2G_65": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Primeiro, obtemos a lei de $h = f \\circ g$ substituindo $g(x)$ em $f$:",
+   [
+    "eq",
+    "h(x) = f(g(x)) = a(3x - a) + b = 3a x - a^{2} + b"
+   ],
+   "O gráfico de $h^{-1}$ é a reta que passa pelos pontos $(1, 0)$ e $(2, 1)$. Seu coeficiente angular é $\\frac{1 - 0}{2 - 1} = 1$, e, como ela passa por $(1, 0)$, sua lei é $h^{-1}(x) = x - 1$. A função inversa desfaz essa operação, ou seja, $h(x) = x + 1$; de forma equivalente, os pontos $(0, 1)$ e $(1, 2)$, simétricos dos anteriores em relação à reta $y = x$, pertencem ao gráfico de $h$.",
+   "Comparando as duas expressões de $h$, igualamos os coeficientes: $3a = 1$, o que dá $a = \\frac{1}{3}$, e $-a^{2} + b = 1$, o que dá $b = 1 + \\frac{1}{9} = \\frac{10}{9}$. Portanto,",
+   [
+    "eq",
+    "a + b = \\frac{3}{9} + \\frac{10}{9} = \\frac{13}{9}"
+   ],
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2G_66": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A base maior do trapézio coincide com o lado inferior do retângulo, medindo 8 cm, e a altura do trapézio é a altura do retângulo, 12 cm. O que falta é a base menor. Em cada lateral, o lado não paralelo do trapézio, o lado vertical do retângulo e o trecho da borda superior entre eles formam um triângulo retângulo, com cateto vertical de 12 cm e ângulo $\\theta$ junto a esse cateto. O cateto horizontal, que é o quanto a base menor “encolhe” de cada lado, é o cateto oposto a $\\theta$:",
+   [
+    "eq",
+    "\\tg \\theta = \\frac{c}{12} \\Rightarrow c = 12 \\tg \\theta"
+   ],
+   "Como isso ocorre dos dois lados, a base menor mede $8 - 2 \\cdot 12 \\tg \\theta = 8 - 24 \\tg \\theta$. A área do trapézio é, então,",
+   [
+    "eq",
+    "A = \\frac{(8 + 8 - 24\\tg \\theta) \\cdot 12}{2} = 6(16 - 24\\tg \\theta)"
+   ],
+   "Desenvolvendo, $A = 96 - 144 \\tg \\theta$, e, colocando 48 em evidência, $A = 48 \\cdot (2 - 3 \\cdot \\tg \\theta)$ cm².",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2G_67": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Tomando $A$ como origem, o ponto $B$ está 10 cm à direita e 8 cm acima. O caminho $C_{1}$ sobe 8 cm e anda 10 cm para a direita, logo $d_{1} = 18$. O caminho $C_{3}$ é formado apenas por segmentos horizontais e verticais, sempre para a direita ou para cima; somando os trechos horizontais obtemos os 10 cm de deslocamento horizontal, e somando os verticais, os 8 cm de deslocamento vertical. Assim, $d_{3} = 7 + 2 + 3 + 6 = 18$, e $d_{3} = d_{1}$: a afirmação I é falsa.",
+   "O caminho $C_{2}$ é do mesmo tipo, exceto por um trecho: em vez de subir 2 cm e andar 2 cm para a direita, ele contorna um quarto da circunferência de raio 2 cm (diâmetro 4 cm). Esse arco mede",
+   [
+    "eq",
+    "\\frac{2\\pi \\cdot 2}{4} = \\pi"
+   ],
+   "Somando os trechos retos, que são $3 + 4 + 4 + 1 + 1 + 1 = 14$, temos $d_{2} = 14 + \\pi$, ou seja, o arco de comprimento $\\pi$ substitui os 4 cm do “degrau” que ele evita. Logo, $d_{1} - d_{2} = 18 - (14 + \\pi) = 4 - \\pi$, e a afirmação II é verdadeira.",
+   "Como $\\pi \\approx 3,14$, temos $d_{2} \\approx 17,14 < 18 = d_{3}$, então a afirmação III é falsa. Por fim, $d_{2} + 1 = 15 + \\pi \\approx 18,14 > 18 = d_{3}$, e a afirmação IV é verdadeira. Estão corretas apenas II e IV.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2021-2G_68": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A média móvel de 07/05 usa os sete primeiros dias: $\\frac{5 + 7 + 3 + 2 + 5 + 4 + 2}{7} = \\frac{28}{7} = 4$. A de 09/05 usa os dias de 03/05 a 09/05, isto é, as quantidades 3, 2, 5, 4, 2, $x$ e $y$. A condição de que ela seja inferior à de 07/05 fica",
+   [
+    "eq",
+    "\\frac{16 + x + y}{7} < 4 \\Rightarrow x + y < 12"
+   ],
+   "Como as quantidades vendidas são números inteiros, isso significa $x + y \\le 11$. As outras condições são $x \\ge y + 4$ e $y \\ge 3$. Para que $x$ seja o maior possível, $y$ deve ser o menor possível, pois $x \\le 11 - y$; tomando $y = 3$, obtemos $x \\le 8$. O valor $x = 8$ satisfaz também $x \\ge y + 4 = 7$, e, com $x = 8$ e $y = 3$, a soma é $11 < 12$. Já $x = 9$ exigiria $y \\le 2$, o que contraria $y \\ge 3$. Portanto, o maior valor possível de $x$ é 8.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2021-2G_69": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Em cada ramificação, o que entra é igual ao que sai, e isso fornece uma equação por ponto. No ponto A entram $w$ litros e saem 10 litros (para C) e $y$ litros (para B), mas $w$ não aparece na expressão pedida; por isso, usamos os pontos B e C. Em B entram $y$ litros (vindos de A) e 60 litros, e saem $z$ litros (para C); em C entram 10 litros e $z$ litros, e saem 40 litros e $x$ litros:",
+   [
+    "eq",
+    "z = y + 60"
+   ],
+   [
+    "eq",
+    "10 + z = 40 + x"
+   ],
+   "Daí, $y = z - 60$ e $x = z - 30$. Substituindo na expressão,",
+   [
+    "eq",
+    "2z - x - y = 2z - (z - 30) - (z - 60) = 90"
+   ],
+   "Note que não é necessário conhecer cada incógnita separadamente: os termos com $z$ se cancelam, e o valor da expressão é 90 litros.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2G_70": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Seja $N$ o total de inscritos e $V$ o número de vagas de Medicina Veterinária. Então Ciências Biológicas teve $0,02N$ candidatos e $1,2V$ vagas, pois tem 20% de vagas a mais. A relação candidato/vaga é o número de candidatos dividido pelo de vagas, e a de Medicina Veterinária é o triplo da de Ciências Biológicas:",
+   [
+    "eq",
+    "\\frac{980}{V} = 3 \\cdot \\frac{0,02N}{1,2V}"
+   ],
+   "Multiplicando os dois membros por $V$, a incógnita $V$ desaparece, e ficamos com $980 = \\frac{0,06N}{1,2} = 0,05N$. Logo, $N = \\frac{980}{0,05} = 19600$ candidatos.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2G_71": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Escrevendo os números em função dos algarismos, $UAI = 100U + 10A + I$ e $AII = 100A + 10I + I = 100A + 11I$. A condição de que $AII$ seja o triplo de $UAI$ fica",
+   [
+    "eq",
+    "100A + 11I = 300U + 30A + 3I"
+   ],
+   "Simplificando, $70A + 8I = 300U$, ou ainda $35A + 4I = 150U$. Como $A$ e $I$ vão de 1 a 9, o primeiro membro está entre 39 e 351, e então $U$ só pode ser 1 ou 2. Para $U = 1$, teríamos $4I = 150 - 35A$, mas nenhum valor de $A$ torna $150 - 35A$ um múltiplo de 4 entre 4 e 36 (os candidatos 115, 80, 45 e 10 não servem). Para $U = 2$, temos $4I = 300 - 35A$, que só fica entre 4 e 36 com $A = 8$, resultando em $4I = 20$, isto é, $I = 5$.",
+   "Assim, $UAI = 285$ e $AII = 855$, e de fato $3 \\cdot 285 = 855$. Logo, $U + A + I = 2 + 8 + 5 = 15$.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

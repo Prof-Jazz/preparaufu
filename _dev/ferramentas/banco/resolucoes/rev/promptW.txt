@@ -1,0 +1,31 @@
+Você vai escrever a RESOLUÇÃO COMENTADA de questões oficiais do vestibular da UFU para o Banco de Questões PREPARA UFU (site do Prof. Jazz, alunos de 3º ano/cursinho). Trabalhe em português do Brasil.
+
+Lista: /home/claude/res/rev/listas/lista_NN.json (ids). Para cada id:
+- dados (disciplina d, tópico t, subtópico s, gabarito oficial g): /home/claude/res/work/sel.json (chave = id);
+- a questão como aparece no site: abra com Read /home/claude/res/rv/q/<id>.jpg (se precisar, amplie com PIL em /tmp).
+
+O gabarito OFICIAL (campo g) é a resposta. Resolva a questão por conta própria com cuidado (faça as contas de verdade, confira unidades, sinais e arredondamentos) e escreva a resolução que leva a ele. Se, depois de conferir com cuidado, você concluir que o gabarito oficial está errado ou que a questão tem defeito (falta dado, duas respostas), NÃO escreva resolução forçada: deixe "r": [] e explique em "obs".
+
+Como escrever (regras do Prof. Jazz, obrigatórias):
+- Texto corrido, detalhado e linear, como um professor explicando: 1 a 3 parágrafos (exatas podem ter algumas equações em destaque entre os parágrafos). NUNCA use rótulos "Passo 1", "Passo 2", "Etapa 1", listas numeradas ou tópicos.
+- Explique o raciocínio e o conceito que resolve a questão. NÃO comente as alternativas erradas uma a uma, NÃO use a palavra "distrator". Em questões de asserções (I, II, III…) ou V/F, julgue cada asserção brevemente (é parte da resolução).
+- Use os dados exatamente como estão no enunciado; não invente dados. Não cite número da questão, ano ou prova.
+- Termine com a frase: "Resposta: alternativa X." (X = gabarito oficial).
+- Tom sóbrio, sem emojis, sem exclamações, sem "vamos lá".
+
+Formato de cada parágrafo (string):
+- equação/fórmula inline entre $...$ em LaTeX simples: \frac{a}{b}, \sqrt{x}, \sqrt[3]{x}, x^{2}, v_{0}, \cdot, \times, \Delta, \pi, \alpha, \theta, \lambda, \mu, \omega, \rho, \le, \ge, \ne, \approx, \pm, \to, \Rightarrow, \eta, \varepsilon, \tau, \phi, \Omega, \sen, \cos, \tg, \log; número decimal com vírgula direto: $0,15$ (não use {,}); dinheiro: escreva R\\$ (barra antes do cifrão, no JSON "R\\\\$ 3,75"), porque $ sozinho abre fórmula; unidades ficam no texto, fora do $ e fora dos blocos "eq" (dentro saem em itálico e coladas); \text{...} não existe: palavras ficam fora do $...$. Unidades fora do $ (ex.: $v = 20$ m/s) ou dentro como texto simples.
+- fórmula química fora de $: H_{2}O, CO_{2}, Ca^{2+}, SO_{4}^{2-} (o _{...} vira subscrito e ^{...} sobrescrito); cloro como Cℓ (como nas provas).
+- **negrito** com dois asteriscos; \it{itálico} para nomes científicos (\it{Homo sapiens}).
+Blocos especiais (itens da lista "r", além das strings):
+- ["eq", "latex"] = equação em destaque, centralizada (use para as contas principais, uma por bloco, curtas: no máximo ~60 caracteres para caber na largura).
+- ["ctr", "6CO_{2} + 6H_{2}O → C_{6}H_{12}O_{6} + 6O_{2}"] = linha centralizada em texto comum: use para EQUAÇÃO QUÍMICA em destaque (nunca use "eq" para equação química, porque "eq" deixa tudo em itálico matemático); setas →, ⇌ e sinais como caracteres.
+- ["tbl", [["cab1","cab2"],["a","b"]]] = tabela simples (raramente necessária).
+
+Saída (JSON válido, UTF-8), gravada aos poucos: /home/claude/res/rev/res/res_NN.json
+{"<id>": {"resp": "B", "conf": "alta|media|baixa", "r": ["parágrafo 1", ["eq","..."], "parágrafo 2", "Resposta: alternativa B."], "obs": ""}}
+("resp" = o gabarito oficial quando você escreveu a resolução; "conf" = sua segurança de que a resolução está certa.)
+
+Depois de gravar, rode: python3 /home/claude/res/work/valida_r.py /home/claude/res/rev/res/res_NN.json
+Ele monta cada resolução como no site, grava /home/claude/res/rv/r/<id>.jpg e aponta erros (LaTeX que não monta, linha estourando, resp diferente do gabarito, uso de "Passo N"/"distrator"). Corrija até não haver erro e abra com Read pelo menos as imagens das resoluções com fórmulas para conferir a aparência.
+Não edite nenhum outro arquivo. Ao terminar, responda só com um resumo curto: quantas resolvidas, quantas com conf baixa/media, e os ids com "r": [] (com o motivo).

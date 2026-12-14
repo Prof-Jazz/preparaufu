@@ -1,0 +1,122 @@
+{
+ "2025-2_20": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O fenômeno mostrado é a reflexão total, o mesmo princípio que guia a luz nas fibras ópticas. A água é mais refringente que o ar, ou seja, tem índice de refração maior ($n_{água} \\approx 1,33$ e $n_{ar} \\approx 1$). Como o índice de refração é dado por $n = \\frac{c}{v}$, um índice maior corresponde a uma velocidade de propagação menor: a luz é mais lenta na água do que no ar.",
+   "Quando a luz que caminha dentro do jato atinge a superfície de separação água–ar, ela está indo do meio mais refringente para o menos refringente. Nessa situação existe um ângulo limite $L$, dado por",
+   [
+    "eq",
+    "\\sen L = \\frac{n_{ar}}{n_{água}} \\approx \\frac{1}{1,33} \\Rightarrow L \\approx 49°"
+   ],
+   "Como o feixe entra quase paralelo ao eixo do jato, ele incide nas paredes do jato com ângulos maiores que esse limite e sofre reflexão interna total, ficando aprisionado na água. Assim, a luz acompanha a curvatura do jato, refletindo-se sucessivamente nas suas paredes, até chegar ao fundo do recipiente. Não há nenhuma polarização envolvida: o que \"dobra\" o raio é a sequência de reflexões totais, possível porque a luz é mais lenta na água do que no ar.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2025-2_21": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O gráfico mostra que a ação da fotossíntese depende fortemente do comprimento de onda da luz. Há dois picos bem marcados: um em torno de 430 nm, na região do violeta/azul, com ação próxima de 95%, e outro em torno de 670 nm, na região do vermelho, com ação próxima de 80%. Entre esses picos, na faixa de aproximadamente 500 nm a 600 nm, correspondente ao verde e ao amarelo, a ação da fotossíntese cai bastante, chegando a cerca de 30%. É justamente por refletir boa parte da luz verde que as folhas nos parecem verdes.",
+   "A lâmpada incandescente emite um espectro contínuo, de modo que boa parte da energia consumida vira luz em comprimentos de onda pouco aproveitados pela clorofila (além de muita radiação infravermelha). Como os LEDs emitem em faixas estreitas, é possível escolher apenas as cores que a planta absorve com maior eficiência. Dentre as cores disponíveis, as que coincidem com os picos de absorção são o azul e o vermelho; usando esses LEDs, a energia elétrica não é gasta produzindo luz verde ou amarela, que tem pequena ação na fotossíntese.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2025-2_22": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A segunda lei da Termodinâmica afirma que a entropia de um sistema **isolado** não diminui. O corpo humano, porém, não é um sistema isolado: ele troca matéria e energia o tempo todo com o ambiente. Por isso, a entropia pode diminuir localmente, dentro do organismo, sem que a lei seja violada, desde que a entropia do conjunto formado pelo organismo e sua vizinhança aumente.",
+   "É exatamente isso que acontece. A organização do corpo e a síntese de moléculas complexas, como as proteínas, só são possíveis porque o organismo obtém energia de outras reações, principalmente da respiração celular, em que a glicose é quebrada em moléculas pequenas e numerosas, CO_{2} e H_{2}O, com liberação de calor para o ambiente. Essas transformações aumentam a entropia em uma quantidade maior do que a redução associada à organização interna, de modo que a entropia total cresce. O estudante, portanto, está errado: a vida não contraria a segunda lei, ela é sustentada por processos que aumentam a entropia do universo.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2025-2_23": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A asserção I está correta: o efeito estufa é natural e necessário, mas o aumento da concentração desses gases, causado principalmente pela queima de combustíveis fósseis e pelo desmatamento, intensifica a retenção de calor e eleva a temperatura média do planeta, caracterizando o aquecimento global.",
+   "A asserção II está incorreta. A Terra, com temperatura média de cerca de 14 °C, emite radiação térmica principalmente na faixa do **infravermelho**, e é essa radiação que os gases de efeito estufa absorvem e reemitem, dificultando sua saída para o espaço. A radiação ultravioleta vem do Sol e é absorvida sobretudo pela camada de ozônio, o que não tem relação com o efeito estufa.",
+   "A asserção III está correta: o vapor de água é um importante gás de efeito estufa, e o ar muito seco dos desertos retém pouco a radiação infravermelha emitida pelo solo. Assim, durante a noite o calor escapa facilmente e a temperatura cai muito, gerando grande amplitude térmica diária. A asserção IV também está correta: entre os gases ligados ao aquecimento global de origem humana, os mais relevantes são o dióxido de carbono, CO_{2}, e o metano, CH_{4}. São corretas, portanto, as asserções I, III e IV.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2025-2_24": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A corrente no fio cria ao seu redor um campo magnético cujas linhas são circunferências concêntricas ao fio. Pela regra da mão direita, com o polegar apontando no sentido da corrente (para cima), os dedos indicam que, à direita do fio, onde está a partícula, o campo magnético $\\vec{B}$ aponta **para dentro** do plano da figura.",
+   "A partícula positiva se move para a esquerda, em direção ao fio, perpendicularmente ao campo. A força magnética sobre ela é $\\vec{F} = q \\cdot \\vec{v} \\times \\vec{B}$, perpendicular tanto à velocidade quanto ao campo, e, portanto, contida no plano do papel e perpendicular à velocidade: só pode ser vertical. Aplicando a regra da mão direita (ou do tapa) com a velocidade para a esquerda e o campo para dentro do papel, obtém-se, para carga positiva, uma força vertical **para baixo**, isto é, no sentido oposto ao da corrente.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2026-2_36": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O gerador eletromagnético funciona pela Lei de Faraday: uma bobina gira em relação a um ímã (ou o ímã gira em relação à bobina), o fluxo magnético varia continuamente e surge uma força eletromotriz induzida. Como o fluxo aumenta e diminui periodicamente durante a rotação, a tensão e a corrente produzidas invertem de sentido de forma periódica, ou seja, o gerador fornece corrente **alternada**, que é a corrente distribuída às residências. Assim, a asserção I está incorreta.",
+   "A asserção II está correta: para que haja rotação, o sistema de fornecimento inicial (turbina movida por água, vapor ou vento) entrega ao gerador energia na forma de energia cinética de rotação, que é convertida em energia elétrica. A asserção III está incorreta, porque as células fotoelétricas (fotovoltaicas) convertem a energia luminosa diretamente em energia elétrica; elas não produzem movimento e, portanto, não acionam um gerador eletromagnético. A asserção IV está correta: na matriz elétrica brasileira, a fonte hídrica, por meio das usinas hidrelétricas, é a que mais contribui para a geração de eletricidade. São corretas, portanto, as asserções II e IV.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2026-2_37": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Desprezando as perdas para o ambiente, o calor cedido pelo bloco de alumínio, que esfria de 50 °C até 15 °C, é integralmente recebido pela água e pelo calorímetro, que aquecem juntos de 10 °C até 15 °C. Com as massas em gramas, os calores específicos em cal/g.°C e as variações de temperatura em °C, o calor cedido pelo alumínio, em calorias, é",
+   [
+    "eq",
+    "Q_{Al} = m \\cdot c \\cdot \\Delta\\theta = 60 \\cdot 0,2 \\cdot 35 = 420"
+   ],
+   "e o calor recebido pela água, também em calorias, é",
+   [
+    "eq",
+    "Q_{água} = 60 \\cdot 1 \\cdot 5 = 300"
+   ],
+   "Logo, o calorímetro recebe a diferença, $420 - 300 = 120$ cal. Como sua temperatura também variou 5 °C, a capacidade térmica do calorímetro, em cal/°C, é",
+   [
+    "eq",
+    "C = \\frac{Q}{\\Delta\\theta} = \\frac{120}{5} = 24"
+   ],
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2026-2_39": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Um objeto real colocado diante de uma lente divergente sempre forma uma imagem virtual, direita e **menor** que o objeto, qualquer que seja a distância entre eles. Já uma lente convergente usada como lupa, com o objeto entre a lente e o foco, produz imagem virtual, direita e maior; e, quando forma imagem real, ela é invertida e projetada do outro lado da lente, não sendo vista sobre a página dessa maneira.",
+   "Na fotografia, as letras vistas através da lente aparecem direitas, na mesma orientação das demais, e reduzidas. Essas características só são compatíveis com uma lente divergente, e a imagem formada é virtual, pois resulta do prolongamento dos raios que emergem da lente.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2026-2_40": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A asserção I está correta: estrelas com massa semelhante à do Sol não chegam à fase de supergigante vermelha nem explodem como supernova; elas se tornam gigantes vermelhas e terminam como anãs brancas. O caminho do esquema, com supergigante vermelha, supernova e, ao final, estrela de nêutrons ou buraco negro, é típico de estrelas de massa bem maior que a do Sol.",
+   "A asserção II está incorreta, pois a supernova não é um resfriamento nem uma renovação da superfície: é uma explosão violentíssima que ocorre quando o núcleo da estrela, esgotado o combustível nuclear, colapsa sob a própria gravidade, lançando as camadas externas ao espaço. A asserção III também está incorreta, porque o destino final do remanescente é determinado pela **massa** do núcleo que sobra após a explosão, e não pela temperatura: núcleos menos massivos se estabilizam como estrelas de nêutrons, enquanto os mais massivos colapsam até formar buracos negros.",
+   "A asserção IV está correta: o buraco negro concentra mais massa em uma região menor e gera um campo gravitacional tão intenso que nem a luz consegue escapar dele, ao passo que a estrela de nêutrons, embora tenha gravidade enorme, ainda permite a saída de radiação. São corretas, portanto, as asserções I e IV.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2011-2D1_23": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O domínio dos Mares de Morros, no Sudeste do Brasil, originalmente coberto pela Mata Atlântica, desenvolve-se sobre rochas cristalinas do embasamento (granitos e gnaisses) submetidas a clima tropical quente e úmido. A combinação de calor e chuvas abundantes favorece um intenso intemperismo químico, que decompõe profundamente as rochas e forma mantos de alteração e solos muito espessos. O trabalho das águas sobre esse material produz a paisagem característica de morros em forma de \"meia-laranja\", com vertentes arredondadas, convexas e côncavas. Por causa da espessura do solo, da declividade das encostas e das chuvas concentradas, essas áreas são muito sujeitas a deslizamentos, sobretudo quando a vegetação é retirada.",
+   "Essa associação entre clima úmido, rocha cristalina, intemperismo químico profundo e vertentes arredondadas é o que define o domínio dos Mares de Morros e o distingue, por exemplo, do semiárido da Caatinga, das coxilhas suaves do Pampa e das chapadas sedimentares do Cerrado, onde predominam outras combinações de clima e litologia.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "2011-2D2_49": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A tirinha, ao mostrar a água pedindo que não lhe deem mais \"presentes\", denuncia o lixo e os efluentes despejados nos rios. A questão pede a afirmação incorreta, e o ponto central é o efeito da matéria orgânica sobre o oxigênio dissolvido. Quando esgoto e outros resíduos orgânicos chegam à água, servem de alimento para microrganismos aeróbios decompositores, que se multiplicam e consomem o O_{2} dissolvido. O resultado é a queda do teor de oxigênio (aumento da demanda bioquímica de oxigênio), o que leva à mortandade de peixes, e não ao aumento da população deles. Além disso, a matéria orgânica não altera a solubilidade do oxigênio na água; o que diminui é a quantidade de gás disponível, porque ele é consumido. Portanto, a afirmação sobre aumento do oxigênio e impacto positivo nos peixes está errada.",
+   "Os outros efeitos citados, como o bloqueio da luz por plásticos, a contaminação por metais pesados de pilhas e a contaminação da água por pesticidas, são prejuízos reais causados pelo descarte inadequado nos rios.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2011-2D2_50": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A tabela informa que o arroz se desenvolve melhor em pH médio 5,0. Pela definição de pH, a concentração de íons H^{+} correspondente é",
+   [
+    "eq",
+    "[H^{+}] = 10^{-pH} = 10^{-5}"
+   ],
+   "ou seja, $10^{-5}$ mol/L. Esse é o valor médio da concentração hidrogeniônica no solo mais adequado ao arroz, que é, portanto, beneficiado por solos com essa acidez, justamente a faixa ácida que predomina no Brasil e que, para outras culturas, precisa ser corrigida com calcário.",
+   "Resposta: alternativa D."
+  ],
+  "obs": "Alternativa D diz 'concentração média de 10-5 mol/L' sem explicitar que é de H+; interpretação usual (oficial).",
+  "nota": "A alternativa oficial menciona uma concentração média de $10^{-5}$ mol/L sem dizer de qual espécie; subentende-se a concentração de íons H^{+}, que corresponde ao pH 5 indicado na tabela para o arroz. Com essa leitura, ela é a única alternativa correta."
+ },
+ "2012-2D2_41": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A figura mostra uma praia urbana tomada por lixo e peixes mortos boiando na água, junto de uma placa pedindo \"paz\". O que liga o lixo à morte dos peixes é a decomposição da matéria orgânica descartada: os microrganismos aeróbios que a decompõem consomem o oxigênio dissolvido na água. Com menos O_{2} disponível, os peixes e outros organismos aquáticos não conseguem respirar e morrem. Além disso, o lixo sólido flutuante dificulta a entrada de luz, prejudicando a fotossíntese das algas, que repõem oxigênio na água, o que agrava ainda mais o problema.",
+   "Lançar lixo no mar ou depositá-lo em lixões improvisados não é destino adequado: ambos contaminam a água e o solo. A ideia correta, portanto, é a de que o lixo reduz o oxigênio dissolvido e aumenta a mortandade de peixes.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_44": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Na cafeteira italiana, a água fica no compartimento inferior (A), o pó de café no filtro intermediário (B) e a bebida pronta é recolhida na parte superior (C). Quando a cafeteira vai ao fogo, a água em (A) é aquecida e sua pressão de vapor aumenta com a temperatura. Como o compartimento inferior é fechado, o vapor acumulado sobre a superfície do líquido pressiona a água para baixo, e a única saída é o tubo que sobe até o filtro.",
+   "Assim, a água quente é forçada a subir pelo tubo, atravessa o pó de café em (B), extraindo suas substâncias solúveis, e chega à parte superior (C) como café. O que move todo o processo é, portanto, o aumento da pressão de vapor da água aquecida em (A); a passagem pelo pó é consequência desse empurrão, e não a causa do movimento.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_45": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Essa técnica é a proteção catódica com metal de sacrifício. O magnésio tem potencial de redução bem menor que o do ferro do encanamento, ou seja, oxida-se com mais facilidade. Ligados por um fio e em contato com o solo úmido (eletrólito), os dois metais formam uma pilha em que o magnésio é o ânodo e sofre oxidação:",
+   [
+    "ctr",
+    "Mg → Mg^{2+} + 2e^{–}"
+   ],
+   "Os elétrons liberados percorrem o fio do magnésio (ânodo) para o encanamento (cátodo), onde ocorre redução de espécies do meio, como o oxigênio. Como o ferro passa a receber elétrons, ele não se oxida, e é o magnésio que se desgasta em seu lugar, por isso o nome metal de sacrifício. Em qualquer pilha, o fluxo de elétrons no circuito externo vai sempre do ânodo para o cátodo.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_46": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O equilíbrio apresentado é",
+   [
+    "ctr",
+    "CaCO_{3}(s) + CO_{2}(g) + H_{2}O(ℓ) ⇌ Ca^{2+}(aq) + 2HCO_{3}^{–}(aq)"
+   ],
+   "Acidificar o oceano significa aumentar a concentração de CO_{2} dissolvido (que forma ácido carbônico) e de íons H^{+}. Pelo princípio de Le Chatelier, o aumento de CO_{2}, que é reagente, desloca o equilíbrio para a direita, consumindo carbonato de cálcio e formando íons Ca^{2+} e bicarbonato, HCO_{3}^{–}. Os íons H^{+} reforçam esse efeito, pois reagem com o carbonato, CO_{3}^{2-}, convertendo-o também em bicarbonato.",
+   "Com o equilíbrio deslocado no sentido da formação do ânion bicarbonato, o carbonato de cálcio é dissolvido em vez de depositado, o que dificulta a formação do exoesqueleto calcário e, portanto, dos corais e recifes.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_49": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Como os três frascos estavam abertos e começaram com o mesmo volume, a diminuição observada se deve à evaporação, e quem perdeu mais líquido foi o mais volátil, isto é, o de maior pressão de vapor. O formol é uma solução aquosa de formaldeído (metanal), substância muito volátil; por isso, o formol evapora mais que a água pura e fica com o menor volume.",
+   "O soro fisiológico, por sua vez, é uma solução aquosa de NaCl, soluto não volátil. Pelo efeito tonoscópico, a presença desse soluto abaixa a pressão de vapor da água, de modo que o soro evapora menos que a água pura e fica com o maior volume. A água pura ocupa a posição intermediária. A sequência de rótulos é, então, formol no frasco de menor volume, água no intermediário e soro fisiológico no de maior volume.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_50": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Na estrutura da cafeína, os dois grupos carbonila (C=O) do anel de seis átomos estão ligados diretamente a átomos de nitrogênio. Um carbono de carbonila unido a nitrogênio caracteriza o grupo amida, e não cetona nem aldeído, que exigiriam a carbonila ligada apenas a carbono e a hidrogênio. Portanto, a cafeína apresenta a função amida.",
+   "Para a fórmula molecular, contam-se os átomos: há 8 carbonos (5 no sistema de anéis e 3 nos grupos metila), 4 nitrogênios, 2 oxigênios e 10 hidrogênios (9 nas três metilas e 1 no CH do anel de cinco átomos). A fórmula molecular é C_{8}H_{10}N_{4}O_{2}. Dividindo todos os índices por 2, que é o maior divisor comum, obtém-se a fórmula mínima C_{4}H_{5}N_{2}O.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2013-2D2_41": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Na transmutação do tório-232 ($Z = 90$) até o chumbo-208 ($Z = 82$), considere que são emitidas x partículas alfa ($_{2}\\alpha^{4}$) e y partículas beta ($_{-1}\\beta^{0}$). Só a emissão alfa altera o número de massa, que diminui 4 unidades a cada partícula. Igualando os números de massa:",
+   [
+    "eq",
+    "232 = 208 + 4x \\Rightarrow x = 6"
+   ],
+   "Para os números atômicos, cada alfa diminui Z em 2 unidades e cada beta aumenta Z em 1 unidade, o que, na conservação da carga, equivale a somar $-1 \\cdot y$ no lado dos produtos:",
+   [
+    "eq",
+    "90 = 82 + 2 \\cdot 6 - y \\Rightarrow y = 4"
+   ],
+   "Portanto, são emitidas 6 partículas alfa e 4 partículas beta.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2013-2D2_44": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A secagem de um lago se deve à evaporação da água, que depende da pressão de vapor do líquido. Nos lagos salgados, há grande quantidade de sais dissolvidos, como NaCl, que são solutos não voláteis e eletrólitos. A presença de um soluto não volátil abaixa a pressão de vapor do solvente, fenômeno chamado efeito tonoscópico, e esse abaixamento depende do número de partículas dispersas.",
+   "Como os sais se dissociam em íons, cada unidade dissolvida gera mais de uma partícula, o que intensifica o efeito. Com pressão de vapor menor, a água do lago salgado evapora mais lentamente do que a de um lago de água doce, e por isso ele tende a secar menos. A explicação está, portanto, na maior concentração de eletrólitos não voláteis, que acentua o efeito tonoscópico.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

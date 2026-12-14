@@ -1,0 +1,122 @@
+{
+ "2021-2G_24": {
+  "resp": "D",
+  "conf": "media",
+  "r": [
+   "O resultado da superposição depende da relação de fase entre as ondas que se encontram. Pelo princípio da superposição, em cada ponto a perturbação resultante é a soma das perturbações individuais. Quando as ondas chegam em fase, as cristas coincidem com cristas (ou as compressões com compressões) e a interferência é construtiva; quando chegam em oposição de fase, a crista de uma coincide com o vale da outra (ou a compressão de uma coincide com a rarefação da outra) e a interferência é destrutiva.",
+   "No par de ondas transversais, as duas figuras são idênticas: mesmo comprimento de onda $\\lambda_{1}$, mesma amplitude e cristas nas mesmas posições. Elas estão em fase, de modo que a superposição produz uma onda de mesmo comprimento de onda $\\lambda_{1}$ e amplitude dobrada. A frequência e o comprimento de onda não se alteram na interferência; apenas a amplitude é somada.",
+   "No par de ondas longitudinais, observando as faixas escuras, percebe-se que as compressões de uma onda ficam nas posições em que a outra apresenta rarefações, ou seja, as ondas estão defasadas de meio comprimento de onda. Assim, o excesso de partículas de uma compensa a falta da outra, e a interferência é destrutiva: o meio fica com densidade praticamente uniforme, sem regiões de compressão e rarefação. O resultado é, portanto, uma onda transversal de comprimento $\\lambda_{1}$ com amplitude maior e um meio uniforme para a longitudinal.",
+   "Resposta: alternativa D."
+  ],
+  "obs": "Defasagem das longitudinais lida na figura (compressões de uma alinhadas às rarefações da outra, aproximadamente)."
+ },
+ "2021-2M_18": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A temperatura de ebulição da água depende da pressão exercida sobre sua superfície: a água ferve quando a pressão de vapor do líquido se iguala à pressão externa. No alto da serra, a altitude é maior e a pressão atmosférica é menor do que ao nível do mar; por isso, a água entra em ebulição a uma temperatura inferior a 100 °C. Durante a ebulição, a temperatura permanece constante, de modo que fornecer mais calor (chama mais alta) apenas faz a água evaporar mais depressa, sem elevar sua temperatura. Como o cozimento depende da temperatura da água, as batatas ficam menos cozidas no mesmo tempo.",
+   "A solução física é aumentar a pressão sobre a água, e é exatamente isso que faz a panela de pressão: ela retém o vapor, a pressão interna fica bem maior que a atmosférica e a água só ferve a uma temperatura mais alta, acima de 100 °C. Com a água mais quente, o cozimento é mais rápido e eficiente.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2021-2M_20": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Para comparar os dois modelos, calculamos o custo de cada quilômetro rodado. No carro elétrico, a energia de uma carga completa é o produto da potência (2.200 W = 2,2 kW) pelo tempo de carregamento (12 h), o que dá $E = P \\cdot \\Delta t$ = 26,4 kWh.",
+   "Ao preço de 0,85 real por kWh, a carga completa custa 26,4 × 0,85 ≈ 22,44 reais, e essa carga permite rodar 300 km. Assim, o custo por quilômetro do modelo elétrico é 22,44 ÷ 300 ≈ 0,075 real, isto é, cerca de 7,5 centavos.",
+   "No modelo a combustão, o consumo é de 1 litro a cada 10 km; logo, cada quilômetro gasta 0,1 litro de gasolina, o que custa 0,1 × 5,80 = 0,58 real, ou seja, 58 centavos. A razão entre os custos por quilômetro é",
+   [
+    "eq",
+    "\\frac{58}{7,5} \\approx 7,7 \\approx 8"
+   ],
+   "Portanto, o quilômetro rodado com o modelo a combustão é aproximadamente 8 vezes mais caro que o rodado com o modelo elétrico. Observe que a capacidade do tanque (60 litros) não interfere no custo por quilômetro.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2021-2M_22": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O Sol é uma estrela que obtém sua energia da fusão nuclear do hidrogênio em hélio, que ocorre em seu núcleo. Nesse processo, a massa dos núcleos produzidos é ligeiramente menor que a soma das massas dos núcleos que se fundiram, e essa diferença de massa é convertida em energia segundo a relação de Einstein $E = m \\cdot c^{2}$. A massa citada na charge refere-se ao hidrogênio envolvido na fusão a cada segundo; só uma pequena fração dela, alguns milhões de toneladas por segundo, é efetivamente convertida em energia, mas, como $c^{2}$ é um número enorme, essa fração basta para produzir toda a energia que o Sol irradia continuamente.",
+   "Essa perda, porém, é ínfima diante da massa total do Sol, da ordem de $2 \\cdot 10^{30}$ kg. Por isso, a charge brinca com a preocupação do personagem: o Sol continua lá e com o mesmo aspecto. A perda de massa não indica evaporação nem colapso iminente; ao contrário, é justamente a conversão de massa em energia que mantém o Sol ativo, e há hidrogênio suficiente para sustentar esse processo por mais alguns bilhões de anos.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2021-2M_23": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O princípio descrito por Bartolomeu de Gusmão é o que hoje chamamos de princípio de Arquimedes: todo corpo imerso em um fluido recebe uma força vertical para cima, o empuxo, cujo módulo é igual ao peso do fluido deslocado. O lenho flutua na água porque é menos denso que ela, mas não flutua no ar porque é mais denso que o ar. O mesmo raciocínio vale para o balão, só que com o ar como fluido.",
+   "No balão, o ar interno é aquecido. Ao ser aquecido, o ar se dilata e sua densidade diminui, de modo que o ar quente do interior é mais leve, para um mesmo volume, que o ar frio externo. O balão desloca um volume de ar externo cujo peso é maior que o peso do conjunto formado pelo balão e pelo ar quente que ele contém. Assim, a força externa exercida pelo ar ao redor, o empuxo, supera o peso do balão, e a resultante vertical para cima faz o balão subir.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2021-2M_24": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A roda de Barlow funciona pela força magnética que atua sobre um condutor percorrido por corrente elétrica e imerso em um campo magnético. A corrente que sobe pela roda, entre a solução e o eixo, atravessa a região do campo do ímã e fica sujeita à força $F = B \\cdot i \\cdot L \\cdot \\sen\\theta$, cujo sentido é dado pela regra da mão direita (ou da mão esquerda, conforme a convenção adotada). Como essa força atua a certa distância do eixo E, ela gera um torque que faz a roda girar.",
+   "A afirmação I está correta: a corrente na roda interage com o campo magnético do ímã, e é essa interação que origina o movimento. A afirmação II está incorreta, pois o torque não é produzido por uma força elétrica, e sim pela força magnética sobre a corrente. A afirmação III está incorreta: o sentido da força magnética depende do sentido da corrente, de modo que inverter a corrente inverte a força e, consequentemente, o sentido de rotação. A afirmação IV está correta: invertendo os polos do ímã, inverte-se o sentido do campo magnético, a força magnética muda de sentido e a roda passa a girar no sentido oposto.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2022-2_18": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A situação é explicada pela difração, fenômeno em que uma onda contorna obstáculos ou se espalha ao passar por aberturas, como a porta da sala. A difração é tanto mais acentuada quanto mais o comprimento de onda se aproxima das dimensões do obstáculo ou da abertura.",
+   "O som audível tem comprimentos de onda que vão de alguns centímetros a vários metros, valores comparáveis às dimensões de portas e paredes. Por isso, a onda sonora contorna com facilidade a borda da porta e chega à pessoa no corredor. A luz visível, por sua vez, tem comprimento de onda da ordem de centenas de nanômetros, muitíssimo menor que essas dimensões; sua difração é imperceptível nessa escala, e ela se comporta, na prática, como se propagasse em linha reta, sem atingir a pessoa que está fora do alcance visual. Assim, a diferença entre ouvir e não ver está no comprimento de onda muito maior do som, que faz a onda sonora sofrer muito mais difração.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2022-2_19": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "No forno de micro-ondas, as ondas eletromagnéticas se refletem nas paredes metálicas e formam um padrão de ondas estacionárias, com regiões de campo intenso (ventres) e regiões de campo fraco (nós). A afirmação I está correta: se o alimento ficasse parado, as partes situadas nos nós receberiam campo pouco intenso e esquentariam pouco; o prato giratório faz cada ponto da lasanha passar por regiões de campo intenso, tornando o aquecimento mais uniforme.",
+   "A afirmação II está correta: as moléculas de água são polares e tendem a se alinhar ao campo elétrico; como o campo oscila rapidamente, elas giram e oscilam continuamente, e a agitação transferida às moléculas vizinhas aumenta a energia térmica do alimento. A afirmação III está incorreta: as micro-ondas são absorvidas à medida que penetram no alimento e atingem apenas alguns centímetros de profundidade. As camadas externas aquecem diretamente, enquanto o interior aquece principalmente por condução, o que explica por que o centro de uma lasanha muitas vezes continua frio.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2022-2_21": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "No microscópio composto, o objeto P fica entre o ponto antiprincipal e o foco da objetiva, isto é, a uma distância entre $f$ e $2f$ dessa lente convergente. Nessa condição, a objetiva forma uma imagem real, invertida e maior que o objeto. A afirmação I está correta: P’ tem essas características e, como se forma entre a objetiva e a ocular, passa a funcionar como objeto para a ocular.",
+   "A ocular é posicionada de modo que P’ fique entre ela e seu foco; assim, ela funciona como lupa e fornece uma imagem virtual, direita em relação a P’ e ampliada. Como P’ já é invertida em relação a P, a imagem final P” continua invertida em relação ao objeto original, como mostra a figura. Portanto, a afirmação II está incorreta, pois a ocular não desinverte a imagem. A afirmação III está correta: a imagem da objetiva serve de objeto para a ocular, e o aumento linear total é o produto dos aumentos de cada lente:",
+   [
+    "eq",
+    "A = A_{obj} \\cdot A_{oc}"
+   ],
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2022-2_22": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Primeiro calculamos o calor necessário para aquecer a água. Como a densidade da água é de 1 kg/L, 10.000 litros correspondem a $m = 10^{4}$ kg. Pela equação fundamental da calorimetria,",
+   [
+    "eq",
+    "Q = m \\cdot c \\cdot \\Delta T = 10^{4} \\cdot 4200 \\cdot 10 = 42 \\cdot 10^{7}"
+   ],
+   "ou seja, $Q = 42 \\cdot 10^{7}$ J. A caldeira tem eficiência de 70%: de cada quilograma de lenha, apenas 70% dos 14,3 MJ liberados chegam à água. A energia útil por quilograma é, portanto, 0,7 × 14,3 MJ ≈ 10 MJ, isto é, cerca de $10^{7}$ J. A massa de lenha necessária é",
+   [
+    "eq",
+    "m = \\frac{42 \\cdot 10^{7}}{10^{7}} \\approx 42"
+   ],
+   "ou seja, aproximadamente 42 kg de lenha.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ }
+}

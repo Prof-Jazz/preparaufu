@@ -1,0 +1,147 @@
+{
+ "2012-2D1_20": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A luz de uma lâmpada comum é emitida em todas as direções e é formada por muitas frequências, com ondas sem relação de fase entre si (luz incoerente). Mesmo quando concentrada por um refletor, o feixe diverge bastante: a mesma energia passa a se espalhar por uma área cada vez maior à medida que a luz se afasta da fonte, e por isso o feixe fica mais largo e a intensidade (potência por unidade de área) diminui rapidamente com a distância.",
+   "O laser, por sua vez, é produzido por emissão estimulada, o que gera uma luz praticamente monocromática, coerente e muito colimada, isto é, com raios quase paralelos. Como a divergência do feixe é muito pequena, ele se alarga pouco ao longo do percurso e a energia continua concentrada em uma área pequena, de modo que o enfraquecimento também é pequeno. É por isso que um apontador laser produz um ponto pequeno e brilhante mesmo em uma parede distante, enquanto a lanterna forma uma mancha larga e fraca.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2013-2D1_12": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Na Lei de Darcy, a razão $\\frac{H}{L}$ é o quociente entre duas distâncias (a altura de queda e a distância horizontal), ambas medidas em metros; portanto, ela é adimensional e não interfere na unidade de K. Assim, basta comparar as unidades dos demais termos da relação no SI: o volume V em m³, o tempo t em s e a área A em m².",
+   [
+    "eq",
+    "\\frac{V}{t} = K \\cdot A \\cdot \\frac{H}{L}"
+   ],
+   "Isolando K e substituindo as unidades, obtemos:",
+   [
+    "eq",
+    "[K] = \\frac{m^{3}/s}{m^{2}} = \\frac{m}{s}"
+   ],
+   "O índice K tem, portanto, unidade de velocidade, o que é coerente com o fato de ele medir a rapidez com que a água escoa através dos poros do solo.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2013-2D1_13": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O que determina o valor da conta de energia é a energia elétrica consumida, dada pelo produto da potência pelo tempo de uso, $E = P \\cdot \\Delta t$. As duas lâmpadas têm a mesma potência, 100 W, e isso é coerente com os demais dados de cada uma, pois $P = \\frac{U^{2}}{R}$ (valores em watts):",
+   [
+    "eq",
+    "P_{1} = \\frac{110^{2}}{121} = 100"
+   ],
+   [
+    "eq",
+    "P_{2} = \\frac{220^{2}}{484} = 100"
+   ],
+   "Para 5 lâmpadas de 100 W usadas 5 horas por dia, durante 30 dias, a energia consumida em cada caso, em watt-hora, é:",
+   [
+    "eq",
+    "E = 5 \\cdot 100 \\cdot 5 \\cdot 30 = 75000"
+   ],
+   "Isso corresponde a 75 kWh.",
+   "Com o kWh custando 0,05 real (cinco centavos), o gasto mensal é de 3,75 reais tanto com as lâmpadas do tipo 1 quanto com as do tipo 2. A tensão de uso, a resistência interna e o princípio de funcionamento são diferentes, mas, como a potência informada é a mesma, o consumo e o custo também são os mesmos, e a diferença mensal é nula.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2013-2D1_14": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Na reflexão, o ângulo de reflexão é igual ao ângulo de incidência, ambos medidos em relação à normal ao espelho. No espelho (1), que é vertical, a normal é horizontal (linha tracejada); o raio chega formando o ângulo i com essa normal e, portanto, é refletido também formando o ângulo i com a horizontal, descendo em direção ao espelho (2).",
+   "Como o espelho (2) é horizontal, a sua normal é vertical. O raio que chega a ele faz o ângulo i com a horizontal e, por isso, faz com a vertical (a normal do espelho 2) o ângulo complementar, $90° - i$. Esse é o ângulo de incidência no espelho (2) e, pela lei da reflexão, o raio refletido deixa esse espelho com o mesmo ângulo em relação à normal:",
+   [
+    "eq",
+    "r = 90° - i"
+   ],
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2013-2D1_19": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O fenômeno mostrado é conhecido como regelo. A água tem um comportamento incomum: ao se solidificar, ela se expande, de modo que o gelo ocupa um volume maior que a mesma massa de água líquida. Por isso, um aumento de pressão favorece o estado líquido, que ocupa menos volume, e faz a temperatura de fusão do gelo ficar abaixo de 0 °C.",
+   "O fio, puxado pelas forças nas extremidades, apoia-se sobre o gelo numa área muito pequena e exerce sobre ele uma pressão elevada. Logo abaixo do fio, o ponto de fusão diminui e o gelo, que está a cerca de 0 °C, derrete, permitindo que o fio desça. A água formada passa para cima do fio, onde a pressão volta ao valor normal; ali o ponto de fusão retorna a 0 °C e a água congela novamente, liberando o calor latente que ajuda a fundir o gelo logo abaixo do fio. Assim, o fio atravessa o bloco, que se mantém inteiro. O processo não depende de o fio estar quente nem de a pressão aquecer o gelo; o essencial é a mudança do ponto de fusão com a pressão.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_11": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O conjunto homem mais andaime tem massa de $80 + 90 = 170$ kg, e o seu peso é $P = 170 \\cdot 10 = 1700$ N. Como o conjunto está em equilíbrio, a soma das forças de tração que os trechos de cabo presos a ele exercem para cima deve ser igual a esse peso. Em um cabo ideal que passa por uma polia, a tração é a mesma em todo o cabo; então, o que define a tração é o número de trechos de cabo que sustentam diretamente o conjunto.",
+   "Nas montagens em que o andaime é sustentado por um único trecho de cabo, seja ele preso diretamente ao teto, seja passando por uma polia e preso na outra ponta a uma parede ou ao chão, esse trecho sozinho precisa equilibrar todo o peso, e a tração vale 1700 N, acima do limite de 1500 N. Na montagem em que as duas pontas do cabo, que passa pela polia fixa ao teto, estão presas ao andaime, há dois trechos sustentando o conjunto e, em newtons:",
+   [
+    "eq",
+    "2T = 1700 \\Rightarrow T = 850"
+   ],
+   "Como 850 N é menor que 1500 N, essa é a única montagem sem risco de rompimento.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_12": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Durante a colisão, as forças entre os corpos são internas ao sistema, e a quantidade de movimento total se conserva. Como os dois corpos ficam parados imediatamente após o choque, a quantidade de movimento final é nula; logo, a inicial também era nula. Como os corpos se moviam em sentidos opostos, isso significa que as quantidades de movimento tinham o mesmo módulo:",
+   [
+    "eq",
+    "m_{1} \\cdot v_{1} = m_{2} \\cdot v_{2}"
+   ],
+   "Substituindo $m_{2} = \\frac{m_{1}}{4}$, temos:",
+   [
+    "eq",
+    "m_{1} \\cdot v_{1} = \\frac{m_{1}}{4} \\cdot v_{2} \\Rightarrow v_{1} = \\frac{v_{2}}{4}"
+   ],
+   "O resultado faz sentido: o corpo de massa maior precisa ter velocidade menor para que as duas quantidades de movimento se anulem.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_13": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A questão trata do efeito Doppler para a luz: quando a fonte se aproxima do observador, a luz é recebida com frequência maior e comprimento de onda menor (desvio para o azul); quando a fonte se afasta, a frequência recebida é menor e o comprimento de onda é maior (desvio para o vermelho). Pelas setas do esquema, as duas estrelas giram no sentido anti-horário. Assim, E1 se move para a esquerda ao passar por A (no alto da órbita) e para a direita ao passar por A'; do mesmo modo, E2 se move para a esquerda em B e para a direita em B'.",
+   "Em A, E1 se aproxima de O_{1}, que está à esquerda, e a luz é vista por ele com frequência maior do que em A', onde a estrela se afasta dele; a afirmativa I é falsa. Para O_{2}, que está à direita, E1 se afasta ao passar por A e se aproxima ao passar por A'; então a frequência é menor em A, o que torna II falsa, e o comprimento de onda é menor em A', o que torna III verdadeira. Quanto a E2, ela se afasta de O_{2} ao passar por B e se aproxima dele ao passar por B'; portanto, o comprimento de onda observado é maior em B do que em B', e IV é verdadeira.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_14": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A atmosfera terrestre não é um meio homogêneo: o ar é mais denso perto da superfície e vai ficando mais rarefeito com a altitude. Por isso, o índice de refração do ar aumenta à medida que nos aproximamos do solo. Quando a luz do Sol entra na atmosfera e atravessa camadas com índices de refração cada vez maiores, ela muda de velocidade e sofre pequenos desvios sucessivos, aproximando-se da normal, de modo que a sua trajetória se curva em direção à superfície.",
+   "O observador enxerga o Sol na direção do último trecho do raio que chega aos seus olhos, isto é, no prolongamento dessa trajetória. Como o raio foi encurvado para baixo, essa direção aponta para um ponto mais alto que a posição real do Sol, e por isso ele é visto acima do horizonte mesmo quando ainda está abaixo dele. Esse desvio da luz causado pela mudança de meio, com variação de velocidade de propagação, é a refração, no caso chamada refração atmosférica.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_15": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Ao ser tampado, o frasco contém água e ar quentes, a cerca de 80 °C. A tampa não é deformável e o anel de vedação impede a entrada de ar externo; como a dilatação do vidro e da água entre 80 °C e 25 °C é muito pequena, o volume ocupado pelo gás no interior do frasco permanece praticamente constante enquanto ele esfria até a temperatura ambiente. Em uma transformação a volume constante, a pressão do gás é proporcional à sua temperatura absoluta:",
+   [
+    "eq",
+    "\\frac{p_{0}}{T_{0}} = \\frac{p}{T}"
+   ],
+   "Como a temperatura cai de cerca de 353 K para cerca de 298 K, a pressão interna diminui. Além disso, parte do vapor de água presente no ar quente se condensa durante o resfriamento, o que reduz ainda mais a pressão do gás no interior do frasco. Com a pressão interna menor que a pressão atmosférica, a força exercida pelo ar externo sobre a tampa supera a força exercida pelo ar interno, e essa diferença pressiona a tampa contra o frasco, tornando difícil retirá-la.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "2018-2D2_34": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Como o braço articulável $\\overline{AO}$ é perpendicular a $\\overline{AB}$ e a $\\overline{OP}$, os segmentos $\\overline{AB}$ e $\\overline{OP}$ são paralelos, e a distância entre essas duas retas é $AO = 5$ cm. Além disso, os pontos $P$, $D$, $B$ e $C$ estão alinhados, pois a barra prolongadora apenas estende o braço $\\overline{CB}$. O raio da circunferência traçada é a distância entre a ponta seca e a ponta de grafite, isto é, a medida de $\\overline{OP}$.",
+   "No triângulo isósceles $ABC$, com $CA = CB = 8$ cm e ângulo de $120°$ em $C$, os ângulos da base medem $30°$. A altura relativa à base vale $8 \\cdot \\sen 30° = 4$ cm e a metade da base vale $8 \\cdot \\cos 30° = 4\\sqrt{3}$ cm, de modo que $AB = 8\\sqrt{3}$ cm. Colocando a origem em $A$, com $\\overline{AB}$ no eixo horizontal apontando para a esquerda, temos $B(-8\\sqrt{3}, 0)$, $C(-4\\sqrt{3}, 4)$ e $O(0, -5)$. A reta $CB$ tem inclinação $\\frac{4}{4\\sqrt{3}} = \\frac{1}{\\sqrt{3}}$ e passa por $B$, e a reta $OP$ é a horizontal $y = -5$. O ponto $P$ é a interseção dessas retas:",
+   [
+    "eq",
+    "y = \\frac{x + 8\\sqrt{3}}{\\sqrt{3}} = -5 \\Rightarrow x = -13\\sqrt{3}"
+   ],
+   "Logo, $P(-13\\sqrt{3}, -5)$ e, como $O$ e $P$ estão na mesma horizontal, $OP = 13\\sqrt{3}$ cm, que é o raio da circunferência traçada.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2018-2D2_35": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A mercadoria foi comprada há um mês com prazo de 4 meses para pagamento, portanto o pagamento ao fornecedor ocorrerá daqui a 3 meses. O valor $V$ recebido hoje na venda à vista será aplicado a juros compostos de 2% ao mês durante esses 3 meses, chegando ao montante $V \\cdot (1,02)^{3}$. Para que, na data do pagamento, sobre um lucro líquido de R\\$ 200,00 depois de pagar os R\\$ 1.000,00 ao fornecedor, o montante deve ser de R\\$ 1.200,00:",
+   [
+    "eq",
+    "V \\cdot 1,0612 = 1200 \\Rightarrow V = \\frac{1200}{1,0612} \\approx 1130,795"
+   ],
+   "Arredondando para centavos inteiros, a venda à vista deve ser de R\\$ 1.130,80.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2018-2D2_37": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O gráfico de $y = k \\cdot |x - 3|$, com $k$ natural positivo, é formado por duas semirretas que se encontram no vértice $(3, 0)$, sobre o eixo $x$. A semirreta da esquerda corta o eixo $y$ no ponto em que $x = 0$, ou seja, em $y = k \\cdot |0 - 3| = 3k$. Assim, o gráfico e os eixos coordenados delimitam o triângulo retângulo de vértices $(0, 0)$, $(3, 0)$ e $(0, 3k)$, cujos catetos medem $3$ e $3k$.",
+   [
+    "eq",
+    "\\frac{3 \\cdot 3k}{2} = 72 \\Rightarrow 9k = 144 \\Rightarrow k = 16"
+   ],
+   "Como $16 = 4^{2}$, o valor de $k$ é um quadrado perfeito.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2018-2D2_38": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O grau de um produto de polinômios é a soma dos graus dos fatores. O fator $(x - i)^{i}$ tem grau $i$, então o grau de $p(x)$ é $1 + 2 + 3 + ... + k$, a soma dos $k$ primeiros números naturais, que é a soma de uma progressão aritmética:",
+   [
+    "eq",
+    "\\frac{k(k + 1)}{2} = 210 \\Rightarrow k^{2} + k - 420 = 0"
+   ],
+   "As raízes dessa equação são $k = 20$ e $k = -21$; como $k$ é natural, $k = 20$, que é divisível por 5.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2018-2D2_39": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Ao mergulhar a esfera, o volume de solvente não muda; o que sobe o nível é o volume ocupado pela esfera. Como a esfera de raio 3 cm encosta no fundo e o solvente a cobre exatamente, o novo nível é igual ao diâmetro da esfera, 6 cm. Assim, o volume do cilindro de altura 6 cm é a soma do volume do solvente (cilindro de altura $\\frac{16}{3}$ cm) com o volume da esfera, $\\frac{4}{3}\\pi \\cdot 3^{3} = 36\\pi$ cm³:",
+   [
+    "eq",
+    "\\pi r^{2} \\cdot 6 = \\pi r^{2} \\cdot \\frac{16}{3} + 36\\pi"
+   ],
+   "Dividindo por $\\pi$, obtemos $r^{2} \\cdot \\left(6 - \\frac{16}{3}\\right) = 36$, isto é, $\\frac{2}{3}r^{2} = 36$, de onde $r^{2} = 54$ e $r = \\sqrt{54} = 3\\sqrt{6}$ cm.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2018-2D2_40": {
+  "resp": "A",
+  "conf": "media",
+  "r": [
+   "Primeiro escrevemos o segundo membro como um único logaritmo de base 3. Como $1 = \\log_{3} 3$, temos $\\log_{3} 12 - 1 = \\log_{3} 12 - \\log_{3} 3 = \\log_{3} 4$. A desigualdade fica $\\log_{3}(x - y) < \\log_{3} 4$. Como a base 3 é maior que 1, a função logarítmica é crescente e o sentido da desigualdade se mantém; além disso, o logaritmando precisa ser positivo. Assim:",
+   [
+    "eq",
+    "0 < x - y < 4 \\Rightarrow x - 4 < y < x"
+   ],
+   "O conjunto $H$ é, portanto, a faixa do plano compreendida entre as retas paralelas $y = x$ (que passa pela origem) e $y = x - 4$ (que corta o eixo $x$ em $(4, 0)$ e o eixo $y$ em $(0, -4)$), ambas com inclinação de 45° e sem os pontos das próprias retas, pois as desigualdades são estritas. A representação que mostra essa faixa inclinada, com a borda superior passando pela origem e a inferior abaixo do eixo $x$ à direita do eixo $y$, é a da primeira alternativa.",
+   "Resposta: alternativa A."
+  ],
+  "obs": "Figuras das alternativas pouco nítidas; a faixa 0 < x - y < 4 foi conferida, a identificação gráfica segue o gabarito."
+ },
+ "2019-2D2_31": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Seja $L$ o lado da peça grande. Como as três peças pequenas, iguais, ficam lado a lado sobre a peça grande, cada uma tem lado $\\frac{L}{3}$. A área de um padrão é $L^{2} + 3 \\cdot \\frac{L^{2}}{9} = \\frac{4L^{2}}{3}$. Os nove padrões cobrem 2700 cm², então cada padrão tem 300 cm²:",
+   [
+    "eq",
+    "\\frac{4L^{2}}{3} = 300 \\Rightarrow L^{2} = 225"
+   ],
+   "Logo, $L = 15$ cm, cada peça pequena tem lado 5 cm e área 25 cm². Pela figura, os padrões se alternam: o primeiro tem duas peças pretas (preta, cinza, preta), o segundo tem uma (cinza, preta, cinza), o terceiro volta a ter duas, e assim por diante. Nos nove padrões, os de posição ímpar (5 padrões) têm 2 peças pretas e os de posição par (4 padrões) têm 1, totalizando $5 \\cdot 2 + 4 \\cdot 1 = 14$ peças pretas. A área preta é $14 \\cdot 25 = 350$ cm².",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_32": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Inicialmente, as frequências são: branca 3, cinza 4, amarela 4 e verde 2. A distribuição é bimodal, com moda cinza e amarela. A moda é o valor de maior frequência, e a análise de cada afirmação consiste em ver qual cor de presente torna verdadeira a consequência anunciada.",
+   "Para o membro I, trocar sua embalagem por uma verde retira uma unidade da cor original e acrescenta uma à verde. Para que a moda passe a ser somente cinza, a cor amarela deve cair de 4 para 3, enquanto a cinza permanece com 4 e a verde sobe para 3. Se ele tivesse trazido cinza, a cinza cairia para 3 e a moda seria só amarela; se tivesse trazido branca, as modas continuariam cinza e amarela. Logo, o membro I trouxe embalagem amarela.",
+   "Para o membro II, a chegada de mais um presente da mesma cor do dele aumenta em uma unidade essa cor. Para que a cinza deixe de ser moda, alguma cor precisa ultrapassar 4, e isso só ocorre se a cor dele for amarela, que passaria a 5. Se fosse cinza, a cinza iria a 5 e continuaria moda; se fosse branca ou verde, essas cores chegariam no máximo a 4 e a cinza continuaria entre as modas. Portanto, os dois membros trouxeram presentes com embalagem amarela.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_33": {
+  "resp": "C",
+  "conf": "media",
+  "r": [
+   "Como a quantidade de alunos dobra a cada ano, a função deve satisfazer $f(x + 1) = 2 \\cdot f(x)$. Na forma $f(x) = c \\cdot e^{bx}$, isso significa $c \\cdot e^{b(x+1)} = 2c \\cdot e^{bx}$, ou seja, $e^{b} = 2$, de onde $b = \\ln 2$.",
+   "A primeira turma, de 6 alunos, corresponde ao primeiro ano de funcionamento, $x = 1$. Então:",
+   [
+    "eq",
+    "f(1) = c \\cdot e^{\\ln 2} = 2c = 6 \\Rightarrow c = 3"
+   ],
+   "Assim, $f(x) = 3 \\cdot e^{x \\ln 2} = 3 \\cdot 2^{x}$, que fornece 6 alunos no primeiro ano, 12 no segundo, 24 no terceiro, dobrando a cada ano.",
+   "Resposta: alternativa C."
+  ],
+  "obs": "O enunciado não diz explicitamente que o primeiro ano corresponde a x = 1; com x = 0 seria b = ln 2 e c = 6, que não está entre as alternativas. A resolução adota x = 1, coerente com o gabarito.",
+  "nota": "O enunciado não informa qual valor de $x$ corresponde ao ano da primeira turma. Se fosse $x = 0$, teríamos $c = 6$ e $b = \\ln 2$, combinação que não aparece entre as alternativas; a leitura pretendida, portanto, é $x = 1$ para o primeiro ano, que leva ao gabarito oficial."
+ },
+ "2019-2D2_34": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A parte superior de cada telha é a metade da superfície lateral de um cilindro de raio $r = 30$ cm $= 0,3$ m e comprimento 1,5 m. A área lateral de um cilindro é $2\\pi r h$; a metade dela é $\\pi r h$. Para cada telha:",
+   [
+    "eq",
+    "\\pi r h = 3 \\cdot 0,3 \\cdot 1,5 = 1,35"
+   ],
+   "Cada telha tem, portanto, 1,35 m² de superfície superior. Como serão usadas quatro telhas, a área a ser pintada é $4 \\cdot 1,35 = 5,4$ m².",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ }
+}

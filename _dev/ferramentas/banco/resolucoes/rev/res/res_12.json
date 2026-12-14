@@ -1,0 +1,149 @@
+{
+ "2011-2D1_15": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A primeira providência é converter a velocidade dos motoristas para o SI: $36$ km/h corresponde a $10$ m/s. Em seguida, é preciso entender o funcionamento do semáforo: as lâmpadas verdes se apagam uma a cada 10 s, e as vermelhas se acendem no instante em que a última verde se apaga. Assim, quando a primeira verde se apaga, ainda faltam quatro apagamentos, ou seja, 40 s até o sinal fechar; quando a quarta se apaga, resta apenas o intervalo de 10 s da quinta lâmpada.",
+   "Na afirmativa I, o motorista está a 100 m do cruzamento e mantém $10$ m/s, de modo que gasta",
+   [
+    "eq",
+    "\\Delta t = \\frac{100}{10} = 10"
+   ],
+   "isto é, 10 s, tempo bem menor que os 40 s disponíveis; a afirmativa é correta. Na afirmativa II, restam apenas 10 s quando a quarta lâmpada se apaga. Com velocidade inicial de $10$ m/s e aceleração de $2$ m/s², a distância percorrida nesse intervalo é",
+   [
+    "eq",
+    "\\Delta s = 10 \\cdot 10 + \\frac{2 \\cdot 10^{2}}{2} = 200"
+   ],
+   "ou seja, 200 m, distância insuficiente para cobrir os 400 m até o semáforo; a afirmativa é incorreta. Na afirmativa III, o carro precisa ir de $10$ m/s a zero em 25 m. Pela equação de Torricelli, $v^{2} = v_{0}^{2} - 2a\\Delta s$, obtém-se $0 = 100 - 2 \\cdot a \\cdot 25$, isto é, $a = 2$ m/s². Qualquer desaceleração menor faria o carro parar depois do semáforo, logo $2$ m/s² é de fato o valor mínimo, e a afirmativa é correta. Portanto, apenas I e III estão corretas.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2011-2D1_18": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Todas as faixas representadas no espectro são ondas eletromagnéticas e, por isso, propagam-se no vácuo com a mesma velocidade, a da luz, cerca de $3 \\times 10^{8}$ m/s. O que as diferencia é o comprimento de onda e, consequentemente, a frequência, já que $c = \\lambda \\cdot f$: com a velocidade fixa, quanto menor o comprimento de onda, maior a frequência e maior a energia transportada por cada fóton, pois $E = h \\cdot f$. O olho humano só é sensível a uma faixa estreita, a da luz visível, situada entre o infravermelho e o ultravioleta.",
+   "Os raios gama ocupam o extremo do espectro com os menores comprimentos de onda, da ordem de $10^{-6}$ nm a $10^{-2}$ nm na figura, e, portanto, as maiores frequências. Por estarem fora da faixa visível, são invisíveis ao olho humano, e a elevada energia de seus fótons explica seu grande poder de penetração na matéria, inclusive em sólidos, razão pela qual exigem blindagens espessas de chumbo ou concreto. A afirmação sobre os raios gama é, assim, a única inteiramente correta.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2011-2D1_19": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Quando uma partícula carregada entra perpendicularmente em um campo magnético uniforme, a força magnética é sempre perpendicular à velocidade e atua como resultante centrípeta, produzindo movimento circular uniforme. O sentido da curva revela o sinal da carga. Na figura, a velocidade aponta para a direita e o campo entra no plano do papel; pela regra da mão direita, uma carga positiva seria desviada para cima. Como a partícula se desvia para baixo, de A para B, sua carga é negativa, o que é compatível com um elétron e descarta o próton e o nêutron, este último sem carga e, portanto, sem desvio algum.",
+   "Igualando a força magnética à resultante centrípeta, obtém-se a massa:",
+   [
+    "eq",
+    "q v B = \\frac{m v^{2}}{R} \\Rightarrow m = \\frac{q B R}{v}"
+   ],
+   "Usando a carga elementar $q = 1{,}6 \\times 10^{-19}$ C, $B = 8 \\times 10^{-5}$ T, $R = 0{,}21$ m e $v = 3 \\times 10^{6}$ m/s:",
+   [
+    "eq",
+    "m = \\frac{1{,}6 \\times 10^{-19} \\cdot 8 \\times 10^{-5} \\cdot 0{,}21}{3 \\times 10^{6}}"
+   ],
+   [
+    "eq",
+    "m \\approx 9 \\times 10^{-31}"
+   ],
+   "Esse valor, em quilogramas, corresponde, dentro dos arredondamentos dos dados, à massa do elétron, $9{,}1 \\times 10^{-31}$ kg. Assim, a partícula é um elétron com essa massa.",
+   "Resposta: alternativa A."
+  ],
+  "obs": "Conta dá 8,96e-31 kg com e=1,6e-19 C; aproximação para 9,1e-31 kg."
+ },
+ "2012-2D1_11": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O objeto está a 10 cm do espelho côncavo, cuja distância focal é 60 cm; portanto, ele se encontra entre o foco e o vértice. Nessa situação, o espelho côncavo funciona como espelho de aumento: a imagem é virtual, direita e maior que o objeto. Os valores são obtidos pela equação de Gauss, adotando foco positivo para o espelho côncavo:",
+   [
+    "eq",
+    "\\frac{1}{f} = \\frac{1}{p} + \\frac{1}{p'} \\Rightarrow \\frac{1}{60} = \\frac{1}{10} + \\frac{1}{p'}"
+   ],
+   [
+    "eq",
+    "\\frac{1}{p'} = \\frac{1 - 6}{60} = -\\frac{5}{60} \\Rightarrow p' = -12"
+   ],
+   "O sinal negativo de $p' = -12$ cm indica imagem virtual, situada a 12 cm do vértice, atrás do espelho. O aumento linear fornece a altura da imagem:",
+   [
+    "eq",
+    "A = \\frac{i}{o} = -\\frac{p'}{p} = \\frac{12}{10} = 1{,}2"
+   ],
+   "Como $A$ é positivo, a imagem é direita, e sua altura é $i = 1{,}2 \\cdot 4 = 4{,}8$ cm. A imagem tem, então, 4,8 cm de altura, é direita, virtual e localizada a 12 cm do vértice.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2012-2D1_12": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O calor específico indica quanta energia é necessária para variar em 1 °C a temperatura de 1 g de uma substância. A água tem calor específico muito elevado, cerca de 1 cal/(g·°C), bem maior que o do ar e o das rochas e solos do continente. Pela relação $Q = m \\cdot c \\cdot \\Delta T$, para uma mesma quantidade de calor trocada, quanto maior o calor específico, menor a variação de temperatura.",
+   "Por isso, grandes massas de água aquecem lentamente durante o verão, absorvendo muito calor do ar sem se esquentar tanto, e esfriam lentamente no inverno, liberando para o ar o calor armazenado. Ilhas e penínsulas, cercadas de água, têm esse efeito moderador muito acentuado, e a amplitude térmica nelas é menor que no interior dos continentes, onde esse reservatório térmico está ausente. A explicação correta, portanto, é que o calor específico da água é maior que o do ar, de modo que ela ganha e perde calor variando pouco sua temperatura, ou seja, de forma mais lenta.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2012-2D1_13": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A Terra gira em torno de seu eixo, e todos os pontos da superfície completam uma volta no mesmo tempo, cerca de 24 h; logo, têm a mesma velocidade angular. A velocidade linear, porém, depende do raio da circunferência descrita por cada ponto: $v = \\omega \\cdot r$. Esse raio é máximo na linha do Equador e diminui à medida que a latitude aumenta, chegando a zero nos polos. Assim, quanto mais próximo do Equador, maior a velocidade linear do solo no sentido da rotação, de oeste para leste.",
+   "Um foguete lançado de um ponto da superfície já parte com essa velocidade, herdada do movimento de rotação da Terra. Quando ele é lançado para leste a partir de um local próximo ao Equador, esse ganho inicial é maior, e é necessária menor variação de velocidade fornecida pelos motores, o que significa economia de combustível. No mapa, entre os estados apresentados, o Amapá é atravessado pela linha do Equador, sendo, portanto, o local mais vantajoso.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2012-2D1_15": {
+  "resp": "C",
+  "conf": "media",
+  "r": [
+   "Como não há atrito nem resistência do ar, a energia mecânica dos sacos se conserva, e a massa não interfere no movimento: sacos de 10 kg e de 90 kg descem com a mesma velocidade e descrevem a mesma trajetória. A rampa tem 4 m de comprimento e inclinação de 30°, de modo que o desnível entre A e B é $h = 4 \\cdot \\sen 30° = 2$ m. Partindo do repouso, a velocidade em B é dada por",
+   [
+    "eq",
+    "v^{2} = 2 g h = 2 \\cdot 10 \\cdot 2 = 40 \\Rightarrow v = 2\\sqrt{10} \\approx 6{,}4"
+   ],
+   "Ao deixar o ponto B, o saco mantém a direção da rampa, isto é, faz um lançamento oblíquo para baixo, inclinado 30° abaixo da horizontal, de uma altura de 5 m. As componentes da velocidade são $v_{x} = 6{,}4 \\cdot 0{,}86 \\approx 5{,}5$ m/s e $v_{y} = 6{,}4 \\cdot 0{,}50 = 3{,}2$ m/s, para baixo. O tempo de queda sai do movimento vertical:",
+   [
+    "eq",
+    "5 = 3{,}2t + 5t^{2} \\Rightarrow t \\approx 0{,}73"
+   ],
+   "O tempo de queda é, portanto, de cerca de 0,73 s. Nesse intervalo, o deslocamento horizontal é $d \\approx 5{,}5 \\cdot 0{,}73 \\approx 4{,}0$ m. Portanto, todos os sacos, qualquer que seja a massa, tocam o solo a cerca de 4 m da base, e nenhum deles atinge o ponto C se este estiver a 5 m de distância.",
+   "Resposta: alternativa C."
+  ],
+  "obs": "Interpretação: saída de B na direção da rampa (30° abaixo da horizontal), coerente com os dados cos 30° e √10. Se considerado lançamento horizontal, alcance seria 6,4 m e o item C deixaria de valer.",
+  "nota": "A figura sugere que o saco deixa o ponto B na direção da rampa, 30° abaixo da horizontal, interpretação adotada na resolução e coerente com os dados fornecidos. Se fosse considerada uma saída horizontal, o saco cairia a cerca de 6,4 m da base; em qualquer das duas leituras, nenhum saco atinge um ponto situado a 5 m, e o gabarito oficial se mantém."
+ },
+ "2012-2D1_16": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O fluxo magnético através de uma espira plana de área $A$ imersa em um campo uniforme é $Φ = B \\cdot A \\cdot \\cos \\theta$, em que $\\theta$ é o ângulo entre o campo $B$ e o vetor normal ao plano da espira, aqui representado por $v$. As três espiras têm o mesmo diâmetro e, portanto, a mesma área, e estão no mesmo campo; o fluxo depende apenas do ângulo $\\theta$.",
+   "Na espira a, a normal é vertical, perpendicular às linhas de campo horizontais, de modo que $\\theta = 90°$ e $Φ_{a} = 0$: nenhuma linha atravessa a espira. Na espira b, a normal é paralela ao campo, $\\theta = 0°$, e o fluxo é máximo, $Φ_{b} = B \\cdot A$. Na espira c, a normal forma 45° com o campo, e o fluxo vale $Φ_{c} = B \\cdot A \\cdot \\cos 45° \\approx 0{,}71 \\, B \\cdot A$, intermediário entre os outros dois. Assim, $Φ_{b} > Φ_{c}$, $Φ_{c} > Φ_{a}$ e $Φ_{a} = 0$.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2012-2D1_18": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A compressão do ar externo para o interior da cabine é feita rapidamente, em um intervalo de tempo muito curto para que haja troca significativa de calor com o ambiente. Por isso, o processo é tratado como adiabático, ou seja, com $Q = 0$. Pela primeira lei da Termodinâmica, $\\Delta U = Q - W$, em que $W$ é o trabalho realizado pelo gás. Com $Q = 0$, resulta $\\Delta U = -W$.",
+   "Na compressão, o volume do ar diminui e o trabalho realizado pelo gás é negativo; em outras palavras, é o meio externo, no caso o compressor, que realiza trabalho sobre o ar. Assim, a variação da energia interna é positiva e igual ao trabalho realizado sobre o ar. Como a energia interna de um gás está associada à sua temperatura, o ar comprimido se aquece. É exatamente esse aquecimento que torna a cabine confortável sem aquecedores e que, às vezes, precisa até ser compensado por condicionadores de ar.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2012-2D1_19": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "As informações do adaptador indicam que sua entrada (input) aceita tensões de 100 V a 240 V em corrente alternada, de frequência 50/60 Hz, e que sua saída (output) fornece 19,5 V em corrente contínua, com até 4,7 A. Uma tomada de 110 V está dentro da faixa de entrada permitida, de modo que o notebook funciona normalmente quando ligado a ela por meio desse adaptador.",
+   "A função do adaptador é justamente converter a energia da rede: ele reduz a tensão alternada da tomada e a retifica, entregando ao notebook a tensão contínua de 19,5 V de que o aparelho necessita. Assim, a pessoa verifica que o adaptador transforma a tensão da tomada para 19,5 volts.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ }
+}

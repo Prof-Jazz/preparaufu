@@ -1,0 +1,134 @@
+{
+ "2016-2D1_19": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Na situação normal da atmosfera, a temperatura do ar diminui com a altitude: o ar próximo ao solo, mais quente, é menos denso que o ar acima dele e tende a subir, carregando consigo a fumaça e os poluentes. Esse movimento de convecção é o que dispersa a poluição. Na inversão térmica ocorre o contrário: uma camada de ar frio fica junto ao solo, sob uma camada de ar quente vinda do deserto.",
+   "O ar frio é mais denso que o ar quente que está acima dele, e por isso não sobe; a camada fica estável e a convecção é bloqueada. O **smog**, formado pelo ar frio misturado a fumaça e partículas em suspensão, tem densidade maior que a do ar quente da camada superior e permanece aprisionado sobre a cidade. Assim, a propriedade física que dificulta a dispersão do smog é a sua densidade.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2016-2D1_20": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A voltagem, ou diferença de potencial, mede a energia por unidade de carga. A energia elétrica envolvida em um processo depende, portanto, tanto da diferença de potencial quanto da quantidade de carga que se desloca sob essa diferença de potencial:",
+   [
+    "eq",
+    "E = q \\cdot U"
+   ],
+   "Uma tensão muito alta, como a de alguns milhares de volts produzida ao se tocar em uma maçaneta depois de caminhar sobre um tapete, pode transferir pouquíssima energia se a quantidade de carga transportada for pequena. Por isso uma alta voltagem não implica, necessariamente, uma grande quantidade de energia: isso ocorre quando a carga envolvida é baixa.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2017-2_15": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Para o observador externo, as duas pessoas giram junto com a Terra em torno do eixo de rotação e completam uma volta no mesmo intervalo de tempo, aproximadamente 24 horas. Como a velocidade angular média é o ângulo descrito dividido pelo tempo, $\\omega = \\frac{2\\pi}{T}$, e o período é o mesmo para qualquer ponto do planeta, conclui-se que $\\omega_{A} = \\omega_{B}$.",
+   "A velocidade escalar, por sua vez, depende do raio da circunferência descrita por cada pessoa, que é a distância dela até o eixo de rotação. Para um ponto de latitude $\\theta$ na superfície de uma Terra de raio R, esse raio vale $r = R \\cdot \\cos\\theta$, e a velocidade é:",
+   [
+    "eq",
+    "v = \\omega \\cdot R \\cdot \\cos\\theta"
+   ],
+   "Como $\\cos 45° < \\cos 10°$, a pessoa em Ottawa descreve uma circunferência menor que a pessoa em Caracas, mais próxima do equador. Com a mesma velocidade angular, a pessoa A percorre uma distância menor no mesmo tempo, ou seja, $v_{A} < v_{B}$.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2017-2_16": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Como os pneus não deslizam, a força que freia o carro é o atrito estático entre os pneus e a pista. A distância é mínima quando esse atrito atinge seu valor máximo, $F_{at} = \\mu_{e} \\cdot N = \\mu_{e} \\cdot m \\cdot g$, já que a pista é horizontal e a normal equilibra o peso. Pela segunda lei de Newton, a desaceleração máxima é:",
+   [
+    "eq",
+    "a = \\frac{\\mu_{e} \\cdot m \\cdot g}{m} = \\mu_{e} \\cdot g"
+   ],
+   "Aplicando a equação de Torricelli até a parada, $0 = v_{0}^{2} - 2 \\cdot a \\cdot d$, obtém-se a distância mínima de frenagem:",
+   [
+    "eq",
+    "d = \\frac{v_{0}^{2}}{2 \\cdot \\mu_{e} \\cdot g}"
+   ],
+   "A massa não aparece no resultado, pois ela se cancela, logo a afirmação I é falsa. A distância é inversamente proporcional ao coeficiente de atrito estático, e a II é verdadeira. Ela depende da aceleração da gravidade (quanto maior g, menor a distância), o que torna a III falsa. Por fim, a distância é diretamente proporcional ao quadrado da velocidade inicial, e a IV é verdadeira. Estão corretas apenas II e IV.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2017-2_17": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Quando dois espelhos planos formam entre si um ângulo $\\alpha$, o número de imagens de um objeto colocado entre eles é dado por:",
+   [
+    "eq",
+    "n = \\frac{360°}{\\alpha} - 1 = \\frac{360°}{90°} - 1 = 3"
+   ],
+   "Cada espelho forma uma imagem de João simétrica a ele em relação ao plano desse espelho; a terceira imagem é a imagem de uma imagem, formada pela reflexão sucessiva nos dois espelhos, e fica na posição diametralmente oposta a João em relação ao vértice. Como cada reflexão preserva a distância até a aresta comum aos espelhos, João e suas três imagens ficam todos à mesma distância do vértice, ou seja, sobre uma mesma circunferência centrada no ponto de encontro dos espelhos.",
+   "Estando João na bissetriz do ângulo reto, as quatro posições (João e as três imagens) ficam igualmente espaçadas nessa circunferência, separadas por 90°, formando os vértices de um quadrado centrado no vértice dos espelhos. Essa é a configuração mostrada na alternativa D.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2017-2_18": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Fenômenos como a difração em fendas estreitas, a interferência e a refração são explicados de forma natural pelo modelo ondulatório da luz, que envolve comprimento de onda, superposição e mudança de velocidade de propagação entre meios.",
+   "Já a emissão de elétrons por uma placa metálica iluminada, o **efeito fotoelétrico**, não pode ser explicada pela teoria ondulatória: observa-se que só há emissão se a frequência da luz superar certo valor mínimo, independentemente da intensidade, e que a emissão é praticamente instantânea. Einstein explicou o fenômeno considerando a luz formada por fótons, pacotes de energia $E = h \\cdot f$; cada fóton é absorvido por um único elétron, que só escapa do metal se a energia recebida for maior que a função trabalho. Trata-se, portanto, do fenômeno mais bem explicado pela natureza corpuscular da luz.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2017-2_19": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O termômetro funciona porque, ao ser aquecido, o gás da câmara aumenta sua pressão e empurra o mercúrio, alterando a altura h. Admitindo uma relação linear entre a temperatura e a altura, basta usar os dois pontos fixos: no gelo em fusão, $\\theta = 0$ °C corresponde a $h = 2$ cm; na água em ebulição, $\\theta = 100$ °C corresponde a $h = 27$ cm. Comparando as duas escalas pela proporção entre os intervalos:",
+   [
+    "eq",
+    "\\frac{\\theta - 0}{100 - 0} = \\frac{h - 2}{27 - 2}"
+   ],
+   "Como o intervalo de alturas é de 25 cm para um intervalo de 100 °C, cada centímetro corresponde a 4 °C:",
+   [
+    "eq",
+    "\\theta = \\frac{100}{25} \\cdot (h - 2) = 4h - 8"
+   ],
+   "Conferindo: para $h = 2$, $\\theta = 0$; para $h = 27$, $\\theta = 108 - 8 = 100$.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2017-2_20": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A corrente alternada na bobina varia continuamente de intensidade e de sentido, e por isso produz um campo magnético que também varia com o tempo. O núcleo metálico concentra esse campo e o conduz através do anel, de modo que o fluxo magnético no interior do anel muda o tempo todo.",
+   "Pela lei de Faraday, a variação do fluxo magnético induz uma força eletromotriz no anel, que é um condutor fechado; surge nele, então, uma corrente elétrica induzida. Pela lei de Lenz, essa corrente tem sentido tal que se opõe à variação do fluxo que a produziu, e o anel passa a se comportar como um ímã com polaridade oposta à da bobina, sendo repelido por ela. Essa força de repulsão equilibra o peso e mantém o anel levitando. Com corrente contínua, o campo seria constante, não haveria variação de fluxo nem corrente induzida, e o anel não levitaria.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2017-2_21": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A faixa de 0,3 GHz a 300 GHz, isto é, de $3 \\times 10^{8}$ Hz a $3 \\times 10^{11}$ Hz, corresponde a comprimentos de onda entre cerca de 1 m e 1 mm. É nessa região do espectro que operam os sistemas de comunicação móvel: os telefones celulares transmitem e recebem sinais em frequências da ordem de 1 GHz a alguns gigahertz, portanto na faixa das micro-ondas.",
+   "Os demais aparelhos trabalham em outras regiões do espectro: o controle remoto usa radiação infravermelha, o tomógrafo computadorizado usa raios X e o rádio de ondas curtas opera em frequências de alguns megahertz, abaixo das micro-ondas.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_11": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Do lado de fora, a fumaça sai diretamente da chama, muito quente; o ar aquecido que a transporta se dilata, fica menos denso que o ar ambiente e sobe por convecção. Dentro da garrafa a situação é outra: a fumaça percorre o canudo, perde calor e chega à outra extremidade com temperatura próxima à do ambiente.",
+   "A afirmação I é falsa, pois a fumaça só é menos densa que o ar enquanto está quente; do lado de dentro ela desce justamente por ser mais densa. A afirmação II é falsa, porque não há corrente de ar entrando pelo gargalo e empurrando a fumaça para baixo; a descida ocorre pela diferença de densidade. A afirmação III é verdadeira: já resfriada, a fumaça é ar com partículas sólidas em suspensão (fuligem), e essa mistura tem densidade maior que a do ar atmosférico, por isso desce dentro da garrafa.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "2015-2D2_47": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O ciclo hidrológico descreve a circulação contínua da água entre oceanos, atmosfera, superfície e subsolo. Além da evaporação de oceanos, rios e lagos, uma parcela importante do vapor que chega à atmosfera vem da **transpiração** das plantas, que liberam água pelos estômatos das folhas (o conjunto de evaporação do solo e transpiração vegetal é chamado de evapotranspiração). Esse vapor aumenta a quantidade de água presente no ar e, portanto, está diretamente ligado à **umidade relativa do ar**, que compara a quantidade de vapor existente com a máxima que o ar suportaria naquela temperatura.",
+   "Dessa forma, a transpiração é uma das vias pelas quais a água retorna à atmosfera e participa da formação de nuvens e chuvas, sendo parte integrante do ciclo representado na figura.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_48": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A hemoglobina transporta o oxigênio por meio do equilíbrio Hb + O_{2} ⇌ HbO_{2}, que se forma nos pulmões e se desfaz nos tecidos. O monóxido de carbono também se liga ao mesmo sítio da hemoglobina, formando a carboxi-hemoglobina, HbCO, e sua afinidade é cerca de 150 vezes maior que a do oxigênio. Assim, CO e O_{2} **competem** pela hemoglobina.",
+   "Quando o ar inspirado contém quantidade considerável de CO, a hemoglobina é capturada preferencialmente por ele. Com menos Hb livre, o equilíbrio de oxigenação é deslocado no sentido de consumir HbO_{2} (princípio de Le Chatelier), e a quantidade de oxigênio transportada até os tecidos diminui. Como o HbCO é muito estável e se desfaz lentamente, essa substituição leva à falta de oxigenação das células, o que explica a toxidez do gás.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_49": {
+  "resp": "C",
+  "conf": "media",
+  "r": [
+   "Pela tabela, a boca tem pH próximo da neutralidade (6,4 a 7,5), o estômago é fortemente ácido (pH em torno de 2) e o intestino delgado é levemente básico (pH de 7,8 a 8,2), por causa do suco entérico e do suco pancreático, ricos em bicarbonato.",
+   "O ácido acetilsalicílico é um ácido fraco. No meio básico do intestino, ele é neutralizado e passa à forma ionizada (íon acetilsalicilato), mais solúvel em água, o que facilita sua dissolução no conteúdo intestinal. Como o intestino delgado tem enorme superfície de absorção, graças às vilosidades e microvilosidades, é nele que a maior parte do medicamento é efetivamente absorvida. Assim, o meio básico do suco entérico favorece a absorção desse analgésico.",
+   "Resposta: alternativa C."
+  ],
+  "nota": "Do ponto de vista farmacológico, a forma não ionizada do ácido acetilsalicílico, predominante no meio ácido do estômago, é a que atravessa as membranas com mais facilidade; a maior absorção no intestino delgado se explica sobretudo pela sua enorme superfície de absorção, e não por o meio básico favorecer a passagem pela membrana. Ainda assim, as demais alternativas trazem erros evidentes sobre o pH dos sucos digestivos, e a alternativa oficial é a mais adequada.",
+  "obs": ""
+ },
+ "2015-2D2_50": {
+  "resp": "C",
+  "conf": "media",
+  "r": [
+   "Para que o recipiente não seja danificado, o metal que o forma não pode ser oxidado pelos íons Zn^{2+} da solução. Em uma reação de oxirredução espontânea, a espécie com maior potencial de redução sofre redução e a de menor potencial sofre oxidação. O Zn^{2+} tem o menor potencial de redução de todos os valores dados ($-0,76$ V), portanto é a espécie com menor tendência a se reduzir; nenhum dos metais da tabela consegue reduzi-lo.",
+   "Para o ferro, a reação que danificaria o recipiente seria Fe + Zn^{2+} → Fe^{2+} + Zn. Tomando o Zn^{2+} como espécie reduzida e o ferro como espécie oxidada, a diferença de potencial é",
+   [
+    "eq",
+    "\\Delta E^{0} = E^{0}_{red}(Zn) - E^{0}_{red}(Fe) = -0,76 - (-0,44)"
+   ],
+   [
+    "eq",
+    "\\Delta E^{0} = -0,32"
+   ],
+   "em volts. O valor negativo indica que a reação **não é espontânea**: o ferro não é oxidado pelo Zn^{2+}, e o recipiente de ferro pode armazenar a solução de sulfato de zinco. O mesmo raciocínio mostra que níquel e cobre também não seriam oxidados, já que o Zn^{2+} não se reduz às custas desses metais.",
+   "Resposta: alternativa C."
+  ],
+  "obs": "A alternativa A ('material que não sofra oxidação') é genérica e poderia ser lida como correta; a banca considerou C, que traz a justificativa termodinâmica. Considerei aceitável, mas com ressalva.",
+  "nota": "A alternativa que fala em material que não sofra oxidação expressa uma condição verdadeira, mas genérica, sem identificar o material nem usar os dados da tabela. O gabarito oficial considera a alternativa que aponta o ferro e justifica a escolha pelo potencial negativo da reação com o Zn^{2+}, que é a conclusão que o químico tira dos dados."
+ },
+ "2016-2D2_41": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O mapa mostra que a Coreia do Norte possui reatores, centros de pesquisa, unidades de reprocessamento nuclear, instalações de enriquecimento de urânio e locais de teste de armas. Esse conjunto de instalações é o necessário para obter material físsil, como urânio enriquecido ou plutônio reprocessado, matéria-prima da **bomba atômica**.",
+   "A bomba atômica funciona por **fissão nuclear**: núcleos pesados, como os de urânio-235 ou plutônio-239, são atingidos por nêutrons e se dividem em núcleos menores, liberando grande quantidade de energia e novos nêutrons, que mantêm uma reação em cadeia. Já a bomba de hidrogênio, ou termonuclear, baseia-se na **fusão** de núcleos leves de isótopos do hidrogênio (deutério e trítio), formando hélio, e tem poder destrutivo muito maior; ela precisa de uma bomba de fissão como detonador. Como os especialistas apontam que o teste foi provavelmente de uma bomba atômica, a figura permite inferir apenas que o país tem capacidade de produzir bombas de fissão.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_43": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Contando os átomos da estrutura, temos 20 carbonos: o grupo metoxila (1 C), o anel benzênico (6 C), os dois carbonos do anel de cinco membros do indol que não pertencem ao benzeno, os dois CH_{2} da ponte que liga o indol ao nitrogênio, os sete carbonos do sistema bicíclico ligado a esse nitrogênio e os dois carbonos do grupo etila. Há dois nitrogênios (um no indol, N–H, e outro na amina terciária do sistema bicíclico) e um oxigênio, no grupo éter.",
+   "Para os hidrogênios, pode-se usar o grau de insaturação. A molécula tem 5 anéis e 4 ligações duplas (três no anel benzênico e uma no anel de cinco membros do indol), totalizando 9 insaturações. Para um composto C_{20}H_{x}N_{2}O,",
+   [
+    "eq",
+    "\\frac{2 \\cdot 20 + 2 + 2 - x}{2} = 9 \\Rightarrow x = 26"
+   ],
+   "o que leva à fórmula C_{20}H_{26}N_{2}O. Quanto ao caráter, o nitrogênio da amina tem um par de elétrons livre capaz de receber um próton (H^{+}), como as demais aminas e alcaloides; por isso a ibogaína tem caráter básico, isto é, alcalino.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_44": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Os elementos transurânicos são aqueles de número atômico maior que 92, o do urânio. Os elementos de números atômicos 113, 115, 117 e 118 não existem na natureza: foram obtidos **artificialmente** em aceleradores de partículas, pelo bombardeio de núcleos pesados com outros núcleos, e apenas alguns poucos átomos de cada um foram produzidos.",
+   "Núcleos tão grandes, com muitos prótons, sofrem intensa repulsão elétrica, que as forças nucleares não conseguem compensar de forma duradoura. Por isso esses elementos são **altamente radioativos** e instáveis, com meias-vidas que vão de frações de milissegundo a poucos segundos, diferentes entre si.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_45": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O índice glicêmico indica a velocidade com que os carboidratos de um alimento chegam ao sangue na forma de glicose. A batata-doce tem índice glicêmico baixo (48) em comparação com a batata inglesa (70); assim, seus açúcares são liberados gradualmente para o sangue, o que provoca menor pico de insulina. Como a insulina favorece o armazenamento de glicose na forma de glicogênio e de gordura, uma liberação mais lenta ajuda no controle do peso e prolonga a sensação de saciedade.",
+   "Além disso, a tabela mostra que a batata-doce cozida tem mais carboidratos (28,2 g) e mais energia por 100 g que a batata inglesa cozida, com quantidade muito pequena de lipídios. Ela fornece, portanto, energia em quantidade adequada e de forma gradual, o que é vantajoso para quem pratica exercícios físicos. Já as versões fritas da batata inglesa concentram muita gordura e energia, o que favorece o ganho de peso.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_46": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A tabela mostra que a proporção recomendada é constante: 1 kg de sal para 50 litros de água, o mesmo que 2 kg para 100 litros, e assim por diante. Isso corresponde a 1000 g de NaCl em 50 L, isto é, 20 g por litro. Como a massa molar do NaCl é aproximadamente $23 + 35,5 = 58,5$ g/mol, a concentração em quantidade de matéria é",
+   [
+    "eq",
+    "C = \\frac{20}{58,5} \\approx 0,34"
+   ],
+   "em mol/L. Portanto, para eliminar as larvas, deve-se adicionar cloreto de sódio à água parada até atingir no mínimo cerca de 0,34 mol/L. A água sanitária, solução de hipoclorito de sódio, também é eficaz para eliminar os focos em água que não seja de consumo.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_47": {
+  "resp": "B",
+  "conf": "media",
+  "r": [
+   "O gás carbônico, CO_{2}, é um dos principais gases do efeito estufa. A radiação solar atravessa a atmosfera e aquece a superfície terrestre, que passa a emitir energia na forma de radiação infravermelha (calor). Moléculas de CO_{2} absorvem parte dessa radiação e a reemitem em todas as direções, inclusive de volta para a superfície, funcionando como uma espécie de **cobertor térmico** que dificulta a saída do calor para o espaço.",
+   "Esse efeito estufa natural é essencial para manter a temperatura média do planeta compatível com a vida. O problema é a intensificação do efeito, causada pelo aumento da concentração de CO_{2} na atmosfera devido à queima de combustíveis fósseis na indústria, nos transportes e na geração de energia, que provoca o aquecimento global, com consequências para todo o planeta, especialmente para as populações mais pobres.",
+   "Resposta: alternativa B."
+  ],
+  "obs": "A alternativa oficial diz que o CO2 absorve 'a energia irradiada do sol'; rigorosamente, ele absorve principalmente o infravermelho emitido pela Terra aquecida pelo Sol. A resolução explica o mecanismo correto sem contradizer o gabarito.",
+  "nota": "A rigor, o CO_{2} é praticamente transparente à radiação solar visível e absorve principalmente a radiação infravermelha emitida pela superfície terrestre aquecida pelo Sol, e não diretamente a energia irradiada do Sol, como diz a alternativa oficial. Mesmo com essa imprecisão, é a única alternativa que descreve corretamente o papel do gás no efeito estufa."
+ }
+}

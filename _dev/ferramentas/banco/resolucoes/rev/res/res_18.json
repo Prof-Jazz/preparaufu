@@ -1,0 +1,110 @@
+{
+ "2020-2_20": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O texto descreve o ciclo da matéria nas estrelas: elas se formam do hidrogênio e do hélio primordiais, produzem por **fusão nuclear** os elementos mais pesados e, ao final da vida, devolvem parte desse material ao meio interestelar. A fusão consiste na união de núcleos leves (como hidrogênio formando hélio) em núcleos mais pesados, com liberação de energia; não se trata de fissão, que é a quebra de núcleos pesados. Também é preciso lembrar que a teoria do Big Bang não situa a origem da expansão em um ponto da nossa galáxia: é o próprio espaço que se expande, sem centro privilegiado. Além disso, convecção é a transferência de energia pelo deslocamento de matéria (correntes de fluido), e não por irradiação.",
+   "Quando uma estrela muito massiva esgota seu combustível nuclear, seu núcleo deixa de ser sustentado pela pressão gerada pelas reações e colapsa, enquanto as camadas externas são lançadas ao espaço numa explosão de supernova. O que resta do núcleo colapsado pode tornar-se uma estrela de nêutrons ou, se a massa remanescente for suficientemente grande, um **buraco negro**, região em que a gravidade é tão intensa que nem a luz consegue escapar. Assim, o material remanescente de estrelas massivas que explodem pode originar buracos negros.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2020-2_21": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O relâmpago e o trovão são produzidos praticamente no mesmo instante e no mesmo lugar, pela descarga elétrica na atmosfera. A diferença de tempo percebida pelo observador vem, portanto, da diferença entre as velocidades com que cada sinal percorre a distância até ele. A luz é uma **onda eletromagnética**, que não precisa de meio material para se propagar e, no ar, viaja a aproximadamente $3 \\cdot 10^{8}$ m/s. O som é uma **onda mecânica**, que depende da vibração das partículas do meio e, no ar, se propaga a cerca de $340$ m/s.",
+   "Como a luz é quase um milhão de vezes mais rápida que o som, ela chega ao observador praticamente no instante da descarga, enquanto o som leva um tempo perceptível para percorrer a mesma distância. Por exemplo, para um raio a $1$ km, o som demora cerca de $\\frac{1000}{340} \\approx 3$ s para chegar, ao passo que a luz chega em alguns microssegundos. Por isso vemos o clarão antes de ouvir o trovão.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2020-2_22": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "No circuito da figura A, a fonte, o diodo e o resistor estão em série, e o voltímetro está ligado em paralelo com o resistor, de modo que ele mede a diferença de potencial entre os terminais de R. Um diodo ideal funciona como uma válvula de sentido único: conduz a corrente quando está diretamente polarizado, comportando-se como um fio sem resistência, e bloqueia completamente a corrente quando está inversamente polarizado, comportando-se como uma chave aberta.",
+   "Durante os intervalos em que a tensão da fonte tem a polaridade que polariza o diodo diretamente, a corrente circula e, como o diodo ideal não consome tensão, toda a diferença de potencial da fonte aparece sobre o resistor; o voltímetro reproduz então os triângulos positivos da figura B, com o mesmo valor máximo. Nos intervalos em que a polaridade se inverte, o diodo bloqueia, a corrente no resistor é nula e, pela lei de Ohm, a tensão sobre ele também é nula, $U = R \\cdot i = R \\cdot 0 = 0$. O resultado é a chamada retificação de meia onda: picos positivos com a mesma amplitude da fonte, separados por intervalos de tensão zero, sem nenhum trecho negativo.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2020-2_23": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "No microscópio composto, o objeto é colocado um pouco além do foco da lente objetiva, que é convergente. Nessa situação, os raios que atravessam a objetiva convergem efetivamente para formar a **imagem 1**, que é real, invertida e maior que o objeto. Essa imagem forma-se entre a objetiva e a ocular, e, como mostra a figura B, fica entre a lente ocular e o seu foco $F_{ocular}$.",
+   "A ocular, também convergente, funciona como uma lupa: ela recebe a imagem 1 como seu objeto e, como esse objeto está entre a lente e o foco, produz a **imagem 2**, virtual e ampliada, que é a vista pelo observador. Repare que na figura a imagem 2 é obtida pelo prolongamento dos raios (linhas tracejadas), o que caracteriza imagem virtual. Portanto, a imagem formada pela objetiva serve de objeto para a ocular. Quanto à ampliação, cada lente amplia o que recebe, de modo que o aumento total é o produto dos aumentos, e não a soma:",
+   [
+    "eq",
+    "A_{total} = A_{objetiva} \\cdot A_{ocular}"
+   ],
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2020-2_24": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O motor elétrico funciona com base na **força magnética** sobre condutores percorridos por corrente. A pilha estabelece uma corrente elétrica na bobina por meio dos suportes de arame. Os trechos da bobina percorridos por essa corrente ficam imersos no campo magnético do ímã permanente e, por isso, sofrem forças magnéticas, cujo módulo, para um trecho de comprimento $L$ perpendicular ao campo, é dado por:",
+   [
+    "eq",
+    "F = B \\cdot i \\cdot L"
+   ],
+   "Nos lados opostos da espira, a corrente tem sentidos contrários; assim, as forças também têm sentidos contrários e formam um binário, que produz torque em torno do eixo apoiado nos suportes e faz a bobina girar. A energia elétrica fornecida pela pilha é, dessa forma, convertida em energia mecânica de rotação. O ímã não gera a diferença de potencial nem a corrente, que vêm da pilha; o que produz o movimento é a interação entre a corrente na bobina e o campo magnético do ímã.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2G_18": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A radiação solar que atinge o carro, a onda (A), é composta em grande parte de luz visível e radiação de comprimentos de onda próximos a ela. O vidro é transparente a essas radiações, que atravessam as janelas e são absorvidas pelos bancos, pelo painel e pelos demais componentes internos, que se aquecem. Corpos aquecidos à temperatura ambiente, porém, emitem radiação principalmente na faixa do **infravermelho**, que é a onda (B).",
+   "O infravermelho tem comprimento de onda maior (e, portanto, frequência menor) que a luz visível, e o vidro comum é bastante opaco a essa faixa. Assim, a radiação (A), de menor comprimento de onda, entra no carro, mas a radiação (B), de maior comprimento de onda, emitida pelo interior, não consegue sair com a mesma facilidade e fica aprisionada, fazendo a temperatura interna subir acima da externa. Vale lembrar que, no ar, todas as ondas eletromagnéticas têm praticamente a mesma velocidade, de modo que a diferença entre (A) e (B) está no comprimento de onda e na frequência, e não na velocidade. Esse é o mesmo mecanismo do efeito estufa.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2G_20": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Carlos enxerga melhor quando se afasta do quadro, ou seja, tem dificuldade para ver de perto: isso caracteriza a **hipermetropia**. Júlia enxerga melhor quando se aproxima, ou seja, tem dificuldade para ver de longe: isso caracteriza a **miopia**. Em um olho normal, a imagem se forma exatamente sobre a retina, no fundo do globo ocular.",
+   "Na hipermetropia, o globo ocular é mais curto (ou o sistema óptico é pouco convergente) e a imagem tenderia a se formar atrás da retina, como no globo C, em que o foco está fora do olho. A correção exige aumentar a convergência do conjunto, o que se faz com **lentes convergentes**. Na miopia, o globo é mais alongado (ou o sistema é convergente demais) e a imagem se forma antes da retina, como no globo A, em que o foco está no interior do olho. A correção exige diminuir a convergência, com **lentes divergentes**. O globo B, em que o foco coincide com o fundo do olho (retina), representa o olho normal. Assim, Carlos tem a situação do globo C, corrigida com lentes convergentes, e Júlia a do globo A, corrigida com lentes divergentes.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2021-2G_21": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O ar, em condições normais, é um isolante elétrico: seus elétrons estão presos às moléculas e quase não há cargas livres para conduzir corrente. Porém, todo isolante suporta apenas um campo elétrico máximo, chamado **rigidez dielétrica**; para o ar seco, esse valor é da ordem de $3 \\cdot 10^{6}$ V/m. Quando o campo elétrico ultrapassa esse limite, as forças elétricas arrancam elétrons das moléculas, o ar se ioniza e passa a se comportar como condutor.",
+   "Na nuvem de tempestade, o acúmulo de grande quantidade de cargas cria um campo elétrico intenso entre regiões da nuvem ou entre a nuvem e o solo, e uma grande diferença de potencial, que aumenta (e não diminui) com o acúmulo de cargas, embora permaneça finita. Quando o campo supera a rigidez dielétrica do ar, forma-se um canal ionizado, condutor, através do qual as cargas escoam bruscamente: é a descarga elétrica, o raio. O campo magnético terrestre não participa desse processo.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2G_22": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O Big Bang, nos primeiros minutos do Universo, produziu essencialmente hidrogênio e hélio, com traços de lítio; os elementos mais pesados, como oxigênio, fósforo e enxofre, não se formaram nessa etapa. Eles são produzidos no interior das estrelas por **fusão nuclear**, que é uma reação entre núcleos atômicos, e não uma reação química, e também nas explosões de estrelas massivas (supernovas), que espalham esse material pelo meio interestelar.",
+   "O Sol e o sistema solar formaram-se, há cerca de 4,6 bilhões de anos, de uma nuvem de gás e poeira que já continha esses elementos pesados. Isso significa que eles foram fabricados por gerações de estrelas que existiram antes do Sol e que, ao final da vida, devolveram ao espaço o material enriquecido. O Sol, por sua vez, ainda está na fase de transformar hidrogênio em hélio e não forneceu os elementos que compõem a Terra; tampouco as estrelas que vemos hoje no céu, formadas em épocas diversas e muito distantes, poderiam ter contribuído para a formação do nosso planeta.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2G_23": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Se existisse a “substância” (o chamado éter) e a Terra se movesse através dela, o feixe que viaja paralelamente ao movimento orbital, o (II), teria velocidade alterada na ida e na volta de modo diferente do feixe perpendicular, o (I), assim como um barco que sobe e desce a correnteza gasta um tempo diferente daquele que a atravessa. Como os dois caminhos têm o mesmo comprimento $d$, essa diferença de rapidez média faria os feixes chegarem defasados ao anteparo, e o padrão de interferência deveria se deslocar quando o aparelho fosse girado.",
+   "O experimento, repetido com grande precisão, não detectou nenhuma diferença: os dois feixes percorrem seus trajetos com a mesma velocidade. À luz dos conhecimentos atuais, esse resultado é interpretado pela teoria da relatividade restrita de Einstein, segundo a qual a velocidade da luz no vácuo, $c \\approx 3 \\cdot 10^{8}$ m/s, é a mesma em todos os referenciais inerciais, independentemente do movimento da fonte ou do observador. Não há, portanto, um meio material que sirva de referencial absoluto para a propagação da luz: o resultado indica a inexistência da tal “substância”.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ }
+}

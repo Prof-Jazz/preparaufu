@@ -1,0 +1,109 @@
+{
+ "2022-2_07": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Depois da ovulação, o folículo rompido transforma-se no corpo lúteo, que produz **estrógeno e progesterona**. Enquanto essas taxas permanecem **altas**, o endométrio se mantém espesso e a menstruação não ocorre; é justamente a queda desses hormônios, quando o corpo lúteo regride, que desencadeia a descamação do endométrio. Por isso a afirmação I é incorreta: a presença do corpo lúteo mantém elevadas, e não diminui, as taxas hormonais.",
+   "Na gravidez, o embrião recém-implantado (por meio das células do trofoblasto, que formarão o córion) libera a **gonadotrofina coriônica humana (hCG)**, hormônio que mantém o corpo lúteo ativo nos primeiros meses, garantindo a produção de progesterona até que a própria placenta assuma essa função; a afirmação III está correta. A afirmação II também é correta: com a placenta já formada, a partir do segundo mês o embrião passa a ligar-se a ela pelo cordão umbilical, por cujos vasos ocorrem as trocas de nutrientes, gases e excretas. Já a afirmação IV é falsa, pois os gêmeos dizigóticos (fraternos) originam-se de **dois ovócitos** fecundados por dois espermatozoides diferentes; geneticamente são como irmãos comuns e podem ter sexos diferentes. Quem se origina de uma única célula-ovo são os gêmeos monozigóticos.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2022-2_08": {
+  "resp": "B",
+  "conf": "media",
+  "r": [
+   "O gráfico mostra que, nas temperaturas ambientes mais baixas, o consumo de oxigênio permanece baixo e, a partir de cerca de 25 °C, ele aumenta à medida que o ambiente esquenta. O aumento do consumo de oxigênio com a elevação da temperatura ambiente é característico dos animais **ectotérmicos** (pecilotermos), cuja temperatura corporal acompanha a do ambiente: quanto mais quente o meio, mais aceleradas ficam as reações químicas do metabolismo e maior é o consumo de oxigênio. Nos endotérmicos (aves e mamíferos) ocorreria o contrário nas temperaturas baixas: para manter a temperatura do corpo constante, eles precisam produzir mais calor quando o ambiente esfria, e o consumo de oxigênio aumentaria no frio, o que não aparece no gráfico.",
+   "Assim, os animais que se encaixam no gráfico são ectotérmicos, como os anfíbios (sapo e perereca) e os répteis (cobra). Cachorro, gato e pavão são endotérmicos e não seguem esse padrão.",
+   "Resposta: alternativa B."
+  ],
+  "obs": "",
+  "nota": "O trecho constante do gráfico lembra a zona de neutralidade térmica dos endotérmicos, enquanto nos ectotérmicos o consumo de oxigênio tende a crescer continuamente com a temperatura. Contudo, em um endotérmico o consumo também aumentaria nas temperaturas mais baixas, o que o gráfico não mostra; por isso a leitura como ectotérmicos, que leva ao gabarito oficial, é a mais coerente."
+ },
+ "2023-2_02": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A asserção I é verdadeira: na clivagem, as divisões celulares são muito rápidas porque o ciclo celular fica praticamente reduzido às fases S (síntese de DNA) e M (mitose); as fases G1 e G2 são puladas e quase não há síntese de proteínas nem crescimento celular. A asserção II é falsa: justamente por não haver crescimento entre as divisões, a clivagem reparte o grande citoplasma do zigoto em **muitas células cada vez menores**, os blastômeros, e não em poucas células maiores; após as primeiras divisões forma-se a blástula, uma esfera oca de células.",
+   "A asserção III é verdadeira: na gastrulação, células da superfície da blástula migram para o interior (por invaginação, por exemplo), estabelecem-se as camadas celulares e forma-se o arquêntero, o tubo digestório primitivo. A asserção IV é falsa: a gastrulação reorganiza a blástula em um embrião de **duas ou três camadas**, chamado **gástrula**; o nome gastrocele (ou arquêntero) designa a cavidade formada, e não o embrião. As camadas produzidas são os folhetos germinativos (ectoderme, mesoderme e endoderme). A sequência é, portanto, V, F, V, F.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2023-2_04": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "No experimento 1, o cruzamento de dois di-híbridos produziu 140 : 50 : 42 : 13 descendentes, num total de 245. Se os genes segregassem de forma independente, a proporção esperada seria 9 : 3 : 3 : 1, ou seja:",
+   [
+    "eq",
+    "\\frac{9}{16}\\cdot 245\\approx 138,\\quad \\frac{3}{16}\\cdot 245\\approx 46,\\quad \\frac{1}{16}\\cdot 245\\approx 15"
+   ],
+   "Os valores observados são muito próximos desses, o que mostra a segunda lei de Mendel: os alelos que determinam o formato da asa e a cor dos olhos estão em **diferentes pares de cromossomos homólogos**.",
+   "No experimento 2, as fêmeas F1 são filhas de fêmeas selvagens puras (que transmitem os dois alelos dominantes juntos) e de machos de asa miniatura e olho vermelho (que transmitem os dois recessivos juntos). Logo, essas fêmeas são duplo-heterozigotas com os dominantes em um mesmo cromossomo e os recessivos no homólogo, isto é, AB/ab. No cruzamento-teste com machos recessivos, se os genes fossem independentes, as quatro classes apareceriam em 25% cada; em vez disso, 97% dos descendentes pertencem às duas classes parentais (selvagem-selvagem e miniatura-vermelho) e apenas 3% são recombinantes. Isso indica genes **ligados**, muito próximos no mesmo cromossomo, e, como as classes mais frequentes reúnem os dois dominantes ou os dois recessivos, a configuração é **cis**.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2023-2_05": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A dengue é causada por um vírus (arbovírus transmitido pelo \\it{Aedes aegypti}), de modo que a questão pede um grupo formado apenas por viroses. AIDS (causada pelo HIV), poliomielite (poliovírus), febre amarela (vírus também transmitido pelo \\it{Aedes aegypti} em áreas urbanas e por outros mosquitos em áreas silvestres) e sarampo (vírus do sarampo) são todas doenças virais.",
+   "As demais doenças citadas têm outros agentes etiológicos: doença de Chagas e malária são causadas por protozoários (\\it{Trypanosoma cruzi} e \\it{Plasmodium}, respectivamente), enquanto sífilis e tuberculose são causadas por bactérias (\\it{Treponema pallidum} e \\it{Mycobacterium tuberculosis}).",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2023-2_06": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A asserção I é correta: a entrada de fertilizantes e de esgoto em lagos provoca **eutrofização**; o excesso de nutrientes favorece a proliferação de algas, cuja decomposição por bactérias aeróbias consome o oxigênio dissolvido, levando à mortandade de peixes. A asserção II também é correta: os estuários, por receberem nutrientes trazidos pelos rios e pelas marés, são ambientes muito produtivos, servem de local de reprodução e de berçário para muitos invertebrados e peixes marinhos e são áreas de alimentação para aves aquáticas e alguns mamíferos.",
+   "A asserção III é incorreta na sua segunda parte: embora o aquecimento global e a poluição realmente causem a morte de corais em larga escala (branqueamento), a destruição de manguezais para a aquicultura **reduz**, e não aumenta, as áreas de desova e de crescimento de muitos peixes de recife, já que os mangues funcionam como berçários. A asserção IV é incorreta: represas e obras de controle de enchentes alteram o fluxo natural de rios e riachos e criam barreiras físicas que dificultam a migração de peixes como o salmão, diminuindo suas populações.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2023-2_07": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A característica I descreve os **testículos** (C), onde os espermatozoides são produzidos no interior dos túbulos seminíferos. A característica II corresponde à **próstata** (A), glândula que lança sua secreção diretamente na uretra por meio de pequenos ductos; seu fluido contém enzimas anticoagulantes e citrato, que serve de nutriente para os espermatozoides.",
+   "A característica III refere-se às **vesículas seminais** (D), que produzem um fluido espesso, amarelado e alcalino, rico em muco e em frutose, principal fonte de energia dos espermatozoides, e que corresponde à maior parte do volume do sêmen. Por fim, a característica IV descreve a **uretra** (B), canal comum aos sistemas excretor e reprodutor, que percorre o pênis e se abre na sua extremidade. A associação correta é, portanto, IC, IIA, IIID, IVB.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2024-2_02": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A beterraba tem uma raiz tuberosa, de reserva, que acumula nutrientes, sobretudo açúcar (I-3). O morango produz estolões, caules que crescem horizontalmente sobre o solo e originam novas plantas a partir de suas gemas (II-6). A batata é o exemplo clássico de tubérculo, caule subterrâneo que acumula amido e cujos \"olhos\" são, na verdade, gemas (III-5).",
+   "As árvores do mangue, que vivem em solo encharcado e pobre em oxigênio, possuem pneumatóforos, raízes que crescem para cima e ficam expostas ao ar, permitindo a obtenção de oxigênio (IV-1). Na cebola, o bulbo é formado por folhas modificadas, os catáfilos, que armazenam nutrientes (V-4). Já o milho apresenta raízes escoras, que partem da base do caule e ajudam a sustentar a planta (VI-2). A associação correta é I-3; II-6; III-5; IV-1; V-4; VI-2.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2024-2_03": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O gráfico mostra que a sobrevivência dos pais ao inverno seguinte diminui à medida que o tamanho da ninhada aumenta. Nas ninhadas reduzidas, quase todos os pais sobreviveram (cerca de 88% dos machos e 100% das fêmeas); nas ninhadas normais, a sobrevivência caiu para valores próximos de 55% a 60%; e nas ninhadas aumentadas ela foi a menor de todas, em torno de 25% para os machos e 50% para as fêmeas.",
+   "Como os pesquisadores apenas transferiram filhotes entre ninhos, a diferença entre os grupos está no esforço de cuidado parental. Cuidar de mais filhotes exige mais caça, mais alimento levado ao ninho e mais gasto de energia, o que reduz as reservas dos pais e sua chance de sobreviver ao inverno. Assim, as taxas de sobrevivência menores nos falcões com ninhadas maiores indicam que o cuidado dedicado a mais descendentes afeta negativamente a sobrevivência dos pais, um exemplo do custo da reprodução.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2024-2_04": {
+  "resp": "A",
+  "conf": "media",
+  "r": [
+   "Nos amniotas, o embrião é envolvido por membranas extraembrionárias com funções específicas. O âmnio forma uma bolsa cheia de líquido que protege fisicamente o embrião, mas o local de trocas gasosas com o ambiente é o **córion**, membrana mais externa; por isso a asserção I é falsa. A asserção II também é falsa, pois troca as funções: é o **alantoide** que armazena os resíduos nitrogenados no ovo dos répteis e que, nos mamíferos, é incorporado ao cordão umbilical.",
+   "A asserção III é verdadeira: no cordão umbilical, os vasos sanguíneos derivados do alantoide (artérias e veia umbilicais) levam oxigênio e nutrientes da placenta para o embrião e retiram dele dióxido de carbono e excretas nitrogenadas. A asserção IV também é verdadeira: o saco vitelínico envolve o vitelo, a reserva de alimento do ovo dos répteis; nos mamíferos, mesmo com pouco vitelo, ele persiste e é o local onde se formam as primeiras células sanguíneas e os primeiros vasos, que depois migram para o embrião. São verdadeiras apenas III e IV.",
+   "Resposta: alternativa A."
+  ],
+  "obs": "Asserção I: segue a descrição do Campbell (córion = trocas gasosas, alantoide = resíduos); em aves a membrana corioalantoica faz trocas, o que pode gerar discussão, mas o gabarito é coerente com a fonte.",
+  "nota": "Muitos livros didáticos atribuem ao alantoide, junto com o córion (membrana corioalantoica), participação nas trocas gasosas do ovo de répteis e aves, o que pode fazer a asserção I parecer verdadeira. A questão adota a divisão em que o córion é o local das trocas gasosas e o alantoide armazena os resíduos; além disso, como III e IV são verdadeiras e não há alternativa que reúna I, III e IV, o gabarito oficial se mantém."
+ }
+}

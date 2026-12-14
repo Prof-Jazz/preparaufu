@@ -1,0 +1,149 @@
+{
+ "2022-2_67": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A equação $4x^{2} - (4\\sen\\phi)x - \\cos^{2}\\phi = 0$ é de segundo grau em $x$, com coeficientes que dependem de $\\phi$. Calculando o discriminante e usando a relação fundamental da trigonometria, $\\sen^{2}\\phi + \\cos^{2}\\phi = 1$, ele fica independente de $\\phi$:",
+   [
+    "eq",
+    "\\Delta = 16\\sen^{2}\\phi + 16\\cos^{2}\\phi = 16"
+   ],
+   "Assim, as raízes são",
+   [
+    "eq",
+    "x = \\frac{4\\sen\\phi \\pm 4}{8} = \\frac{\\sen\\phi \\pm 1}{2}"
+   ],
+   "Como $\\phi$ pertence ao intervalo $(0, \\pi)$, o seno de $\\phi$ é positivo e vale no máximo 1, ou seja, $0 < \\sen\\phi \\le 1$, sendo igual a 1 quando $\\phi = \\frac{\\pi}{2}$. Para a raiz $x_{1} = \\frac{\\sen\\phi + 1}{2}$, o numerador varia em $(1, 2]$, de modo que $x_{1}$ pertence a $\\left(\\frac{1}{2}, 1\\right]$. Para a raiz $x_{2} = \\frac{\\sen\\phi - 1}{2}$, o numerador varia em $(-1, 0]$, e então $x_{2}$ pertence a $\\left(-\\frac{1}{2}, 0\\right]$. Portanto, as raízes da equação pertencem à união $\\left(-\\frac{1}{2}, 0\\right] \\cup \\left(\\frac{1}{2}, 1\\right]$.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2022-2_68": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Sejam $t$, $m$ e $g$ os preços unitários, em reais, da taça, do copo médio e do copo grande. Com os preços corretos, os pacotes fornecem as equações $2t + 2m + 4g = 82$, $4t + 2m + 6g = 128$ e $4t + 4m + 2g = 104$, que, divididas por 2, ficam $t + m + 2g = 41$, $2t + m + 3g = 64$ e $2t + 2m + g = 52$. Isolando $t = 41 - m - 2g$ na primeira e substituindo nas outras duas, obtemos $m + g = 18$ e $3g = 30$. Logo, $g = 10$, $m = 8$ e $t = 13$, e o preço projetado para o copo médio era de 8 reais.",
+   "Com os valores dos pacotes 2 e 3 trocados, o sistema passa a ser $t + m + 2g = 41$, $2t + m + 3g = 52$ e $2t + 2m + g = 64$. Fazendo a mesma substituição, chegamos a $m + g = 30$ e $3g = 18$, ou seja, $g = 6$, $m = 24$ e $t = 5$. Conferindo: $2 \\cdot 5 + 2 \\cdot 24 + 4 \\cdot 6 = 82$, $4 \\cdot 5 + 2 \\cdot 24 + 6 \\cdot 6 = 104$ e $4 \\cdot 5 + 4 \\cdot 24 + 2 \\cdot 6 = 128$. Nessas condições, o copo médio saiu por 24 reais, e o acréscimo pago por unidade foi",
+   [
+    "eq",
+    "24 - 8 = 16 = 4^{2}"
+   ],
+   "O valor 16 é um quadrado perfeito.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2022-2_69": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Seja $r$ a quantidade de quilômetros recapeados por dia no ritmo inicial. Como a meta é atingida em 15 dias, ela corresponde a $15r$ km. No cenário com ampliação, nos cinco primeiros dias são recapeados $5r$ km e, do sexto ao oitavo dia, isto é, em 3 dias, a produção passa a $r + 2$ km por dia. Ao final do oitavo dia, o total atinge 60% da meta:",
+   [
+    "eq",
+    "5r + 3(r + 2) = 0,6 \\cdot 15r"
+   ],
+   "Daí, $8r + 6 = 9r$, ou seja, $r = 6$ km por dia, e a meta é de $15 \\cdot 6 = 90$ km. Com a ampliação, nos cinco primeiros dias são feitos $5 \\cdot 6 = 30$ km; restam 60 km, recapeados a 8 km por dia, o que exige $\\frac{60}{8} = 7,5$ dias. O tempo total para alcançar a meta é, portanto, $5 + 7,5 = 12,5$ dias.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2022-2_71": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O interior da piscina a ser revestido é formado pelo fundo e pelas quatro paredes laterais (a face superior é aberta). O fundo tem área $10x$ m²; as duas paredes de 10 m de comprimento e 2 m de profundidade somam $2 \\cdot 10 \\cdot 2 = 40$ m²; as duas paredes de $x$ m de largura e 2 m de profundidade somam $2 \\cdot 2x = 4x$ m². A área total é, então, $14x + 40$ m². Cada ladrilho tem lado 20 cm = 0,2 m e, portanto, área de $0,04$ m², de modo que a quantidade mínima de ladrilhos é",
+   [
+    "eq",
+    "N = \\frac{14x + 40}{0,04} = 350x + 1000"
+   ],
+   "A quantidade adquirida, 3410, é 10% superior a essa quantidade mínima, isto é, $1,1N = 3410$, o que dá $N = 3100$. Assim, $350x + 1000 = 3100$, logo $350x = 2100$ e $x = 6$. O número 6 é múltiplo de 3.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2022-2_72": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Como $x = 20$ é raiz de $f$, temos $-400 + 20k - 1400 = 0$, o que fornece $k = 90$. Assim, $f(x) = -x^{2} + 90x - 1400$, uma parábola com concavidade para baixo, cujo vértice tem abscissa $x_{V} = 45$ e ordenada",
+   [
+    "eq",
+    "f(45) = -2025 + 4050 - 1400 = 625"
+   ],
+   "A equação $|f(x)| + m = 0$ equivale a $|f(x)| = -m$ e, como $-600 \\le m \\le -300$, o valor $c = -m$ satisfaz $300 \\le c \\le 600$. A igualdade $|f(x)| = c$ se desdobra em $f(x) = c$ ou $f(x) = -c$. Como o valor máximo de $f$ é 625 e $c < 625$, a reta horizontal $y = c$ corta a parábola em dois pontos, simétricos em relação a $x = 45$; já a reta $y = -c$, abaixo do eixo das abscissas, também corta a parábola em dois pontos, pois $f$ assume todos os valores menores que 625. Esses quatro valores de $x$ são distintos, já que $c \\ne -c$. Portanto, a equação tem exatamente 4 raízes, qualquer que seja $m$ no intervalo dado.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2023-2_65": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A planificação da superfície lateral de um cilindro reto é um retângulo cuja base é o comprimento da circunferência da base, $2\\pi r$, e cuja altura é a altura do cilindro. Para o cilindro mais alto, de altura 8 cm e área lateral 192 cm², a base do retângulo mede $\\frac{192}{8} = 24$ cm; com $\\pi = 3$, $2 \\cdot 3 \\cdot r = 24$ e $r = 4$ cm. Para o cilindro mais baixo, de altura 6 cm e área lateral 180 cm², a base mede $\\frac{180}{6} = 30$ cm, e então $6R = 30$, ou seja, $R = 5$ cm. Portanto, o cilindro alto e estreito está dentro do cilindro baixo e largo.",
+   "A água é despejada no cilindro de maior altura, cuja capacidade é",
+   [
+    "eq",
+    "V = \\pi r^{2} h = 3 \\cdot 4^{2} \\cdot 8 = 384"
+   ],
+   "em cm³. Dos 465 cm³ despejados, transbordam $465 - 384 = 81$ cm³, que caem no espaço entre os dois cilindros. Esse espaço tem como base uma coroa circular de área $\\pi(R^{2} - r^{2}) = 3 \\cdot (25 - 16) = 27$ cm². A altura $h$ da coluna de água no cilindro menor satisfaz $27h = 81$, logo $h = 3$ cm, valor que não ultrapassa a altura de 6 cm desse cilindro.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2023-2_66": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Cada menino considera como irmãos os demais $h - 1$ meninos e como irmãs as $m$ meninas. Como esse número de irmãos é o triplo do número de irmãs, temos $h - 1 = 3m$. Cada menina, por sua vez, tem $h$ irmãos e $m - 1$ irmãs. Seguindo a sugestão, convertemos a dízima: se $x = 3,666...$, então $10x = 36,666...$ e $9x = 33$, ou seja, $x = \\frac{11}{3}$. A segunda condição fica",
+   [
+    "eq",
+    "h = \\frac{11}{3}(m - 1)"
+   ],
+   "Substituindo $h = 3m + 1$, obtemos $3(3m + 1) = 11(m - 1)$, isto é, $9m + 3 = 11m - 11$, de onde $m = 7$ e $h = 22$. Conferindo: cada menino tem 21 irmãos e 7 irmãs, e $21 = 3 \\cdot 7$; cada menina tem 22 irmãos e 6 irmãs, e $\\frac{22}{6} = \\frac{11}{3}$. O grupo tem, portanto, $22 + 7 = 29$ jovens.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2023-2_67": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A parábola tem vértice no ponto $P(0, 9)$, sobre o eixo $y$, de modo que é simétrica em relação a esse eixo e pode ser escrita como $y = ax^{2} + 9$. Como $Q(6, 0)$ pertence a ela, $36a + 9 = 0$, o que dá $a = -\\frac{1}{4}$. Assim,",
+   [
+    "eq",
+    "y = -\\frac{x^{2}}{4} + 9"
+   ],
+   "O vértice $D$ do retângulo está na parábola e tem a mesma abscissa de $C(4, 0)$; logo, sua ordenada é $y = -\\frac{16}{4} + 9 = 5$, que é a altura do retângulo. Pela simetria da parábola, $A$ e $B$ têm abscissa $-4$, e a base $BC$ mede $4 - (-4) = 8$ m. A área de $ABCD$ é $8 \\cdot 5 = 40$ m².",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2023-2_68": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O gráfico de $f(x) = k - |x - 6|$ é um \"V\" invertido com vértice no ponto $(6, k)$, que é o ponto de máximo, já que $|x - 6| \\ge 0$. Ele corta o eixo das abscissas quando $|x - 6| = k$, isto é, em $x = 6 - k$ e $x = 6 + k$. O triângulo formado com o eixo $Ox$ tem, portanto, base $(6 + k) - (6 - k) = 2k$ e altura $k$, e sua área é",
+   [
+    "eq",
+    "A = \\frac{2k \\cdot k}{2} = k^{2}"
+   ],
+   "Como essa área vale 20 u.a. e $k$ é positivo, $k^{2} = 20$ e $k = \\sqrt{20} = 2\\sqrt{5}$.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2023-2_69": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "No sistema anterior, a senha tinha quatro algarismos distintos escolhidos entre os 10 algarismos do sistema decimal. Pelo princípio fundamental da contagem, há 10 opções para o primeiro algarismo, 9 para o segundo, 8 para o terceiro e 7 para o quarto, num total de $10 \\cdot 9 \\cdot 8 \\cdot 7 = 5040$ senhas. No novo sistema, a senha tem cinco algarismos quaisquer, podendo haver repetição, o que dá $10^{5} = 100000$ senhas. A razão pedida é",
+   [
+    "eq",
+    "\\frac{100000}{5040} \\approx 19,8"
+   ],
+   "que é aproximadamente igual a 20.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ }
+}

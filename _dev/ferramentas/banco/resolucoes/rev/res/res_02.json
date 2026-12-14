@@ -1,0 +1,119 @@
+{
+ "2012-2D1_03": {
+  "resp": "D",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "Chamemos de V o alelo para flor vermelha (dominante) e de v o alelo para flor branca, e de L o alelo para semente lisa (dominante) e de l o alelo para semente rugosa. As duas plantas cruzadas são duplamente heterozigotas, VvLl. Como os dois genes segregam de forma independente (segunda lei de Mendel), cada característica pode ser analisada separadamente: o cruzamento Vv × Vv produz $\\frac{3}{4}$ de flores vermelhas e $\\frac{1}{4}$ de flores brancas, e o cruzamento Ll × Ll produz $\\frac{3}{4}$ de sementes lisas e $\\frac{1}{4}$ de sementes rugosas.",
+   "Multiplicando as probabilidades, obtém-se a proporção fenotípica clássica 9 : 3 : 3 : 1. Aplicando-a ao total de 320 plantas, cada parte corresponde a $\\frac{320}{16} = 20$ plantas:",
+   [
+    "eq",
+    "\\frac{9}{16}\\cdot 320 = 180"
+   ],
+   [
+    "eq",
+    "\\frac{3}{16}\\cdot 320 = 60"
+   ],
+   [
+    "eq",
+    "\\frac{1}{16}\\cdot 320 = 20"
+   ],
+   "Assim, esperam-se 180 plantas de flores vermelhas e sementes lisas, 60 de flores vermelhas e sementes rugosas, 60 de flores brancas e sementes lisas e 20 de flores brancas e sementes rugosas, sendo estas últimas as duplamente recessivas, vvll.",
+   "Resposta: alternativa D."
+  ]
+ },
+ "2012-2D1_04": {
+  "resp": "C",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "A fermentação alcoólica é um processo anaeróbio de obtenção de energia. A levedura \\it{Saccharomyces cerevisiae}, na ausência de oxigênio, degrada a glicose pela glicólise, formando piruvato e um pequeno saldo de 2 ATP por molécula de glicose; em seguida, o piruvato é descarboxilado, liberando CO_{2}, e o acetaldeído resultante é reduzido a etanol, o que regenera o NAD^{+} necessário para a glicólise continuar. De forma global, a equação do processo é C_{6}H_{12}O_{6} → 2 C_{2}H_{5}OH + 2 CO_{2}.",
+   "Portanto, o fungo transforma açúcar em álcool etílico e gás carbônico, e o faz na ausência de O_{2}. O álcool interessa à fabricação de cerveja e vinho, enquanto o CO_{2} é o responsável pelo crescimento da massa do pão. O oxigênio não é matéria-prima do processo; na presença dele, a levedura tende a realizar respiração aeróbia, que produz CO_{2} e água em vez de etanol.",
+   "Resposta: alternativa C."
+  ]
+ },
+ "2012-2D1_05": {
+  "resp": "D",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "Para interpretar o exame, é preciso comparar cada valor com a faixa de normalidade e lembrar a função de cada elemento figurado do sangue: as hemácias transportam gases respiratórios, os leucócitos atuam na defesa do organismo e as plaquetas participam da coagulação.",
+   "Ana tem hemácias e plaquetas dentro da normalidade, mas apresenta 20.000 leucócitos/mm³, o dobro do limite superior. O aumento de leucócitos (leucocitose) é típico de um quadro infeccioso, em que o organismo intensifica a produção de células de defesa. João tem hemácias e leucócitos normais, porém apenas 120.000 plaquetas/mm³, abaixo do mínimo de 250.000/mm³; essa queda (plaquetopenia) compromete a coagulação, o que se manifesta, por exemplo, em sangramentos prolongados. Já Paulo apresenta redução de hemácias, o que caracteriza anemia e se relaciona ao transporte de oxigênio, e não à coagulação.",
+   "Resposta: alternativa D."
+  ]
+ },
+ "2012-2D1_06": {
+  "resp": "A",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "A presença de coluna vertebral indica um vertebrado, e a respiração pulmonar é compartilhada por anfíbios adultos, répteis, aves e mamíferos. A característica decisiva é o embrião protegido por ovo de casca dura: esse ovo, com casca e anexos embrionários, permite o desenvolvimento fora da água e aparece em répteis e aves, mas não em anfíbios, cujos ovos não têm casca e são postos em ambiente úmido, nem na grande maioria dos mamíferos, que se desenvolvem no útero. A fecundação interna com cópula é coerente com a existência da casca, já que o ovo precisa ser fecundado antes de ela se formar.",
+   "Entre répteis e aves, a última característica faz a distinção: a temperatura corporal variável conforme o ambiente define um animal ectotérmico (pecilotérmico), como os répteis, enquanto aves e mamíferos são endotérmicos e mantêm a temperatura corporal constante. O conjunto de características descreve, portanto, um réptil.",
+   "Resposta: alternativa A."
+  ]
+ },
+ "2012-2D1_08": {
+  "resp": "A",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "A meiose é a divisão celular reducional que forma os gametas. Ela é constituída por duas divisões sucessivas precedidas de uma única duplicação do DNA. Na meiose I, os cromossomos homólogos se separam, e a célula diploide (2n = 46) origina duas células haploides (n = 23), cada cromossomo ainda formado por duas cromátides. Na meiose II, as cromátides-irmãs se separam, e cada uma dessas duas células se divide novamente.",
+   "Ao final do processo, portanto, uma célula humana com 46 cromossomos origina quatro células-filhas, cada uma com 23 cromossomos. Essa redução pela metade é essencial para que, na fecundação, a união de dois gametas restabeleça o número de 46 cromossomos da espécie. A mitose, ao contrário, produz duas células idênticas à célula-mãe, com 46 cromossomos cada.",
+   "Resposta: alternativa A."
+  ]
+ },
+ "2012-2D1_10": {
+  "resp": "D",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "Os macrófagos são células de defesa originadas dos monócitos e especializadas em englobar partículas grandes, como bactérias, restos celulares e outros microrganismos. Para isso, emitem projeções da membrana plasmática, os pseudópodes, que envolvem a partícula e formam uma vesícula chamada fagossomo. Esse fagossomo se funde a lisossomos, cujas enzimas digerem o material englobado.",
+   "Esse processo de englobamento de partículas sólidas por meio de pseudópodes é chamado de fagocitose, um tipo de endocitose que envolve gasto de energia. A pinocitose também é uma forma de endocitose, mas se refere à captura de pequenas gotas de líquido, enquanto osmose e difusão são processos passivos de passagem de água e de solutos através da membrana, sem englobamento.",
+   "Resposta: alternativa D."
+  ]
+ },
+ "2013-2D1_01": {
+  "resp": "A",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "O quadro reúne as características típicas dos répteis. A coluna vertebral indica um vertebrado e a respiração pulmonar exclui os peixes, como a carpa chinesa, que respiram por brânquias. O embrião protegido por ovo de casca dura, que exige fecundação interna com cópula, exclui os mamíferos placentários, como a baleia e o ser humano, cujos embriões se desenvolvem dentro do útero materno.",
+   "Restam, entre os animais da charge, o urubu, a tartaruga e o tuatara, todos com ovo de casca dura. A temperatura corporal variável em função do meio ambiente, porém, é característica de animais ectotérmicos, o que exclui o urubu, pois as aves são endotérmicas e mantêm sua temperatura constante. Assim, apresentam todas as características do quadro a tartaruga de Galápagos e o tuatara, ambos répteis.",
+   "Resposta: alternativa A."
+  ]
+ },
+ "2013-2D1_04": {
+  "resp": "D",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "Basta lembrar a função de cada organela. O lisossomo (I) contém enzimas digestivas e é responsável pela digestão intracelular. O complexo de Golgi (II) modifica, armazena e empacota substâncias em vesículas, sendo a organela ligada à secreção celular. A mitocôndria (III) é o local da respiração celular aeróbia, na qual se produz a maior parte do ATP da célula. O ribossomo (IV), formado por RNA e proteínas, realiza a síntese proteica, traduzindo o RNA mensageiro.",
+   "A associação correta é, portanto, digestão celular com I, secreção com II, respiração com III e síntese proteica com IV, exatamente a relação apresentada por Ana.",
+   "Resposta: alternativa D."
+  ]
+ },
+ "2013-2D1_05": {
+  "resp": "D",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "Na primeira tirinha, as pulgas vivem sobre o corpo do gato, alimentando-se de seu sangue; por isso, ele usa uma coleira antipulgas. Trata-se de uma relação interespecífica desarmônica em que o parasita se beneficia e o hospedeiro é prejudicado, sem que, em geral, seja morto: é o parasitismo, no caso um ectoparasitismo, pois a pulga vive na superfície do hospedeiro.",
+   "Na segunda tirinha, o peixe conta que desistiu do tubarão ao perceber que ela só queria comê-lo, e a última cena reforça a ideia mostrando o próprio terapeuta comendo um peixe. A relação em que um animal captura e mata outro, de espécie diferente, para se alimentar é o predatismo, também uma relação desarmônica, na qual o predador se beneficia e a presa é eliminada.",
+   "Resposta: alternativa D."
+  ]
+ },
+ "2013-2D1_06": {
+  "resp": "C",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "O responsável pelo banco é do grupo B: suas hemácias têm aglutinogênio B e seu soro (plasma) contém aglutinina anti-A. Quando ele colocou suas hemácias em contato com o soro do paciente e não houve aglutinação, concluiu que o soro do paciente não tem anti-B; logo, o paciente só pode ser do grupo B ou AB. Quando colocou o próprio soro, com anti-A, em contato com o sangue do paciente, houve aglutinação, o que mostra que as hemácias do paciente têm aglutinogênio A. O único grupo com aglutinogênio A e sem anti-B no plasma é o grupo AB.",
+   "Indivíduos do grupo AB são receptores universais, pois não têm aglutininas anti-A nem anti-B no plasma e, por isso, podem receber sangue de qualquer grupo do sistema ABO. Assim, todo o estoque do banco, em litros, estava disponível para o paciente:",
+   [
+    "eq",
+    "15 + 8 + 3 + 20 = 46"
+   ],
+   "Resposta: alternativa C."
+  ]
+ }
+}

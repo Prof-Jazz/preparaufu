@@ -1,0 +1,154 @@
+{
+ "2017-2_57": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Em uma pirâmide quadrangular regular, a projeção perpendicular do vértice $E$ sobre o plano da base é o centro $O$ do quadrado $ABCD$, isto é, o ponto de encontro das diagonais. Assim, a projeção do trecho retilíneo $AE$ é o segmento $AO$, e a projeção do trecho $EF$ é o segmento $OF$. A curva $R$ é, portanto, a união de $AO$ com $OF$.",
+   "O segmento $AO$ é metade da diagonal do quadrado de lado 40 cm, cuja diagonal mede $40\\sqrt{2}$ cm. Já $OF$ liga o centro do quadrado ao ponto médio do lado $CD$, de modo que mede metade do lado:",
+   [
+    "eq",
+    "AO = \\frac{40\\sqrt{2}}{2} = 20\\sqrt{2}"
+   ],
+   [
+    "eq",
+    "OF = \\frac{40}{2} = 20"
+   ],
+   "Logo, o comprimento de $R$ é $20 + 20\\sqrt{2} = 20(1 + \\sqrt{2})$ cm.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2017-2_58": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Pelo esquema de envio, cada região recebe a soma do que já foi enviado às anteriores. Depois da região 1, o total enviado é $x$; depois da região 2, é $2x$; depois da região 3, é $4x$; depois da região 4, é $8x$. Como cada nova região recebe exatamente o total acumulado até então, o total sempre dobra, e após $N$ regiões o total distribuído é $x \\cdot 2^{N-1}$.",
+   "Para que todos os estojos sejam distribuídos, devemos ter $x \\cdot 2^{N-1} = 640$. Decompondo, $640 = 2^{7} \\cdot 5$. Como $x$ é um número inteiro de estojos, o maior valor possível de $N$ ocorre quando $2^{N-1}$ absorve toda a potência de 2 de 640, ou seja, $2^{N-1} = 2^{7}$, o que dá $N = 8$ e $x = 5$.",
+   [
+    "eq",
+    "N \\cdot x = 8 \\cdot 5 = 40"
+   ],
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2017-2_59": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Na senha antiga há cinco posições: quatro algarismos e uma letra, com a letra podendo ocupar qualquer uma das 5 posições. Escolhida a posição da letra, há 26 opções para ela e 10 opções para cada um dos quatro algarismos. Pelo princípio fundamental da contagem, $N = 5 \\cdot 26 \\cdot 10^{4}$.",
+   "Na senha nova há seis posições: a letra pode ocupar 6 posições, e os cinco algarismos têm 10 opções cada, de modo que $M = 6 \\cdot 26 \\cdot 10^{5}$. Dividindo uma contagem pela outra:",
+   [
+    "eq",
+    "\\frac{M}{N} = \\frac{6 \\cdot 26 \\cdot 10^{5}}{5 \\cdot 26 \\cdot 10^{4}} = \\frac{6 \\cdot 10}{5} = 12"
+   ],
+   "Portanto, $M = 12 \\cdot N$.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2017-2_60": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Completando quadrados na equação de C_{1}, temos $x^{2} - 6x + 9 + y^{2} = 9$, ou seja, $(x - 3)^{2} + y^{2} = 9$. Assim, C_{1} tem centro $(3, 0)$ e raio $r_{1} = 3$ km. Chamemos de $r_{2}$ o raio de C_{2}.",
+   "Na Figura 2, C_{1} e C_{2} são tangentes entre si e ambos tangenciam C internamente, com os três centros alinhados. Dessa forma, o diâmetro de C é a soma dos diâmetros de C_{1} e C_{2}, e o raio de C é $3 + r_{2}$. A área sombreada é a área de C menos as áreas de C_{1} e C_{2}:",
+   [
+    "eq",
+    "\\pi(3 + r_{2})^{2} - 9\\pi - \\pi r_{2}^{2} = 6\\pi r_{2}"
+   ],
+   "Igualando a $30\\pi$, obtemos $6r_{2} = 30$, isto é, $r_{2} = 5$ km, que é um número primo.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2017-2_61": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Cada marca determina, abaixo dela, um cone menor semelhante ao recipiente, com o mesmo vértice. Em sólidos semelhantes, a razão entre os volumes é o cubo da razão de semelhança, que aqui é a razão entre as alturas medidas a partir do vértice.",
+   "O cone até a marca 1 tem altura 1 cm e volume $v$; o cone até a marca 2 tem altura $H$ e volume $2v$. Então:",
+   [
+    "eq",
+    "\\frac{2v}{v} = \\left(\\frac{H}{1}\\right)^{3} \\Rightarrow H^{3} = 2 \\Rightarrow H = \\sqrt[3]{2}"
+   ],
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2017-2_62": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Usando os dados fornecidos, podemos trocar $\\frac{1}{2}$ por $\\cos\\left(\\frac{\\pi}{3}\\right)$ e $\\frac{\\sqrt{3}}{2}$ por $\\sen\\left(\\frac{\\pi}{3}\\right)$ na expressão de $x(t)$. Assim, o conteúdo do módulo fica no formato do seno da soma, $\\sen(a + b) = \\sen(a)\\cos(b) + \\sen(b)\\cos(a)$:",
+   [
+    "eq",
+    "x(t) = \\left|\\sen(t)\\cos\\frac{\\pi}{3} + \\cos(t)\\sen\\frac{\\pi}{3}\\right|"
+   ],
+   [
+    "eq",
+    "x(t) = \\left|\\sen\\left(t + \\frac{\\pi}{3}\\right)\\right|"
+   ],
+   "Como o seno de qualquer ângulo varia entre $-1$ e $1$, o módulo do seno varia entre 0 e 1, e o valor 1 é atingido, por exemplo, quando $t + \\frac{\\pi}{3} = \\frac{\\pi}{2}$, isto é, $t = \\frac{\\pi}{6}$. Logo, a maior distância $x(t)$ é 1 cm.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2017-2_63": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A intervenção ocorre quando $T = 40$. Substituindo na função, temos $40 = 36 \\cdot 10^{t/100}$, ou seja, $10^{t/100} = \\frac{40}{36} = \\frac{10}{9}$. Aplicando o logaritmo decimal aos dois membros e usando as propriedades do logaritmo do quociente:",
+   [
+    "eq",
+    "\\frac{t}{100} = \\log_{10} 10 - \\log_{10} 9 = 1 - 0,95 = 0,05"
+   ],
+   "Portanto, $t = 100 \\cdot 0,05 = 5$, isto é, passam-se 5 horas desde o instante $t = 0$ até a administração do remédio.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2018-2D2_31": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "As retas $AA'$, $BB'$, $CC'$ e $DD'$ são paralelas às avenidas e cortam as duas transversais, a Rua 1 e a Rua 2. Pelo teorema de Tales, os segmentos determinados sobre uma transversal são proporcionais aos segmentos correspondentes sobre a outra. Como $AD = 90$ m corresponde a $A'D' = 135$ m, a razão de proporcionalidade é $\\frac{135}{90} = 1,5$.",
+   "Daí, $A'B' = 1,5 \\cdot AB = 1,5 \\cdot 40 = 60$ m e $C'D' = 1,5 \\cdot CD = 1,5 \\cdot 20 = 30$ m. Note que $AB + BC + CD = 90$ m, o que confere com $AD$.",
+   [
+    "eq",
+    "A'B' - C'D' = 60 - 30 = 30"
+   ],
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2018-2D2_32": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Como cada namorado deve ficar ao lado de sua namorada, cada casal forma um bloco de dois lugares no banco. Os dois blocos podem ser ordenados de $2! = 2$ maneiras e, dentro de cada bloco, o casal pode trocar de lugar de 2 maneiras. Assim, o total de disposições possíveis é $2 \\cdot 2 \\cdot 2 = 8$.",
+   "Para que as irmãs fiquem lado a lado, elas precisam ocupar os dois lugares centrais do banco, um de cada bloco, na junção entre os casais. Escolhida a ordem dos blocos (2 maneiras), a posição de cada pessoa dentro do bloco fica determinada, pois cada irmã deve estar no lado voltado para o centro. Há, portanto, 2 disposições favoráveis, e a probabilidade é:",
+   [
+    "eq",
+    "P = \\frac{2}{8} = 0,25"
+   ],
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2018-2D2_33": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A receita é $R(x) = x \\cdot p(x) = x(-2x + 200) = -2x^{2} + 200x$. O lucro é a diferença entre receita e custo:",
+   [
+    "eq",
+    "L(x) = -2x^{2} + 200x - 40x - 1400 = -2x^{2} + 160x - 1400"
+   ],
+   "Queremos $L(x) > 0$. Dividindo por $-2$ e invertendo o sentido da desigualdade, obtemos $x^{2} - 80x + 700 < 0$. As raízes de $x^{2} - 80x + 700 = 0$ são números cuja soma é 80 e cujo produto é 700, isto é, $x = 10$ e $x = 70$. Como a parábola de $x^{2} - 80x + 700$ tem concavidade voltada para cima, a expressão é negativa entre as raízes.",
+   "Assim, a empresa tem lucro positivo exatamente para os valores reais de $x$ tais que $10 < x < 70$.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

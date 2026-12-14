@@ -1,0 +1,147 @@
+{
+ "2024-2_78": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O bicarbonato de sódio (NaHCO_{3}) é um sal de caráter básico em água, e o vinagre é uma solução diluída de ácido acético (CH_{3}COOH), um ácido fraco. Quando misturados, ocorre uma reação de neutralização entre o ácido acético e o íon bicarbonato, na proporção de 1 mol para 1 mol, formando acetato de sódio e ácido carbônico:",
+   [
+    "ctr",
+    "NaHCO_{3} + CH_{3}COOH → CH_{3}COONa + H_{2}CO_{3}"
+   ],
+   "O ácido carbônico é instável e se decompõe imediatamente em dióxido de carbono e água, o que explica a efervescência observada quando os dois ingredientes são misturados:",
+   [
+    "ctr",
+    "H_{2}CO_{3} → CO_{2} + H_{2}O"
+   ],
+   "Assim, a afirmação correta é a que descreve a decomposição do ácido carbônico, um dos produtos da reação, em dióxido de carbono e água.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2024-2_79": {
+  "resp": "B",
+  "conf": "media",
+  "r": [
+   "O ácido lático possui duas funções oxigenadas: uma carboxila (–COOH) e uma hidroxila (–OH) ligada a carbono saturado, isto é, uma função álcool. Segundo o pesquisador, a carboxila pode ser transformada em amida e a hidroxila pode dar origem a um éster. A carboxila convertida em amida passa a apresentar o grupo –CONH_{2}, em que o nitrogênio está ligado diretamente ao carbono da carbonila. Já o éster é caracterizado pelo grupo –COO–, com o oxigênio ligado à carbonila e a uma cadeia carbônica (R).",
+   "Como o texto afirma que a repelência depende da presença simultânea dessas duas funções, o produto final proposto deve conter, ao mesmo tempo, um grupo amida e um grupo éster, sem restar a carboxila nem a hidroxila originais. Entre as estruturas apresentadas, a única que reúne as duas funções é a que mostra o grupo –CONH_{2} e o grupo –COO–R^{1} no lugar das funções originais do ácido lático.",
+   "Resposta: alternativa B."
+  ],
+  "nota": "Na estrutura oficial, o éster aparece com a carbonila ligada à cadeia (–⁠COOR^{1}), e não como éster formado a partir do oxigênio da hidroxila do ácido lático (–⁠O⁠–⁠CO⁠–⁠R), como seria de esperar pela transformação descrita. Ainda assim, é a única alternativa que apresenta simultaneamente as funções amida e éster, exigidas pelo texto.",
+  "obs": ""
+ },
+ "2025-2_73": {
+  "resp": "B",
+  "conf": "media",
+  "r": [
+   "A infusão é um processo de extração sólido-líquido: o material vegetal fica imerso em água quente, e as substâncias que interagem bem com esse solvente saem das células da planta e passam para o líquido. Esse processo envolve a dissolução dos compostos bioativos na água e a sua difusão do interior dos tecidos vegetais para a solução, movimento que ocorre do meio mais concentrado para o menos concentrado.",
+   "A eficiência dessa extração depende da afinidade entre o soluto e o solvente, segundo o princípio de que semelhante dissolve semelhante. A água é um solvente polar, capaz de formar ligações de hidrogênio; por isso, compostos com muitos grupos –OH, como polifenóis, flavonoides glicosilados e taninos, são extraídos com facilidade. O aquecimento também contribui, pois aumenta a agitação das moléculas, acelera a difusão e, em geral, aumenta a solubilidade dessas substâncias. Não se trata de destilação, já que não há evaporação e condensação de componentes voláteis, mas sim de dissolução e difusão influenciadas pela polaridade.",
+   "Resposta: alternativa B."
+  ],
+  "obs": "",
+  "nota": "A afirmação de que a solubilidade de polifenóis e flavonoides pode ser limitada em água também tem fundamento, pois vários desses compostos, sobretudo as formas não glicosiladas, são pouco solúveis em água, o que reduz o rendimento das infusões. O gabarito oficial considera correta a alternativa que descreve o mecanismo geral da extração em água quente, por dissolução e difusão influenciadas pela polaridade."
+ },
+ "2025-2_74": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A asserção I está correta. O texto informa que o alisamento promove a redução das ligações dissulfeto (–S–S–) da cistina, convertendo-a em cisteína, com grupos sulfidrila (–SH) livres. Com o rompimento dessas pontes entre as cadeias, a estrutura do fio perde rigidez e pode ser remodelada, o que se relaciona à busca por padrões estéticos que historicamente desvalorizaram o cabelo crespo.",
+   "A asserção II está incorreta. O peróxido de hidrogênio realmente atua como oxidante, mas o próprio texto afirma que ele restabelece apenas parte das ligações dissulfeto. As novas ligações se formam entre cisteínas em posições diferentes das originais, justamente o que fixa a nova forma do fio; portanto, não há reversão total do alisamento.",
+   "A asserção III está correta. A equação indica que a quebra da cistina ocorre em meio alcalino, isto é, com a participação de íons hidroxila (OH^{-}) provenientes de produtos como os hidróxidos de sódio e de potássio, que favorecem o rompimento das ligações entre os átomos de enxofre.",
+   "A asserção IV está incorreta. Tanto a cistina quanto a cisteína são aminoácidos e apresentam o grupo amino (–NH_{2}), característico das aminas, além do grupo carboxila. A cisteína não apresenta grupo amida, que exigiria o nitrogênio ligado diretamente a uma carbonila; a diferença entre as duas moléculas está na ligação dissulfeto, que na cisteína dá lugar ao grupo –SH.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2025-2_75": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A equação apresentada representa um sistema em equilíbrio entre o carbonato de cálcio, o ácido clorídrico e os produtos cloreto de cálcio, gás carbônico e água. Pelo princípio de Le Chatelier, quando se altera a concentração de uma das espécies, o equilíbrio se desloca no sentido de minimizar essa perturbação.",
+   [
+    "ctr",
+    "CaCO_{3}(s) + 2HCl(aq) ⇌ CaCl_{2}(aq) + CO_{2}(g) + H_{2}O(ℓ)"
+   ],
+   "Se a acidez estomacal aumenta, cresce a concentração de HCl, que é um reagente. O sistema responde consumindo parte desse excesso, ou seja, o equilíbrio se desloca para a direita, no sentido da formação dos produtos. Com isso, aumenta a produção de CO_{2}, gás que se acumula no estômago e pode ser eliminado por meio de arrotos.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2025-2_76": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O sinal de átomo em Libras descrito no texto apresenta dois elementos: uma esfera central, feita com a mão esquerda, representando o núcleo, e a mão direita, com o sinal de elétron, girando ao redor dela. Essa imagem corresponde a um átomo com um núcleo bem definido no centro e elétrons em movimento circular à sua volta.",
+   "Esse é o modelo proposto por Rutherford, a partir do experimento de espalhamento de partículas alfa por uma lâmina de ouro: o átomo possui um núcleo muito pequeno, denso e positivo, e uma região ao redor, chamada eletrosfera, onde se movem os elétrons. Bohr aperfeiçoou esse modelo ao propor que os elétrons ocupam órbitas circulares com energias definidas, os níveis de energia. O movimento circular da mão em torno da esfera retrata exatamente essa ideia de órbitas ao redor de um núcleo central, o que afasta os modelos de Dalton, sem estrutura interna, e de Thomson, sem núcleo.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2025-2_78": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A decomposição térmica do calcário é representada pela equação abaixo, em que 1 mol de CaCO_{3} produz 1 mol de CaO:",
+   [
+    "ctr",
+    "CaCO_{3} → CaO + CO_{2}"
+   ],
+   "Com os dados fornecidos, as massas molares são 100 g/mol para o CaCO_{3} (40 + 12 + 3 · 16) e 56 g/mol para o CaO (40 + 16). Assim, 100 g de calcário formam 56 g de óxido de cálcio, e a mesma proporção vale em quilogramas. Para 800 kg de calcário, considerando rendimento total, tem-se:",
+   [
+    "eq",
+    "m = \\frac{800 \\cdot 56}{100} = 448"
+   ],
+   "Esse valor, 448 kg, corresponde a 100% de rendimento. Como o processo tem rendimento de 90%, a massa realmente obtida é",
+   [
+    "eq",
+    "m_{real} = 0,90 \\cdot 448 \\approx 403"
+   ],
+   "ou seja, aproximadamente 403 kg de óxido de cálcio.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2025-2_79": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O uso de sal nas estradas durante tempestades de neve se explica por uma propriedade coligativa chamada crioscopia. Quando um soluto não volátil, como o cloreto de sódio, é dissolvido na água, as partículas dispersas dificultam a organização das moléculas de água no retículo cristalino do gelo. Com isso, a solução passa a congelar em temperatura mais baixa que a da água pura.",
+   "Ao nível do mar, a água pura congela a 0 ºC; já a água com sal dissolvido só congela abaixo dessa temperatura. Assim, o gelo e a neve em contato com o sal formam uma solução que permanece líquida mesmo em temperaturas negativas, o que facilita a limpeza das pistas. O efeito é ainda mais acentuado no caso do NaCl porque, em água, ele se dissocia em íons Na^{+} e Cl^{-}, dobrando aproximadamente o número de partículas dispersas, e as propriedades coligativas dependem da quantidade de partículas, e não da natureza delas.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2026-2_41": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O texto destaca duas propriedades do mercúrio: ele é capaz de formar amálgamas com outros metais, como o ouro, e seus compostos podem se acumular nos organismos vivos. No garimpo, o mercúrio líquido é misturado ao sedimento que contém partículas de ouro e as dissolve, formando uma liga, o amálgama, que concentra o metal precioso. Em seguida, essa liga é aquecida; como o mercúrio é muito mais volátil que o ouro, ele vaporiza e se separa, num processo de destilação, deixando o ouro. Parte desse mercúrio vai para a atmosfera e para os rios.",
+   "No ambiente aquático, o mercúrio inorgânico pode sofrer a ação de microrganismos, especialmente bactérias presentes nos sedimentos, que o convertem em metilmercúrio. Essa forma orgânica é muito mais tóxica e é absorvida com facilidade pelos seres vivos, que não conseguem eliminá-la rapidamente. Por isso, ela sofre bioacumulação ao longo do tempo e biomagnificação ao longo da cadeia alimentar, atingindo concentrações elevadas nos peixes predadores e, por fim, nas pessoas que os consomem, como ocorreu em Minamata e nas comunidades próximas aos garimpos.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2026-2_42": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A precipitação dos íons cálcio pelo carbonato de sódio ocorre na proporção de 1 mol de Ca^{2+} para 1 mol de CaCO_{3}, como mostra a equação iônica:",
+   [
+    "ctr",
+    "Ca^{2+}(aq) + CO_{3}^{2-}(aq) → CaCO_{3}(s)"
+   ],
+   "A quantidade de íons cálcio presente no tanque é obtida multiplicando a concentração pelo volume do efluente:",
+   [
+    "eq",
+    "n = 0,020 \\cdot 500 = 10"
+   ],
+   "ou seja, 10 mol de Ca^{2+}. Como o carbonato de sódio foi adicionado em quantidade estequiométrica e a reação é completa, formam-se 10 mol de CaCO_{3}. Com massa molar de 100 g/mol, a massa de precipitado é",
+   [
+    "eq",
+    "m = 10 \\cdot 100 = 1000"
+   ],
+   "isto é, 1000 g, que correspondem a 1,00 kg de carbonato de cálcio.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ }
+}

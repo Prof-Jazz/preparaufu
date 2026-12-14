@@ -411,7 +411,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1797270175';var K='bqufu-recarga-';
+<script>(function(){var V='1797271934';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -437,7 +437,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1797270175"></script>
+<script src="../js/qtexto.js?v=1797271934"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -513,7 +513,7 @@ function card(o){const on=cart.includes(o.i);
   <div class="img" data-vis="t"><div class="folha" data-q="${o.i}"><p class="fcar">Carregando a questão…</p></div><img data-src="${o.i}" decoding="async" hidden alt="Questão ${esc(label(o))}, ${esc(o.d)}: ${esc(o.s)}"><canvas class="anot"></canvas></div>
   ${postitHTML(o)}
   ${linhaResp(o)}
-  <div class="foot"><button class="btn" data-a="gab">Ver gabarito</button>${o.bc==='I'||o.p==='2022-2C'?'<button class="btn" data-a="resol">Ver resolução</button>':''}<button class="btn rerr" data-a="erro" title="Avisar o Prof. Jazz de um erro nesta questão"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg> Reportar erro</button><span class="gab" hidden></span><span style="flex:1"></span><button class="btn ${on?'sel':''}" data-a="add">${on?'Na lista ✓':'Adicionar à lista'}</button></div>${errStatus(o)}</article>`;}
+  <div class="foot"><button class="btn" data-a="gab">Ver gabarito</button>${o.bc==='I'||o.p==='2022-2C'||o.rs?'<button class="btn" data-a="resol">Ver resolução</button>':''}<button class="btn rerr" data-a="erro" title="Avisar o Prof. Jazz de um erro nesta questão"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg> Reportar erro</button><span class="gab" hidden></span><span style="flex:1"></span><button class="btn ${on?'sel':''}" data-a="add">${on?'Na lista ✓':'Adicionar à lista'}</button></div>${errStatus(o)}</article>`;}
 function renderQ(L){const v=$('viewQ');
   if(!L.length){v.innerHTML='<div class="empty">Nenhuma questão com esses filtros. Limpe a busca ou amplie os anos.</div>';return;}
   v.innerHTML=L.slice(0,shown).map(card).join('')+(L.length>shown?`<button class="btn pri more" id="more">Mostrar mais ${Math.min(20,L.length-shown)} (faltam ${L.length-shown})</button>`:'');
@@ -1275,9 +1275,9 @@ $('docBtn').onclick=()=>savePdf(makeDocx,'',$('docBtn'));
 (async()=>{try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){dl=null;}
   renderCart();})();
 
-function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.json').catch(()=>[]),sbJSON('antigas.json').catch(()=>[]),sbJSON('canceladas.json').catch(()=>[]),sbJSON('fuvest.json').catch(()=>[]),sbJSON('unesp.json').catch(()=>[]),sbJSON('unicamp.json').catch(()=>[]),sbJSON('famerp.json').catch(()=>[]),sbJSON('famema.json').catch(()=>[]),sbJSON('uerj.json').catch(()=>[]),sbJSON('ita.json').catch(()=>[]),sbJSON('ufmgseriado.json').catch(()=>[]),carregaResp().then(()=>{simbRetoma();}).then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d,di,da,dc,df,dp,du,dr,dm,dj,dt,dg])=>{
+function iniciar(){return Promise.all([sbJSON('banco.json'),sbJSON('ineditas.json').catch(()=>[]),sbJSON('antigas.json').catch(()=>[]),sbJSON('canceladas.json').catch(()=>[]),sbJSON('fuvest.json').catch(()=>[]),sbJSON('unesp.json').catch(()=>[]),sbJSON('unicamp.json').catch(()=>[]),sbJSON('famerp.json').catch(()=>[]),sbJSON('famema.json').catch(()=>[]),sbJSON('uerj.json').catch(()=>[]),sbJSON('ita.json').catch(()=>[]),sbJSON('ufmgseriado.json').catch(()=>[]),sbJSON('resolvidas.json').catch(()=>[]),carregaResp().then(()=>{simbRetoma();}).then(()=>Promise.all([carregaAnot(),carregaErros()]))]).then(([d,di,da,dc,df,dp,du,dr,dm,dj,dt,dg,dz])=>{
   /* antigas.json: questões oficiais de provas anteriores a 2015 (2011-2, 2012-2, 2013-2), só como imagem da prova (sem pacote de texto) */
-  B=d.concat(da||[],dc||[]).map(o=>({...o,bc:'U'})).concat(di||[],(df||[]).map(o=>({...o,bc:'F',na:5})),(dp||[]).map(o=>({...o,bc:'P',na:5})),(du||[]).map(o=>({...o,bc:'C',na:4})),(dr||[]).map(o=>({...o,bc:'R',na:5})),(dm||[]).map(o=>({...o,bc:'M',na:5})),(dj||[]).map(o=>({...o,bc:'J',na:4})),(dt||[]).map(o=>({...o,bc:'T',na:5})),(dg||[]).map(o=>({...o,bc:'G',na:4}))).map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d+(o.bc==='I'?' inedita':o.bc==='F'?' fuvest':o.bc==='P'?' unesp':o.bc==='C'?' unicamp':o.bc==='R'?' famerp':o.bc==='M'?' famema':o.bc==='J'?' uerj':o.bc==='T'?' ita':o.bc==='G'?' ufmg seriado':''))})); /* ufmgseriado.json: Processo Seletivo Seriado UFMG 2026, 1ª etapa (p='2026A') e 2ª etapa (p='2026B'), bc='G', 4 alternativas, ids G2026A_<nº>/G2026B_<nº> (Espanhol = nº + 50) */ /* uerj.json: UERJ 2020 (1º e 2º EQ), 2021–2023 (Exame Único), 2024 (1º EQ), bc='J', 4 alternativas; ita.json: ITA 1ª fase 2020–2027, bc='T', 5 alternativas */ /* famerp.json / famema.json: provas objetivas FAMERP 2020–2026 (bc='R') e FAMEMA 2020–2027 (bc='M'), 5 alternativas */ /* unicamp.json: UNICAMP 1ª fase 2020–2027, bc='C', 4 alternativas */ /* unesp.json: UNESP 1ª fase 2020–2027 (e meio de ano, p='2024M'), bc='P', 5 alternativas */ /* fuvest.json: FUVEST 1ª fase 2021–2026, 5 alternativas (na=5), em texto como as demais */
+  B=d.concat(da||[],dc||[]).map(o=>({...o,bc:'U'})).concat(di||[],(df||[]).map(o=>({...o,bc:'F',na:5})),(dp||[]).map(o=>({...o,bc:'P',na:5})),(du||[]).map(o=>({...o,bc:'C',na:4})),(dr||[]).map(o=>({...o,bc:'R',na:5})),(dm||[]).map(o=>({...o,bc:'M',na:5})),(dj||[]).map(o=>({...o,bc:'J',na:4})),(dt||[]).map(o=>({...o,bc:'T',na:5})),(dg||[]).map(o=>({...o,bc:'G',na:4}))).map(o=>({...o,_s:norm(o.x+' '+o.t+' '+o.s+' '+o.d+(o.bc==='I'?' inedita':o.bc==='F'?' fuvest':o.bc==='P'?' unesp':o.bc==='C'?' unicamp':o.bc==='R'?' famerp':o.bc==='M'?' famema':o.bc==='J'?' uerj':o.bc==='T'?' ita':o.bc==='G'?' ufmg seriado':''))})); /* resolvidas.json: ids de questões oficiais com resolução comentada (campo r no pacote docx) */ {const RZ=new Set(dz||[]);B.forEach(o=>{if(RZ.has(o.i))o.rs=1;});} /* ufmgseriado.json: Processo Seletivo Seriado UFMG 2026, 1ª etapa (p='2026A') e 2ª etapa (p='2026B'), bc='G', 4 alternativas, ids G2026A_<nº>/G2026B_<nº> (Espanhol = nº + 50) */ /* uerj.json: UERJ 2020 (1º e 2º EQ), 2021–2023 (Exame Único), 2024 (1º EQ), bc='J', 4 alternativas; ita.json: ITA 1ª fase 2020–2027, bc='T', 5 alternativas */ /* famerp.json / famema.json: provas objetivas FAMERP 2020–2026 (bc='R') e FAMEMA 2020–2027 (bc='M'), 5 alternativas */ /* unicamp.json: UNICAMP 1ª fase 2020–2027, bc='C', 4 alternativas */ /* unesp.json: UNESP 1ª fase 2020–2027 (e meio de ano, p='2024M'), bc='P', 5 alternativas */ /* fuvest.json: FUVEST 1ª fase 2021–2026, 5 alternativas (na=5), em texto como as demais */
   B.sort((a,b)=>b.a-a.a||a.p.localeCompare(b.p)||a.q-b.q||a.d.localeCompare(b.d));
   const ys=uniq(B.filter(o=>o.a).map(o=>o.a)).reverse();msCria('fAno',()=>render());MS.fAno.ord=ys.map(String);msItens(MS.fAno,B.filter(o=>o.a).map(o=>String(o.a)),false);
   msCria('fNivel',()=>render());MS.fNivel.rot=LV;msItens(MS.fNivel,B.map(o=>o.n).filter(k=>LV[k]),false);
@@ -1342,9 +1342,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797270175" defer></script>
-<script src="../js/menu.js?v=1797270175" defer></script>
-<script src="../js/barras.js?v=1797270175" defer></script>
+<script src="../js/presenca.js?v=1797271934" defer></script>
+<script src="../js/menu.js?v=1797271934" defer></script>
+<script src="../js/barras.js?v=1797271934" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */

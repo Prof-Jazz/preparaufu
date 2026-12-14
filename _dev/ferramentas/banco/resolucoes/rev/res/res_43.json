@@ -1,0 +1,120 @@
+{
+ "2016-2D2_49": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "As três reações são hidrogenações que levam ao mesmo produto, o ciclo-hexano. A hidrogenação do ciclo-hexeno, que tem uma única ligação dupla, libera 120 kJ/mol. Se as ligações duplas se comportassem de modo independente, seria razoável esperar que a hidrogenação de um anel com três ligações duplas, como o benzeno representado na estrutura de Kekulé, liberasse cerca de três vezes esse valor:",
+   [
+    "eq",
+    "\\Delta H_{esperado} \\approx 3 \\cdot (-120) = -360"
+   ],
+   "Esse valor seria de $-360$ kJ/mol, mas a hidrogenação do benzeno libera apenas 208 kJ/mol, menos até do que a do ciclo-hexadieno, que tem só duas ligações duplas (231 kJ/mol). A diferença, de cerca de 152 kJ/mol, indica que o benzeno já parte de um nível de energia bem mais baixo do que o previsto para um trieno comum, isto é, ele é muito mais estável. Essa estabilidade extra vem da ressonância: os seis elétrons π não ficam presos a três ligações duplas fixas, mas se distribuem (deslocalizam) por todo o anel, e essa deslocalização abaixa a energia da molécula. É por isso também que o benzeno, apesar de insaturado, prefere reações de substituição às de adição, pois a adição destruiria o sistema aromático.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_50": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O biodiesel é obtido pela reação de transesterificação de triglicerídeos, que são os principais componentes dos óleos vegetais (soja, mamona, dendê, girassol) e das gorduras animais (sebo bovino, por exemplo). Nessa reação, o triglicerídeo reage com um álcool de cadeia curta, geralmente metanol ou etanol, na presença de um catalisador (em geral básico), formando ésteres metílicos ou etílicos de ácidos graxos, que constituem o biodiesel, e glicerol (glicerina) como subproduto.",
+   [
+    "ctr",
+    "triglicerídeo + 3 álcool → 3 ésteres de ácidos graxos (biodiesel) + glicerol"
+   ],
+   "O biodiesel substitui o óleo diesel de petróleo, e não a gasolina. Já o etanol, que substitui a gasolina, é produzido no Brasil pela fermentação de açúcares (como a sacarose da cana) e posterior destilação do mosto fermentado, sem relação com óleos e gorduras.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2017-2_64": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Substâncias puras mudam de estado físico a temperatura constante: durante a fusão ou a ebulição, a energia recebida é usada para romper as interações entre as partículas, e não para aumentar a temperatura. Misturas comuns, ao contrário, fundem e entram em ebulição em faixas de temperatura. As misturas eutéticas são um caso especial: comportam-se como substância pura na fusão, apresentando temperatura de fusão constante, embora a ebulição ocorra numa faixa de temperatura.",
+   "Pela figura, a fusão é uma transformação que ocorre por aquecimento, ou seja, é um processo endotérmico, que exige fornecimento de energia. Assim, a fusão de uma mistura eutética acontece a temperatura constante e por aquecimento.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2017-2_65": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "No modelo de Rutherford, o átomo tem um núcleo pequeno, positivo e muito denso, e os elétrons giram ao redor dele em órbitas. O problema é que, em uma órbita circular, o elétron está sujeito a uma força centrípeta (a atração elétrica do núcleo) e, portanto, tem aceleração. Segundo a eletrodinâmica clássica, toda carga elétrica acelerada emite radiação eletromagnética e, com isso, perde energia. Assim, o elétron deveria perder energia continuamente, descrever uma trajetória em espiral e acabar colidindo com o núcleo, o que tornaria o átomo instável, algo que não se observa na natureza.",
+   "Foi essa dificuldade teórica que levou Bohr a propor seus postulados, citados no texto: o elétron só pode ocupar certos estados estacionários, de energia bem definida, nos quais não emite radiação; a energia só é emitida ou absorvida na passagem de um estado estacionário para outro, em quantidade $E = h \\cdot \\nu$. Desse modo, o modelo de Bohr explica a estabilidade do átomo e os espectros de linhas.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2017-2_66": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O texto descreve três etapas. Na primeira, a pirita, que é o dissulfeto de ferro (FeS_{2}), reage com oxigênio formando dióxido de enxofre (SO_{2}) e óxido de ferro III (Fe_{2}O_{3}). Na segunda, o SO_{2} reage com oxigênio formando trióxido de enxofre (SO_{3}). Na terceira, o SO_{3} reage com água formando ácido sulfúrico (H_{2}SO_{4}). As fórmulas corretas já restringem a escolha: dissulfeto de ferro é FeS_{2}, e não FeS nem Fe_{2}S_{3}, e o óxido de ferro III é Fe_{2}O_{3}, e não FeO.",
+   [
+    "ctr",
+    "4 FeS_{2}(s) + 11 O_{2}(g) → 2 Fe_{2}O_{3}(s) + 8 SO_{2}(g)"
+   ],
+   "Conferindo o balanceamento da primeira equação: há 4 átomos de Fe em cada lado (4 × 1 e 2 × 2), 8 átomos de S (4 × 2 e 8 × 1) e 22 átomos de O (11 × 2 à esquerda; 2 × 3 + 8 × 2 = 6 + 16 = 22 à direita). As demais etapas também estão balanceadas: em 2 SO_{2} + O_{2} → 2 SO_{3} há 2 átomos de S e 6 de O em cada lado, e em SO_{3} + H_{2}O → H_{2}SO_{4} há 2 H, 1 S e 4 O em cada lado.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2017-2_68": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Na osmose, o solvente (a água) passa espontaneamente através de uma membrana semipermeável do meio menos concentrado para o mais concentrado. Na osmose reversa, ocorre o inverso: aplica-se sobre a solução mais concentrada, no caso a água salobra, uma pressão maior que a pressão osmótica, o que força a água a atravessar a membrana no sentido contrário ao natural, deixando os sais retidos. A água que passa pela membrana é praticamente isenta de sais e pode ser destinada ao consumo.",
+   "No esquema, a bomba e o sensor de vazão apenas transportam a água e controlam o fluxo; quem efetivamente separa a água dos sais é o módulo de osmose reversa, que trabalha sob pressão controlada. A água que atravessa a membrana semipermeável segue para o tanque de água potável. Como o processo depende de pressão externa, ele não é espontâneo, e também não envolve destilação.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2017-2_69": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O gráfico é um ciclo de Born-Haber para a formação do NaCl(s) a partir de Na(s) e Cl_{2}(g). Partindo dos elementos, ocorrem etapas endotérmicas, que sobem no diagrama: a sublimação do sódio (+108 kJ), a dissociação de meio mol de Cl_{2} em cloro atômico (+121 kJ) e a ionização do sódio (+495 kJ). Em seguida vêm as etapas exotérmicas, que descem: o ganho de elétron pelo cloro (−348 kJ) e a união dos íons gasosos Na^{+} e Cl^{-} no retículo cristalino do sólido (−787 kJ), que também pode ser vista passando pelo par iônico gasoso (−449 kJ). O caminho direto dos elementos ao sal, indicado pela seta de −302 kJ, mostra que a formação do NaCl(s) libera energia.",
+   "Como indica a seta lateral do gráfico, quanto menor a entalpia, maior a estabilidade. O NaCl(s) ocupa o nível mais baixo de todo o diagrama, abaixo de todos os estados intermediários (os íons gasosos Na^{+} e Cl^{-}, os átomos gasosos Na e Cl, o sódio sólido com o gás cloro), e por isso é mais estável que os constituintes desses estados intermediários que o formam. As etapas endotérmicas, ao contrário, conduzem a espécies de maior entalpia, menos estáveis, e a formação do cloro atômico gasoso é uma etapa inicial do ciclo, que exige absorção de energia.",
+   "Resposta: alternativa B."
+  ],
+  "obs": "",
+  "nota": "Os valores do diagrama não fecham o ciclo: a soma das etapas ($+108 + 121 + 495 - 348 - 787$) dá cerca de $-411$ kJ, que é a entalpia de formação do NaCl aceita na literatura, e não os $-302$ kJ indicados na seta. A análise pedida depende apenas das posições relativas dos níveis de entalpia, e por isso o gabarito oficial se mantém."
+ },
+ "2017-2_70": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O fosgênio, COCl_{2}, tem um átomo de carbono ligado a um oxigênio por ligação dupla (carbonila) e a dois átomos de cloro: Cl–CO–Cl. A presença de halogênio ligado diretamente ao carbono da carbonila caracteriza a função haleto de acila, cujo grupo geral é R–COX.",
+   "Os haletos de acila são considerados derivados dos ácidos carboxílicos: formalmente, obtêm-se **substituindo** a hidroxila (–OH) do grupo carboxila (–COOH) por um halogênio, de modo que a hidroxila deixa de existir na molécula. No caso do fosgênio, ele pode ser visto como o dicloreto derivado do ácido carbônico, HO–CO–OH, em que as duas hidroxilas foram trocadas por átomos de cloro. Não há anel aromático nem cadeia de hidrocarboneto saturada na molécula.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2018-2D2_41": {
+  "resp": "C",
+  "conf": "media",
+  "r": [
+   "A emissão de luz por átomos e moléculas é explicada pelo modelo atômico de Bohr. Segundo esse modelo, os elétrons ocupam níveis de energia bem definidos (quantizados). Ao absorver energia, como a luz dos faróis, um elétron passa para um nível mais energético (estado excitado); como esse estado é instável, o elétron retorna ao nível menos energético e devolve a diferença de energia na forma de radiação, com $E = h \\cdot \\nu$. Nem o modelo de Thomson nem o de Rutherford previam níveis de energia quantizados, por isso não explicam esse fenômeno.",
+   "Quando a emissão de luz acontece durante a incidência da radiação e cessa praticamente no instante em que ela é interrompida, o fenômeno é chamado de fluorescência; na fosforescência, a emissão continua por algum tempo depois de cessada a excitação, e a bioluminescência é a produção de luz por seres vivos. O brilho das placas aparece enquanto os faróis as iluminam, o que corresponde à fluorescência, explicada pela excitação dos elétrons e seu retorno ao estado menos energético.",
+   "Resposta: alternativa C."
+  ],
+  "obs": "Fisicamente o brilho de placas é sobretudo retrorreflexão; a resolução segue a interpretação da banca (fluorescência + Bohr), única coerente entre as alternativas.",
+  "nota": "A rigor, o brilho das placas de trânsito sob a luz dos faróis deve-se principalmente à retrorrefletividade, isto é, a microesferas de vidro ou microprismas que devolvem a luz na direção da fonte, e não à luminescência; algumas películas apenas incorporam pigmentos fluorescentes para realçar as cores. Aceitando a premissa do enunciado de que o efeito é luminescente, a fluorescência explicada pelo modelo de Bohr é a única alternativa coerente."
+ },
+ "2018-2D2_43": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "As substâncias lidas na charge, citrato de sódio e monofosfato de sódio, são sais: o citrato de sódio é formado pelo cátion Na^{+} e pelo ânion citrato, derivado do ácido cítrico, e o monofosfato de sódio é formado por Na^{+} e por ânions derivados do ácido fosfórico (H_{3}PO_{4}). Todo sal pode ser obtido por uma reação de neutralização entre um ácido e uma base; nesse caso, entre o ácido cítrico ou o ácido fosfórico e o hidróxido de sódio, por exemplo:",
+   [
+    "ctr",
+    "H_{3}PO_{4} + NaOH → NaH_{2}PO_{4} + H_{2}O"
+   ],
+   "Sendo compostos iônicos, esses sais sofrem dissociação quando dissolvidos em água, liberando íons livres que conduzem corrente elétrica; por isso, sua dissolução aumenta a condutividade elétrica da água. Os ácidos de origem (cítrico e fosfórico) são ácidos fracos ou moderados, o que permite a esses sais atuarem como estabilizantes e reguladores de acidez, ajudando a manter o pH do leite estável, e não a variá-lo. Também não se trata de óxidos.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ }
+}

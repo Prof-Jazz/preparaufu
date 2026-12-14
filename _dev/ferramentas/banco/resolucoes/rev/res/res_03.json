@@ -1,0 +1,113 @@
+{
+ "2013-2D1_08": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A coagulação do sangue depende de vários fatores produzidos no fígado, como a protrombina, e a síntese desses fatores exige a **vitamina K**. Quando há deficiência dessa vitamina, o sangue demora a coagular, e a pessoa passa a apresentar sangramentos e hemorragias com mais facilidade. Por isso, o indivíduo com problemas de coagulação é aquele que apresenta déficit de vitamina K.",
+   "A vitamina K é lipossolúvel e encontrada em boa quantidade nas verduras de folhas verde-escuras (como couve, espinafre e brócolis), além de estar presente em alimentos de origem animal, como o fígado e seus óleos. A recomendação médica descrita no enunciado combina, portanto, com a reposição dessa vitamina. Na tabela, quem apresenta déficit de vitamina K é Gustavo.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2013-2D1_09": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "As samambaias são pteridófitas e têm ciclo de vida com alternância de gerações (metagênese), no qual o esporófito é diploide (2n) e o gametófito, chamado prótalo, é haploide (n). Na figura, os esporângios ficam reunidos em soros na face inferior das folhas do esporófito; dentro deles, células diploides sofrem **meiose** e originam esporos haploides. Assim, a afirmação do estudante I está correta.",
+   "A afirmação II está errada: o prótalo já é haploide, de modo que seus gametas (anterozoides, no anterídio, e oosfera, no arquegônio) são formados por **mitose**, e não por meiose. A afirmação III também está errada, pois nas pteridófitas a fase duradoura e mais desenvolvida é o esporófito diploide, a própria samambaia; o prótalo é pequeno e efêmero. Por fim, a IV está errada porque o gametófito que apresenta, ao mesmo tempo, arquegônio e anterídio é **monoico** (hermafrodita), e não dioico. Apenas o estudante I fez a afirmação correta.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2013-2D1_10": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "As planárias são platelmintos de vida livre com duas características muito conhecidas. A primeira é que são **hermafroditas**: cada indivíduo possui sistemas reprodutores masculino e feminino. Na tirinha 1, a pergunta \"É menino ou menina?\" recebe a resposta \"Sim!\", e o personagem conclui lembrando que são planárias, ou seja, o humor está justamente no fato de um mesmo indivíduo ser macho e fêmea ao mesmo tempo. Vale lembrar que, apesar de hermafroditas, as planárias normalmente realizam fecundação cruzada, trocando espermatozoides com outro indivíduo.",
+   "A segunda característica é a grande capacidade de **regeneração**. Quando uma planária é cortada em pedaços, cada fragmento pode regenerar as partes que faltam e formar um novo indivíduo completo, o que também é uma forma de reprodução assexuada por fragmentação. Na tirinha 2, a ordem de cortar o bebê ao meio e dar um pedaço para cada mãe termina com as duas satisfeitas, porque cada metade se regenera em uma planária inteira. Portanto, as tirinhas retratam, respectivamente, o hermafroditismo e a capacidade de regeneração.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_01": {
+  "resp": "C",
+  "conf": "media",
+  "r": [
+   "No gráfico, o período T1 corresponde à fase $G_{1}$ da interfase, com a quantidade de DNA por núcleo ainda não duplicada. Em T2, a quantidade de DNA aumenta gradativamente, o que caracteriza a fase S, em que ocorre a replicação. Em T3, a quantidade de DNA permanece no valor dobrado: isso abrange a fase $G_{2}$ e o início da divisão. Em T4, a quantidade de DNA por núcleo cai de volta ao valor inicial, o que indica a separação do material genético entre as células-filhas.",
+   "Depois da replicação, cada cromossomo passa a ser formado por duas cromátides-irmãs unidas pelo centrômero, e cada cromátide contém uma molécula de DNA. Esse cromossomo duplicado é encontrado no período em que a quantidade de DNA está dobrada e estável, ou seja, em T3. Já a migração das cromátides-irmãs para os polos começa na anáfase, quando os centrômeros se separam, e se completa na telófase, com a formação de dois núcleos; é exatamente nessa etapa que a quantidade de DNA por núcleo diminui, o que corresponde a T4.",
+   "Resposta: alternativa C."
+  ],
+  "obs": "No gráfico, a queda de DNA/núcleo (T4) corresponde mais estritamente à telófase/citocinese; o gabarito associa T4 à migração das cromátides (anáfase–telófase), interpretação aceita na resolução.",
+  "nota": "A rigor, a migração das cromátides-irmãs começa na anáfase, quando ainda há um único núcleo com a quantidade de DNA duplicada; a queda mostrada no gráfico corresponde à telófase, com a formação dos dois núcleos. O gabarito oficial associa a migração ao período de queda (anáfase e telófase), e é a única alternativa compatível, pois a primeira parte da pergunta também corresponde ao período de DNA duplicado."
+ },
+ "2015-2D1_02": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Trata-se de um caso de **epistasia recessiva**: o gene M define a cor do pigmento (M para preto e m para marrom), mas esse pigmento só é depositado no pelo se houver pelo menos um alelo E. O genótipo ee impede o depósito e produz pelo amarelo, qualquer que seja o par M/m. Assim, cães pretos são M_E_, marrons são mmE_ e amarelos são __ee.",
+   "O cão preto heterozigoto para os dois pares é MmEe. O cão marrom é mmE_; como sua mãe é amarela (ee), ela obrigatoriamente lhe transmitiu um alelo e, de modo que ele é mmEe. No cruzamento MmEe × mmEe, os dois genes segregam de forma independente: para o gene M, metade dos filhotes é Mm e metade é mm; para o gene E, três quartos têm ao menos um E e um quarto é ee. Multiplicando as probabilidades, a fração de filhotes pretos (Mm e E_) é",
+   [
+    "eq",
+    "\\frac{1}{2} \\cdot \\frac{3}{4} = \\frac{3}{8}"
+   ],
+   "A fração de marrons (mm e E_) é calculada da mesma forma e também vale $\\frac{3}{8}$, enquanto todos os filhotes ee, que correspondem a $\\frac{1}{4} = \\frac{2}{8}$ do total, são amarelos. A descendência esperada é, portanto, de 3 pretos para 3 marrons para 2 amarelos.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_03": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A afirmativa I está incorreta porque os vírus não têm metabolismo próprio: são parasitas intracelulares obrigatórios e dependem da maquinaria da célula hospedeira. Segundo a figura, o que impede as células dendríticas de alertar o sistema imunológico são genes presentes no genoma do ebola, cujos produtos são fabricados pela própria célula infectada. A afirmativa II está correta: a figura mostra que a infecção compromete a comunicação do sistema imune e provoca a \"inundação de citoquinas\", o que dificulta o combate ao vírus, que se multiplica descontroladamente até levar à falência de órgãos como rins e fígado.",
+   "A afirmativa III está incorreta porque \"bacilos\" são bactérias em forma de bastonete; o ebola é um vírus, e a transmissão se dá pelo contato direto com sangue ou fluidos corporais contendo partículas virais. A afirmativa IV está correta: o vírus introduz seu material genético na célula, que passa a produzir novos vírus; impedir a replicação do ácido nucleico viral é justamente o princípio de ação de vários antivirais. São corretas, portanto, apenas II e IV.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_04": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Em genes ligados, a frequência de crossing-over entre dois genes é proporcional à distância entre eles no cromossomo, de modo que cada 1% de recombinação corresponde a uma unidade de distância (1 morganídeo ou centimorgan). Para montar o mapa, começa-se pela maior distância, que indica os genes situados nas extremidades: a maior frequência é entre F e A (20%), logo F e A ocupam as pontas.",
+   "Partindo de F, o gene mais próximo é D (9%) e, depois, E (14%). Como a distância entre D e E é de 5%, temos $9 + 5 = 14$, o que confirma a ordem F, D, E. Do lado de A, a distância E–A é 6% e a D–A é 11%, e de fato $5 + 6 = 11$. Somando o trecho todo:",
+   [
+    "eq",
+    "FD + DE + EA = 9 + 5 + 6 = 20 = FA"
+   ],
+   "Todas as distâncias são compatíveis com a sequência FDEA (que também pode ser lida como AEDF, no sentido inverso).",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_05": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "As hemácias trocam água com o meio por **osmose**: a água se desloca, através da membrana, do meio menos concentrado (hipotônico) para o meio mais concentrado (hipertônico). Comparando cada solução com o citoplasma das hemácias, basta observar o que acontece com o volume das células ao longo do tempo.",
+   "Na solução A, o volume das hemácias aumenta, o que significa que elas ganharam água; portanto, a solução A é menos concentrada que o citoplasma, ou seja, **hipotônica**. Na solução B, o volume não se altera, pois a entrada e a saída de água se equilibram; a solução B é **isotônica**. Na solução C, o volume diminui, porque as hemácias perdem água para o meio; a solução C é **hipertônica**.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_07": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O **colênquima** (I) é um tecido de sustentação formado por células vivas, com paredes reforçadas por espessamentos extras de celulose, típico de órgãos jovens e flexíveis; corresponde à característica 3. O **esclerênquima** (II) também é de sustentação, mas suas células são mortas na maturidade e têm paredes impregnadas de lignina, conferindo rigidez ao corpo da planta; corresponde à característica 4.",
+   "O **parênquima** (III) é formado por células vivas e tem, entre outras funções, a de preencher os espaços internos da planta, além de atuar em fotossíntese e reserva; corresponde à característica 1. O **meristema primário** (IV) é constituído por células indiferenciadas, com grande capacidade de divisão, derivadas diretamente das células embrionárias e responsáveis pelo crescimento em comprimento; corresponde à característica 2. A associação correta é I-3, II-4, III-1 e IV-2.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_09": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "No ciclo do \\it{Schistosoma mansoni}, os ovos eliminados com as fezes humanas liberam na água os miracídios, larvas ciliadas que penetram no caramujo do gênero \\it{Biomphalaria}, o hospedeiro intermediário. Dentro do caramujo, as larvas se multiplicam de modo assexuado e originam as cercárias, larvas com cauda bifurcada que saem para a água e penetram ativamente pela pele ou mucosa do ser humano, o hospedeiro definitivo, onde se desenvolvem os vermes adultos.",
+   "A afirmativa I está incorreta porque a cercária não é um protozoário: é uma fase larval do próprio esquistossomo, que é um platelminto. A afirmativa II está correta, pois saneamento básico, combate ao caramujo e evitar o contato com águas contaminadas interrompem o ciclo em pontos diferentes. A afirmativa III está correta e descreve exatamente o papel do caramujo e a formação assexuada das cercárias a partir dos miracídios. A afirmativa IV está incorreta: o ser humano não se infecta ingerindo ovos, mas pela penetração ativa das cercárias através da pele ou das mucosas, e a doença decorre principalmente dos vermes adultos e de seus ovos retidos nos tecidos. São corretas apenas II e III.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "2018-2D1_12": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A energia elétrica liberada pelo relâmpago é o produto da potência pelo tempo, e a potência elétrica, por sua vez, é o produto da diferença de potencial pela corrente. Com $U = 3 \\times 10^{8}$ V, $i = 3,6 \\times 10^{4}$ A e duração de 1 s, a energia do relâmpago é:",
+   [
+    "eq",
+    "E = U \\cdot i \\cdot \\Delta t = 3 \\times 10^{8} \\cdot 3,6 \\times 10^{4} \\cdot 1"
+   ],
+   [
+    "eq",
+    "E = 1,08 \\times 10^{13}"
+   ],
+   "Essa energia está em joules. Cada lâmpada de 60 W acesa durante 10 minutos, isto é, 600 s, consome $E_{L} = 60 \\cdot 600 = 3,6 \\times 10^{4}$ J. O número de lâmpadas que essa energia mantém acesas pelo mesmo intervalo é a razão entre as duas energias:",
+   [
+    "eq",
+    "N = \\frac{1,08 \\times 10^{13}}{3,6 \\times 10^{4}} = 3,0 \\times 10^{8}"
+   ],
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_14": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Na região do campo magnético, a única força relevante sobre as partículas é a força magnética, $\\vec{F} = q\\vec{v} \\times \\vec{B}$, que atua como resultante centrípeta e aponta para o centro da trajetória circular. Na figura, a velocidade aponta para a direita, o campo aponta para dentro do plano do papel e as duas partículas se curvam para baixo, ou seja, a força sobre elas, no instante em que entram no campo, aponta para baixo.",
+   "Pela regra da mão direita, uma carga **positiva** com velocidade para a direita, em um campo entrando no papel, sofreria força para cima. Como as duas partículas são desviadas para baixo, a força tem sentido oposto ao previsto para carga positiva, o que só ocorre se as cargas forem **negativas**. Assim, ambas as partículas possuem carga elétrica negativa.",
+   "Vale observar ainda que o raio é dado por $R = \\frac{m \\cdot v}{q \\cdot B}$ e o período por $T = \\frac{2\\pi m}{q B}$; como as trajetórias têm raios diferentes, as partículas têm relações massa/carga diferentes, e a de maior relação massa/carga descreve o maior raio e gasta mais tempo na semicircunferência.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_15": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A situação descrita é uma transformação em que o gás recebe calor, é aquecido ($T_{F} > T_{0}$) e se expande ($V_{F} > V_{0}$). Para um gás ideal, a energia interna corresponde à soma das energias cinéticas de todas as suas moléculas e é diretamente proporcional à temperatura absoluta, $U = \\frac{3}{2} n R T$ para o gás monoatômico. Como a temperatura final é maior que a inicial, a energia cinética total das moléculas na situação final é maior que na situação inicial.",
+   "Essa conclusão é coerente com a 1ª lei da Termodinâmica, $Q = W + \\Delta U$: o calor recebido pelo gás se divide entre o trabalho realizado na expansão e o aumento da energia interna. Como houve aquecimento, $\\Delta U > 0$, e apenas parte do calor é convertida em trabalho. Além disso, como as forças externas $R_{0}$ e $R_{F}$ são diferentes, a pressão do gás não permanece constante durante a expansão, e pela equação de Clapeyron, $P \\cdot V = n R T$, o produto $P \\cdot V$ cresce junto com a temperatura.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_16": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Os dois pêndulos têm o mesmo comprimento e diferem apenas na massa, já que as esferas têm o mesmo volume e densidades diferentes. Sem resistência do ar, nenhuma das grandezas pedidas depende da massa.",
+   "A afirmação I é verdadeira: o período do pêndulo simples, $T = 2\\pi \\sqrt{\\frac{L}{g}}$, depende apenas do comprimento e da aceleração da gravidade. A afirmação II é falsa: pela conservação da energia mecânica, $m g h = \\frac{m v^{2}}{2}$, a velocidade no ponto mais baixo é $v = \\sqrt{2 g h}$, a mesma para as duas esferas, pois ambas partem do repouso e da mesma altura. A afirmação III é falsa: no ponto mais baixo, a aceleração é centrípeta, $a = \\frac{v^{2}}{L}$, e, como $v$ e $L$ são iguais para os dois pêndulos, as acelerações também são iguais.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_17": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Primeiro é preciso expressar as duas massas na mesma unidade. A massa de Laniakea corresponde a $10^{17}$ estrelas de $2 \\times 10^{30}$ kg, e a massa do neutrino, $4 \\times 10^{-33}$ g, deve ser convertida para quilogramas, lembrando que 1 g equivale a $10^{-3}$ kg. Com as massas em quilogramas:",
+   [
+    "eq",
+    "M_{L} = 10^{17} \\cdot 2 \\times 10^{30} = 2 \\times 10^{47}"
+   ],
+   [
+    "eq",
+    "m_{n} = 4 \\times 10^{-33} \\cdot 10^{-3} = 4 \\times 10^{-36}"
+   ],
+   "A ordem de grandeza de um número escrito como $N \\times 10^{k}$ é $10^{k}$ quando $N < \\sqrt{10} \\approx 3,16$ e $10^{k+1}$ quando $N \\ge 3,16$. Assim, como $2 < 3,16$, a ordem de grandeza da massa de Laniakea é $10^{47}$ kg; já para o neutrino, como $4 > 3,16$, a ordem de grandeza é $10^{-35}$ kg. A razão entre as ordens de grandeza é:",
+   [
+    "eq",
+    "\\frac{10^{47}}{10^{-35}} = 10^{47 + 35} = 10^{82}"
+   ],
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_18": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O peso de uma pessoa na superfície da estrela é a força de atração gravitacional entre ela e a estrela, dada pela lei da Gravitação Universal de Newton:",
+   [
+    "eq",
+    "P = \\frac{G \\cdot M \\cdot m}{d^{2}}"
+   ],
+   "Nessa expressão, $M$ é a massa da estrela, $m$ é a massa da pessoa e $d$ é a distância da pessoa ao centro da estrela, que, na superfície, coincide com o raio estelar. Durante o colapso, a estrela preserva sua massa e a massa da pessoa também não muda; o que diminui é o raio, ou seja, a distância $d$. Como o peso é inversamente proporcional a $d^{2}$, ele aumenta conforme o quadrado do inverso da distância ao centro da estrela: se o raio caísse à metade, por exemplo, o peso ficaria quatro vezes maior.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_19": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O eclipse total da Lua ocorre quando a Terra fica entre o Sol e a Lua, com os três alinhados, e a Lua fica inteiramente mergulhada no cone de sombra da Terra. Estar na região de sombra significa que nenhum raio de luz do Sol chega diretamente àquele ponto, pois a Terra bloqueia completamente o disco solar.",
+   "Uma pessoa na face lunar voltada para a Terra, nesse instante, olharia na direção do Sol e veria a Terra encobrindo todo o disco solar. Para ela, portanto, o fenômeno seria o equivalente ao que, na Terra, chamamos de eclipse total do Sol, com a diferença de que o corpo que bloqueia a luz é a Terra, e não a Lua.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_20": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Para as pessoas na borda interna do cilindro, a sensação de peso vem da força normal que o piso exerce sobre elas, que atua como resultante centrípeta. Para que essa sensação reproduza a gravidade terrestre, a aceleração centrípeta deve valer 10 m/s². Com raio de 1 km, ou seja, $R = 1000$ m, temos, em unidades do SI:",
+   [
+    "eq",
+    "a_{c} = \\omega^{2} R \\Rightarrow 10 = \\omega^{2} \\cdot 1000"
+   ],
+   [
+    "eq",
+    "\\omega^{2} = 0,01 \\Rightarrow \\omega = 0,1"
+   ],
+   "A velocidade angular é, portanto, 0,1 rad/s. A frequência se relaciona com a velocidade angular por $\\omega = 2\\pi f$. Assim, $f = \\frac{0,1}{2\\pi} \\approx 0,0159$ Hz, isto é, cerca de 0,016 volta por segundo. Multiplicando por 60 para obter a frequência em rotações por minuto:",
+   [
+    "eq",
+    "f \\approx 0,0159 \\cdot 60 \\approx 0,95 \\approx 1"
+   ],
+   "Portanto, o hábitat deve girar com frequência de aproximadamente 1 rpm.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2019-2D1_11": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Quando o conjunto gerador é ligado ao resistor, os dois ficam submetidos à mesma diferença de potencial e são percorridos pela mesma corrente elétrica. Por isso, o ponto de funcionamento do circuito é aquele em que a curva característica do gerador cruza a reta do resistor ôhmico no gráfico da Figura B.",
+   "Pela leitura do gráfico, esse cruzamento ocorre em $U = 10$ V e $i = 0,14$ A. A potência que o gerador fornece ao resistor é, então:",
+   [
+    "eq",
+    "P = U \\cdot i = 10 \\cdot 0,14 = 1,40"
+   ],
+   "A potência fornecida ao resistor é de 1,40 W.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2019-2D1_12": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Uma propriedade termométrica precisa variar de forma regular e mensurável quando a temperatura varia, permitindo associar a cada valor medido uma temperatura. A resistência elétrica de um fio condutor cumpre esse papel, pois nos metais ela aumenta com a temperatura, sendo esse o princípio dos termômetros de resistência. A pressão de um gás mantido a volume constante também é adequada, porque, para um gás ideal, $\\frac{P}{T}$ é constante nessas condições, e é esse o princípio do termômetro de gás a volume constante.",
+   "Já a velocidade da luz no vácuo e a massa de um objeto sólido não dependem da temperatura, e o ponto triplo da água é um estado fixo, usado como referência de calibração, e não uma grandeza que varia com a temperatura. Assim, o único par formado apenas por propriedades termométricas é o da resistência elétrica do fio e da pressão do gás a volume constante.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ }
+}

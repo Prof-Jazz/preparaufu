@@ -1,0 +1,171 @@
+{
+ "2019-2D2_35": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Em cada figura, o encosto do banco é a hipotenusa de um triângulo retângulo cujo cateto vertical é a altura atingida em relação à base horizontal. Essa altura é o cateto oposto ao ângulo de inclinação, de modo que ela é obtida multiplicando o comprimento do encosto pelo seno desse ângulo. Na Figura 1, o encosto mede $d$ e a inclinação é de 30°; na Figura 2, o encosto passa a medir $d + x$ e a inclinação é de 45°.",
+   [
+    "eq",
+    "h = d \\cdot \\sen 30° = \\frac{d}{2}"
+   ],
+   [
+    "eq",
+    "H = (d + x) \\cdot \\sen 45° = (d + x) \\cdot \\frac{\\sqrt{2}}{2}"
+   ],
+   "Como $H = 2h$, temos $H = d$. Igualando as expressões, obtemos $(d + x) \\cdot \\frac{\\sqrt{2}}{2} = d$, ou seja, $d + x = \\frac{2d}{\\sqrt{2}} = d\\sqrt{2}$. Dividindo tudo por $d$, encontramos a razão pedida:",
+   [
+    "eq",
+    "\\frac{x}{d} = \\sqrt{2} - 1 \\approx 1,4 - 1 = 0,4"
+   ],
+   "O valor $0,4 = \\frac{2}{5}$ pertence ao intervalo fechado à esquerda $\\left[\\frac{2}{5}, \\frac{4}{5}\\right)$, já que o extremo $\\frac{2}{5}$ está incluído.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_36": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Calcular diretamente a potência 2019 é inviável; o caminho é calcular as primeiras potências de $A$ e procurar uma repetição. Multiplicando a matriz por ela mesma, obtemos:",
+   [
+    "eq",
+    "A^{2} = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix} \\cdot \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix} = \\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}"
+   ],
+   "Assim, $A^{2} = -I$, em que $I$ é a matriz identidade de ordem 2. Consequentemente, $A^{3} = A^{2} \\cdot A = -A$ e $A^{4} = (A^{2})^{2} = (-I)^{2} = I$. As potências de $A$ se repetem, portanto, de 4 em 4. Como $2019 = 4 \\cdot 504 + 3$, temos:",
+   [
+    "eq",
+    "A^{2019} = (A^{4})^{504} \\cdot A^{3} = I \\cdot A^{3} = -A = \\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}"
+   ],
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_37": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A prateleira tem $20 + 16 = 36$ goiabas, e as duas retiradas são feitas em sequência, sem reposição. Na primeira retirada, a probabilidade de pegar uma goiaba vermelha é $\\frac{20}{36}$. Retirada essa vermelha, restam 35 goiabas, das quais 16 são brancas; logo, a probabilidade de a segunda ser branca, dado que a primeira foi vermelha, é $\\frac{16}{35}$.",
+   "Pelo princípio multiplicativo das probabilidades (probabilidade condicional), multiplicamos as duas etapas:",
+   [
+    "eq",
+    "P = \\frac{20}{36} \\cdot \\frac{16}{35} = \\frac{5}{9} \\cdot \\frac{16}{35} = \\frac{80}{315} = \\frac{16}{63}"
+   ],
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_39": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Pela proposta, o imposto incide apenas sobre a parte do rendimento mensal que ultrapassa 5.000 reais, com alíquota de 20%. Como o rendimento mensal é fixo, a pessoa pagou o mesmo imposto todos os meses, e a soma dos 12 meses foi 700 reais. Somando o excedente dos 12 meses, ele é tal que 20% dele vale 700:",
+   [
+    "eq",
+    "0,2 \\cdot E = 700 \\Rightarrow E = 3500"
+   ],
+   "Ou seja, ao longo do ano o rendimento excedeu os 5.000 reais mensais em um total de 3.500 reais. A parte não tributada corresponde a $12 \\cdot 5000 = 60000$ reais no ano. Portanto, o salário anual foi:",
+   [
+    "eq",
+    "60000 + 3500 = 63500"
+   ],
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_40": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A função composta é obtida aplicando $g$ primeiro e, em seguida, $f$: $(f \\circ g)(x) = f(g(x)) = \\sen\\left(x + \\frac{\\pi}{4}\\right)$. Para escrever essa expressão em termos de $\\sen(x)$ e $\\cos(x)$, usamos a fórmula do seno da soma, $\\sen(a + b) = \\sen(a)\\cos(b) + \\sen(b)\\cos(a)$.",
+   [
+    "eq",
+    "\\sen\\left(x + \\frac{\\pi}{4}\\right) = \\sen(x) \\cdot \\cos\\frac{\\pi}{4} + \\sen\\frac{\\pi}{4} \\cdot \\cos(x)"
+   ],
+   "Como $\\sen\\frac{\\pi}{4} = \\cos\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$, colocando esse fator em evidência:",
+   [
+    "eq",
+    "(f \\circ g)(x) = \\frac{\\sqrt{2}}{2}(\\sen(x) + \\cos(x))"
+   ],
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2020-2_65": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Uma função afim tem a forma $f(x) = ax + b$. Para que $\\sqrt{kx^{2} + 4x + 2}$ seja dessa forma para todo $x \\ge 0$, o radicando precisa ser o quadrado de uma expressão do primeiro grau, isto é, $kx^{2} + 4x + 2 = (ax + b)^{2}$, com $ax + b \\ge 0$ no domínio. Desenvolvendo o quadrado:",
+   [
+    "eq",
+    "(ax + b)^{2} = a^{2}x^{2} + 2abx + b^{2}"
+   ],
+   "Comparando os coeficientes, $b^{2} = 2$, $2ab = 4$ e $k = a^{2}$. Para que $ax + b$ seja não negativo para $x \\ge 0$, tomamos $b = \\sqrt{2}$, e então $a = \\frac{4}{2\\sqrt{2}} = \\sqrt{2}$. Logo $k = (\\sqrt{2})^{2} = 2$, e a função fica $f(x) = \\sqrt{2}x + \\sqrt{2}$, que de fato é afim. Observe que $k = 0$ não serve, pois $\\sqrt{4x + 2}$ não é afim, e qualquer outro valor de $k$ não torna o radicando um quadrado perfeito. O número 2 é primo.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2020-2_66": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A função cosseno varia entre $-1$ e $1$, de modo que $f(x) = a + \\cos(x + b)$ varia entre $a - 1$ e $a + 1$. O valor máximo do escorregador é 2 e o mínimo é 0; assim, $a + 1 = 2$ e $a - 1 = 0$, o que dá $a = 1$.",
+   "O máximo do cosseno ocorre quando o seu argumento é um múltiplo de $2\\pi$. Como o máximo acontece em $x = \\frac{\\pi}{6}$, devemos ter $\\frac{\\pi}{6} + b = 2k\\pi$, com $k$ inteiro. Com a restrição $-\\frac{\\pi}{2} \\le b \\le \\frac{\\pi}{2}$, a única possibilidade é $b = -\\frac{\\pi}{6}$. Conferindo o mínimo: em $x = \\frac{7\\pi}{6}$, temos $f = 1 + \\cos(\\pi) = 1 - 1 = 0$, de acordo com o gráfico.",
+   [
+    "eq",
+    "a + b = 1 - \\frac{\\pi}{6}"
+   ],
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2020-2_67": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Como só interessa o conjunto de livros com que cada um fica, uma troca fica determinada pela escolha de quais livros João entrega e de quais livros Maria entrega, sem importar a ordem. Se cada um entrega $k$ livros, João escolhe $k$ entre os seus 3 e Maria escolhe $k$ entre os seus 7, o que dá $C_{3,k} \\cdot C_{7,k}$ trocas possíveis. Como $k$ pode ser 1, 2 ou 3, somamos os três casos.",
+   [
+    "eq",
+    "k = 1: C_{3,1} \\cdot C_{7,1} = 3 \\cdot 7 = 21"
+   ],
+   [
+    "eq",
+    "k = 2: C_{3,2} \\cdot C_{7,2} = 3 \\cdot 21 = 63"
+   ],
+   [
+    "eq",
+    "k = 3: C_{3,3} \\cdot C_{7,3} = 1 \\cdot 35 = 35"
+   ],
+   "O total de maneiras é $21 + 63 + 35 = 119$.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2020-2_68": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Em uma progressão aritmética finita, a soma de dois termos equidistantes dos extremos é igual à soma dos extremos. Os termos $a_{3}$ e $a_{18}$ são equidistantes dos extremos da PA de 20 termos, já que $3 + 18 = 1 + 20 = 21$. De fato, escrevendo em função de $a_{1}$ e da razão $r$, $a_{3} + a_{18} = 2a_{1} + 19r = a_{1} + a_{20}$. Logo, $a_{1} + a_{20} = 256$.",
+   "Como $256 = 4^{4}$, temos $(a_{1} + a_{20})^{2} = (4^{4})^{2} = 4^{8}$, e então:",
+   [
+    "eq",
+    "\\log_{4}(a_{1} + a_{20})^{2} = \\log_{4} 4^{8} = 8"
+   ],
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2020-2_69": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Os triângulos $PAB$ e $PBC$ têm o lado $PB$ em comum, e o segmento $PB$ está sobre a reta $BQ$. Tomando $PB$ como base dos dois triângulos, a altura de cada um é a distância do vértice oposto até a reta $BQ$. Como $BQ$ é perpendicular a $AC$ no ponto $Q$, a distância de $A$ até essa reta é $AQ = x$ e a distância de $C$ até ela é $QC = y$.",
+   "Assim, as áreas são $\\frac{PB \\cdot x}{2}$ e $\\frac{PB \\cdot y}{2}$, e a razão entre elas é simplesmente a razão entre as alturas:",
+   [
+    "eq",
+    "\\frac{A_{PAB}}{A_{PBC}} = \\frac{x}{y} = \\frac{2}{3}"
+   ],
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

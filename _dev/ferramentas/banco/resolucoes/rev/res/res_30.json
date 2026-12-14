@@ -1,0 +1,184 @@
+{
+ "2015-2D2_35": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Em juros compostos, cada parcela futura deve ser trazida ao valor presente, isto é, à data do contrato, dividindo-a por $(1 + i)^{n}$, em que $n$ é o número de meses até o vencimento. O financiamento é quitado quando a soma dos valores presentes das parcelas é igual ao valor financiado. Como a primeira parcela vence em 60 dias (2 meses) e a segunda em 90 dias (3 meses), chamando de $P$ o valor de cada parcela e usando os fatores dados na tabela, temos:",
+   [
+    "eq",
+    "\\frac{P}{(1,03)^{2}} + \\frac{P}{(1,03)^{3}} = 10000"
+   ],
+   [
+    "eq",
+    "P \\cdot (0,9426 + 0,9151) = 10000"
+   ],
+   [
+    "eq",
+    "P = \\frac{10000}{1,8577} \\approx 5383"
+   ],
+   "Assim, cada parcela vale aproximadamente R\\$ 5 383,00.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_36": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Pelo gráfico, $g$ é uma parábola com raízes $-5$ e $1$ e que corta o eixo $y$ em $-5$. Na forma fatorada, $g(x) = k(x + 5)(x - 1)$, e a condição $g(0) = -5$ dá $-5k = -5$, ou seja, $k = 1$. Logo, a lei de $g$ é $g(x) = x^{2} + 4x - 5$, e o vértice de $g$ tem abscissa no ponto médio das raízes, $x = -2$, e ordenada $g(-2) = 4 - 8 - 5 = -9$; portanto o vértice de $g$ é $(-2, -9)$.",
+   "Agora relacionamos $g$ com $f$. Como $g(x) = 2 \\cdot f(x + 1)$, o gráfico de $g$ é obtido a partir do gráfico de $f$ deslocando-o 1 unidade para a esquerda e multiplicando as ordenadas por 2. Fazendo o caminho inverso, o gráfico de $f$ é obtido do de $g$ deslocando-o 1 unidade para a direita e dividindo as ordenadas por 2. Assim, o vértice de $f$ é:",
+   [
+    "eq",
+    "V_{f} = \\left(-2 + 1, \\frac{-9}{2}\\right) = (-1; -4,5)"
+   ],
+   "De fato, se $x_{V} = -1$, então $g(-2) = 2 \\cdot f(-1)$, o que dá $f(-1) = -4,5$. O produto pedido é $(-1) \\cdot (-4,5) = 4,5$.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_37": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Um triângulo inscrito em uma circunferência com ângulo reto em $R$ tem a hipotenusa $PQ$ como diâmetro, pois o ângulo inscrito de $90°$ enxerga um arco de $180°$. Assim, $PQ$ passa pelo centro $C = (1, 1)$ e, sendo paralela ao eixo $x$, está sobre a reta $y = 1$.",
+   "O raio é a distância do centro a qualquer ponto da circunferência, por exemplo ao vértice $R = (3, 5)$:",
+   [
+    "eq",
+    "r = \\sqrt{(3 - 1)^{2} + (5 - 1)^{2}} = \\sqrt{20}"
+   ],
+   "Logo a base mede $PQ = 2\\sqrt{20}$. A altura relativa a essa base é a distância de $R$ até a reta $y = 1$, ou seja, $5 - 1 = 4$. A área do triângulo é, então:",
+   [
+    "eq",
+    "A = \\frac{2\\sqrt{20} \\cdot 4}{2} = 4\\sqrt{20}"
+   ],
+   "A área é $4\\sqrt{20}$ metros quadrados.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_39": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O ângulo $F\\hat{B}C = 60°$ é ângulo externo do triângulo $ABF$, de modo que é igual à soma dos dois ângulos internos não adjacentes: $60° = 30° + A\\hat{F}B$, o que dá $A\\hat{F}B = 30°$. Como o triângulo $ABF$ tem dois ângulos de $30°$ (em $A$ e em $F$), ele é isósceles, com $BF = AB = 6$ milhas.",
+   "A distância do farol à rota é o comprimento da perpendicular $FH$ baixada de $F$ sobre a reta $AC$. No triângulo retângulo $FHB$, com ângulo de $60°$ em $B$:",
+   [
+    "eq",
+    "FH = BF \\cdot \\sen 60° = 6 \\cdot \\frac{\\sqrt{3}}{2} = 3\\sqrt{3}"
+   ],
+   "Para a distância $AF$, basta observar o triângulo retângulo $FHA$, que tem ângulo de $30°$ em $A$ e cateto oposto $FH = 3\\sqrt{3}$; assim, $AF = \\frac{FH}{\\sen 30°} = 6\\sqrt{3}$. O mesmo resultado sai da lei dos senos no triângulo $ABF$, em que o ângulo em $B$ mede $120°$: $\\frac{AF}{\\sen 120°} = \\frac{6}{\\sen 30°}$, ou seja, $AF = 12 \\cdot \\frac{\\sqrt{3}}{2} = 6\\sqrt{3}$.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_31": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Como $p(x)$ tem coeficientes reais, se $3 + ai$ é raiz, seu conjugado $3 - ai$ também é. Chamando de $r$ a terceira raiz (real) e aplicando as relações de Girard ao polinômio $x^{3} + 0x^{2} - kx + 150$, a soma das raízes é igual a zero, pois o termo em $x^{2}$ não aparece:",
+   [
+    "eq",
+    "(3 + ai) + (3 - ai) + r = 0 \\Rightarrow r = -6"
+   ],
+   "O produto das raízes é igual a $-150$. Como $(3 + ai)(3 - ai) = 9 + a^{2}$, temos $(9 + a^{2}) \\cdot (-6) = -150$, ou seja, $9 + a^{2} = 25$ e, sendo $a$ positivo, $a = 4$.",
+   "A soma dos produtos das raízes tomadas duas a duas é igual a $-k$:",
+   [
+    "eq",
+    "(9 + a^{2}) + r \\cdot [(3 + ai) + (3 - ai)] = -k"
+   ],
+   [
+    "eq",
+    "25 + (-6) \\cdot 6 = -k \\Rightarrow k = 11"
+   ],
+   "Assim, $k$ é de fato um número natural não nulo, e o produto pedido é $k \\cdot a = 11 \\cdot 4 = 44$.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_32": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Sejam $m$ o valor de cada mensalidade e $c$ o valor de cada uma das três parcelas do depósito caução. Nos três primeiros meses, o estudante paga mensalidade e parcela, ou seja, desembolsa $3m + 3c$; nos nove meses seguintes, depois de terminado o pagamento do caução, desembolsa $9m$. O enunciado diz que este último valor é 80% superior ao primeiro:",
+   [
+    "eq",
+    "9m = 1,8 \\cdot (3m + 3c) \\Rightarrow 3,6m = 5,4c \\Rightarrow m = 1,5c"
+   ],
+   "O total do ano é $12m + 3c = 8400$. Substituindo $m = 1,5c$, vem $18c + 3c = 21c = 8400$, isto é, $c = 400$. O depósito caução, formado pelas três parcelas, vale $3 \\cdot 400 = 1200$ reais. Como conferência, a mensalidade é $m = 600$ reais; nos três primeiros meses o estudante paga $3 \\cdot 1000 = 3000$ reais e, nos nove seguintes, $5400$ reais, que é exatamente 80% a mais que $3000$, e o total é $8400$ reais.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_34": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A densidade volumétrica é a razão entre massa e volume. Tomando 1 metro de barra, a massa é $0,222$ kg, conforme a densidade linear dada; basta, então, calcular o volume de um cilindro de 1 m de comprimento com diâmetro de 6 mm. O raio é $3$ mm $= 3 \\cdot 10^{-3}$ m, e a área da seção transversal é:",
+   [
+    "eq",
+    "A = \\pi \\cdot (3 \\cdot 10^{-3})^{2} = 9\\pi \\cdot 10^{-6}"
+   ],
+   "em metros quadrados. Assim, 1 m de barra tem volume $9\\pi \\cdot 10^{-6}$ m³, e a densidade é:",
+   [
+    "eq",
+    "d = \\frac{0,222}{9\\pi \\cdot 10^{-6}} = \\frac{222000}{9\\pi}"
+   ],
+   "em kg/m³ (valor próximo de 7 850 kg/m³, a densidade típica do aço).",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_37": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Primeiro contamos quantos algarismos seriam usados para numerar o livro inteiro. As páginas de 1 a 9 usam $9$ algarismos; as de 10 a 99 são 90 páginas com 2 algarismos, num total de $180$; as de 100 a 323 são 224 páginas com 3 algarismos, num total de $672$. O livro inteiro usaria $9 + 180 + 672 = 861$ algarismos.",
+   "Como a pane interrompeu a impressão, as páginas que deixaram de ser impressas são as últimas. Os 636 algarismos dessas páginas estão todos entre as de três algarismos (pois $636 < 672$), o que corresponde a $636 \\div 3 = 212$ páginas, a saber, da 112ª à 323ª. Portanto, foram impressas as páginas de 1 a 111, e o conjunto $A$ dos números usados na enumeração é $\\{1, 2, 3, ..., 111\\}$.",
+   "Os quadrados perfeitos desse conjunto são $1^{2}, 2^{2}, ..., 10^{2}$, isto é, 1, 4, 9, 16, 25, 36, 49, 64, 81 e 100, já que $11^{2} = 121$ ultrapassa 111. São, portanto, 10 elementos.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_38": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "No triângulo retângulo em $B$, o cateto $BC$ é obtido pelo teorema de Pitágoras: $BC^{2} = 29^{2} - 21^{2} = 841 - 441 = 400$, logo $BC = 20$ m, o que confirma a medida indicada na figura. Os triângulos $ABD$ e $ADC$ têm a mesma altura $AB$ em relação às bases $BD$ e $DC$; para terem a mesma área, essas bases devem ser iguais, ou seja, $D$ é o ponto médio de $BC$ e $BD = 10$ m. O comprimento do muro divisório é então:",
+   [
+    "eq",
+    "AD = \\sqrt{21^{2} + 10^{2}} = \\sqrt{541} \\approx 23,26"
+   ],
+   "em metros. O muro completo contorna o terreno (perímetro de $21 + 20 + 29 = 70$ m) e inclui a divisória, totalizando cerca de $93,26$ m de extensão. Com 3 m de altura, a área de muro é de aproximadamente $279,78$ m², e o custo é:",
+   [
+    "eq",
+    "279,78 \\times 90 \\approx 25180"
+   ],
+   "em reais, ou seja, cerca de 25,18 mil reais, cuja parte inteira é 25.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_40": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Em todo triângulo retângulo, a mediana relativa à hipotenusa mede metade da hipotenusa, porque o ponto médio da hipotenusa é o centro da circunferência circunscrita. Assim, $CD = AD = DB = \\frac{100}{2} = 50$. No triângulo $CDB$, conhecemos os três lados e podemos aplicar a lei dos cossenos para encontrar $\\gamma$, que é o ângulo oposto a $CB$. Primeiro, usando a observação do enunciado:",
+   [
+    "eq",
+    "a^{2} = 625 \\cdot (6 + 2\\sqrt{12} + 2) = 5000 + 2500\\sqrt{3}"
+   ],
+   [
+    "eq",
+    "a^{2} = 50^{2} + 50^{2} - 2 \\cdot 50 \\cdot 50 \\cdot \\cos \\gamma"
+   ],
+   [
+    "eq",
+    "5000 + 2500\\sqrt{3} = 5000 - 5000\\cos \\gamma"
+   ],
+   "Daí, $\\cos \\gamma = -\\frac{\\sqrt{3}}{2}$, e, como $\\gamma$ é obtuso, $\\gamma = 150°$. Consequentemente, $\\delta = 180° - 150° = 30°$, por serem ângulos suplementares em $D$.",
+   "O triângulo $CDB$ é isósceles ($CD = DB$), de modo que seus ângulos da base são iguais: $D\\hat{B}C = \\frac{180° - 150°}{2} = 15°$. Assim, $C\\hat{B}A = 15°$ e, como $A\\hat{C}B = 90°$, resta $B\\hat{A}C = 75°$. O mesmo resultado aparece no triângulo isósceles $ACD$ ($AD = CD$), cujos ângulos da base medem $\\frac{180° - 30°}{2} = 75°$.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "2024-2_07": {
+  "resp": "A",
+  "conf": "media",
+  "r": [
+   "O texto descreve uma interação gênica do tipo epistasia recessiva. O gene B (ou b) define qual pigmento é produzido: o alelo dominante B leva ao pigmento preto, e o genótipo bb leva ao pigmento chocolate. Já o gene A controla uma etapa anterior e indispensável: sem pelo menos um alelo A não há deposição de pigmento, de modo que todo cão aa é dourado, qualquer que seja o seu genótipo para o locus B. Assim, o genótipo aa mascara a expressão do locus B.",
+   "Em uma via metabólica, esse comportamento corresponde a duas enzimas em sequência. O alelo **A** produz a enzima A, que converte o precursor P na substância A; o genótipo **aa** inibe essa primeira etapa e interrompe toda a via, por isso nenhum pigmento aparece, independentemente do que ocorra no locus B. O alelo **B** produz a enzima B, que converte a substância A na substância B (pigmento preto); o genótipo **bb** inibe apenas essa segunda etapa, e a via para na substância A, correspondente à pelagem chocolate. O único esquema em que os alelos dominantes A e B aparecem originando as enzimas e os genótipos recessivos aa e bb aparecem como inibidores das respectivas etapas é o primeiro, no qual o bloqueio no locus A, por estar no início da via, explica a epistasia descrita.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2024-2_08": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A espermatogênese depende de dois sinais hipofisários: o FSH, que atua nas células de Sertoli e sustenta a produção de espermatozoides, e o LH, que estimula as células de Leydig a produzir testosterona. A própria testosterona, por sua vez, exerce retroalimentação negativa sobre o hipotálamo e a hipófise, reduzindo a liberação de GnRH, LH e FSH. O gráfico mostra exatamente isso: a partir do ponto A, com a administração de testosterona, os níveis de LH e de FSH caem bastante.",
+   "A asserção I é incorreta, pois a queda de FSH e de LH no intervalo A-B reduz a produção de espermatozoides, em vez de aumentá-la. A asserção II é incorreta, porque a diminuição das gonadotrofinas decorre da retroalimentação negativa da testosterona, e não positiva. A asserção III é correta: no intervalo B-C foi fornecido FSH, cujo nível sobe no gráfico, e esse hormônio estimula as células de Sertoli, permitindo que a espermatogênese seja retomada ao longo do intervalo. A asserção IV também é correta: no intervalo D-E foi fornecido LH, mas o FSH volta a ficar praticamente nulo; como a testosterona já estava elevada pela administração externa, o LH não supre a falta de FSH, e a produção de espermatozoides não aumenta de forma significativa.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2025-2_03": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A asserção I descreve a cicatrização: os fibroblastos são as células típicas do tecido conjuntivo e produzem as fibras colágenas da matriz extracelular, que preenchem e fecham a região lesionada; trata-se, portanto, do tecido conjuntivo. A asserção II reúne duas funções do tecido epitelial: o revestimento externo do corpo (epiderme), que protege contra a entrada de agentes externos e contra o atrito, e o revestimento interno do intestino, cujas células epiteliais absorvem os nutrientes. A asserção III descreve o neurônio, célula do tecido nervoso, cujo corpo celular é rico em ribossomos livres, retículo granuloso (corpúsculos de Nissl) e complexo golgiense, ligados à intensa síntese de proteínas, e que apresenta vários prolongamentos (dendritos), sendo geralmente um deles mais longo, o axônio.",
+   "Assim, as asserções I, II e III referem-se, respectivamente, aos tecidos conjuntivo, epitelial e nervoso.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2025-2_04": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A meiose é a divisão que reduz o número de cromossomos pela metade, de modo que, normalmente, gametas haploides ($n = 22$) se unem e restauram o número diploide no zigoto. A mitose, ao contrário, produz células-filhas com o mesmo número de cromossomos da célula-mãe. Se os espermatozoides e os óvulos de uma espécie com $2n = 44$ fossem formados por mitose, cada gameta teria 44 cromossomos, e a fecundação somaria os dois conjuntos:",
+   [
+    "eq",
+    "44 + 44 = 88"
+   ],
+   "Os indivíduos originados desses zigotos teriam 88 cromossomos em suas células. Se eles também formassem gametas por mitose, cada gameta teria 88 cromossomos, e a nova fecundação dobraria novamente o número:",
+   [
+    "eq",
+    "88 + 88 = 176"
+   ],
+   "A questão mostra por que a meiose é essencial na reprodução sexuada: sem ela, o número de cromossomos dobraria a cada geração.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2025-2_07": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Para responder, é preciso localizar, em cada tipo de evento, o quadro que apresenta informação incorreta. Quanto à secreção, o erro está no quadro IV: o intestino grosso secreta muco e bicarbonato, mas gastrina e histamina são secreções relacionadas ao estômago, onde estimulam a produção de HCl. Quanto à digestão, o erro está no quadro III: no intestino delgado também ocorre a digestão dos ácidos nucleicos, pelas nucleases pancreáticas e intestinais, tanto que o próprio quadro registra a absorção de bases nitrogenadas nesse segmento; logo, a ressalva \"exceto ácidos nucleicos\" é equivocada.",
+   "Quanto à absorção, o erro está no quadro II: o estômago absorve muito pouco, basicamente algumas substâncias lipossolúveis, como o álcool; a absorção de água, íons, minerais e vitaminas ocorre principalmente nos intestinos. Quanto à motilidade, o erro está no quadro I: na boca e no esôfago o alimento é mastigado, deglutido e conduzido ao estômago por peristaltismo, enquanto a mistura por segmentação e o movimento de massa para propulsão são característicos do intestino grosso, como aparece corretamente no quadro IV. A sequência é, portanto, IV, III, II e I.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2025-2_08": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "No experimento, a pele de rã-touro funciona como uma barreira entre o meio com arsênio e um fluido que simula a corrente sanguínea, e o condutivímetro indica se o poluente atravessa essa barreira. A pele foi esterilizada e recebeu diferentes microbiotas, de modo que qualquer diferença na passagem do arsênio pode ser atribuída às bactérias aplicadas. Nos controles, sem bactérias ou apenas com \\it{Escherichia coli}, não houve bloqueio, ou seja, o arsênio atravessou a pele livremente. Com as bactérias da reserva no Espírito Santo, livre de arsênio, houve bloqueio parcial, e com as bactérias tolerantes ao arsênio vindas dos anfíbios do Quadrilátero Ferrífero, houve bloqueio total.",
+   "Esses resultados indicam que a microbiota cutânea, especialmente a adaptada ao ambiente rico em arsênio, impede a entrada do poluente pela pele. Assim, a resistência das bactérias ao arsênio beneficia também o hospedeiro, protegendo-o, em algum grau, da intoxicação.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2026-2_32": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A análise deve comparar as plantas com e sem endófitos quando expostas ao patógeno. No gráfico I, as folhas sem patógeno (E-P- e E+P-) não apresentaram mortalidade, o que mostra que os endófitos, sozinhos, não causam dano ao cacaueiro. Entre as folhas inoculadas com \\it{Phytophthora}, a mortalidade foliar foi de cerca de 24% sem endófitos (E-P+) e de cerca de 8% com endófitos (E+P+), ou seja, a presença dos fungos reduziu bastante o dano provocado pelo patógeno.",
+   "O gráfico II confirma esse padrão tanto em plantas jovens quanto em maduras: a área foliar danificada nas plantas com endófitos corresponde a aproximadamente metade da observada nas plantas sem endófitos. Como os fungos vivem nas folhas sem prejudicá-las e ainda reduzem a ação do patógeno, eles atuam como defensores da planta, em uma relação benéfica para ambos.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2026-2_33": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Jumentos, cavalos e zebras são espécies distintas do gênero \\it{Equus}. O cruzamento entre égua e jumento pode ocorrer e gerar um zigoto que se desenvolve, originando a mula ou o burro, mas esses híbridos são, em regra, estéreis, porque os cromossomos das duas espécies não se pareiam adequadamente na meiose.",
+   "A asserção I é incorreta, pois, embora o cruzamento ocorra, o híbrido formado é viável, mas não fértil. A asserção II é correta: as três espécies descendem de um ancestral comum e, a partir dele, seguiram caminhos evolutivos próprios, acumulando diferenças que as separaram. A asserção III é correta: a esterilidade ou fertilidade reduzida do híbrido é um mecanismo de isolamento reprodutivo pós-zigótico, que atua depois da formação do zigoto e impede que ele resulte em um adulto viável e fértil capaz de transmitir genes. A asserção IV é incorreta, porque mula e burro não produzem prole, e o isolamento reprodutivo impede justamente o fluxo gênico livre entre as espécies.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2026-2_34": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "No experimento I, a comparação é feita entre as áreas de onde foram retirados ouriços, lapas ou ambos. As algas cresceram muito apenas quando os ouriços foram removidos (situações i e iii), enquanto a retirada apenas das lapas (situação ii) não alterou significativamente a cobertura de algas, que permaneceu semelhante à da área-controle. Isso indica que os ouriços-do-mar, como herbívoros, são o fator que mais limita a distribuição das algas macroscópicas.",
+   "No experimento II, o crescimento do fitoplâncton aumentou muito com a adição de amônia, fonte de nitrogênio, e não respondeu à adição de fosfato. Logo, nessa área o nitrogênio é o nutriente limitante, aquele cuja disponibilidade controla o crescimento do fitoplâncton. Os fatores de maior efeito são, respectivamente, os ouriços e o nitrogênio.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2026-2_35": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "As linhas do quadro I não estão identificadas, por isso é preciso associar cada uma a uma espécie usando as informações i, ii e iii. As linhas 1, 3 e 5 são idênticas (ATETI... PKSSD... TSSTT... NARRD), o que corresponde ao chimpanzé, ao gorila e ao macaco rhesus. A linha 6 difere dessa sequência em um único aminoácido, com valina (V) no lugar da alanina (A) no início, portanto é a do orangotango. A linha 4 difere da sequência comum em dois aminoácidos, com asparagina (N) no lugar da treonina (T) e serina (S) no lugar da asparagina (N), logo é a humana; de fato, comparada à linha 6, ela apresenta três diferenças, como afirma a informação iii.",
+   "Resta a linha 2, que pertence ao camundongo. Ela difere da sequência do chimpanzé, do gorila e do macaco rhesus apenas no segundo segmento, PKSSE em vez de PKSSD: o aminoácido E, ácido glutâmico, ocupa o lugar do D, ácido aspártico.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

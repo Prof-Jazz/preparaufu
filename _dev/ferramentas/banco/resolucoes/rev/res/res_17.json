@@ -1,0 +1,136 @@
+{
+ "2019-2D1_13": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A afirmação I é verdadeira. As partículas carregadas que chegam do Sol (o vento solar) ou do espaço interestelar sofrem a ação de uma força magnética ao se moverem no campo da Terra e são desviadas, em trajetórias helicoidais, ao longo das linhas de campo, que convergem para as regiões próximas aos polos. Lá, elas colidem com átomos e moléculas da alta atmosfera, excitando-os; ao voltarem ao estado fundamental, esses átomos emitem luz, e é esse fenômeno que forma as auroras polares (boreal e austral).",
+   "A afirmação II é verdadeira. A agulha de uma bússola é um pequeno ímã que, livre para girar, alinha-se com o campo magnético local da Terra, ficando aproximadamente na direção Norte-Sul geográfica; é justamente por isso que ela serve de instrumento de orientação. A afirmação III é falsa: o campo magnético terrestre não é uniforme. Sua intensidade é maior perto dos polos magnéticos e menor perto do equador, e sua direção também muda de ponto para ponto (as linhas de campo são quase paralelas à superfície no equador e quase verticais perto dos polos), além de variar lentamente ao longo do tempo. A bússola funciona porque aponta, em cada lugar, na direção do campo local, e não porque esse campo seja constante em todo o planeta.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2019-2D1_14": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Ao ser esfregado no cabelo, o balão troca elétrons com os fios por atrito e fica eletrizado (em geral, com carga negativa). Um corpo eletrizado atrai corpos neutros próximos por indução: ao aproximar o balão, as cargas do palito de fósforo se redistribuem (no caso de um isolante, as moléculas se polarizam), de modo que o lado voltado para o balão fica com cargas de sinal oposto ao dele, e o lado mais afastado, com cargas de mesmo sinal. Como a força elétrica diminui com a distância, a atração sobre as cargas mais próximas supera a repulsão sobre as mais distantes, e o palito, mesmo neutro no total, é atraído.",
+   "O copo de plástico não impede essa interação, porque o campo elétrico do balão atravessa a parede fina do copo. Como o palito está apoiado em equilíbrio sobre a moeda, com pouquíssimo atrito, basta essa pequena força de atração para fazê-lo girar, acompanhando o balão enquanto ele é movido em volta do copo. Não há magnetismo envolvido: nem o balão se torna um ímã ao ser esfregado, nem o fenômeno depende de aquecimento do ar.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2019-2D1_15": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Quando o elétron decai do nível $E_{2}$ para o nível $E_{1}$, a energia do fóton emitido é a diferença de energia entre os dois níveis:",
+   [
+    "eq",
+    "E = E_{2} - E_{1} = -1,28 - (-2,93) = 1,65 \\text{ eV}"
+   ],
+   "Para usar a equação $E = h \\cdot f$ com a constante de Planck em J·s, convertemos essa energia para joules, multiplicando por $1,6 \\times 10^{-19}$:",
+   [
+    "eq",
+    "E = 1,65 \\times 1,6 \\times 10^{-19} = 2,64 \\times 10^{-19} \\text{ J}"
+   ],
+   "A frequência da luz é, então,",
+   [
+    "eq",
+    "f = \\frac{E}{h} = \\frac{2,64 \\times 10^{-19}}{6,6 \\times 10^{-34}} = 4,0 \\times 10^{14} \\text{ Hz}"
+   ],
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2019-2D1_16": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "No século XVI, um dos argumentos contra o movimento da Terra era o de que, se ela se movesse, uma pedra solta do alto de uma torre deveria cair afastada da base, pois o solo se deslocaria enquanto ela estivesse no ar, e os objetos e a atmosfera ficariam para trás. A resposta a essa objeção veio com o conceito de inércia, desenvolvido por Galileu e formalizado depois por Newton em sua primeira lei: um corpo tende a manter seu estado de movimento, com a mesma velocidade, se nenhuma força resultante atuar sobre ele.",
+   "Assim, a pedra, o ar e tudo o que está sobre a Terra já compartilham o movimento do planeta e continuam com ele, por inércia, mesmo quando perdem o contato com o solo. Por isso não percebemos diretamente o movimento da Terra, do mesmo modo que um passageiro em um veículo em movimento uniforme não o percebe, e a queda da pedra junto à base da torre deixa de ser argumento contra o movimento terrestre.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2019-2D1_17": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O eco é o som que vai do morcego até o obstáculo, reflete-se nele e volta. Portanto, no intervalo de 0,3 s o som percorre duas vezes a distância $d$ entre o morcego e o obstáculo. Como o som se propaga com velocidade constante de 340 m/s, a distância total percorrida é $\\Delta s = v \\cdot \\Delta t$:",
+   [
+    "eq",
+    "2d = 340 \\cdot 0,3 = 102 \\text{ m}"
+   ],
+   "Logo, a distância até o obstáculo é a metade desse valor, $d = 51$ m.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2019-2D1_18": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O peso de um objeto na superfície de um planeta é $P = m \\cdot g$, e a aceleração da gravidade na superfície vem da lei da gravitação universal: $g = \\frac{G \\cdot M}{R^{2}}$, em que $M$ é a massa e $R$ é o raio do planeta. Como a massa do objeto é a mesma nos dois lugares, a razão entre os pesos é a razão entre as gravidades.",
+   "Pelo enunciado, a massa de Saturno é cerca de 100 vezes a da Terra, $M_{S} = 100 \\, M_{T}$, e seu raio é cerca de 9 vezes o terrestre, $R_{S} = 9 \\, R_{T}$. Então,",
+   [
+    "eq",
+    "\\frac{P_{S}}{P} = \\frac{g_{S}}{g_{T}} = \\frac{M_{S}}{M_{T}} \\cdot \\left(\\frac{R_{T}}{R_{S}}\\right)^{2}"
+   ],
+   [
+    "eq",
+    "\\frac{P_{S}}{P} = 100 \\cdot \\frac{1}{81} \\approx 1,2"
+   ],
+   "Apesar de a massa de Saturno ser muito maior, o raio também é bem maior e entra elevado ao quadrado, o que compensa quase todo o aumento de massa. Assim, o peso do objeto na superfície imaginária de Saturno seria de aproximadamente $1,2P$.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2019-2D1_20": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Um espelho plano sempre forma uma imagem virtual, direita e do mesmo tamanho do objeto, situada atrás do espelho, à mesma distância que o objeto está dele; portanto, não pode produzir uma imagem menor que a pessoa. Um espelho convexo, para qualquer posição do objeto, forma imagem virtual, direita e menor, localizada atrás do espelho, entre ele e o foco; essa imagem nunca é invertida.",
+   "Já o espelho côncavo forma imagens de tipos diferentes conforme a posição do objeto. Quando o objeto está entre o foco e o espelho, os raios refletidos divergem e seus prolongamentos se encontram atrás do espelho, formando uma imagem virtual, direita e maior que o objeto. É exatamente essa a situação representada na figura em que a pessoa está entre o foco F e o espelho côncavo e sua imagem aparece atrás do espelho, de pé e ampliada. É o mesmo princípio dos espelhos de maquiagem e de barbear. Uma imagem invertida atrás do espelho, por outro lado, não é possível, pois as imagens invertidas do espelho côncavo são reais e se formam na frente dele.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2020-2_17": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Para o observador em repouso no solo, o carro, e com ele o piloto, descreve uma curva em uma pista plana e horizontal. Para que um corpo realize movimento curvilíneo, é necessária uma força resultante apontando para o centro da curva, a força centrípeta, que muda continuamente a direção da velocidade. A indicação de 6,5 g significa que essa força horizontal sobre o piloto tem intensidade de cerca de 6,5 vezes o seu peso.",
+   "No referencial do solo, que é inercial, não existe força para fora da curva; a sensação de ser jogado para fora é apenas a inércia do corpo do piloto, que tende a seguir em linha reta. Quem efetivamente aplica a força centrípeta sobre o piloto são as partes do carro com as quais ele está em contato, como o banco, as laterais do cockpit e os cintos, que o empurram para dentro da curva. O carro, por sua vez, recebe a força centrípeta do atrito entre os pneus e o asfalto. Essa força não é vertical nem tem origem na gravidade, já que o peso e a normal se equilibram na direção vertical.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2020-2_18": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O rendimento do motor é a razão entre a energia útil, que aqui é a energia cinética adquirida pelo veículo, e a energia total fornecida pela queima do combustível. Como o veículo parte do repouso, a energia útil é a energia cinética final:",
+   [
+    "eq",
+    "E_{c} = \\frac{m \\cdot v^{2}}{2} = \\frac{1000 \\cdot 30^{2}}{2} = 450\\,000 \\text{ J}"
+   ],
+   "O consumo foi de 50 mL, ou seja, 0,05 L de álcool, e cada litro libera 20 MJ. A energia fornecida pelo combustível foi, portanto, $0,05 \\cdot 20 = 1$ MJ, isto é, $1\\,000\\,000$ J. O rendimento $R$ é",
+   [
+    "eq",
+    "R = \\frac{450\\,000}{1\\,000\\,000} = 0,45 = 45\\%"
+   ],
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2020-2_19": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Para que um satélite permaneça sempre sobre a mesma região da Terra, ele precisa girar junto com o planeta, completando uma volta ao redor do eixo terrestre no mesmo tempo em que a Terra completa uma rotação, cerca de 24 horas (mais precisamente, um dia sideral). Além disso, sua órbita deve estar no plano do equador e no mesmo sentido da rotação terrestre; é por isso que um satélite geoestacionário fica sobre a linha do equador, e não sobre os polos, onde nenhuma órbita poderia acompanhar a rotação do planeta.",
+   "Ele está parado apenas em relação a um observador na superfície da Terra; em relação ao Sol, move-se junto com a Terra e ao redor dela. O raio de sua órbita é determinado pelo período: igualando a força gravitacional à força centrípeta, $\\frac{G \\cdot M \\cdot m}{r^{2}} = m \\cdot \\omega^{2} \\cdot r$, a massa $m$ do satélite se cancela, de modo que o raio da órbita geoestacionária depende apenas da massa da Terra e do período de rotação, e não da massa do satélite. O que caracteriza o satélite geoestacionário, portanto, é ter período orbital igual ao período de rotação da Terra.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

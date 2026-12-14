@@ -1,0 +1,124 @@
+{
+ "2020-2_80": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O pH é definido como o logaritmo negativo da concentração de íons H^{+} (concentração hidrogeniônica). Como a cerveja preparada pelo estudante tem $[H^{+}] = 0,01$ mol/L, ou seja, $10^{-2}$ mol/L, basta aplicar a definição:",
+   [
+    "eq",
+    "pH = -\\log[H^{+}] = -\\log (10^{-2}) = 2"
+   ],
+   "Um pH igual a 2 é muito inferior à faixa considerada ideal para a cerveja, entre 4,1 e 4,5. Lembrando que a escala é logarítmica, cada unidade a menos de pH corresponde a uma concentração de H^{+} dez vezes maior; assim, a bebida do estudante seria cerca de cem vezes mais ácida do que uma cerveja com pH próximo de 4. Na avaliação por degustação da época, ela seria classificada como “bem ácida” e considerada imprópria para o consumo, por estar excessivamente ácida.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2G_73": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Os plásticos são polímeros sintéticos obtidos, em sua grande maioria, a partir de derivados do petróleo, como o eteno e o propeno, que passam por reações de polimerização. A figura informa que a China é o país que mais produz plástico no mundo. Como a matéria-prima principal dessa indústria é petroquímica, conclui-se que a produção em grande escala de plásticos naquele país exige um consumo elevado de petróleo.",
+   "As demais informações do infográfico reforçam o problema ambiental desses materiais: por terem alta estabilidade química, os plásticos resistem à degradação e permanecem por muito tempo no ambiente, acumulando-se nos oceanos e no estômago de aves marinhas, que não conseguem digeri-los. Essa resistência é justamente o que os torna duráveis e, ao mesmo tempo, prejudiciais aos ecossistemas quando descartados de forma inadequada.",
+   "Resposta: alternativa D."
+  ],
+  "obs": "A conclusão sobre o petróleo não está escrita literalmente na figura; decorre da informação de que a China é a maior produtora de plástico somada ao conhecimento de que os plásticos são majoritariamente petroquímicos."
+ },
+ "2021-2G_74": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A densidade é a razão entre a massa e o volume, $d = \\frac{m}{V}$. Quando a água é aquecida nos coletores solares, suas moléculas passam a ter maior energia cinética, agitam-se mais e afastam-se umas das outras, o que provoca dilatação, isto é, aumento do volume ocupado. Como a massa de água não se altera, o aumento do volume acarreta a diminuição da densidade.",
+   "É exatamente essa diferença de densidade que faz o sistema funcionar sem bomba: a água aquecida, menos densa, sobe pelo tubo de retorno até o reservatório térmico, enquanto a água mais fria e mais densa desce para os coletores, estabelecendo uma circulação natural por convecção (termossifão). Pelo mesmo motivo, a água quente tende a ficar na parte superior do reservatório. Note que água quente e água fria não constituem fases distintas nem uma mistura a ser separada, pois trata-se da mesma substância.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2G_76": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O esgoto doméstico contém grande quantidade de matéria orgânica. Ao ser lançado na água, esse material serve de alimento para microrganismos aeróbios, que o decompõem consumindo o oxigênio dissolvido no meio. A quantidade de oxigênio necessária para que os microrganismos degradem a matéria orgânica presente na água é chamada de **demanda bioquímica de oxigênio** (DBO); quanto maior a carga orgânica, maior a DBO.",
+   "Com o aumento da DBO causado pelo despejo de esgoto, o consumo de oxigênio pelos decompositores supera a reposição desse gás na água, e a concentração de oxigênio dissolvido cai. Os peixes, que dependem desse oxigênio para a respiração, morrem por asfixia, o que explica a grande mortandade observada na lagoa. O processo de enriquecimento da água com nutrientes e matéria orgânica que leva a esse quadro está relacionado à eutrofização.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2021-2G_78": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Os óleos vegetais são triglicerídeos (triésteres de glicerol) formados por ácidos graxos insaturados, isto é, com ligações duplas entre átomos de carbono na cadeia. Essas duplas ligações, geralmente na configuração cis, dobram as cadeias e dificultam o empacotamento das moléculas, por isso os óleos são líquidos à temperatura ambiente. Já as gorduras, com cadeias predominantemente saturadas, são sólidas.",
+   "Para transformar o óleo em gordura sólida ou semissólida, como a margarina, a indústria realiza a **hidrogenação catalítica**: o óleo reage com gás hidrogênio na presença de um catalisador metálico, como o níquel, e o H_{2} se adiciona às duplas ligações, que se convertem em ligações simples. Com cadeias mais saturadas e mais retilíneas, as moléculas se aproximam mais, as interações intermoleculares aumentam e o ponto de fusão se eleva. Quando a hidrogenação é parcial, parte das duplas que restam muda da configuração cis para a trans, originando as chamadas gorduras trans.",
+   [
+    "ctr",
+    "—CH=CH— + H_{2} → —CH_{2}—CH_{2}— (catalisador: Ni)"
+   ],
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2G_79": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A afirmativa I está correta. O processo começa com a filtragem do ar, que retém as partículas sólidas em suspensão; em seguida, o ar é comprimido e resfriado até se liquefazer, e a mistura líquida resultante é submetida à destilação fracionada. A afirmativa II está incorreta, pois a decantação separa componentes que se distribuem em fases diferentes por ação da gravidade, o que não se aplica a uma mistura homogênea como o ar; seus componentes são separados por destilação fracionada.",
+   "A afirmativa III está correta. A destilação fracionada separa os componentes do ar liquefeito pelas diferenças entre seus pontos de ebulição: o nitrogênio, que ferve a −196 °C, vaporiza primeiro, seguido do argônio, a −186 °C, enquanto o oxigênio, com ponto de ebulição de −183 °C, é o menos volátil dos três e é recolhido na fração líquida. A afirmativa IV está incorreta, pois a obtenção do oxigênio líquido envolve apenas processos físicos (filtração, compressão, resfriamento, liquefação e destilação), sem reações químicas: o oxigênio já existe no ar como substância simples O_{2} e apenas é separado dos demais componentes.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2G_80": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A meia-vida do carbono-14 é o tempo necessário para que sua quantidade, e portanto a atividade de decaimento, se reduza à metade, e vale 5.730 anos. Os ossos encontrados apresentavam $6,25\\%$ da atividade inicial. Como $6,25\\% = \\frac{1}{16}$ e $16 = 2^{4}$, a atividade foi reduzida à metade quatro vezes seguidas:",
+   [
+    "eq",
+    "100\\% \\to 50\\% \\to 25\\% \\to 12,5\\% \\to 6,25\\%"
+   ],
+   "Passaram-se, portanto, quatro meias-vidas desde a morte do ser vivo, o que corresponde a",
+   [
+    "eq",
+    "t = 4 \\cdot 5\\,730 = 22\\,920"
+   ],
+   "ou seja, cerca de 22.920 anos.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2021-2M_73": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O combustível usado nas usinas nucleares, depois de passar pelo reator, contém urânio e diversos produtos da fissão nuclear, muitos deles radioativos e com meias-vidas longas. Esse material continua emitindo radiação ionizante por décadas, e alguns isótopos por séculos ou mais, motivo pelo qual precisa ser armazenado em locais blindados e controlados, como as piscinas de rejeitos citadas no texto.",
+   "Se esse lixo atômico contaminar o ambiente, os radioisótopos podem se espalhar pelo solo e pela água e ser absorvidos por plantas e animais, entrando na cadeia alimentar. Por isso, um terreno contaminado pode ficar impróprio para cultivo por muito tempo, já que a radioatividade decai lentamente e não pode ser eliminada por processos químicos comuns. Vale lembrar que, nas usinas, o urânio sofre fissão, e não fusão nuclear, e que a radiação gama é constituída por ondas eletromagnéticas, e não por partículas.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2M_74": {
+  "resp": "B",
+  "conf": "media",
+  "r": [
+   "A ação desinfetante da água sanitária se deve ao hipoclorito de sódio, NaClO, um oxidante forte, enquanto o álcool 70 °GL age desnaturando as proteínas e dissolvendo o envoltório lipídico do vírus. Quando os dois produtos são misturados, eles reagem entre si: o hipoclorito oxida e clora o etanol, numa sequência de reações conhecida como reação do halofórmio, que tem como um dos produtos o triclorometano, CHCl_{3}, chamado de clorofórmio.",
+   "Como os reagentes ativos são consumidos nessa reação, sobra menos hipoclorito e menos etanol para agir sobre o vírus, e a eficácia da higienização diminui. Além disso, o clorofórmio formado é volátil e passa facilmente para o ar na forma de vapor, que pode ser inalado e é tóxico, atacando o sistema nervoso central. Assim, a mistura não só deixa de aumentar a proteção contra o vírus como ainda cria um risco à saúde de quem a utiliza.",
+   "Resposta: alternativa B."
+  ],
+  "obs": "",
+  "nota": "A rigor, o clorofórmio é líquido à temperatura ambiente (ponto de ebulição próximo de 61 °C), embora muito volátil; a alternativa oficial o chama de gasoso. Ainda assim, é a única alternativa coerente com o processo descrito, já que a reação consome o hipoclorito e o etanol e diminui a eficácia da desinfecção."
+ },
+ "2021-2M_75": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A decomposição da água oxigenada, representada abaixo, é uma reação lenta em condições comuns. O fígado contém a enzima **catalase**, que atua como catalisador biológico dessa reação.",
+   [
+    "ctr",
+    "2H_{2}O_{2} → 2H_{2}O + O_{2}"
+   ],
+   "Um catalisador aumenta a velocidade de uma reação porque oferece um mecanismo alternativo, com menor energia de ativação. Com uma barreira energética menor, uma fração muito maior das colisões entre as moléculas passa a ser efetiva, e a decomposição ocorre com muito mais rapidez. Por isso, o gás oxigênio é liberado intensamente e se observa efervescência maior em contato com o fígado do que quando a água oxigenada está apenas em um recipiente limpo. O catalisador não é consumido na reação e não altera a quantidade final de produto que pode ser formada; ele apenas faz a reação acontecer mais depressa.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ }
+}

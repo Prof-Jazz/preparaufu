@@ -1,0 +1,113 @@
+{
+ "2020-2_08": {
+  "resp": "A",
+  "conf": "media",
+  "r": [
+   "A figura mostra três momentos em que um mesmo desenvolvimento embrionário pode originar dois indivíduos. Na representação 1 há dois blastocistos separados, cada um com seu próprio cório (C) e, ao final, cada embrião com sua própria placenta (P). Na representação 2, a separação ocorre na massa celular interna (M): forma-se um único blastocisto, portanto um único cório e uma única placenta, mas cada embrião desenvolve sua própria cavidade amniótica (A). Na representação 3, a divisão é mais tardia, no disco embrionário (E), e os dois embriões ficam dentro do mesmo âmnio, do mesmo cório e ligados à mesma placenta; apenas os cordões umbilicais são individuais.",
+   "A afirmativa I é incorreta, pois os gêmeos formados pela divisão do disco embrionário compartilham também a placenta, que aparece como uma só (um único P) na representação 3. A afirmativa II é correta: na representação 2, cada embrião tem âmnio e cordão umbilical próprios, enquanto o cório (C) e a placenta (P) são comuns aos dois. A afirmativa III é incorreta, porque a existência de dois blastocistos não indica, por si só, gêmeos dizigóticos; a figura trata da separação de um mesmo embrião em diferentes estágios, e a separação logo nas primeiras divisões do zigoto também produz dois blastocistos, cada um com cório e placenta próprios, originando gêmeos monozigóticos. A afirmativa IV é correta: a letra A indica a cavidade amniótica, situada acima do disco embrionário, e a letra G indica o saco vitelínico, situado abaixo dele.",
+   "Resposta: alternativa A."
+  ],
+  "obs": "Afirmativa III: a figura-fonte (Beiguelman) representa três modos de formação de gêmeos monozigóticos; a representação 1 corresponde à separação precoce (dicoriônicos). Gabarito coerente com essa leitura.",
+  "nota": "Dois blastocistos com cório e placenta próprios também é o padrão de gêmeos dizigóticos, de modo que a afirmativa III pode parecer correta. Contudo, a figura representa as formas de separação de um mesmo embrião, e a representação 1 corresponde a gêmeos monozigóticos separados nas primeiras divisões do zigoto; além disso, como II e IV são corretas, não há alternativa que inclua a III junto com elas."
+ },
+ "2021-2G_01": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Como a hemofilia é recessiva e ligada ao cromossomo X, representamos o alelo normal por $X^{H}$ e o alelo da hemofilia por $X^{h}$. A mulher carreadora é heterozigota, $X^{H}X^{h}$, e o homem hemofílico tem genótipo $X^{h}Y$. A mãe envia a cada filho $X^{H}$ ou $X^{h}$ com probabilidade $\\frac{1}{2}$ cada; o pai envia $X^{h}$ às filhas e $Y$ aos filhos.",
+   [
+    "eq",
+    "X^{H}X^{h} \\times X^{h}Y"
+   ],
+   "Os quatro resultados igualmente prováveis são $X^{H}X^{h}$ (filha normal portadora), $X^{h}X^{h}$ (filha hemofílica), $X^{H}Y$ (filho normal) e $X^{h}Y$ (filho hemofílico). Assim, metade das filhas e metade dos filhos são afetados, e, sem considerar o sexo, a chance de cada descendente ser hemofílico é $\\frac{2}{4} = 50\\%$. Na prática, o que decide é apenas o alelo recebido da mãe: recebendo $X^{h}$, a criança será afetada, seja menina (pois o pai sempre envia $X^{h}$) seja menino.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2G_02": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A pirâmide de energia nunca pode ser invertida: a cada nível trófico, grande parte da energia é perdida na respiração celular e na forma de calor, de modo que o fluxo é unidirecional e decrescente. Por isso a afirmação do ecólogo I está correta. As pirâmides de biomassa e de números, ao contrário, podem aparecer invertidas. Em ambientes aquáticos, o fitoplâncton tem pequena biomassa em um dado instante, mas se reproduz muito rapidamente e sustenta uma biomassa maior de zooplâncton e pequenos peixes, o que torna a base estreita, como afirma o ecólogo II. Na pirâmide de números, uma única árvore pode sustentar centenas de lagartas, que alimentam algumas dezenas de aves, e a base fica menor que o nível seguinte, como afirma corretamente o ecólogo III.",
+   "O engano está na afirmação do ecólogo IV. Em comunidades terrestres, os produtores são, em geral, plantas de vida longa que acumulam grande quantidade de matéria orgânica (troncos, raízes, folhas), de modo que a biomassa dos produtores é muito maior que a dos consumidores. A pirâmide de biomassa terrestre, portanto, tem base larga e ápice estreito, e não o contrário.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2G_03": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Os filamentos intermediários, formados por proteínas fibrosas resistentes como a queratina, funcionam como cabos que dão resistência mecânica à célula, mantendo sua forma e ancorando o núcleo e certas organelas; correspondem, portanto, à função I. Os microtúbulos, tubos ocos de tubulina, formam o eixo dos cílios e flagelos e as fibras do fuso que deslocam os cromossomos durante a divisão celular; correspondem à função II. Os microfilamentos de actina, interagindo com a miosina, são responsáveis pela contração muscular, que é a função III.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2021-2G_04": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Após a ovulação, o folículo rompido transforma-se no corpo lúteo, que passa a secretar principalmente progesterona e também estrogênio, cujo principal representante é o estradiol. Esses dois hormônios ovarianos mantêm e desenvolvem o endométrio, tornando-o espesso, vascularizado e rico em glândulas, preparado para uma possível implantação do embrião. O hormônio luteinizante (LH) e o folículo estimulante (FSH) são produzidos pela adeno-hipófise, e não pelo corpo lúteo; o LH é o hormônio que desencadeia a ovulação e a formação do corpo lúteo, mas não é secretado por ele.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2021-2G_05": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Uma vacina promove imunização ativa porque apresenta ao organismo um antígeno, e é o próprio sistema imunológico que produz anticorpos e células de memória. A afirmativa I é incorreta, pois a vacina não contém anticorpos prontos; a administração de anticorpos caracteriza a imunização passiva, como nos soros. A afirmativa II é correta: a proteína spike, por ser estranha ao organismo, é reconhecida como antígeno e passa a ser o alvo dos anticorpos produzidos.",
+   "A afirmativa III é incorreta, porque o texto informa que a vacina se baseia em uma forma modificada da proteína spike, e não no coronavírus inteiro, inativado ou atenuado; o imunizante é a proteína, não uma variante do vírus. A afirmativa IV é correta: a resposta imune é dirigida justamente à proteína de superfície que o vírus usa para se ligar aos receptores das células humanas, de modo que os anticorpos produzidos podem bloquear essa ligação e impedir a infecção.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2G_06": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Na oogênese, as oogônias, ainda no período embrionário, multiplicam-se por mitose. Em seguida crescem e se diferenciam em oócitos primários, que iniciam a meiose e a interrompem na prófase I; é nesse estado que essas células permanecem nos ovários desde antes do nascimento. Assim, a divisão que ocorre inicialmente é a mitose, e a célula formada é o oócito primário.",
+   "A partir da puberdade, a cada ciclo, um oócito primário retoma a meiose, que reduz o número de cromossomos à metade. Completada a primeira divisão, forma-se o oócito secundário, que conclui a segunda divisão após a fecundação. O gameta resultante é, portanto, haploide.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2G_07": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A oxitocina, que estimula a contração do útero no parto e a ejeção do leite pelas glândulas mamárias, é produzida no hipotálamo e armazenada e liberada pela neuro-hipófise (glândula A). A calcitonina, que favorece a deposição de cálcio nos ossos e reduz a calcemia, é secretada pela tireóidea (glândula B); seu efeito é oposto ao do paratormônio, produzido pelas paratireóideas.",
+   "Os glicocorticoides, como o cortisol, elevam a glicemia ao estimular a produção de glicose a partir de outras moléculas, e são secretados pelo córtex suprarrenal (glândula C). A noradrenalina, que provoca vasoconstrição generalizada, é liberada pela medula suprarrenal (glândula D). A sequência é, portanto, neuro-hipófise, tireóidea, córtex suprarrenal e medula suprarrenal.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2021-2G_08": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O que controla a floração é, na verdade, a duração do período contínuo de escuro. Uma planta de dia curto floresce quando o período de luz é menor que seu fotoperíodo crítico, ou seja, quando recebe uma noite longa e ininterrupta; um flash de luz no meio da noite divide o escuro em dois períodos curtos e impede a floração. Uma planta de dia longo floresce quando o período de luz supera o fotoperíodo crítico, isto é, quando a noite é curta, e uma interrupção da noite com luz favorece sua floração.",
+   "Na afirmativa I, a planta tem fotoperíodo crítico de 12 h e recebe 10 h de luz e uma noite interrompida, cujo maior período contínuo de escuro é de apenas 10 h. Nessas condições, uma planta de dia longo floresceria; como ela não floresceu, trata-se de uma planta de dia curto, e a afirmativa é incorreta. A afirmativa II é correta: a planta de dia longo floresce quando a luminosidade diária excede seu fotoperíodo crítico de 15 h. A afirmativa III é correta: 8 h de luz é menos que o fotoperíodo crítico de 11 h, e as 16 h de escuro contínuo permitem a floração da planta de dia curto. A afirmativa IV é incorreta, porque os flashes de luz interrompem a noite longa, e a planta de dia curto não floresce.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2M_01": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A representação mostra que filhos afetados surgem de pais não afetados heterozigotos e que a proporção de afetados é a mesma esperada para uma herança autossômica recessiva. Indicando o alelo alterado por $a$, o afetado é $aa$ e o heterozigoto $Aa$ é saudável. No casal heterozigoto, temos:",
+   [
+    "eq",
+    "Aa \\times Aa \\Rightarrow \\frac{1}{4}AA : \\frac{2}{4}Aa : \\frac{1}{4}aa"
+   ],
+   "Logo, 25% dos descendentes manifestam o XP, e a afirmativa I é correta. A afirmativa II é incorreta: por ser autossômica, a doença afeta homens e mulheres nas mesmas proporções. A afirmativa III é incorreta, porque, sendo recessiva, a doença só se manifesta quando a pessoa tem os dois alelos alterados no mesmo locus; um único alelo alterado caracteriza o portador saudável. A afirmativa IV é correta: no cruzamento entre um heterozigoto e um afetado, metade dos filhos recebe o alelo alterado também do heterozigoto.",
+   [
+    "eq",
+    "Aa \\times aa \\Rightarrow \\frac{1}{2}Aa : \\frac{1}{2}aa"
+   ],
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ }
+}

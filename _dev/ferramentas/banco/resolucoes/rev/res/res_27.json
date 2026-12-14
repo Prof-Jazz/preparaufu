@@ -1,0 +1,153 @@
+{
+ "2021-2M_50": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Os advérbios \"naturalmente\" e \"eventualmente\" funcionam no trecho como **modalizadores**: não acrescentam uma circunstância objetiva ao fato, mas revelam a posição do autor diante daquilo que ele mesmo afirma. Ao dizer que a escola assume, \"naturalmente\", um papel preponderante, o autor avalia esse papel como algo óbvio, esperado, que não precisa ser discutido. Ao classificar certos espaços como \"eventualmente mais inesperados\", ele relativiza essa caracterização, indicando que tais lugares podem ou não ser vistos como inesperados, conforme a situação.",
+   "Os dois termos, portanto, exprimem atitudes avaliativas diferentes (um de evidência, outro de possibilidade), e ambos marcam o modo como o autor julga os conteúdos sobre os quais incidem. Eles não o isentam de responsabilidade pelo que diz; ao contrário, explicitam seu ponto de vista, e por isso não são meros adornos do texto.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2022-2_53": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "No trecho original, a locução \"Não obstante\", iniciando a oração depois do ponto, funciona como conjunção **adversativa**, equivalente a \"contudo\" ou \"todavia\": ela estabelece uma relação de oposição entre as duas ideias. As telas retratam figuras de uma solidão em carne viva, mas, em contraste com isso, essas figuras buscam algo, talvez uma vida menos áspera. O fato expresso na primeira parte é apresentado como real e não impede o que se afirma na segunda.",
+   "Essa relação de contraste pode ser mantida por meio de estruturas concessivas, como \"A despeito de\", \"Apesar de\" e a conjunção \"Conquanto\", que apresentam a primeira ideia como um fato admitido que não impede a segunda. Já a locução \"A menos que\" tem valor **condicional** (equivale a \"salvo se\", \"exceto se\"): ao dizer \"A menos que sejam centenas de telas...\", o enunciado passa a tratar como hipótese aquilo que no original era um fato e cria uma condição que restringiria a busca das figuras. A relação de sentido, portanto, é alterada apenas nessa reescrita.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2011-2D2_31": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A ordem das pessoas na equipe não importa, então trata-se de combinações. A maneira mais simples de garantir \"pelo menos uma mulher\" é contar todas as equipes possíveis de 4 pessoas escolhidas entre as 14 do laboratório e retirar aquelas formadas apenas por homens.",
+   [
+    "eq",
+    "C_{14,4} = \\frac{14 \\cdot 13 \\cdot 12 \\cdot 11}{4 \\cdot 3 \\cdot 2 \\cdot 1} = 1001"
+   ],
+   [
+    "eq",
+    "C_{10,4} = \\frac{10 \\cdot 9 \\cdot 8 \\cdot 7}{4 \\cdot 3 \\cdot 2 \\cdot 1} = 210"
+   ],
+   "As 210 equipes sem nenhuma mulher são exatamente as que não atendem à exigência. Assim, o número de equipes com pelo menos uma mulher é $1001 - 210 = 791$.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2011-2D2_32": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O determinante da matriz é $\\det(A) = 2 \\cdot 1 - (-1) \\cdot 1 = 3$. Como ele é diferente de zero, a matriz A é invertível, e isso permite julgar todas as afirmações.",
+   "A afirmação I é verdadeira: o sistema dado tem matriz dos coeficientes A e, como $\\det(A) \\ne 0$, ele é possível e determinado, ou seja, tem uma única solução. A afirmação II é falsa, pois o seno de qualquer número real está entre $-1$ e $1$, e não existe $a$ real com $\\sen(a) = 3$. A afirmação III é verdadeira, já que pelo teorema de Binet $\\det(A^{100}) = 3^{100} \\ne 0$.",
+   "Na afirmação IV, o produto $A^{3} \\cdot B$ é igual à identidade I. Aplicando novamente o teorema de Binet:",
+   [
+    "eq",
+    "[\\det(A)]^{3} \\cdot \\det(B) = 1 \\Rightarrow 27 \\cdot \\det(B) = 1"
+   ],
+   "Logo $\\det(B) = \\frac{1}{27}$, e não $\\frac{1}{9}$; a afirmação IV é falsa. Somente I e III são verdadeiras.",
+   "Resposta: alternativa D."
+  ],
+  "obs": "Na afirmação IV o enunciado escreve '= 1' mas menciona a identidade I; interpretado como A^3.B = I.",
+  "nota": "Na afirmação IV, o enunciado escreve o produto igual a 1, mas a própria afirmação menciona a matriz identidade I; a leitura correta é $A^{3} \\cdot B = I$. Com essa leitura, $\\det(B) = \\frac{1}{27}$, e a afirmação IV é falsa."
+ },
+ "2011-2D2_33": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A tinta cobre a superfície externa de cada tanque, que é a área de uma esfera de raio 2 m. Com a aproximação sugerida,",
+   [
+    "eq",
+    "A = 4\\pi r^{2} = 4 \\cdot 3,1 \\cdot 2^{2} = 49,6"
+   ],
+   "isto é, cada tanque tem 49,6 m² a pintar. Como 1 litro rende 6 m², os 200 litros de tinta cobrem $200 \\cdot 6 = 1200$ m². O número de tanques que podem ser pintados completamente é a parte inteira da divisão",
+   [
+    "eq",
+    "\\frac{1200}{49,6} \\approx 24,2"
+   ],
+   "Portanto, é possível pintar completamente no máximo 24 tanques (o 25º ficaria incompleto), valor que está entre 22 e 26.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2011-2D2_34": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Como a prova vale 120 pontos e cada acerto vale 1 ponto, ela tem 120 questões. Se o candidato acerta $c$ questões, as demais $120 - c$ estão erradas ou em branco, e a cada grupo completo de cinco delas perde-se um ponto. A nota final é, então, o número de acertos menos a quantidade de grupos de cinco questões não acertadas, e ela precisa ser pelo menos 90.",
+   "Fazendo uma estimativa inicial, se a nota fosse $c - \\frac{120 - c}{5} \\ge 90$, teríamos $5c - 120 + c \\ge 450$, ou seja, $6c \\ge 570$ e $c \\ge 95$. Conferindo os valores próximos: com $c = 95$ há 25 questões não acertadas, que formam exatamente 5 grupos de cinco, e a nota é $95 - 5 = 90$, suficiente para a aprovação. Com $c = 94$ há 26 questões não acertadas, que ainda anulam 5 acertos, e a nota fica $94 - 5 = 89$, insuficiente.",
+   "O número mínimo de acertos é, portanto, 95. Como $95 = 5 \\cdot 19$, esse número é múltiplo de 19 (e não é primo, par nem quadrado perfeito).",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2011-2D2_35": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Ao dobrar a cartolina de modo que o vértice C caia sobre o ponto médio M de AB, a linha de dobra DE é a mediatriz do segmento CM. Como a altura do triângulo relativa a C passa por M, a dobra corta essa altura ao meio e é paralela a AB; logo D e E são os pontos médios de AC e BC, e DE é base média do triângulo, com $DE = \\frac{x}{2}$.",
+   "No trapézio ABED, temos $AB = x$ e $AD = BE = DE = \\frac{x}{2}$. Pelo perímetro dado,",
+   [
+    "eq",
+    "x + \\frac{x}{2} + \\frac{x}{2} + \\frac{x}{2} = 10 \\Rightarrow \\frac{5x}{2} = 10"
+   ],
+   "de onde $x = 4$ cm. O triângulo DEM é a imagem dobrada do triângulo DEC, que é equilátero de lado $\\frac{x}{2} = 2$ cm. Sua área é",
+   [
+    "eq",
+    "\\frac{\\ell^{2}\\sqrt{3}}{4} = \\frac{2^{2}\\sqrt{3}}{4} = \\sqrt{3}"
+   ],
+   "ou seja, $\\sqrt{3}$ cm².",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2011-2D2_36": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Em um gráfico de setores, cada setor ocupa do círculo a mesma fração que a parte que ele representa ocupa do total. Como as termoelétricas correspondem a 15% da matriz prevista, o setor correspondente tem 15% da área do círculo de raio 3 cm.",
+   [
+    "eq",
+    "A_{círculo} = \\pi r^{2} = \\pi \\cdot 3^{2} = 9\\pi"
+   ],
+   [
+    "eq",
+    "A_{setor} = 0,15 \\cdot 9\\pi = 1,35\\pi"
+   ],
+   "A área do setor que representa a energia termoelétrica é, portanto, $1,35\\pi$ cm².",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2011-2D2_37": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Pela definição $pH = -\\log [H^{+}]$, a concentração de íons hidrogênio é $[H^{+}] = 10^{-pH}$. Assim, na cerveja, com pH igual a 4,0, a concentração é $10^{-4}$, e no suco de laranja, com pH igual a 3,0, é $10^{-3}$.",
+   [
+    "eq",
+    "\\frac{[H^{+}]_{cerveja}}{[H^{+}]_{suco}} = \\frac{10^{-4}}{10^{-3}} = 10^{-1} = 0,1"
+   ],
+   "A cerveja tem, portanto, uma concentração de íons hidrogênio dez vezes menor que a do suco: cada unidade a mais no pH corresponde a uma concentração dez vezes menor.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2011-2D2_38": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Uma raiz quadrada de $z = 2i$ é um número $w = a + bi$, com $a$ e $b$ reais, tal que $w^{2} = 2i$. Desenvolvendo, $(a + bi)^{2} = a^{2} - b^{2} + 2abi$, e a igualdade exige $a^{2} - b^{2} = 0$ e $2ab = 2$. A primeira condição dá $a = \\pm b$, e a segunda obriga $a$ e $b$ a terem o mesmo sinal, com $ab = 1$; logo $a = b = 1$ ou $a = b = -1$.",
+   "As raízes são $z_{1} = 1 + i$ e $z_{2} = -1 - i$, representadas pelos pontos P(1, 1) e Q(−1, −1), simétricos em relação à origem. A distância entre eles é",
+   [
+    "eq",
+    "d = \\sqrt{(1 - (-1))^{2} + (1 - (-1))^{2}} = \\sqrt{8} = 2\\sqrt{2}"
+   ],
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ }
+}

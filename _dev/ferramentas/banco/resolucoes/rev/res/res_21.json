@@ -1,0 +1,116 @@
+{
+ "2024-2_18": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Potência é a energia transferida (ou o trabalho realizado) por unidade de tempo. Ao erguer uma carga com velocidade constante, o cavalo realiza um trabalho igual ao ganho de energia potencial gravitacional da carga, isto é, o produto do peso pela altura. Pelo enunciado, a carga pesa 75 kgf, e como 1 kgf equivale a 9,8 N, o peso vale:",
+   [
+    "eq",
+    "P = 75 \\cdot 9,8 = 735 \\text{ N}"
+   ],
+   "O trabalho para elevar essa carga a 1 metro é $\\tau = P \\cdot h = 735 \\cdot 1 = 735$ J, realizado em 1 segundo. Logo, a potência correspondente ao cavalo-vapor é:",
+   [
+    "eq",
+    "Pot = \\frac{\\tau}{\\Delta t} = \\frac{735}{1} = 735 \\text{ W}"
+   ],
+   "Por isso se costuma usar a correspondência de 1 cv para aproximadamente 735 W.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2024-2_19": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Quando um pulso que se propaga em uma corda chega à junção com outra corda, parte da energia é refletida e parte é transmitida. No esquema, o pulso gerado pelo menino A percorre primeiro a corda fina e chega à corda grossa, que tem maior densidade linear. Como a velocidade de propagação é $v = \\sqrt{\\frac{T}{\\mu}}$, na corda grossa o pulso se propaga mais lentamente, e a junção se comporta, para o pulso que vem da corda fina, de forma parecida com uma extremidade fixa.",
+   "Assim, o pulso refletido volta pela corda fina com **inversão de fase**: se o pulso incidente era uma crista, ele retorna como um vale, deslocando-se no sentido de A. Já o pulso transmitido para a corda grossa **nunca sofre inversão de fase**: ele continua como crista, seguindo no sentido de B. Portanto, depois da junção existem dois pulsos: um vale na corda fina indo para a esquerda e uma crista na corda grossa indo para a direita, que é exatamente a situação representada na alternativa D.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2024-2_20": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O Sol não é uma fonte pontual: visto da Terra, ele é um disco com tamanho angular de cerca de meio grau. Por isso, a sombra de um objeto iluminado pelo Sol é formada por uma região de **sombra** propriamente dita (umbra), onde nenhum raio do disco solar chega, rodeada por uma região de **penumbra**, onde chega luz de apenas parte do disco. Quanto mais longe o objeto está do anteparo, mais larga fica a penumbra e mais borrados ficam os contornos.",
+   "Na foto 1 o contorno é difuso e a sombra é acinzentada, com grande região de penumbra, o que indica que a pessoa estava mais afastada da parede. Na foto 2 o contorno é nítido e escuro, sinal de que a pessoa estava bem próxima da parede. Além disso, os raios que limitam a sombra própria partem das bordas opostas do disco solar e se cruzam atrás do objeto, formando um cone de sombra que se estreita com a distância. Assim, à medida que a pessoa se afasta da parede, a região de sombra projetada diminui de tamanho (e a penumbra aumenta), como se nota ao comparar as duas fotos.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2024-2_21": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Difração é um fenômeno tipicamente ondulatório: ocorre quando uma onda contorna obstáculos ou atravessa fendas de dimensões comparáveis ao seu comprimento de onda, produzindo padrões de interferência. J. J. Thomson havia caracterizado o elétron como partícula, com carga e massa bem definidas; ao observar a difração de elétrons ao atravessarem finas lâminas cristalinas, G. P. Thomson mostrou que esses mesmos elétrons também se comportam como ondas.",
+   "Essa constatação experimental confirmou a hipótese de Louis de Broglie, segundo a qual toda partícula em movimento tem uma onda associada, com comprimento de onda dado por $\\lambda = \\frac{h}{m \\cdot v}$, em que $h$ é a constante de Planck. É a chamada **dualidade onda-partícula** da matéria, que explica por que pai e filho foram premiados por descobertas aparentemente opostas sobre a natureza do elétron.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2024-2_22": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A tomada residencial fornece tensão alternada, de modo que a corrente que percorre a bobina inverte seu sentido periodicamente (60 vezes por segundo em cada sentido, na rede brasileira). Com isso, o campo magnético produzido pela bobina varia continuamente de intensidade e também inverte seu sentido, e o fluxo magnético que atravessa a espira próxima varia no tempo.",
+   "Pela Lei de Faraday, essa variação de fluxo induz uma força eletromotriz na espira e, como ela forma um circuito fechado com o amperímetro, surge uma corrente induzida. Pela Lei de Lenz, o sentido dessa corrente é tal que se opõe à variação do fluxo; como o fluxo ora aumenta, ora diminui, e ainda troca de sentido, a corrente induzida também troca de sentido periodicamente. O amperímetro registra, portanto, uma corrente alternada, com alternância do seu sentido.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2024-2_23": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Como a caixa está isolada e tem capacidade térmica desprezível, o calor só pode ser trocado entre os dois copos. Na proposta do estudante, a água fria perderia calor ao passar de 10 °C para 5 °C, e a água quente receberia exatamente essa quantidade de calor, indo de 80 °C para 85 °C. Como as massas são iguais e as variações de temperatura têm o mesmo módulo, a energia total até se conservaria, de modo que a Primeira Lei não seria violada.",
+   "O problema está no sentido do fluxo de calor. A **Segunda Lei da Termodinâmica** estabelece que o calor flui espontaneamente do corpo de maior temperatura para o de menor temperatura, nunca o contrário sem a realização de trabalho externo (enunciado de Clausius). O que de fato ocorreria é a água quente esfriar e a água fria aquecer, até ambas atingirem o equilíbrio térmico, que, por serem massas iguais da mesma substância, seria a 45 °C. A ideia do estudante, portanto, está errada por contrariar a Segunda Lei.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2024-2_24": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Luminescência é a emissão de luz por um material sem que ela resulte de seu aquecimento a altas temperaturas, e os tipos de luminescência recebem o nome da forma de energia que excita o material: luz (foto), calor (termo), reação química (quimio) ou corrente elétrica (eletro).",
+   "No LED descrito, é a diferença de potencial aplicada à junção p-n que faz os elétrons do material do tipo n atravessarem a zona de depleção e se recombinarem com as lacunas do material do tipo p. Nessa recombinação o elétron passa para um nível de menor energia e a diferença de energia é liberada na forma de um fóton. Como a excitação é provocada pela energia elétrica fornecida ao dispositivo, o processo é denominado **eletroluminescência**.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2025-2_17": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Na figura, o corpo C está deslocado para a parte de baixo da elipse, ocupando um de seus focos. Assim, o ponto 1 é o ponto da órbita mais próximo de C, o ponto 3 é o mais afastado, e os pontos 2 e 4 ficam a distâncias intermediárias. A energia potencial gravitacional do sistema é $E_{p} = -\\frac{G \\cdot M \\cdot m}{r}$; por ser negativa, ela aumenta quando a distância $r$ aumenta. Logo, a energia potencial é mínima no ponto 1 e máxima no ponto 3, o que dá $E_{p1} < E_{p3}$.",
+   "Como a única força relevante é a gravitacional, que é conservativa, a energia mecânica $E_{mec}$ do satélite se mantém constante ao longo da órbita:",
+   [
+    "eq",
+    "E_{c} + E_{p} = E_{mec}"
+   ],
+   "Então, onde a energia potencial é menor, a energia cinética é maior. No ponto 1 o satélite passa mais rápido, e no ponto 3 passa mais devagar, o que também está de acordo com a Segunda Lei de Kepler (o raio vetor varre áreas iguais em tempos iguais). Portanto, $E_{c1} > E_{c3}$.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2025-2_18": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A Teoria da Relatividade Especial apoia-se em dois postulados. O primeiro é o **princípio da relatividade**: as leis da Física são as mesmas em todos os referenciais inerciais, de modo que nenhum experimento permite distinguir um referencial inercial \"em repouso absoluto\" de outro em movimento uniforme; não existe, portanto, um referencial absoluto. O segundo é a **constância da velocidade da luz**: no vácuo, a luz se propaga com a mesma velocidade $c \\approx 3 \\cdot 10^{8}$ m/s para qualquer observador inercial, independentemente do movimento da fonte ou do observador.",
+   "É justamente o segundo postulado que obriga a abandonar as ideias clássicas de tempo e espaço absolutos e leva à dilatação do tempo e à contração do comprimento. A afirmação que expressa corretamente a teoria é, então, a de que a velocidade da luz no vácuo é uma constante universal, qualquer que seja o referencial usado para medi-la. Note que movimentos acelerados, ao contrário dos uniformes, podem ser detectados por experimentos realizados no próprio referencial.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2025-2_19": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O gráfico mostra que, enquanto o corpo está em repouso, a força de atrito estático cresce na mesma medida que a força aplicada, porque ela ajusta seu valor para equilibrar $F$. Isso só ocorre até um valor máximo, $F_{at,e,max} = \\mu_{e} \\cdot N$. Ultrapassado esse limite, o corpo entra em movimento e o atrito passa a ser dinâmico, com valor constante $F_{at,d} = \\mu_{d} \\cdot N$, menor que o máximo estático.",
+   "A afirmação I está correta: enquanto $F$ não supera o atrito estático máximo, o atrito equilibra a força aplicada e o corpo continua em repouso. A afirmação II está correta: em geral $\\mu_{d} < \\mu_{e}$ e, como ambos multiplicam a mesma força normal, o atrito dinâmico é menor que o atrito estático máximo, o que aparece no gráfico como a queda do atrito no instante em que o movimento se inicia. A afirmação III está incorreta: com o corpo em repouso, o atrito estático aumenta à medida que a força aplicada aumenta, e não diminui. A afirmação IV está correta: na iminência de movimento o atrito estático atinge seu valor máximo, que é maior que o atrito dinâmico.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ }
+}

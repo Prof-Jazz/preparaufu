@@ -1,0 +1,170 @@
+{
+ "2011-2D2_40": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Há 1004 frascos na esteira, 502 masculinos e 502 femininos, e o operário retira dois deles em sequência, sem reposição. Os dois frascos serão do mesmo sexo se ambos forem masculinos ou ambos forem femininos. A probabilidade de os dois serem masculinos é o produto da chance de o primeiro ser masculino pela chance de o segundo também ser, sabendo que já saiu um masculino; o mesmo raciocínio vale para os femininos, com o mesmo resultado. Assim,",
+   [
+    "eq",
+    "A = 2 \\cdot \\frac{502}{1004} \\cdot \\frac{501}{1003} = \\frac{501}{1003}"
+   ],
+   "Como os dois frascos ou são do mesmo sexo ou são de sexos diferentes, esses eventos são complementares, e $B = 1 - A = \\frac{502}{1003}$. Pode-se confirmar diretamente: a probabilidade de sair primeiro um masculino e depois um feminino, somada à de sair primeiro um feminino e depois um masculino, é $2 \\cdot \\frac{502}{1004} \\cdot \\frac{502}{1003} = \\frac{502}{1003}$. Portanto,",
+   [
+    "eq",
+    "A - B = \\frac{501}{1003} - \\frac{502}{1003} = -\\frac{1}{1003}"
+   ],
+   "O resultado negativo indica que, sem reposição, é ligeiramente mais provável retirar frascos de sexos diferentes, porque, depois da primeira retirada, sobra um frasco a menos do mesmo tipo do primeiro.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_33": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A população segue a lei $p(t) = p_{0} \\cdot e^{kt}$, em que $p_{0}$ é a população inicial. Como em $t = 0$ havia 4000 bactérias, tem-se $p_{0} = 4000$. A informação de que, após 15 minutos, havia 12000 bactérias permite descobrir o fator de crescimento a cada 15 minutos, sem precisar calcular $k$ explicitamente:",
+   [
+    "eq",
+    "4000 \\cdot e^{15k} = 12000 \\Rightarrow e^{15k} = 3"
+   ],
+   "Ou seja, a cada intervalo de 15 minutos a população é multiplicada por 3. Uma hora corresponde a 60 minutos, isto é, a quatro intervalos de 15 minutos. Usando a propriedade das potências $e^{60k} = (e^{15k})^{4}$, obtém-se",
+   [
+    "eq",
+    "p(60) = 4000 \\cdot (e^{15k})^{4} = 4000 \\cdot 3^{4} = 4000 \\cdot 81"
+   ],
+   "Logo, após 1 hora, a cultura terá 324 000 bactérias.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_34": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Um número divisível por 13, por 14 e por 18 é um múltiplo comum desses três números, e todo múltiplo comum é múltiplo do mínimo múltiplo comum. Fatorando, $13$ é primo, $14 = 2 \\cdot 7$ e $18 = 2 \\cdot 3^{2}$; então",
+   [
+    "eq",
+    "mmc(13, 14, 18) = 2 \\cdot 3^{2} \\cdot 7 \\cdot 13 = 1638"
+   ],
+   "Assim, o conjunto A é formado pelos múltiplos de 1638, e a condição $2X \\in A$ significa que $2X$ é múltiplo de $1638 = 2 \\cdot 819$, ou seja, que X é múltiplo de 819. Como a senha tem sentido para um número positivo, o menor inteiro positivo X com essa propriedade é $X = 819$. A soma de seus algarismos é $8 + 1 + 9 = 18$, que é a senha procurada.",
+   "Resposta: alternativa B."
+  ],
+  "obs": "O enunciado diz 'menor inteiro', mas a leitura pretendida é o menor inteiro positivo (0 e negativos tornariam a questão sem sentido); a resolução explicita isso.",
+  "nota": "Rigorosamente, não existe um menor inteiro com essa propriedade, pois os múltiplos negativos de 819 também satisfazem a condição. O enunciado pretende o menor inteiro positivo, leitura que leva à senha indicada no gabarito oficial."
+ },
+ "2012-2D2_35": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Dos 30 funcionários, 14 registraram zero cigarro por dia, isto é, são não fumantes. Retirando-os, restam 16 valores, que, em ordem crescente, são: 3, 4, 4, 5, 5, 5, 5, 6, 6, 6, 7, 8, 8, 10, 10, 12. A soma desses valores é 104, de modo que a média aritmética é",
+   [
+    "eq",
+    "M = \\frac{104}{16} = 6,5"
+   ],
+   "Como há uma quantidade par de dados, a mediana é a média dos dois termos centrais do rol, que são o 8º e o 9º termos, ambos iguais a 6. Logo, a mediana vale 6, e a soma pedida é $6 + 6,5 = 12,5$.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_36": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A ideia é traçar a diagonal BD, que divide o quadrilátero em dois triângulos retângulos: o triângulo DAB, com ângulo reto em A, e o triângulo DCB, com ângulo reto em C. No primeiro, os catetos são $AD = 20$ e $AB = 40$, e o teorema de Pitágoras fornece",
+   [
+    "eq",
+    "BD^{2} = 20^{2} + 40^{2} = 400 + 1600 = 2000"
+   ],
+   "No triângulo DCB, BD é a hipotenusa, e os catetos são $DC = 30$ e $BC = x$. Aplicando novamente o teorema de Pitágoras,",
+   [
+    "eq",
+    "x^{2} + 30^{2} = 2000 \\Rightarrow x^{2} = 1100 \\Rightarrow x = 10\\sqrt{11}"
+   ],
+   "O perímetro do loteamento é a soma dos quatro lados: $40 + 20 + 30 + 10\\sqrt{11} = 90 + 10\\sqrt{11}$ km.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_37": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O triângulo OAB é retângulo em O, pois A está no eixo y e B está no eixo x. Como o ângulo interno em B mede 45°, o ângulo em A também mede 45°, e o triângulo é isósceles: $OA = OB = a$. Sua área é metade do produto dos catetos, logo",
+   [
+    "eq",
+    "\\frac{a \\cdot a}{2} = 18 \\Rightarrow a^{2} = 36 \\Rightarrow a = 6"
+   ],
+   "Assim, $A = (0, 6)$ e $B = (6, 0)$. O coeficiente angular da reta AB é $m = \\frac{0 - 6}{6 - 0} = -1$, o que é coerente com a reta descendo e fazendo 45° com o eixo x. O coeficiente linear é a ordenada do ponto em que a reta corta o eixo y, ou seja, $n = 6$, e a equação da reta é $y = -x + 6$. Somando os dois coeficientes, obtém-se $-1 + 6 = 5$.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_38": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Como a solução é homogênea, retirar três quartos do volume significa retirar três quartos do sal; acrescentar água pura não altera a quantidade de sal. Portanto, a cada execução do procedimento, a massa de sal fica multiplicada por $\\frac{1}{4}$, e, após n execuções, restam $10 \\cdot (\\frac{1}{4})^{n}$ kg de sal. Deseja-se que essa quantidade seja menor que 0,001 kg:",
+   [
+    "eq",
+    "10 \\cdot \\frac{1}{4^{n}} < 10^{-3} \\Rightarrow 4^{n} > 10^{4}"
+   ],
+   "Aplicando logaritmo decimal aos dois membros, o que mantém o sentido da desigualdade, pois a função logarítmica de base 10 é crescente, obtém-se",
+   [
+    "eq",
+    "n \\cdot \\log 4 > 4 \\Rightarrow n > \\frac{4}{0,6020} \\approx 6,64"
+   ],
+   "Como n é um número inteiro de execuções, o menor valor que satisfaz a condição é $n = 7$. De fato, com 6 execuções ainda restariam cerca de 0,0024 kg de sal, e somente na 7ª a quantidade fica abaixo de 0,001 kg.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_39": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O volume de um prisma é o produto da área da base pela altura, que, no prisma reto, é a aresta lateral. A base é um hexágono regular de lado $0,6$ m, que pode ser decomposto em seis triângulos equiláteros de mesmo lado. Assim, a área da base do prisma inteiro é",
+   [
+    "eq",
+    "A_{b} = 6 \\cdot \\frac{(0,6)^{2}\\sqrt{3}}{4} = 0,54\\sqrt{3}"
+   ],
+   "em m². O cocho corresponde à metade do prisma, cortado por um plano que passa por dois vértices opostos do hexágono; sua base é, portanto, um trapézio com metade dessa área, $0,27\\sqrt{3}$ m². Multiplicando pela aresta lateral de 10 m, a capacidade do cocho é",
+   [
+    "eq",
+    "V = 0,27\\sqrt{3} \\cdot 10 = 2,7\\sqrt{3}"
+   ],
+   "em m³. Como $1$ m³ corresponde a $1000$ litros, a capacidade máxima do cocho é $2700\\sqrt{3}$ litros.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_40": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A função $f(x) = x^{2}$, com $0 \\le x \\le 2$, é crescente e tem imagem $[0, 4]$; por isso é bijetora nesse intervalo e admite inversa. Isolando x em $y = x^{2}$ com $x \\ge 0$, obtém-se $x = \\sqrt{y}$, de modo que $g(x) = \\sqrt{x}$, definida para $0 \\le x \\le 4$. Então",
+   [
+    "eq",
+    "h(x) = g(x + 1) + 2 = \\sqrt{x + 1} + 2"
+   ],
+   "O gráfico de h é o da raiz quadrada deslocado uma unidade para a esquerda e duas unidades para cima; o domínio passa a ser $-1 \\le x \\le 3$. Como a função raiz quadrada é crescente, h também é crescente, e seu gráfico tem a concavidade voltada para baixo, crescendo cada vez mais devagar. Além disso, o ponto em que o gráfico corta o eixo y é $h(0) = \\sqrt{1} + 2 = 3$. Entre as figuras, a única com curva crescente, concavidade para baixo e intersecção com o eixo y na ordenada 3 é a Figura 1.",
+   "Resposta: alternativa C."
+  ],
+  "obs": "As figuras mostram as curvas apenas a partir de x = 0; a Figura 1 é a que 'melhor representa', como pede o enunciado.",
+  "nota": "Como o domínio de $h$ é $[-1, 3]$, o gráfico completo começaria no ponto $(-1, 2)$ e terminaria em $(3, 4)$; as figuras mostram apenas o trecho com $x \\ge 0$. Por isso o enunciado pede a figura que melhor representa o gráfico, e a Figura 1 é a única com o formato e a intersecção com o eixo $y$ corretos."
+ },
+ "2013-2D2_31": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Pelo gráfico, a receita R passa pela origem e pelo ponto $(1000, 18000)$, de modo que cada unidade vendida gera $\\frac{18000}{1000} = 18$ reais, e $R(q) = 18q$. O custo C tem valor fixo de 6000 reais quando $q = 0$ e passa por $(500, 12000)$; sua taxa de variação é $\\frac{12000 - 6000}{500} = 12$ reais por unidade, e $C(q) = 12q + 6000$. As duas retas se cruzam em $q = 1000$, que é o ponto de equilíbrio, o que confere com o gráfico.",
+   "O lucro é a diferença entre receita e custo, $L(q) = R(q) - C(q) = 6q - 6000$. Para que o lucro mensal seja de pelo menos R\\$ 30.000,00, é preciso que",
+   [
+    "eq",
+    "6q - 6000 \\ge 30000 \\Rightarrow q \\ge 6000"
+   ],
+   "Logo, a menor quantidade é $M = 6000$, que pertence ao intervalo $(5200, 6200]$.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ }
+}

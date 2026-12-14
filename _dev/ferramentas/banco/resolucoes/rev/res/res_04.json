@@ -1,0 +1,109 @@
+{
+ "2016-2D1_01": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A classificação dos animais quanto à excreta nitrogenada está ligada ao ambiente em que vivem e à disponibilidade de água. A **amônia** é muito tóxica e muito solúvel, por isso só pode ser eliminada por animais que dispõem de grande quantidade de água para diluí-la, como a maioria dos peixes ósseos, entre eles o baiacu (amoniotélicos). A **ureia** é menos tóxica e pode ser concentrada na urina com gasto moderado de água; é a excreta típica de mamíferos e de anfíbios adultos, como o sapo e a rã (ureotélicos).",
+   "O **ácido úrico** é pouco tóxico e praticamente insolúvel, sendo eliminado em forma pastosa, com perda mínima de água. Ele é a excreta de aves, répteis e insetos, animais cujo desenvolvimento ocorre em ovo com casca, onde a excreta precisa ficar armazenada sem intoxicar o embrião. O gavião, como ave, é uricotélico. Assim, a sequência ureia, amônia e ácido úrico corresponde a sapo, baiacu e gavião.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2016-2D1_04": {
+  "resp": "C",
+  "conf": "media",
+  "r": [
+   "A quantidade de cada organela em uma célula reflete a atividade que essa célula desempenha. Os leucócitos participam da defesa do organismo e, para isso, sintetizam grande quantidade de proteínas: os linfócitos B, ao se diferenciarem em plasmócitos, produzem e secretam anticorpos, e os fagócitos fabricam as enzimas digestivas que abastecem seus lisossomos. Toda essa síntese proteica ocorre nos ribossomos aderidos ao **retículo endoplasmático granuloso** (rugoso), que por isso é muito desenvolvido nessas células.",
+   "A célula muscular, por sua vez, realiza contrações contínuas, processo que consome grande quantidade de ATP, tanto no deslizamento dos filamentos de actina e miosina quanto no bombeamento de íons cálcio. Esse ATP é produzido principalmente pela respiração celular aeróbia, que ocorre nas **mitocôndrias**; por isso as fibras musculares, sobretudo as cardíacas e as de contração lenta, são muito ricas nessa organela.",
+   "Resposta: alternativa C."
+  ],
+  "obs": "Gabarito oficial defensável, mas discutível: leucócitos fagocitários são lembrados pela abundância de lisossomos e o retículo sarcoplasmático (não granuloso) é marcante na fibra muscular. A resolução sustenta C pela síntese proteica (anticorpos e enzimas lisossômicas no RER) e pela demanda energética muscular.",
+  "nota": "A associação é discutível: leucócitos fagocitários costumam ser lembrados pela abundância de lisossomos, e a fibra muscular também tem retículo endoplasmático não granuloso (retículo sarcoplasmático) muito desenvolvido. Porém, nenhuma alternativa combina essas duas características corretamente, e a alternativa oficial se sustenta pela intensa síntese proteica de leucócitos como os plasmócitos e pela grande demanda energética da célula muscular."
+ },
+ "2016-2D1_05": {
+  "resp": "D",
+  "conf": "baixa",
+  "r": [
+   "Fruto é o ovário desenvolvido após a fecundação, e a semente é o óvulo fecundado e desenvolvido. Isso já mostra que a afirmativa IV é falsa: o grão de pólen apenas leva os gametas masculinos até o óvulo; o fruto não se forma a partir dele, mas da parede do ovário. A afirmativa II é correta: no caju, a parte suculenta que comemos é o pedúnculo floral desenvolvido, um **pseudofruto**, enquanto o fruto verdadeiro é a castanha, originada do ovário. A afirmativa III também é correta: a amora resulta do desenvolvimento de uma inflorescência inteira, em que cada pequena flor forma um pequeno fruto, e o conjunto constitui uma **infrutescência**.",
+   "Na afirmativa I, a classificação em deiscentes e indeiscentes é aplicada aos **frutos secos**, conforme se abram ou não para liberar as sementes. O pimentão, porém, é um fruto carnoso (baga), de modo que não pertence a esse grupo de classificação, e a afirmativa coloca na mesma categoria um fruto carnoso e um fruto seco (o grão de milho, uma cariopse). Por essa imprecisão, a afirmativa é considerada incorreta, restando como corretas apenas II e III.",
+   "Resposta: alternativa D."
+  ],
+  "obs": "Questão discutível: muitos livros dizem que frutos carnosos também são indeiscentes, e o milho (cariopse) é de fato indeiscente; por esse critério a afirmativa I seria correta e a resposta seria B. A resolução usa o argumento de que deiscente/indeiscente é classificação de frutos secos. Recomendo revisão humana.",
+  "nota": "Muitos livros didáticos classificam todos os frutos carnosos como indeiscentes, e o grão de milho (cariopse) é, de fato, um fruto seco indeiscente; por esse critério, a afirmativa I seria verdadeira e a resposta passaria a ser I, II e III. O gabarito oficial adota o critério de que a classificação em deiscentes e indeiscentes se aplica aos frutos secos, o que torna a afirmativa I incorreta por incluir o pimentão."
+ },
+ "2016-2D1_07": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A figura remete ao rompimento de barragens de rejeitos de mineração em Mariana (MG), que despejou um enorme volume de lama sobre o vale do rio Doce. Esse tipo de desastre tem efeitos amplos: os rejeitos podem infiltrar-se e contaminar lençóis freáticos e solos, a lama depositada no leito dos rios forma uma camada compacta que altera a profundidade dos cursos de água e soterra nascentes, e os resíduos tornam a água imprópria para o consumo, comprometendo o abastecimento das cidades.",
+   "Sobre a biodiversidade, o efeito é o oposto de um aumento. A lama soterra a vegetação ribeirinha, destrói hábitats, aumenta a turbidez da água (o que reduz a fotossíntese do fitoplâncton e a oxigenação) e mata peixes e outros organismos em grande escala. O desequilíbrio resultante reduz a diversidade de espécies, e a área degradada, quando volta a ser ocupada, tende a ser colonizada por poucas espécies oportunistas, não por uma comunidade mais diversa. Por isso, a afirmação incorreta é a que prevê aumento da diversidade animal.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2017-2_02": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A afirmativa I está correta: nos cruzamentos de Mendel com ervilhas, cada característica era determinada por um par de alelos com dominância completa, de modo que o F1 heterozigoto apresentava o fenótipo de um dos progenitores. A afirmativa II está incorreta: na boca-de-leão há **dominância incompleta**, e o F1 é rosa justamente porque o heterozigoto tem fenótipo intermediário. Por isso, no cruzamento dos híbridos F1 (VB × VB), o F2 apresenta proporção fenotípica de 1 vermelha : 2 rosas : 1 branca, igual à proporção genotípica, e não 3 : 1.",
+   "A afirmativa III está correta: no sistema MN, os alelos $L^{M}$ e $L^{N}$ se expressam ao mesmo tempo no heterozigoto, que apresenta os dois antígenos nas hemácias (grupo MN), o que caracteriza **codominância**. A afirmativa IV também está correta: no di-hibridismo com segregação independente, o cruzamento VvRr × VvRr produz a proporção fenotípica clássica de 9 : 3 : 3 : 1. São corretas, portanto, I, III e IV.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2017-2_03": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O esquema mostra que a orizalina impede a formação das fibras do fuso. Sem o fuso, as cromátides irmãs se separam, mas não migram para polos opostos, e a célula não se divide: todo o material duplicado fica em um único núcleo, que passa a ter o dobro de conjuntos cromossômicos. É uma forma de induzir **poliploidia**, e células poliploides costumam ter núcleo e citoplasma maiores, o que pode resultar em órgãos maiores, como folhas e flores, permitindo selecionar características desejáveis. A afirmativa I está correta.",
+   "A afirmativa II está incorreta, pois na anáfase da mitose o que se separa são as **cromátides irmãs** de cada cromossomo; a separação de cromossomos homólogos ocorre na anáfase I da meiose. A afirmativa III está correta: a célula diploide tem dois conjuntos cromossômicos, e o esquema indica 14 cromossomos, ou seja, $2n = 14$ e $n = 7$. A afirmativa IV está incorreta: ao duplicar o material de uma célula diploide sem dividi-la, obtém-se uma célula tetraploide, como o próprio esquema indica, com quatro conjuntos de 7 cromossomos.",
+   [
+    "eq",
+    "4n = 4 \\cdot 7 = 28"
+   ],
+   "O número 28 está certo, mas ele corresponde a 4 conjuntos, e não a 7. São corretas apenas I e III.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2017-2_06": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A teoria de Dixon, também chamada de teoria da coesão-tensão, explica a subida da seiva bruta pelo xilema a partir das folhas. Quando os estômatos se abrem, a água evapora das células do mesofilo e sai pela **transpiração**. Essa perda gera uma tensão (pressão negativa) que puxa a água dos vasos do xilema da folha, e essa sucção se transmite até as raízes porque as moléculas de água estão unidas por pontes de hidrogênio, formando uma coluna contínua (**coesão**), que também se prende às paredes dos vasos (adesão).",
+   "Os dois pontos centrais da teoria são, portanto, a sucção exercida pela transpiração foliar e a coesão entre as moléculas de água no interior do xilema, exatamente o que aparece na explicação do grupo 3.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2017-2_07": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Se um patógeno diminuir as populações da ave polinizadora, as espécies que dependem da polinização para produzir sementes terão a reprodução sexuada prejudicada. A espécie que responderia melhor é aquela que menos depende da ave e que mais investe em reprodução assexuada, pois esta não precisa de polinizador.",
+   "A análise conjunta da tabela mostra que a espécie A é a que menos atrai a ave: tem o menor volume de néctar (4,93 µL) e o menor número de visitas por flor (0,22), e sua produção de sementes por flor já é muito baixa (2,2), de modo que pouco perderia com a falta do polinizador. Ao mesmo tempo, ela apresenta, com grande folga, o maior número de ramos enraizados por grama de massa da parte aérea (0,673), o que indica que sua reprodução se apoia principalmente na propagação vegetativa. As espécies B, C e D, ao contrário, investem muito em néctar, recebem mais visitas e produzem muitas sementes, mostrando forte dependência da ave. A espécie A, que corresponde à alternativa B, seria a menos afetada.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_01": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "As barreiras reprodutivas são classificadas em pré-zigóticas, que impedem o acasalamento ou a fecundação, e pós-zigóticas, que atuam depois da formação do zigoto, tornando o híbrido inviável ou estéril. Na situação I, as cobras vivem na mesma região, mas em ambientes diferentes (água e terra), o que é um isolamento de hábitat, pré-zigótico. Na situação IV, os gambás têm épocas de reprodução diferentes, o que caracteriza isolamento temporal, também pré-zigótico.",
+   "Na situação II, as salamandras chegam a formar híbridos, mas a maioria não completa o desenvolvimento e os sobreviventes são frágeis; como o problema surge depois da formação do zigoto, trata-se de uma **barreira pós-zigótica** (inviabilidade do híbrido). Na situação III, o acasalamento depende de um ritual de corte exclusivo da espécie, como o macho exibir a pata azul; indivíduos de outras espécies não reconhecem esse sinal, o que caracteriza uma **barreira pré-zigótica comportamental**. A sequência pedida é, portanto, II e III.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_02": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A charge cita dengue, zika e febre amarela e mostra um mosquito sobre um pneu com água parada, ambiente típico de criação de larvas. As três doenças são causadas por **vírus** (arbovírus), que não são procariotos nem protistas; esses vírus são os agentes etiológicos, isto é, os causadores das doenças.",
+   "O que essas doenças têm em comum é a forma de transmissão: os vírus são transmitidos pela picada de fêmeas de mosquitos, principalmente o \\it{Aedes aegypti} nas áreas urbanas (a febre amarela silvestre também é transmitida por mosquitos dos gêneros \\it{Haemagogus} e \\it{Sabethes}). O inseto, portanto, não causa a doença, mas atua como **vetor**, levando o vírus de um hospedeiro a outro. Por isso, eliminar criadouros com água parada é a principal medida de prevenção.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

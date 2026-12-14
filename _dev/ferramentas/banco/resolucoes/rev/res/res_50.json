@@ -1,0 +1,103 @@
+{
+ "2026-2_43": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Alotropia é o fenômeno em que um mesmo elemento químico forma substâncias simples diferentes, que se distinguem pelo arranjo dos átomos e, por isso, pelas propriedades físicas. No caso do carbono, os principais alótropos são o diamante, o grafite, o grafeno e os fulerenos, e o que os diferencia é justamente a maneira como os átomos de carbono estão ligados entre si.",
+   "No diamante, cada átomo de carbono faz quatro ligações simples com outros quatro átomos de carbono, dispostos nos vértices de um tetraedro. Essa geometria corresponde à hibridação sp^{3} e dá origem a uma rede cristalina covalente tridimensional, contínua em todas as direções. É essa rede que explica a dureza extrema do diamante e sua baixa condutividade elétrica: todos os elétrons de valência estão presos em ligações sigma localizadas, sem elétrons livres para conduzir corrente. No grafite e no grafeno, ao contrário, cada carbono está ligado a apenas três outros, com hibridação sp^{2}, formando camadas planas de anéis hexagonais; os elétrons pi deslocalizados nessas camadas tornam o grafite bom condutor, e as camadas, presas umas às outras por forças fracas, deslizam com facilidade. Os fulerenos também apresentam carbonos sp^{2}, organizados em estruturas fechadas, como a do C_{60}.",
+   "Dessa forma, o que distingue o diamante dos demais alótropos citados é a estrutura cristalina tetraédrica com carbonos de hibridação sp^{3}. Vale lembrar que o diamante de laboratório, obtido por HPHT ou CVD, tem exatamente a mesma estrutura química do natural: não se trata de cadeias lineares, e sim da mesma rede tridimensional.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2026-2_44": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Os sais de sódio dissolvidos no plasma estão dissociados em íons, e o Na^{+} é o principal cátion do meio extracelular. As propriedades coligativas, entre elas a pressão osmótica, dependem do número de partículas de soluto dispersas na solução, e não da natureza dessas partículas. Por isso, um eletrólito forte como o NaCl tem efeito coligativo ainda maior do que um soluto molecular na mesma concentração, já que cada fórmula unitária libera dois íons.",
+   "Quando a ingestão de sódio é excessiva, a concentração de Na^{+} no plasma aumenta, o que eleva a osmolaridade do sangue e, consequentemente, sua pressão osmótica. O plasma passa a ser hipertônico em relação ao meio intracelular, de modo que a água tende a sair das células por osmose, e não a entrar nelas. Além disso, o gradiente de concentração de Na^{+} entre o interior e o exterior das células é a base da propagação dos impulsos nervosos e da contração do músculo cardíaco; sua alteração interfere na condução nervosa e no ritmo do coração, o que se soma ao aumento da pressão arterial citado no texto.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2011-2D1_58": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A Sociologia clássica se formou com três grandes matrizes teóricas, a de Émile Durkheim, a de Max Weber e a de Karl Marx, cada uma com uma concepção própria de sociedade. Para Durkheim, a sociedade é uma realidade **sui generis**, que não se reduz à soma dos indivíduos: os fatos sociais são exteriores a cada pessoa, anteriores a ela e exercem sobre ela uma força coercitiva. É por isso que a ideia de sociedade como mera soma de interesses individuais é estranha ao seu pensamento, assim como a de estruturas existindo de modo independente dos indivíduos é própria dele, e não de Weber, que parte do sentido da ação social. Marx, por sua vez, situa nas relações materiais de produção, e não nas ideias, o motor da transformação social.",
+   "A preocupação central de Durkheim era compreender o que mantém a sociedade unida. Sua resposta é a **solidariedade social**, que tem natureza moral: ela se sustenta quando os indivíduos estão integrados a grupos (família, escola, corporações profissionais, religião) e regulados por um conjunto de valores, normas e costumes compartilhados, a consciência coletiva. Nas sociedades tradicionais predomina a solidariedade mecânica, baseada na semelhança; nas modernas, a solidariedade orgânica, baseada na divisão do trabalho e na interdependência. Quando integração e regulação enfraquecem, surge a anomia, que Durkheim via como uma ameaça à coesão social.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_58": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A Sociologia distingue **problema social** de **problema sociológico**. Problema social é uma situação vivida e percebida pela sociedade como algo indesejável, que gera sofrimento, denúncia e cobrança de solução, como a falta de atendimento médico retratada na letra da música. Esse tipo de problema pertence ao terreno da experiência cotidiana e do debate público, e não depende de um marco institucional específico, como a criação de convênios ou do SUS, para existir.",
+   "Já o problema sociológico é uma construção do pesquisador: é a transformação de uma questão da realidade em objeto de investigação científica, com conceitos, método, coleta de dados e análise que buscam explicar suas causas, suas relações e seus efeitos. A simples divulgação de uma situação, por mais ampla que seja, como ocorre numa canção de sucesso, não a converte em problema sociológico; o que faz essa conversão é a análise científica. Assim, a precariedade do atendimento denunciada pela música poderá se tornar um problema sociológico quando as condições de atendimento dos hospitais brasileiros forem estudadas de forma sistemática pelas Ciências Sociais.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2016-2D1_53": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Para Durkheim, a sociedade moderna, marcada pela divisão do trabalho social, deveria produzir uma solidariedade orgânica, baseada na interdependência entre funções diferentes. No entanto, as transformações rápidas da industrialização do século XIX fizeram com que a economia se expandisse sem que surgissem regras morais capazes de acompanhá-la. É a esse estado de falta de normas, ou de normas fracas e incapazes de orientar a conduta, que Durkheim chama de **anomia**.",
+   "Os conflitos entre capital e trabalho, para o autor, não eram a expressão de uma contradição essencial do sistema, como em Marx, mas um sintoma desse estado anômico: as relações econômicas ficaram desreguladas porque faltavam instituições que exercessem autoridade moral sobre os indivíduos, limitando seus desejos e definindo direitos e deveres recíprocos. Por isso Durkheim propôs o fortalecimento das corporações profissionais como grupos intermediários capazes de exercer esse poder moral. A anomia, portanto, caracteriza-se pela ausência de instituições capazes de regular moralmente os indivíduos, e não por excesso de regulação estatal nem pelo reforço da solidariedade mecânica.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_56": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O materialismo histórico de Marx e Engels afirma que as condições materiais de existência, isto é, a forma como os homens produzem sua vida, constituem a base sobre a qual se erguem as formas políticas, jurídicas e ideológicas. Nesse trecho da carta, porém, Engels reconhece que ele e Marx, na polêmica contra o idealismo, enfatizaram tanto a derivação das ideias a partir dos fatos econômicos que abriram espaço para uma leitura simplificada da teoria.",
+   "Essa leitura é o que ele chama de concepção vulgar de causa e efeito como polos opostos e rígidos: a economia seria uma causa que produz mecanicamente as ideias, e estas seriam apenas efeitos passivos. Engels adverte contra essa interpretação porque o método do materialismo histórico é **dialético**: base econômica e superestrutura estão em interação recíproca, e as ideias, as instituições e as ações políticas também retroagem sobre as condições materiais, ainda que a economia seja determinante em última instância. O risco apontado, portanto, é o de o materialismo histórico tornar-se mecanicista e deixar de ser dialético.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2021-2G_88": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O estudo citado mostra que, mesmo com um sistema educacional que garantisse a todos o ensino médio completo, a desigualdade de renda teria caído muito pouco. Isso contraria a visão de que a escola, por si só, seria o principal instrumento de mobilidade social e de redução das desigualdades, uma ideia associada à crença na meritocracia escolar.",
+   "A Sociologia da educação, sobretudo a partir de Pierre Bourdieu, oferece uma explicação para esse resultado. A escola não atua sobre indivíduos que partem do mesmo ponto: os alunos chegam a ela com volumes diferentes de capital econômico, social e cultural, herdados da família, e a instituição tende a valorizar justamente os saberes, a linguagem e os comportamentos das classes dominantes. Além disso, quando a escolaridade se generaliza, os diplomas perdem parte de seu valor relativo, e as vantagens das classes mais favorecidas se deslocam para outros mecanismos. Dessa forma, o sistema escolar, apresentado como neutro e meritocrático, acaba legitimando e reproduzindo a estrutura social existente, o que explica por que a expansão do ensino, isoladamente, tem impacto limitado sobre a pobreza e a desigualdade.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2023-2_81": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A notícia revela um paradoxo da sociedade contemporânea. A empresa em questão é símbolo da economia digital, da logística automatizada e da inovação tecnológica, mas admite que parte de seus trabalhadores enfrenta jornadas tão intensas que não há tempo nem para ir ao banheiro. Trata-se de uma condição que lembra a exploração do trabalho nas fábricas dos primórdios da Revolução Industrial, quando não havia limites à jornada nem garantias mínimas aos operários.",
+   "A Sociologia do trabalho interpreta esse quadro como parte do processo de reestruturação produtiva das últimas décadas, marcado pela flexibilização dos vínculos, pela desregulamentação das relações trabalhistas, pelo enfraquecimento dos sindicatos e pela intensificação do ritmo de trabalho controlado por metas e algoritmos. O avanço técnico, em vez de aliviar o esforço do trabalhador, convive com a precarização e até a aprofunda. A situação é, portanto, um testemunho de como a sociedade atual produz ao mesmo tempo modernização e regressão das condições de trabalho.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2025-2_85": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Segundo o texto, a visão racista que historicamente estrutura a sociedade brasileira negou às práticas da macumba o estatuto de religião e de conhecimento, como se os povos da diáspora negra fossem incapazes de produzir cosmogonias, isto é, explicações elaboradas sobre a origem e a ordem do mundo, restando a eles apenas práticas curativas. Luiz Simas denuncia exatamente esse enquadramento, e o texto mostra que hoje a macumba é reivindicada por intelectuais como uma epistemologia negra decolonial.",
+   "As Ciências Sociais se diferenciam do senso comum por desnaturalizar a realidade social: elas questionam as classificações tidas como óbvias e mostram que são construções históricas, muitas vezes marcadas por relações de poder. Aplicado a esse caso, desnaturalizar significa reconhecer que a desqualificação da macumba como superstição ou culto demoníaco é produto do racismo, e não uma verdade sobre essas práticas. Cabe às Ciências Sociais, portanto, compreendê-la como uma forma legítima de saber, com sua própria lógica e sua própria visão de mundo, rompendo com as concepções racistas, e não buscar desfazer crenças religiosas ou desqualificar conhecimentos por sua origem social.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2026-2_62": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Os dois textos divergem quanto ao alcance do conceito. O Texto I entende o fascismo como uma categoria histórica, uma forma excepcional do Estado capitalista que surgiu no período entre as duas guerras mundiais e não pode se repetir, porque as condições que o tornaram possível desapareceram. O Texto II, ao contrário, admite que existam hoje ideologia e movimento neofascistas, ainda que sem um regime fascista instalado, e define o fascismo como um movimento reacionário de massa enraizado nas classes intermediárias.",
+   "Apesar dessa diferença, há um ponto comum. No Texto I, o fascismo irrompe quando a democracia burguesa, modo ideal de dominação capitalista, entra em grave crise, e se volta contra as organizações operárias. No Texto II, ele é marcado por um nacionalismo autoritário, pelo culto da violência, pela eleição da esquerda como inimiga e pelo objetivo de implantar um governo antidemocrático, antioperário e antipopular diante de uma crise política. Em ambos, portanto, o fascismo aparece como uma resposta autoritária, situada à direita do espectro político, à crise da democracia liberal, e não como uma variante dela ou como um governo sustentado pelo sistema de representação burguês.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ }
+}

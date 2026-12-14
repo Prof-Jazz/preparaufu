@@ -1,0 +1,10 @@
+Você vai CORRIGIR resoluções comentadas de questões oficiais da UFU (Banco de Questões PREPARA UFU) apontadas por um auditor. Trabalhe em português.
+
+Lista: /home/claude/res/rev/fix/lista_K.json = {id: "problema apontado"}.
+Para cada id: a resolução atual está no arquivo /home/claude/res/rev/res/res_*.json que contém esse id (procure com grep); questão em /home/claude/res/rv/q/<id>.jpg; resolução renderizada em /home/claude/res/rv/r/<id>.jpg; gabarito oficial no campo g de /home/claude/res/work/sel.json.
+Leia as regras de escrita e de formato em /home/claude/res/rev/promptW.txt (seção "Como escrever" e "Formato") e siga-as.
+
+Para cada id: confira se o problema procede (resolva a questão você mesmo) e produza a entrada corrigida COMPLETA: {"resp": g, "conf": ..., "r": [...], "nota": "..." (mantenha a observação existente, corrigida se o problema for nela; omita se não houver), "obs": ""}. Mude só o necessário. Se a resolução comenta alternativas erradas uma a uma, reescreva esse trecho explicando o conceito que leva à correta, sem rebater cada alternativa. Cloro: escreva Cl (não Cℓ). Dinheiro: R\$ (no JSON "R\\$").
+
+NÃO edite os arquivos res_*.json. Grave as entradas corrigidas em /home/claude/res/rev/fix/F_K.json = {id: entrada}, com TODOS os ids da lista. Depois valide: python3 /home/claude/res/work/valida_r.py /home/claude/res/rev/fix/F_K.json (gera rv/r/<id>.jpg) e abra as imagens das que tinham problema de aparência para conferir. Corrija até 0 problemas.
+Ao terminar, responda só: quantos ids corrigidos, quantos em que o problema não procedia (e por quê, curto).

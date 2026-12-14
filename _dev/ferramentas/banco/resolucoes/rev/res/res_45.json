@@ -1,0 +1,125 @@
+{
+ "2019-2D2_48": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A nicotina, cuja fórmula estrutural aparece no enunciado, é uma substância orgânica formada por dois anéis: um anel aromático do tipo piridina e um anel saturado do tipo pirrolidina, este último com um nitrogênio ligado a um grupo metila. Nos dois anéis, o nitrogênio está ligado diretamente a átomos de carbono, sem a presença de carbonila vizinha, o que caracteriza a função **amina**; o nitrogênio do anel saturado, ligado a três carbonos, corresponde a uma amina terciária. Por ter caráter básico, típico das aminas, a nicotina forma sais e é absorvida com facilidade pelo organismo.",
+   "No organismo, a nicotina atua sobre o sistema nervoso, estimulando a liberação de substâncias ligadas à sensação de prazer, o que explica a dependência química. Como ela é o componente que mantém o fumante preso ao hábito, contribui de forma indireta para a exposição contínua dos pulmões à fumaça e, portanto, para o enfisema pulmonar ilustrado na figura, no qual os septos alveolares se rompem e a área de troca gasosa diminui. Vale lembrar ainda que o monóxido de carbono é muito danoso, pois se liga à hemoglobina com afinidade muito maior que o oxigênio, e que o alcatrão é uma mistura de muitas substâncias, e não uma substância simples.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_49": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Os três experimentos usam a mesma massa de carbonato de cálcio e a mesma quantidade de ácido sulfúrico; o que muda é apenas o estado de divisão do sólido: uma placa inteira no experimento I, pedaços no experimento II e pó no experimento III. A reação ocorre na superfície do sólido, onde as partículas do ácido colidem com o carbonato:",
+   [
+    "ctr",
+    "CaCO_{3}(s) + H_{2}SO_{4}(aq) → CaSO_{4}(s) + H_{2}O(ℓ) + CO_{2}(g)"
+   ],
+   "Quanto mais dividido o sólido, maior a **superfície de contato** e maior o número de colisões efetivas por unidade de tempo, o que aumenta a rapidez da reação. Por isso, a ordem de rapidez é III > II > I, e a placa, com a menor superfície exposta, é a que leva mais tempo para liberar a mesma quantidade de gás carbônico.",
+   "Como as quantidades dos reagentes são iguais e a reação é a mesma nos três casos, depois da reação total o volume de CO_{2} coletado na seringa é o mesmo em todos os experimentos. A superfície de contato altera apenas a velocidade, e não a quantidade de produto formado nem a natureza dos produtos.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_50": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Em uma substância pura, a fusão e a ebulição ocorrem a temperatura constante, e o gráfico de aquecimento apresenta patamares horizontais nessas mudanças de estado. No gráfico da liga de ouro e cobre, isso não acontece: durante a fusão, a temperatura continua subindo entre o início e o fim da fusão, e o mesmo ocorre entre o início e o fim da ebulição. Os trechos correspondentes às mudanças de estado são inclinados, e não horizontais.",
+   "Esse comportamento é típico das **misturas comuns**: à medida que a mudança de estado avança, a composição das fases se altera e a temperatura necessária para continuar o processo também muda. Assim, a liga não tem um ponto de fusão e um ponto de ebulição definidos, mas sim um intervalo de fusão e um intervalo de ebulição, cujos valores dependem da proporção entre ouro e cobre na mistura.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2020-2_73": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Os detergentes são misturas que têm como componentes principais os **tensoativos**, compostos orgânicos cujas moléculas apresentam uma longa cadeia carbônica apolar e uma extremidade polar ou iônica, como um grupo sulfonato. Essa estrutura anfifílica permite que a parte apolar interaja com óleos e gorduras, enquanto a parte polar interage com a água.",
+   "Em contato com a sujeira gordurosa, as moléculas do detergente se organizam em micelas: as cadeias apolares envolvem as gotículas de óleo e as extremidades polares ficam voltadas para a água. Dessa forma, o óleo fica disperso na água, ou seja, é **emulsionado**, e pode ser removido no enxágue. O sabão age pelo mesmo mecanismo, justamente por ter uma parte polar além da cadeia apolar; já a água sanitária tem como princípio ativo o hipoclorito de sódio, e não o cloreto de sódio.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2020-2_74": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O ferro é um metal, e suas propriedades decorrem da ligação metálica: os átomos ficam organizados em um retículo cristalino de cátions imersos em um \"mar\" de elétrons livres. Como essa ligação não é direcional, as camadas de átomos podem deslizar umas sobre as outras quando o metal é golpeado ou pressionado, sem que o material se rompa, pois os elétrons livres continuam mantendo os cátions unidos.",
+   "Essa propriedade é a **maleabilidade**, a capacidade de o metal deformar-se sem quebrar, podendo ser transformado em lâminas e moldado em ferramentas, armas e utensílios, exatamente o tipo de trabalho realizado pelos ferreiros africanos. Os mesmos elétrons livres explicam a alta condutividade térmica e elétrica do ferro; além disso, ele raramente é encontrado puro na natureza, sendo extraído de minérios como a hematita.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2020-2_75": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O gás cianídrico é o cianeto de hidrogênio, de fórmula HCN, formado por hidrogênio, carbono e nitrogênio. O carbono central faz uma ligação simples com o hidrogênio e uma ligação tripla com o nitrogênio, todas **covalentes**, já que envolvem compartilhamento de elétrons entre não metais:",
+   [
+    "ctr",
+    "H–C≡N"
+   ],
+   "Como o carbono não tem pares de elétrons livres e está ligado a apenas dois átomos, os domínios eletrônicos ao seu redor se dispõem a 180°, e a molécula é **linear**. O HCN é altamente letal porque o íon cianeto se liga ao ferro da enzima citocromo c oxidase, bloqueando a respiração celular: mesmo com oxigênio disponível no sangue, as células deixam de utilizá-lo, o que leva rapidamente à morte.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2020-2_76": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A ketamina possui um **carbono quiral**, o carbono do anel ligado ao grupo fenil com cloro, ao grupo NH–CH_{3}, à carbonila e ao CH_{2} do anel, quatro ligantes diferentes. Por isso, apresenta isomeria óptica, com dois enantiômeros, identificados na figura como S e R. Cada enantiômero isolado é opticamente ativo: um desvia o plano da luz polarizada para a direita e o outro, no mesmo ângulo, para a esquerda.",
+   "O texto informa, porém, que a ketamina comercial é vendida como **mistura racêmica**, com quantidades iguais dos dois enantiômeros. Nessa mistura, o desvio provocado por um isômero é exatamente compensado pelo desvio oposto do outro, e o efeito final é nulo. Assim, a substância comercial apresenta isomeria óptica, mas é opticamente inativa: não desvia a luz polarizada que incide sobre ela.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2020-2_77": {
+  "resp": "A",
+  "conf": "media",
+  "r": [
+   "Na pilha seca, o envoltório de zinco é o polo negativo, o **ânodo**: o zinco sofre oxidação e perde elétrons, que saem pelo circuito externo. A barra de grafite é o polo positivo, o **cátodo**; ela não reage, apenas conduz os elétrons até o dióxido de manganês, que é a espécie que sofre redução em meio ácido fornecido pelo cloreto de amônio:",
+   [
+    "ctr",
+    "Zn(s) → Zn^{2+}(aq) + 2e^{-}"
+   ],
+   [
+    "ctr",
+    "2MnO_{2} + 2NH_{4}^{+} + 2e^{-} → Mn_{2}O_{3} + 2NH_{3} + H_{2}O"
+   ],
+   "No dióxido de manganês, o manganês tem número de oxidação +4 e, no Mn_{2}O_{3}, passa a +3, recebendo os elétrons liberados pelo zinco. Somando as duas semirreações, os elétrons se cancelam e obtém-se a reação global, em que o zinco forma Zn^{2+}, o MnO_{2} forma Mn_{2}O_{3} e os íons amônio liberam amônia, além de água. O papel do cloreto de amônio é de eletrólito, conduzindo íons, e não elétrons, e a pasta de carvão serve para melhorar a condutividade, sem formar gás carbônico.",
+   "Resposta: alternativa A."
+  ],
+  "obs": "A equação global da alternativa A omite a H2O nos produtos (fica desbalanceada em O e H); a resolução apresenta a equação completa. Demais alternativas são claramente erradas, então A é a melhor resposta.",
+  "nota": "A equação global escrita na alternativa oficial omite a H_{2}O entre os produtos e, por isso, não está balanceada em oxigênio e hidrogênio; além disso, o MnO_{2} aparece como aquoso, embora seja sólido. A equação completa é a apresentada na resolução, e a descrição de ânodo e cátodo na alternativa está correta, enquanto as demais trazem erros conceituais, o que mantém o gabarito oficial."
+ },
+ "2020-2_78": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Na Etapa 01, a solução aquosa de amônia é básica, pois a amônia reage com a água produzindo íons hidróxido:",
+   [
+    "ctr",
+    "NH_{3}(aq) + H_{2}O(ℓ) ⇌ NH_{4}^{+}(aq) + OH^{-}(aq)"
+   ],
+   "A fenolftaleína é um indicador ácido-base incolor em meio ácido ou neutro e rósea em meio básico, com viragem por volta de pH 8 a 10. Como a concentração de OH^{-} é suficiente, a solução fica rósea, e essa coloração se deve à presença do indicador; a fenolftaleína não altera o pH nem neutraliza a base, apenas sinaliza o meio.",
+   "Na Etapa 02, o nitrato de amônio, NH_{4}NO_{3}, é um sal solúvel que libera íons NH_{4}^{+}. Pelo **efeito do íon comum**, o aumento da concentração de NH_{4}^{+} desloca o equilíbrio acima para a esquerda, consumindo íons OH^{-}. O pH diminui e a coloração rósea fica mais fraca, podendo até desaparecer. Assim, a mudança de cor observada é consequência do deslocamento do equilíbrio químico.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2020-2_79": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O texto mostra que o alcatrão é uma mistura de milhares de substâncias, entre elas fenóis, nitrosaminas, íons de metais como arsênio, cádmio e níquel e hidrocarbonetos policíclicos aromáticos. Vários desses componentes são reconhecidamente tóxicos e **cancerígenos**: as nitrosaminas e os hidrocarbonetos policíclicos aromáticos podem danificar o DNA e iniciar tumores, e os metais pesados se acumulam no organismo, causando danos a diversos órgãos.",
+   "Há tanto substâncias orgânicas, como fenóis e hidrocarbonetos, quanto inorgânicas, como os íons metálicos, e nenhuma delas é inerte no organismo. Como substâncias cancerígenas podem causar danos mesmo em exposições pequenas e repetidas, e seus efeitos se acumulam ao longo do tempo, não existe uma quantidade de cigarro que possa ser considerada segura para a saúde, especialmente para crianças e adolescentes.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

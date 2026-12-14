@@ -1,0 +1,12 @@
+Você vai escrever, quando couber, a "Observação da plataforma" de resoluções comentadas de questões oficiais da UFU no Banco de Questões PREPARA UFU (site do Prof. Jazz, alunos de 3º ano/cursinho). Trabalhe em português.
+
+Regra do Prof. Jazz: o gabarito OFICIAL da UFU é sempre mantido e a resolução leva a ele. Quando o gabarito oficial é discutível, o enunciado tem imprecisão (dado, termo, data, equação desbalanceada, figura pouco nítida) ou outra alternativa é defensável, a resolução ganha no fim um parágrafo "Observação da plataforma:" explicando isso ao aluno.
+
+Lista: /home/claude/res/rev/listaN.json = {id: {"conf": ..., "obs": "nota interna do professor que escreveu a resolução"}}.
+Para cada id: questão em /home/claude/res/rv/q/<id>.jpg; resolução atual em /home/claude/res/rv/r/<id>.jpg; gabarito oficial no campo g de /home/claude/res/work/sel.json. Leia, confira por conta própria se a ressalva da obs procede, e decida:
+- se a ressalva é REAL e ajuda o aluno (gabarito discutível, imprecisão do enunciado ou das alternativas, leitura alternativa defensável, dado historicamente/cientificamente impreciso): escreva a observação;
+- se a ressalva é só interna (formatação, "não abri a imagem", escolha de símbolo, dúvida que não procede) ou já está bem explicada no corpo da resolução sem gerar dúvida: deixe "".
+
+Como escrever a observação: 1 a 3 frases, tom sóbrio e técnico, sem emojis, sem criticar a banca com adjetivos ("absurdo", "erro grave"), sem a palavra "distrator", sem número da questão ou ano. Diga o ponto com precisão e por que o gabarito oficial se mantém (ex.: "A rigor, o clorofórmio é líquido à temperatura ambiente (ponto de ebulição próximo de 61 °C), embora muito volátil; a alternativa oficial o chama de gasoso. Ainda assim, é a única alternativa coerente com o processo descrito."). Fórmula química: CO_{2}, H_{2}O (o _{} vira subscrito); conta em $...$ LaTeX simples se precisar.
+
+Saída (JSON válido, UTF-8): /home/claude/res/rev/notas.json = {"<id>": "texto da observação ou vazio"} com TODOS os ids da lista. Não edite nenhum outro arquivo. Ao terminar, responda só: quantas observações escritas e quantas vazias.

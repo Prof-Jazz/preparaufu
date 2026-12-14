@@ -1,0 +1,168 @@
+{
+ "2013-2D2_32": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Pelo algoritmo da divisão, o dividendo é igual ao divisor vezes o quociente mais o resto. Como o divisor é $x - 2$, o quociente é $x - 10$ e o resto é $r$, podemos escrever o polinômio $p(x)$ de outra forma e comparar com a expressão dada:",
+   [
+    "eq",
+    "p(x) = (x - 2)(x - 10) + r = x^{2} - 12x + 20 + r"
+   ],
+   "Comparando com $p(x) = x^{2} - Kx + V$, os coeficientes correspondentes devem ser iguais, de modo que $K = 12$ e $V = 20 + r$. Usando a condição $K + V = 37$, obtemos $12 + 20 + r = 37$, ou seja, $r = 5$.",
+   "O número 5 só tem como divisores positivos 1 e ele mesmo, portanto é primo. Ele não é par, não é divisível por 3 e não é múltiplo de 7.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2013-2D2_33": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "As 75 unidades vendidas em julho representam um aumento de 150% em relação à média mensal $m$ do primeiro semestre. Aumentar 150% significa somar à média mais 1,5 vez ela mesma, isto é, multiplicá-la por 2,5:",
+   [
+    "eq",
+    "2,5 \\cdot m = 75 \\Rightarrow m = 30"
+   ],
+   "Se a média dos seis meses é 30, o total vendido no semestre é $6 \\cdot 30 = 180$ refrigeradores. Pelo gráfico, os outros cinco meses somam $40 + 20 + 30 + 30 + 20 = 140$ unidades (janeiro, fevereiro, março, abril e junho). Logo, o número de maio é $H = 180 - 140 = 40$, que pertence ao intervalo $[35, 45)$.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2013-2D2_34": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O volume de um cone é $V = \\frac{1}{3}\\pi R^{2}h$. O cone usual, com $h = 10$ cm e $R = 5$ cm, tem volume $\\frac{250\\pi}{3}$ cm³, e a nova embalagem deve ter o dobro, $\\frac{500\\pi}{3}$ cm³. Isso equivale a exigir $R^{2}h = 500$. Na embalagem I, $25 \\cdot 20 = 500$; na II, $(5\\sqrt{2})^{2} \\cdot 10 = 50 \\cdot 10 = 500$; na III, $100 \\cdot 10 = 1000$; na IV, $50 \\cdot 10\\sqrt{2} = 500\\sqrt{2}$. Somente as embalagens I e II atendem ao volume.",
+   "Entre essas duas, o custo depende da área lateral do cone, $A_{L} = \\pi R g$, em que a geratriz $g$ vem do teorema de Pitágoras no triângulo formado pela altura e pelo raio, $g = \\sqrt{h^{2} + R^{2}}$.",
+   [
+    "eq",
+    "A_{I} = \\pi \\cdot 5 \\cdot \\sqrt{400 + 25} = 5\\sqrt{425}\\pi"
+   ],
+   [
+    "eq",
+    "A_{II} = \\pi \\cdot 5\\sqrt{2} \\cdot \\sqrt{100 + 50} = 5\\sqrt{300}\\pi"
+   ],
+   "Como $\\sqrt{300} < \\sqrt{425}$, a embalagem II gasta menos papel na lateral (cerca de $86,6\\pi$ cm² contra cerca de $103,1\\pi$ cm²) e é a que atende às duas exigências.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2013-2D2_35": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "As dimensões $x$, $xr$ e $18$ estão em progressão geométrica de razão $r$, então o terceiro termo é $xr^{2} = 18$. Além disso, o volume do paralelepípedo é o produto das três dimensões: $x \\cdot xr \\cdot 18 = 216$, ou seja, $x^{2}r = 12$.",
+   "Em uma PG de três termos, o produto dos termos é o cubo do termo central. Assim, $(xr)^{3} = 216$, o que dá $xr = 6$. Substituindo em $x^{2}r = x \\cdot (xr) = 12$, obtemos $6x = 12$, logo $x = 2$ e $r = 3$. As dimensões são, portanto, 2 cm, 6 cm e 18 cm (de fato, $2 \\cdot 6 \\cdot 18 = 216$).",
+   "Pela figura, a tampa em destaque é a face superior, cujos lados são a aresta $xr$ da frente e a aresta de comprimento 18 da profundidade. Sua área é:",
+   [
+    "eq",
+    "A = xr \\cdot 18 = 6 \\cdot 18 = 108"
+   ],
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2013-2D2_36": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Basta calcular o comprimento total de cada projeto, com o lado do quadrado medindo 200 km. O projeto 1 usa os quatro lados: 800 km. O projeto 2 usa as duas diagonais, cada uma com $200\\sqrt{2}$ km, totalizando $400\\sqrt{2} \\approx 565,7$ km. O projeto 3 usa dois lados horizontais e um segmento vertical de 200 km: 600 km.",
+   "No projeto 4, as estradas que saem de E formam ângulos de 120° entre si; por simetria, os segmentos EA e EB formam 60° com o eixo vertical EF, isto é, 30° com a horizontal. A distância horizontal de A até E é metade do lado, 100 km. No triângulo retângulo com cateto horizontal de 100 km e ângulo de 30°:",
+   [
+    "eq",
+    "AE = \\frac{100}{\\cos 30°} = \\frac{200}{\\sqrt{3}}"
+   ],
+   "A descida vertical de A até E é $100 \\cdot \\tg 30° = \\frac{100}{\\sqrt{3}}$, e o mesmo ocorre de F até D e C. Assim, $EF = 200 - \\frac{200}{\\sqrt{3}}$. Somando os quatro segmentos inclinados e o segmento central:",
+   [
+    "eq",
+    "L_{4} = \\frac{800}{\\sqrt{3}} + 200 - \\frac{200}{\\sqrt{3}} = 200 + 200\\sqrt{3}"
+   ],
+   "Isso dá aproximadamente $200 + 346,4 = 546,4$ km, valor menor que os dos outros três projetos. Pelo critério do menor comprimento, foi aprovado o projeto 4.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2013-2D2_37": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Substituindo $z = 10$ e $w = 5$ (em %) nas demais condições, obtemos restrições apenas em $x$ e $y$. De $x + w \\ge 15$ vem $x \\ge 10$; de $y + w \\ge 25$ vem $y \\ge 20$; e de $80 \\le x + y + z + w \\le 90$ vem $80 \\le x + y + 15 \\le 90$, isto é:",
+   [
+    "eq",
+    "65 \\le x + y \\le 75"
+   ],
+   "No plano $xOy$, a região viável fica à direita da reta $x = 10$, acima da reta $y = 20$ e entre as retas paralelas $x + y = 65$ e $x + y = 75$. Trata-se de uma faixa estreita limitada por duas retas de inclinação negativa, cortada pelas retas $x = 10$ e $y = 20$, o que forma um quadrilátero (trapézio).",
+   "Seus vértices são as interseções: com $x = 10$, as retas dão $y = 55$ e $y = 65$, ou seja, $(10, 55)$ e $(10, 65)$; com $y = 20$, dão $x = 45$ e $x = 55$, ou seja, $(45, 20)$ e $(55, 20)$. A figura com esses quatro vértices é a da alternativa A.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2013-2D2_40": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Das $x$ chamadas mensais, $0,7x$ vão para a operadora FALE BEM, a R\\$ 0,12 cada, e $0,3x$ vão para outras operadoras, a R\\$ 0,20 cada. O gasto com ligações, em reais, é:",
+   [
+    "eq",
+    "0,7x \\cdot 0,12 + 0,3x \\cdot 0,20 = 0,084x + 0,06x = 0,144x"
+   ],
+   "Como Ana envia SMS para a FALE BEM todos os dias e acessa a internet todos os dias, paga R\\$ 0,50 + R\\$ 0,50 = R\\$ 1,00 por dia, ou seja, R\\$ 30,00 em um mês de 30 dias. O gasto total é:",
+   [
+    "eq",
+    "C = 30 + 0,144x"
+   ],
+   "Multiplicando a igualdade por 1000 para eliminar as casas decimais, temos $1000C = 30000 + 144x$, que é equivalente a $1000C - 30000 - 144x = 0$.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_31": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Se a média aritmética dos totais das três opções é 194, a soma desses totais, que é o total geral de alunos, vale $3 \\cdot 194 = 582$. Como as mulheres somam 268, os homens somam $582 - 268 = 314$. Daí, o número de homens que preferem vôlei é $314 - 130 - 70 = 114$.",
+   "Entre as mulheres, as que escolheram basquete ($b$) e vôlei ($v$) somam $268 - 70 = 198$. Como o número de optantes por vôlei é 20% superior ao de basquete, $v = 1,2b$:",
+   [
+    "eq",
+    "b + 1,2b = 198 \\Rightarrow b = 90"
+   ],
+   "Portanto, $v = 1,2 \\cdot 90 = 108$. Para escolher um homem e uma mulher entre os optantes por vôlei, há 114 escolhas para o homem e 108 para a mulher, independentes entre si. Pelo princípio multiplicativo, o número de maneiras é $114 \\cdot 108 = 12312$.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_32": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Pelo gráfico, as raízes de $p(x)$ são $-r$, $r$ e $a$, e o coeficiente de $x^{3}$ é 1. Logo, o polinômio pode ser escrito na forma fatorada:",
+   [
+    "eq",
+    "p(x) = (x + r)(x - r)(x - a) = (x^{2} - r^{2})(x - a)"
+   ],
+   "Desenvolvendo, $p(x) = x^{3} - ax^{2} - r^{2}x + ar^{2}$. Comparando com $p(x) = x^{3} - ax^{2} - 9x + ar^{2}$, o coeficiente de $x$ fornece $r^{2} = 9$. Como, no gráfico, $r$ está à direita da origem, $r = 3$.",
+   "Como $-r$, $r$ e $a$ estão em progressão aritmética, a razão é $r - (-r) = 2r = 6$, e então $a = r + 2r = 3r = 9$. O número 9 é ímpar; não é primo, não é múltiplo de 5 nem divisível por 7.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_33": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O triângulo $ABC$ é retângulo em $C$, e $CH$ é a altura relativa à hipotenusa $AB$. No triângulo retângulo $CHB$, pelo teorema de Pitágoras, a projeção $HB$ do cateto $CB$ sobre a hipotenusa é:",
+   [
+    "eq",
+    "HB = \\sqrt{\\frac{1}{16} - \\frac{9}{169}} = \\sqrt{\\frac{25}{2704}} = \\frac{5}{52}"
+   ],
+   "Pelas relações métricas no triângulo retângulo, o quadrado de um cateto é igual ao produto da hipotenusa pela projeção desse cateto: $CB^{2} = AB \\cdot HB$. Assim:",
+   [
+    "eq",
+    "AB = \\frac{1/16}{5/52} = \\frac{52}{80} = \\frac{13}{20}"
+   ],
+   "Como o raio da região iluminada é o dobro de $AB$, temos $r = \\frac{13}{10}$ m, e a área de $S$ é $\\pi r^{2} = \\frac{169}{100}\\pi$ m².",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ }
+}

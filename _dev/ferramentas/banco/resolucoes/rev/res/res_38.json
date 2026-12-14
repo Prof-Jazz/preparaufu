@@ -1,0 +1,161 @@
+{
+ "2025-2_70": {
+  "resp": "D",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "A salada é montada em duas escolhas independentes: o grupo de frutas e o par de oleaginosas. Pelo princípio fundamental da contagem, o total de saladas é o produto do número de modos de fazer cada escolha. Como a ordem dos ingredientes não importa, cada escolha é uma combinação.",
+   "Escolher no mínimo três das cinco frutas significa escolher exatamente três, quatro ou cinco delas, e esses casos se somam:",
+   [
+    "eq",
+    "C_{5,3} + C_{5,4} + C_{5,5} = 10 + 5 + 1 = 16"
+   ],
+   "Para as oleaginosas, há $C_{n,2} = \\frac{n(n-1)}{2}$ modos de escolher exatamente duas. Assim, o total de saladas fica",
+   [
+    "eq",
+    "16 \\cdot C_{n,2} = 96 \\Rightarrow C_{n,2} = 6"
+   ],
+   "Logo $\\frac{n(n-1)}{2} = 6$, ou seja, $n(n-1) = 12$, cuja solução natural é $n = 4$. Como $4 = 2^{2}$, o valor de $n$ é um quadrado perfeito.",
+   "Resposta: alternativa D."
+  ]
+ },
+ "2025-2_71": {
+  "resp": "B",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "Observando a figura, a região sombreada é tudo o que está dentro do setor circular OXY e fora do quadrado ABCD. Basta, portanto, calcular a área do setor e subtrair a área do quadrado.",
+   "Coloque O na origem, com OY sobre o eixo horizontal, e chame de $a$ o lado do quadrado. O vértice C está no raio OX, que forma $45°$ com OY; então o triângulo OAC é retângulo isósceles e $OA = AC = a$. Com isso, $OB = OA + AB = 2a$, e o vértice D, que está sobre a circunferência, fica a uma distância $2a$ na horizontal e $a$ na vertical de O. Como OD é um raio, pelo teorema de Pitágoras:",
+   [
+    "eq",
+    "(2a)^{2} + a^{2} = 10^{2} \\Rightarrow 5a^{2} = 100 \\Rightarrow a^{2} = 20"
+   ],
+   "A área do quadrado é, então, $20$ cm². O setor de $45°$ corresponde a $\\frac{1}{8}$ do círculo, e com $\\pi = 3,1$ sua área é $\\frac{3,1 \\cdot 100}{8} = 38,75$ cm². A área sombreada vale $38,75 - 20 = 18,75$ cm².",
+   "Resposta: alternativa B."
+  ]
+ },
+ "2025-2_72": {
+  "resp": "A",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "A meia-vida de 50 segundos significa que, a cada 50 segundos, a quantidade restante cai para a metade. Comparando $Q(t + 50)$ com $Q(t)$ no modelo $Q(t) = M \\cdot 2^{k t}$, temos $\\frac{Q(t+50)}{Q(t)} = 2^{50k}$, e essa razão deve valer $\\frac{1}{2} = 2^{-1}$:",
+   [
+    "eq",
+    "2^{50k} = 2^{-1} \\Rightarrow 50k = -1 \\Rightarrow k = -\\frac{1}{50}"
+   ],
+   "Agora usamos a informação $Q(150) = 26,25$. Como $k \\cdot 150 = -3$, vem $Q(150) = M \\cdot 2^{-3} = \\frac{M}{8}$, de modo que $\\frac{M}{8} = 26,25$ e $M = 210$. Esse valor é a quantidade inicial, o que é coerente: após três meias-vidas, 210 unidades caem para 105, depois 52,5 e, por fim, 26,25.",
+   "O produto pedido é $M \\cdot k = 210 \\cdot \\left(-\\frac{1}{50}\\right) = -4,2$.",
+   "Resposta: alternativa A."
+  ]
+ },
+ "2026-2_21": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Na figura I, o semicírculo de extremidades A e E tem raio $r$, então seu diâmetro é $AE = 2r$ e seu centro é o ponto B, com $AB = BE = r$. Já o setor ABD tem centro em A e raio $r$, de modo que $AB = AD = r$. O ponto C, destacado na figura II, é o ponto em que o arco do setor (centro A) encontra a semicircunferência (centro B). Por estar nos dois arcos, C está a uma distância $r$ de A e também a uma distância $r$ de B.",
+   "Assim, $AB = AC = BC = r$, e o triângulo ABC é equilátero. Sua altura vale $h = \\frac{r\\sqrt{3}}{2}$, e com o dado do enunciado:",
+   [
+    "eq",
+    "\\frac{r\\sqrt{3}}{2} = 3\\sqrt{3} \\Rightarrow r = 6"
+   ],
+   "O setor cinza tem centro em B (é parte do semicírculo de centro B, limitado pelo arco AC), raio $BA = BC = 6$ cm e ângulo central $A\\hat{B}C = 60°$, já que o triângulo ABC é equilátero. Esse setor é, portanto, $\\frac{60°}{360°} = \\frac{1}{6}$ do círculo de raio 6, e sua área é $\\frac{\\pi \\cdot 6^{2}}{6} = 6\\pi$ cm².",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2026-2_22": {
+  "resp": "A",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "Como AB é diâmetro e D está sobre a semicircunferência, o ângulo $A\\hat{D}B$ é inscrito em uma semicircunferência e, portanto, reto. No triângulo retângulo ADB, a hipotenusa é $AB = 3$ cm e o ângulo em A é $B\\hat{A}D = B\\hat{A}C + C\\hat{A}D = 2x$. O cateto BD é oposto a esse ângulo, logo $BD = AB \\cdot \\sen(2x)$.",
+   "Com $\\cos(x) = \\frac{2\\sqrt{2}}{3}$ e $x$ agudo, a relação fundamental dá $\\sen^{2}(x) = 1 - \\frac{8}{9} = \\frac{1}{9}$, ou seja, $\\sen(x) = \\frac{1}{3}$. Pela fórmula do arco duplo:",
+   [
+    "eq",
+    "\\sen(2x) = 2 \\sen(x) \\cos(x) = 2 \\cdot \\frac{1}{3} \\cdot \\frac{2\\sqrt{2}}{3} = \\frac{4\\sqrt{2}}{9}"
+   ],
+   "Portanto, $BD = 3 \\cdot \\frac{4\\sqrt{2}}{9} = \\frac{4\\sqrt{2}}{3}$ cm.",
+   "Resposta: alternativa A."
+  ]
+ },
+ "2026-2_23": {
+  "resp": "B",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "Os dois carros partem juntos da placa e se reencontram 80 km adiante, de modo que gastam o mesmo tempo para percorrer esses 80 km. O carro A, com velocidade constante de 90 km/h, leva, em horas,",
+   [
+    "eq",
+    "t_{A} = \\frac{80}{90} = \\frac{8}{9}"
+   ],
+   "O carro B faz os primeiros 25 km com velocidade média de 75 km/h, gastando $\\frac{25}{75} = \\frac{1}{3} = \\frac{3}{9}$ de hora. Sobra para o trecho seguinte o tempo $\\frac{8}{9} - \\frac{3}{9} = \\frac{5}{9}$ de hora, no qual B percorre os $80 - 25 = 55$ km restantes.",
+   "A velocidade nesse trecho é, então, $v = \\frac{55}{5/9} = 55 \\cdot \\frac{9}{5} = 99$ km/h.",
+   "Resposta: alternativa B."
+  ]
+ },
+ "2026-2_24": {
+  "resp": "D",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "Cada face do Pyraminx é um triângulo equilátero dividido em 9 triângulos congruentes, o que corresponde a dividir cada lado da face em 3 partes iguais. Assim, se a aresta do tetraedro regular é $a$, cada pequeno triângulo é equilátero de lado $\\frac{a}{3}$.",
+   "A altura de um tetraedro regular de aresta $a$ é $H = \\frac{a\\sqrt{6}}{3}$. Com $H = 6$ cm:",
+   [
+    "eq",
+    "\\frac{a\\sqrt{6}}{3} = 6 \\Rightarrow a = \\frac{18}{\\sqrt{6}} = 3\\sqrt{6}"
+   ],
+   "Logo, o lado de cada pequeno triângulo mede $\\sqrt{6}$ cm, e sua área é",
+   [
+    "eq",
+    "\\frac{(\\sqrt{6})^{2}\\sqrt{3}}{4} = \\frac{6\\sqrt{3}}{4} = \\frac{3\\sqrt{3}}{2}"
+   ],
+   "em cm². Outra forma de conferir: a face inteira tem área $\\frac{(3\\sqrt{6})^{2}\\sqrt{3}}{4} = \\frac{27\\sqrt{3}}{2}$, e dividindo por 9 obtém-se o mesmo valor.",
+   "Resposta: alternativa D."
+  ]
+ },
+ "2026-2_25": {
+  "resp": "A",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "O determinante da matriz de ordem 2 é o produto da diagonal principal menos o produto da diagonal secundária:",
+   [
+    "eq",
+    "\\det A = m \\cdot 4m - n \\cdot n = 4m^{2} - n^{2} = 7"
+   ],
+   "A expressão $4m^{2} - n^{2}$ é uma diferença de quadrados, que se fatora como $(2m - n)(2m + n) = 7$. Como $m$ e $n$ são inteiros positivos, $2m + n$ é inteiro positivo, e então $2m - n$ também precisa ser positivo. Sendo 7 primo, a única possibilidade é $2m - n = 1$ e $2m + n = 7$, pois $2m + n$ é o fator maior.",
+   "Somando as duas equações, $4m = 8$, isto é, $m = 2$, e daí $n = 3$. De fato, $4 \\cdot 4 - 9 = 7$. Portanto, $m + n = 5$, que é um número primo.",
+   "Resposta: alternativa A."
+  ]
+ },
+ "2026-2_27": {
+  "resp": "A",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "Para que $z_{1} = (m+3) + (m^{2} - 9) \\cdot i$ seja real, sua parte imaginária deve ser nula: $m^{2} - 9 = 0$, o que dá $m = 3$ ou $m = -3$. Para que seja não nulo, a parte real $m + 3$ não pode ser zero, o que exclui $m = -3$. Fica, portanto, $m = 3$.",
+   "Com esse valor, $z_{1} = 6$ e $z_{2} = (3 - 3) + (11 - 3) \\cdot i = 8i$. No plano de Argand-Gauss, esses números correspondem aos pontos $(6, 0)$ e $(0, 8)$, situados sobre os eixos. Com a origem, eles formam um triângulo retângulo em O, de catetos 6 e 8, cuja hipotenusa é",
+   [
+    "eq",
+    "\\sqrt{6^{2} + 8^{2}} = \\sqrt{100} = 10"
+   ],
+   "O perímetro de T é, então, $6 + 8 + 10 = 24$ unidades de comprimento.",
+   "Resposta: alternativa A."
+  ]
+ },
+ "2026-2_28": {
+  "resp": "C",
+  "conf": "alta",
+  "obs": "",
+  "r": [
+   "O grupo tem $6 + k$ pessoas, e são sorteadas duas delas, sem importar a ordem. O número total de duplas possíveis é $C_{6+k,2}$, e as duplas formadas só por brasileiros são $C_{6,2} = 15$. A probabilidade de que os dois sorteados sejam brasileiros é a razão entre esses números:",
+   [
+    "eq",
+    "\\frac{15}{C_{6+k,2}} = \\frac{1}{3} \\Rightarrow C_{6+k,2} = 45"
+   ],
+   "Escrevendo $N = 6 + k$, temos $\\frac{N(N-1)}{2} = 45$, ou seja, $N(N-1) = 90$, cuja solução positiva é $N = 10$. Assim, $k = 10 - 6 = 4$. Conferindo: com 10 pessoas há 45 duplas, das quais 15 são de brasileiros, e $\\frac{15}{45} = \\frac{1}{3}$.",
+   "Resposta: alternativa C."
+  ]
+ }
+}

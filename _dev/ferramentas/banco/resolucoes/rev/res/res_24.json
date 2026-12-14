@@ -1,0 +1,116 @@
+{
+ "2022-2_32": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Os Campos Naturais de Altitude destacados no mapa ocupam as porções mais elevadas do Planalto Meridional, na divisa entre Santa Catarina e Rio Grande do Sul e em manchas do Paraná. Essas áreas pertencem ao domínio da **Mata Atlântica**, o grande bioma que prevalece na região indicada e do qual deriva a formação florestal da Mata de Araucária, a que o enunciado se refere. Os campos, portanto, não são um bioma à parte, mas um ecossistema associado à Mata Atlântica, que evoluiu nas condições particulares das áreas altas.",
+   "A especificidade dessa vegetação está na predominância de uma cobertura campestre, formada por gramíneas e arbustos, entremeada por pequenas manchas de floresta mais densa, como os capões e as matas de galeria. Os solos são, em geral, rasos e pedregosos, e o clima frio, com geadas frequentes, favoreceu ao longo do tempo a adaptação evolutiva de espécies próprias a esse ambiente, o que explica o elevado número de espécies endêmicas mencionado no texto. A alternativa que reúne esses elementos, vegetação campestre arbustiva com manchas florestais, solos rasos e adaptação a partir do bioma da Mata Atlântica, é a que explica corretamente a especificidade desses campos.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2024-2_29": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Para analisar o gráfico, basta comparar a participação de cada faixa etária no primeiro e no último ano da série. A faixa de 0 a 14 anos passou de 38,2% da população em 1980 para 19,8% em 2022; a faixa de 15 a 64 anos passou de 57,7% para 69,3%; e a de 65 anos ou mais passou de 4% para 10,9%. As variações, em pontos percentuais, são:",
+   [
+    "eq",
+    "38,2 - 19,8 = 18,4"
+   ],
+   [
+    "eq",
+    "69,3 - 57,7 = 11,6"
+   ],
+   [
+    "eq",
+    "10,9 - 4 = 6,9"
+   ],
+   "Logo, a participação dos jovens diminuiu 18,4 pontos, enquanto a dos adultos e a dos idosos aumentaram 11,6 e 6,9 pontos, respectivamente. Esse comportamento caracteriza o envelhecimento da população brasileira, típico da transição demográfica: a queda da taxa de natalidade (e da fecundidade) reduz a proporção de crianças na base da pirâmide etária, e a queda da taxa de mortalidade, com o aumento da expectativa de vida, amplia a proporção de idosos no topo. Assim, os dados revelam um processo de diminuição tanto da natalidade quanto da mortalidade no país.",
+   "Resposta: alternativa B."
+  ],
+  "obs": "As variações citadas nas alternativas são em pontos percentuais; a resolução esclarece isso.",
+  "nota": "As alternativas apresentam as variações com o símbolo %, mas os valores 18,4, 11,6 e 6,9 são diferenças em pontos percentuais; em termos relativos, a participação da faixa de 0 a 14 anos caiu cerca de 48%. Como todas as alternativas usam os mesmos números, essa distinção não altera a resposta, que é decidida pela interpretação demográfica."
+ },
+ "2024-2_30": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "As monções do subcontinente indiano são ventos sazonais que invertem seu sentido ao longo do ano por causa do aquecimento desigual entre o continente e o oceano. No verão do hemisfério norte, o continente se aquece mais rapidamente que o oceano, forma-se uma área de baixa pressão sobre a Ásia, e os ventos úmidos sopram do Oceano Índico e do Mar Arábico para o interior, como mostra a Figura A, provocando chuvas abundantes de junho a setembro. No inverno, o continente se resfria mais que o oceano, forma-se uma alta pressão continental, e os ventos passam a soprar do continente para o oceano, como na Figura B, trazendo o período seco. Por isso a asserção I está correta.",
+   "A asserção II está incorreta, porque nega justamente a causa fundamental do fenômeno: os outros fatores citados podem modificar a circulação, mas a inversão sazonal das monções depende do aquecimento diferencial entre terra e água. A asserção III também está incorreta, pois o subcontinente indiano está inteiramente no hemisfério norte, e o mecanismo das monções não se explica pelos alísios soprando a partir do Trópico de Capricórnio. A asserção IV está correta: as monções são ventos regionais, integrantes da circulação atmosférica secundária, ligados a centros de alta e baixa pressão que se deslocam e se alternam conforme as estações do ano.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2026-2_48": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Para Milton Santos, o meio técnico-científico-informacional não se difunde de maneira uniforme pelo território. A técnica, a ciência e a informação se instalam de forma seletiva, nos lugares que interessam à lógica do capital, ou seja, onde há maior retorno econômico e maior conexão com os fluxos globais. Esses lugares tornam-se \"espaços luminosos\", densos em infraestrutura de transportes, comunicações, pesquisa e serviços, enquanto outras áreas permanecem como \"espaços opacos\", com menor densidade técnica e menor participação nas redes da globalização.",
+   "No Brasil, esse meio se concentra sobretudo no Sudeste e no Sul, a chamada Região Concentrada, onde estão as principais redes logísticas, os centros financeiros, as universidades e as empresas ligadas aos circuitos globais. As áreas periféricas ficam relativamente excluídas desse conjunto, o que produz um território fragmentado do ponto de vista geoeconômico, e não homogêneo ou equilibrado. A alternativa que expressa corretamente essa ideia é a que fala do uso seletivo do território pelo capital, da concentração de infraestrutura nas áreas integradas à globalização e da consequente fragmentação geoeconômica.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2011-2D2_20": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O texto de Hobsbawm destaca um paradoxo da Guerra Fria: embora o mundo vivesse sob o medo constante de uma guerra nuclear, as duas superpotências aceitaram, na prática, a divisão de zonas de influência estabelecida ao fim da Segunda Guerra Mundial e evitaram o confronto militar direto. A disputa entre Estados Unidos e União Soviética deu-se, então, em outros terrenos.",
+   "A afirmativa I está correta, pois a Guerra Fria foi marcada pela corrida armamentista e por uma disputa de hegemonia travada nos campos político, diplomático e ideológico, entre capitalismo e socialismo. A afirmativa II está incorreta, porque contradiz o próprio texto, segundo o qual a distribuição global de forças foi aceita pelas duas potências, que não buscaram ampliar seus domínios por meio de uma guerra. A afirmativa III está incorreta: o Pacto de Varsóvia foi a aliança militar liderada pela União Soviética, reunindo os países socialistas do Leste Europeu, e não um instrumento da hegemonia norte-americana; além disso, o Japão esteve na órbita dos Estados Unidos e a China não integrou esse pacto. A afirmativa IV está correta, pois o período foi de grande desenvolvimento tecnológico, inclusive na corrida espacial, e as armas nucleares deixaram de ser exclusividade dos Estados Unidos quando a União Soviética realizou seu primeiro teste atômico, em 1949.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2012-2D2_18": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Os dois sambas mostram visões opostas do malandro. Em \"Lenço no pescoço\", de 1933, o sambista exalta a vadiagem, orgulha-se de não trabalhar e ironiza quem trabalha e vive \"no miserê\". Já em \"O bonde de São Januário\", de 1941, o personagem renega a boemia e afirma que \"quem trabalha é que tem razão\", apresentando-se como operário que resolveu garantir o futuro. A mudança, portanto, é a substituição da figura do malandro pela valorização do trabalhador disciplinado.",
+   "Essa transformação está ligada ao contexto do Estado Novo, instaurado por Getúlio Vargas em 1937. O regime construiu a ideologia do trabalhismo, que apresentava o trabalho como dever cívico e o trabalhador como peça fundamental da nação, ao mesmo tempo que o tutelava por meio da legislação trabalhista e dos sindicatos atrelados ao Estado. O Departamento de Imprensa e Propaganda, o DIP, criado em 1939, exercia censura sobre a produção cultural e estimulava obras que difundissem esses valores, o que levou compositores a abandonar a exaltação da malandragem e a celebrar o trabalho, como se vê no samba de 1941.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2016-2D2_13": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Durante muito tempo, a historiografia interpretou a economia colonial brasileira apenas como uma economia agroexportadora, voltada para atender às demandas da metrópole, na qual toda a riqueza produzida seria drenada para fora da colônia. O texto apresentado mostra a revisão dessa visão: a partir do fim da década de 1970, pesquisas de base empírica revelaram a forte presença de relações de troca internas e sua importância para o desenvolvimento da colônia.",
+   "Essa historiografia recente demonstrou que existia um mercado interno dinâmico, com produção de alimentos, criação de gado, comércio de abastecimento entre as regiões, especialmente em torno das Minas no século XVIII, e atividades como o tráfico de escravos controlado por comerciantes sediados na própria colônia. Isso permitiu a acumulação endógena de capital, isto é, a formação de riqueza dentro da colônia, e o surgimento de grupos mercantis poderosos que enriqueceram para além dos limites impostos pelo exclusivo metropolitano. Essa é a ideia de uma dinâmica econômica mais diversificada a que a questão se refere.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2017-2_32": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O texto de Ricardo Antunes relaciona as greves de 1978 ao fim do chamado milagre econômico. Durante o milagre, o crescimento econômico foi acompanhado de política de arrocho salarial, e, com a crise que se seguiu, a inflação corroía ainda mais os salários dos trabalhadores. O autor resume a situação no binômio \"arrocho-arbítrio\": os operários sofriam ao mesmo tempo com a perda do poder de compra e com a repressão de um regime autoritário, que limitava a atuação sindical e as liberdades políticas.",
+   "As greves iniciadas no ABC paulista em 1978 e que se espalharam por diversas categorias tinham como reivindicação central a reposição das perdas salariais, mas assumiram também um caráter político, ao desafiar a legislação que restringia o direito de greve e ao se somar às pressões da sociedade pelo fim da ditadura e pela redemocratização. Assim, a principal motivação desses movimentos foi a luta por recomposição salarial associada à luta pelo retorno do Estado democrático de direito.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_12": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O Iluminismo, movimento intelectual do século XVIII, defendia o uso da razão como instrumento para compreender o mundo e transformar a sociedade. Seus pensadores valorizavam o questionamento, a investigação e a experiência como caminhos para o conhecimento da natureza, herdando o método científico desenvolvido desde a Revolução Científica. Por isso, criticar essas formas de conhecimento é algo contrário ao espírito iluminista, e essa é a característica que não pertence ao movimento.",
+   "As demais características citadas fazem parte do pensamento ilustrado. Os iluministas criticavam o absolutismo e suas instituições centralizadoras, bem como o mercantilismo; os economistas liberais, como Adam Smith, condenavam os monopólios comerciais, que impediam o funcionamento livre do mercado; e pensadores como John Locke defendiam a existência de direitos naturais, como a vida, a liberdade e a propriedade, anteriores ao próprio Estado.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_18": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A questão pede a afirmação incorreta sobre a independência da Índia. Esse processo, conduzido em grande parte pelo Partido do Congresso sob a liderança de Mahatma Gandhi, baseou-se na resistência pacífica e na desobediência civil, com boicotes a produtos ingleses, recusa ao pagamento de impostos e grandes marchas, como a Marcha do Sal. A independência foi obtida em 1947 por meio de negociações com o Reino Unido, e não por uma longa guerra de guerrilha. É essa, portanto, a afirmação incorreta.",
+   "As demais afirmações estão de acordo com o processo histórico. Em 1947, o território foi dividido em dois Estados, a Índia, de maioria hindu, e o Paquistão, de maioria muçulmana, partilha que provocou deslocamentos em massa e violentos conflitos religiosos. A região da Caxemira ficou em disputa entre os dois países, gerando tensões e guerras até hoje. E o Paquistão Oriental, separado geograficamente do Paquistão Ocidental, tornou-se independente no início da década de 1970, após uma guerra, passando a se chamar Bangladesh.",
+   "Resposta: alternativa D."
+  ],
+  "obs": "A alternativa C cita 1972; a independência de Bangladesh foi declarada em 1971 (reconhecimento amplo em 1972). Como a questão pede a INCORRETA e D é claramente falsa, o gabarito se mantém; a resolução evita fixar o ano.",
+  "nota": "A independência de Bangladesh foi declarada em 1971 e conquistada ao fim da guerra daquele ano; em 1972 veio o amplo reconhecimento internacional. Como a questão pede a afirmação incorreta e a que atribui a independência indiana a uma longa guerra de guerrilha contraria frontalmente o processo histórico, o gabarito oficial se mantém."
+ }
+}

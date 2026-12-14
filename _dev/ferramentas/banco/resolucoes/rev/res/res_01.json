@@ -1,0 +1,108 @@
+{
+ "2011-2D1_01": {
+  "resp": "A",
+  "conf": "media",
+  "r": [
+   "A afirmativa I está correta. A ovelha Dolly foi obtida por transferência nuclear: o núcleo de uma célula somática já diferenciada, retirada da glândula mamária de uma ovelha adulta, foi introduzido em um óvulo anucleado, e o embrião resultante desenvolveu-se em um animal geneticamente idêntico ao doador do núcleo. O grande impacto do experimento foi mostrar que o material genético de uma célula especializada de um mamífero adulto ainda contém todas as informações necessárias para gerar um organismo completo, o que abriu o debate sobre a possibilidade de clonagem humana.",
+   "A afirmativa II está incorreta, pois células-tronco adultas são encontradas em vários tecidos, como a medula óssea, tanto em crianças quanto em adultos; elas não são exclusivas da infância. A afirmativa III está correta: a biorremediação utiliza microrganismos, como bactérias, capazes de usar substâncias tóxicas como fonte de alimento e energia, degradando-as e contribuindo para a descontaminação de ambientes poluídos. A afirmativa IV também está correta: o etanol, obtido da cana-de-açúcar, pode ser desidratado para produzir eteno, C_{2}H_{4}, que é polimerizado em polietileno, o chamado plástico verde, feito de matéria-prima renovável.",
+   "Resposta: alternativa A."
+  ],
+  "obs": "Afirmativa I é aceita pelo gabarito; rigorosamente, Dolly foi o primeiro mamífero clonado a partir de célula somática adulta (houve clonagens anteriores a partir de células embrionárias). A resolução enfatiza esse ponto."
+ },
+ "2011-2D1_02": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Para associar as colunas, é preciso lembrar o ciclo e a forma de transmissão de cada parasitose. Na ancilostomose, causada por nematódeos como \\it{Ancylostoma duodenale} e \\it{Necator americanus}, as larvas presentes no solo contaminado penetram ativamente pela pele, geralmente dos pés descalços; portanto, I associa-se a d. Na doença de Chagas, o \\it{Trypanosoma cruzi} é eliminado nas fezes do inseto barbeiro, que defeca enquanto se alimenta do sangue; o protozoário entra no organismo pela ferida da picada ou pelas mucosas, o que associa II a a.",
+   "Na ascaridíase, a pessoa se infecta ao ingerir ovos de \\it{Ascaris lumbricoides}, um nematelminto, presentes em água ou alimentos contaminados, de modo que III associa-se a c. Já a teníase ocorre quando se ingere carne de porco ou de boi mal cozida contendo cisticercos, as larvas da tênia, que se desenvolvem no intestino até a forma adulta; assim, IV associa-se a b. A associação correta é, portanto, Id; IIa; IIIc; IVb.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2011-2D1_03": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O texto descreve o lançamento de esgoto não tratado em rios, lagos e mares, o que aumenta a quantidade de nutrientes, principalmente compostos de nitrogênio e fósforo, disponíveis no ambiente aquático. Esse enriquecimento favorece a proliferação de algas e de microrganismos; a decomposição da matéria orgânica em excesso por microrganismos aeróbicos consome rapidamente o oxigênio dissolvido na água. Com a falta de oxigênio, peixes e demais organismos aeróbicos morrem, inclusive os próprios decompositores aeróbicos, e o ambiente passa a ser dominado por organismos anaeróbicos.",
+   "Esse processo de enriquecimento excessivo de nutrientes em um corpo d'água, seguido de queda drástica do oxigênio dissolvido e mortandade dos seres vivos, é chamado de eutrofização.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2011-2D1_05": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "No modelo de Watson e Crick, as bases nitrogenadas das duas cadeias pareiam-se de forma complementar: adenina sempre com timina e citosina sempre com guanina. Por isso, em uma molécula de DNA de dupla fita, a quantidade de citosina é igual à de guanina, e a quantidade de adenina é igual à de timina. Como 15% dos 2800 nucleotídeos são de citosina, temos:",
+   [
+    "eq",
+    "C = \\frac{15}{100} \\cdot 2800 = 420 = G"
+   ],
+   "Citosina e guanina somam, juntas, 840 nucleotídeos. Os nucleotídeos restantes, $2800 - 840 = 1960$, dividem-se igualmente entre adenina e timina, o que dá 980 de cada. Assim, a molécula possui 420 de citosina, 420 de guanina, 980 de timina e 980 de adenina.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2011-2D1_06": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Na cana-de-açúcar, a sacarose fica armazenada no colmo, que é o caule aéreo da planta, cilíndrico e dividido em nós e entrenós. É esse colmo que as usinas moem para extrair o caldo usado na produção de açúcar e etanol, e o bagaço é justamente o resíduo fibroso desse caule.",
+   "Já o amendoim e a soja são leguminosas cujo fruto é um legume, a vagem. O que se consome é o conteúdo da vagem, isto é, as sementes, ricas em reservas de proteínas e lipídios. No caso do amendoim, embora o fruto se desenvolva sob o solo, ele não é raiz: é um fruto que contém as sementes. Assim, as partes citadas são, respectivamente, caule, semente e semente.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2011-2D1_08": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Na osmose, a água atravessa a membrana plasmática do meio menos concentrado em solutos (hipotônico) para o meio mais concentrado (hipertônico). As hemácias não possuem parede celular, por isso seu volume varia de acordo com a entrada ou a saída de água.",
+   "No tubo I, as hemácias ficaram enrugadas porque perderam água para a solução, o que indica que a solução de NaCl era mais concentrada que o citoplasma, ou seja, hipertônica. No tubo II, as hemácias permaneceram normais, pois as entradas e saídas de água se equilibraram, característica de uma solução isotônica. No tubo III, as hemácias receberam tanta água que se romperam (hemólise), o que ocorre quando a solução é menos concentrada que o meio intracelular, isto é, hipotônica.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2011-2D1_09": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O texto descreve a incorporação, no material genético do milho, de um ou mais genes responsáveis por características desejadas, como a resistência a pragas, provenientes de outros organismos. Um organismo que recebe, por técnicas de engenharia genética, genes de outra espécie e passa a expressá-los é chamado de transgênico.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2011-2D1_10": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A resistência bacteriana é explicada pela seleção natural. Em uma população de bactérias existe variabilidade genética, surgida por mutações aleatórias e por mecanismos de troca de material genético, de modo que algumas bactérias já possuem, antes de qualquer contato com o medicamento, genes que lhes conferem resistência. O antibiótico atua, portanto, como agente seletivo, eliminando as bactérias sensíveis.",
+   "As bactérias resistentes sobrevivem, multiplicam-se e transmitem essa característica aos descendentes, e assim a proporção de resistentes na população aumenta. O uso indiscriminado ou incorreto de antibióticos intensifica essa pressão seletiva, tornando as bactérias resistentes cada vez mais comuns.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2012-2D1_01": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "As briófitas, como os musgos, são plantas avasculares: não possuem xilema e floema, e o transporte de água ocorre lentamente de célula a célula, o que limita seu tamanho e as mantém associadas a locais úmidos. As pteridófitas, como as samambaias e as avencas, foram o primeiro grupo a apresentar tecidos condutores verdadeiros, o que permitiu o transporte eficiente de água e de nutrientes, o desenvolvimento de raízes, caules e folhas e a ocupação mais ampla do ambiente terrestre.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2012-2D1_02": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "No sistema ABO, um indivíduo do grupo A possui o antígeno A nas hemácias e anticorpos anti-B no plasma. Por isso, ele só pode receber sangue cujas hemácias não tenham o antígeno B, ou seja, sangue do tipo A ou do tipo O. Os tipos B e AB possuem o antígeno B e seriam aglutinados pelos anticorpos anti-B do receptor. Quanto ao fator Rh, como o receptor é Rh positivo e todo o sangue disponível também é Rh positivo, não há restrição.",
+   "Assim, ficam disponíveis para esse indivíduo os 8 litros de sangue tipo A e os 7 litros de sangue tipo O, o que totaliza 15 litros:",
+   [
+    "eq",
+    "8 + 7 = 15"
+   ],
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

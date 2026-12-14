@@ -1,0 +1,147 @@
+{
+ "2015-2D1_17": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A potência média é a energia consumida dividida pelo intervalo de tempo em que ela é usada. A pessoa consome 2000 kcal por dia, ou seja, $2 \\times 10^{6}$ cal. Convertendo para joules com a equivalência dada, obtemos a energia diária em unidades do SI.",
+   [
+    "eq",
+    "E = 2 \\times 10^{6} \\cdot 4,18 \\approx 8,36 \\times 10^{6} \\text{ J}"
+   ],
+   "Um dia tem $24 \\cdot 3600 = 86400$ s. Assim, a potência média desenvolvida pela pessoa é",
+   [
+    "eq",
+    "P = \\frac{8,36 \\times 10^{6}}{86400} \\approx 97 \\text{ W}"
+   ],
+   "Esse valor é muito próximo de 100 W, potência típica de uma lâmpada incandescente comum. Em outras palavras, ao longo de um dia, o corpo humano transforma energia num ritmo comparável ao de uma lâmpada acesa o tempo todo.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_19": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Como as perdas para o meio são desprezadas, todo o calor cedido pela amostra é recebido pela água. A água, de massa 200 g, sai de 10 °C e chega a 20 °C; logo, a quantidade de calor que ela recebe é",
+   [
+    "eq",
+    "Q_{água} = m c \\Delta T = 200 \\cdot 1 \\cdot 10 = 2000 \\text{ cal}"
+   ],
+   "A amostra, por sua vez, esfria de 25 °C para 20 °C, isto é, sofre uma variação de temperatura de 5 °C e cede 2000 cal nesse processo. Como as amostras têm a mesma massa e a relação entre calor e temperatura é linear, basta procurar nos gráficos aquela em que uma variação de 5 °C corresponde a 2000 cal. Isso ocorre apenas com a amostra I, cuja capacidade térmica é $C = \\frac{2000}{5} = 400$ cal/°C; as demais trocam 1000 cal, 1500 cal e 500 cal para os mesmos 5 °C e não conseguiriam fornecer o calor que a água recebeu.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2015-2D1_20": {
+  "resp": "B",
+  "conf": "media",
+  "r": [
+   "Uma Gaiola de Faraday funciona porque, em um condutor em equilíbrio eletrostático, as cargas em excesso se distribuem na superfície externa e o campo elétrico no interior da região envolvida é nulo. Para ondas eletromagnéticas, a malha condutora se comporta como uma superfície contínua apenas quando suas aberturas são muito menores do que o comprimento de onda da radiação.",
+   "Com isso, a afirmativa I está correta: se o comprimento de onda for muito menor do que as aberturas, a radiação atravessa a malha e não há blindagem. A afirmativa II está incorreta, pois no interior da gaiola, esférica ou não, o campo elétrico é nulo, e não máximo. A afirmativa III está correta: o papel alumínio envolvendo totalmente o celular funciona como uma blindagem condutora, impedindo que as ondas eletromagnéticas da rede cheguem ao aparelho, que então não recebe chamadas. A afirmativa IV está incorreta, porque as cargas se acumulam na superfície externa do condutor, e não na interna.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2016-2D1_11": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "As duas ondas partem do epicentro no mesmo instante e percorrem a mesma distância $d$ até o aparelho, mas a secundária, mais lenta, chega depois. O intervalo entre as detecções, de 18h42min20s a 18h44min00s, é de 1 min 40 s, ou seja, $\\Delta t = 100$ s. Esse intervalo é a diferença entre os tempos de percurso das duas ondas:",
+   [
+    "eq",
+    "\\frac{d}{4,5} - \\frac{d}{8,0} = 100"
+   ],
+   "Reduzindo ao mesmo denominador, temos $\\frac{8,0d - 4,5d}{36} = 100$, isto é, $3,5d = 3600$, de onde",
+   [
+    "eq",
+    "d = \\frac{3600}{3,5} \\approx 1029 \\text{ km}"
+   ],
+   "Portanto, o aparelho estava a aproximadamente 1.030 km do epicentro.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2016-2D1_12": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O nível do mar só sobe de forma efetiva quando entra no oceano um volume de água que antes não estava nele. O gelo que já flutua no mar, como os icebergs, desloca, pelo princípio de Arquimedes, um volume de água cujo peso é igual ao seu próprio peso; ao derreter, ele ocupa praticamente o mesmo volume que já deslocava, e o nível quase não se altera.",
+   "Já o gelo das calotas polares apoiado sobre os continentes, como na Antártida e na Groenlândia, não está deslocando água do oceano. Quando ele se funde, a água escoa para o mar e acrescenta volume aos oceanos, elevando seu nível. Chuvas nas regiões costeiras e o aumento da evaporação apenas fazem a água circular no ciclo hidrológico, sem acrescentar água nova ao conjunto.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2016-2D1_14": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Na levitação eletrodinâmica, o veículo carrega ímãs (ou eletroímãs) e se move sobre trilhos ou bobinas condutoras. Com o movimento relativo, o fluxo magnético através do material condutor varia e, pela Lei de Faraday, surgem nele correntes induzidas.",
+   "Pela Lei de Lenz, essas correntes induzidas têm sentido tal que o campo magnético que produzem se opõe à variação de fluxo que as originou. Assim, o condutor passa a se comportar como um ímã que repele o ímã que se aproxima, e essa força magnética de repulsão sustenta o veículo acima dos trilhos. Não se trata de força elétrica coulombiana nem de um efeito descrito pela Lei de Ohm: a repulsão é magnética e decorre da indução.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2016-2D1_15": {
+  "resp": "B",
+  "conf": "media",
+  "r": [
+   "Na superfície da Terra, o peso de um corpo é a força gravitacional exercida pelo planeta, de modo que $mg = \\frac{GMm}{R^{2}}$, ou seja, $g = \\frac{GM}{R^{2}}$. Considerando a Terra uma esfera de densidade $\\rho$, sua massa é $M = \\rho \\cdot \\frac{4}{3}\\pi R^{3}$. Substituindo, obtemos uma relação entre $g$ e a densidade:",
+   [
+    "eq",
+    "g = \\frac{4}{3}\\pi G \\rho R \\Rightarrow \\rho = \\frac{3g}{4\\pi G R}"
+   ],
+   "Com $R = 6300$ km $= 6,3 \\times 10^{6}$ m, $g = 10$ m/s², $G = 6,6 \\times 10^{-11}$ N·m²/kg² e $\\pi = 3$:",
+   [
+    "eq",
+    "\\rho = \\frac{3 \\cdot 10}{4 \\cdot 3 \\cdot 6,6 \\times 10^{-11} \\cdot 6,3 \\times 10^{6}}"
+   ],
+   [
+    "eq",
+    "\\rho = \\frac{30}{4,99 \\times 10^{-3}} \\approx 6 \\times 10^{3} \\text{ kg/m}^{3}"
+   ],
+   "O resultado está na ordem de $10^{3}$ kg/m³, e o valor mais próximo entre as opções é $5,9 \\times 10^{3}$ kg/m³, compatível com a densidade média real da Terra, de cerca de 5,5 vezes a da água.",
+   "Resposta: alternativa B."
+  ],
+  "obs": "Com os dados fornecidos o cálculo dá cerca de 6,0 x 10^3 kg/m3; a alternativa B (5,9 x 10^3) é a única compatível. O enunciado diz 'século XIV' para Cavendish (foi no século XVIII), sem efeito na resolução.",
+  "nota": "O experimento de Henry Cavendish que permitiu estimar a densidade da Terra foi realizado no fim do século XVIII (1798), e não no século XIV, como informa o enunciado. Essa imprecisão histórica não interfere no cálculo: com os dados fornecidos obtém-se cerca de $6 \\times 10^{3}$ kg/m³, valor compatível apenas com a alternativa oficial."
+ },
+ "2016-2D1_16": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Seja $E$ a força eletromotriz de cada pilha e $R$ a resistência de cada lâmpada (iguais, pois as lâmpadas têm a mesma potência). No circuito 1, uma pilha alimenta uma lâmpada e a corrente é $i_{1} = \\frac{E}{R}$. No circuito 2, as duas lâmpadas estão em série, a resistência equivalente é $2R$ e $i_{2} = \\frac{E}{2R}$. No circuito 3, as pilhas estão em série, somando suas tensões, e $i_{3} = \\frac{2E}{R}$. No circuito 4, as pilhas estão em paralelo; a tensão do conjunto continua sendo $E$, e $i_{4} = \\frac{E}{R}$.",
+   "Comparando, a afirmativa I está correta, pois $i_{2} = \\frac{E}{2R}$ é menor que $i_{4} = \\frac{E}{R}$. A afirmativa II também está correta, já que $i_{1}$ é metade de $i_{3}$. A afirmativa III está incorreta, porque $i_{1}$ e $i_{4}$ são iguais: associar pilhas idênticas em paralelo não aumenta a tensão. A afirmativa IV está incorreta, pois em um circuito em série a corrente é a mesma em todos os pontos, de modo que ela tem o mesmo valor em A e em B.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2016-2D1_17": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "No ciclo de refrigeração, o fluido retira calor do ambiente frio no trecho de 4 a 1, onde se evapora a baixa pressão e baixa temperatura. Em seguida, entre 1 e 2, passa pelo compressor: recebe trabalho, é comprimido rapidamente, sem tempo para trocar calor, e sua temperatura sobe acima da do ambiente quente. Essa é a compressão adiabática.",
+   "No trecho de 2 a 3, o fluido quente e comprimido cede calor ao ambiente quente e se condensa. Depois, entre 3 e 4, ele passa pela válvula de expansão, onde sofre uma expansão rápida, também sem troca de calor, e sua pressão e temperatura caem abaixo da temperatura do ambiente frio, permitindo que o ciclo recomece. Essa é a expansão adiabática. Assim, a expansão adiabática ocorre entre 3 e 4 e a compressão adiabática, entre 1 e 2.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2016-2D1_18": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Pela relação de Einstein, $E = mc^{2}$, a massa necessária é $m = \\frac{E}{c^{2}}$, com $c = 3 \\times 10^{8}$ m/s. Primeiro, convertemos a energia para joules. Como 1 GWh $= 10^{9}$ Wh e 1 Wh $= 3600$ J,",
+   [
+    "eq",
+    "E = 1,7 \\times 10^{5} \\cdot 10^{9} \\cdot 3600 \\approx 6,1 \\times 10^{17} \\text{ J}"
+   ],
+   "Então,",
+   [
+    "eq",
+    "m = \\frac{6,1 \\times 10^{17}}{(3 \\times 10^{8})^{2}} = \\frac{6,1 \\times 10^{17}}{9 \\times 10^{16}} \\approx 6,8 \\text{ kg}"
+   ],
+   "Ou seja, cerca de 7 kg de matéria, se integralmente convertidos em energia, bastariam para abastecer todo o setor industrial brasileiro durante um ano, o que mostra a enorme quantidade de energia associada à massa.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ }
+}

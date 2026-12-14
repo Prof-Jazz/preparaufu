@@ -1,0 +1,120 @@
+{
+ "2018-2D2_44": {
+  "resp": "B",
+  "conf": "media",
+  "r": [
+   "O enunciado informa os reagentes (ácido clorídrico e dióxido de manganês) e os produtos (óxido de manganês, água e gás cloro). Escrevendo a equação com essas substâncias, o manganês passa de Mn^{4+} no MnO_{2} para Mn^{2+} no MnO, ganhando 2 elétrons, enquanto cada cloro passa de número de oxidação $-1$ no HCl para $0$ no Cl_{2}. Como uma molécula de Cl_{2} envolve a perda de 2 elétrons, basta uma molécula de Cl_{2} para cada MnO_{2}, e o balanceamento de hidrogênio e oxigênio fecha a equação:",
+   [
+    "ctr",
+    "MnO_{2} + 2 HCl → MnO + H_{2}O + Cl_{2}"
+   ],
+   "Conferindo: há 1 manganês, 2 oxigênios, 2 hidrogênios e 2 cloros em cada lado. Portanto, na menor proporção de números inteiros, a reação consome 2 mols de ácido clorídrico para 1 mol de dióxido de manganês.",
+   "Resposta: alternativa B."
+  ],
+  "obs": "",
+  "nota": "Na reação realizada por Scheele, o manganês forma cloreto de manganês(II), MnCl_{2}, segundo a equação MnO_{2} + 4 HCl → MnCl_{2} + Cl_{2} + 2 H_{2}O, na proporção de 4 mol de ácido para 1 mol de dióxido de manganês. O enunciado, porém, informa óxido de manganês como produto, e a questão deve ser resolvida com esses dados, o que leva à proporção de 2 para 1 do gabarito oficial."
+ },
+ "2018-2D2_45": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Quando o ovo apodrece, a decomposição da matéria orgânica por microrganismos produz gases, entre eles o gás sulfídrico, H_{2}S. Esses gases se acumulam no interior da casca (e parte da água do ovo se perde pelos poros), de modo que a massa do conjunto diminui sem que o volume externo mude. Como a densidade é a razão entre massa e volume, $d = \\frac{m}{V}$, o ovo podre passa a ter densidade menor que a da água e boia.",
+   "O ovo sadio, ao contrário, tem pouca quantidade de ar na câmara de ar e densidade maior que a da água, por isso afunda. Essa diferença é justamente o teste caseiro usado para reconhecer ovos estragados.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2018-2D2_47": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O eteno, H_{2}C=CH_{2}, é um alceno: possui uma ligação dupla entre os carbonos, formada por uma ligação sigma e uma ligação pi. A ligação pi é mais fraca e tem elétrons mais expostos, o que torna a dupla ligação o ponto reativo da molécula, sujeito a reações de adição. Em meio ácido, o H^{+} ataca a dupla ligação, forma um carbocátion e, em seguida, a água se liga a esse carbono; ao final, o H^{+} é regenerado. O resultado global é a adição de H e OH aos carbonos que formavam a dupla, ou seja, a hidratação do alceno, que produz etanol:",
+   [
+    "ctr",
+    "H_{2}C=CH_{2} + H_{2}O → H_{3}C–CH_{2}–OH  (meio ácido)"
+   ],
+   "Assim, a reação ocorre porque a dupla ligação entre os carbonos, quimicamente ativa, é atacada pela água em meio ácido.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2018-2D2_48": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O diagrama mostra os reagentes, H_{2}(g) e $\\frac{1}{2}$ O_{2}(g), com entalpia 0 e o produto, H_{2}O(ℓ), com entalpia $-68,3$ kcal. A variação de entalpia é, portanto,",
+   [
+    "eq",
+    "\\Delta H = H_{p} - H_{r} = -68,3 - 0 = -68,3"
+   ],
+   "O valor está em kcal por mol de água formada. Como $\\Delta H < 0$, a reação é exotérmica: libera energia na forma de calor. Trata-se da reação do hidrogênio (combustível) com o oxigênio (comburente), isto é, uma combustão, e não de uma decomposição da água como a eletrólise ou de uma hidrólise. A grande energia liberada por massa de combustível faz da mistura hidrogênio líquido e oxigênio líquido um dos propelentes usados em foguetes e naves espaciais.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2018-2D2_49": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O texto informa que cada molécula de colágeno é formada por três cadeias polipeptídicas. Cadeias polipeptídicas são sequências de aminoácidos unidos por ligações peptídicas, de modo que o colágeno é uma proteína, e não um aminoácido isolado, um lipídio ou um carboidrato (carboidratos não têm ligações peptídicas). As três cadeias se enrolam em uma tripla hélice e se organizam em fibras longas e resistentes, por isso o colágeno é classificado como proteína fibrosa.",
+   "Por ser o principal componente estrutural da pele, dos ossos, dos tendões, das cartilagens e dos vasos sanguíneos, o colágeno dá a esses tecidos sustentação, resistência e firmeza; a redução de sua produção com o envelhecimento está associada justamente à flacidez da pele, como mostra a figura.",
+   "Resposta: alternativa A."
+  ],
+  "obs": "",
+  "nota": "A rigor, o colágeno confere aos tecidos resistência à tração e firmeza; a elasticidade se deve principalmente à elastina, que também aparece na figura. A alternativa oficial simplifica ao atribuir a elasticidade ao colágeno, mas é a única que classifica corretamente a molécula como proteína fibrosa."
+ },
+ "2019-2D2_41": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A figura mostra que os rejeitos da barragem são uma pasta de minério moído rica em metais pesados (chumbo, cobre, manganês, zinco, cobalto, níquel, cromo) e destaca que esse material, ao entrar no corpo, \"acumula e não sai mais\", além de contaminar solo e água, inclusive a subterrânea, impedindo plantar, beber a água e pescar.",
+   "Essa ideia de acúmulo corresponde à bioacumulação: os metais pesados não são degradados nem eliminados com facilidade pelos organismos e ficam retidos nos tecidos. Como cada consumidor ingere muitos organismos do nível trófico anterior, a concentração do metal aumenta a cada nível da cadeia alimentar (magnificação trófica), e os efeitos tóxicos são mais intensos nos consumidores do topo, entre eles o ser humano que consome os peixes contaminados.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_42": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Mendeleev organizou os cerca de 60 elementos conhecidos em 1869 em ordem crescente de massa atômica, agrupando em uma mesma coluna os que apresentavam propriedades químicas semelhantes. A organização por número atômico, ligada ao número de prótons, só surgiu depois, com os trabalhos de Moseley, em 1913, e Mendeleev não propôs modelos atômicos.",
+   "O grande mérito de sua tabela foi deixar espaços vazios onde a periodicidade indicava que deveria existir um elemento ainda desconhecido, e prever as propriedades desses elementos, como massa atômica, densidade e fórmula dos óxidos. Quando o gálio, o escândio e o germânio (este último previsto como \"eka-silício\") foram descobertos, suas propriedades coincidiram de forma notável com as previsões, o que deu grande credibilidade ao sistema periódico.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_44": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Os estudantes atribuíram a má qualidade da água à provável presença de esgotos clandestinos. O esgoto doméstico lança no rio grande quantidade de matéria orgânica, que é decomposta por bactérias aeróbias. Essas bactérias consomem o oxigênio dissolvido na água, aumentando a demanda bioquímica de oxigênio, e a concentração de O_{2} disponível cai.",
+   "Com menos oxigênio dissolvido, os peixes e outros organismos aeróbios morrem. Além disso, os nitratos e fosfatos do esgoto favorecem a proliferação de algas (eutrofização), a água fica mais turva e, com a falta de oxigênio, passam a predominar bactérias anaeróbias, que produzem mais gás sulfídrico e aumentam o mau cheiro.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_45": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "O poliuretano é um polímero cuja cadeia contém o grupo uretano, –NH–CO–O–, formado pela reação entre um di-isocianato e um poliol. Portanto, além de carbono, hidrogênio e oxigênio, sua estrutura contém nitrogênio, e não tem fórmula molecular simples, já que é uma macromolécula. A espuma de poliuretano é leve e muito inflamável e, como outros plásticos sintéticos, não é biodegradável.",
+   "Na queima do poliuretano, sobretudo em ambientes fechados e com pouco oxigênio, o nitrogênio presente na cadeia origina cianeto de hidrogênio, HCN, gás altamente tóxico, além de monóxido de carbono. Foi a inalação desses gases a principal causa das mortes em incêndios como o da Boate Kiss.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2019-2D2_47": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Lise Meitner, junto com Otto Frisch, interpretou corretamente os resultados dos experimentos de Otto Hahn e Fritz Strassmann, em que urânio bombardeado com nêutrons dava origem a bário, um elemento muito mais leve. Ela explicou que o núcleo de urânio, ao absorver um nêutron, se torna instável e se divide em dois núcleos menores, liberando nêutrons e grande quantidade de energia, calculada a partir da diferença de massa pela relação $E = m \\cdot c^{2}$. Esse processo recebeu o nome de fissão nuclear, por exemplo:",
+   [
+    "ctr",
+    "^{235}U + ^{1}n → ^{141}Ba + ^{92}Kr + 3 ^{1}n + energia"
+   ],
+   "A fissão, isto é, a quebra de núcleos grandes em núcleos menores com liberação de muita energia, é a base dos reatores nucleares e das primeiras bombas atômicas, daí o título de mãe da era atômica.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ }
+}

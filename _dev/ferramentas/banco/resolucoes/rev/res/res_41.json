@@ -1,0 +1,138 @@
+{
+ "2013-2D2_47": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O bicarbonato de sódio, NaHCO_{3}, é um sal derivado de uma base forte (NaOH) e de um ácido fraco (H_{2}CO_{3}). Ao ser dissolvido em água, ele se dissocia em Na^{+} e HCO_{3}^{-}. O cátion Na^{+} não reage com a água, mas o ânion bicarbonato, por ser a base conjugada de um ácido fraco, sofre hidrólise, captando um próton da água e liberando íons hidróxido:",
+   [
+    "ctr",
+    "HCO_{3}^{-} + H_{2}O ⇌ H_{2}CO_{3} + OH^{-}"
+   ],
+   "Como a hidrólise é pequena, a solução resultante é apenas levemente básica, com pH em torno de 8. É exatamente esse caráter básico moderado que explica as aplicações citadas: o bicarbonato neutraliza o excesso de ácido de molhos, do estômago, da boca e do suor sem ser corrosivo como uma base forte, o que permite seu uso seguro em alimentos, medicamentos e desodorantes. O sal não tem força básica elevada; seu efeito vem justamente da hidrólise do ânion.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2013-2D2_48": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Galvanoplastia é uma eletrólise em que se deseja depositar uma fina camada de metal sobre uma peça. Para que o ouro se deposite sobre o anel, os íons Au^{3+} da solução precisam sofrer redução na superfície do anel:",
+   [
+    "ctr",
+    "Au^{3+} + 3e^{-} → Au"
+   ],
+   "Na eletrólise, a redução ocorre no cátodo, que é o eletrodo ligado ao polo negativo do gerador, pois é por ele que os elétrons chegam à cuba. Portanto, o anel de alumínio deve funcionar como cátodo e ser ligado ao polo negativo. A placa de ouro, ligada ao polo positivo, funciona como ânodo: ela se oxida (Au → Au^{3+} + 3e^{-}) e repõe os íons de ouro consumidos na solução. Vale lembrar que a solução eletrolítica conduz corrente pelo movimento de íons, e não de elétrons, e que a eletrólise é um processo não espontâneo, que exige energia do gerador, não sendo descrita pelo valor positivo de uma pilha.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2013-2D2_49": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Primeiro, calculamos a quantidade de matéria de hidrogênio pela equação dos gases ideais. A pressão deve ser convertida para atm e a temperatura para kelvin: $P = \\frac{38000}{760} = 50$ atm e $T = 227 + 273 = 500$ K. Assim,",
+   [
+    "eq",
+    "n = \\frac{PV}{RT} = \\frac{50 \\cdot 820}{0,082 \\cdot 500} = \\frac{41000}{41}"
+   ],
+   "o que dá $n = 1000$ mol de H_{2}. A síntese da amônia segue a equação balanceada",
+   [
+    "ctr",
+    "N_{2} + 3H_{2} → 2NH_{3}"
+   ],
+   "Pela proporção, 3 mol de H_{2} produzem 2 mol de NH_{3}; logo, 1000 mol de H_{2} produzem $\\frac{2}{3} \\cdot 1000 \\approx 666,7$ mol de NH_{3}. Com a massa molar da amônia igual a 17 g/mol (14 + 3 · 1), a massa obtida é",
+   [
+    "eq",
+    "m = 666,7 \\cdot 17 \\approx 11333"
+   ],
+   "ou seja, aproximadamente 11 333 g, que correspondem a cerca de 11,3 kg de amônia.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2013-2D2_50": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O ciclo-hexeno tem uma única ligação dupla, e sua hidrogenação libera 28,6 kcal por mol. Se o benzeno fosse simplesmente um anel com três ligações duplas isoladas, como sugere a fórmula de Kekulé, esperaríamos que a hidrogenação completa liberasse cerca de três vezes esse valor:",
+   [
+    "eq",
+    "3 \\times 28,6 = 85,8"
+   ],
+   "isto é, aproximadamente 85,8 kcal. No entanto, o calor efetivamente liberado é de apenas 49,8 kcal, cerca de 36 kcal a menos. Isso significa que o benzeno já se encontra em um nível de energia bem mais baixo do que o previsto para um anel com três duplas isoladas, ou seja, é mais estável.",
+   "Essa estabilidade extra é atribuída à ressonância: os elétrons $\\pi$ do anel estão deslocalizados sobre os seis átomos de carbono, e a diferença de cerca de 36 kcal é chamada de energia de ressonância. Por isso o benzeno resiste às reações de adição, que destruiriam o sistema aromático, e prefere reações de substituição, ao contrário dos alcenos.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_41": {
+  "resp": "D",
+  "conf": "media",
+  "r": [
+   "A graça da charge está no fato de o hidrogênio não pertencer de fato a nenhuma família da tabela periódica. Ele costuma ser posicionado no grupo 1 por causa da sua configuração eletrônica, 1s^{1}, com um único elétron na camada de valência, assim como os metais alcalinos. Entretanto, seu comportamento químico é muito diferente do desses metais: o hidrogênio é um não metal, tem eletronegatividade relativamente alta e forma predominantemente ligações covalentes, como em H_{2}, H_{2}O e HCl.",
+   "Do ponto de vista da tendência de ligação, o hidrogênio se parece mais com os halogênios, como o flúor: falta-lhe apenas um elétron para atingir a configuração de gás nobre (no caso, a do hélio), de modo que ele compartilha um elétron em ligações covalentes ou recebe um elétron ao reagir com metais muito reativos, formando o íon hidreto, H^{-}, em compostos como NaH, de modo análogo ao F^{-}. É essa dupla semelhança, com o grupo 1 pela configuração e com os halogênios pela tendência de ligação, que faz dele um elemento sem família.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_42": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Ao adicionar nitrato de prata à amostra, os íons Ag^{+} podem se combinar com íons cloreto e formar cloreto de prata, um sólido branco pouco solúvel:",
+   [
+    "ctr",
+    "Ag^{+}(aq) + Cl^{-}(aq) ⇌ AgCl(s)"
+   ],
+   "A precipitação começa quando o produto das concentrações dos íons atinge o produto de solubilidade, $K_{ps} = [Ag^{+}][Cl^{-}] = 2 \\times 10^{-10}$. Considerando a concentração de íons prata igual a 0,01 mol/L, ou seja, $10^{-2}$ mol/L, a concentração mínima de cloreto para que haja precipitação é",
+   [
+    "eq",
+    "[Cl^{-}] = \\frac{2 \\times 10^{-10}}{10^{-2}} = 2 \\times 10^{-8}"
+   ],
+   "em mol/L. Assim, o estudante pode prever que haverá formação de precipitado de AgCl se a concentração de cloreto na amostra for maior ou igual a $2 \\times 10^{-8}$ mol/L. O indício da presença de cloreto é, portanto, a turvação branca causada pelo precipitado.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_43": {
+  "resp": "C",
+  "conf": "media",
+  "r": [
+   "O CO_{2} é um dos principais gases do efeito estufa: ele é transparente à luz solar, mas absorve parte da radiação infravermelha emitida pela superfície terrestre e a reemite, retendo calor na atmosfera. O lançamento de bilhões de toneladas desse gás intensificaria o efeito estufa, diminuindo a perda de calor para o espaço e provocando o aquecimento global.",
+   "Esse aquecimento não se limita ao ar: os oceanos absorvem grande parte do calor retido e têm sua temperatura elevada. Águas mais quentes alteram a densidade e a circulação oceânica, podendo modificar o percurso das correntes marítimas, que dependem de diferenças de temperatura e salinidade, e afetam seriamente os ecossistemas marinhos, já que muitas espécies sobrevivem apenas em faixas estreitas de temperatura, o que pode levar à extinção de algumas delas. Além disso, a dissolução de CO_{2} na água forma ácido carbônico, que reduz o pH dos mares, e não o eleva.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_44": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Na estrutura da nicotina, os dois átomos de nitrogênio estão ligados apenas a átomos de carbono, e não há nenhum grupo carbonila (C=O) ligado a eles. Portanto, a função presente é amina, e não amida. O nitrogênio do anel de cinco membros está ligado a três carbonos (dois do anel e o grupo metil), sendo uma amina terciária; o outro nitrogênio faz parte de um anel aromático de seis membros, do tipo piridina. Como os dois nitrogênios fazem parte de anéis, a nicotina apresenta dois anéis heterocíclicos nitrogenados.",
+   "O caráter da substância é básico: o nitrogênio de aminas possui um par de elétrons não ligante capaz de receber um próton H^{+}, comportando-se como base de Lewis e de Brønsted. Para a fórmula molecular, contamos os átomos: são 5 carbonos no anel piridínico, 4 no anel de cinco membros e 1 no grupo metil, totalizando 10 carbonos; os hidrogênios são 4 no anel piridínico, 1 no carbono que une os anéis, 6 nos três grupos CH_{2} do anel de cinco membros e 3 no grupo metil, totalizando 14. Com os 2 nitrogênios, a fórmula é C_{10}H_{14}N_{2}.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_45": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Para escolher o extintor, é preciso considerar o que alimenta o fogo em cada classe. Nos incêndios de classe B, o combustível é um líquido inflamável, como gasolina, óleo ou tinta. Nesse caso, a água não é indicada: esses líquidos são, em geral, menos densos que a água e imiscíveis com ela, de modo que flutuam e continuam queimando, e o jato pode espalhar o líquido em chamas. Já o pó químico (geralmente à base de bicarbonato de sódio ou de potássio) forma uma camada sobre o combustível que abafa o fogo, isolando-o do oxigênio, e a nuvem de pó ainda funciona como uma cortina que protege o operador do calor. Por isso, o pó químico é adequado para a classe B.",
+   "Nos incêndios de classe C, que envolvem equipamentos energizados, a água é perigosa porque, contendo íons dissolvidos, conduz corrente elétrica até o operador; utilizam-se agentes não condutores, como o gás carbônico ou o pó químico. Na classe A, de materiais sólidos que queimam em profundidade e deixam brasas, o mais eficiente é a água, que resfria o material.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2015-2D2_46": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A força de um ácido carboxílico depende da facilidade com que o hidrogênio da carboxila se ioniza, o que está relacionado à estabilidade do ânion formado. No ácido tricloroacético, CCl_{3}COOH, os três átomos de cloro, muito eletronegativos, atraem para si a densidade eletrônica da cadeia. Esse é o chamado efeito indutivo retirador de elétrons (efeito –I).",
+   "Ao atrair elétrons, os átomos de cloro tornam a ligação O–H da carboxila mais polarizada, facilitando a saída do H^{+}, e, ao mesmo tempo, dispersam a carga negativa do ânion carboxilato formado, CCl_{3}COO^{-}, tornando-o mais estável. Com isso, o equilíbrio de ionização fica mais deslocado no sentido dos íons, o grau de ionização é maior e a constante de acidez $K_{a}$ do ácido tricloroacético é muito maior que a do ácido acético, CH_{3}COOH, no qual o grupo metil não exerce esse efeito. Quanto mais átomos de cloro, mais intenso é o efeito, mas o que ocorre é o enfraquecimento, e não a fixação, da ligação com o hidrogênio ionizável.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

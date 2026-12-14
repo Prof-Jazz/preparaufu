@@ -1,0 +1,136 @@
+{
+ "2022-2_23": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Hubble mediu a luz das galáxias e percebeu que ela chega deslocada para o vermelho, o que indica afastamento; além disso, quanto mais distante a galáxia, maior a velocidade com que ela se afasta. Esse comportamento não significa que a Via Láctea ocupe uma posição privilegiada: qualquer observador, em qualquer galáxia, veria as demais se afastando, porque é o próprio espaço entre elas que está aumentando. A conclusão é que o **Universo está em expansão**.",
+   "Se o Universo se expande, voltando no tempo ele era cada vez menor, mais denso e mais quente, até um estado inicial extremamente concentrado. Esse é o fundamento do modelo do Big Bang, segundo o qual a origem do Universo não foi uma explosão em um ponto do espaço já existente, mas o início do próprio espaço e do próprio tempo, que passaram a existir e a se expandir a partir dali.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2022-2_24": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O navio flutua em equilíbrio, de modo que o empuxo equilibra o seu peso total. Pelo princípio de Arquimedes, o empuxo é igual ao peso da água do mar deslocada, $E = \\rho_{água} \\cdot V_{sub} \\cdot g$. Assim, manter a linha d'água na posição **N** significa manter o mesmo volume submerso e, portanto, o mesmo empuxo; e, como o empuxo deve continuar igual ao peso, o peso total do navio também precisa permanecer o mesmo.",
+   "Ao retirar a carga, o peso do navio diminui, e ele tenderia a subir, ficando com uma parte submersa menor que a exigida pelo nível de segurança. Para compensar, bombeia-se água do mar para o reservatório de lastro, em quantidade cujo peso substitua o da carga retirada. Dessa forma, o peso total original e o empuxo que age sobre o navio são preservados, e a parte submersa continua chegando até **N**.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2023-2_18": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Como não há atrito, a força da empilhadeira acelera as três caixas juntas, cuja massa total é $400 + 100 + 700 = 1200$ kg. Pela segunda lei de Newton:",
+   [
+    "eq",
+    "a = \\frac{F}{m_{total}} = \\frac{1200}{1200} = 1 \\text{ m/s}^{2}"
+   ],
+   "A caixa 1 empurra a caixa 2, e essa força é a responsável por acelerar tudo o que está à frente dela, isto é, as caixas 2 e 3, de massa total $100 + 700 = 800$ kg. Logo, a força de contato entre 1 e 2 vale:",
+   [
+    "eq",
+    "F_{12} = (m_{2} + m_{3}) \\cdot a = 800 \\cdot 1 = 800 \\text{ N}"
+   ],
+   "Esse valor supera os 750 N que a lateral da caixa 2 suporta, de modo que a lateral em contato com a caixa 1 se rompe. Para comparação, a força entre as caixas 2 e 3 é $F_{23} = 700 \\cdot 1 = 700$ N, abaixo do limite, e por isso a outra lateral resiste.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2023-2_19": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "No diagrama, as etapas se associam aos trechos do ciclo da seguinte forma: de 5 para 1 ocorre a admissão da mistura, a pressão constante; de 1 para 2, a compressão, em que o pistão comprime a mistura e o volume diminui; de 2 para 3, a explosão provocada pela centelha, em que a pressão sobe bruscamente com volume praticamente constante; de 3 para 4, a expansão dos gases quentes; de 4 para 1, a descompressão, com abertura da válvula de escape; e de 1 para 5, o escape dos gases.",
+   "O gás só realiza trabalho sobre o pistão quando seu volume aumenta, pois $W = p \\cdot \\Delta V$ é positivo apenas para $\\Delta V > 0$. Na compressão (1 para 2) o trabalho é feito sobre o gás, e na explosão (2 para 3) o volume não varia, logo não há trabalho. É na expansão, de 3 para 4, que os gases a alta pressão empurram o pistão, que, por meio da biela, gira o virabrequim e transmite movimento aos eixos do carro. Esse é o chamado tempo motor do ciclo.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2023-2_20": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Só enxergamos um objeto quando a luz que sai dele chega aos nossos olhos. Em um quarto completamente escuro, não há luz para ser refletida, de modo que corpos iluminados, que apenas refletem a luz que recebem, ficam invisíveis. Só poderão ser vistos os corpos luminosos, isto é, aqueles que emitem luz própria.",
+   "A folha de papel branco, o anel de brilhantes, os olhos do gato e o espelho apenas refletem luz; os olhos do gato parecem brilhar no escuro somente porque refletem com eficiência a pouca luz do ambiente, e aqui não há luz nenhuma. Já o material fosforescente, depois de exposto à luz, continua emitindo luz por algum tempo, e o ferro incandescente emite luz por causa de sua alta temperatura. Portanto, apenas os itens III e IV serão vistos.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2023-2_21": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O fio conduz corrente, mas é eletricamente neutro, pois o número de cargas positivas e negativas nele é o mesmo. Por isso, ele não exerce força elétrica sobre a carga. A corrente, porém, cria em torno do fio um campo magnético circular. Pela regra da mão direita, com a corrente para cima, o campo à esquerda do fio, onde está a carga, aponta para fora do plano do papel.",
+   "Como a carga se move com velocidade perpendicular a esse campo, ela sofre uma força magnética de módulo $F = |q| \\cdot v \\cdot B$, perpendicular à velocidade. Para uma carga positiva, a força apontaria para baixo; como $q$ é negativa, a força aponta para cima, paralela à corrente, e a carga tem sua trajetória desviada.",
+   "O ponto central é que a força magnética é sempre perpendicular à velocidade, de modo que não realiza trabalho. Pelo teorema da energia cinética, se o trabalho é nulo, a energia cinética não muda e o módulo da velocidade permanece constante: a força magnética altera apenas a direção do movimento.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2023-2_22": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Como a rampa não tem atrito, a energia mecânica de cada esfera se conserva. Partindo do repouso, toda a energia potencial gravitacional que cada uma tem no alto se transforma em energia cinética ao chegar ao ponto P, no nível do solo, onde a energia potencial é nula. Assim, $E_{c} = m \\cdot g \\cdot h$ para cada esfera.",
+   "Chamando de $m$ a massa de B e de $h$ a sua altura, a esfera A tem massa $\\frac{m}{3}$ e altura $3h$. Então:",
+   [
+    "eq",
+    "E_{cA} = \\frac{m}{3} \\cdot g \\cdot 3h = m \\cdot g \\cdot h = E_{cB}"
+   ],
+   "As duas esferas chegam a P com a mesma energia cinética. Vale notar que as velocidades não são iguais: como $v = \\sqrt{2gh}$ não depende da massa, A, que parte de uma altura maior, chega com velocidade maior que B.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2023-2_23": {
+  "resp": "C",
+  "conf": "media",
+  "r": [
+   "Se o bloco desce com velocidade constante, a resultante das forças sobre ele é nula: a componente do peso ao longo da rampa é equilibrada pelo atrito. Assim, $m \\cdot g \\cdot \\sen\\theta = \\mu \\cdot m \\cdot g \\cdot \\cos\\theta$, o que dá $\\tg\\theta = 0,5$. Como a energia cinética não muda, toda a energia potencial que o bloco perde é dissipada pelo atrito na forma de calor, que consideramos absorvido pelo gelo. A potência dissipada é o produto da força de atrito pela velocidade, $P = \\mu \\cdot m \\cdot g \\cdot \\cos\\theta \\cdot v$.",
+   "Para que a temperatura do gelo suba 6 °C, ele precisa absorver $Q = m \\cdot c \\cdot \\Delta T$. Igualando a energia dissipada no tempo $t$ ao calor necessário, a massa se cancela:",
+   [
+    "eq",
+    "\\mu \\cdot g \\cdot \\cos\\theta \\cdot v \\cdot t = c \\cdot \\Delta T"
+   ],
+   "Com $\\tg\\theta = 0,5$, temos $\\cos\\theta = \\frac{2}{\\sqrt{5}} \\approx 0,89$. Substituindo os valores:",
+   [
+    "eq",
+    "t = \\frac{2000 \\cdot 6}{0,5 \\cdot 10 \\cdot 0,89 \\cdot 4} \\approx \\frac{12000}{17,9} \\approx 670 \\text{ s}"
+   ],
+   "Isso corresponde a cerca de 11 minutos, valor mais próximo de 10 minutos entre as alternativas.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2023-2_24": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A resistência do fio é dada pela segunda lei de Ohm, $R = \\frac{r \\cdot L}{A}$, em que $A$ é a área da seção transversal; logo, $R$ é diretamente proporcional ao comprimento $L$ e à resistividade $r$. A energia dissipada por intervalo de tempo é a potência, que pode ser escrita como $P = R \\cdot i^{2}$, como $P = \\frac{V^{2}}{R}$ ou como $P = V \\cdot i$.",
+   "A asserção I está correta: com $i$ fixa, $P = R \\cdot i^{2}$ é proporcional a $R$ e, portanto, a $L$. A asserção II também está correta: com $V$ fixa, $P = \\frac{V^{2}}{R}$ é inversamente proporcional a $R$ e, portanto, a $L$. A asserção III está incorreta: o produto $V \\cdot i$ é a própria potência, que, como acabamos de ver, depende de $L$. A asserção IV está incorreta: com $V$ fixa, $i = \\frac{V}{R}$ é inversamente proporcional a $R$ e, portanto, à resistividade, e não diretamente proporcional.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2024-2_17": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O bloco e a carga estão ligados pelo mesmo cabo, de modo que se movem com a mesma aceleração $a$. Sobre o bloco, que está no piso horizontal, atuam na direção do movimento a tração $T$ e o atrito cinético, cujo módulo é $f = \\mu \\cdot N = 0,1 \\cdot 200 \\cdot 10 = 200$ N. Sobre a carga atuam o peso, $50 \\cdot 10 = 500$ N, e a tração $T$, para cima. Aplicando a segunda lei de Newton ao sistema, a tração é força interna e se cancela:",
+   [
+    "eq",
+    "500 - 200 = (200 + 50) \\cdot a \\Rightarrow a = 1,2 \\text{ m/s}^{2}"
+   ],
+   "Agora basta aplicar a segunda lei de Newton a apenas um dos corpos. Para a carga, que desce acelerada, o peso supera a tração:",
+   [
+    "eq",
+    "500 - T = 50 \\cdot 1,2 \\Rightarrow T = 440 \\text{ N}"
+   ],
+   "O mesmo resultado sai do bloco: $T - 200 = 200 \\cdot 1,2$, ou seja, $T = 440$ N. Observe que a tração é menor que o peso da carga justamente porque ela desce com aceleração.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

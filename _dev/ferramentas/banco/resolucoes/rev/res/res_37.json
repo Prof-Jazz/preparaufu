@@ -1,0 +1,159 @@
+{
+ "2023-2_70": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A função $g(x) = \\cos(\\frac{x}{4})$ tem período $\\frac{2\\pi}{1/4} = 8\\pi$, vale $1$ em $x = 0$ e oscila entre $-1$ e $1$. O ponto P é o zero da função imediatamente à esquerda da origem: ele ocorre quando $\\frac{x}{4} = -\\frac{\\pi}{2}$, isto é, em $x = -2\\pi$. Logo, $P = (-2\\pi, 0)$. O ponto Q é o primeiro mínimo à direita da origem, que ocorre quando $\\frac{x}{4} = \\pi$, ou seja, em $x = 4\\pi$, com $y = \\cos\\pi = -1$. Assim, $Q = (4\\pi, -1)$.",
+   "O coeficiente angular da reta PQ é",
+   [
+    "eq",
+    "m = \\frac{-1 - 0}{4\\pi - (-2\\pi)} = -\\frac{1}{6\\pi}"
+   ],
+   "Usando o ponto P, a equação da reta fica $y = -\\frac{1}{6\\pi}(x + 2\\pi)$. Multiplicando ambos os membros por $6\\pi$, obtemos $6\\pi y = -x - 2\\pi$, que pode ser reescrita como",
+   [
+    "eq",
+    "x + 6\\pi y = -2\\pi"
+   ],
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2023-2_72": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A reta r passa pelos pontos $(-\\frac{2}{3}, 0)$ e $(0, 2)$. O ponto em que ela corta o eixo y dá o coeficiente linear, $b = 2$, e o coeficiente angular é $a = \\frac{2 - 0}{0 - (-\\frac{2}{3})} = 3$. Portanto, $p(x) = 3x + 2$, e a ordenada do ponto $A_{n}$ é $p(n) = 3n + 2$.",
+   "Para $n = 0, 1, 2, ..., 32$, as ordenadas formam uma progressão aritmética de razão $3$, com primeiro termo $p(0) = 2$, último termo $p(32) = 98$ e $33$ termos. A soma é dada por",
+   [
+    "eq",
+    "S = \\frac{(2 + 98) \\cdot 33}{2} = 50 \\cdot 33 = 1650"
+   ],
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2024-2_65": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Como P e S têm a mesma abscissa, o lado PS do retângulo mede $9 - 5 = 4$ m. Sendo a área da faixa igual a $32$ m², o lado PQ mede $\\frac{32}{4} = 8$ m, de modo que $Q = (10, 9)$. O vértice V é o ponto médio de PQ, logo $V = (6, 9)$.",
+   "A parábola passa pela origem e tem eixo de simetria $x = 6$; pela simetria, a outra raiz é $x = 12$. Podemos então escrever $f(x) = a \\cdot x(x - 12)$. Impondo que o vértice tenha ordenada $9$:",
+   [
+    "eq",
+    "f(6) = a \\cdot 6 \\cdot (-6) = -36a = 9 \\Rightarrow a = -\\frac{1}{4}"
+   ],
+   "Assim, $f(x) = -\\frac{1}{4}x(x - 12) = -\\frac{1}{4}x^{2} + 3x$. Como verificação, $f(2) = -1 + 6 = 5$, o que confirma que o ponto $S = (2, 5)$ pertence à parábola.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2024-2_66": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Como cada parcela é $50\\%$ menor que a anterior, as dez parcelas formam uma progressão geométrica de razão $q = \\frac{1}{2}$. A soma dessas parcelas deve ser o valor da televisão, R\\$ 2.046,00. Usando a fórmula da soma dos termos de uma PG finita, com primeiro termo $a_{1}$:",
+   [
+    "eq",
+    "S_{10} = \\frac{a_{1}(1 - (\\frac{1}{2})^{10})}{1 - \\frac{1}{2}} = 2a_{1} \\cdot \\frac{1023}{1024}"
+   ],
+   "Igualando a $2046$, temos $a_{1} \\cdot \\frac{1023}{512} = 2046$, o que dá $a_{1} = 2 \\cdot 512 = 1024$. A primeira parcela é, portanto, R\\$ 1.024,00, e a décima parcela vale",
+   [
+    "eq",
+    "a_{10} = a_{1} \\cdot q^{9} = \\frac{1024}{512} = 2"
+   ],
+   "Ou seja, a última parcela é de R\\$ 2,00.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2024-2_67": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Dos $40$ associados, $4$ não praticam nenhuma das duas atividades; portanto, $36$ praticam pelo menos uma delas, ou seja, $n(H \\cup D) = 36$. Pelo princípio da inclusão e exclusão, o número de pessoas que praticam as duas atividades é",
+   [
+    "eq",
+    "n(H \\cap D) = 35 + 31 - 36 = 30"
+   ],
+   "Escolhendo uma pessoa ao acaso entre os $40$ associados, a probabilidade de que ela pratique simultaneamente hidroginástica e dança é $\\frac{30}{40} = 0,75$.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2024-2_68": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Primeiro, escrevemos o número 103 como uma soma de potências de 2:",
+   [
+    "eq",
+    "103 = 64 + 32 + 4 + 2 + 1 = 2^{6} + 2^{5} + 2^{2} + 2^{1} + 2^{0}"
+   ],
+   "Assim, a representação binária de 103 é 1100111, que tem sete algarismos: cinco algarismos 1 e dois algarismos 0.",
+   "Cada maneira de ordenar esses sete algarismos gera um número diferente (assim como no exemplo do texto, em que 0111 representa o número 7). Trata-se, então, de uma permutação de sete elementos com repetição de cinco 1 e dois 0:",
+   [
+    "eq",
+    "P_{7}^{5,2} = \\frac{7!}{5! \\cdot 2!} = \\frac{7 \\cdot 6}{2} = 21"
+   ],
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2024-2_71": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A ordem dos membros de uma comissão não importa, então contamos por combinações. O modo mais simples de garantir pelo menos um médico é contar todas as comissões de 3 pessoas e retirar aquelas formadas apenas por não médicos. Com 9 funcionários, o total é $C_{9,3} = \\frac{9 \\cdot 8 \\cdot 7}{6} = 84$. Os não médicos são $9 - 3 = 6$, e as comissões sem nenhum médico são $C_{6,3} = \\frac{6 \\cdot 5 \\cdot 4}{6} = 20$.",
+   [
+    "eq",
+    "84 - 20 = 64 = 8^{2}"
+   ],
+   "Há, portanto, 64 maneiras de compor a comissão, e 64 é um quadrado perfeito.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2025-2_66": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Uma função polinomial do segundo grau com coeficientes reais que tem raízes complexas não reais possui um par de raízes conjugadas: $z_{1} = a + bi$ e $z_{2} = a - bi$. A diferença entre elas é $z_{1} - z_{2} = 2bi = 4i$, o que dá $b = 2$.",
+   "O produto de dois complexos conjugados é o quadrado do módulo: $z_{1} \\cdot z_{2} = a^{2} + b^{2}$. Assim,",
+   [
+    "eq",
+    "a^{2} + 4 = 13 \\Rightarrow a^{2} = 9 \\Rightarrow a = \\pm 3"
+   ],
+   "A soma das raízes é $z_{1} + z_{2} = 2a = \\pm 6$, e seu módulo é $|z_{1} + z_{2}| = 6$.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2025-2_67": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O ponteiro das horas percorre $360°$ em 12 horas, ou seja, $30°$ por hora. Às 2 horas e 30 minutos, ele está no meio do caminho entre o 2 e o 3, a $2,5 \\cdot 30° = 75°$ da marca do 12, no sentido horário. Como o 12 está sobre o semieixo positivo de y, o ponteiro forma com o semieixo positivo de x um ângulo de $90° - 75° = 15°$.",
+   "Em um círculo de raio 1 centrado na origem, as coordenadas do ponto P são, então, $\\cos 15°$ e $\\sen 15°$, e o produto delas é",
+   [
+    "eq",
+    "\\sen 15° \\cdot \\cos 15° = \\frac{\\sen 30°}{2} = \\frac{1}{4}"
+   ],
+   "Aqui usamos a fórmula do arco duplo, $\\sen 2\\theta = 2\\sen\\theta\\cos\\theta$, com $\\theta = 15°$.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2025-2_69": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Os dois sorteios são independentes, então a probabilidade de que ambas as letras sejam vogais é o produto das probabilidades de cada sorteio. A palavra IMPERATRIZ tem 10 letras, das quais 4 são vogais (I, E, A, I); a probabilidade de sortear uma vogal nela é $\\frac{4}{10} = \\frac{2}{5}$. A palavra UMUARAMA tem 8 letras, das quais 5 são vogais (U, U, A, A, A); a probabilidade de sortear uma vogal nela é $\\frac{5}{8}$.",
+   [
+    "eq",
+    "P = \\frac{2}{5} \\cdot \\frac{5}{8} = \\frac{2}{8} = \\frac{1}{4}"
+   ],
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

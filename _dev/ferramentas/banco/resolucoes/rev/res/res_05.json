@@ -1,0 +1,112 @@
+{
+ "2018-2D1_03": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A classificação dos frutos depende da estrutura floral que lhes dá origem. O fruto simples vem do ovário de uma única flor, formado por um carpelo ou por carpelos fundidos; é o caso da ervilha, cuja vagem (legume) se desenvolve a partir de um único carpelo, e cujas sementes são as ervilhas que consumimos.",
+   "O fruto agregado também vem de uma única flor, mas essa flor possui vários carpelos separados, e cada um deles origina um pequeno fruto; na framboesa, cada uma das pequenas bolinhas suculentas que formam o conjunto é um pequeno fruto (drupéola) derivado de um carpelo independente da mesma flor. Já o fruto múltiplo, também chamado infrutescência, resulta do desenvolvimento conjunto dos ovários de muitas flores de uma inflorescência, que se fundem em uma estrutura única; o abacaxi é o exemplo clássico, pois cada \"gomo\" da sua casca corresponde a uma flor da inflorescência original.",
+   "Assim, a sequência fruto simples, fruto agregado e fruto múltiplo é representada por ervilha, framboesa e abacaxi.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_04": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Cada descrição corresponde a uma estrutura excretora característica de um grupo de invertebrados. Os metanefrídeos, descritos no item I, são tubos com um funil ciliado (nefróstoma) aberto na cavidade celomática e um poro excretor (nefridióporo) voltado para o exterior; aparecem em pares, repetidos em quase todos os segmentos do corpo, e são o sistema excretor típico dos anelídeos, como a minhoca.",
+   "As glândulas antenais ou glândulas verdes, do item II, localizam-se na região da cabeça e abrem-se na base das antenas; são os órgãos excretores dos crustáceos, como camarões e caranguejos. Por fim, os túbulos de Malpighi, do item III, são tubos de fundo cego mergulhados na hemolinfa que retiram dela os resíduos nitrogenados, principalmente ácido úrico, e os lançam no intestino, para serem eliminados com as fezes; essa é a forma de excreção dos insetos (e de outros artrópodes terrestres, como aracnídeos), associada à economia de água no ambiente terrestre.",
+   "Portanto, os itens I, II e III referem-se, respectivamente, a anelídeos, crustáceos e insetos.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_05": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A bile é produzida pelo fígado, pelos hepatócitos, e não pela vesícula biliar. A vesícula tem a função de armazenar e concentrar a bile entre as refeições, liberando-a no duodeno quando chega ao intestino um alimento rico em gorduras. Por isso, as afirmações II, que atribui a produção à vesícula, e IV, que atribui o armazenamento ao fígado, invertem os papéis dos dois órgãos e são incorretas.",
+   "A afirmação I está correta: os sais biliares atuam como detergentes, fragmentando grandes gotas de gordura em gotículas menores (emulsificação), o que aumenta a superfície de contato para a ação da lipase pancreática. A bile não contém enzimas digestivas; sua ação sobre as gorduras é física. A afirmação III também está correta, pois a bile tem cor amarelo-esverdeada, conferida pelos pigmentos biliares, como a bilirrubina e a biliverdina, que derivam da degradação da hemoglobina das hemácias velhas.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_06": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O tipo de ovo é definido pela quantidade e pela distribuição do vitelo, a reserva nutritiva do embrião, e isso determina como ocorre a segmentação. No esquema, as primeiras divisões (clivagem) atingem o ovo inteiro, pois a célula toda se divide, formando a mórula e a blástula; trata-se, portanto, de uma segmentação total (holoblástica). Ao mesmo tempo, nota-se que o desenvolvimento é típico de um anfíbio, como o sapo e a rã, ilustrados no ciclo, cuja blástula apresenta células menores no polo animal e células maiores, carregadas de vitelo, no polo vegetativo.",
+   "Esse padrão, segmentação total porém desigual, é característico do ovo mesolécito (ou heterolécito), que possui quantidade intermediária de vitelo, concentrado no polo vegetativo. Como o vitelo dificulta a divisão celular, o polo vegetativo se divide mais lentamente e origina células maiores, enquanto o polo animal forma células menores. O ovo dos anfíbios é, portanto, mesolécito.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_07": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Como o daltonismo é condicionado por um alelo recessivo ligado ao cromossomo X, representemos o alelo normal por $X^{D}$ e o alelo do daltonismo por $X^{d}$. A mulher carreadora (portadora) tem visão normal, mas carrega o alelo recessivo, sendo heterozigota, $X^{D}X^{d}$. O homem de visão normal tem genótipo $X^{D}Y$.",
+   [
+    "eq",
+    "X^{D}X^{d} \\times X^{D}Y"
+   ],
+   "As filhas recebem obrigatoriamente o cromossomo $X^{D}$ do pai, que é o único X que ele possui. Da mãe, cada filha recebe $X^{D}$ ou $X^{d}$, com a mesma probabilidade. Assim, entre as filhas, metade será $X^{D}X^{D}$ (normal não portadora) e metade será $X^{D}X^{d}$ (carreadora). Nenhuma filha será daltônica, mas a chance de uma filha ser carreadora é de $\\frac{1}{2}$, ou seja, 50%.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_08": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A figura representa a fotossíntese, processo em que a planta usa a energia luminosa (setas amarelas, vindas do Sol) para produzir glicose a partir de gás carbônico e água, liberando oxigênio:",
+   [
+    "ctr",
+    "6CO_{2} + 6H_{2}O → C_{6}H_{12}O_{6} + 6O_{2}"
+   ],
+   "O número 1 indica as setas que chegam às raízes vindas do solo: é a água, absorvida pelas raízes e conduzida pelo xilema até as folhas. O número 2 indica a seta que entra na planta a partir do ar: é o gás carbônico, que penetra nas folhas pelos estômatos e é incorporado na produção de glicose. O número 3 indica as setas que saem da copa para a atmosfera: é o oxigênio, liberado como subproduto da quebra das moléculas de água (fotólise da água) na etapa fotoquímica. Note que a glicose produzida não sai da planta; ela é distribuída pelo floema (setas brancas descendentes) para os demais órgãos.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2018-2D1_10": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A tirinha mostra abelhas que trabalham de forma organizada e com divisão de tarefas, o que caracteriza uma sociedade, relação harmônica entre indivíduos da mesma espécie. A questão pede outro exemplo de relação harmônica, isto é, uma relação em que nenhum dos participantes é prejudicado.",
+   "Entre os pares apresentados, a rêmora e o tubarão ilustram o comensalismo: a rêmora se prende ao corpo do tubarão por uma ventosa, ganha transporte e aproveita os restos de alimento que ele deixa, sem causar prejuízo nem benefício ao tubarão. Trata-se de uma relação harmônica interespecífica.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2019-2D1_03": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O texto descreve um ambiente com vegetação baixa e muito esparsa, em que as chuvas são raras (as ervas crescem apenas em \"períodos úmidos infrequentes\"). As plantas apresentam adaptações típicas à escassez de água e ao calor intenso: suculência, que permite armazenar água nos tecidos; redução da superfície foliar, como nos cactos, cujas folhas se transformaram em espinhos, diminuindo a perda de água por transpiração; raízes profundas para alcançar a água do subsolo; e tolerância à dessecação.",
+   "Esse conjunto de características, com cactos, euforbiáceas suculentas e defesas contra herbívoros em um ambiente onde o alimento vegetal é escasso, corresponde ao deserto, bioma de baixíssima pluviosidade. Ele difere da savana, que tem um estrato contínuo de gramíneas com árvores espaçadas e estação chuvosa regular, e da tundra, cujo fator limitante é o frio, e não o calor.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2019-2D1_04": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A alimentação por filtragem (I) é feita por animais que retiram pequenas partículas suspensas na água. As baleias de barbatanas, como a jubarte, apresentam placas córneas em forma de pente na boca, as barbatanas, que retêm o plâncton (como o krill) quando a água é expelida. A alimentação em pedaços grandes (II) é feita por animais que capturam e ingerem presas inteiras ou grandes porções delas, com adaptações como caninos venenosos e mandíbulas, o que corresponde à serpente, que injeta veneno pelas presas e engole a presa inteira.",
+   "A alimentação de substrato (III) é a dos animais que vivem dentro ou sobre o próprio alimento e o vão consumindo, como a lagarta, que vive sobre as folhas das quais se alimenta. Por fim, a alimentação líquida por sugação (IV) é a dos animais que extraem fluidos ricos em nutrientes de um hospedeiro vivo, como a fêmea do pernilongo, que perfura a pele com o aparelho bucal picador-sugador e suga o sangue. A sequência é, portanto, baleia, serpente, lagarta e pernilongo.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2019-2D1_05": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A afirmação I é falsa: o amido é o polissacarídeo de reserva dos vegetais, acumulado, por exemplo, em raízes, caules e sementes. Nos animais, a reserva de glicose é feita na forma de glicogênio, e por isso a afirmação II é verdadeira: os vertebrados armazenam glicogênio sobretudo no fígado, que o usa para manter a glicemia do organismo, e nos músculos, que o usam como fonte de energia para a contração.",
+   "A afirmação III é verdadeira: a quitina é um polissacarídeo nitrogenado de função estrutural, principal componente do exoesqueleto dos artrópodes (e também da parede celular dos fungos). A afirmação IV é falsa, pois a celulose, polissacarídeo estrutural formado por glicoses, é o principal componente da parede celular das células vegetais; as células animais não possuem parede celular. A sequência correta é F, V, V, F.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "2021-2G_72": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Todo caminho de A(0, 0) até B(6, 6) é formado por 6 deslocamentos unitários para a direita (D) e 6 para cima (C), em alguma ordem. Escolher um caminho equivale a escolher, entre as 12 posições da sequência de movimentos, quais 6 serão para a direita. Assim, o total de caminhos possíveis é",
+   [
+    "eq",
+    "C_{12}^{6} = \\frac{12!}{6! \\cdot 6!} = 924"
+   ],
+   "Para que o caminho passe por X e por Y, ele deve ir de A até X, depois de X até Y e, por fim, de Y até B, e o número de caminhos é o produto dos números de possibilidades de cada trecho (princípio multiplicativo). De A(0, 0) a X(2, 2) são 2 D e 2 C, o que dá $C_{4}^{2} = 6$ caminhos; de X(2, 2) a Y(4, 5) são 2 D e 3 C, o que dá $C_{5}^{2} = 10$ caminhos; de Y(4, 5) a B(6, 6) são 2 D e 1 C, o que dá $C_{3}^{1} = 3$ caminhos. Logo, há $6 \\cdot 10 \\cdot 3 = 180$ caminhos favoráveis.",
+   "Como todos os caminhos são igualmente prováveis, a probabilidade pedida é a razão entre os casos favoráveis e o total:",
+   [
+    "eq",
+    "P = \\frac{180}{924} = \\frac{15}{77}"
+   ],
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2M_65": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Coloque o retângulo de largura $w$ e altura $h$ no plano, com vértices $(0, 0)$, $(w, 0)$, $(w, h)$ e $(0, h)$. Os pontos médios são $M(\\frac{w}{2}, h)$, no lado de cima, e $N(\\frac{w}{2}, 0)$, no lado de baixo. O segmento que liga o vértice inferior esquerdo a M e o segmento que liga N ao vértice superior direito têm a mesma inclinação $\\frac{2h}{w}$; portanto, são paralelos e, junto com os lados horizontais, formam um paralelogramo de base $\\frac{w}{2}$ e altura $h$, cuja área é metade da área do retângulo.",
+   "A diagonal que vai do vértice superior esquerdo ao inferior direito passa pelo centro do retângulo, que também é o centro desse paralelogramo. Por isso, ela divide o paralelogramo em duas partes congruentes (uma é a imagem da outra por uma rotação de 180° em torno do centro). A região sombreada é uma dessas partes, de modo que sua área é a quarta parte da área do retângulo:",
+   [
+    "eq",
+    "\\frac{w \\cdot h}{4} = 12 \\Rightarrow w \\cdot h = 48"
+   ],
+   "Como um dos lados mede 6 cm, o outro mede $\\frac{48}{6} = 8$ cm, e o perímetro do retângulo é $2 \\cdot (6 + 8) = 28$ cm.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2M_66": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Em uma progressão aritmética de três termos, o termo do meio é a média aritmética dos outros dois, ou seja, $a + c = 2b$. Assim, $a + b + c = 3b = 18$, o que dá $b = 6$. Substituindo no produto, $a \\cdot 6 \\cdot c = 162$, logo $a \\cdot c = 27$; além disso, $a + c = 12$. Os números com soma 12 e produto 27 são raízes de $t^{2} - 12t + 27 = 0$, isto é, 3 e 9. Como a progressão é crescente, $a = 3$, $b = 6$ e $c = 9$.",
+   "A dízima é, portanto, $0,369369...$, cujo período 369 tem três algarismos e começa logo após a vírgula. Sua fração geratriz tem como numerador o período e como denominador tantos noves quantos forem os algarismos do período:",
+   [
+    "eq",
+    "0,369369... = \\frac{369}{999} = \\frac{41}{111}"
+   ],
+   "A simplificação foi feita dividindo numerador e denominador por 9.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2021-2M_67": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Para escrever a inequação em função de uma única razão trigonométrica, usamos a identidade $\\cos(2x) = 2\\cos^{2}(x) - 1$. Assim, a inequação fica",
+   [
+    "eq",
+    "2\\cos^{2}(x) + 3\\cos(x) + 1 \\le 0"
+   ],
+   "Fazendo $t = \\cos(x)$, temos a inequação do segundo grau $2t^{2} + 3t + 1 \\le 0$, cujas raízes são $t = -1$ e $t = -\\frac{1}{2}$. Como o coeficiente de $t^{2}$ é positivo, a parábola é negativa ou nula entre as raízes, isto é, $-1 \\le \\cos(x) \\le -\\frac{1}{2}$. Como $\\cos(x) \\ge -1$ vale sempre, a condição se reduz a $\\cos(x) \\le -\\frac{1}{2}$.",
+   "No ciclo trigonométrico, o cosseno vale $-\\frac{1}{2}$ em $x = \\frac{2\\pi}{3}$ e em $x = \\frac{4\\pi}{3}$, e é menor que esse valor no arco entre esses dois ângulos, que contém $x = \\pi$, onde o cosseno atinge $-1$. Portanto, no intervalo $[0, 2\\pi]$, o conjunto solução é $[\\frac{2\\pi}{3}, \\frac{4\\pi}{3}]$.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2M_69": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Aplicando o logaritmo natural à função $f(x) = Ae^{bx}$ e usando as propriedades do logaritmo do produto e da potência, obtemos",
+   [
+    "eq",
+    "g(x) = \\ln(A) + bx \\cdot \\ln(e) = \\ln(A) + bx"
+   ],
+   "Logo, $g$ é uma função afim, e seu gráfico é uma reta, não uma curva. O coeficiente angular é $b$, e o gráfico de $f$ mostra uma exponencial crescente, o que exige $b > 0$; portanto, a reta é crescente. O coeficiente linear é $\\ln(A)$, e como $A > 1$, temos $\\ln(A) > 0$: a reta corta o eixo vertical acima da origem, no ponto $(0, \\ln(A))$.",
+   "O único gráfico que apresenta uma reta crescente cortando o eixo das ordenadas em um valor positivo é o da alternativa D.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2021-2M_70": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Fazendo $u = \\frac{1}{x}$ e $v = \\frac{1}{y}$, o sistema se torna linear: $u + v = 9$ e $3u + 4v = 31$. Multiplicando a primeira equação por 3 e subtraindo da segunda, obtemos $v = 31 - 27 = 4$ e, então, $u = 5$. Assim, $x = \\det(A) = \\frac{1}{5}$ e $y = \\det(B) = \\frac{1}{4}$.",
+   "Pelo teorema de Binet, o determinante do produto é o produto dos determinantes; além disso, o determinante da inversa é o inverso do determinante, ou seja, $\\det(B^{-1}) = \\frac{1}{\\det(B)}$. Portanto,",
+   [
+    "eq",
+    "\\det(A^{2}B^{-1}) = \\frac{(\\det A)^{2}}{\\det B} = \\frac{1}{25} \\cdot 4 = \\frac{4}{25}"
+   ],
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2M_71": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Pelo gráfico, os casos femininos nas faixas $\\le 10$, 11 a 20, 21 a 30, 31 a 40, 41 a 50, 51 a 60 e acima de 60 são, respectivamente, 6, 5, 17, 21, 19, 12 e 10; os masculinos são 6, 4, 11, 33, 19, 26 e 14.",
+   "A afirmação I é correta: nas faixas de 11 a 40 anos, o total feminino é $5 + 17 + 21 = 43$ e o masculino é $4 + 11 + 33 = 48$; como as duas médias são obtidas dividindo por 3, a média feminina é menor. A afirmação II também é correta: nas faixas de 21 a 50 anos, os casos masculinos 11, 33 e 19 têm média 21 e desvios $-10$, 12 e $-2$, com variância $\\frac{100 + 144 + 4}{3} = \\frac{248}{3}$, enquanto os femininos 17, 21 e 19 têm média 19 e desvios $-2$, 2 e 0, com variância $\\frac{8}{3}$; logo, o desvio padrão masculino é maior.",
+   "A afirmação III é incorreta: ordenando os sete valores masculinos (4, 6, 11, 14, 19, 26, 33), a mediana é 14; ordenando os femininos (5, 6, 10, 12, 17, 19, 21), a mediana é 12; a diferença é 2, e não 3. A afirmação IV é correta: os totais por faixa etária são 12, 9, 28, 54, 38, 38 e 24, e o único valor que se repete é 38, que é a moda.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2021-2M_72": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Como o cone está inscrito no cubo com a base em uma face, o diâmetro da base é igual a $\\ell$ e a altura também é $\\ell$. Cortando o sólido por um plano que contém o eixo do cone, obtemos um triângulo isósceles de base $\\ell$ e altura $\\ell$, e a esfera inscrita aparece como a circunferência inscrita nesse triângulo, de raio $R$.",
+   "Os lados iguais do triângulo são as geratrizes do cone; pelo teorema de Pitágoras, cada uma mede $\\sqrt{\\ell^{2} + \\frac{\\ell^{2}}{4}} = \\frac{\\ell\\sqrt{5}}{2}$. O raio da circunferência inscrita é a razão entre a área do triângulo e seu semiperímetro. A área é $\\frac{\\ell^{2}}{2}$ e o semiperímetro é $\\frac{\\ell + \\ell\\sqrt{5}}{2}$. Assim,",
+   [
+    "eq",
+    "R = \\frac{\\ell^{2}}{2} \\cdot \\frac{2}{\\ell(1 + \\sqrt{5})} = \\frac{\\ell}{1 + \\sqrt{5}}"
+   ],
+   "Racionalizando, multiplicamos numerador e denominador por $\\sqrt{5} - 1$ e obtemos $\\frac{R}{\\ell} = \\frac{\\sqrt{5} - 1}{4}$.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2022-2_65": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "As potências de $i$ se repetem de 4 em 4: $i^{1} = i$, $i^{2} = -1$, $i^{3} = -i$ e $i^{4} = 1$. Cada uma das parcelas $i^{n}$ e $i^{m}$ é, portanto, um dos números 1, $i$, $-1$ ou $-i$. A soma de dois desses números só é igual a $-2i$ quando ambos valem $-i$, ou seja, $i^{n} = i^{m} = -i$. Isso acontece exatamente quando os expoentes deixam resto 3 na divisão por 4.",
+   "Para $1 \\le n \\le 50$, os valores possíveis são 3, 7, 11, ..., 47, uma progressão aritmética de razão 4 com $\\frac{47 - 3}{4} + 1 = 12$ termos. Para $80 \\le m \\le 100$, os valores possíveis são 83, 87, 91, 95 e 99, ou seja, 5 valores. Como as escolhas de $n$ e de $m$ são independentes, pelo princípio multiplicativo, a quantidade de pares ordenados é $12 \\cdot 5 = 60$.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2022-2_66": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "No voo com 200 passageiros, são sorteados $\\frac{200}{2} = 100$ passageiros para a entrevista. O número total de grupos possíveis de entrevistados é $C_{200}^{100}$. Para que as duas irmãs sejam entrevistadas, ambas devem estar no grupo, e os outros 98 entrevistados são escolhidos entre os 198 passageiros restantes, o que dá $C_{198}^{98}$ grupos favoráveis.",
+   [
+    "eq",
+    "P = \\frac{C_{198}^{98}}{C_{200}^{100}} = \\frac{100 \\cdot 99}{200 \\cdot 199}"
+   ],
+   "O mesmo resultado se obtém pensando em sequência: a probabilidade de a primeira irmã ser sorteada é $\\frac{100}{200}$ e, dado que ela foi, a probabilidade de a segunda também ser é $\\frac{99}{199}$, pois restam 99 vagas entre 199 passageiros. Assim, $P = \\frac{9900}{39800} \\approx 0,249$, ou seja, aproximadamente 25%.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ }
+}

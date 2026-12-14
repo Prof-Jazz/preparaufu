@@ -1,0 +1,106 @@
+{
+ "2021-2M_03": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Os procariotos (bactérias e arqueas) não realizam reprodução sexuada: eles se multiplicam por divisão binária, um processo assexuado em que cada célula origina duas células geneticamente iguais. Mesmo assim, as populações procarióticas são extremamente diversas do ponto de vista genético, e isso se explica pela combinação de três fatores.",
+   "O primeiro é a **reprodução rápida**: em condições favoráveis, algumas bactérias se dividem a cada poucos minutos, o que gera, em pouco tempo, um número enorme de descendentes. O segundo é a **mutação**: embora a taxa de mutação por gene seja baixa, o número gigantesco de divisões faz com que surjam muitas variantes novas em cada geração. O terceiro é a **recombinação genética**, que nos procariotos ocorre sem meiose nem fecundação, pela transferência de DNA entre células por transformação (absorção de DNA do meio), transdução (transferência mediada por vírus bacteriófagos) e conjugação (passagem de DNA, geralmente plasmídeos, através de pili). A motilidade não altera o material genético, e a reprodução sexuada não ocorre nesses organismos.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2M_04": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "Para identificar cada método, basta observar em que ponto da sequência de eventos a seta correspondente interrompe o processo. A seta **A** atua no homem logo após a produção dos espermatozoides, impedindo seu transporte pelo trato reprodutor até a uretra. Esse é o efeito da **vasectomia**, em que os ductos deferentes são seccionados e os espermatozoides, embora continuem sendo produzidos, não chegam ao sêmen.",
+   "A seta **B** parte do lado da mulher e atua no mesmo nível do preservativo masculino, impedindo que os espermatozoides sejam depositados na vagina; trata-se de um método de barreira usado pela mulher, o **preservativo feminino**. A seta **C** atua entre a captação do oócito pelo oviduto e o seu transporte ao longo da tuba uterina, o que corresponde à **laqueadura tubária**, cirurgia que interrompe as tubas e impede que o oócito encontre os espermatozoides.",
+   "Por fim, a seta **D** atua depois da união do espermatozoide com o óvulo, impedindo a implantação do blastocisto no endométrio, efeito atribuído, nesse esquema, ao **DIU**, que altera o ambiente uterino e dificulta a nidação. A sequência correta é, portanto, vasectomia, preservativo feminino, laqueadura tubária e DIU.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2021-2M_05": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "O texto descreve o acúmulo, ao longo do tempo, de danos ao DNA provocados por fatores do ambiente, como a radiação solar e a poluição, e as consequências desse acúmulo: mutações, morte celular, **senescência**, inflamação, perda da capacidade de regeneração e declínio progressivo da funcionalidade dos tecidos e do organismo. Esse conjunto de alterações caracteriza justamente o processo de **envelhecimento celular**.",
+   "Com o passar do tempo, os mecanismos de reparo do DNA deixam de corrigir todas as lesões, e as células passam a acumular erros que comprometem sua divisão, sua comunicação com outras células e o funcionamento dos processos fisiológicos. A regeneração tecidual aparece no texto apenas como algo que diminui, isto é, como consequência do fenômeno estudado, e não como o objeto central da investigação.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2M_06": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Nas curvas de sobrevivência, a inclinação indica a mortalidade: quanto mais íngreme o trecho, maior a perda de indivíduos naquela fase da vida. A curva do tipo I permanece quase horizontal durante grande parte da vida e cai bruscamente no final, ou seja, a mortalidade é baixa entre jovens e adultos e se concentra na velhice. Esse padrão é típico de mamíferos de grande porte, incluindo os seres humanos, que têm poucos filhotes e investem muito em cuidado parental. A afirmativa I está correta.",
+   "A curva do tipo III cai rapidamente no início, indicando altíssima mortalidade dos jovens, e depois se estabiliza para os poucos sobreviventes. Ela está associada a organismos que produzem um número **muito grande** de descendentes, com pouco ou nenhum cuidado parental, como muitos peixes e invertebrados marinhos. Como a afirmativa II fala em números muito pequenos de descendentes, ela está incorreta. A curva do tipo II é uma reta no gráfico de escala logarítmica, o que significa que uma fração constante da população morre a cada intervalo de tempo, padrão observado em alguns invertebrados e em plantas anuais; a afirmativa III está correta.",
+   "Muitas espécies não seguem exatamente um dos três modelos. Nas aves, a mortalidade é elevada entre os filhotes e jovens, como no início da curva do tipo III, e, uma vez atingida a fase adulta, torna-se aproximadamente constante, como na curva do tipo II. A afirmativa IV está correta. São corretas, portanto, I, III e IV.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2021-2M_07": {
+  "resp": "B",
+  "conf": "media",
+  "r": [
+   "O hipotálamo é uma pequena região do diencéfalo que funciona como o principal centro integrador da homeostase. Ele contém o centro termorregulador, que compara a temperatura do sangue com um valor de referência e desencadeia respostas como sudorese, vasodilatação, vasoconstrição ou tremores; por isso é chamado de termostato do corpo. A afirmativa I está correta.",
+   "O hipotálamo também abriga os centros da fome, da saciedade e da sede e se comunica diretamente com a hipófise, controlando-a por meio de hormônios liberadores e inibidores e produzindo o hormônio antidiurético, que é armazenado e liberado pela neuro-hipófise e regula a reabsorção de água nos rins. Essa integração entre sistema nervoso e endócrino é o que a afirmativa II descreve, e ela está correta.",
+   "A afirmativa III atribui ao hipotálamo funções que dependem sobretudo do **córtex cerebral** e de estruturas do sistema límbico, como o hipocampo e a amígdala: aprendizagem, memória e percepção são funções do cérebro, e não do hipotálamo; ela está incorreta. A afirmativa IV descreve o **cerebelo**, responsável pela coordenação dos movimentos, pelo equilíbrio e pela correção de erros durante a execução das ações motoras; também está incorreta. Apenas I e II são verdadeiras.",
+   "Resposta: alternativa B."
+  ],
+  "obs": "A afirmativa II é aceita pelo gabarito oficial; o controle da fome e da sede é feito pelo próprio hipotálamo, que também regula a hipófise (ex.: ADH na sede). A resolução trata a afirmativa nesse sentido integrado.",
+  "nota": "A rigor, o controle da fome e da sede é feito diretamente por centros do próprio hipotálamo, e não por meio da regulação da hipófise, como sugere a afirmativa II; a relação com a hipófise aparece, por exemplo, na liberação do hormônio antidiurético. O gabarito oficial considera a afirmativa correta no sentido amplo de que o hipotálamo integra esses controles, e ela é necessária, pois só a afirmativa I não corresponde a nenhuma alternativa."
+ },
+ "2021-2M_08": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "Para relacionar as colunas, é preciso lembrar a ação característica de cada hormônio vegetal. A **auxina** está ligada ao fototropismo e ao gravitropismo, à formação de raízes laterais e adventícias e ao desenvolvimento dos frutos; corresponde à função C. As **citocininas** estimulam a divisão celular em caules e raízes, favorecem a germinação e retardam a senescência das folhas, o que corresponde à função E.",
+   "As **giberelinas** promovem o alongamento do caule, participam do desenvolvimento do pólen e do tubo polínico, do crescimento dos frutos e da germinação das sementes, o que corresponde à função A. O **ácido abscísico** é um hormônio inibidor: inibe o crescimento, mantém a dormência das sementes, impede a germinação precoce e aumenta a tolerância à falta de água, o que corresponde à função D. O **etileno**, um gás, promove o amadurecimento dos frutos e a senescência, o que corresponde à função B.",
+   "A relação correta é I C, II E, III A, IV D e V B.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2022-2_02": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O principal estímulo que controla o ritmo respiratório é a concentração de CO_{2} no sangue. Quando a respiração é interrompida, o CO_{2} produzido pela respiração celular deixa de ser eliminado nos pulmões e se acumula no plasma; ao reagir com a água, ele forma ácido carbônico, que libera íons H^{+} e reduz o pH. Esse aumento de CO_{2} e a consequente acidificação são detectados por quimiorreceptores do bulbo e das artérias, que disparam o impulso de respirar. Assim, a primeira alteração que aciona esse impulso é o **aumento** de CO_{2}, e não a sua diminuição; a formulação que fala em diminuição de CO_{2} é a incorreta.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2022-2_04": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A abertura e o fechamento dos estômatos dependem do turgor das células-guarda. Quando essas células acumulam íons K^{+}, transportados para seu interior a partir das células vizinhas, sua concentração de solutos aumenta e seu potencial hídrico fica mais negativo; a água entra por osmose, as células-guarda ficam túrgidas, curvam-se e o ostíolo se abre. A saída de K^{+} produz o efeito inverso: as células perdem água, ficam flácidas e o estômato se fecha.",
+   "A toxina do fungo ativa a membrana das células vegetais, intensificando o bombeamento de prótons e, com ele, a entrada de K^{+} nas células-guarda. Com isso, elas permanecem túrgidas e os estômatos ficam abertos de forma permanente, mesmo quando a planta deveria fechá-los para economizar água. A transpiração passa a ser excessiva e descontrolada, e a folha murcha gravemente.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2022-2_05": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Segundo a **hipótese heterotrófica**, os primeiros seres vivos obtinham energia de moléculas orgânicas já existentes no ambiente, formadas a partir de gases da atmosfera primitiva, como metano e amônia. A primeira afirmação corresponde, portanto, a essa hipótese (1). A terceira também se relaciona a ela (1), pois a redução desses gases teria interrompido a formação de moléculas orgânicas e diminuído a disponibilidade de alimento, o que, segundo essa hipótese, favoreceu o surgimento de seres capazes de produzir o próprio alimento.",
+   "A **hipótese autotrófica** propõe que os primeiros seres vivos eram quimiossintetizantes, isto é, usavam a energia liberada em reações entre substâncias inorgânicas da crosta terrestre para sintetizar suas moléculas orgânicas; é o que afirma a quarta afirmação (2). O principal argumento a favor dessa hipótese é a descoberta de bactérias primitivas que vivem em ambientes inóspitos, como fontes termais e fendas submarinas, e obtêm energia de reações inorgânicas simples, como descreve a segunda afirmação (2). A sequência correta é 1, 2, 1 e 2.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2022-2_06": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Os ovos dos animais são classificados de acordo com a quantidade de vitelo e com a maneira como ele se distribui no citoplasma. Os ovos **oligolécitos** (ou isolécitos) têm pouco vitelo, distribuído de modo mais ou menos homogêneo, como ocorre no ser humano e no anfioxo; correspondem à característica I. Os **heterolécitos** têm quantidade relativamente grande de vitelo, concentrado no polo vegetativo, de modo que a distribuição é heterogênea, como nos anfíbios; correspondem à característica II.",
+   "Os **telolécitos** possuem enorme quantidade de vitelo, que ocupa quase todo o ovo e empurra o núcleo e o citoplasma ativo para uma pequena região no polo animal, como nas aves e nos répteis; correspondem à característica III. Já os **centrolécitos**, típicos dos artrópodes, têm o vitelo concentrado na região central, ao redor do núcleo; correspondem à característica IV. A associação correta é I-D, II-A, III-B e IV-C.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ }
+}

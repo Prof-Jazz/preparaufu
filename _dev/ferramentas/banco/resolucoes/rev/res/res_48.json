@@ -1,0 +1,139 @@
+{
+ "2023-2_73": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "O rádio não ocorre livre na natureza nem é obtido de petróleo ou de minérios de ferro. Ele é um elemento radioativo que aparece em quantidades muito pequenas nos minérios de urânio, porque faz parte da série de decaimento natural do urânio-238 (^{238}U). Esse isótopo, ao longo de uma sequência de emissões alfa e beta, transforma-se sucessivamente em outros núcleos, entre eles o rádio-226 (^{226}Ra), até chegar ao chumbo-206, que é estável. Por isso, onde há urânio, há também uma pequena quantidade de rádio continuamente formada.",
+   "Foi exatamente assim que Marie e Pierre Curie isolaram o rádio: processaram toneladas de pechblenda, minério rico em óxido de urânio, e, por sucessivas etapas de separação química, concentraram os compostos de rádio, que eram identificados pela intensa radioatividade. Assim, a obtenção do rádio está ligada à extração a partir do óxido de urânio, já que ele é produto do decaimento do ^{238}U.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2023-2_75": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A transformação do vinho em vinagre corresponde à conversão do etanol em ácido acético pela ação do oxigênio do ar, segundo a equação já balanceada:",
+   [
+    "ctr",
+    "C_{2}H_{5}OH(aq) + O_{2}(g) → CH_{3}COOH(aq) + H_{2}O(ℓ)"
+   ],
+   "A proporção entre O_{2} e ácido acético é de 1 mol para 1 mol. Com a massa molar do ácido acético igual a 60 g/mol, a quantidade de ácido formada foi",
+   [
+    "eq",
+    "n = \\frac{54}{60} = 0,9"
+   ],
+   "Logo, foram consumidos 0,9 mol de O_{2}. Nas CNTP, cada mol de gás ocupa 22,4 L, de modo que o volume de oxigênio consumido é",
+   [
+    "eq",
+    "V = 0,9 \\times 22,4 = 20,16 \\approx 20,2"
+   ],
+   "ou seja, cerca de 20,2 L. Quanto à classificação, o etanol ganha oxigênio e perde hidrogênio ao se transformar em ácido acético: o carbono ligado ao grupo funcional passa de número de oxidação $-1$ no álcool para $+3$ no ácido carboxílico. Há, portanto, aumento do número de oxidação do carbono, o que caracteriza uma reação de oxidação do etanol, em que o O_{2} atua como agente oxidante.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2023-2_76": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "Para obter a fórmula molecular, contam-se os átomos da estrutura. O esqueleto da morfina, com seus anéis fundidos e o grupo metila ligado ao nitrogênio, tem fórmula C_{17}H_{19}NO_{3}. Na diacetilmorfina, os dois grupos OH da morfina foram substituídos por grupos acetato, O–CO–CH_{3}; cada acetilação acrescenta C_{2}H_{2}O (troca-se o H do OH por COCH_{3}). Com duas acetilações, a fórmula passa a ser C_{17+4}H_{19+4}NO_{3+2}, isto é, C_{21}H_{23}NO_{5}.",
+   "Quanto às funções orgânicas, os dois grupos O–C(=O)–CH_{3}, um ligado ao anel aromático e outro ao anel não aromático, são grupos **éster**: o oxigênio está ligado a uma carbonila de um lado e a uma cadeia carbônica do outro. O oxigênio do anel de cinco membros, situado entre dois carbonos e sem carbonila vizinha, caracteriza a função **éter**. Por fim, o nitrogênio ligado a três carbonos (dois do anel e o da metila) constitui uma **amina** terciária. Não há grupo OH ligado diretamente ao anel aromático (o antigo fenol da morfina foi esterificado), nem carbonila ligada a nitrogênio ou a hidrogênio, o que exclui fenol, amida e aldeído.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2023-2_77": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A neutralização entre hidróxido de sódio e ácido clorídrico ocorre na proporção de 1 mol para 1 mol:",
+   [
+    "ctr",
+    "NaOH(aq) + HCl(aq) → NaCl(aq) + H_{2}O(ℓ)"
+   ],
+   "A quantidade de ácido gasta na titulação foi de 12 mL, ou 0,012 L, de solução 0,25 mol/L:",
+   [
+    "eq",
+    "n_{HCl} = 0,25 \\times 0,012 = 0,003"
+   ],
+   "Logo, havia 0,003 mol de NaOH nos 30 mL (0,030 L) analisados, e a concentração da base é",
+   [
+    "eq",
+    "[NaOH] = \\frac{0,003}{0,030} = 0,1"
+   ],
+   "Como o NaOH é uma base forte, totalmente dissociada, a concentração de íons OH^{-} também é 0,1 mol/L, ou seja, $10^{-1}$ mol/L. Assim, $pOH = -\\log 10^{-1} = 1$ e, a 25 °C, $pH = 14 - pOH = 14 - 1 = 13$, valor coerente com uma solução fortemente básica, como a usada na fabricação de sabão.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2023-2_78": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A compostagem é um processo biológico de decomposição da matéria orgânica, como restos de alimentos, cascas e folhas. Bactérias, fungos e outros micro-organismos, por meio de suas enzimas, degradam moléculas grandes, como carboidratos, proteínas e lipídios, em substâncias mais simples, liberando gás carbônico, água e calor. Ao final, resta um material escuro, estável e rico em nutrientes, o húmus, que pode ser devolvido ao solo como adubo. Trata-se, portanto, de uma transformação química da matéria mediada por seres vivos.",
+   "Para que o processo seja eficiente, a pilha de composto deve ter umidade moderada e boa aeração, pois a decomposição predominante é aeróbia, realizada por micro-organismos que consomem oxigênio, e não uma fermentação. Os restos de alimento costumam ser cobertos com material seco, como folhas ou serragem, justamente para reduzir odores e evitar a atração de moscas e outros animais. A fotossíntese não participa do processo, que ocorre por ação de decompositores.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2023-2_80": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "Na notação de pilha, o eletrodo escrito à esquerda da dupla barra é o ânodo, onde ocorre a oxidação, e o da direita é o cátodo, onde ocorre a redução. Assim, a representação Fe(s)/Fe^{2+}(aq)//Ni^{2+}(aq)/Ni(s) indica que o ferro metálico se oxida e que os íons níquel se reduzem:",
+   [
+    "ctr",
+    "Ânodo: Fe(s) → Fe^{2+}(aq) + 2 e^{-}"
+   ],
+   [
+    "ctr",
+    "Cátodo: Ni^{2+}(aq) + 2 e^{-} → Ni(s)"
+   ],
+   "O ferro, ao perder elétrons, é o agente redutor, e o Ni^{2+}, ao recebê-los, é o agente oxidante; o metal depositado no cátodo é o níquel. Em uma pilha, o processo é espontâneo porque os elétrons fluem da espécie com menor tendência a se reduzir para a espécie com maior tendência a se reduzir. Se o ferro é quem se oxida, ele tem menor potencial de redução que o níquel, o que concorda com os valores tabelados: $E^{0} \\approx -0,44$ V para Fe^{2+}/Fe e $E^{0} \\approx -0,25$ V para Ni^{2+}/Ni.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2024-2_73": {
+  "resp": "A",
+  "conf": "media",
+  "r": [
+   "A figura mostra um processo em que óleo, álcool e enzimas entram juntos na etapa A, que é o reator. É nela que ocorre a transesterificação: os triglicerídeos do óleo reagem com o álcool, com as enzimas atuando como catalisadores (biocatalisadores), formando ésteres de ácidos graxos, que são o biodiesel, e glicerol como subproduto. A mistura que sai do reator contém, além dos produtos, o óleo que não reagiu, o álcool em excesso e as próprias enzimas.",
+   "Essa mistura segue para a etapa C, representada como um filtro (membrana): ali o óleo não reagido, as enzimas e o álcool são retidos e retornam ao reator, enquanto os produtos da reação passam adiante. Trata-se, portanto, de uma filtração dos produtos formados na etapa A. Em seguida, na etapa B, ocorre apenas a separação física entre o biodiesel e a fase que contém glicerol e álcool; na etapa D, essa fase é separada, por destilação, em álcool, que é reaproveitado, e glicerol. Nenhuma dessas etapas envolve nova reação química nem uso de catalisador, que fica restrito ao reator A.",
+   "Resposta: alternativa A."
+  ],
+  "obs": "Interpretação do símbolo de C como filtro/membrana e de B como separador (decantador/centrífuga) é a usual para esse esquema da Embrapa; coerente com o gabarito."
+ },
+ "2024-2_74": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "No início do século XIX, Johann Döbereiner percebeu que alguns elementos com propriedades químicas semelhantes podiam ser reunidos em grupos de três, as tríades, como cálcio, estrôncio e bário, ou cloro, bromo e iodo. O critério numérico usado foi a massa atômica: em cada tríade, a massa atômica do elemento central era aproximadamente a média aritmética das massas dos outros dois. No caso de Ca (40), Sr (88) e Ba (137), por exemplo, a média de 40 e 137 é cerca de 88,5, muito próxima da massa do estrôncio.",
+   "Esse parâmetro não foi exclusivo de Döbereiner: as classificações periódicas do século XIX, até a tabela de Mendeleiev, ordenavam os elementos pela massa atômica, já que a estrutura do átomo ainda era desconhecida. A noção de camadas eletrônicas só surgiria no século XX, depois desses trabalhos.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2024-2_76": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "A parte superior do esquema mostra o caminho que leva à perda de nitrogênio. A ureia aplicada ao solo é hidrolisada pela enzima urease, formando íons amônio, NH_{4}^{+}. Dependendo do pH, o amônio converte-se em amônia, NH_{3}, dissolvida no solo e na água, e essa amônia passa ao ar, o que constitui a volatilização. Portanto, a ação da urease é o ponto de partida do processo: quanto mais rápida a hidrólise da ureia, maior a concentração de amônio e de amônia perto da superfície e maior a perda para a atmosfera.",
+   "Entre as estratégias associadas à alteração dos fertilizantes com efeito de barreira membrana/filme, o esquema indica \"inibir a atividade da ureia\", que leva à inibição da hidrólise da ureia; na prática, isso corresponde a inibir a atividade da urease, a enzima que catalisa essa hidrólise. Com a hidrólise mais lenta, o NH_{4}^{+} é liberado gradualmente e há menos amônia disponível para volatilizar. O esquema relaciona a redução do pH, e não sua elevação, à maior retenção de amônio no solo, já que em meio mais ácido o equilíbrio favorece NH_{4}^{+}; e aponta o aumento, e não a diminuição, da nitrificação como forma de consumir o amônio.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2024-2_77": {
+  "resp": "C",
+  "conf": "media",
+  "r": [
+   "A solubilidade de uma molécula orgânica em água depende do equilíbrio entre suas partes polares, capazes de formar ligações de hidrogênio com a água, como os grupos OH, e suas partes apolares, formadas por cadeias de carbono e hidrogênio. As vitaminas A, D e E têm apenas um grupo OH cada, ligado a uma grande estrutura hidrocarbônica, com anéis e longas cadeias; predominam as interações apolares, e por isso são lipossolúveis: dissolvem-se em gorduras, são absorvidas junto com os lipídios da dieta e ficam armazenadas no tecido adiposo e no fígado, de modo que seu excesso não é facilmente eliminado pela urina.",
+   "A vitamina C, ao contrário, é uma molécula pequena com quatro grupos OH e um grupo éster cíclico, ou seja, muito polar e capaz de formar várias ligações de hidrogênio com a água; por isso é a mais hidrossolúvel das quatro. Vitaminas hidrossolúveis praticamente não são armazenadas no organismo: o que excede a necessidade imediata é eliminado pela urina. Assim, a vitamina C precisa ser reposta diariamente, e as quantidades recomendadas são maiores que as das vitaminas lipossolúveis. Já o poder antioxidante da vitamina E não decorre de solubilidade em água, pois ela é lipossolúvel.",
+   "Resposta: alternativa C."
+  ],
+  "obs": "A comparação de doses (C maiores que A, D, E) é conhecimento externo correto (IDR em dezenas de mg contra µg/mg para as lipossolúveis); a estrutura justifica a hidrossolubilidade.",
+  "nota": "A comparação de doses não decorre do texto nem das estruturas: é conhecimento externo (a ingestão diária recomendada de vitamina C é da ordem de dezenas de miligramas, acima da das vitaminas A, D e E), e a relação de causa com a hidrossolubilidade é uma simplificação, já que outras vitaminas hidrossolúveis são necessárias em quantidades pequenas. O que as estruturas sustentam é a alta solubilidade em água e a necessidade de reposição diária, e as demais alternativas contrariam diretamente a solubilidade das vitaminas, o que mantém o gabarito oficial."
+ }
+}

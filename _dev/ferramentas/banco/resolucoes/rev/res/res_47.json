@@ -1,0 +1,112 @@
+{
+ "2021-2M_76": {
+  "resp": "C",
+  "conf": "media",
+  "r": [
+   "O rompimento da barragem de Brumadinho lançou milhões de metros cúbicos de rejeito de minério de ferro no rio Paraopeba. Esse rejeito é uma lama formada por partículas finas de óxidos de ferro e de sílica, acompanhadas de outros metais presentes no minério. Para julgar as afirmativas, basta pensar no que acontece com um rio que recebe essa carga de sólidos e de metais.",
+   "A afirmativa I está correta: a captação de água do Paraopeba foi suspensa, e municípios que dependiam dele tiveram o abastecimento afetado. A afirmativa II também está correta: análises da água após o desastre mostraram teores de metais pesados, como chumbo e níquel, acima dos limites permitidos. A afirmativa III está correta, porque a grande quantidade de material em suspensão deixa a água turva, bloqueia a luz e reduz a fotossíntese das algas; além disso, a decomposição da matéria orgânica soterrada consome oxigênio, de modo que o oxigênio dissolvido diminui e a vida aquática é prejudicada. A afirmativa IV está errada: uma água contaminada por metais pesados não pode ser usada na irrigação, pois esses metais se acumulam no solo e nas plantas e passam para a cadeia alimentar; por isso, o uso da água do rio para irrigação foi justamente proibido.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2021-2M_77": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "O nitrogênio é o gás mais abundante da atmosfera, mas a forma N_{2} é muito estável, por causa da ligação tripla entre os átomos, e a maioria dos seres vivos não consegue aproveitá-la diretamente. As plantas absorvem o nitrogênio do solo na forma de compostos nitrogenados, principalmente os íons amônio, NH_{4}^{+}, e nitrato, NO_{3}^{-}, e o utilizam para produzir proteínas e ácidos nucleicos.",
+   "A figura mostra essa sequência: o N_{2} do ar é fixado no solo por bactérias e transformado em amônia/amônio; bactérias nitrificantes oxidam o amônio a nitrito, NO_{2}^{-}, e depois a nitrato, NO_{3}^{-}; esses íons são absorvidos pelas raízes, passam aos animais pela alimentação e voltam ao solo pela decomposição, e bactérias desnitrificantes devolvem o N_{2} à atmosfera. Essas transformações não são espontâneas: dependem da ação de microrganismos (ou de descargas elétricas e processos industriais). Assim, o nitrogênio gasoso só é aproveitado depois de convertido em compostos nitrogenados, como os íons amônio e nitrato.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2021-2M_78": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A fumaça é um aerossol: uma dispersão de partículas sólidas e de gotículas líquidas em um gás. No caso do narguilé, o texto informa que ela contém monóxido de carbono, que é um gás, e também metais pesados e substâncias cancerígenas, como o alcatrão, que ficam na forma de material particulado em suspensão. Portanto, a fumaça é formada por uma fase gasosa e por uma fase particulada.",
+   "As duas fases são tóxicas. O monóxido de carbono se liga à hemoglobina com afinidade muito maior que o oxigênio e prejudica o transporte de O_{2} no sangue; a nicotina causa dependência; os metais pesados se acumulam no organismo; e as substâncias cancerígenas da fase particulada se depositam nos pulmões. A passagem da fumaça pela água do narguilé apenas a resfria, o que a torna mais fácil de inalar em grande volume, mas não remove de forma significativa essas substâncias, já que o CO é pouco solúvel em água e muitos compostos orgânicos também. Por isso, o narguilé é tão ou mais agressivo à saúde do que o cigarro comum.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2021-2M_79": {
+  "resp": "A",
+  "conf": "alta",
+  "r": [
+   "A corrosão do aço do casco é a oxidação do ferro em contato com a água do mar, que é um eletrólito:",
+   [
+    "ctr",
+    "Fe → Fe^{2+} + 2e^{−}"
+   ],
+   "Quando uma placa de zinco é fixada no casco, forma-se uma pilha entre os dois metais. O zinco tem potencial de redução menor que o do ferro (E° = −0,76 V para o zinco e −0,44 V para o ferro), ou seja, tem maior potencial de oxidação e maior tendência a perder elétrons. Por isso, é o zinco que se oxida e atua como ânodo:",
+   [
+    "ctr",
+    "Zn → Zn^{2+} + 2e^{−}"
+   ],
+   "Os elétrons liberados pelo zinco migram para o ferro, que passa a ser o cátodo e fica protegido; a redução que ocorre em sua superfície é a do oxigênio dissolvido na água, e não a do ferro. O zinco é consumido aos poucos, sacrificando-se no lugar do ferro, e por isso recebe o nome de metal de sacrifício. A placa precisa ser trocada periodicamente. Esse método é chamado de proteção catódica, porque o metal protegido funciona como cátodo.",
+   "Resposta: alternativa A."
+  ],
+  "obs": ""
+ },
+ "2021-2M_80": {
+  "resp": "B",
+  "conf": "media",
+  "r": [
+   "A solubilidade segue a regra de que semelhante dissolve semelhante: substâncias polares se dissolvem bem em solventes polares, como a água, e substâncias apolares se dissolvem bem em solventes apolares, como os óleos. O próprio texto informa que as mulheres indígenas extraem a cúrcuma por dissolução em óleos, o que já indica o caráter da curcumina.",
+   "Analisando a estrutura, a curcumina é uma molécula grande, com dois anéis aromáticos e uma longa cadeia carbônica com ligações duplas conjugadas. Os grupos polares, as duas hidroxilas, as duas metoxilas e as duas carbonilas, são poucos em relação ao extenso esqueleto de carbono e hidrogênio, que é apolar. Assim, a molécula é predominantemente apolar e tem caráter hidrofóbico: as ligações de hidrogênio que as hidroxilas poderiam fazer com a água não compensam a grande parte apolar da cadeia, e a curcumina é praticamente insolúvel em água. Por isso, ela se dissolve bem em óleo, que é apolar, como mostra a prática descrita no texto.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2022-2_74": {
+  "resp": "D",
+  "conf": "alta",
+  "r": [
+   "As substâncias citadas são o éter (éter dietílico, H_{3}C–CH_{2}–O–CH_{2}–CH_{3}), o clorofórmio (CHCl_{3}) e o metanol (CH_{3}OH). Todas são compostos orgânicos, formados por moléculas com ligações covalentes, e, de acordo com o texto, a inalação delas pode provocar desmaio em poucos segundos, ou seja, têm efeito entorpecente sobre o sistema nervoso central.",
+   "Para que sejam inaladas a partir do ar do carro, essas substâncias precisam passar facilmente para o estado gasoso, isto é, ser voláteis. Isso acontece porque as interações entre suas moléculas são mais fracas do que as ligações de hidrogênio da água: o éter e o clorofórmio não fazem ligações de hidrogênio entre suas moléculas, e o metanol faz, mas tem uma única hidroxila por molécula. Por isso, todas têm pontos de ebulição menores que o da água (cerca de 35 °C para o éter, 61 °C para o clorofórmio e 65 °C para o metanol) e também pontos de fusão bem abaixo de 0 °C. Assim, o que essas substâncias têm em comum é serem compostos orgânicos, voláteis e entorpecentes.",
+   "Resposta: alternativa D."
+  ],
+  "obs": ""
+ },
+ "2022-2_76": {
+  "resp": "B",
+  "conf": "alta",
+  "r": [
+   "A isomeria óptica ocorre em moléculas que possuem carbono quiral (ou assimétrico), isto é, um carbono com hibridação $sp^{3}$ ligado a quatro grupos diferentes entre si. Um carbono assim pode ter seus ligantes dispostos de duas maneiras que são imagens especulares uma da outra e que não se sobrepõem.",
+   "No ácido tartárico, HOOC–CH(OH)–CH(OH)–COOH, os carbonos marcados com asterisco na figura são o C2 e o C3. Cada um deles está ligado a um hidrogênio, a uma hidroxila, a um grupo carboxila e ao restante da molécula, que é o outro carbono com seus ligantes. Como os quatro ligantes são diferentes, os dois carbonos são quirais, e é a presença desses dois carbonos quirais que explica a formação de estereoisômeros. Como a molécula é simétrica, os dois carbonos têm ligantes iguais, e o ácido tartárico apresenta o par de enantiômeros dextrogiro e levogiro e também a forma meso, opticamente inativa por compensação interna.",
+   "Resposta: alternativa B."
+  ],
+  "obs": ""
+ },
+ "2022-2_78": {
+  "resp": "",
+  "conf": "baixa",
+  "r": [],
+  "obs": "Gabarito oficial C parece incorreto. Na pilha de limão, o zinco (menor potencial de redução) é o ânodo e polo negativo; os elétrons saem dele pelo fio até o cobre (cátodo, polo positivo). Para o relógio funcionar, o polo positivo da pilha (cobre) deve ser ligado ao polo positivo do relógio e o negativo (zinco) ao negativo. Assim a alternativa A está inteiramente correta, e a C está errada na segunda frase (fio do zinco no polo positivo do relógio). A questão leva a A, não a C; não foi escrita resolução forçada."
+ },
+ "2022-2_79": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "A indicação de diluição 1:15 em rótulos de produtos de limpeza significa que, para cada 1 parte do produto concentrado, devem ser adicionadas 15 partes de água. Basta, então, verificar qual mistura obedece a essa proporção entre o volume de produto e o volume de água.",
+   "Na mistura de 62,5 mL de produto com 937,5 mL de água, a razão entre os volumes é",
+   [
+    "eq",
+    "\\frac{937,5}{62,5} = 15"
+   ],
+   "ou seja, para cada 1 mL de produto há 15 mL de água, exatamente a proporção recomendada. Essa mistura resulta em 1000 mL, ou 1 L, de solução pronta para uso, na qual o produto corresponde a 1 das 16 partes do total. Vale lembrar que titulação é uma técnica de análise para determinar concentrações, e não um procedimento de diluição.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ },
+ "2022-2_80": {
+  "resp": "C",
+  "conf": "alta",
+  "r": [
+   "As usinas nucleares produzem energia por fissão nuclear: núcleos de urânio-235 são bombardeados por nêutrons e se dividem em núcleos menores, liberando grande quantidade de energia e mais nêutrons, que mantêm a reação em cadeia. O calor gerado aquece a água, e o vapor move as turbinas. Os produtos da fissão são radioativos e muitos têm meia-vida longa.",
+   "A afirmativa I está correta: um ataque que danifique o sistema de refrigeração de Zaporizhzhia pode levar ao superaquecimento do reator, à fusão do núcleo e ao vazamento de material radioativo. A afirmativa II está correta: radionuclídeos liberados no acidente de Chernobyl, como o césio-137 e o estrôncio-90, têm meia-vida de cerca de 30 anos e continuam no solo, de modo que a região ainda oferece riscos. A afirmativa III está errada: material radioativo lançado na atmosfera é levado pelos ventos e não respeita fronteiras, como ocorreu em 1986, quando a contaminação de Chernobyl atingiu vários países da Europa. A afirmativa IV está errada, porque as usinas utilizam fissão, e não fusão nuclear.",
+   "Resposta: alternativa C."
+  ],
+  "obs": ""
+ }
+}
