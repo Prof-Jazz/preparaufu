@@ -267,7 +267,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .pulse{animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.6}}
 .hoje{display:flex;flex-direction:column;gap:8px}
 .lanq:disabled,.avbtn:disabled{opacity:.5;cursor:not-allowed}
-.lanq{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 2px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font:500 13.5px var(--body);cursor:pointer;text-align:left;transition:border-color .2s,background .2s,color .2s}.lanq .ico3d{width:22px;height:22px}.lanq b{margin-left:auto;color:var(--azul);font-weight:700;white-space:nowrap}.lanq:hover,.lanq:focus-visible{border-color:var(--azul);background:var(--soft);color:var(--ink)}
+.lanq{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 2px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font:500 13.5px var(--body);cursor:pointer;text-align:left;transition:border-color .2s,background .2s,color .2s}.lanq .ico3d{width:22px;height:22px}.lanq>span{flex:1;min-width:0}.lanq b{margin-left:auto;color:var(--azul);font-weight:700;font-size:12.5px;line-height:1.25;text-align:right;max-width:58%;overflow-wrap:anywhere}.lanq:hover,.lanq:focus-visible{border-color:var(--azul);background:var(--soft);color:var(--ink)}
 .lqbox .bd{display:flex;flex-direction:column;gap:12px}.lqts{display:flex;flex-direction:column;gap:12px}.lqts[hidden],.lqts [hidden]{display:none!important}.lqmais summary{cursor:pointer;font-size:13.5px;color:var(--muted)}.lqmais[open] summary{margin-bottom:8px}
 .ses{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--bg)}
 .ses .tx{flex:1;min-width:0}.ses .tx b{display:block}.ses .tx span{color:var(--muted);font-size:13px}
@@ -383,8 +383,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797273533"></script>
-<script>(function(){var V='1797273533';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797278636"></script>
+<script>(function(){var V='1797278636';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -1154,7 +1154,7 @@ async function telaPainel(email,cab){if(!cab)abas('tabPainel');$('app').innerHTM
        <div class="legend">${Object.entries(TIPOS).map(([k,v])=>`<div class="lg"><i style="background:${v[3]}"></i><span>${v[0]}</span><b>${hfmt(T[k]||0)}</b><small>${tot?Math.round(100*(T[k]||0)/tot):0}%</small></div>`).join('')}</div></div></div></div>
    <div class="chart"><h3><i class="hi a"></i>Desempenho por matéria</h3><p class="sub">Tempo de estudo, questões feitas, acertos (verde) e erros (vermelho) e o aproveitamento de cada matéria.</p>
      <div style="overflow-x:auto"><table class="mt"><thead><tr><th>Matéria</th><th>Tempo</th><th class="opt"></th><th>Questões</th><th>Acertos × erros</th><th>Aproveitamento</th></tr></thead><tbody>
-     ${ML.map(([n,m])=>{const p=m.q?Math.round(100*m.a/m.q):null;const cor=CORM[n]||'#3A8CCB';return `<tr><td><span class="nm"><i style="background:${cor}"></i>${esc(n)}</span></td><td style="white-space:nowrap;font-weight:700">${hfmt(m.s)}</td><td class="opt" style="width:28%"><div class="tbar"><em style="width:${Math.round(100*m.s/smax)}%;background:${cor}"></em></div></td><td style="font-weight:700">${m.q||'—'}</td><td>${m.q?`<div class="ae" title="${m.a} acertos · ${m.e} erros"><span class="a" style="width:${100*m.a/m.q}%"></span><span class="e" style="width:${100*m.e/m.q}%"></span></div><small class="pend">${m.a} ✓ · ${m.e} ✗</small>`:'<small class="pend">sem questões</small>'}</td><td><span class="pc ${pcCls(p)}">${p==null?'—':p+'%'}</span></td></tr>`;}).join('')}</tbody></table></div></div>
+     ${ML.slice().sort((x,y)=>{const a=x[1],b=y[1];if(!a.q||!b.q)return (b.q?1:0)-(a.q?1:0)||b.s-a.s;return b.a/b.q-a.a/a.q||b.q-a.q||b.s-a.s;}).map(([n,m])=>{const p=m.q?Math.round(100*m.a/m.q):null;const cor=CORM[n]||'#3A8CCB';return `<tr><td><span class="nm"><i style="background:${cor}"></i>${esc(n)}</span></td><td style="white-space:nowrap;font-weight:700">${hfmt(m.s)}</td><td class="opt" style="width:28%"><div class="tbar"><em style="width:${Math.round(100*m.s/smax)}%;background:${cor}"></em></div></td><td style="font-weight:700">${m.q||'—'}</td><td>${m.q?`<div class="ae" title="${m.a} acertos · ${m.e} erros"><span class="a" style="width:${100*m.a/m.q}%"></span><span class="e" style="width:${100*m.e/m.q}%"></span></div><small class="pend">${m.a} ✓ · ${m.e} ✗</small>`:'<small class="pend">sem questões</small>'}</td><td><span class="pc ${pcCls(p)}">${p==null?'—':p+'%'}</span></td></tr>`;}).join('')}</tbody></table></div></div>
    ${cardErros}
    ${cardCad}
    <div class="chart"><h3 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><i class="hi c"></i>Atividade recente${!cab?'<span style="margin-left:auto;display:flex;gap:8px"><button class="btn avbtn" id="dAv"'+BT_AL()+'>+ Estudos Extras</button>'+(S.length>8?'<button class="btn avbtn" id="dTodas">Ver todas as sessões</button>':'')+'</span>':''}</h3><div class="hoje" style="margin-top:10px">${S.length?'':'<p class="pend">Nenhuma sessão registrada ainda. As últimas sessões aparecem aqui.</p>'}${S.slice(-8).reverse().map(x=>{const [n,ic,,c]=TI(x.tipo);const h=new Date(x.inicio);return `<div class="ses" style="--c:${c}"><span style="font-size:20px">${ic}</span><div class="tx"><b>${esc(x.materia)} · ${x.detalhe&&x.detalhe.lanc?'Questões lançadas':x.detalhe&&(x.detalhe.extra||x.detalhe.avulsa)?'Estudos Extras':esc(n)}</b><span>${dm(h)} às ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(x.assunto||'')}${x.questoes?` · ${x.acertos}/${x.questoes} acertos`:''}</span></div><span class="du">${x.detalhe&&x.detalhe.dentro?'na sessão':x.detalhe&&x.detalhe.lanc&&!x.segundos?'—':hfmt(x.segundos)}</span>${!cab&&!VER_REAL()?`${x.banco?'':`<button class="edt" data-id="${x.id}" title="Corrigir sessão">${ICO3('editar')}</button>`}`:''}</div>`;}).join('')}</div></div>`;
@@ -1254,8 +1254,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797273533" defer></script>
-<script src="../js/gamificacao.js?v=1797273533" defer></script>
-<script src="../js/menu.js?v=1797273533" defer></script>
+<script src="../js/presenca.js?v=1797278636" defer></script>
+<script src="../js/gamificacao.js?v=1797278636" defer></script>
+<script src="../js/menu.js?v=1797278636" defer></script>
 </body>
 </html>
