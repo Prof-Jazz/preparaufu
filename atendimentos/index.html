@@ -232,6 +232,7 @@ textarea{min-height:70px;resize:vertical}
 .proxl .li:first-of-type{border-top:0}
 .proxl .avb{cursor:pointer;font:inherit;font-size:12.5px;font-weight:800;border:1px solid transparent}.proxl .avb:hover{border-color:currentColor}.proxl .avb:disabled{opacity:.6;cursor:wait}
 .proxl .dd{border-radius:12px;background:var(--c);color:#fff;text-align:center;padding:5px 0}.proxl .dd b{display:block;font:800 20px var(--display);line-height:1.1}.proxl .dd span{font:600 11.5px var(--body);text-transform:uppercase}
+.fcont{margin-top:4px!important;font-size:13.5px!important;color:var(--ink)!important}.fcont a{color:inherit;font-weight:700}
 .proxl .tx b{display:block;font:700 15px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.proxl .tx span{font-size:13px;color:var(--muted)}
 .tag{font:700 11px var(--body);border-radius:999px;padding:3px 9px;white-space:nowrap}
 .tag.vis{background:rgba(27,175,122,.16);color:#1BAF7A}.tag.nao{background:rgba(242,200,17,.18);color:#C9A227}.tag.cn{background:rgba(229,72,77,.14);color:#E5484D}
@@ -299,7 +300,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1797271934';var K='bqufu-recarga-';
+<script>(function(){var V='1797273533';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -352,7 +353,11 @@ const livre=a=>a.origem==='atend'&&!a.email;
 const feito=a=>!a.cancelado&&!!a.email&&(a.origem==='atend'?!!a.realizado_em:fim(a)<new Date());
 /* aluno "com horário": tem atendimento marcado ainda sem check de realizado — some da lista de quem pode ser agendado */
 const marcado=e=>AT.filter(a=>a.origem==='atend'&&a.email===e&&!a.cancelado&&!a.realizado_em).sort((x,y)=>ini(x)-ini(y))[0]||null;
-const dmy=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');const nomeA=a=>livre(a)?'Horário livre':a.nome;
+const dmy=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');/* nome curto que mantém o sobrenome (pedido do Prof. Jazz, 14/12: duas "Maria Paula" ficavam iguais no cartão cortado):
+   "Maria Paula Antunes Gomes" → "Maria Paula Gomes"; "Maria de Fátima Souza" → "Maria Souza"; até 3 palavras fica como está */
+const LIG=new Set(['de','da','do','das','dos','e','di','du']);
+const nomeC=n=>{const w=String(n||'').trim().split(/\s+/).filter(Boolean);if(w.length<=3)return w.join(' ');const ult=w[w.length-1];return LIG.has(w[1].toLowerCase())?w[0]+' '+ult:w[0]+' '+w[1]+' '+ult;};
+const nomeA=a=>livre(a)?'Horário livre':nomeC(a.nome);const nomeT=a=>livre(a)?'Horário livre':a.nome;
 
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 
@@ -399,7 +404,7 @@ function desenha(){const y=MES.getFullYear(),m=MES.getMonth(),agora=new Date(),h
     <div class="cal">${['dom','seg','ter','qua','qui','sex','sáb'].map(d=>`<div class="dw">${d}</div>`).join('')}
     ${dias.map(d=>{const k=iso(d),L=doDia(k).filter(a=>!a.cancelado);return `<div class="d${d.getMonth()!==m?' fora':''}${k===hk?' hoje':''}${k===SEL?' sel':''}" data-dia="${k}"><div class="n"><span>${d.getDate()}</span>${L.length?`<span class="cnt">${L.length}</span>`:''}</div><div class="dots">${L.slice(0,8).map(a=>`<i class="${livre(a)?'lv':''}" style="--c:${corResp(a.responsavel)}" title="${esc(hTxt(ini(a))+' · '+nomeA(a))}"></i>`).join('')}</div></div>`;}).join('')}</div>
     <div class="leg">${EQUIPE.map(p=>`<span><i style="background:${corResp(p.email)}"></i>${esc(p.nome)}</span>`).join('')}<span><i style="background:transparent;border:2px solid #888;box-sizing:border-box"></i>horário livre (sem aluno)</span><span><i style="background:repeating-linear-gradient(135deg,#888 0 3px,#bbb 3px 6px)"></i>encontro cadastrado na área da assessoria</span></div></div>
-   <div class="card proxl"><h2 class="t" style="font:800 19px var(--display);margin:0 0 6px">Próximos atendimentos</h2>${prox.length?prox.map(a=>{const d=ini(a);return `<div class="li" data-go="${iso(d)}" data-id="${a.id||''}"><div class="dd" style="--c:${corResp(a.responsavel)}"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b>${esc(nomeA(a))}</b><span>${hTxt(d)} às ${hTxt(fim(a))} · ${esc(a.resp_nome)}${linkOk(a.link)?' · com link':' · sem link'}</span></div>${livre(a)?'<span class="tag lv">atribuir aluno</span>':a.origem==='encontro'?'<span class="tag vis">assessoria</span>':!a.avisado_em?`<button type="button" class="tag lv avb" data-av="${a.id}" title="Envia o aviso para o aluno agora">avisar aluno</button>`:a.visto_em?'<span class="tag vis">aluno viu</span>':'<span class="tag nao">aviso enviado</span>'}</div>`;}).join(''):'<p class="pend">Nenhum atendimento marcado daqui para frente. Clique num dia do calendário e num horário para reservar.</p>'}</div>
+   <div class="card proxl"><h2 class="t" style="font:800 19px var(--display);margin:0 0 6px">Próximos atendimentos</h2>${prox.length?prox.map(a=>{const d=ini(a);return `<div class="li" data-go="${iso(d)}" data-id="${a.id||''}"><div class="dd" style="--c:${corResp(a.responsavel)}"><b>${d.getDate()}</b><span>${DSEM[d.getDay()].slice(0,3)}</span></div><div class="tx"><b title="${esc(nomeT(a))}">${esc(nomeA(a))}</b><span>${hTxt(d)} às ${hTxt(fim(a))} · ${esc(a.resp_nome)}${linkOk(a.link)?' · com link':' · sem link'}</span></div>${livre(a)?'<span class="tag lv">atribuir aluno</span>':a.origem==='encontro'?'<span class="tag vis">assessoria</span>':!a.avisado_em?`<button type="button" class="tag lv avb" data-av="${a.id}" title="Envia o aviso para o aluno agora">avisar aluno</button>`:a.visto_em?'<span class="tag vis">aluno viu</span>':'<span class="tag nao">aviso enviado</span>'}</div>`;}).join(''):'<p class="pend">Nenhum atendimento marcado daqui para frente. Clique num dia do calendário e num horário para reservar.</p>'}</div>
   </div><div class="card dia" id="painelDia"></div></div>`;
   $('msgLivres').onclick=msgLivres;ligaAbas();
   $('app').querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{VER=b.dataset.ver;desenha();});
@@ -423,7 +428,7 @@ function painelDia(){const k=SEL,d=parse(k),L=doDia(k),el=$('painelDia'),agora=n
       S.forEach(a=>{if(g.length&&ini(a)>=gf){grp.push(g);g=[];gf=0;}g.push(a);gf=Math.max(gf,+fim(a));});if(g.length)grp.push(g);
       grp.forEach(G=>{const fins=[];G.forEach(a=>{let c=fins.findIndex(f=>f<=+ini(a));if(c<0){c=fins.length;fins.push(0);}fins[c]=+fim(a);col.set(a,[c,0]);});G.forEach(a=>col.get(a)[1]=fins.length);});
       return S.map(a=>{const i=ini(a),f=fim(a);const t=((i.getHours()+i.getMinutes()/60)-H0)*HPX,h=Math.max(24,(f-i)/36e5*HPX);const ch=choques(a).length;const [c,n]=col.get(a);
-     return `<div class="at${h<40?' curto':''}${livre(a)?' livre':''}${feito(a)&&a.origem==='atend'?' ok':''}${a.cancelado?' canc':''}${a.origem==='encontro'?' enc':''}${ch?' choque':''}" style="top:${t}px;height:${h}px;left:calc(62px + (100% - 70px) * ${c/n});right:auto;width:calc((100% - 70px) / ${n} - 4px);--c:${corResp(a.responsavel)}" data-id="${a.id||''}" data-enc="${a.enc_id||''}" title="${esc(nomeA(a))}">${livre(a)&&!a.cancelado&&a.id?`<button type="button" class="atx" data-del="${a.id}" title="Excluir este horário livre" aria-label="Excluir este horário livre">×</button>`:''}<b>${esc(nomeA(a))}</b><small>${hTxt(i)}–${hTxt(f)} · ${esc(a.resp_nome)}${a.cancelado?' · cancelado':''}${a.origem==='atend'&&a.realizado_em?' · realizado':''}${a.origem==='encontro'?' · área da assessoria':''}</small></div>`;}).join('');})()}
+     return `<div class="at${h<40?' curto':''}${livre(a)?' livre':''}${feito(a)&&a.origem==='atend'?' ok':''}${a.cancelado?' canc':''}${a.origem==='encontro'?' enc':''}${ch?' choque':''}" style="top:${t}px;height:${h}px;left:calc(62px + (100% - 70px) * ${c/n});right:auto;width:calc((100% - 70px) / ${n} - 4px);--c:${corResp(a.responsavel)}" data-id="${a.id||''}" data-enc="${a.enc_id||''}" title="${esc(nomeT(a))}">${livre(a)&&!a.cancelado&&a.id?`<button type="button" class="atx" data-del="${a.id}" title="Excluir este horário livre" aria-label="Excluir este horário livre">×</button>`:''}<b>${esc(nomeA(a))}</b><small>${hTxt(i)}–${hTxt(f)} · ${esc(a.resp_nome)}${a.cancelado?' · cancelado':''}${a.origem==='atend'&&a.realizado_em?' · realizado':''}${a.origem==='encontro'?' · área da assessoria':''}</small></div>`;}).join('');})()}
    ${iso(agora)===k?`<div class="agora" style="top:${((agora.getHours()+agora.getMinutes()/60)-H0)*HPX}px"></div>`:''}</div></div>`;
   const tl=el.querySelector('#tl');const alvo=ativos.length?ini(ativos[0]).getHours():(iso(agora)===k?agora.getHours():8);tl.scrollTop=Math.max(0,(alvo-H0-1)*HPX);
   el.querySelector('#novoAt').onclick=()=>editar(null,k,9*60);
@@ -484,6 +489,9 @@ async function carregaEnvios(){try{const desde=new Date(Date.now()-60*864e5).toI
   const {data}=await SB.from('livres_envios').select('email,canal,por,em').gte('em',desde).order('em',{ascending:false});const M=new Map();
   (data||[]).forEach(r=>{const k=String(r.email).toLowerCase();(M.get(k)||M.set(k,[]).get(k)).push(r);});ALUNOS.forEach(x=>{x.envs=M.get(String(x.email).toLowerCase())||[];});}catch(e){}}
 async function enviosDe(x){try{const {data}=await SB.from('livres_envios').select('email,canal,por,em').ilike('email',x.email).order('em',{ascending:false}).limit(20);if(data)x.envs=data;}catch(e){}return x.envs||[];}
+/* contato sempre visível na ficha, mesmo com o envio trancado (pedido do Prof. Jazz, 14/12: saber qual é a aluna quando há nomes iguais) */
+const telFmt=t=>{let d=soDig(t);if(d.startsWith('55')&&d.length>=12)d=d.slice(2);return d.length===11?'('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7):d.length===10?'('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6):String(t||'');};
+function contatoHTML(x){const n=waNum(x.whatsapp);return `<b>WhatsApp:</b> ${x.whatsapp?(n?`<a href="https://wa.me/${n}" target="_blank" rel="noopener">${esc(telFmt(x.whatsapp))}</a>`:esc(x.whatsapp)):'não cadastrado'} · <b>E-mail:</b> ${esc(x.email)}`;}
 function desenhaFichaEnv(x){const el=document.getElementById('fEnvTxt');if(el)el.textContent=envTxt(x)?'Horários já enviados: '+envTxt(x):'Ainda não recebeu mensagem com horários.';}
 const travaDe=x=>(x.envs||[]).find(r=>r.por!==EMAIL&&Date.now()-new Date(r.em)<TRAVA_DIAS*864e5);
 window.addEventListener('focus',async()=>{if(MODO==='fichas'&&!document.querySelector('.dlg')){await carregaEnvios();desenha();}});
@@ -541,7 +549,7 @@ function fichaAluno(e){const x=ALUNOS.find(z=>z.email===e);if(!x)return;const r=
   const mx=Math.max(1,...meses.map(m=>m.n));
   const H=AT.filter(a=>a.email===e).sort((p,q)=>ini(q)-ini(p));
   const st=a=>a.cancelado?'<span class="tag cn">cancelado</span>':feito(a)?'<span class="tag vis">realizado</span>':fim(a)<=agora?'<span class="tag nao">aguarda check</span>':'<span class="tag lv">marcado</span>';
-  const [dl,fecha]=dialogo(`<div class="top"><div><h3>${esc(x.nome)}</h3><p>${esc(x.tipo)} · ficha de atendimentos (só a equipe vê)</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
+  const [dl,fecha]=dialogo(`<div class="top"><div><h3>${esc(x.nome)}</h3><p>${esc(x.tipo)} · ficha de atendimentos (só a equipe vê)</p><p class="fcont">${contatoHTML(x)}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
    <div class="bd" style="display:flex;flex-direction:column;gap:14px;max-height:72vh;overflow:auto">
     <div class="btns" style="margin:0"><button type="button" class="btn pri" id="fLiv">Enviar horários livres</button><button type="button" class="btn" id="fAg2">Agendar atendimento</button><span class="pend" id="fEnvTxt" style="margin:0;font-size:12.5px;align-self:center">${envTxt(x)?'Horários já enviados: '+esc(envTxt(x)):'Ainda não recebeu mensagem com horários.'}</span></div>
     <div class="fliv" id="fLivBox" hidden></div>
@@ -649,7 +657,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797271934" defer></script>
-<script src="../js/menu.js?v=1797271934" defer></script>
+<script src="../js/presenca.js?v=1797273533" defer></script>
+<script src="../js/menu.js?v=1797273533" defer></script>
 </body>
 </html>
