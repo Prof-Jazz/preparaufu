@@ -1,0 +1,496 @@
+{
+ "G2026B_33": {
+  "blocos": [
+   [
+    "p",
+    "Leia a seguinte manchete."
+   ],
+   [
+    "fig",
+    [
+     "f0",
+     400
+    ]
+   ],
+   [
+    "ref",
+    "BORGES, C. Após interdição por neve, 500 quilos de sal são jogados na Serra do Rio do Rastro para evitar que pista congele. **G1**, Santa Catarina, 30 maio 2025."
+   ],
+   [
+    "p",
+    "Considerando o fato apresentado na manchete, assinale (**V**) para as alternativas verdadeiras e (**F**) para as falsas."
+   ],
+   [
+    "item",
+    "(   ) A substituição de sal por açúcar também leva à diminuição da temperatura de congelamento da solução."
+   ],
+   [
+    "item",
+    "(   ) Quanto maior a quantidade de sal dissolvido na água, maior será a diminuição da temperatura de congelamento da solução."
+   ],
+   [
+    "item",
+    "(   ) Ao se usar quantidade de substância igual de sal (NaCℓ) e cloreto de cálcio (CaCℓ_{2}), a diminuição da temperatura de congelamento da solução será a mesma."
+   ],
+   [
+    "item",
+    "(   ) A diminuição da temperatura de congelamento da solução dependerá do tipo de interações que podem ocorrer entre as moléculas de água e o soluto dissolvido."
+   ],
+   [
+    "p",
+    "A sequência **correta** é"
+   ],
+   [
+    "alt",
+    "A V, F, V, V."
+   ],
+   [
+    "alt",
+    "B F, V, F, F."
+   ],
+   [
+    "alt",
+    "C V, V, F, F."
+   ],
+   [
+    "alt",
+    "D F, V, F, V."
+   ]
+  ],
+  "obs": "itens (V/F) quebrados em várias linhas; CaCℓ2 sem subscrito e NaCℓ; referência não alinhada à direita"
+ },
+ "G2026B_34": {
+  "blocos": [
+   [
+    "p",
+    "O envelhecimento populacional representa, no mundo e no Brasil, uma das principais transformações demográficas contemporâneas, o qual demanda análise cuidadosa para compreender seus efeitos presentes e futuros."
+   ],
+   [
+    "p",
+    "Nesse contexto, é **incorreto** afirmar que o envelhecimento populacional, no Brasil, é um fenômeno"
+   ],
+   [
+    "alt",
+    "A caracterizado pelo crescimento lento da proporção de idosos, caso se compare a velocidade da transição demográfica no país com aquela vigente nos países europeus."
+   ],
+   [
+    "alt",
+    "B crescente e multifacetado inerente ao processo de transição demográfica e estrutura etária da população, cujo comportamento impacta a política previdenciária nacional."
+   ],
+   [
+    "alt",
+    "C majoritariamente feminino, no qual a proporção de mulheres nos grupos etários mais avançados é superior à dos homens, embora biologicamente nasçam mais homens que mulheres."
+   ],
+   [
+    "alt",
+    "D vivenciado de diferentes modos no espaço nacional, em que estão em curso várias transições demográficas simultâneas, tão diversas quanto o são as desigualdades territoriais no país."
+   ]
+  ],
+  "obs": "alternativa D truncada (faltava \"desigualdades territoriais no país.\")"
+ },
+ "G2026B_35": {
+  "blocos": [
+   [
+    "p",
+    "Considerando a atividade industrial brasileira contemporânea, assinale a alternativa **incorreta**."
+   ],
+   [
+    "alt",
+    "A Vivencia o crescimento industrial nas economias fluminense e mineira, em decorrência de forte componente de atividades ligadas a atividades extrativas ou processadoras de recursos naturais, com destaque, respectivamente, para o petróleo e o minério de ferro."
+   ],
+   [
+    "alt",
+    "B Centraliza maior capacidade competitiva e técnica na economia paulista, uma vez que sua desconcentração tem sido marcada pelo movimento de saída de atividades industriais da Região Metropolitana de São Paulo em direção ao interior do próprio estado."
+   ],
+   [
+    "alt",
+    "C É geradora de externalidades ambientais significativas, como a degradação de ecossistemas, a contaminação de recursos hídricos e a emissão de gases de efeito estufa, responsáveis por ampliar vulnerabilidades sociais e econômicas."
+   ],
+   [
+    "alt",
+    "D Registra aumento de sua participação relativa no PIB nacional, graças aos avanços na modernização tecnológica, no elevado crescimento de produtividade e na superioridade da oferta de produtos frente à concorrência externa."
+   ]
+  ],
+  "obs": "resto da Q34 no início; alternativa D truncada"
+ },
+ "G2026B_36": {
+  "blocos": [
+   [
+    "p",
+    "A ordem global é dinâmica e passível de alteração, pois está submetida aos impactos advindos da interação entre nações e regiões, suas características geográficas, seus recursos naturais e as dinâmicas de poder."
+   ],
+   [
+    "p",
+    "Esse dinamismo da ordem global **não** decorre do fato de ela"
+   ],
+   [
+    "alt",
+    "A ter sido marcada, nas últimas décadas, pelo fortalecimento de novos centros de poder como a China, a reafirmação da Rússia e a expansão da influência de atores não estatais."
+   ],
+   [
+    "alt",
+    "B se fundamentar na geopolítica, uma componente importante das relações internacionais, manifesta na influência significativa que exerce o poder no espaço e no tempo."
+   ],
+   [
+    "alt",
+    "C poder e, historicamente, ter se materializado nas polaridades multi, bi e uni, sendo essa última aquela que hoje normatiza e submete os interesses globais às deliberações de um só estado-nação hegemônico."
+   ],
+   [
+    "alt",
+    "D refletir as mudanças do equilíbrio da balança de poder mundial advindas de conflitos internacionais, a exemplo de sua reconfiguração desde a primeira grande guerra."
+   ]
+  ],
+  "obs": "restos das Q34/Q35 no início; alternativa D truncada"
+ },
+ "G2026B_37": {
+  "blocos": [
+   [
+    "p",
+    "Leia este gráfico."
+   ],
+   [
+    "fig",
+    [
+     "G0",
+     400
+    ]
+   ],
+   [
+    "ref",
+    "OLIVEIRA, A. T. R.; ONEILL, M. M. V. C. Cenário sociodemográfico em 2022/2030 e distribuição territorial da população. Uso e ocupação do solo. In: FUNDAÇÃO OSWALDO CRUZ. **A saúde no Brasil em 2030 - prospecção estratégica do sistema de saúde brasileiro: população e perfil sanitário** [online]. Rio de Janeiro: Fiocruz/Ipea/Ministério da Saúde/Secretaria de Assuntos Estratégicos da Presidência da República, 2013. v. 2. pp. 41-93. p: 71 [Disponível em: https://books.scielo.org/id/8pmmy/pdf/noronha-9788581100166-04.pdf]. (Adaptado)"
+   ],
+   [
+    "p",
+    "A evolução das taxas brutas de natalidade e mortalidade, no período considerado, resultará na evolução numérica da população total brasileira representada em"
+   ],
+   [
+    "altimgs",
+    [
+     [
+      "A",
+      "GA",
+      300
+     ],
+     [
+      "B",
+      "GB",
+      300
+     ],
+     [
+      "C",
+      "GC",
+      300
+     ],
+     [
+      "D",
+      "GD",
+      300
+     ]
+    ]
+   ]
+  ],
+  "recortes_pag": {
+   "G0": [
+    37,
+    38,
+    78,
+    406,
+    284
+   ],
+   "GA": [
+    38,
+    55,
+    62,
+    355,
+    189
+   ],
+   "GB": [
+    38,
+    55,
+    200,
+    355,
+    331
+   ],
+   "GC": [
+    38,
+    55,
+    330,
+    358,
+    455
+   ],
+   "GD": [
+    38,
+    55,
+    456,
+    358,
+    577
+   ]
+  },
+  "obs": "gráfico e as 4 alternativas-gráfico viraram texto solto/curvas sem eixos; restos de outras questões no início; refeito com recortes do PDF"
+ },
+ "G2026B_38": {
+  "blocos": [
+   [
+    "p",
+    "Leia os textos I e II."
+   ],
+   [
+    "ctr",
+    "**TEXTO I**"
+   ],
+   [
+    "pi",
+    "Charge de Victor Gillam\\it{: “The White Man’s Burden”} (“O fardo do homem branco”) para a revista \\it{Judge}, 1º de abril de 1899."
+   ],
+   [
+    "fig",
+    [
+     "f0",
+     440
+    ]
+   ],
+   [
+    "ref",
+    "Disponível em: https://odp.library.tamu.edu/victorianpoetry/chapter/the-white-mans-burden-1899/. Acesso em: 24 abr. 2026."
+   ],
+   [
+    "ctr",
+    "**TEXTO II**"
+   ],
+   [
+    "auto",
+    [
+     13,
+     20
+    ]
+   ],
+   [
+    "ref",
+    "KIPLING, Rudyard. **O fardo do homem branco, 1899** (Fragmento). Disponível em: https://www-kiplingsociety-co-uk.translate.goog/poem/poems_burden.htm?. Acesso em: 24 abr. 2026."
+   ],
+   [
+    "p",
+    "A charge (texto I) inspirada no poema de Kipling (texto II), retrata John Bull (Grã-Bretanha) e o Tio Sam (EUA) como condutores de povos do mundo rumo à “civilização”. Essa palavra figura na iconografia da charge como destino da composição da imagem em contraposição a rótulos atribuídos às populações carregadas: ignorância, superstição, barbárie, opressão. As pessoas na cesta do Tio Sam são identificadas como Cuba, Havaí, Samoa, Porto Rico e Filipinas; as da cesta de John Bull, como Zulu, China, Índia, Sudão e Egito."
+   ],
+   [
+    "p",
+    "A partir da análise comparativa entre a linguagem visual da charge e a construção poética de Kipling, assinale a alternativa que define **corretamente** a articulação desses documentos ao contexto do colonialismo/imperialismo."
+   ],
+   [
+    "alt",
+    "A A retórica do “fardo” elabora uma crítica ao caráter exploratório do capitalismo industrial vigente no final do século XIX, propondo que a ocupação de territórios deveria priorizar a preservação das soberanias locais em detrimento da expansão econômica europeia e estadunidense com o propósito de estimular o comércio entre os quatro continentes: Europa, América, África e Ásia."
+   ],
+   [
+    "alt",
+    "B A charge aproxima o imperialismo norte-americano ao colonialismo europeu, ao representar o Tio Sam e John Bull como agentes do progresso civilizatório; enquanto os versos de Kipling legitimam essa tutela pela desumanização das populações dominadas, descritas como “metade demônio, metade criança”, revelando que a retórica civilizatória encobre uma estrutura de dominação racial e imperial."
+   ],
+   [
+    "alt",
+    "C O poema e a charge apresentam uma missão educativa e civilizatória e sugerem que a transmissão dos valores ocidentais resultaria na superação das diferenças culturais entre dominados e dominadores, garantindo progressivamente aos povos dominados os mesmos direitos e condições de autonomia desfrutados pela população das metrópoles e dos países imperialistas."
+   ],
+   [
+    "alt",
+    "D A representação da “Civilização” como destino final na charge sugere que o imperialismo era concebido como um projeto de integração global baseado no intercâmbio voluntário e igualitário entre os povos, desprovido de hierarquias raciais, e que condições como “Barbárie” e “Ignorância”, atribuídas às populações carregadas, seriam superadas de forma espontânea pelo contato entre culturas."
+   ]
+  ],
+  "obs": "restos da Q37 no início; referências partidas e sem alinhamento à direita; alternativa D truncada"
+ },
+ "G2026B_39": {
+  "blocos": [
+   [
+    "p",
+    "Leia os seguintes trechos do capítulo “A participação das mulheres nas lutas pela independência política da América Latina”, da historiadora Maria Ligia C. Prado."
+   ],
+   [
+    "pi",
+    "Este ensaio pretende, num primeiro momento, indicar que a participação política das mulheres nas lutas pela independência nas diversas regiões da América Latina é muito mais significativa do que se supõe, revertendo a perspectiva de alheamento da mulher das coisas públicas."
+   ],
+   [
+    "ctr",
+    ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+   ],
+   [
+    "pi",
+    "Em uma palavra, foi esquecido ou ocultado que as mulheres participantes dos movimentos pela independência atuaram num circuito claramente identificado com o da política, motivadas por ideias, sentimentos e crenças que as levaram a romper com os padrões sociais e religiosos vigentes. Sua notável coragem – especialmente nos momentos trágicos da prisão e condenação – indica que estavam preparadas para aceitar as consequências de suas escolhas."
+   ],
+   [
+    "ref",
+    "PRADO, Maria Ligia C. **América Latina no século XIX**: tramas, telas e textos. São Paulo: Editora da Universidade de São Paulo, 2014, p. 3 e 51. (Adaptado)"
+   ],
+   [
+    "p",
+    "Com base na leitura desses trechos, é **correto** afirmar que a historiadora caracteriza a participação política das mulheres nos processos de independência da América Latina como"
+   ],
+   [
+    "alt",
+    "A um fenômeno espontâneo, decorrente do caos das guerras de independência, sem vínculo direto com convicções políticas próprias das mulheres envolvidas no conflito do século XIX."
+   ],
+   [
+    "alt",
+    "B uma forma de engajamento político deliberado, em que essas mulheres desafiaram normas de comportamento vigentes e se mostraram dispostas a responder pelos atos que praticaram."
+   ],
+   [
+    "alt",
+    "C uma participação de natureza afetiva e simbólica, voltada ao apoio moral aos líderes homens, sem convicção política e envolvimento direto nas guerras de independência na América Latina."
+   ],
+   [
+    "alt",
+    "D um episódio já consolidado nos livros de história, que, desde o século XIX reconheceram o protagonismo político das mulheres nas lutas pela independência na América Latina."
+   ]
+  ],
+  "obs": "restos da Q38 no início; parágrafos partidos (\"polí-/tica\"); referência sem alinhamento; alternativa D truncada"
+ },
+ "G2026B_40": {
+  "blocos": [
+   [
+    "p",
+    "Leia os textos a seguir."
+   ],
+   [
+    "ctr",
+    "**TEXTO I**"
+   ],
+   [
+    "p",
+    "A tarefa de dotar a nação de uma história que lhe garantisse a identidade não se dissociava, para os homens do Instituto [Instituto Histórico e Geográfico Brasileiro - IHGB], daquela outra de mapear o território pátrio, de lhe fixar as fronteiras, de lhe desvendar as riquezas naturais, de lhe conhecer a população. História e Geografia caminhavam, pois, de mãos dadas no projeto de construção da nacionalidade, cujo centro político e administrativo localizava-se na Corte do Rio de Janeiro. Tratava-se de inventariar o país para melhor governá-lo."
+   ],
+   [
+    "ref",
+    "GUIMARÃES, Manoel S. Nação e civilização nos trópicos: o Instituto Histórico e Geográfico Brasileiro e o projeto de uma história nacional. **Estudos Históricos**, Rio de Janeiro, v. 1, n. 1, 1988, p. 20. (Adaptado)"
+   ],
+   [
+    "ctr",
+    "**TEXTO II**"
+   ],
+   [
+    "p",
+    "“Sertão” foi uma categoria construída primeiramente pelos colonizadores portugueses, ao longo do processo de colonização. Uma categoria carregada de sentidos negativos, que absorveu o significado original, conhecido dos lusitanos [portugueses] desde antes de sua chegada ao Brasil – espaços vastos, desconhecidos, longínquos e pouco habitados. No século XIX, a intelectualidade [os pensadores] imperial herda e ressignifica esse conceito, transformando o sertão no laboratório onde se deveria forjar a unidade nacional contra a fragmentação."
+   ],
+   [
+    "ref",
+    "AMADO, Janaína. Região, sertão, nação. **Estudos Históricos**, Rio de Janeiro, v. 8, n. 15, 1995, p. 148-150. (Adaptado)"
+   ],
+   [
+    "p",
+    "Com base na análise dos textos, assinale a alternativa que interpreta **corretamente** a relação entre a cartografia, a ideia de \\it{sertão} e a construção da identidade nacional no Brasil Império."
+   ],
+   [
+    "alt",
+    "A A parceria entre História e Geografia no século XIX servia para provar que o sertão era apenas um espaço natural composto por clima e vegetação, com pouca importância para as disputas políticas e territoriais da época."
+   ],
+   [
+    "alt",
+    "B O projeto do IHGB defendia que o governo da Corte do Rio de Janeiro deveria respeitar o isolamento do sertão, deixando que as próprias populações do interior criassem suas leis e governassem suas terras."
+   ],
+   [
+    "alt",
+    "C O projeto de conhecer e cartografar o território brasileiro funcionava como uma ferramenta política para integrar o interior e combater os riscos de divisão do país, superando o isolamento do sertão no século XIX."
+   ],
+   [
+    "alt",
+    "D A ideia de transformar o sertão em laboratório para a união do país mostra que os pensadores da época acreditavam que a unidade territorial já estava garantida e que o isolamento do interior não trazia riscos de divisão."
+   ]
+  ],
+  "obs": "restos da Q39 no início; referências partidas e sem alinhamento; alternativa D truncada"
+ },
+ "G2026B_41": {
+  "blocos": [
+   [
+    "auto",
+    [
+     2,
+     32
+    ]
+   ],
+   [
+    "ref",
+    "Disponível em: https://mangueira.com.br/site/sambas-enredo/ . Acesso em: 14 mai. 2026."
+   ],
+   [
+    "p",
+    "A partir da análise dos versos e do contexto historiográfico brasileiro, a proposta da composição do samba enredo da Escola de Samba Estação Primeira da Mangueira caracteriza-se pela"
+   ],
+   [
+    "alt",
+    "A supressão das identidades regionais em favor de uma identidade nacional unificada, focada nas figuras heroicas das elites do sudeste e na pacificação dos conflitos internos."
+   ],
+   [
+    "alt",
+    "B reiteração do mito da democracia racial, evidenciando a convivência harmônica entre colonizadores, populações nativas e africanos escravizados na formação do Estado-nação."
+   ],
+   [
+    "alt",
+    "C valorização da condução do processo abolicionista pelas elites imperiais e pelo Estado, reconhecendo a outorga da alforria legal como o principal motor da liberdade no Brasil."
+   ],
+   [
+    "alt",
+    "D reivindicação do protagonismo histórico e da agência política de populações negras, indígenas e mulheres, desconstruindo o viés eurocêntrico da narrativa cívica oficial."
+   ]
+  ],
+  "obs": "restos da Q40 no início; referência sem alinhamento; alternativa D truncada"
+ },
+ "G2026B_42": {
+  "blocos": [
+   [
+    "p",
+    "Leia os textos a seguir."
+   ],
+   [
+    "ctr",
+    "**TEXTO I**"
+   ],
+   [
+    "ctr",
+    "**FORA DA REALIDADE**"
+   ],
+   [
+    "fig",
+    [
+     "f0",
+     440
+    ]
+   ],
+   [
+    "cap",
+    "D’ANGELO, Helô. **Fora da realidade**. **Brasil de Fato**, 19 nov. 2024."
+   ],
+   [
+    "ctr",
+    "**TEXTO II**"
+   ],
+   [
+    "ctr",
+    "**A MULHER NEGRA**"
+   ],
+   [
+    "pi",
+    "No período que imediatamente se sucedeu à abolição, nos primeiros tempos de “cidadãos iguais perante a lei”, coube à mulher negra arcar com a posição de viga mestra de sua comunidade. Foi o sustento moral e a subsistência dos demais membros da família. Isso significou que seu trabalho físico foi duplicado, uma vez que era obrigada a se dividir entre o trabalho duro na casa da patroa e as suas obrigações familiares. Antes de ir para o trabalho, havia que buscar água na bica comum da favela, preparar o mínimo de alimento para os familiares, lavar, passar e distribuir as tarefas das filhas mais velhas no cuidado dos mais novos. Acordar às três ou quatro horas da madrugada para “adiantar os serviços caseiros” e estar às sete ou oito horas na casa da patroa até a noite, após ter servido o jantar e deixado tudo limpo. Nos dias atuais, a situação não é muito diferente."
+   ],
+   [
+    "ref",
+    "GONZALEZ, Lélia. **Por um feminismo afro-latino-americano**: ensaios, intervenções e diálogos. Flávia Rios e Márcia Lima (Orgs.). Rio de Janeiro: Zahar, 2020."
+   ],
+   [
+    "p",
+    "Com base nesses textos que tratam do debate sociológico sobre o trabalho, é **incorreto** afirmar que"
+   ],
+   [
+    "alt",
+    "A o Texto II apresenta o trabalho das mulheres negras pós-abolição da escravidão no Brasil, marcado pelo trabalho doméstico precarizado acrescido do trabalho reprodutivo não remunerado."
+   ],
+   [
+    "alt",
+    "B o Texto I e o Texto II apontam desigualdades históricas e estruturais na jornada de trabalho na sociedade brasileira em relação ao tempo laboral e de descanso por gênero, raça e classe."
+   ],
+   [
+    "alt",
+    "C o Texto I apresenta os desafios históricos enfrentados pela elite econômica brasileira para contratar mão-de-obra qualificada e como o trabalho árduo permite maior mobilidade social."
+   ],
+   [
+    "alt",
+    "D o Texto I e o Texto II apontam para maior presença das mulheres no trabalho de cuidado e doméstico, e como as famílias das camadas média e altas terceirizam grande parte desse trabalho."
+   ]
+  ],
+  "obs": "restos da Q41 no início; texto II partido; referências sem alinhamento; alternativa D truncada"
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "G2026B_13": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     5
+    ]
+   ],
+   [
+    "ref",
+    "WARMER, Tom. \\it{Grupo Corpo: eighty minutes of intoxicating dance}. LA Dance Chronicle. Disponível em: https://www.ladancechronicle.com/grupo-corpo-eighty-minutes-of-intoxicating-dance/. Acesso em: 02 mai. 2026."
+   ],
+   [
+    "ref",
+    "(Fragmento adaptado)"
+   ],
+   [
+    "p",
+    "Com base nas informações do texto, assinale (**V**), diante das alternativas verdadeiras, ou (**F**), diante das falsas."
+   ],
+   [
+    "item",
+    "(  ) Quem sentir saudades da apresentação do grupo terá a oportunidade de reencontrá-lo em maio."
+   ],
+   [
+    "item",
+    "(  ) Fundada há mais de 40 anos, a companhia de dança nasceu como um negócio familiar, posteriormente vendido a seu coreógrafo."
+   ],
+   [
+    "item",
+    "(  ) A dança do Grupo Corpo é caracterizada como \\it{intoxicating}, por ser inebriante, cativante, fascinante."
+   ],
+   [
+    "item",
+    "(  ) A companhia reúne excelentes bailarinos que, de modo harmonioso, combinam dança clássica e dança regional brasileira."
+   ],
+   [
+    "p",
+    "Assinale a alternativa que apresenta a sequência **correta**."
+   ],
+   [
+    "alt",
+    "A V, V, F, F."
+   ],
+   [
+    "alt",
+    "B F, V, V, F."
+   ],
+   [
+    "alt",
+    "C V, F, V, F."
+   ],
+   [
+    "alt",
+    "D F, F, V, V."
+   ]
+  ],
+  "junta": [
+   "performed for three nights",
+   "Minas Gerais, Brazil,"
+  ],
+  "trocas": [
+   [
+    "three nights ",
+    "three nights"
+   ],
+   [
+    "Minas Gerais, Brazil, ",
+    "Minas Gerais, Brazil,"
+   ]
+  ],
+  "obs": "parágrafos do texto partidos; referência à esquerda e quebrada; itens V/F partidos em duas linhas; alternativas desalinhadas"
+ },
+ "G2026B_14": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    "ctr",
+    "**Could Pluto Once Again Be Considered a Planet? New Remarks From NASA’s Administrator Highlight an Enduring Debate Among Scientists**"
+   ],
+   [
+    "auto",
+    [
+     4,
+     6
+    ]
+   ],
+   [
+    "ref",
+    "BASSI, Margherita. \\it{Could Pluto Once Again Be Considered a Planet? New Remarks From NASA’s} Administrator Highlight an Enduring Debate Among Scientists. Smithsonian Magazine, 2026. Disponível em: https://www.smithsonianmag.com/smart-news/could-pluto-once-again-be-considered-a-planet-new-remarks-from-nasas-administrator-highlight-an-enduring-debate-among-scientists-180988671/ . Acesso em: 13 mai. 2026."
+   ],
+   [
+    "ref",
+    "(Fragmento adaptado)"
+   ],
+   [
+    "auto",
+    [
+     14,
+     15
+    ]
+   ],
+   [
+    "ref",
+    "McCOY, Glenn.\\it{The New York Cartoons.} s/d. Disponível em: \\it{GoComics.com.} Acesso em: 15 abr. 2026."
+   ],
+   [
+    "p",
+    "Ao relacionar esses textos, é **correto** afirmar que o personagem do texto II, em sua fala expressa"
+   ],
+   [
+    "alt",
+    "A satisfação, uma vez que concordou com a nota dada pela professora sobre Plutão não ser um “planeta anão”."
+   ],
+   [
+    "alt",
+    "B reclamação, pois, como aluno, não considerava Plutão como um “planeta”, mesmo antes da decisão tomada pela União Astronômica Internacional."
+   ],
+   [
+    "alt",
+    "C desculpas, porque se enganou e não levou em consideração que Plutão era um dos nove planetas do Sistema Solar, não sendo um “planeta anão”."
+   ],
+   [
+    "alt",
+    "D solidariedade, porque acatou a decisão da professora de que Plutão sempre pertenceu ao Sistema Solar, não concordando com a União Astronômica Internacional."
+   ]
+  ],
+  "obs": "título do Texto I partido em dois parágrafos; referências à esquerda e quebradas (URL com hífens de translineação); alternativa D sem 'Internacional.'"
+ },
+ "G2026B_15": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    "ref",
+    "Disponível em: Apple Maps, bairro Padre Eustáquio, Belo Horizonte - MG. Acesso em: 20 mar. 2026."
+   ],
+   [
+    "auto",
+    [
+     4,
+     8
+    ]
+   ]
+  ],
+  "obs": "referência à esquerda e partida em dois parágrafos"
+ },
+ "G2026B_16": "ok",
+ "G2026B_17": {
+  "blocos": [
+   [
+    "p",
+    "Considere a sequência de notas musicais a seguir:"
+   ],
+   [
+    "ctr",
+    "**Lá, Lá#, Si, Dó, Dó#, Ré, Ré#, Mi, Fá, Fá#, Sol, Sol#, Lá.**"
+   ],
+   [
+    "p",
+    "A razão entre as frequências de qualquer par de notas adjacentes é a mesma. Além disso, se a frequência do primeiro **Lá** na sequência acima é 110 Hz, então, a frequência do segundo **Lá**, última nota da sequência acima, é 220 Hz."
+   ],
+   [
+    "p",
+    "Considerando a frequência do primeiro **Lá** da sequência como 110 Hz, a frequência da nota **Dó**, quarta nota da sequência, é"
+   ],
+   [
+    "alt",
+    "A $110.\\frac{5}{4}$"
+   ],
+   [
+    "alt",
+    "B $110.\\sqrt[4]{2}$"
+   ],
+   [
+    "alt",
+    "C $110.\\frac{4}{3}$"
+   ],
+   [
+    "alt",
+    "D $110.\\left(\\sqrt[13]{2}\\right)^{4}$"
+   ]
+  ],
+  "obs": "alternativas com frações e raízes perdidas/embaralhadas; parágrafo partido"
+ },
+ "G2026B_18": "ok",
+ "G2026B_19": {
+  "blocos": [
+   [
+    "p",
+    "Um pedaço de madeira sólida com base retangular medindo 60 cm de comprimento, 33 cm de largura e 3 cm de altura, teve toda sua parte exterior pintada de cinza. Com uma serra elétrica foram feitos cortes paralelos tanto à largura quanto ao comprimento, com um espaçamento de 3 cm entre eles, obtendo, assim, cubos de 3 cm de aresta. Todos os cubos foram colocados dentro de uma urna."
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     290
+    ]
+   ],
+   [
+    "p",
+    "Ao se retirar um cubo da urna, a probabilidade que ele tenha exatamente duas faces pintadas de cinza é:"
+   ],
+   [
+    "alt",
+    "A 29/110"
+   ],
+   [
+    "alt",
+    "B 95/110"
+   ],
+   [
+    "alt",
+    "C 79/110"
+   ],
+   [
+    "alt",
+    "D 81/110"
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    110,
+    195,
+    730,
+    488
+   ]
+  },
+  "obs": "figura cortada embaixo; enunciado partido em dois parágrafos"
+ },
+ "G2026B_20": {
+  "blocos": [
+   [
+    "p",
+    "Para garantir a confidencialidade dos dados de seus usuários, uma empresa utiliza um processo de criptografia que transforma a senha de 9 dígitos do usuário em uma matriz 3x3, em que cada dígito ocupará a seguinte posição da matriz A:"
+   ],
+   [
+    "ctr",
+    "a_{11} a_{12} a_{13} a_{21} a_{22} a_{23} a_{31} a_{32} a_{33}"
+   ],
+   [
+    "p",
+    "Em seguida, é calculada a matriz B=MA, em que"
+   ],
+   [
+    "eq",
+    "\\text{M} = \\begin{bmatrix} 1 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{bmatrix}."
+   ],
+   [
+    "p",
+    "Assim, os elementos da matriz B fornecem uma nova sequência de 9 dígitos"
+   ],
+   [
+    "ctr",
+    "b_{11} b_{12} b_{13} b_{21} b_{22} b_{23} b_{31} b_{32} b_{33}"
+   ],
+   [
+    "p",
+    "que é a senha criptografada."
+   ],
+   [
+    "p",
+    "Sabendo que a senha criptografada é"
+   ],
+   [
+    "ctr",
+    "9  5  3  7  2  8  4  1  6,"
+   ],
+   [
+    "p",
+    "para a determinação da senha do usuário, deve-se efetuar o seguinte cálculo:"
+   ],
+   [
+    "alt",
+    "A $\\begin{bmatrix} 1 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{bmatrix}\\begin{bmatrix} 9 & 5 & 3 \\\\ 7 & 2 & 8 \\\\ 4 & 1 & 6 \\end{bmatrix}$"
+   ],
+   [
+    "alt",
+    "B $\\begin{bmatrix} 9 & 7 & 4 \\\\ 5 & 2 & 1 \\\\ 3 & 8 & 6 \\end{bmatrix}\\begin{bmatrix} 1 & -1 & 1 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{bmatrix}$"
+   ],
+   [
+    "alt",
+    "C $\\begin{bmatrix} 1 & -1 & 1 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{bmatrix}\\begin{bmatrix} 9 & 5 & 3 \\\\ 7 & 2 & 8 \\\\ 4 & 1 & 6 \\end{bmatrix}$"
+   ],
+   [
+    "alt",
+    "D $\\begin{bmatrix} 1 & 0 & 0 \\\\ -1 & 1 & 0 \\\\ 1 & -1 & 1 \\end{bmatrix}\\begin{bmatrix} 9 & 7 & 4 \\\\ 5 & 2 & 1 \\\\ 3 & 8 & 6 \\end{bmatrix}$"
+   ]
+  ],
+  "obs": "matrizes perdidas, índices sem subscrito, ordem dos parágrafos trocada, alternativas embaralhadas"
+ },
+ "G2026B_21": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     3
+    ]
+   ],
+   [
+    "alt",
+    "A A partir do 262º mês."
+   ],
+   [
+    "alt",
+    "B A partir do 28º mês."
+   ],
+   [
+    "alt",
+    "C Sempre."
+   ],
+   [
+    "alt",
+    "D Nunca."
+   ]
+  ],
+  "obs": "ordinais 262º e 28º saíram como '262o' e '28o'"
+ },
+ "G2026B_22": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    "ref",
+    "Disponível em: https://super.abril.com.br/ciencia/nova-especie-de-joaninha-e-descoberta-na-bahia-e-chama-atencao-pela-fofura/. Acesso em: 26 mar. 2026. (Fragmento adaptado)"
+   ],
+   [
+    "auto",
+    [
+     6,
+     10
+    ]
+   ]
+  ],
+  "obs": "referência à esquerda e partida em três parágrafos (URL com hífen de translineação)"
+ }
+}

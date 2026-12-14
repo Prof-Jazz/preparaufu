@@ -1,0 +1,500 @@
+{
+ "G2026A_31": {
+  "blocos": [
+   [
+    "p",
+    "Realiza-se na Nova Zelândia uma competição anual para a escolha do “Peixe do Ano”. Em 2025, o vencedor da competição, realizada por meio de uma votação pública, foi o peixe-bolha, que vive em profundidades entre 600 m e 1200 m."
+   ],
+   [
+    "p",
+    "O peixe-bolha viralizou com a imagem à esquerda (FIGURA1), mas em seu \\it{habitat} tem uma aparência completamente diferente (FIGURA 2). Seu corpo sofre uma grande deformação quando é trazido das profundezas do oceano para a superfície, devido à enorme diferença de pressão."
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     440
+    ]
+   ],
+   [
+    "p",
+    "Considere um peixe-bolha repousando no fundo do mar a uma profundidade de 990 m abaixo da superfície. Suponha que a superfície superior do peixe tenha área de 0,04 m^{2}, quando vista de cima, e possa ser considerada aproximadamente plana."
+   ],
+   [
+    "p",
+    "Considerando a pressão atmosférica igual a 1 x 10^{5} Pa, g = 10 m/s^{2} e a densidade da água igual a 1 x 10^{3} kg/m^{3}, qual é a força exercida pela água sobre a superfície superior do peixe?"
+   ],
+   [
+    "alt",
+    "A 4,0 x10^{0} N"
+   ],
+   [
+    "alt",
+    "B 4,0 x10^{3} N"
+   ],
+   [
+    "alt",
+    "C 4,0 x10^{5} N"
+   ],
+   [
+    "alt",
+    "D 4,0 x10^{1} N"
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    38,
+    283,
+    795,
+    605
+   ]
+  },
+  "obs": "rótulos FIGURA 1/FIGURA 2 duplicados e colados; expoentes; figura recortada com os rótulos"
+ },
+ "G2026A_32": {
+  "blocos": [
+   [
+    "pi",
+    "Segundo a Agência Nacional de Vigilância Sanitária (ANVISA), um aditivo alimentar é todo ingrediente adicionado intencionalmente aos alimentos, sem propósito de nutrir, com o objetivo de modificar as suas características físicas, químicas, biológicas ou sensoriais."
+   ],
+   [
+    "ref",
+    "BRASIL. Agência Nacional de Vigilância Sanitária. Resolução da Diretoria Colegiada - RDC nº 778, de 1 de março de 2023. **Diário Oficial da União**, Brasília, DF, 8 mar. 2023. (Adaptado)."
+   ],
+   [
+    "p",
+    "Alguns desses aditivos são: dióxido de silício (SiO_{2}), bicarbonato de sódio (NaHCO_{3}), hidróxido de potássio (KOH) e ouro metálico (Au)."
+   ],
+   [
+    "p",
+    "Os aditivos solúveis em água que podem ser usados em um alimento, são"
+   ],
+   [
+    "alt",
+    "A KOH e NaHCO_{3}."
+   ],
+   [
+    "alt",
+    "B SiO_{2} e NaHCO_{3}."
+   ],
+   [
+    "alt",
+    "C Au e KOH."
+   ],
+   [
+    "alt",
+    "D SiO_{2} e Au."
+   ]
+  ],
+  "obs": "hífens de translineação (ali-/mentar, propó-/sito, Cole-/giada); referência não alinhada à direita; subscritos perdidos"
+ },
+ "G2026A_33": {
+  "blocos": [
+   [
+    "p",
+    "Um grupo de estudantes decidiu investigar, em laboratório, o que ocorre quando um comprimido de antiácido, à base de carbonato de cálcio (CaCO_{3}), reage com solução de ácido clorídrico (HCℓ), simulando o ambiente do estômago. Para isso, realizaram dois experimentos:"
+   ],
+   [
+    "ctr",
+    "**Experimento A**"
+   ],
+   [
+    "p",
+    "Um comprimido foi colocado em um béquer contendo solução de ácido. Observou-se intensa liberação de gás. Após o término da reação, o conjunto (béquer + solução) foi pesado e a massa final era menor que a massa inicial (comprimido + béquer + solução)."
+   ],
+   [
+    "ctr",
+    "**Experimento B**"
+   ],
+   [
+    "p",
+    "O mesmo procedimento foi repetido, mas dentro de um frasco hermeticamente fechado conectado a um sensor de pressão. O frasco foi pesado antes e depois da reação. A massa final era igual à massa inicial, embora a pressão interna tivesse aumentado."
+   ],
+   [
+    "p",
+    "Considerando os resultados obtidos pelo grupo de estudantes, é **correto** afirmar que"
+   ],
+   [
+    "alt",
+    "A a massa medida, no experimento A, diminui porque parte do gás escapa para o ambiente, indicando que a Lei da Conservação da Massa foi violada."
+   ],
+   [
+    "alt",
+    "B a diferença entre os resultados dos experimentos A e B ocorre porque os produtos são diferentes em cada um deles."
+   ],
+   [
+    "alt",
+    "C o gás liberado na reação é o H_{2}CO_{3} e ele provocou o aumento da pressão observado no experimento B."
+   ],
+   [
+    "alt",
+    "D a massa não se altera, no experimento B, porque todos os produtos permanecem dentro do sistema, confirmando a Lei da Conservação da Massa."
+   ]
+  ],
+  "obs": "subscritos perdidos (CaCO3, H2CO3); HCℓ"
+ },
+ "G2026A_34": {
+  "blocos": [
+   [
+    "p",
+    "A água sanitária - uma solução aquosa de hipoclorito de sódio (NaCℓO) - é um produto de limpeza utilizado na remoção de manchas em tecidos e na desinfecção de alimentos e de ambientes. A mistura dessa solução com outros produtos de limpeza é uma prática perigosa, pois pode gerar reações que produzem substâncias nocivas à saúde, tais como o gás Cloro (Cℓ_{2}) e as Cloroaminas (NH_{2}Cℓ)."
+   ],
+   [
+    "p",
+    "Considere as equações químicas a seguir."
+   ],
+   [
+    "pl",
+    "(I) NaCℓO(aq) + CH_{3}COOH(aq) → HCℓO(aq) + CH_{3}COONa(aq)"
+   ],
+   [
+    "pl",
+    "(II) NaCℓO(aq) + 2 HCℓ(aq) → Cℓ_{2}(g) + NaCℓ(aq) + H_{2}O(ℓ)"
+   ],
+   [
+    "pl",
+    "(III) NaCℓO(aq) + NH_{4}^{+}(aq) → NH_{2}Cℓ(aq) + Na^{+}(aq) + H_{2}O(ℓ)"
+   ],
+   [
+    "pl",
+    "(IV) NaCℓO(aq) + H_{2}O_{2}(aq) → NaCℓ(aq) + H_{2}O(ℓ) + O_{2}(g)"
+   ],
+   [
+    "pl",
+    ""
+   ],
+   [
+    "p",
+    "Associe essas equações (Coluna I) às misturas de produtos de limpeza com água sanitária descritas (Coluna II)."
+   ],
+   [
+    "tbl",
+    [
+     [
+      [
+       "COLUNA I",
+       "COLUNA II"
+      ],
+      [
+       "**I**",
+       "(   ) água oxigenada resulta na decomposição do hipoclorito, perda da capacidade de desinfecção e branqueamento."
+      ],
+      [
+       "**II**",
+       "(   ) ácido muriático (solução de HCℓ) gera um gás nocivo à saúde."
+      ],
+      [
+       "**III**",
+       "(   ) vinagre (solução de CH_{3}COOH) gera o ácido hipocloroso, que pode reagir novamente e produzir gás cloro."
+      ],
+      [
+       "**IV**",
+       "(   ) detergentes e sabão em pó (que contêm íons amônio) geram substância nociva à saúde."
+      ]
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   [
+    "p",
+    "A sequência **correta** da Coluna II é"
+   ],
+   [
+    "alt",
+    "A I, III, IV, II."
+   ],
+   [
+    "alt",
+    "B IV, II, I, III."
+   ],
+   [
+    "alt",
+    "C II, I, III, IV."
+   ],
+   [
+    "alt",
+    "D III, IV, II, I."
+   ]
+  ],
+  "obs": "tabela Coluna I/Coluna II desmontada e com texto embaralhado; subscritos e cargas perdidos"
+ },
+ "G2026A_35": {
+  "blocos": [
+   [
+    "p",
+    "A água apresenta propriedades físicas incomuns, quando comparada à maioria das substâncias. Uma dessas propriedades é a densidade, com implicações relevantes para todas as áreas das ciências da natureza."
+   ],
+   [
+    "p",
+    "O gráfico a seguir apresenta a variação da densidade da água em função da temperatura, desde temperaturas muito baixas até a temperatura de ebulição."
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     300
+    ]
+   ],
+   [
+    "ref",
+    "Disponível em: https://en.wikipedia.org/wiki/Water_(data_page). Acesso em: 20 jun. 2026. (Adaptado)."
+   ],
+   [
+    "p",
+    "Considerando esse comportamento da densidade, um estudante chegou às seguintes conclusões:"
+   ],
+   [
+    "item",
+    "I. Uma célula animal não resiste ao congelamento sem tratamento adequado, pois a água presente em seu interior se expande durante a formação de gelo, aumentando o volume e rompendo as estruturas celulares."
+   ],
+   [
+    "item",
+    "II. Com o aumento da temperatura, ocorre a fusão; e a organização das partículas muda, fazendo com que elas se apresentem mais agregadas."
+   ],
+   [
+    "item",
+    "III. O mesmo cubo de gelo, quando colocado em água próxima da ebulição, flutua com uma fração submersa maior do que quando colocado em água próxima da temperatura de congelamento."
+   ],
+   [
+    "p",
+    "A alternativa que corresponde às conclusões **corretas** feitas pelo aluno é"
+   ],
+   [
+    "alt",
+    "A I e II, apenas."
+   ],
+   [
+    "alt",
+    "B II e III, apenas."
+   ],
+   [
+    "alt",
+    "C I, II e III."
+   ],
+   [
+    "alt",
+    "D I e III, apenas."
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    140,
+    236,
+    680,
+    562
+   ]
+  },
+  "obs": "gráfico sem eixos/rótulos (números soltos em texto); recortado inteiro; referência à direita"
+ },
+ "G2026A_36": {
+  "blocos": [
+   [
+    "p",
+    "Observe as imagens X e Y."
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     340
+    ]
+   ],
+   [
+    "ref",
+    "PETERSEN, J. F.; SACK, D.; GABLER, R. E. **Fundamentos de Geografia Física.** CENGAGE Learning, 2015. p. 256. (Adaptado)."
+   ],
+   [
+    "p",
+    "É **correto** afirmar que a configuração geotectônica representada em"
+   ],
+   [
+    "alt",
+    "A Y é aquela vigente na longa faixa longitudinal que se estende pela borda ocidental do continente sul-americano, responsável pelo soerguimento da cadeia andina."
+   ],
+   [
+    "alt",
+    "B X está presente no contexto da intraplaca, onde os processos endógenos se expressam por meio do vulcanismo e de sismos rasos de baixa magnitude e reduzido poder destrutivo."
+   ],
+   [
+    "alt",
+    "C X e Y explica a redução da circunferência do planeta ao longo do tempo geológico, na ordem de centímetros/ano, manifestada em razão das áreas em subducção na qual uma placa mergulha sob a outra."
+   ],
+   [
+    "alt",
+    "D X e Y decorre dos princípios científicos sustentados pela tectônica global, com destaque para as zonas colisionais responsáveis pela formação de faixas móveis."
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    105,
+    98,
+    720,
+    618
+   ]
+  },
+  "obs": "alternativa D truncada (faltava 'móveis.'); figura com pedaço da referência cortado embaixo; referência não alinhada à direita"
+ },
+ "G2026A_37": {
+  "blocos": [
+   [
+    "p",
+    "Leia este texto."
+   ],
+   [
+    "pi",
+    "Os “silêncios” dos mapas são um conceito central em toda argumentação concernente à influência de suas mensagens políticas ocultas, conceito muitas vezes atrelado a uma geometria subliminar e a distorções intencionais de conteúdo."
+   ],
+   [
+    "ref",
+    "HARLEY, B. **Mapas, saber e poder**. Confins, 5. 2009. p:12/25 (Adaptado)."
+   ],
+   [
+    "p",
+    "A partir desse texto, é **incorreto** afirmar que, na cartografia histórica e contemporânea, há mapas que"
+   ],
+   [
+    "alt",
+    "A expressam a voz de grupos marginalizados que, ao empregarem a cartografia social como contrapoder, mapeiam seus próprios territórios, no intuito de superar sua invisibilidade e combater a dominação oficial."
+   ],
+   [
+    "alt",
+    "B adulteram, em mapas oficiais, educacionais e digitais, o traçado de fronteiras políticas, no intuito de afirmar pretensões históricas de um estado-nação, antecipando e buscando legitimar futuras ambições territoriais."
+   ],
+   [
+    "alt",
+    "C focalizam a atenção do observador sobre o centro e fomentam visões de mundo exclusivas e hegemônicas, a exemplo da projeção de Mercator que favorece, do ponto de vista geoestratégico, o Sul Global."
+   ],
+   [
+    "alt",
+    "D fornecem, a exemplo da época das grandes navegações, uma imagem de sentido único dos confrontos étnicos e sustentam o direito divino de um espaço se apropriar de outros territórios."
+   ]
+  ],
+  "obs": "resto de outra questão ('móveis.') no início; hífen 'con-/cernente'; alternativa D truncada; referência à direita"
+ },
+ "G2026A_38": {
+  "blocos": [
+   [
+    "p",
+    "Considerando que as questões energéticas constituem dimensão fundamental da geopolítica, é **incorreto** afirmar que o século XXI tem sido marcado pela"
+   ],
+   [
+    "alt",
+    "A adoção de estratégias voltadas para o abandono gradual dos combustíveis fósseis em favor de fontes de energia renováveis, cujo objetivo central é a descarbonização para mitigar a intensidade das mudanças climáticas."
+   ],
+   [
+    "alt",
+    "B concentração da produção e processamento de minerais de terras raras nos países da União Europeia, minerais essenciais na confecção de painéis solares, turbinas eólicas, baterias, catalisadores, displays, microchips e motores elétricos."
+   ],
+   [
+    "alt",
+    "C existência de diferentes tipos de transição energética em cada país e região, tendo em vista a variabilidade de seus recursos naturais, tecnologias disponíveis, estruturas institucionais, cenário político e histórico de uso da energia."
+   ],
+   [
+    "alt",
+    "D tendência de o poder na geopolítica da energia se deslocar para países que investem em energia renovável e na diversificação de sua matriz energética, autossuficiência e capacidade de exportação da energia excedente."
+   ]
+  ],
+  "obs": "restos de outras questões no início ('móveis.', 'se apropriar de outros territórios.'); alternativa D truncada"
+ },
+ "G2026A_39": {
+  "blocos": [
+   [
+    "p",
+    "Leia o mapa e o gráfico a seguir."
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     220
+    ]
+   ],
+   [
+    "fig",
+    [
+     "R2",
+     440
+    ]
+   ],
+   [
+    "ref",
+    "CALDEIRA, V. C.; LOPES, E. P.; GASQUES, J. G. **I**nfraestrutura logística do Arco Norte: características, gargalos e propostas. \\it{In}: **Agropecuária Brasileira:** evolução, resiliência e oportunidades. Vieira Filho, J. E. R; GASQUES, J. G. (Orgs). Rio de Janeiro: IPEA, 2023. 292p. Cap. 7, p.159. (Adaptado)."
+   ],
+   [
+    "p",
+    "O título que indica a dinâmica geográfica expressa na associação entre mapa e gráfico é"
+   ],
+   [
+    "alt",
+    "A O protagonismo das novas fronteiras agrícolas brasileiras."
+   ],
+   [
+    "alt",
+    "B Agricultura familiar no Brasil: variabilidade temporal e espacial."
+   ],
+   [
+    "alt",
+    "C Degradação ambiental e queda da produtividade no Matopiba."
+   ],
+   [
+    "alt",
+    "D Os dois Brasis: da agricultura colonial às \\it{commodities} agrícolas."
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    225,
+    245,
+    595,
+    592
+   ],
+   "R2": [
+    40,
+    610,
+    790,
+    920
+   ]
+  },
+  "obs": "restos de outras questões no início; mapa recortado em pedaços e gráfico com eixos/valores soltos em texto: refeitos como figuras inteiras; referência à direita"
+ },
+ "G2026A_40": {
+  "blocos": [
+   [
+    "p",
+    "Leia este texto."
+   ],
+   [
+    "pi",
+    "O processo de transição para o capitalismo demandou a transformação do corpo em uma máquina de trabalho e a sujeição das mulheres para a reprodução da força de trabalho. Principalmente, exigiu a destruição do poder das mulheres que, tanto na Europa como na América, foi alcançada por meio do extermínio das ‘bruxas’. A acumulação primitiva não foi, então, simplesmente uma acumulação e concentração de trabalhadores exploráveis e de capital. Foi também uma acumulação de diferenças e divisões dentro da classe trabalhadora, na qual as hierarquias construídas sobre o gênero, assim como sobre a ‘raça’ e a idade, se tornaram constitutivas da dominação de classe e da formação do proletariado moderno."
+   ],
+   [
+    "ref",
+    "FEDERICI, Silvia. **Calibã e a bruxa:** mulheres, corpo e acumulação primitiva. São Paulo: Elefante Editora, 2004, p. 112-113. (Fragmento adaptado)."
+   ],
+   [
+    "p",
+    "Segundo o texto, o processo de acumulação primitiva do capital não se limitou à expropriação de terras e à concentração de riquezas. Além disso, com base no texto, é **correto** afirmar que"
+   ],
+   [
+    "alt",
+    "A o surgimento do capitalismo afetou homens e mulheres da mesma maneira, uma vez que a divisão sexual do trabalho e da sociedade já estava consolidada, naturalizada e aceita ao longo de todo o período feudal."
+   ],
+   [
+    "alt",
+    "B a acumulação capitalista promoveu uma igualdade de gênero inédita, ao inserir as mulheres de forma igualitária no trabalho assalariado fabril, libertando-as das amarras opressivas herdadas do sistema feudal."
+   ],
+   [
+    "alt",
+    "C a transição para o capitalismo exigiu a sujeição das mulheres e a transformação de seus corpos em máquinas de reprodução da força de trabalho, criando hierarquias de gênero que facilitaram a exploração da classe trabalhadora."
+   ],
+   [
+    "alt",
+    "D o processo de acumulação ignorou o papel reprodutivo das mulheres, concentrando-se de maneira quase exclusiva na exploração direta do trabalho masculino nas fábricas e na escravização das populações nativas nas colônias."
+   ]
+  ],
+  "obs": "restos de outras questões no início; alternativa D truncada; referência quebrada (São/Paulo)"
+ }
+}

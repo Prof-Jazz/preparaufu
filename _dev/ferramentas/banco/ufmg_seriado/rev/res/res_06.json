@@ -1,0 +1,427 @@
+{
+ "G2026B_03": {
+  "blocos": [
+   [
+    "p",
+    "Leia o texto a seguir."
+   ],
+   [
+    "p",
+    "Toda linguagem é um acordo. Você pode não ter acordado. Mas alguém acordou. O acordo ortográfico, por exemplo, ninguém estava de acordo. A não ser meia-dúzia de gramáticos que se reuniu para acabar com o trema. O que ele tinha feito de errado? Ninguém sabe. Duas bolinhas fofas feito dois pompons, pairando acima do u, torcendo por ele, torcendo por eles como duas \\it{cheerleaders}."
+   ],
+   [
+    "pi",
+    "“Esse U importa! Pronunciem ele!”"
+   ],
+   [
+    "pi",
+    "Do dia para a noite acabaram com todos os pingüins e transformaram num"
+   ],
+   [
+    "auto",
+    [
+     31,
+     35
+    ]
+   ],
+   [
+    "ref",
+    "DUVIVIER, Gregório. **O céu da língua**. Direção: Luciana Paes. Rio de Janeiro/Lisboa, 2024-2025. Espetáculo teatral (Monólogo)."
+   ],
+   [
+    "p",
+    "Na produção de um texto são usadas estratégias para que se atinja seu objetivo. Analise as seguintes afirmativas acerca das estratégias de escrita empregadas no texto lido e assinale (**V**), diante das verdadeiras, e (**F**), diante das falsas."
+   ],
+   [
+    "item",
+    "(   ) Descartam-se possibilidades de confusão presumida pela mudança de acento em palavras que passaram a ter a mesma grafia."
+   ],
+   [
+    "item",
+    "(   ) Faz-se jogo de palavras, enfocando rimas e mudança ortográfica, além de se parodiar música famosa."
+   ],
+   [
+    "item",
+    "(   ) Moderam-se as consequências, ao enfocar alteração na grafia de palavras escolhidas, devido ao Novo Acordo Ortográfico."
+   ],
+   [
+    "item",
+    "(   ) Transforma-se elemento inanimado em animado, de forma a conferir-lhe autonomia de vida."
+   ],
+   [
+    "item",
+    "(   ) Usa-se linguagem figurada, ao comparar o uso da linguagem a um contrato entre usuários e a própria língua."
+   ],
+   [
+    "p",
+    "A sequência **correta** é"
+   ],
+   [
+    "alt",
+    "A F, V, F, F, V."
+   ],
+   [
+    "alt",
+    "B V, F, V, F, F."
+   ],
+   [
+    "alt",
+    "C V, F, V, V, F."
+   ],
+   [
+    "alt",
+    "D F, V, F, V, V."
+   ]
+  ],
+  "junta": [
+   "transformaram num",
+   "Jorge Ver-",
+   "E dife-"
+  ],
+  "trocas": [
+   [
+    "Jorge Ver-",
+    "Jorge Vercilo."
+   ],
+   [
+    "cilo. “Eu tive",
+    "“Eu tive"
+   ],
+   [
+    "E dife-",
+    "E diferenciar"
+   ],
+   [
+    "renciar do para,",
+    "do para,"
+   ]
+  ],
+  "obs": "Texto da Q01-02 e INSTRUÇÃO retirados; capitular \"T\" solta e parágrafo inicial embaralhado (reordenado); \"Ver-cilo\" e \"dife-renciar\" de translineação unidos; afirmativas V/F partidas; referência alinhada. Como o automático não permitia reordenar, o 1º parágrafo e as linhas “Esse U...” e “Do dia...” foram copiados por programa da camada de texto do PDF (sem redigitação manual)."
+ },
+ "G2026B_04": {
+  "blocos": [
+   [
+    "p",
+    "O livro “Sobrevivendo ao racismo: memórias, cartas e o cotidiano da discriminação no Brasil” (2023) é uma coletânea de crônicas, nas quais são empregadas diferentes sequências tipológicas."
+   ],
+   [
+    "p",
+    "Assinale a alternativa em que predomina, no trecho do livro citado, a sequência argumentativa."
+   ],
+   [
+    "alt",
+    "A “De acordo com o estudo, o estresse provocado pela discriminação racial “pode ter um efeito significativo de desgaste no cérebro em desenvolvimento e em outros sistemas biológicos” das crianças, o que provoca danos na aprendizagem, no comportamento, na saúde mental e física de meninos e meninas.”"
+   ],
+   [
+    "alt",
+    "B “Por ter nascido com a pele escura, na maior parte do tempo, fui colocada nas últimas carteiras, ao fundo da sala de aula. Ao abrir os livros, encontrava pessoas parecidas comigo somente na condição de escravizados. O mesmo ocorria na televisão. Passei a infância inteira sem ver um único programa protagonizado por pessoas da minha cor.”"
+   ],
+   [
+    "alt",
+    "C “Apesar do crescimento da oferta de cosméticos destinados aos afro-brasileiros, da maior presença de sujeitos negros em peças publicitárias e programas de TV, o cabelo crespo, componente importante no processo de construção da identidade negra, permanece sendo depreciado. Além de “bombril”, a ele são destinadas definições como “duro”, “ruim” e “arame farpado.”"
+   ],
+   [
+    "alt",
+    "D “Há tempos desejo lhe enviar esta carta, mas somente agora consegui redigi-la. Descobri que é muito difícil escrever sobre algo que permanece confuso, desorganizado dentro de mim. Passados dois anos daquela terrível noite de 14 de março de 2018, ainda não consigo entender o que realmente ocorreu. É como se eu ainda estivesse em meio a um pesadelo.”"
+   ]
+  ],
+  "obs": "Texto da Q01-02 retirado; alternativa D cortada (faltava o final) e \"redigila\" corrigido para \"redigi-la\"."
+ },
+ "G2026B_05": {
+  "blocos": [
+   [
+    "p",
+    "Leia o seguinte texto."
+   ],
+   [
+    "auto",
+    [
+     27,
+     28
+    ]
+   ],
+   [
+    "ref",
+    "RAMOS, Graciliano. **São Bernardo**. 86. ed. Rio de Janeiro: Record, 2008, p. 7."
+   ],
+   [
+    "p",
+    "Em relação aos recursos de linguagem, é **correto** afirmar, que, nesse trecho, para apresentar as intenções do narrador, foi empregada"
+   ],
+   [
+    "alt",
+    "A metalinguagem, expressando a postura como proprietário da obra."
+   ],
+   [
+    "alt",
+    "B paráfrase, apresentando a prática de se aproveitar de ideias alheias."
+   ],
+   [
+    "alt",
+    "C ironia, trazendo a visão invertida sobre as pessoas."
+   ],
+   [
+    "alt",
+    "D paródia, revelando a vontade de ludibriar o leitor."
+   ]
+  ],
+  "junta": [
+   "[...]"
+  ],
+  "trocas": [
+   [
+    "trabalho. [...] ",
+    "trabalho. [...]"
+   ]
+  ],
+  "obs": "Texto da Q01-02 e resto da alternativa D da Q04 retirados; parágrafo do texto partido; referência alinhada à direita."
+ },
+ "G2026B_06": {
+  "blocos": [
+   [
+    "auto",
+    [
+     26,
+     28
+    ]
+   ],
+   [
+    "pi",
+    "E, falando assim, compreendo que perco o tempo. Com efeito, se me escapa o retrato moral de minha mulher, para que serve esta narrativa?"
+   ],
+   [
+    "pi",
+    "Procuro recordar o que dizíamos. Impossível. As minhas palavras eram apenas palavras, reprodução imperfeita de fatos exteriores, e as delas tinham alguma coisa que não consigo exprimir. Para senti-las melhor, eu apagava as luzes, deixava que a sombra nos envolvesse até ficarmos dois vultos indistintos na escuridão."
+   ],
+   [
+    "ref",
+    "RAMOS, Graciliano. **São Bernardo**. 86. ed. Rio de Janeiro: Record, 2008, p. 117 e 118."
+   ],
+   [
+    "p",
+    "A partir da análise interpretativa desses fragmentos, é **incorreto** afirmar que a"
+   ],
+   [
+    "alt",
+    "A cena narrativa é entrecortada por memórias de outro tempo."
+   ],
+   [
+    "alt",
+    "B experiência com o uso das palavras anula as ações objetivas."
+   ],
+   [
+    "alt",
+    "C imagem da mulher é traçada em um perfil de superioridade."
+   ],
+   [
+    "alt",
+    "D expressão ‘vida agreste’ é usada para justificar uma falha."
+   ]
+  ],
+  "junta": [
+   "tudo de uma"
+  ],
+  "trocas": [
+   [
+    "tudo de uma ",
+    "tudo de uma"
+   ]
+  ],
+  "obs": "Texto da Q01-02 e resto da alternativa D da Q04 retirados; parágrafos do texto partidos; referência alinhada à direita. Os 2º e 3º parágrafos (que saíam alinhados à esquerda, em linhas soltas) foram copiados por programa da camada de texto do PDF."
+ },
+ "G2026B_07": {
+  "blocos": [
+   [
+    "p",
+    "A perspectiva da autora do livro “Sobrevivendo ao racismo: Memórias, cartas e o cotidiano da discriminação no Brasil” a respeito do racismo no contexto brasileiro é **corretamente** expressa em:"
+   ],
+   [
+    "alt",
+    "A As práticas discriminatórias relatadas pela autora revelam um fenômeno em declínio, sobretudo em espaços educacionais, onde políticas de inclusão já eliminaram as principais formas de exclusão racial."
+   ],
+   [
+    "alt",
+    "B O racismo, embora presente nas relações sociais, tende a se manifestar prioritariamente em episódios isolados, sendo combatido de forma eficaz pelas instituições democráticas contemporâneas."
+   ],
+   [
+    "alt",
+    "C A experiência do racismo no Brasil decorre majoritariamente de desigualdades econômicas, sendo a dimensão racial um fator secundário na organização das hierarquias sociais."
+   ],
+   [
+    "alt",
+    "D As narrativas pessoais da autora indicam que o racismo opera tanto em dimensões estruturais quanto subjetivas, sendo reproduzido em práticas cotidianas que frequentemente passam despercebidas ou são naturalizadas."
+   ]
+  ],
+  "obs": "Texto da Q01-02 e resto da alt. D da Q04 retirados; alternativa D cortada (faltava o final)."
+ },
+ "G2026B_08": {
+  "blocos": [
+   [
+    "p",
+    "A figura a seguir apresenta as fases do salto em distância."
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     360
+    ]
+   ],
+   [
+    "p",
+    "Observe as fases do salto em distância, numeradas, e associe cada uma com sua definição."
+   ],
+   [
+    "item",
+    "(   ) Ocorre no momento em que o pé bate na tábua de madeira, logo antes da linha. O atleta abaixa o centro de gravidade e estende explosivamente o corpo e a perna para cima e para a frente, convertendo a velocidade horizontal em força vertical."
+   ],
+   [
+    "item",
+    "(   ) Ao se aproximar da caixa de areia, o atleta estende as pernas. No momento do contato com a areia, os joelhos flexionam e o atleta projeta o tronco e os braços para a frente e para cima."
+   ],
+   [
+    "item",
+    "(   ) O atleta ajusta seu corpo para manter o equilíbrio. Dependendo do estilo, pode adotar três técnicas principais: grupado, arco, passada."
+   ],
+   [
+    "item",
+    "(   ) O atleta desloca-se em velocidade progressiva. A precisão é fundamental, pois deve atingir a velocidade máxima sem ultrapassar a tábua de impulsão."
+   ],
+   [
+    "p",
+    "Assinale a alternativa que apresenta a sequência **correta**."
+   ],
+   [
+    "alt",
+    "A 2, 3, 4, 1."
+   ],
+   [
+    "alt",
+    "B 1, 2, 3, 4."
+   ],
+   [
+    "alt",
+    "C 2, 4, 3, 1."
+   ],
+   [
+    "alt",
+    "D 3, 4, 1, 2."
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    48,
+    1025,
+    792,
+    1305
+   ]
+  },
+  "obs": "Texto da Q01-02 e resto da alt. D da Q07 retirados; figura partida (rótulos 1, 2, 3 soltos) substituída por recorte inteiro."
+ },
+ "G2026B_09": {
+  "blocos": [
+   [
+    "p",
+    "Em relação aos benefícios dos exercícios físicos para a promoção da saúde, é **incorreto** afirmar que"
+   ],
+   [
+    "alt",
+    "A exercícios de força para os membros e o tronco, integrados a interações sociais e ao equilíbrio alimentar, proporcionam um estilo de vida mais saudável."
+   ],
+   [
+    "alt",
+    "B entre as práticas corporais, a corrida é uma alternativa para melhorar o condicionamento aeróbio, reduzindo o risco de doenças cardíacas."
+   ],
+   [
+    "alt",
+    "C atividades físicas realizadas em academias permitem o desenvolvimento de força e resistência aeróbia, fundamentais para a prevenção da obesidade."
+   ],
+   [
+    "alt",
+    "D atividades como a musculação, realizadas durante a noite, com redução de horas de sono, favorecem a qualidade de vida e reduzem o risco de diabetes."
+   ]
+  ],
+  "obs": "Texto da Q01-02 e resto da alt. D da Q07 retirados."
+ },
+ "G2026B_10": {
+  "blocos": [
+   [
+    "auto",
+    [
+     26,
+     31
+    ]
+   ]
+  ],
+  "obs": "Texto da Q01-02 e resto da alt. D da Q07 retirados."
+ },
+ "G2026B_11": {
+  "blocos": [
+   [
+    "p",
+    "O Teatro Experimental do Negro (TEN), criado em 1944 e mencionado no documentário “Balé de Pé no Chão”, exerceu influência na dramaturgia, na encenação, na profissionalização de atores e atrizes e na relação entre teatro e outras artes no Brasil, sendo responsável por uma importante transformação no teatro brasileiro."
+   ],
+   [
+    "p",
+    "As ações do TEN que promoveram essa transformação foram"
+   ],
+   [
+    "alt",
+    "A encenação de peças com elenco formado de atores negros e atrizes negras; utilização de dramaturgia brasileira sobre a condição social das pessoas negras; realização de concursos para incentivar a produção artística sobre a cultura negra."
+   ],
+   [
+    "alt",
+    "B realização de autores norte-americanos; preferência por peças cômicas e farsas; atores negros que utilizavam maquiagem branca para interpretar personagens brancos."
+   ],
+   [
+    "alt",
+    "C seleção de personagens próprios das culturas negras brasileiras; investimento em construção de casas de espetáculo para temporadas de peças sobre as culturas negras; trabalho pedagógico para alfabetizar atores e atrizes ainda não letrados."
+   ],
+   [
+    "alt",
+    "D representação de danças dramáticas como a Congada e as Taieiras, como autos natalinos profanos; parceria com grupos de teatro para a encenação de dramas históricos, como o “Palmares”, uma criação coletiva."
+   ]
+  ],
+  "obs": "Texto da Q01-02 e resto da alt. D da Q07 retirados; alternativa D cortada (faltava \"dramas históricos, como o “Palmares”, uma criação coletiva.\")."
+ },
+ "G2026B_12": {
+  "blocos": [
+   [
+    "p",
+    "Leia o texto a seguir."
+   ],
+   [
+    "auto",
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    "ref",
+    "Keffer. M. Disponível em: https://s5.static.brasilescola.uol.com.br/exercicios/2021/10/charge-uso-livro.jpg. Acesso em: 15 abr. 2026."
+   ],
+   [
+    "p",
+    "Considerando a construção do humor no texto, o sentido da expressão \\it{turn on} é"
+   ],
+   [
+    "alt",
+    "A start up."
+   ],
+   [
+    "alt",
+    "B switch off."
+   ],
+   [
+    "alt",
+    "C end up."
+   ],
+   [
+    "alt",
+    "D pull down."
+   ]
+  ],
+  "obs": "Referência partida em dois parágrafos (alinhamento errado, \"exerci-cios\"); espaço extra na alternativa C."
+ }
+}

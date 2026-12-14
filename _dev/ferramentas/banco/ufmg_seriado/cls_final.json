@@ -1,0 +1,578 @@
+{
+ "G2026A_21": {
+  "d": "Matemática",
+  "t": "Probabilidade",
+  "s": "Conjuntos",
+  "n": "M"
+ },
+ "G2026A_22": {
+  "d": "Matemática",
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "n": "M"
+ },
+ "G2026A_23": {
+  "d": "Matemática",
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "n": "M"
+ },
+ "G2026A_24": {
+  "d": "Biologia",
+  "t": "Citologia e bioquímica",
+  "s": "Bioquímica",
+  "n": "F"
+ },
+ "G2026A_25": {
+  "d": "Biologia",
+  "t": "Citologia e bioquímica",
+  "s": "Citologia: organelas",
+  "n": "F"
+ },
+ "G2026A_26": {
+  "d": "Biologia",
+  "t": "Citologia e bioquímica",
+  "s": "Bioquímica",
+  "n": "M"
+ },
+ "G2026A_27": {
+  "d": "Biologia",
+  "t": "Citologia e bioquímica",
+  "s": "Divisão celular",
+  "n": "M"
+ },
+ "G2026A_28": {
+  "d": "Física",
+  "t": "Mecânica",
+  "s": "Cinemática",
+  "n": "M"
+ },
+ "G2026A_29": {
+  "d": "Física",
+  "t": "Mecânica",
+  "s": "Estática",
+  "n": "M"
+ },
+ "G2026A_30": {
+  "d": "Física",
+  "t": "Mecânica",
+  "s": "Movimento circular",
+  "n": "M"
+ },
+ "G2026B_03": {
+  "d": "Língua Portuguesa",
+  "t": "Semântica e estilística",
+  "s": "Figuras de linguagem",
+  "n": "M"
+ },
+ "G2026B_04": {
+  "d": "Língua Portuguesa",
+  "t": "Gêneros e intertextualidade",
+  "s": "Gêneros e sequências textuais",
+  "n": "M"
+ },
+ "G2026B_05": {
+  "d": "Literatura",
+  "t": "Escolas literárias e historiografia",
+  "s": "Romance de 30 (regionalismo)",
+  "n": "M"
+ },
+ "G2026B_06": {
+  "d": "Literatura",
+  "t": "Escolas literárias e historiografia",
+  "s": "Romance de 30 (regionalismo)",
+  "n": "M"
+ },
+ "G2026B_07": {
+  "d": "Literatura",
+  "t": "Escolas literárias e historiografia",
+  "s": "Literatura contemporânea",
+  "n": "F"
+ },
+ "G2026B_08": {
+  "d": "Sociologia",
+  "t": "Antropologia e cultura",
+  "s": "Esporte e sociedade",
+  "n": "F"
+ },
+ "G2026B_09": {
+  "d": "Sociologia",
+  "t": "Antropologia e cultura",
+  "s": "Esporte e sociedade",
+  "n": "F"
+ },
+ "G2026B_10": {
+  "d": "Artes",
+  "t": "Arte Brasileira",
+  "s": "Dança afro-brasileira",
+  "n": "F"
+ },
+ "G2026B_11": {
+  "d": "Artes",
+  "t": "Arte Brasileira",
+  "s": "Teatro brasileiro",
+  "n": "M"
+ },
+ "G2026B_12": {
+  "d": "Inglês",
+  "t": "Recursos linguísticos",
+  "s": "Vocabulário em contexto",
+  "n": "F"
+ },
+ "G2026B_43": {
+  "d": "Sociologia",
+  "t": "Sociologia clássica e conceitos",
+  "s": "Marx",
+  "n": "M"
+ },
+ "G2026B_44": {
+  "d": "Sociologia",
+  "t": "Gênero e sexualidade",
+  "s": "Gênero e sexualidade",
+  "n": "M"
+ },
+ "G2026B_45": {
+  "d": "Filosofia",
+  "t": "Filosofia moderna",
+  "s": "Kant",
+  "n": "F"
+ },
+ "G2026B_62": {
+  "d": "Espanhol",
+  "t": "Compreensão de texto",
+  "s": "Compreensão de detalhes e inferência",
+  "n": "F"
+ },
+ "G2026B_63": {
+  "d": "Espanhol",
+  "t": "Texto multimodal",
+  "s": "Texto multimodal",
+  "n": "M"
+ },
+ "G2026B_64": {
+  "d": "Espanhol",
+  "t": "Compreensão de texto",
+  "s": "Compreensão de detalhes e inferência",
+  "n": "D"
+ },
+ "G2026A_11": {
+  "d": "Artes",
+  "t": "Arte Brasileira",
+  "s": "Música popular brasileira",
+  "n": "D"
+ },
+ "G2026A_12": {
+  "d": "Inglês",
+  "t": "Recursos linguísticos",
+  "s": "Gramática em contexto",
+  "n": "M"
+ },
+ "G2026A_13": {
+  "d": "Inglês",
+  "t": "Compreensão de texto",
+  "s": "Compreensão de detalhes e inferência",
+  "n": "F"
+ },
+ "G2026A_14": {
+  "d": "Inglês",
+  "t": "Recursos linguísticos",
+  "s": "Variação linguística",
+  "n": "F"
+ },
+ "G2026A_15": {
+  "d": "Matemática",
+  "t": "Funções",
+  "s": "Função quadrática",
+  "n": "M"
+ },
+ "G2026A_16": {
+  "d": "Matemática",
+  "t": "Funções exponencial e logarítmica",
+  "s": "Função exponencial",
+  "n": "M"
+ },
+ "G2026A_17": {
+  "d": "Matemática",
+  "t": "Funções",
+  "s": "Função afim",
+  "n": "M"
+ },
+ "G2026A_18": {
+  "d": "Matemática",
+  "t": "Funções",
+  "s": "Função afim",
+  "n": "F"
+ },
+ "G2026A_19": {
+  "d": "Matemática",
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "n": "M"
+ },
+ "G2026A_20": {
+  "d": "Matemática",
+  "t": "Funções",
+  "s": "Função afim",
+  "n": "F"
+ },
+ "G2026A_31": {
+  "d": "Física",
+  "t": "Mecânica",
+  "s": "Hidrostática",
+  "n": "M"
+ },
+ "G2026A_32": {
+  "d": "Química",
+  "t": "Química geral",
+  "s": "Ligações e propriedades dos materiais",
+  "n": "F"
+ },
+ "G2026A_33": {
+  "d": "Química",
+  "t": "Química geral",
+  "s": "Leis ponderais",
+  "n": "F"
+ },
+ "G2026A_34": {
+  "d": "Química",
+  "t": "Química inorgânica",
+  "s": "Funções inorgânicas",
+  "n": "M"
+ },
+ "G2026A_35": {
+  "d": "Química",
+  "t": "Química geral",
+  "s": "Densidade",
+  "n": "M"
+ },
+ "G2026A_36": {
+  "d": "Geografia",
+  "t": "Geografia física",
+  "s": "Estrutura geológica",
+  "n": "M"
+ },
+ "G2026A_37": {
+  "d": "Geografia",
+  "t": "Cartografia",
+  "s": "Linguagem cartográfica",
+  "n": "M"
+ },
+ "G2026A_38": {
+  "d": "Geografia",
+  "t": "Geografia econômica",
+  "s": "Fontes de energia",
+  "n": "M"
+ },
+ "G2026A_39": {
+  "d": "Geografia",
+  "t": "Geografia agrária e social",
+  "s": "Agropecuária brasileira",
+  "n": "F"
+ },
+ "G2026A_40": {
+  "d": "História",
+  "t": "História moderna",
+  "s": "Transição do feudalismo para o capitalismo",
+  "n": "F"
+ },
+ "G2026B_13": {
+  "d": "Inglês",
+  "t": "Compreensão de texto",
+  "s": "Compreensão de detalhes e inferência",
+  "n": "M"
+ },
+ "G2026B_14": {
+  "d": "Inglês",
+  "t": "Texto multimodal",
+  "s": "Texto multimodal",
+  "n": "M"
+ },
+ "G2026B_15": {
+  "d": "Matemática",
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "n": "M"
+ },
+ "G2026B_16": {
+  "d": "Matemática",
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "n": "M"
+ },
+ "G2026B_17": {
+  "d": "Matemática",
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "n": "M"
+ },
+ "G2026B_18": {
+  "d": "Matemática",
+  "t": "Matemática financeira",
+  "s": "Juros compostos",
+  "n": "M"
+ },
+ "G2026B_19": {
+  "d": "Matemática",
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "n": "D"
+ },
+ "G2026B_20": {
+  "d": "Matemática",
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "n": "M"
+ },
+ "G2026B_21": {
+  "d": "Matemática",
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "n": "M"
+ },
+ "G2026B_22": {
+  "d": "Biologia",
+  "t": "Zoologia",
+  "s": "Diversidade animal",
+  "n": "M"
+ },
+ "G2026A_01": {
+  "d": "Língua Portuguesa",
+  "t": "Leitura e interpretação",
+  "s": "Compreensão e interpretação de texto",
+  "n": "F"
+ },
+ "G2026A_02": {
+  "d": "Língua Portuguesa",
+  "t": "Leitura e interpretação",
+  "s": "Inferência e implícitos",
+  "n": "M"
+ },
+ "G2026A_03": {
+  "d": "Língua Portuguesa",
+  "t": "Variação linguística e norma",
+  "s": "Variação linguística e norma-padrão",
+  "n": "M"
+ },
+ "G2026A_04": {
+  "d": "Língua Portuguesa",
+  "t": "Leitura e interpretação",
+  "s": "Compreensão e interpretação de texto",
+  "n": "M"
+ },
+ "G2026A_05": {
+  "d": "Língua Portuguesa",
+  "t": "Variação linguística e norma",
+  "s": "Variação linguística e norma-padrão",
+  "n": "M"
+ },
+ "G2026A_06": {
+  "d": "Literatura",
+  "t": "Escolas literárias e historiografia",
+  "s": "Romance de 30 (regionalismo)",
+  "n": "M"
+ },
+ "G2026A_07": {
+  "d": "Língua Portuguesa",
+  "t": "Leitura e interpretação",
+  "s": "Compreensão e interpretação de texto",
+  "n": "F"
+ },
+ "G2026A_08": {
+  "d": "Literatura",
+  "t": "Escolas literárias e historiografia",
+  "s": "Literatura contemporânea",
+  "n": "F"
+ },
+ "G2026A_09": {
+  "d": "Sociologia",
+  "t": "Antropologia e cultura",
+  "s": "Esporte e sociedade",
+  "n": "F"
+ },
+ "G2026A_10": {
+  "d": "Artes",
+  "t": "Arte Brasileira",
+  "s": "Arte popular e artesanato",
+  "n": "F"
+ },
+ "G2026A_41": {
+  "d": "Geografia",
+  "t": "Geografia física",
+  "s": "Clima",
+  "n": "F"
+ },
+ "G2026A_42": {
+  "d": "Filosofia",
+  "t": "Filosofia moderna",
+  "s": "Revolução Científica",
+  "n": "F"
+ },
+ "G2026A_43": {
+  "d": "História",
+  "t": "História moderna",
+  "s": "Expansão marítima",
+  "n": "M"
+ },
+ "G2026A_44": {
+  "d": "Sociologia",
+  "t": "Gênero e sexualidade",
+  "s": "Gênero e sexualidade",
+  "n": "F"
+ },
+ "G2026A_45": {
+  "d": "Filosofia",
+  "t": "Filosofia antiga",
+  "s": "Platão",
+  "n": "M"
+ },
+ "G2026A_62": {
+  "d": "Espanhol",
+  "t": "Compreensão de texto",
+  "s": "Compreensão de detalhes e inferência",
+  "n": "F"
+ },
+ "G2026A_63": {
+  "d": "Espanhol",
+  "t": "Texto multimodal",
+  "s": "Texto multimodal",
+  "n": "M"
+ },
+ "G2026A_64": {
+  "d": "Espanhol",
+  "t": "Recursos linguísticos",
+  "s": "Reflexão linguística",
+  "n": "M"
+ },
+ "G2026B_01": {
+  "d": "Língua Portuguesa",
+  "t": "Leitura e interpretação",
+  "s": "Compreensão e interpretação de texto",
+  "n": "F"
+ },
+ "G2026B_02": {
+  "d": "Língua Portuguesa",
+  "t": "Variação linguística e norma",
+  "s": "Variação linguística e norma-padrão",
+  "n": "M"
+ },
+ "G2026B_23": {
+  "d": "Biologia",
+  "t": "Zoologia",
+  "s": "Diversidade animal",
+  "n": "M"
+ },
+ "G2026B_24": {
+  "d": "Biologia",
+  "t": "Ecologia",
+  "s": "Fluxo de energia",
+  "n": "M"
+ },
+ "G2026B_25": {
+  "d": "Biologia",
+  "t": "Botânica",
+  "s": "Diversidade e ciclos de vida vegetais",
+  "n": "D"
+ },
+ "G2026B_26": {
+  "d": "Física",
+  "t": "Mecânica",
+  "s": "Trabalho, energia e potência",
+  "n": "F"
+ },
+ "G2026B_27": {
+  "d": "Física",
+  "t": "Ondulatória",
+  "s": "Fenômenos ondulatórios",
+  "n": "M"
+ },
+ "G2026B_28": {
+  "d": "Física",
+  "t": "Termologia",
+  "s": "Gases e 1ª lei da Termodinâmica",
+  "n": "M"
+ },
+ "G2026B_29": {
+  "d": "Física",
+  "t": "Óptica",
+  "s": "Lentes e instrumentos ópticos",
+  "n": "D"
+ },
+ "G2026B_30": {
+  "d": "Química",
+  "t": "Química orgânica",
+  "s": "Bioquímica",
+  "n": "M"
+ },
+ "G2026B_31": {
+  "d": "Química",
+  "t": "Cinética e equilíbrio",
+  "s": "Equilíbrio químico",
+  "n": "M"
+ },
+ "G2026B_32": {
+  "d": "Química",
+  "t": "Cinética e equilíbrio",
+  "s": "Cinética química",
+  "n": "F"
+ },
+ "G2026B_33": {
+  "d": "Química",
+  "t": "Soluções e propriedades coligativas",
+  "s": "Propriedades coligativas",
+  "n": "M"
+ },
+ "G2026B_34": {
+  "d": "Geografia",
+  "t": "Geografia urbana e população",
+  "s": "Estrutura e dinâmica populacional",
+  "n": "M"
+ },
+ "G2026B_35": {
+  "d": "Geografia",
+  "t": "Geografia econômica",
+  "s": "Industrialização",
+  "n": "M"
+ },
+ "G2026B_36": {
+  "d": "Geografia",
+  "t": "Geopolítica e globalização",
+  "s": "Geopolítica dos países",
+  "n": "M"
+ },
+ "G2026B_37": {
+  "d": "Geografia",
+  "t": "Geografia urbana e população",
+  "s": "Estrutura e dinâmica populacional",
+  "n": "M"
+ },
+ "G2026B_38": {
+  "d": "História",
+  "t": "História contemporânea",
+  "s": "Imperialismo e neocolonialismo",
+  "n": "M"
+ },
+ "G2026B_39": {
+  "d": "História",
+  "t": "América",
+  "s": "Estados nacionais na América Latina (século XIX)",
+  "n": "F"
+ },
+ "G2026B_40": {
+  "d": "História",
+  "t": "Brasil Império",
+  "s": "Segundo Reinado",
+  "n": "M"
+ },
+ "G2026B_41": {
+  "d": "História",
+  "t": "Teoria e historiografia",
+  "s": "Teoria da História e fontes",
+  "n": "F"
+ },
+ "G2026B_42": {
+  "d": "Sociologia",
+  "t": "Trabalho e economia",
+  "s": "Trabalho e precarização",
+  "n": "F"
+ }
+}

@@ -1,0 +1,456 @@
+{
+ "G2026A_11": {
+  "blocos": [
+   [
+    "auto",
+    [
+     19,
+     24
+    ]
+   ]
+  ],
+  "obs": "Retirados o Texto I (fofoca), a instrução e a referência solta de outra questão (AQUINO, 21 golpes), sem relação com a questão."
+ },
+ "G2026A_12": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     6
+    ]
+   ],
+   [
+    "ref",
+    "CICCONE, Madonna; AHMADZAI, Mirwais. **Killers who are partying**, Interscope Records. Disponível em: https://open.spotify.com/intl-pt/track/5QnFb8C6BuvXZfBlriJcPg. Acesso em: 28 mar. 2026. (Fragmento)."
+   ],
+   [
+    "p",
+    "A estrutura sintática da letra da música **não** expressa uma"
+   ],
+   [
+    "alt",
+    "A ação estabelecida que mostra futura preocupação com opressões vivenciadas por grupos específicos da sociedade."
+   ],
+   [
+    "alt",
+    "B ocorrência previsível que demonstra decepção futura com pessoas que sofrem social e racialmente."
+   ],
+   [
+    "alt",
+    "C ideia verdadeira de futura solidariedade com grupos social e racialmente vulneráveis."
+   ],
+   [
+    "alt",
+    "D certeza de respeito e compaixão, em um tempo futuro, aos grupos minoritarizados da nossa sociedade."
+   ]
+  ],
+  "obs": "Referência estava partida em 3 linhas, à esquerda e em corpo normal; refeita à direita e menor (hífen de translineação do link retirado)."
+ },
+ "G2026A_13": {
+  "blocos": [
+   [
+    "auto",
+    [
+     1,
+     3
+    ]
+   ],
+   [
+    "pi",
+    "That’s a big question! Here’s an answer that’s short and sweet: Dance is an art form that uses movement to communicate our ideas, feelings, and experiences."
+   ],
+   [
+    "auto",
+    [
+     6,
+     13
+    ]
+   ],
+   [
+    "pi",
+    "These five elements are interconnected; at times, it’s hard to separate one from the other. Imagine a body moving with rhythmic purpose and motions, usually performing to music. That’s dance. Sounds simple, right? Dance critic Walter Terry put it best this way: “No paints nor brushes, marbles nor chisels, pianos or violins are needed to make this art, for we are the stuff that dance is made of. It is born in our body, exists in our body and dies in our body. Dance, then, is the most personal of all the arts . . . it springs from the very breath of life.”"
+   ],
+   [
+    "ref",
+    "KENNEDY CENTER EDUCATION. **Do you wanna dance?**. Disponível em: https://www.kennedy-center.org/education/resources-for-educators/classroom-resources/media-and-interactives/media/dance/do-you-wanna-dance/. Acesso em: 17 mar. 2026. (Fragmento)."
+   ],
+   [
+    "p",
+    "Com base no texto, é **incorreto** afirmar que a dança é"
+   ],
+   [
+    "alt",
+    "A a mais pessoal de todas as artes, segundo Walter Terry, pois está intrinsicamente condicionada à existência do corpo humano."
+   ],
+   [
+    "alt",
+    "B uma forma de expressão artística que, por meio do movimento, comunica experiências, ideias e sentimentos humanos."
+   ],
+   [
+    "alt",
+    "C definida como movimento feito pelo corpo de forma rítmica, marcada, comumente, ao som de uma música."
+   ],
+   [
+    "alt",
+    "D constituída por cinco elementos que, de modo independente, atuam separados para a formulação dos movimentos."
+   ]
+  ],
+  "obs": "Retirada a instrução; parágrafos partidos no texto-base juntados; referência partida em 4 linhas refeita à direita e menor."
+ },
+ "G2026A_14": {
+  "blocos": [
+   [
+    "auto",
+    [
+     1,
+     3
+    ]
+   ],
+   [
+    "pi",
+    "That’s a big question! Here’s an answer that’s short and sweet: Dance is an art form that uses movement to communicate our ideas, feelings, and experiences."
+   ],
+   [
+    "auto",
+    [
+     6,
+     13
+    ]
+   ],
+   [
+    "pi",
+    "These five elements are interconnected; at times, it’s hard to separate one from the other. Imagine a body moving with rhythmic purpose and motions, usually performing to music. That’s dance. Sounds simple, right? Dance critic Walter Terry put it best this way: “No paints nor brushes, marbles nor chisels, pianos or violins are needed to make this art, for we are the stuff that dance is made of. It is born in our body, exists in our body and dies in our body. Dance, then, is the most personal of all the arts . . . it springs from the very breath of life.”"
+   ],
+   [
+    "ref",
+    "KENNEDY CENTER EDUCATION. **Do you wanna dance?**. Disponível em: https://www.kennedy-center.org/education/resources-for-educators/classroom-resources/media-and-interactives/media/dance/do-you-wanna-dance/. Acesso em: 17 mar. 2026. (Fragmento)."
+   ],
+   [
+    "p",
+    "No texto, o termo “wanna” é"
+   ],
+   [
+    "alt",
+    "A um substantivo comum utilizado para se referir às mulheres, as quais podem ser convidadas para dançar em bailes ou em festas."
+   ],
+   [
+    "alt",
+    "B um verbo que indica desejo e deve ser utilizado em situações formais na língua inglesa como em textos jornalísticos e acadêmicos."
+   ],
+   [
+    "alt",
+    "C a forma contraída do verbo \"want to\", geralmente usada em conversas informais, em falas cotidianas e em produções artísticas."
+   ],
+   [
+    "alt",
+    "D um substantivo comum que deve ser utilizado na terceira pessoa do singular (\\it{he/she/it}) para indicar conversas e situações cotidianas."
+   ]
+  ],
+  "obs": "Retirada a instrução; parágrafos partidos no texto-base juntados; referência partida em 4 linhas refeita à direita e menor."
+ },
+ "G2026A_15": {
+  "blocos": [
+   [
+    "pi",
+    "O viaduto Santa Teresa é um marco arquitetônico de Belo Horizonte e da cultura mineira. Desde a sua inauguração em 1929, tem sido lugar usado como forma de alpinismo urbano. O precursor dessa prática foi Carlos Drummond de Andrade que atravessou o viaduto subindo os arcos, desafiando a polícia e a razão. Fernando Sabino, Hélio Pellegrino, Otto Lara Resende e Paulo Mendes Campos, além de outros escritores que os sucederam, repetiram a ação em uma forma de ritual. Trata-se de uma atividade extremamente perigosa que, para o bem geral, sempre foi proibida."
+   ],
+   [
+    "pi",
+    "Certamente, os escritores desconheciam a dimensão do perigo dessa ação. O viaduto Santa Teresa tem dois arcos em formato parabólico, como mostra a gravura a seguir, com 52 metros de vão (comprimento horizontal dos arcos) e 14 metros de altura em seu ponto máximo."
+   ],
+   [
+    "fig",
+    [
+     "f0",
+     240
+    ]
+   ],
+   [
+    "ref",
+    "Viaduto Santa Teresa, Belo Horizonte, 2026. Imagem produzida com auxílio de Inteligência Artificial."
+   ],
+   [
+    "p",
+    "A partir desses dados, considere as afirmações:"
+   ],
+   [
+    "item",
+    "I. O arco do viaduto pode ter seu formato representado pelo modelo matemático de uma função do tipo $f(x) = ax^{2} + bx$, com $0 \\le x \\le 52$."
+   ],
+   [
+    "item",
+    "II. Em uma representação no sistema cartesiano, o seu ponto de altura máxima tem abcissa que está a uma distância de 26 metros das abcissas das extremidades do arco."
+   ],
+   [
+    "item",
+    "III. A uma distância horizontal de 13 metros do centro do arco, a altura é de 7 metros."
+   ],
+   [
+    "p",
+    "As afirmativas **corretas** são"
+   ],
+   [
+    "alt",
+    "A I e III."
+   ],
+   [
+    "alt",
+    "B I e II."
+   ],
+   [
+    "alt",
+    "C II e III."
+   ],
+   [
+    "alt",
+    "D I, II e III."
+   ]
+  ],
+  "obs": "Expoente perdido (ax2 → ax²); asserções I e II partidas em várias linhas; parágrafos do texto-base divididos errado; legenda da figura como referência."
+ },
+ "G2026A_16": {
+  "blocos": [
+   [
+    "p",
+    "Em um hospital, um paciente recebe, de forma contínua, um medicamento. A concentração desse medicamento no sangue varia, continuamente, aproximando-se do nível de saturação (S) da concentração na corrente sanguínea. A concentração (C) desse medicamento varia de acordo com a função $C(t) = S.(1 - 0,3^{t})$, sendo t o tempo em horas, após a ingestão da medicação."
+   ],
+   [
+    "p",
+    "A partir desses dados, analise as afirmações:"
+   ],
+   [
+    "item",
+    "I. A concentração C desse medicamento é decrescente."
+   ],
+   [
+    "item",
+    "II. A concentração após 1 hora é de 70% do nível de saturação S."
+   ],
+   [
+    "item",
+    "III. A concentração atinge 90% do nível de saturação em menos de duas horas."
+   ],
+   [
+    "p",
+    "As afirmativas **corretas** são"
+   ],
+   [
+    "alt",
+    "A II e III."
+   ],
+   [
+    "alt",
+    "B I e III."
+   ],
+   [
+    "alt",
+    "C I e II."
+   ],
+   [
+    "alt",
+    "D I, II e III."
+   ]
+  ],
+  "obs": "Expoente perdido na função: 0,3t → 0,3^t."
+ },
+ "G2026A_17": {
+  "blocos": [
+   [
+    "p",
+    "Na cidade de Viaprudentia, a prefeitura regulamentou velocidades mínimas e máximas para garantir a fluidez e a segurança do trânsito. Em uma determinada rodovia com três faixas, a velocidade máxima permitida é de 120 km/h, e a velocidade mínima obrigatória é a metade da velocidade máxima. Para desencorajar motoristas imprudentes, foi estipulada uma multa de R$ 5,00 por km/h de diferença em relação ao limite permitido, tanto para velocidades acima da máxima quanto para velocidades abaixo do limite mínimo."
+   ],
+   [
+    "p",
+    "Assinale a alternativa cujo gráfico representa **corretamente** o valor da multa (M), em reais, em função da velocidade (x) do veículo, em km/h, aferida quando o motorista passa pelo radar."
+   ],
+   [
+    "altimgs",
+    [
+     [
+      "A",
+      "R1",
+      165
+     ],
+     [
+      "B",
+      "R2",
+      165
+     ],
+     [
+      "C",
+      "R3",
+      220
+     ],
+     [
+      "D",
+      "R4",
+      220
+     ]
+    ]
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    58,
+    385,
+    320,
+    578
+   ],
+   "R2": [
+    58,
+    605,
+    320,
+    790
+   ],
+   "R3": [
+    58,
+    815,
+    405,
+    1000
+   ]
+  },
+  "recortes_pag": {
+   "R4": [
+    24,
+    58,
+    402,
+    225,
+    498
+   ]
+  },
+  "obs": "Gráficos das alternativas viraram texto solto e figura só de A; refeitos como recortes de cada alternativa (D recortado da página 25 do PDF, que estava fora da região)."
+ },
+ "G2026A_18": {
+  "blocos": [
+   [
+    "p",
+    "Leia este texto."
+   ],
+   [
+    "pi",
+    "Em 2026, o comportamento do consumidor deve repetir uma tendência observada na Copa de 2022, com foco na aquisição de televisores maiores e mais tecnológicos."
+   ],
+   [
+    "ref",
+    "Disponível em: https://emtempo.com.br/tag/vendas-de-tv/. Acesso em: 13 abr. 2026."
+   ],
+   [
+    "p",
+    "Com base nas projeções para a Copa de 2026, uma fabricante de eletrônicos planejou um aumento em sua linha de montagem. O setor financeiro determinou que o custo total C para produzir x televisores é dado por $C(x) = 90.000 + 300x$ e a receita R com a venda dessas unidades é $R(x) = 600x$."
+   ],
+   [
+    "p",
+    "Para que a empresa obtenha lucro, receita maior que custo, o número mínimo de televisores que devem ser fabricados e vendidos é"
+   ],
+   [
+    "alt",
+    "A 100."
+   ],
+   [
+    "alt",
+    "B 101."
+   ],
+   [
+    "alt",
+    "C 301."
+   ],
+   [
+    "alt",
+    "D 300."
+   ]
+  ],
+  "obs": "Resto da questão 17 no início (\"60 120 180 X\"); parágrafo do texto partido; referência partida e à esquerda."
+ },
+ "G2026A_19": {
+  "blocos": [
+   [
+    "p",
+    "Leia este texto."
+   ],
+   [
+    "pi",
+    "Uma agência espacial está testando, em laboratório, três tipos de protótipos de satélites experimentais: Alfa, Beta e Gama. Para isso, os protótipos são colocados em uma câmara de simulação espacial, um ambiente controlado que reproduz algumas condições que eles poderão enfrentar no espaço. Cada protótipo passa por três etapas consecutivas de teste antes de ter seu ciclo encerrado, de acordo com a tabela abaixo. Ao término da transmissão final, o teste daquele protótipo é finalizado e, no dia seguinte, um novo protótipo do mesmo tipo inicia novamente o ciclo de testes."
+   ],
+   [
+    "tbl",
+    [
+     [
+      "Satélite",
+      "Calibração",
+      "Operação",
+      "Transmissão Final"
+     ],
+     [
+      "Alfa",
+      "5 dias",
+      "4 dias",
+      "3 dias"
+     ],
+     [
+      "Beta",
+      "3 dias",
+      "4 dias",
+      "2 dias"
+     ],
+     [
+      "Gama",
+      "2 dias",
+      "3 dias",
+      "1 dia"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "No dia 22 de fevereiro de 2026, um protótipo de cada tipo iniciou simultaneamente os testes. Considerando que todos os prazos sejam cumpridos exatamente como previsto, os três protótipos iniciarão novamente juntos um novo ciclo de testes no dia"
+   ],
+   [
+    "alt",
+    "A 21 de março de 2026."
+   ],
+   [
+    "alt",
+    "B 30 de março de 2026."
+   ],
+   [
+    "alt",
+    "C 28 de março de 2026."
+   ],
+   [
+    "alt",
+    "D 23 de abril de 2026."
+   ]
+  ],
+  "obs": "Resto da questão 17 no início; tabela virou figura só do cabeçalho + linhas de texto soltas; refeita como tabela; parágrafo partido."
+ },
+ "G2026A_20": {
+  "blocos": [
+   [
+    "p",
+    "A temperatura interna \\it{T} de uma máquina de sorvete varia de acordo com a função $T(t) = \\frac{t}{2} - 6$,em que \\it{t} é o tempo, em horas, decorrido desde o momento em que ela foi ligada. Para essa máquina produzir sorvetes com eficiência, sua temperatura interna deve ser entre -5º \\it{C} e 0º \\it{C}."
+   ],
+   [
+    "p",
+    "O intervalo de tempo, em horas, de produção eficiente de sorvete, desde o momento em que a máquina foi ligada, é"
+   ],
+   [
+    "alt",
+    "A $\\left]2, 12\\right[$"
+   ],
+   [
+    "alt",
+    "B $\\left]\\frac{1}{2}, 3\\right[$"
+   ],
+   [
+    "alt",
+    "C $\\left[\\frac{1}{2}, 3\\right]$"
+   ],
+   [
+    "alt",
+    "D $\\left[2, 12\\right]$"
+   ]
+  ],
+  "obs": "Resto da questão 17 no início; fração perdida (t/2 virou 2t); alternativas (intervalos) vazias; refeitas em LaTeX."
+ }
+}

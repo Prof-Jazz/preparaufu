@@ -1,0 +1,658 @@
+{
+ "G2026A_41": {
+  "blocos": [
+   [
+    "p",
+    "Leia o texto a seguir."
+   ],
+   [
+    "pi",
+    "As secas no semiárido nordestino resultam da interação entre fenômenos climáticos e condições históricas de vulnerabilidade. Embora o El Niño e as variações de temperatura no Atlântico influenciem o regime de chuvas, não existe uma correspondência automática entre a ocorrência ou a intensidade desses fenômenos e a formação de grandes estiagens. Os impactos são ampliados pelo crescimento da ocupação do interior, pela dependência da agricultura e da pecuária, pela concentração da terra e dos recursos hídricos e pela precariedade das estruturas produtivas. Estudos atuais evidenciam a longa duração desse processo: entre os séculos XVI e XX foram registradas 54 ocorrências, correspondentes a aproximadamente cem anos de seca, com aumento expressivo dos anos afetados a partir do século XVIII. Isso demonstra que o agravamento dos prejuízos não decorre apenas da repetição do fenômeno climático, mas da expansão das populações e das áreas socialmente expostas aos riscos."
+   ],
+   [
+    "pi",
+    "A cronologia apresentada no quadro a seguir reforça o caráter recorrente, desigual e regionalmente diversificado das secas durante o século XIX, alternando estiagens localizadas, invernos falhos e crises de grande abrangência."
+   ],
+   [
+    "ctr",
+    "**Cronologia de secas no século XIX**"
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     330
+    ]
+   ],
+   [
+    "ref",
+    "MELO, Josemir Camilo de. O fenômeno El Niño e as secas no Nordeste do Brasil. In: **Raízes**, Ano XVIII, no. 20, novembro/99. p. 13-21. (Adaptado)."
+   ],
+   [
+    "p",
+    "Com base no texto e no quadro, assinale a alternativa **correta**."
+   ],
+   [
+    "alt",
+    "A Os dados indicam que as secas do século XIX foram provocadas diretamente pelo El Niño. A ocorrência desse fenômeno climático produziu, em todos os casos, estiagens de igual intensidade e abrangência nas províncias centrais do nordeste."
+   ],
+   [
+    "alt",
+    "B Durante o século XIX, as secas ocorreram, com maior intensidade, no Ceará, atingindo de maneira uniforme toda a província. Os demais estados nordestinos foram poupados de estiagens e de invernos irregulares."
+   ],
+   [
+    "alt",
+    "C A cronologia demonstra que o século XIX foi marcado por uma seca contínua, iniciada em 1803 e encerrada apenas em 1899. Nesse período, as variações regionais e os intervalos entre os episódios registrados foram de pouca relevância."
+   ],
+   [
+    "alt",
+    "D As secas apresentaram diferentes durações e extensões territoriais, abrangendo episódios locais, regionais e de alcance nordestino. A estiagem de 1877 a 1879 destacou-se pela amplitude; enquanto outros registros foram classificados como secas parciais ou “repiquetes”."
+   ]
+  ],
+  "obs": "Restos de outra questão no início (\"móveis.\" e final da alternativa D da questão 40); quadro \"Cronologia de secas\" perdido (vazio, XML inválido) refeito como recorte da prova (tabela em imagem no original); final da alternativa D estava na questão seguinte; parágrafos partidos na 1ª linha.",
+  "recortes": {
+   "R1": [
+    115,
+    688,
+    718,
+    1213
+   ]
+  }
+ },
+ "G2026A_42": {
+  "blocos": [
+   [
+    "p",
+    "Leia o texto e a imagem a seguir."
+   ],
+   [
+    "ctr",
+    "**TEXTO**"
+   ],
+   [
+    "pi",
+    "A obra de Alexandre Koyré é fundamental para compreender a transição do pensamento científico medieval, dominado pela visão aristotélica de um “mundo fechado” e hierárquico, para a concepção moderna de um “universo infinito”. Essa mudança de paradigma, impulsionada por figuras como Copérnico, Kepler, Galileu e Newton, rompeu com as tradições anteriores, ao introduzir uma nova ontologia e modos de raciocínio fundamentados em princípios matemáticos e experimentais. Ao substituir o cosmos finito e geocêntrico por um universo sem limites definidos, em que a física e a matemática se tornaram as chaves para a realidade, estabeleceu-se a base para a exploração inédita do espaço e do tempo e para o desafio às noções tradicionais de movimento. Assim, Koyré não apenas documenta essa evolução histórica, como também oferece uma interpretação filosófica profunda sobre as implicações dessa ruptura na forma como a ciência moderna fundamentou sua compreensão sobre a realidade e o universo."
+   ],
+   [
+    "ctr",
+    "**IMAGEM**"
+   ],
+   [
+    "ctr",
+    "**EVOLUÇÃO DOS MODELOS COSMOLÓGICOS NA REVOLUÇÃO CIENTÍFICA**"
+   ],
+   [
+    "fig",
+    [
+     "f0",
+     270
+    ]
+   ],
+   [
+    "fig",
+    [
+     "f1",
+     230
+    ]
+   ],
+   [
+    "fig",
+    [
+     "f2",
+     230
+    ]
+   ],
+   [
+    "ref",
+    "Imagem gerada com auxílio de Gemini. [S.l]: **Google**, 2026."
+   ],
+   [
+    "p",
+    "Com base no texto e nos modelos apresentados na imagem, assinale a alternativa que descreve **corretamente** a mudança de paradigma da Revolução Científica."
+   ],
+   [
+    "alt",
+    "A O modelo de Ptolomeu foi mantido como a base da ciência moderna, pois Kepler provou matematicamente que a Terra é o centro imóvel do universo a partir da análise do seu modelo baseado nas órbitas elípticas."
+   ],
+   [
+    "alt",
+    "B A transição do “mundo fechado” para o “universo infinito” implicou a substituição de um cosmos finito por uma concepção de universo sem limites, regido por leis matemáticas universais e apoiado na experimentação."
+   ],
+   [
+    "alt",
+    "C O modelo de Copérnico, embora heliocêntrico, ainda preservava a ideia medieval de que os planetas seguiam órbitas elípticas perfeitas, o que foi corrigido por Ptolomeu, ao introduzir o círculo como forma geométrica ideal."
+   ],
+   [
+    "alt",
+    "D A Revolução Científica consistiu na flexibilização das análises baseadas na Matemática e na Física e, concomitantemente, na associação a uma interpretação dos astros baseada no místico, conforme defendido por Galileu."
+   ]
+  ],
+  "obs": "Restos da questão 41 no início; final da alternativa D estava na questão seguinte; texto e comando partidos em várias linhas; títulos não centralizados."
+ },
+ "G2026A_43": {
+  "blocos": [
+   [
+    "p",
+    "Analise a imagem e o planisfério a seguir."
+   ],
+   [
+    "ctr",
+    "**Códice Casanatense (Goa, séc. XVI). “Mulheres solteiras indianas cristãs”**"
+   ],
+   [
+    "fig",
+    [
+     "f0",
+     300
+    ]
+   ],
+   [
+    "ref",
+    "Disponível em: https://www.academia.edu/figures/2133049/figure-26-portuguese-nobleman-riding-and-portuguese-with. Acesso em: 18 abr. 2026."
+   ],
+   [
+    "ctr",
+    "**Planisfério das rotas comerciais portuguesas e espanholas (Séculos XVI-XVII)**"
+   ],
+   [
+    "fig",
+    [
+     "f1",
+     470
+    ]
+   ],
+   [
+    "cap",
+    "Planisfério elaborado com auxílio do Canva Magic Media."
+   ],
+   [
+    "p",
+    "A cena cotidiana em Goa ilustrada no códice e as rotas comerciais apresentadas no planisfério mostram as conexões continentais que intensificaram os contatos entre populações distantes, inaugurando um processo a que muitos historiadores chamam de a “primeira globalização”."
+   ],
+   [
+    "p",
+    "A partir da articulação entre o códice e o planisfério, é **correto** afirmar que esse processo se caracterizou por uma"
+   ],
+   [
+    "alt",
+    "A rota de navegação que, embora transoceânica, permaneceu concentrada no Oceano Índico, desconsiderando as rotas de integração comercial e cultural com o Pacífico e o Continente Americano nos séculos XVI e XVII."
+   ],
+   [
+    "alt",
+    "B dinâmica de intercâmbio em que a circulação de bens entre a Europa e o Oriente preservou a autonomia das identidades locais, mantendo as esferas religiosa e social impermeáveis às influências externas."
+   ],
+   [
+    "alt",
+    "C estratégia de controle geográfico liderada pela Coroa Portuguesa, cujo objetivo era utilizar o domínio das rotas marítimas para limitar a difusão de técnicas e conhecimentos europeus entre os povos da África e da Ásia."
+   ],
+   [
+    "alt",
+    "D rede de entrepostos comerciais litorâneos que, ao interligar diferentes oceanos, viabilizou trocas culturais e dinâmicas de hibridismo social, exemplificadas pela constituição de comunidades católicas em solo asiático."
+   ]
+  ],
+  "obs": "Restos da questão 42 no início; final da alternativa D estava na questão seguinte; títulos não centralizados; referência partida."
+ },
+ "G2026A_44": {
+  "blocos": [
+   [
+    "p",
+    "Leia os textos a seguir."
+   ],
+   [
+    "ctr",
+    "**TEXTO I**"
+   ],
+   [
+    "ctr",
+    "**Microdados dos registros policiais e das Secretarias Estaduais de Segurança Pública e/ou Defesa Social - Raça/Cor das vítimas de feminicídio Brasil, 2021-2024**"
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     420
+    ]
+   ],
+   [
+    "ref",
+    "FÓRUM BRASILEIRO DE SEGURANÇA PÚBLICA. **Nota técnica**: Dia da Mulher 2026. São Paulo: F.B.S.P., 2026."
+   ],
+   [
+    "ctr",
+    "**TEXTO II**"
+   ],
+   [
+    "ctr",
+    "**Mulheres estão indo às ruas hoje pela radical exigência de não serem mortas**"
+   ],
+   [
+    "pi",
+    "Nós, homens, estamos matando mais mulheres. Por isso, mulheres estão indo às ruas em cidades de todo o país, para denunciar o aumento no número de casos de feminicídio [...]. A maioria dos casos de violência é cometida na própria residência das vítimas, ou seja, no local que elas consideravam seguro. Ironicamente, parte do foco do debate público sobre violência é centrada na falsa ideia de que o perigo vem apenas daquilo que é desconhecido ou de fora."
+   ],
+   [
+    "ref",
+    "SAKAMOTO, Leonardo. Mulheres estão indo às ruas hoje pela radical exigência de não serem mortas. **Diário do Centro do Mundo**. 7 dez. 2025 (Fragmento)."
+   ],
+   [
+    "p",
+    "Com base na análise desses textos, é **incorreto** afirmar que o feminicídio"
+   ],
+   [
+    "alt",
+    "A é um fenômeno produzido pela violência urbana, frente ao aumento da criminalidade nas cidades brasileiras, ao tráfico de drogas e à ampliação da insegurança pública na vizinhança."
+   ],
+   [
+    "alt",
+    "B é atravessado no Brasil por estruturas sociais que atingem de forma desproporcional e interseccional mulheres pretas e pardas, que vivenciam uma sobreposição de vulnerabilidades."
+   ],
+   [
+    "alt",
+    "C é um desfecho de um processo contínuo de violências que envolve relações familiares, domésticas e afetivas, articuladas no Brasil às formas de sociabilidade e circulação nas redes sociais."
+   ],
+   [
+    "alt",
+    "D expressa uma assimetria de gênero sistemática, marcada no Brasil pela quase exclusividade masculina na autoria, diante da violência de proximidade ou de menosprezo à condição de mulher."
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    36,
+    405,
+    798,
+    848
+   ]
+  },
+  "obs": "Restos da questão 43 no início; gráfico de barras desmontado em texto solto (refeito como recorte); final da alternativa D estava na questão seguinte; títulos e referências partidos."
+ },
+ "G2026A_45": {
+  "blocos": [
+   [
+    "p",
+    "Leia os Textos I, II e III."
+   ],
+   [
+    "ctr",
+    "**TEXTO I**"
+   ],
+   [
+    "pi",
+    "Pois quem tudo evita e teme, e nada aguenta, torna-se covarde, e quem de modo geral nada teme, mas avança contra tudo, ousado; quem, igualmente, frui de todo e qualquer prazer, e de nenhum se abstém, indisciplinado [...]. Logo, a virtude é uma disposição marcada pela escolha, consistindo na média referente a nós, definida pela razão e conforme quem é ponderado a definiria. E é a média entre dois vícios, o pelo excesso e o pela insuficiência."
+   ],
+   [
+    "ref",
+    "ARISTÓTELES. **Ética a Nicômaco**. Trad. André Malta. São Paulo: Editora 34, 2024, p.107; p.121."
+   ],
+   [
+    "ctr",
+    "**TEXTO II**"
+   ],
+   [
+    "pi",
+    "Sócrates: Mas o que foi perguntado, Teeteto, não foi isso – do que a ciência <é ciência>, nem quantas são. Pois não é na intenção de enumerá-las que perguntamos, mas sim na de saber, a ciência mesma, o que é afinal."
+   ],
+   [
+    "ref",
+    "PLATÃO. **Teeteto.** Trad. Maura Iglésias e Fernando Rodrigues. Rio de Janeiro: Editora PUC Rio; São Paulo: Edições Loyola, 2020, p.55."
+   ],
+   [
+    "ctr",
+    "**TEXTO III**"
+   ],
+   [
+    "pi",
+    "Ora - disse eu - uma cidade tem a sua origem, segundo creio, no facto de cada um de nós não ser autossuficiente, mas sim necessitado de muita coisa. Ou pensas que uma cidade se funda por qualquer outra razão? [...] Assim, portanto, um homem toma outro para uma necessidade, e outro ainda para outra, e, como precisam de muita coisa, reúnem numa só habitação companheiros e ajudantes. A essa associação pusemos o nome de cidade."
+   ],
+   [
+    "ref",
+    "PLATÃO. **A República**. Trad. Maria Helena da Rocha Pereira. Lisboa: Fundação Calouste Gulbenkian, 1993, p.72."
+   ],
+   [
+    "p",
+    "Esses textos são fragmentos de obras de filósofos antigos que se dedicaram a investigar problemas centrais da experiência humana."
+   ],
+   [
+    "p",
+    "Assinale a alternativa que relaciona **corretamente** cada texto à pergunta principal que ele busca responder."
+   ],
+   [
+    "alt",
+    "A Texto I: Qual é a origem das leis humanas? Texto II: O sentido é sempre verdadeiro? Texto III: Como devo agir em sociedade?"
+   ],
+   [
+    "alt",
+    "B Texto I: Qual é o segredo da felicidade? Texto II: A percepção é sempre verdadeira? Texto III: Como as cidades devem ser governadas?"
+   ],
+   [
+    "alt",
+    "C Texto I: Como devo agir? Texto II: O que é conhecimento? Texto III: Por que vivemos em comunidade?"
+   ],
+   [
+    "alt",
+    "D Texto I: Como devo agir? Texto II: Como Sócrates ensinava seus alunos? Texto III: Como se exerce o poder no espaço urbano?"
+   ]
+  ],
+  "quebras": [
+   [
+    "humanas?",
+    "Texto II:"
+   ],
+   [
+    "verdadeiro?",
+    "Texto III:"
+   ],
+   [
+    "felicidade?",
+    "Texto II:"
+   ],
+   [
+    "verdadeira?",
+    "Texto III:"
+   ],
+   [
+    "agir?",
+    "Texto II:"
+   ],
+   [
+    "conhecimento?",
+    "Texto III:"
+   ],
+   [
+    "agir?",
+    "Texto II:"
+   ],
+   [
+    "alunos?",
+    "Texto III:"
+   ]
+  ],
+  "obs": "Restos da questão 44 no início; alternativa D sem \"Texto III: Como se exerce o poder no espaço urbano?\"; partes das alternativas (Texto I/II/III) em linhas separadas como no original; textos e referências partidos."
+ },
+ "G2026A_62": {
+  "blocos": [
+   [
+    "p",
+    "Leia texto a seguir, publicado pelo Escritório das Nações Unidas sobre Drogas e Crimes (UNODC)."
+   ],
+   [
+    "pi",
+    "El racismo y los delitos motivados por el odio siguen siendo retos persistentes en el deporte, especialmente en el fútbol, donde jugadoras, jugadores, oficiales y personas aficionadas siguen siendo objeto de discriminación racial. La Iniciativa Global contra el Racismo, aprobada por unanimidad en el 74º Congreso de la FIFA en Bangkok, marcó una posición firme de las 211 Asociaciones Miembro de la FIFA contra el racismo, abogando por su reconocimiento como un delito penal con las correspondientes consecuencias legales. El mandato de la UNODC en la lucha contra la discriminación racial, los delitos de odio y la garantía del acceso igualitario a la justicia está alineado con este compromiso, lo que convierte la colaboración entre la UNODC y la FIFA en un paso fundamental hacia una reforma significativa."
+   ],
+   [
+    "pi",
+    "En la Declaración de Kyoto, los Estados miembros de la ONU se comprometieron a garantizar la igualdad de acceso a la justicia, prevenir y perseguir los delitos motivados por el odio y colaborar eficazmente con las víctimas. Las resoluciones de la Asamblea General de la ONU 78/227 y 78/229 refuerzan aún más la necesidad de realizar esfuerzos nacionales e internacionales para eliminar el racismo y la discriminación, incluso mediante reformas legales, desarrollo de capacidades y enfoques centrados en las víctimas."
+   ],
+   [
+    "ref",
+    "ESCRITÓRIO DAS NAÇÕES UNIDAS SOBRE DROGAS E CRIME. Tarjeta roja al racismo en el fútbol. **Acess to Justice**. Disponível em: https://www.unodc.org/res/justice-and-prison-reform/accesstojusticenews/2025/access-to-justice-in-ccpcj34_html/Shortened_Event_memoir_-_CCPCJ34_-_UNODC_and_FIFA_side_event_SPANISH.pdf. Acesso em: 17 mar. 2026. (Fragmento)."
+   ],
+   [
+    "p",
+    "Com base nesse fragmento, avalie as afirmativas a seguir e assinale (**V**), diante das verdadeiras, ou (**F**), diante das falsas."
+   ],
+   [
+    "alt",
+    "(  ) A colaboração entre a UNODC e a FIFA em relação à luta contra a discriminação racial, aos crimes de ódio e ao acesso à justiça não se reverteu em um compromisso em prol de uma reforma relevante."
+   ],
+   [
+    "alt",
+    "(  ) A iniciativa global contra o racismo que foi aprovada no Congresso da FIFA em Bangkok inaugurou uma posição das 211 associações que integram a FIFA em relação ao racismo, com vista a reconhecê-lo como um ato criminoso e com consequências."
+   ],
+   [
+    "alt",
+    "(  ) As nações integrantes da ONU, na Declaração de Kyoto, pactuaram pela manutenção da igualdade de acesso à justiça e pela prevenção dos crimes motivados pelo ódio."
+   ],
+   [
+    "alt",
+    "(  ) O racismo e os crimes de ódio foram erradicados do esporte, especialmente no futebol, graças a políticas eficazes e à conscientização global, não sendo mais uma questão de ordem primária."
+   ],
+   [
+    "p",
+    "A sequência **correta** é"
+   ],
+   [
+    "alt",
+    "A V, F, F, V."
+   ],
+   [
+    "alt",
+    "B V, V, F, F."
+   ],
+   [
+    "alt",
+    "C F, V, V, F."
+   ],
+   [
+    "alt",
+    "D F, F, V, V."
+   ]
+  ],
+  "obs": "Parágrafos do texto e a referência partidos em várias linhas; afirmativas (V/F) quebradas linha a linha, sem recuo deslocado."
+ },
+ "G2026A_63": {
+  "blocos": [
+   [
+    "p",
+    "Leia este \\it{post}."
+   ],
+   [
+    "fig",
+    [
+     "f0",
+     470
+    ]
+   ],
+   [
+    "ref",
+    "Disponível em: @observatoriodeljuego – 26/02/2026 https://www.instagram.com/p/DVPFBxpgRAk/?img_index=3. Acesso em: 2 jun. 2026."
+   ],
+   [
+    "p",
+    "Esse \\it{post} tem como principal propósito"
+   ],
+   [
+    "alt",
+    "A defender a interdição de dispositivos eletrônicos na escola."
+   ],
+   [
+    "alt",
+    "B demonstrar a ineficiência da proibição do celular na escola."
+   ],
+   [
+    "alt",
+    "C destacar os pontos negativos do uso de celular na escola."
+   ],
+   [
+    "alt",
+    "D apontar a influência do mundo hiperestimulado na escola."
+   ]
+  ],
+  "obs": "Referência partida em duas linhas e desalinhada."
+ },
+ "G2026A_64": {
+  "blocos": [
+   [
+    "p",
+    "Leia este texto."
+   ],
+   [
+    "pi",
+    "\\it{Ideas para postergar el fin del mundo}, este título es una provocación. Estaba en el fondo de casa cuando me **alcanzaron** el teléfono diciendo: “Te están llamando de la Universidad de Brasilia, para que participes de un encuentro sobre desarrollo sustentable” (La UnB tiene un centro de desarrollo sustentable, con programa de maestría). Me puso muy feliz la invitación y acepté. Entonces me **dijeron**: “Necesita ponerle un título a su conferencia”. Estaba tan inmiscuido con mis actividades en el fondo de casa que respondí: “Ideas para postergar el fin del mundo”. La persona lo tomó en serio y colocó eso en el programa. […]"
+   ],
+   [
+    "ref",
+    "KRENAK, Ailton. **Ideas para postergar el fin del mundo**. Buenos Aires: Prometeo Libros, 2021. p. 17. Tradução de Rodrigo Álvarez."
+   ],
+   [
+    "p",
+    "No fragmento, o uso das formas verbais **alcanzaron** e **dijeron** é um recurso linguístico para"
+   ],
+   [
+    "alt",
+    "A referir-se ao sujeito da ação de modo indeterminado."
+   ],
+   [
+    "alt",
+    "B atenuar informações relativas a terceiros."
+   ],
+   [
+    "alt",
+    "C dirigir-se aos interlocutores de uma conversa."
+   ],
+   [
+    "alt",
+    "D indicar as pessoas de quem se fala."
+   ]
+  ],
+  "obs": "Primeira linha do texto separada do parágrafo; referência partida em duas linhas e desalinhada."
+ },
+ "G2026B_01": {
+  "blocos": [
+   [
+    "ctr",
+    "**O que o** **\\it{heavy metal}** **pode fazer ao cérebro?**"
+   ],
+   [
+    "pi",
+    "Recebi pelo Instagram uma pergunta sobre o que o \\it{heavy metal} pode fazer ao cérebro. Parece simples, mas tem um monte de perguntas aí dentro. E tem umas pesquisas muito boas sobre. Por exemplo:"
+   ],
+   [
+    "alt",
+    "1) já botaram gente pra ouvir Mozart e Iron Maiden, usaram eletroencefalograma e verificaram diferença em frequência cardíaca e pressão arterial. Nenhuma diferença."
+   ],
+   [
+    "alt",
+    "2) Já botaram ratos para ouvir Mozart, Slipknot e música ambiente. Houve aumento da memória de trabalho nos grupos Mozart e \\it{heavy metal}."
+   ],
+   [
+    "alt",
+    "3) Já buscaram associação do \\it{heavy metal} com delinquência (é o termo que eles usam mesmo), mas também tem pesquisa sobre o \\it{heavy metal} como modelo de pensamento crítico e ferramenta educacional, falando do potencial dele pra aumentar consciência sobre desafios de sustentabilidade ambiental."
+   ],
+   [
+    "pi",
+    "Doideira, né? E parece difícil ter uma visão clara disso pelo seguinte: mesmo dentro do \\it{heavy metal} ainda há muita variação. E ainda há mais variação no que mais importa: o ouvinte."
+   ],
+   [
+    "pi",
+    "Para uns, \\it{heavy metal} gera animação (eu, inclusive), para outros… irritação. E isso depende muito da história de aprendizagem de cada um, que depende da cultura."
+   ],
+   [
+    "pi",
+    "Por mais que não pareça a princípio, a relação música-cérebro é mediada pela cultura (porque o próprio cérebro é moldado pela cultura!)."
+   ],
+   [
+    "pi",
+    "Então, (eu odeio essa resposta, mas…) depende. Não é que a subjetividade é algo inacessível. É que ela é, em outras palavras, a singularidade definidora de cada pessoa-com-cérebro. É mais fácil entender os efeitos do \\it{heavy metal} em você do que em todo mundo."
+   ],
+   [
+    "ref",
+    "AZEVEDO, Tiago. O que o \\it{heavy metal} pode fazer ao cérebro? **Universo da Psicologia**, Rio Grande do Sul, Taquara: Faculdades Integradas de Taquara, 22 set. 2023. Disponível em: https://universodapsicologia.com/o-que-o-heavy-metal-pode-fazer-ao-cerebro/. Acesso em: 04 mai. 2026. (Adaptado)."
+   ],
+   [
+    "p",
+    "Com base no texto, analise as seguintes asserções sobre os efeitos de se ouvir \\it{heavy metal} e assinale (**V**), diante das verdadeiras, e (**F**), diante das falsas."
+   ],
+   [
+    "alt",
+    "(  ) O \\it{heavy metal} pode aumentar a capacidade de guardar e gerenciar informações em mente de forma temporária e limitada, conforme estudos realizados com ratos."
+   ],
+   [
+    "alt",
+    "(  ) A relação estabelecida entre o \\it{heavy metal} e o cérebro é direta e independe da cultura do ouvinte."
+   ],
+   [
+    "alt",
+    "(  ) O \\it{heavy metal} pode ser utilizado como ferramenta educacional, para aumentar a consciência sobre desafios de sustentabilidade ambiental."
+   ],
+   [
+    "alt",
+    "(  ) Estudos mostram que ouvir \\it{heavy metal} aumenta significativamente a pressão arterial e frequência cardíaca em comparação a ouvir música clássica."
+   ],
+   [
+    "p",
+    "A sequência **correta** é"
+   ],
+   [
+    "alt",
+    "A V, F, F, V."
+   ],
+   [
+    "alt",
+    "B F, V, F, V."
+   ],
+   [
+    "alt",
+    "C V, F, V, F."
+   ],
+   [
+    "alt",
+    "D F, V, V, F."
+   ]
+  ],
+  "obs": "Retirada a frase \"INSTRUÇÃO: ...\"; parágrafos e itens 1) 2) 3) do texto partidos linha a linha; referência partida; 1ª afirmativa (V/F) colada ao comando e afirmativas sem recuo deslocado."
+ },
+ "G2026B_02": {
+  "blocos": [
+   [
+    "ctr",
+    "**O que o** **\\it{heavy metal}** **pode fazer ao cérebro?**"
+   ],
+   [
+    "pi",
+    "Recebi pelo Instagram uma pergunta sobre o que o \\it{heavy metal} pode fazer ao cérebro. Parece simples, mas tem um monte de perguntas aí dentro. E tem umas pesquisas muito boas sobre. Por exemplo:"
+   ],
+   [
+    "alt",
+    "1) já botaram gente pra ouvir Mozart e Iron Maiden, usaram eletroencefalograma e verificaram diferença em frequência cardíaca e pressão arterial. Nenhuma diferença."
+   ],
+   [
+    "alt",
+    "2) Já botaram ratos para ouvir Mozart, Slipknot e música ambiente. Houve aumento da memória de trabalho nos grupos Mozart e \\it{heavy metal}."
+   ],
+   [
+    "alt",
+    "3) Já buscaram associação do \\it{heavy metal} com delinquência (é o termo que eles usam mesmo), mas também tem pesquisa sobre o \\it{heavy metal} como modelo de pensamento crítico e ferramenta educacional, falando do potencial dele pra aumentar consciência sobre desafios de sustentabilidade ambiental."
+   ],
+   [
+    "pi",
+    "Doideira, né? E parece difícil ter uma visão clara disso pelo seguinte: mesmo dentro do \\it{heavy metal} ainda há muita variação. E ainda há mais variação no que mais importa: o ouvinte."
+   ],
+   [
+    "pi",
+    "Para uns, \\it{heavy metal} gera animação (eu, inclusive), para outros… irritação. E isso depende muito da história de aprendizagem de cada um, que depende da cultura."
+   ],
+   [
+    "pi",
+    "Por mais que não pareça a princípio, a relação música-cérebro é mediada pela cultura (porque o próprio cérebro é moldado pela cultura!)."
+   ],
+   [
+    "pi",
+    "Então, (eu odeio essa resposta, mas…) depende. Não é que a subjetividade é algo inacessível. É que ela é, em outras palavras, a singularidade definidora de cada pessoa-com-cérebro. É mais fácil entender os efeitos do \\it{heavy metal} em você do que em todo mundo."
+   ],
+   [
+    "ref",
+    "AZEVEDO, Tiago. O que o \\it{heavy metal} pode fazer ao cérebro? **Universo da Psicologia**, Rio Grande do Sul, Taquara: Faculdades Integradas de Taquara, 22 set. 2023. Disponível em: https://universodapsicologia.com/o-que-o-heavy-metal-pode-fazer-ao-cerebro/. Acesso em: 04 mai. 2026. (Adaptado)."
+   ],
+   [
+    "p",
+    "Considerando o uso de “sobre” no trecho “E tem umas pesquisas muito boas sobre.”, é **incorreto** afirmar que"
+   ],
+   [
+    "alt",
+    "A a ausência do termo introduzido pela palavra “sobre” gera incompletude, porque a preposição introduz o assunto tratado, exigindo um complemento."
+   ],
+   [
+    "alt",
+    "B a palavra “sobre” em final de frase contraria a norma-padrão do português falado no Brasil contemporaneamente."
+   ],
+   [
+    "alt",
+    "C o uso de “sobre” sem complemento explícito é adequado à situação comunicativa do texto, caracterizada pela informalidade."
+   ],
+   [
+    "alt",
+    "D o termo regido por “sobre” não é explicitado como complemento da preposição, mas sua referência é recuperável no contexto."
+   ]
+  ],
+  "obs": "Retirada a frase \"INSTRUÇÃO: ...\"; parágrafos e itens 1) 2) 3) do texto partidos linha a linha; referência partida."
+ }
+}

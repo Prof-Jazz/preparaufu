@@ -1,0 +1,442 @@
+{
+ "G2026A_21": {
+  "blocos": [
+   [
+    "p",
+    "Considere os seguintes subconjuntos dos números naturais:"
+   ],
+   [
+    "pi",
+    "A = {x ∈ IN / x é primo}"
+   ],
+   [
+    "pi",
+    "B = {x ∈ IN / x é divisor de 690}"
+   ],
+   [
+    "pi",
+    "C = {x ∈ IN / 5 < x < 23}"
+   ],
+   [
+    "p",
+    "Esses conjuntos estão isoladamente representados pelas seguintes figuras:"
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     320
+    ]
+   ],
+   [
+    "p",
+    "Considere a seguinte figura formada por esses conjuntos"
+   ],
+   [
+    "fig",
+    [
+     "R2",
+     125
+    ]
+   ],
+   [
+    "p",
+    "Com base nas informações apresentadas, a região sombreada representa"
+   ],
+   [
+    "alt",
+    "A ( B – A) ∩ C e possui 2 elementos."
+   ],
+   [
+    "alt",
+    "B ( A – B) ∩ C e possui 3 elementos."
+   ],
+   [
+    "alt",
+    "C ( A – B) ∩ C e possui 2 elementos."
+   ],
+   [
+    "alt",
+    "D ( B – A) ∩ C e possui 3 elementos."
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    20,
+    415,
+    700,
+    670
+   ],
+   "R2": [
+    280,
+    725,
+    530,
+    1040
+   ]
+  },
+  "obs": "resto da questão anterior (60 120 180 X); figuras A, B, C fora de ordem e sem rótulos; figura dos conjuntos sobrepostos ausente"
+ },
+ "G2026A_22": {
+  "blocos": [
+   [
+    "p",
+    "Um avião em teste faz uma decolagem em linha reta e, após percorrer 900 m, atinge uma altura de $450\\sqrt{3}$ m, com um ângulo de decolagem α e uma distância horizontal d_{h}, conforme esta figura:"
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     240
+    ]
+   ],
+   [
+    "p",
+    "Em um segundo voo, após a decolagem, ele atingiu altura de 450 m, após percorrer a mesma distância horizontal do primeiro voo. Dessa forma, o ângulo de decolagem do segundo voo, em graus é"
+   ],
+   [
+    "alt",
+    "A 30."
+   ],
+   [
+    "alt",
+    "B 60."
+   ],
+   [
+    "alt",
+    "C 45."
+   ],
+   [
+    "alt",
+    "D 90."
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    185,
+    258,
+    680,
+    618
+   ]
+  },
+  "obs": "resto da questão anterior; 450√3 virou 450; d_h sem subscrito; figura em pedaços"
+ },
+ "G2026A_23": {
+  "blocos": [
+   [
+    "auto",
+    [
+     1,
+     3
+    ]
+   ],
+   [
+    "auto",
+    [
+     5,
+     10
+    ]
+   ]
+  ],
+  "obs": "resto da questão anterior (60 120 180 X) e letra A solta abaixo da figura"
+ },
+ "G2026A_24": {
+  "blocos": [
+   [
+    "p",
+    "Leia este texto."
+   ],
+   [
+    "pi",
+    "O \\it{Henneguya salminicola} [Filo Cnidária] vive nos tecidos do salmão e evoluiu de tal maneira que não precisa mais de oxigênio [O_{2}] para produzir energia em seu metabolismo. Uma das teses é que a salminicola perdeu suas mitocôndrias como mecanismo evolutivo, pois, vivendo no interior do salmão, se desenvolve em um ambiente carente de oxigênio."
+   ],
+   [
+    "ref",
+    "BBC News Brasil. A surpreendente descoberta do primeiro animal que pode viver sem oxigênio. **BBC**, 27 fev. 2020. Disponível em: https://www.bbc.com/portuguese/geral-51650999. Acesso em: 10 dez. 2025. (Fragmento adaptado)."
+   ],
+   [
+    "p",
+    "Considerando as informações do texto, a espécie \\it{H. salminicola} produz energia (ATP) por meio de um processo comum aos seres vivos, denominado"
+   ],
+   [
+    "alt",
+    "A glicólise."
+   ],
+   [
+    "alt",
+    "B ciclo de Krebs."
+   ],
+   [
+    "alt",
+    "C fosforilação oxidativa."
+   ],
+   [
+    "alt",
+    "D cadeia respiratória."
+   ]
+  ],
+  "obs": "parágrafo partido; O2 sem subscrito; referência partida e desalinhada"
+ },
+ "G2026A_25": {
+  "blocos": [
+   [
+    "p",
+    "Leia este texto."
+   ],
+   [
+    "pi",
+    "Cientistas da Universidade da Virgínia, nos Estados Unidos, descobriram uma nova organela nas células humanas. Por enquanto, ela foi batizada de hemifusoma. O hemifusoma tem cerca de 100 nanômetros de diâmetro, menos de metade do tamanho de uma mitocôndria pequena. O cientista líder da pesquisa comparou a forma da nova organela com um boneco de neve vestido com um cachecol. É uma cabecinha ligada a um corpo bem maior, com uma borda fina separando uma estrutura da outra. Por enquanto, os cientistas conseguiram mostrar que os hemifusomas existem, mas não chegaram a nenhuma conclusão sobre seu papel exato ou sua composição. Uma das hipóteses é que essas organelas existem para reciclar e descartar membranas celulares."
+   ],
+   [
+    "ref",
+    "LIMA, Eduardo. Cientistas descobrem parte nunca antes vista das células humanas. **Superinteressante**, São Paulo, 2 jul. 2025. Atualizado em 4 jun. 2026. Disponível em: Superinteressante. Acesso em: 17 jun. 2026. (Adaptado)."
+   ],
+   [
+    "p",
+    "Caso a hipótese levantada pelos pesquisadores que descreveram o hemifusoma se confirme, sua possível função poderia ter uma relação direta com funções desempenhadas"
+   ],
+   [
+    "alt",
+    "A pelos centríolos."
+   ],
+   [
+    "alt",
+    "B pelas mitocôndrias."
+   ],
+   [
+    "alt",
+    "C pelos lisossomos."
+   ],
+   [
+    "alt",
+    "D pelos ribossomos."
+   ]
+  ],
+  "obs": "parágrafo partido; referência partida e desalinhada"
+ },
+ "G2026A_26": {
+  "blocos": [
+   [
+    "p",
+    "Analise os Textos I e II."
+   ],
+   [
+    "ctr",
+    "**TEXTO I**"
+   ],
+   [
+    "fig",
+    [
+     "f0",
+     400
+    ]
+   ],
+   [
+    "ref",
+    "Disponível em: Tirinhas do Gui & Estopa. https://iguinho.com.br/diversoes-tirinha.html. Acesso em: 20 jul. 2026."
+   ],
+   [
+    "ctr",
+    "**TEXTO II**"
+   ],
+   [
+    "pi",
+    "O som “crocante”, ao se esmagar uma barata, é causado pelo exoesqueleto — um mosaico de placas rígidas que protegem e sustentam o corpo interno e macio do artrópode. Com essa “armadura” articulada, acionada por músculos internos, os artrópodes conseguem se movimentar com bastante eficiência. Além de oferecer sustentação, o exoesqueleto proporciona proteção contra predadores e resistência contra presas."
+   ],
+   [
+    "ref",
+    "UNDERSTANDING EVOLUTION. The exoskeleton: the good, the bad, and the creepy-crawly. **Understanding Evolution**, [s. d.]. Disponível em: https://evolution.berkeley.edu/mantis-shrimp-shoulder-their-evolutionary-baggage-and-bluff/the-exoskeleton-the-good-the-bad-and-the-creepy-crawly/. Acesso em: 20 jul. 2026. (Fragmento traduzido e adaptado)."
+   ],
+   [
+    "p",
+    "Embora ambos os textos tratem da “crocância” como percepção sonora, a origem de cada um dos sons descritos depende da composição das biomoléculas."
+   ],
+   [
+    "p",
+    "Assim, as expressões “\\it{CROC CRÁS}” (1º quadrinho do Texto I) classificam-se como um recurso textual que se justifica devido ao emprego de"
+   ],
+   [
+    "alt",
+    "A interjeição, que conota o som do açúcar da parede celular vegetal, diferente do carboidrato do exoesqueleto da barata."
+   ],
+   [
+    "alt",
+    "B interjeição, que conota o som da proteína da parede celular vegetal, diferente da proteína do exoesqueleto da barata."
+   ],
+   [
+    "alt",
+    "C onomatopeia, que conota o som do carboidrato da parede celular vegetal, diferente da proteína do exoesqueleto da barata."
+   ],
+   [
+    "alt",
+    "D onomatopeia, que conota o som do carboidrato da parede celular vegetal, diferente do carboidrato do exoesqueleto da barata."
+   ]
+  ],
+  "obs": "referências partidas e desalinhadas; parágrafo do Texto II partido"
+ },
+ "G2026A_27": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     270
+    ]
+   ],
+   [
+    "auto",
+    [
+     7,
+     11
+    ]
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    148,
+    220,
+    712,
+    432
+   ]
+  },
+  "obs": "esquema do ciclo virou texto solto; refeito como figura recortada"
+ },
+ "G2026A_28": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     330
+    ]
+   ],
+   [
+    "auto",
+    [
+     17,
+     17
+    ]
+   ],
+   [
+    "p",
+    "Considere $\\sen(60^{\\circ}) = \\cos(30^{\\circ}) = 0,87$ e $\\sen(30^{\\circ}) = \\cos(60^{\\circ}) = 0,50$."
+   ],
+   [
+    "alt",
+    "A 100 m"
+   ],
+   [
+    "alt",
+    "B 140 m"
+   ],
+   [
+    "alt",
+    "C 120 m"
+   ],
+   [
+    "alt",
+    "D 180 m"
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    95,
+    220,
+    772,
+    662
+   ]
+  },
+  "obs": "figura em pedaços; alternativa A misturada à frase do Considere; equação desmontada"
+ },
+ "G2026A_29": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     0
+    ]
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     300
+    ]
+   ],
+   [
+    "p",
+    "Qual é a magnitude da tensão na fita?"
+   ],
+   [
+    "p",
+    "Considere g = 10 m/s^{2} e faça as seguintes aproximações: sen (7°) = 0,12 e cos (7°) = 0,99. Despreze a massa da fita."
+   ],
+   [
+    "alt",
+    "A 72 N"
+   ],
+   [
+    "alt",
+    "B 2500 N"
+   ],
+   [
+    "alt",
+    "C 1250 N"
+   ],
+   [
+    "alt",
+    "D 594 N"
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    92,
+    238,
+    778,
+    552
+   ]
+  },
+  "obs": "figura ausente (só '7º' solto); m/s2 sem expoente"
+ },
+ "G2026A_30": {
+  "blocos": [
+   [
+    "auto",
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    "item",
+    "I. Presença de uma força centrípeta, responsável para o carrinho fazer a curva e não sair dos trilhos;"
+   ],
+   [
+    "item",
+    "II. A velocidade mínima no topo do \\it{loop} deve ser dada por $\\sqrt{Rg}$, em que R é o raio do \\it{loop} suposto circular e g é a aceleração da gravidade."
+   ],
+   [
+    "auto",
+    [
+     7,
+     11
+    ]
+   ]
+  ],
+  "obs": "asserções partidas; fórmula √(Rg) perdida"
+ }
+}

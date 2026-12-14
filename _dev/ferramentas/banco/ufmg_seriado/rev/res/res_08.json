@@ -1,0 +1,372 @@
+{
+ "G2026B_23": "ok",
+ "G2026B_26": "ok",
+ "G2026B_24": {
+  "blocos": [
+   [
+    "p",
+    "Analise o esquema que representa o fluxo de matéria e energia entre uma planta carnívora e uma espécie de inseto."
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     330
+    ]
+   ],
+   [
+    "p",
+    "Plantas chamadas carnívoras são classificadas como espécies mixotróficas, ou seja, são auto e heterotróficas concomitantemente. A fim de suprir sua deficiência nutricional, essas plantas utilizam estratégias como o uso de cores vibrantes, néctar aromático e, até proteínas adesivas, para atração e captura de suas presas."
+   ],
+   [
+    "p",
+    "Segundo esses dados, a planta carnívora ocupa"
+   ],
+   [
+    "alt",
+    "A os 1º e 3º níveis tróficos."
+   ],
+   [
+    "alt",
+    "B os 1º e 2º níveis tróficos."
+   ],
+   [
+    "alt",
+    "C o 1º nível trófico, apenas."
+   ],
+   [
+    "alt",
+    "D os 2º e 3º níveis tróficos."
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    100,
+    140,
+    760,
+    255
+   ]
+  },
+  "obs": "esquema desmontado (rótulos soltos e seta perdida): substituído por recorte inteiro"
+ },
+ "G2026B_25": {
+  "blocos": [
+   [
+    "p",
+    "Imagine que uma espécie brasileira de ave tenha se adaptado de maneira contrária ao convencional, observando-se um movimento migratório não usual relativo aos ciclos de seca e chuva: no inverno, essa espécie migra para a mata de araucárias (\\it{Araucaria sp.}) e se alimenta dos pinhões (tipo de semente); e, no verão, essa espécie migra para a Caatinga e se alimenta da semente do fruto da castanheira-da-caatinga (\\it{Pachira retusa})."
+   ],
+   [
+    "p",
+    "Ambas as espécies de árvores pertencem à divisão das espermatófitas, plantas com sementes que possuem endosperma (tecido de reserva nutritiva)."
+   ],
+   [
+    "p",
+    "Em um cenário hipotético:"
+   ],
+   [
+    "item",
+    "I. As sementes dos pinhões e das castanheiras-da-caatinga possuem o mesmo tamanho e a mesma quantidade de células."
+   ],
+   [
+    "item",
+    "II. Quanto maior a ploidia de uma célula da semente, maior será sua síntese proteica."
+   ],
+   [
+    "item",
+    "III. A ave descrita apresenta elevada demanda nutricional de proteína na dieta."
+   ],
+   [
+    "p",
+    "Desconsiderando as adaptações térmicas do organismo em diferentes estações do ano, para suprir as necessidades nutricionais de proteína, é de se esperar que a ave descrita terá que consumir"
+   ],
+   [
+    "alt",
+    "A a metade de pinhões em relação ao quantitativo de sementes de castanheiras-da-caatinga."
+   ],
+   [
+    "alt",
+    "B a terça parte de pinhões em comparação às sementes de castanheiras-da-caatinga."
+   ],
+   [
+    "alt",
+    "C o triplo de pinhões em relação às sementes de castanheiras-da-caatinga."
+   ],
+   [
+    "alt",
+    "D o mesmo quantitativo de pinhões e de sementes de castanheiras-da-caatinga**.**"
+   ]
+  ],
+  "obs": "hífens de translineação colados (castanheirada-caatinga, castanheirasda-caatinga, dacaatinga) e asserções I e II quebradas em duas linhas"
+ },
+ "G2026B_27": {
+  "blocos": [
+   [
+    "p",
+    "Dois alto-falantes idênticos, tocando em fase, emitem um som com frequência constante de 680 Hz. Uma pessoa está em um ponto P no espaço. Esse ponto fica a 3,20 m de um alto-falante e a 3,45 m do outro. Considere que a velocidade do som no ar é de 340 m/s."
+   ],
+   [
+    "p",
+    "Calcule o valor da diferença de caminho ($\\Delta d$) e determine o tipo de interferência (construtiva ou destrutiva) que ocorre no ponto P."
+   ],
+   [
+    "alt",
+    "A $\\Delta d = 0{,}50\\,m$; construtiva."
+   ],
+   [
+    "alt",
+    "B $\\Delta d = 0{,}25\\,m$; destrutiva."
+   ],
+   [
+    "alt",
+    "C $\\Delta d = 0{,}50\\,m$; destrutiva."
+   ],
+   [
+    "alt",
+    "D $\\Delta d = 0{,}25\\,m$; construtiva ."
+   ]
+  ],
+  "obs": "Δd perdido no comando e alternativas embaralhadas numa linha só"
+ },
+ "G2026B_28": {
+  "blocos": [
+   [
+    "p",
+    "Uma bolha sobe do fundo de um lago de dez metros de profundidade até a sua superfície. Quando está no fundo do lago, o volume da bolha de ar é de 2 cm^{3}."
+   ],
+   [
+    "p",
+    "Suponha que a pressão atmosférica seja de 1 atm = 10^{5} Pa e que toda a água do lago esteja a uma mesma temperatura. Considere g = 10 m/s^{2} e a densidade da água igual a 1,0 x 10^{3} kg/m^{3}."
+   ],
+   [
+    "p",
+    "Qual é o volume da bolha quando chega à superfície do lago?"
+   ],
+   [
+    "alt",
+    "A 1 cm^{3}"
+   ],
+   [
+    "alt",
+    "B 2 cm^{3}"
+   ],
+   [
+    "alt",
+    "C 8 cm^{3}"
+   ],
+   [
+    "alt",
+    "D 4 cm^{3}"
+   ]
+  ],
+  "obs": "expoentes perdidos (10^5, m/s², 10³, m³, cm³)"
+ },
+ "G2026B_29": {
+  "blocos": [
+   [
+    "p",
+    "Uma câmera digital de celular possui uma lente convergente e um sensor que captura a luz proveniente do objeto fotografado, como representado na figura a seguir."
+   ],
+   [
+    "fig",
+    [
+     "R1",
+     200
+    ]
+   ],
+   [
+    "p",
+    "Para uma fotografia sair nítida, a distância (D) entre a lente e o sensor deve ser ajustada de acordo com a distância do objeto fotografado. Esse ajuste é realizado automaticamente pelo celular, por meio de pequenos deslocamentos da lente."
+   ],
+   [
+    "p",
+    "Como o celular é fino, no entanto, não é possível variar muito a posição da lente. Por isso, objetos próximos demais da lente não podem ser focalizados adequadamente, produzindo imagens borradas. Para objetos distantes, o celular ajusta a distância entre a lente e o sensor para D = 6 mm, e a fotografia sai nítida. Já para objetos situados a menos de 9 cm da câmera, as fotografias sempre saem borradas."
+   ],
+   [
+    "p",
+    "Com base nessas informações, o deslocamento máximo ΔD da lente em relação à posição em que D = 6 mm é"
+   ],
+   [
+    "alt",
+    "A 0,40 mm."
+   ],
+   [
+    "alt",
+    "B 0,07 mm."
+   ],
+   [
+    "alt",
+    "C 1,50 mm."
+   ],
+   [
+    "alt",
+    "D 6,00 mm."
+   ]
+  ],
+  "recortes": {
+   "R1": [
+    250,
+    200,
+    590,
+    615
+   ]
+  },
+  "obs": "figura incompleta (sem lente e sem ΔD, rótulos soltos): recorte inteiro; parágrafo dividido indevidamente"
+ },
+ "G2026B_30": {
+  "blocos": [
+   [
+    "p",
+    "Os dissacarídeos sacarose, maltose e lactose têm a mesma fórmula molecular C_{12}H_{22}O_{11}."
+   ],
+   [
+    "p",
+    "Nos organismos, eles são quebrados em monossacarídeos e, então, oxidados a gás carbônico (CO_{2}) e água, liberando energia."
+   ],
+   [
+    "p",
+    "O quadro a seguir apresenta os dissacarídeos e os monossacarídeos que os formam."
+   ],
+   [
+    "tbl",
+    [
+     [
+      "Dissacarídeos",
+      "Monossacarídeos"
+     ],
+     [
+      "sacarose",
+      "glicose + frutose"
+     ],
+     [
+      "maltose",
+      "glicose + glicose"
+     ],
+     [
+      "lactose",
+      "glicose + galactose"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Em relação ao aporte energético desses dissacarídeos, é **correto** afirmar que"
+   ],
+   [
+    "alt",
+    "A a sacarose oferece o maior aporte energético."
+   ],
+   [
+    "alt",
+    "B os três oferecem o mesmo aporte energético."
+   ],
+   [
+    "alt",
+    "C a maltose oferece o maior aporte energético."
+   ],
+   [
+    "alt",
+    "D a lactose oferece o maior aporte energético."
+   ]
+  ],
+  "obs": "tabela desmontada e índices perdidos (C12H22O11, CO2)"
+ },
+ "G2026B_31": {
+  "blocos": [
+   [
+    "p",
+    "O quadro a seguir apresenta a coloração de uma solução de azul de bromotimol – um indicador ácido-base – em função do pH."
+   ],
+   [
+    "tbl",
+    [
+     [
+      "coloração",
+      "pH"
+     ],
+     [
+      "amarela",
+      "inferior a 6,0"
+     ],
+     [
+      "verde",
+      "entre 6,0 e 7,6"
+     ],
+     [
+      "azul",
+      "superior a 7,6"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Uma professora de química realizou o seguinte experimento:"
+   ],
+   [
+    "item",
+    "1. Adicionou 4 gotas de azul de bromotimol e uma gota de solução 1 mol L^{-1} de hidróxido de sódio (NaOH) a um frasco erlenmeyer, contendo 25 mL de água. Obteve uma solução de coloração azulada."
+   ],
+   [
+    "item",
+    "2. Solicitou que um estudante pronunciasse palavras bem próximo à abertura do erlenmeyer. A coloração da solução mudou de azul para verde."
+   ],
+   [
+    "p",
+    "O fenômeno observado envolve as reações representadas pelas equações (I) e (II) a seguir."
+   ],
+   [
+    "ctr",
+    "(I) CO_{2}(g) + H_{2}O(**\\it{ℓ}**) ⇌ H_{2}CO_{3}(aq)"
+   ],
+   [
+    "ctr",
+    "(II) H_{2}CO_{3}(aq) + NaOH(aq) → NaHCO_{3}(aq) + H_{2}O(**\\it{ℓ}**)"
+   ],
+   [
+    "p",
+    "Considerando o experimento e o fenômeno de mudança de cor da solução, é **incorreto** afirmar que, ao pronunciar palavras perto do erlenmeyer,"
+   ],
+   [
+    "alt",
+    "A a solução tornou-se mais ácida, portanto, com menor pH, o que foi evidenciado pela mudança de cor de azul para verde."
+   ],
+   [
+    "alt",
+    "B o ácido carbônico (H_{2}CO_{3}) formado consumiu NaOH em uma reação de neutralização, resultando em uma solução com menor pH."
+   ],
+   [
+    "alt",
+    "C a umidade do ar expirado fez com que a reação entre o NaHCO_{3} e a água aumentasse a concentração de NaOH, diminuindo a acidez da solução."
+   ],
+   [
+    "alt",
+    "D A concentração de gás carbônico (CO_{2}) aumentou no recipiente, o que deslocou o equilíbrio da reação (I) no sentido de formação do produto."
+   ]
+  ],
+  "obs": "tabela desmontada, índices perdidos, seta de equilíbrio virou caractere estranho, item 1 partido, L-1"
+ },
+ "G2026B_32": {
+  "blocos": [
+   [
+    "p",
+    "Leia as afirmativas a seguir e assinale a alternativa em que se descreve **corretamente** um fenômeno em que a velocidade da reação foi aumentada pela ação de um catalisador."
+   ],
+   [
+    "alt",
+    "A Uma solução de hipoclorito de sódio (NaCℓO), princípio ativo da água sanitária, adicionada a uma roupa colorida, causa sua rápida descoloração, deixando-a manchada."
+   ],
+   [
+    "alt",
+    "B Cerâmicas porosas impregnadas com metais são colocadas no escapamento de veículos para converter gases nocivos, como NO_{2}, em gases menos poluentes, N_{2} e O_{2}."
+   ],
+   [
+    "alt",
+    "C O leite talha devido ao aumento da acidez; logo, esse fenômeno ocorre mais rapidamente quando o ácido é produzido pelos microrganismos."
+   ],
+   [
+    "alt",
+    "D A manteiga mantida em temperatura ambiente fica rançosa mais rapidamente no verão do que no inverno."
+   ]
+  ],
+  "obs": "índices perdidos (NO2, N2, O2) e NaClO no lugar de NaCℓO"
+ }
+}
