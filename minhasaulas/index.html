@@ -283,7 +283,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app" class="va"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1797278636';var K='bqufu-recarga-';
+<script>(function(){var V='1797345362';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -309,7 +309,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1797278636"></script>
+<script src="../js/visor.js?v=1797345362"></script>
 <script>
 /* Material da videoaula aceita qualquer arquivo (11/12/2026): PDF e imagem abrem no visor com marca d'água; Word, PowerPoint, Excel etc. só baixam.
    O tipo sai da extensão guardada no path (va_pdfs não tem coluna de tipo). */
@@ -513,9 +513,18 @@ function ligaDuvProf(box,depois){box.querySelectorAll('.dq[data-id]').forEach(c=
   const e=c.querySelector('[data-edr]');if(e)e.onclick=()=>{f.hidden=false;f.querySelector('textarea').focus();};
   const l=c.querySelector('[data-lida]');if(l)l.onclick=async()=>{await SB.from('va_duvidas').update({lida_prof:true}).eq('id',id);depois();};
   c.querySelector('[data-apaga]').onclick=async ev=>{const b=ev.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar exclusão';return;}await SB.from('va_duvidas').delete().eq('id',id);depois();};
-  f.onsubmit=async ev=>{ev.preventDefault();const t=f.querySelector('textarea').value.trim();if(!t)return;const bt=f.querySelector('[type=submit]');bt.disabled=true;
-    const r=await SB.from('va_duvidas').update({resposta:t,respondida:new Date().toISOString(),lida_prof:true,vista_aluno:false}).eq('id',id);
-    if(r.error){alertaErro(r.error);bt.disabled=false;return;}depois();};});
+  /* 15/12: o Prof. Jazz clicava em Responder e "nada acontecia" (sessão parada em aba aberta há muito tempo): agora o botão mostra "Enviando…",
+     confere que a resposta foi gravada e, se travar, avisa em vez de ficar mudo */
+  f.onsubmit=async ev=>{ev.preventDefault();const ta=f.querySelector('textarea'),t=ta.value.trim();const bt=f.querySelector('[type=submit]'),rot=bt.textContent;
+    if(!t){ta.focus();ta.placeholder='Escreva a resposta antes de clicar em Responder';return;}
+    bt.disabled=true;bt.textContent='Enviando…';
+    const sobe=()=>SB.from('va_duvidas').update({resposta:t,respondida:new Date().toISOString(),lida_prof:true,vista_aluno:false}).eq('id',id).select('id');
+    const prazo=ms=>new Promise(r=>setTimeout(()=>r({error:{message:'tempo'}}),ms));
+    let r=await Promise.race([sobe(),prazo(15000)]);
+    if(r.error&&r.error.message==='tempo'){try{await Promise.race([SB.auth.refreshSession(),prazo(8000)]);}catch(e){}r=await Promise.race([sobe(),prazo(15000)]);}
+    if(r.error||!(r.data||[]).length){bt.disabled=false;bt.textContent=rot;
+      alertaErro(r.error&&r.error.message!=='tempo'?r.error:{message:'A resposta não foi enviada: a conexão com a plataforma parou. Recarregue a página (Ctrl+Shift+R) e clique em Responder de novo. O texto que você escreveu continua na caixa até você recarregar.'});return;}
+    depois();};});
   setTimeout(()=>{window.avisoVA&&avisoVA();},300);}
 let FILTRO_D='pend';
 async function telaDuvidas(){document.title='Dúvidas dos alunos · Minhas Aulas';const app=$('app');
@@ -716,8 +725,8 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
 }
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797278636" defer></script>
-<script src="../js/gamificacao.js?v=1797278636" defer></script>
-<script src="../js/menu.js?v=1797278636" defer></script>
+<script src="../js/presenca.js?v=1797345362" defer></script>
+<script src="../js/gamificacao.js?v=1797345362" defer></script>
+<script src="../js/menu.js?v=1797345362" defer></script>
 </body>
 </html>
