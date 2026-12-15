@@ -129,7 +129,7 @@ main.va{max-width:1440px}
 .dr{border-left:3px solid #2E7D74;background:rgba(46,125,116,.1);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:4px}
 .dr.nova{border-left-color:var(--amarelo);background:rgba(221,221,36,.1)}
 .dwait{font-size:13px;color:var(--muted);font-style:italic}
-.dnew{display:flex;flex-direction:column;gap:8px}
+.dnew{display:flex;flex-direction:column;gap:8px}.dnew[hidden]{display:none}
 .dnew textarea{font:500 15px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:84px;resize:vertical;width:100%}
 .dnew-b{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.dnew-b .pend{margin-right:auto}
 .dfil{display:grid;grid-template-columns:repeat(2,minmax(0,180px));gap:8px}
@@ -283,7 +283,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app" class="va"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1797345362';var K='bqufu-recarga-';
+<script>(function(){var V='1797345808';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -309,7 +309,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1797345362"></script>
+<script src="../js/visor.js?v=1797345808"></script>
 <script>
 /* Material da videoaula aceita qualquer arquivo (11/12/2026): PDF e imagem abrem no visor com marca d'água; Word, PowerPoint, Excel etc. só baixam.
    O tipo sai da extensão guardada no path (va_pdfs não tem coluna de tipo). */
@@ -508,9 +508,10 @@ let AVMP={};
 function cartaoDuvProf(d,comAula){return `<div class="dq${d.lida_prof?'':' pend-p'}" data-id="${d.id}"><div class="dq-h">${window.Gami?Gami.avHtml(AVMP[String(d.email||'').toLowerCase()],d.nome||d.email,30):''}<b>${esc(d.nome||d.email)}</b><span>${quando(d.criada)}</span>${d.lida_prof?'':'<em class="novo">Nova</em>'}</div>
   ${comAula?`<a class="dq-a" href="#a/${d.aula}">${esc(d.curso_titulo)} › ${esc(d.aula_titulo)}</a>`:''}<p>${esc(d.texto)}</p>
   ${d.resposta?`<div class="dr"><div class="dq-h"><b>Sua resposta</b><span>${quando(d.respondida)}</span><button type="button" class="lnk" data-edr>Editar</button></div><p>${esc(d.resposta)}</p></div>`:''}
-  <form class="dnew dresp"${d.resposta?' hidden':''}><textarea maxlength="4000" placeholder="Responder ao aluno…">${esc(d.resposta||'')}</textarea><div class="dnew-b">${d.lida_prof?'':'<button type="button" class="btn" data-lida>Marcar como lida</button>'}<button type="button" class="btn del" data-apaga>Apagar</button><button class="btn pri" type="submit">${d.resposta?'Salvar resposta':'Responder'}</button></div></form></div>`;}
+  <form class="dnew dresp"${d.resposta?' hidden':''}><textarea maxlength="4000" placeholder="Responder ao aluno…">${esc(d.resposta||'')}</textarea><div class="dnew-b">${d.lida_prof?'':'<button type="button" class="btn" data-lida>Marcar como lida</button>'}${d.resposta?'<button type="button" class="btn" data-canc>Cancelar</button>':''}<button type="button" class="btn del" data-apaga>Apagar</button><button class="btn pri" type="submit">${d.resposta?'Salvar resposta':'Responder'}</button></div></form></div>`;}
 function ligaDuvProf(box,depois){box.querySelectorAll('.dq[data-id]').forEach(c=>{const id=c.dataset.id,f=c.querySelector('.dresp');
   const e=c.querySelector('[data-edr]');if(e)e.onclick=()=>{f.hidden=false;f.querySelector('textarea').focus();};
+  const cc=c.querySelector('[data-canc]');if(cc)cc.onclick=()=>{f.reset();f.hidden=true;};
   const l=c.querySelector('[data-lida]');if(l)l.onclick=async()=>{await SB.from('va_duvidas').update({lida_prof:true}).eq('id',id);depois();};
   c.querySelector('[data-apaga]').onclick=async ev=>{const b=ev.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar exclusão';return;}await SB.from('va_duvidas').delete().eq('id',id);depois();};
   /* 15/12: o Prof. Jazz clicava em Responder e "nada acontecia" (sessão parada em aba aberta há muito tempo): agora o botão mostra "Enviando…",
@@ -725,8 +726,8 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
 }
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797345362" defer></script>
-<script src="../js/gamificacao.js?v=1797345362" defer></script>
-<script src="../js/menu.js?v=1797345362" defer></script>
+<script src="../js/presenca.js?v=1797345808" defer></script>
+<script src="../js/gamificacao.js?v=1797345808" defer></script>
+<script src="../js/menu.js?v=1797345808" defer></script>
 </body>
 </html>
