@@ -13,6 +13,8 @@ create or replace function public.atend_limite_chk() returns trigger language pl
 declare lim int; n int; m0 timestamptz; m1 timestamptz;
 begin
   if new.email is null or coalesce(new.cancelado,false) then return new; end if;
+  -- 15/12/2026: o Prof. Jazz (admin) pode marcar alunos para a assessora mesmo com o limite atingido
+  if public.is_admin() then return new; end if;
   if tg_op='UPDATE' and old.email is not null and not coalesce(old.cancelado,false) and old.responsavel=new.responsavel
      and date_trunc('month',old.inicio at time zone 'America/Sao_Paulo')=date_trunc('month',new.inicio at time zone 'America/Sao_Paulo') then return new; end if;
   select max_mes into lim from atend_limites where responsavel=new.responsavel;

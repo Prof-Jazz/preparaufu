@@ -300,7 +300,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1797359045';var K='bqufu-recarga-';
+<script>(function(){var V='1797364910';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -617,7 +617,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
   f.fim.addEventListener('input',()=>{const d=mm(f.fim.value)-mm(f.ini.value);if(f.fim.value&&d>0)dur=d;});
   const valores=()=>{const di=f.dia.value,a1=mm(f.ini.value),a2=mm(f.fim.value);return {di,s:new Date(di+'T'+f.ini.value+':00'),e:new Date(di+'T'+f.fim.value+':00'),ok:di&&a2>a1,resp:(f.querySelector('[name=resp]:checked')||{}).value};};
   const checa=()=>{const v=valores();const box=dl.querySelector('#chq');if(!v.ok){box.innerHTML='';return;}
-    const C=AT.filter(b=>(novo||b.id!==a.id)&&!b.cancelado&&b.responsavel===v.resp&&new Date(b.inicio)<v.e&&new Date(b.fim)>v.s);
+    const C=AT.filter(b=>(novo||b.id!==a.id)&&!b.cancelado&&!livre(b)&&b.responsavel===v.resp&&new Date(b.inicio)<v.e&&new Date(b.fim)>v.s);
     const D=esc_al?AT.filter(b=>(novo||b.id!==a.id)&&!b.cancelado&&b.email&&b.email===esc_al.email&&new Date(b.inicio)<v.e&&new Date(b.fim)>v.s):[];
     box.innerHTML=(C.length?`<div class="avisochoque">Choque de horário: ${esc(nomeResp(v.resp))} já tem ${C.map(b=>esc(nomeA(b))+' ('+hTxt(ini(b))+'–'+hTxt(fim(b))+')').join(', ')}.</div>`:'')+(D.length?`<div class="avisochoque" style="margin-top:6px">Este aluno já tem atendimento nesse horário.</div>`:'');};
   ['dia','ini','fim'].forEach(n=>f[n].addEventListener('input',checa));f.querySelectorAll('[name=resp]').forEach(r=>r.onchange=checa);checa();rotBt();
@@ -657,7 +657,7 @@ function editar(a,dia,minIni,pre,msg0){const novo=!a;
 
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797359045" defer></script>
-<script src="../js/menu.js?v=1797359045" defer></script>
+<script src="../js/presenca.js?v=1797364910" defer></script>
+<script src="../js/menu.js?v=1797364910" defer></script>
 </body>
 </html>
