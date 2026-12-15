@@ -411,7 +411,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1797364910';var K='bqufu-recarga-';
+<script>(function(){var V='1797365120';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -437,7 +437,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/qtexto.js?v=1797364910"></script>
+<script src="../js/qtexto.js?v=1797365120"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -564,8 +564,14 @@ function simbRetoma(){try{const v=JSON.parse(localStorage.getItem(simbKey())||'n
    Folha de respostas da Minha lista: as questões respondidas na plataforma desde que a lista começou (LIST_T) vêm preenchidas;
    quem resolveu no papel (PDF/Word) marca as letras. "Finalizar e corrigir" grava cada resposta nova como no Banco (banco_resp:
    conta no Dashboard e nas estatísticas; erro vai para o Caderno de Erros) e mostra o resultado. Em branco não conta. */
+/* 15/12/2026: aluna com a aba aberta havia muito tempo recebeu "new row violates row-level security policy for table banco_resp":
+   a sessão tinha vencido e a gravação ia sem o e-mail. Agora renova a sessão e tenta de novo; se ainda falhar, explica em português. */
+async function insResp(row){let r=await SB.from('banco_resp').insert(row);
+  if(r.error&&/row-level security|JWT|expired|401/i.test(r.error.message||'')){try{await SB.auth.refreshSession();}catch(e){}r=await SB.from('banco_resp').insert(row);
+    if(r.error&&/row-level security|JWT|expired|401/i.test(r.error.message||''))r={error:{message:'Sua sessão expirou. Recarregue a página (ou saia e entre de novo) e responda outra vez.'}};}
+  return r;}
 async function gravaResp(o,l){const ok=l===o.g,row={questao:o.i,materia:MATB(o.d),topico:o.t,subtopico:o.s,escolha:l,correta:ok,tempo:null};
-  const {error}=await SB.from('banco_resp').insert(row);if(error)return {erro:error.message};
+  const {error}=await insResp(row);if(error)return {erro:error.message};
   RESP[o.i]={...row,criado:new Date().toISOString()};
   if(!ok){try{const {data:ja}=await SB.from('caderno_erros').select('id').eq('email',EMAIL_B).eq('questao',o.i).eq('revisada',false).limit(1);
     if(!(ja&&ja.length))await SB.from('caderno_erros').insert({materia:MATB(o.d),assunto:o.t,item:null,motivo:null,fonte:label(o)+' · '+o.s,obs:null,gabarito:o.g,img:'banco:q/'+o.i+'.jpg',questao:o.i});}catch(e){}}
@@ -614,7 +620,7 @@ async function responde(c,o,l){const box=c.querySelector('.resp');if(box.dataset
   box.querySelectorAll('.alt').forEach(b=>{b.disabled=true;if(b.dataset.l===l)b.classList.add(sim?'simsel':(ok?'ok':'err'));if(!sim&&!ok&&b.dataset.l===o.g)b.classList.add('cor');});
   const m=box.querySelector('.rmsg');m.className='rmsg '+(sim?'':(ok?'ok':'err'));m.innerHTML=sim?'Resposta registrada<small>A correção aparece quando você encerrar o simulado.</small>':ok?'Você acertou!<small>Somou como acerto nas suas estatísticas.</small>':'Você errou · gabarito '+o.g+'<small>Somou como erro e foi para o seu Caderno de Erros.</small>';
   const row={questao:o.i,materia:MATB(o.d),topico:o.t,subtopico:o.s,escolha:l,correta:ok,tempo:tempoQ(o.i)};ULTRESP=Date.now();
-  const {error}=await SB.from('banco_resp').insert(row);
+  const {error}=await insResp(row);
   if(error){const t=document.createElement('div');t.innerHTML=linhaResp(o);box.replaceWith(t.firstElementChild);const m2=c.querySelector('.resp .rmsg');m2.className='rmsg err';m2.innerHTML='Não foi possível salvar a resposta<small>'+esc(error.message)+'</small>';return;}
   RESP[o.i]={...row,criado:new Date().toISOString()};atualizaStat();if(sim)simbAtualiza();
   if(!ok){let cid=null;try{const {data:ja}=await SB.from('caderno_erros').select('id').eq('email',EMAIL_B).eq('questao',o.i).eq('revisada',false).limit(1);
@@ -1342,9 +1348,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797364910" defer></script>
-<script src="../js/menu.js?v=1797364910" defer></script>
-<script src="../js/barras.js?v=1797364910" defer></script>
+<script src="../js/presenca.js?v=1797365120" defer></script>
+<script src="../js/menu.js?v=1797365120" defer></script>
+<script src="../js/barras.js?v=1797365120" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
