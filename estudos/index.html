@@ -338,6 +338,15 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .spdash .sdmr i b{font-size:9px;opacity:.75}.spdash .sdmr i em{position:absolute;top:-6px;right:-6px;width:17px;height:17px;border-radius:50%;font:800 10px var(--body);font-style:normal;display:grid;place-items:center;color:#fff}
 .spdash .sdmr i.ok{outline:3px solid #3ddc84;outline-offset:1px}.spdash .sdmr i.er{outline:3px solid #ff4d6d;outline-offset:1px}.spdash .sdmr i.ok em{background:#1f9d5a}.spdash .sdmr i.er em{background:#d6324f}
 .spdash .sdleg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--sm);text-transform:uppercase}.spdash .sdleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.msth{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.spdash .mshm{display:grid;grid-template-columns:62px repeat(var(--n),minmax(30px,1fr));gap:4px;align-items:center;overflow-x:auto}
+.spdash .mshm>span{font:700 10.5px ui-monospace,Menlo,monospace;color:var(--sm);letter-spacing:.06em}
+.spdash .mshm>b{font:700 10px ui-monospace,Menlo,monospace;color:var(--sm);text-align:center;cursor:pointer;white-space:nowrap}.spdash .mshm>b:hover{color:#ffd84d}
+.spdash .mshm>i{height:28px;border-radius:6px;display:grid;place-items:center;font:800 11px ui-monospace,Menlo,monospace;font-style:normal;color:#0b1422;background:var(--c)}
+.spdash .sdhb.ms2{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}@media(max-width:700px){.spdash .sdhb.ms2{grid-template-columns:1fr}}
+.spdash .mshm>i.vz{background:rgba(255,255,255,.04);border:1px dashed var(--sl)}
+.spdash .msrk>div{grid-template-columns:62px minmax(0,1.6fr) 74px minmax(120px,1fr) 70px}
+@media(max-width:600px){.spdash .msrk>div{grid-template-columns:52px minmax(0,1fr) 60px 64px}.spdash .msrk>div>span:nth-child(4){display:none}}
 .spdash .sdrk{display:flex;flex-direction:column}.spdash .sdrk>div{display:grid;grid-template-columns:46px minmax(0,1.6fr) 74px minmax(120px,1fr) 70px auto;gap:12px;align-items:center;padding:9px 6px;border-top:1px solid var(--sl)}
 .spdash .sdrk>.h{border-top:0;font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sm)}.spdash .sdrk>div>span:first-child{font:800 15px var(--display);color:var(--sy)}
 .spdash .sdrk small{display:block;color:var(--sm);font-size:11.5px}.spdash .sdrk .bar{display:flex;align-items:center;gap:8px}.spdash .sdrk .bar i{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,#e0a800,#ffd84d);max-width:100%}.spdash .sdrk .bar em{font:800 12px ui-monospace,Menlo,monospace;font-style:normal}
@@ -430,11 +439,11 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .simbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.simrun .simbt{margin:0}.simrun .btn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)}.simrun .btn.pri{background:#fff;color:#7b2ff7;border-color:#fff}
 .simtab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sdr{display:grid;grid-template-columns:1fr 84px 84px;gap:6px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--soft)}.sdr span{font-weight:700;font-size:13.5px}
 .simtot{margin:10px 0 0;font-size:14px}
-.simlist{display:flex;flex-direction:column;gap:8px}.simit{display:grid;grid-template-columns:86px 1fr 80px 70px 36px;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--soft)}
+.simlist{display:flex;flex-direction:column;gap:8px}.simit{display:grid;grid-template-columns:86px 1fr 80px 70px auto 36px;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--soft)}
 .simit .sd,.simit .sn,.simit .sp,.simit .spt{display:flex;flex-direction:column;gap:2px}.simit small{color:var(--muted);font-size:12px}.sdisc{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.sdisc i{font-style:normal;font-size:11.5px;padding:2px 7px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
 .simit .sp{align-items:center}.simit .sp b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}.simit .sp b span{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:800}
-.simit .spt{align-items:center}.simit .spt b{font:900 22px var(--display,inherit);background:linear-gradient(135deg,#f7b733,#fc4a1a);-webkit-background-clip:text;background-clip:text;color:transparent}.simit .spt.zero b{background:none;color:var(--muted)}
-@media(max-width:820px){.simesc,.simtab{grid-template-columns:1fr}.simit{grid-template-columns:70px 1fr 64px;}.simit .spt,.simit [data-del]{grid-column:auto}}
+.simit .spt{align-items:center}.simit .spt b{font:900 22px var(--display,inherit);background:linear-gradient(135deg,#f7b733,#fc4a1a);-webkit-background-clip:text;background-clip:text;color:transparent}.simit .spt.zero b{background:none;color:var(--muted)}.simit .msab{padding:7px 12px;font-size:13px}
+@media(max-width:820px){.simesc,.simtab{grid-template-columns:1fr}.simit{grid-template-columns:70px 1fr 64px;}.simit .spt,.simit [data-del]{grid-column:auto}.simit .msab{padding:7px 12px;font-size:13px}}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.av:has(img){background:none!important;padding:0}
 </style>
 </head>
@@ -459,8 +468,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797514514"></script>
-<script>(function(){var V='1797514514';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797539757"></script>
+<script>(function(){var V='1797539757';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -486,8 +495,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797514514"></script>
-<script src="../js/visor.js?v=1797514514"></script>
+<script src="../js/envio.js?v=1797539757"></script>
+<script src="../js/visor.js?v=1797539757"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1102,15 +1111,17 @@ async function telaSim(){abas('tabSim');clearInterval(SIMTICK);$('app').innerHTM
   $('app').innerHTML=`<div class="gm-hero" style="background:linear-gradient(120deg,#0b1f3a 0%,#7b2ff7 50%,#f107a3 100%)"><img class="big" src="/img/trofeus/512/diad-1-batismo.webp" alt=""><div><h2>Simulados</h2><p>Registre cada simulado e microsimulado com o resultado por disciplina. Eles formam o seu gráfico de evolução e valem pontos nos troféus do Dia D: completo (45 questões ou mais) vale 3 pontos; microsimulado (15 a 44, cronometrado aqui) vale 1.</p></div></div>
    <div class="gm-kpis"><div class="gm-kpi" style="background:linear-gradient(135deg,#7b2ff7,#f107a3)"><b>${S.length}</b><span>simulados registrados</span></div><div class="gm-kpi" style="background:linear-gradient(135deg,#2563eb,#06b6d4)"><b>${comp} · ${S.length-comp}</b><span>completos · microsimulados</span></div><div class="gm-kpi" style="background:linear-gradient(135deg,#f7b733,#fc4a1a)"><b>${pts}</b><span>pontos no Dia D</span></div><div class="gm-kpi" style="background:linear-gradient(135deg,#059669,#84cc16)"><b>${S.length?med+'%':'—'}</b><span>acerto médio</span></div></div>
    <div id="spBox" style="margin:0 0 16px"></div><div id="simAcao"></div><div id="simGraf" style="margin:16px 0"></div>
-   <div class="card"><h3 style="margin:0 0 10px">Seus simulados</h3>${S.length?`<div class="simlist">${S.map(s=>{const [p,mot]=simPontos(s);const pc=s.questoes?Math.round(100*s.acertos/s.questoes):0;
+   <div class="card"><div class="msth"><h3 style="margin:0">Seus simulados</h3>${S.length?'<button class="btn pri" id="msAn">Ver a análise dos meus simulados</button>':''}</div>${S.length?`<div class="simlist">${S.map(s=>{const [p,mot]=simPontos(s);const pc=s.questoes?Math.round(100*s.acertos/s.questoes):0;
       return `<div class="simit"><div class="sd"><b>${new Date(s.inicio).toLocaleDateString('pt-BR')}</b><small>${new Date(s.inicio).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div>
         <div class="sn"><b>${esc(s.titulo||(s.tipo==='completo'?'Simulado completo':'Microsimulado'))}</b><small>${s.tipo==='completo'?'Completo':'Microsimulado'}${vNome(s.vestibular)?' · '+esc(vNome(s.vestibular)):''} · ${s.origem==='sala'?'cronometrado aqui':s.origem==='banco'?'Banco de Questões':'registrado depois'} · ${simDur(s.segundos)}</small>
         <span class="sdisc">${Object.entries(s.disc||{}).filter(([k,v])=>v&&v.q).map(([k,v])=>`<i>${esc(k)} ${v.a}/${v.q}</i>`).join('')}</span></div>
         <div class="sp"><b style="background:conic-gradient(#f107a3 ${pc*3.6}deg,rgba(127,127,127,.2) 0)"><span>${pc}%</span></b><small>${s.acertos}/${s.questoes}</small></div>
         <div class="spt ${p?'':'zero'}" title="${esc(mot)}"><b>${p}</b><small>${p?(p===1?'ponto':'pontos'):'sem pontos'}</small></div>
-        ${!EXMODO||REAL_ADMIN?`<button class="btn" data-del="${s.id}" title="Excluir este registro" aria-label="Excluir">×</button>`:''}</div>`;}).join('')}</div>`:'<p class="pend">Nenhum simulado registrado ainda.</p>'}</div>`;
+        <button class="btn msab" data-msv="${s.id}" title="Ver a análise deste simulado">Análise</button>${!EXMODO||REAL_ADMIN?`<button class="btn" data-del="${s.id}" title="Excluir este registro" aria-label="Excluir">×</button>`:''}</div>`;}).join('')}</div>`:'<p class="pend">Nenhum simulado registrado ainda.</p>'}</div>`;
   $('app').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Excluir este simulado? Ele sai do gráfico (troféus já conquistados continuam).'))return;
     const {error}=await SB.from('simulados').delete().eq('id',b.dataset.del);if(error){alert('Não foi possível excluir: '+error.message);return;}telaSim();});
+  if($('msAn'))$('msAn').onclick=()=>telaMsPainel();
+  $('app').querySelectorAll('[data-msv]').forEach(b=>b.onclick=()=>telaMsPainel(b.dataset.msv));
   window.Gami?Gami.simGraf($('simGraf'),{email:ALVO,vazio:'Registre o seu primeiro simulado para começar o gráfico.'}):gami().then(G=>G.simGraf($('simGraf'),{email:ALVO,vazio:'Registre o seu primeiro simulado para começar o gráfico.'}));
   simAcao(st);spBloco();}
 function vestOpts(sel){return (VESTS||[]).map(v=>`<option value="${v.id}"${v.id==sel?' selected':''}>${esc(v.nome)} · ${v.questoes} questões</option>`).join('');}
@@ -1524,6 +1535,114 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
     const r=await SB.rpc('sp_apagar_envio',{p_sim:id,p_email:b.dataset.ap});if(r.error){alert(r.error.message);return;}telaSpPainel(id,A&&A.email!==b.dataset.ap?A.email:null);});
   if($('spCorr'))$('spCorr').onclick=()=>{const s=SPL.find(x=>x.id===id)||sObj;spCorrecao(s,EXMODO?ALVO:null);};}
 
+/* ===== Análise dos simulados que o próprio aluno registra (pedido do Prof. Jazz, 17/12/2026) =====
+   Mesmo visual do painel dos Simulados PREPARA UFU, mas sem turma e sem ranking: compara o aluno com ele mesmo
+   (média dos simulados dele, últimos 3, evolução). telaMsPainel() = visão geral; telaMsPainel(id) = um simulado. */
+const MSL=d=>(d==='Inglês'||d==='Espanhol')?'Língua estrangeira':d;
+const MSORD=['Português','Literatura','Língua estrangeira','Matemática','Biologia','Física','Química','Geografia','História','Filosofia','Sociologia'];
+function msDisc(s){const o={};Object.entries(s.disc||{}).forEach(([k,v])=>{if(!v||!v.q)return;const m=MSL(k),x=o[m]||(o[m]={q:0,a:0});x.q+=+v.q||0;x.a+=+v.a||0;});return o;}
+function msSoma(L){const o={};L.forEach(s=>Object.entries(msDisc(s)).forEach(([m,v])=>{const x=o[m]||(o[m]={q:0,a:0});x.q+=v.q;x.a+=v.a;}));return o;}
+const msPct=v=>v&&v.q?100*v.a/v.q:null;
+const msNome=s=>s.titulo||(s.tipo==='completo'?'Simulado completo':'Microsimulado');
+const msData=s=>new Date(s.inicio).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+function spLinha(P,hl){/* P: [{v,rot}] em ordem cronológica; média móvel de 3 tracejada; hl = índice destacado */
+  const W=640,H=230,pl=34,pb=34,pt=16,n=P.length,x=i=>n<2?pl+(W-pl-14)/2:pl+(W-pl-14)*i/(n-1),y=v=>pt+(H-pt-pb)*(1-v/100);let g='';
+  [0,25,50,75,100].forEach(v=>{g+=`<line x1="${pl}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}" class="gr"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" class="ax">${v}%</text>`;});
+  if(!n)return `<svg viewBox="0 0 ${W} ${H}" class="spsvg">${g}</svg>`;
+  const pts=P.map((p,i)=>[x(i),y(p.v)]);const curva=Q=>{let d=`M${Q[0][0]} ${Q[0][1]}`;for(let i=1;i<Q.length;i++){const [x0,y0]=Q[i-1],[x1,y1]=Q[i],c=(x1-x0)/2;d+=` C${x0+c} ${y0} ${x1-c} ${y1} ${x1} ${y1}`;}return d;};
+  if(n>1)g+=`<path d="${curva(pts)} L${pts[n-1][0]} ${H-pb} L${pts[0][0]} ${H-pb} Z" fill="url(#spGa2)"/>`;
+  if(n>2){const mm=P.map((p,i)=>{const j=P.slice(Math.max(0,i-2),i+1);return [x(i),y(j.reduce((t,q)=>t+q.v,0)/j.length)];});g+=`<path d="${curva(mm)}" fill="none" stroke="#7fd6ff" stroke-width="2" stroke-dasharray="5 5"/>`;}
+  if(n>1)g+=`<path d="${curva(pts)}" fill="none" stroke="#ffd84d" stroke-width="2.6"/>`;
+  const passo=Math.max(1,Math.ceil(n/12));
+  P.forEach((p,i)=>{const h=i===hl;g+=`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${h?7:4}" fill="${h?'#7fd6ff':'#ffd84d'}"${h?' stroke="#fff" stroke-width="2"':''}><title>${esc(p.t||'')} · ${spN(p.v,0)}%</title></circle>`;
+    if(h||n<=12||i%passo===0||i===n-1)g+=`<text x="${pts[i][0]}" y="${H-pb+16}" text-anchor="middle" class="ax${h?' lab':''}">${p.rot}</text>`;
+    if(h||n<=8)g+=`<text x="${pts[i][0]}" y="${pts[i][1]-11}" text-anchor="middle" class="bv ${h?'b':'y'}">${spN(p.v,0)}</text>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" class="spsvg"><defs><linearGradient id="spGa2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c343" stop-opacity=".55"/><stop offset="1" stop-color="#2f9bd8" stop-opacity=".08"/></linearGradient></defs>${g}</svg>`;}
+async function telaMsPainel(id){abas('tabSim');clearInterval(SIMTICK);
+  $('app').innerHTML='<div class="spdash"><p class="sdl">Montando a análise…</p></div>';
+  if(!VESTS){const v=await SB.from('vestibulares').select('*').eq('ativo',true).order('ordem').order('nome');VESTS=v.data||[];}
+  const {data,error}=await SB.from('simulados').select('*').eq('email',ALVO).order('inicio',{ascending:true});
+  if(error){$('app').innerHTML=`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;return;}
+  const S=(data||[]).filter(s=>s.questoes>0),n=S.length;
+  if(!n){$('app').innerHTML='<div class="spdash"><p class="sdl">Registre o seu primeiro simulado para ver a análise.</p><button class="sdb" id="msVolta">‹ Voltar</button></div>';$('msVolta').onclick=telaSim;return;}
+  const vNome=v=>{const x=(VESTS||[]).find(y=>y.id===v);return x?x.nome:'';};
+  const pc=s=>100*s.acertos/Math.max(1,s.questoes);
+  const kpi=(l,v,sub,c)=>`<div class="sk"><span>${l}</span><b${c?` style="color:${c}"`:''}>${v}</b><small>${sub||''}</small></div>`;
+  const dif=(a,b)=>a==null||b==null?'':`<em class="${a-b>=0?'up':'dn'}">${a-b>=0?'+':''}${spN(a-b)} p.p.</em>`;
+  const linha=S.map((s,i)=>({v:pc(s),rot:msData(s),t:msNome(s)}));
+  const geral=msSoma(S),mG=MSORD.filter(m=>geral[m]).concat(Object.keys(geral).filter(m=>!MSORD.includes(m)));
+  const totA=S.reduce((t,s)=>t+s.acertos,0),totQ=S.reduce((t,s)=>t+s.questoes,0),med=100*totA/Math.max(1,totQ);
+  const segQ=S.filter(s=>s.segundos>0),tq=segQ.length?segQ.reduce((t,s)=>t+s.segundos,0)/segQ.reduce((t,s)=>t+s.questoes,0):null;
+  const tqTxt=v=>v==null?'—':v>=60?`${Math.floor(v/60)}min${String(Math.round(v%60)).padStart(2,'0')}`:`${Math.round(v)}s`;
+  const chips=L=>{const f=k=>L.filter(k).length;return `<div class="sdchips"><div style="--c:#3ddc84"><b>${f(s=>pc(s)>=70)}</b><span>70% ou mais</span></div><div style="--c:#f6c343"><b>${f(s=>pc(s)>=50&&pc(s)<70)}</b><span>50 a 69%</span></div><div style="--c:#ff6b6b"><b>${f(s=>pc(s)<50)}</b><span>abaixo de 50%</span></div></div>`;};
+  const hb=L=>`<div class="sdhb">${L.map(m=>`<div><span>${esc(m.m)}</span><em>${spN(m.v,0)}%</em><i><b style="width:${m.v}%;background:${m.v>=60?'linear-gradient(90deg,#2f9bd8,#7fd6ff)':'linear-gradient(90deg,#e0a800,#ffd84d)'}"></b></i></div>`).join('')}</div>`;
+  const quem=EXMODO?'DO ALUNO':'SEU';
+  let html;
+  if(id==null){
+    const ult=S[n-1],ant=S.slice(Math.max(0,n-4),n-1),mAnt=ant.length?100*ant.reduce((t,s)=>t+s.acertos,0)/ant.reduce((t,s)=>t+s.questoes,0):null;
+    const melhor=S.reduce((a,b)=>pc(b)>pc(a)?b:a),comp=S.filter(s=>s.tipo==='completo').length;
+    const ult3=msSoma(S.slice(-3));
+    const M=mG.map(m=>({m,eu:msPct(ult3[m]),turma:msPct(geral[m])}));
+    const ord=mG.map(m=>({m,v:msPct(geral[m])})).sort((a,b)=>b.v-a.v);
+    const tend=mG.filter(m=>ult3[m]&&geral[m]&&n>=4).map(m=>({m,d:msPct(ult3[m])-msPct(geral[m])})).sort((a,b)=>a.d-b.d);
+    const atn=(tend.length?tend:ord.slice().reverse().map(x=>({m:x.m,d:x.v-med}))).slice(0,6);
+    const cols=S.slice(-14);
+    html=`<div class="sdh"><div class="sdlogo">PU</div><div><h2>Análise dos ${EXMODO?'simulados do aluno':'meus simulados'}</h2>
+        <p><i class="live"></i>${n} SIMULADO${n>1?'S':''} · ${comp} COMPLETO${comp!==1?'S':''} · ${n-comp} MICRO · ${totQ} QUESTÕES RESOLVIDAS</p></div>
+        <div class="sdact"><button class="sdb" id="msVolta">‹ Voltar</button></div></div>
+      <div class="sdk">${kpi('Acerto médio',`${spN(med)}%`,`${totA} de ${totQ} questões`,'#ffd84d')}
+        ${kpi('Último simulado',`${spN(pc(ult))}%`,mAnt!=null?`${dif(pc(ult),mAnt)} sobre os 3 anteriores`:esc(msNome(ult)))}
+        ${kpi('Melhor resultado',`${spN(pc(melhor))}%`,`${esc(msNome(melhor))} · ${msData(melhor)}`)}
+        ${kpi('Simulados',`${comp}<i> · ${n-comp}</i>`,'completos · microsimulados')}
+        ${kpi('Tempo por questão',tqTxt(tq),'média dos seus simulados')}</div>
+      <div class="sdg">
+        <div class="sdp c8"><div class="sdt"><b>Evolução do acerto</b><span><i class="ly"></i>CADA SIMULADO${n>2?' <i class="lb"></i>MÉDIA DOS ÚLTIMOS 3':''}</span></div>${spLinha(linha,-1)}</div>
+        <div class="sdp c4"><div class="sdt"><b>Aproveitamento</b><span>${quem} · TODOS OS SIMULADOS</span></div>${spGauge(med,`ÚLTIMO: ${spN(pc(ult),0)}%`)}${chips(S)}</div>
+        <div class="sdp c8"><div class="sdt"><b>Desempenho por matéria</b><span><i class="ly"></i>ÚLTIMOS 3 SIMULADOS <i class="lb"></i>MÉDIA GERAL</span></div>${spBarras(M,true)}</div>
+        <div class="sdp c4"><div class="sdt"><b>${tend.length?'Tendência recente':'Pontos de atenção'}</b><span>${tend.length?'ÚLTIMOS 3 × MÉDIA GERAL':'MATÉRIA × SUA MÉDIA GERAL'}</span></div>
+          <div class="sdat">${atn.map(x=>`<div><b style="color:${x.d<0?'#ffb347':'#3ddc84'}">${x.d>0?'+':''}${spN(x.d,0)}<small>p.p.</small></b><span>${esc(x.m)}</span><i style="background:${x.d<0?'#ffb347':'#3ddc84'}"></i></div>`).join('')||'<p class="sdl">Sem dados ainda.</p>'}</div></div>
+        <div class="sdp c8"><div class="sdt"><b>Mapa dos simulados</b><span>% DE ACERTO POR MATÉRIA EM CADA SIMULADO${n>cols.length?' · OS '+cols.length+' MAIS RECENTES':''}</span></div>
+          <div class="mshm" style="--n:${cols.length}"><span></span>${cols.map(s=>`<b class="cl" data-ms="${s.id}" title="${esc(msNome(s))}">${msData(s)}</b>`).join('')}
+          ${mG.map(m=>`<span>${esc(SPAB[m]||m)}</span>${cols.map(s=>{const v=msDisc(s)[m],p=msPct(v);return p==null?'<i class="vz"></i>':`<i style="--c:${spCor(p)}" title="${esc(m)} · ${esc(msNome(s))} · ${v.a}/${v.q}">${spN(p,0)}</i>`;}).join('')}`).join('')}</div>
+          <div class="sdleg"><span><i style="background:#3ddc84"></i>75% ou mais</span><span><i style="background:#b6d93b"></i>60 a 74%</span><span><i style="background:#ffb347"></i>45 a 59%</span><span><i style="background:#ff6b6b"></i>abaixo de 45%</span></div></div>
+        <div class="sdp c4"><div class="sdt"><b>Matérias</b><span>MÉDIA GERAL · DA MELHOR PARA A PIOR</span></div>${hb(ord)}</div>
+        <div class="sdp c4"><div class="sdt"><b>Tempo</b><span>POR QUESTÃO EM CADA SIMULADO</span></div>
+          <div class="sdhb">${segQ.slice(-8).reverse().map(s=>{const v=s.segundos/s.questoes,mx=Math.max(...segQ.slice(-8).map(z=>z.segundos/z.questoes));return `<div><span>${msData(s)} · ${esc(msNome(s)).slice(0,22)}</span><em>${tqTxt(v)}</em><i><b style="width:${100*v/mx}%;background:linear-gradient(90deg,#2f9bd8,#7fd6ff)"></b></i></div>`;}).join('')||'<p class="sdl">Sem tempo registrado.</p>'}</div></div>
+        <div class="sdp c8"><div class="sdt"><b>Histórico</b><span>CLIQUE EM UM SIMULADO PARA VER A ANÁLISE DELE</span></div>
+          <div class="sdrk msrk"><div class="h"><span>Data</span><span>Simulado</span><span>Nota</span><span></span><span>Tempo</span></div>${S.slice().reverse().map(s=>{const p=pc(s);
+            return `<div class="cl" data-ms="${s.id}"><span>${msData(s)}</span><span><b>${esc(msNome(s))}</b><small>${s.tipo==='completo'?'Completo':'Microsimulado'}${vNome(s.vestibular)?' · '+esc(vNome(s.vestibular)):''}</small></span><span><b>${s.acertos}</b>/${s.questoes}</span><span class="bar"><i style="width:${p}%"></i><em>${spN(p,0)}%</em></span><span>${spTempo(s.segundos)}</span></div>`;}).join('')}</div></div>
+      </div>`;
+  }else{
+    const i=S.findIndex(s=>String(s.id)===String(id));if(i<0){telaMsPainel();return;}
+    const s=S[i],p=pc(s),out=S.filter(z=>z!==s),dS=msDisc(s),oS=msSoma(out);
+    const mOut=out.length?100*out.reduce((t,z)=>t+z.acertos,0)/out.reduce((t,z)=>t+z.questoes,0):null;
+    const rk=S.slice().sort((a,b)=>pc(b)-pc(a)).indexOf(s)+1,prev=S[i-1];
+    const ms=MSORD.filter(m=>dS[m]).concat(Object.keys(dS).filter(m=>!MSORD.includes(m)));
+    const M=ms.map(m=>({m,eu:msPct(dS[m]),turma:msPct(oS[m])}));
+    const ord=ms.map(m=>({m,v:msPct(dS[m])})).sort((a,b)=>b.v-a.v);
+    const atn=M.filter(m=>m.turma!=null).map(m=>({m:m.m,d:m.eu-m.turma})).sort((a,b)=>a.d-b.d).slice(0,6);
+    html=`<div class="sdh"><div class="sdlogo">PU</div><div><h2>${esc(msNome(s))} · ${EXMODO?'análise do aluno':'Minha análise'}</h2>
+        <p><i class="live"></i>${new Date(s.inicio).toLocaleDateString('pt-BR')} · ${s.tipo==='completo'?'COMPLETO':'MICROSIMULADO'}${vNome(s.vestibular)?' · '+esc(vNome(s.vestibular)).toUpperCase():''} · ${s.questoes} QUESTÕES</p></div>
+        <div class="sdact"><button class="sdb" id="msGeral">Visão geral</button><button class="sdb" id="msVolta">‹ Voltar</button></div></div>
+      <div class="sdk">${kpi('Nota',`${s.acertos}<i>/${s.questoes}</i>`,`${spN(p)}% de acerto`,'#ffd84d')}
+        ${kpi('Entre os seus',`${rk}º`,`de ${n} simulado${n>1?'s':''} (pelo % de acerto)`)}
+        ${kpi('Sua média nos outros',mOut==null?'—':`${spN(mOut)}%`,mOut==null?'é o seu primeiro simulado':dif(p,mOut))}
+        ${kpi('Em relação ao anterior',prev?`${spN(pc(prev))}%`:'—',prev?`${dif(p,pc(prev))} · ${msData(prev)}`:'não há simulado anterior')}
+        ${kpi('Tempo de prova',spTempo(s.segundos),s.segundos?tqTxt(s.segundos/s.questoes)+' por questão':'')}</div>
+      <div class="sdg">
+        <div class="sdp c8"><div class="sdt"><b>Desempenho por matéria</b><span><i class="ly"></i>ESTE SIMULADO${out.length?' <i class="lb"></i>SUA MÉDIA NOS OUTROS':''}</span></div>${spBarras(M,out.length>0)}</div>
+        <div class="sdp c4"><div class="sdt"><b>Aproveitamento</b><span>NESTE SIMULADO</span></div>${spGauge(p,mOut==null?'DE ACERTO':`SUA MÉDIA: ${spN(mOut,0)}%`)}
+          <div class="sdmini"><div><span>Acertos</span><b style="color:#3ddc84">${s.acertos}</b></div><div><span>Erros</span><b style="color:#ff6b6b">${s.questoes-s.acertos}</b></div><div><span>Questões</span><b>${s.questoes}</b></div></div></div>
+        <div class="sdp c8"><div class="sdt"><b>Evolução</b><span>ESTE SIMULADO EM DESTAQUE</span></div>${spLinha(S.map(z=>({v:pc(z),rot:msData(z),t:msNome(z)})),i)}</div>
+        <div class="sdp c4"><div class="sdt"><b>Onde mais perdeu</b><span>EM RELAÇÃO À SUA MÉDIA</span></div><div class="sdat">${atn.map(x=>`<div><b style="color:${x.d<0?'#ffb347':'#3ddc84'}">${x.d>0?'+':''}${spN(x.d,0)}<small>p.p.</small></b><span>${esc(x.m)}</span><i style="background:${x.d<0?'#ffb347':'#3ddc84'}"></i></div>`).join('')||'<p class="sdl">Registre mais simulados para comparar.</p>'}</div></div>
+        <div class="sdp c12"><div class="sdt"><b>Matérias</b><span>NESTE SIMULADO · DA MELHOR PARA A PIOR</span></div>${hb(ord).replace('class="sdhb"','class="sdhb ms2"')}</div>
+      </div>`;
+  }
+  $('app').innerHTML=`<div class="spdash">${html}</div>`;
+  $('msVolta').onclick=telaSim;if($('msGeral'))$('msGeral').onclick=()=>telaMsPainel();
+  $('app').querySelectorAll('[data-ms]').forEach(r=>r.onclick=()=>{telaMsPainel(r.dataset.ms);window.scrollTo({top:0,behavior:'smooth'});});
+  window.scrollTo({top:0});}
+
 async function spResultados(s){if(!s)return;const {data,error}=await SB.rpc('sp_resultados',{p_sim:s.id});
   const L=data||[],np=L.filter(x=>x.no_prazo),med=np.length?np.reduce((t,x)=>t+x.acertos,0)/np.length:0;
   const d=document.createElement('div');d.className='dlg spdlg';
@@ -1706,8 +1825,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797514514" defer></script>
-<script src="../js/gamificacao.js?v=1797514514" defer></script>
-<script src="../js/menu.js?v=1797514514" defer></script>
+<script src="../js/presenca.js?v=1797539757" defer></script>
+<script src="../js/gamificacao.js?v=1797539757" defer></script>
+<script src="../js/menu.js?v=1797539757" defer></script>
 </body>
 </html>
