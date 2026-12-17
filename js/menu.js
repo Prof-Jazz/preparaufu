@@ -73,7 +73,7 @@
     I('Estudar','sala','Sala de Estudos','/estudos/#sala','estudos','tabSala');
     I('Estudar','apoio','Salinha de Apoio','/apoio/','apoio');
     if(al)I('Estudar','cad','Caderno de Erros','/estudos/#caderno','estudos','tabCad');
-    if(al)I('Estudar','sim','Simulados','/estudos/#simulados','estudos','tabSim');
+    if(al)I('Estudar','sim',ass?'Simulados':'Simulados PREPARA UFU','/estudos/#simulados','estudos','tabSim');
     I('Estudar','banco','Banco de Questões','/bancodequestoes/','bancodequestoes');
     I('Estudar','aulas','Minhas Aulas','/minhasaulas/','minhasaulas');
     if(mt)I('Estudar','mat','Materiais','/mentoria/#materiais','mentoria','tabMat',{volta:1});

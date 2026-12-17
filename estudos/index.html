@@ -476,8 +476,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797540832"></script>
-<script>(function(){var V='1797540832';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797551757"></script>
+<script>(function(){var V='1797551757';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -503,8 +503,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797540832"></script>
-<script src="../js/visor.js?v=1797540832"></script>
+<script src="../js/envio.js?v=1797551757"></script>
+<script src="../js/visor.js?v=1797551757"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -765,11 +765,14 @@ const PODE_AGIR=()=>!VER_REAL()||REAL_ADMIN;
 const NO_NOME=()=>{if(!VER_REAL())return '';const v=verGet(),n=v&&v.nome?String(v.nome).split(' ')[0]:'do aluno';return 'no nome de '+n;};
 const BT_AL=()=>VER_REAL()&&!REAL_ADMIN?' disabled title="Só o Prof. Jazz lança no nome do aluno"':VER_REAL()?` title="Vai entrar no histórico ${esc(NO_NOME().replace('no nome de ','de '))}"`:'';
 async function verOpcoes(){const sel=$('exAluno');if(!sel)return;const {data}=await SB.rpc('admin_lista');let L=(data||[]).filter(a=>a.email!==ADMIN&&a.email!==EXEMPLO);if(!REAL_ADMIN)L=L.filter(a=>a.assessoria);
-  L.sort((a,b)=>(a.nome||a.email).localeCompare(b.nome||b.email,'pt-BR',{sensitivity:'base'}));
+  L.sort((a,b)=>(a.nome||a.email).localeCompare(b.nome||b.email,'pt-BR',{sensitivity:'base'}));VERL=L;
   sel.innerHTML=`<option value="${EXEMPLO}">★ Aluno exemplo</option>`+L.map(a=>`<option value="${esc(a.email)}">${esc(a.nome||a.email)}${a.assessoria?'':' (Curso de Matemática)'}</option>`).join('');
-  if(ALVO!==EXEMPLO&&!L.some(a=>a.email===ALVO)){ALVO=EXEMPLO;PLANO=null;sel.value=ALVO;if($('tabPainel').classList.contains('on'))telaPainel(ALVO);else telaSala();}sel.value=ALVO;
+  if(ALVO!==EXEMPLO&&!L.some(a=>a.email===ALVO)){ALVO=EXEMPLO;PLANO=null;sel.value=ALVO;if($('tabPainel').classList.contains('on'))telaPainel(ALVO);else telaSala();}sel.value=ALVO;if($('tabSim').classList.contains('on')&&CURSO())telaSim();
   sel.onchange=()=>{const o=sel.selectedOptions[0];verSet({email:sel.value,nome:o.textContent});ALVO=sel.value;PLANO=null;
-    if($('tabPainel').classList.contains('on'))telaPainel(ALVO);else telaSala();};}
+    if($('tabPainel').classList.contains('on'))telaPainel(ALVO);else if($('tabSim').classList.contains('on'))telaSim();else telaSala();};}
+let VERL=null;
+/* aluno do Curso de Matemática (sem Assessoria nem mentoria); no "Ver como aluno", vale para o aluno escolhido */
+function CURSO(){if(EXMODO){const a=VERL&&ALVO!==EXEMPLO&&VERL.find(x=>x.email===ALVO);return !!(a&&!a.assessoria&&!MVER);}return !ASSESSORIA&&!STAFF;}
 function ASSESSORIA_ALVO(){return EXMODO||ASSESSORIA||REC.includes('plano');}
 async function desenhaHoje(){const ini=new Date();ini.setHours(0,0,0,0);
   const [{data},rb]=await Promise.all([SB.from('sessoes').select('*').eq('email',ALVO).gte('inicio',ini.toISOString()).order('inicio',{ascending:false}),SB.from('banco_resp').select('materia,topico,correta,criado').eq('email',ALVO).gte('criado',ini.toISOString())]);
@@ -1110,6 +1113,10 @@ function simPontos(s){const n=s.questoes|0;if(n<15)return [0,'menos de 15 quest�
   if(s.origem==='manual'&&n<45&&!s.prova_inteira)return [0,'microsimulado só vale cronometrado na plataforma'];return [(n>=45||s.prova_inteira)?3:1,''];}
 let SIMTICK=null;
 async function telaSim(){abas('tabSim');clearInterval(SIMTICK);$('app').innerHTML='<p class="pend">Carregando os simulados…</p>';
+  /* Curso de Matemática: só os Simulados PREPARA UFU (oficiais do Prof. Jazz); não registram simulados próprios */
+  if(CURSO()){$('app').innerHTML=`<div class="gm-hero" style="background:linear-gradient(120deg,#0b1f3a 0%,#7b2ff7 50%,#f107a3 100%)"><img class="big" src="/img/icones/simulado_prepara.webp" alt=""><div><h2>Simulados PREPARA UFU</h2><p>Os simulados oficiais do Prof. Jazz no modelo da UFU. Quando abrir, veja a prova aqui ou baixe para imprimir, ligue o cronômetro e lance as suas respostas. A nota sai na hora; a correção, a resolução comentada e a análise completa comparando você com a turma são liberadas quando o simulado encerra.</p></div></div>
+   <div id="spBox" style="margin:16px 0"></div><div id="simAcao"></div>`;
+    simAcao(simEstado());spBloco();return;}
   if(!VESTS){const v=await SB.from('vestibulares').select('*').eq('ativo',true).order('ordem').order('nome');VESTS=v.data||[];}
   const {data,error}=await SB.from('simulados').select('*').eq('email',ALVO).order('inicio',{ascending:false});
   if(error){$('app').innerHTML=`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;return;}
@@ -1134,6 +1141,7 @@ async function telaSim(){abas('tabSim');clearInterval(SIMTICK);$('app').innerHTM
   simAcao(st);spBloco();}
 function vestOpts(sel){return (VESTS||[]).map(v=>`<option value="${v.id}"${v.id==sel?' selected':''}>${esc(v.nome)} · ${v.questoes} questões</option>`).join('');}
 function simAcao(st){const box=$('simAcao');clearInterval(SIMTICK);
+  if(!st&&CURSO()){box.innerHTML='';return;}
   if(st){const pz=!!st.pausadoEm;
     box.innerHTML=`<div class="simrun${pz?' pz':''}"><div class="simdial">${dialHTML('simDial','simRel','simLab',st.dur?'Tempo restante':'Tempo de prova')}</div><div class="simtx"><small>${st.sp?esc(st.spT||'Simulado PREPARA UFU'):st.tipo==='completo'?'Simulado':'Microsimulado'} em andamento${st.pausas?` · ${st.pausas} pausa${st.pausas>1?'s':''}`:''}</small><span>${pz?'Pausado: o tempo parado não conta.':'Faça a prova no seu material e lance o resultado ao terminar.'}</span></div>
       <div class="simbt"><button class="btn" id="simPz">${pz?'Continuar':'Pausar'}</button><button class="btn pri" id="simFim">Encerrar e lançar o resultado</button><button class="btn" id="simDesc">Descartar</button></div></div>`;
@@ -1224,9 +1232,9 @@ async function spBaixa(path,nome){if(!path)return;const w=window.open('','_blank
 async function spBloco(){const box=$('spBox');if(!box)return;clearInterval(SPTICK);
   const {data,error}=await SB.rpc('sp_lista',{p_email:ALVO});
   if(error){box.innerHTML='';return;}
-  SPL=data||[];if(!SPL.length){box.innerHTML='';return;}
+  SPL=data||[];if(!SPL.length){box.innerHTML=CURSO()?'<div class="card"><p class="pend">Nenhum Simulado PREPARA UFU publicado no momento. Quando o Prof. Jazz abrir o próximo, ele aparece aqui com a contagem regressiva.</p></div>':'';return;}
   const st=simEstado(),pode=PODE_AGIR();
-  box.innerHTML=`<div class="card spcard"><div class="sph"><h3>${ICO3('correcao_de_simulado')} Simulados PREPARA UFU</h3><p class="pend">Quando abrir, veja a prova aqui mesmo (no olho) ou baixe para imprimir, ligue o cronômetro e, ao terminar, lance as suas respostas aqui. A nota sai na hora; a correção questão a questão e a resolução comentada são liberadas quando o simulado encerra.</p></div>
+  box.innerHTML=`<div class="card spcard">${CURSO()?'':`<div class="sph"><h3>${ICO3('simulado_prepara')} Simulados PREPARA UFU</h3><p class="pend">Quando abrir, veja a prova aqui mesmo (no olho) ou baixe para imprimir, ligue o cronômetro e, ao terminar, lance as suas respostas aqui. A nota sai na hora; a correção questão a questão e a resolução comentada são liberadas quando o simulado encerra.</p></div>`}
     <div class="spgrid">${SPL.map(s=>{const ab=s.aberto,en=s.encerrado,v=s.envio,c=s.classif,rod=st&&st.sp===s.id;
       const pc=v&&v.questoes?Math.round(100*v.acertos/v.questoes):0;
       const est=!ab?`<span class="spst fut">Abre em <b data-spc="${new Date(s.abre).getTime()}">${spFalta(new Date(s.abre)-Date.now())}</b></span>`:!en?`<span class="spst on">Aberto · encerra em <b data-spc="${new Date(s.fecha).getTime()}">${spFalta(new Date(s.fecha)-Date.now())}</b></span>`:'<span class="spst fim">Encerrado</span>';
@@ -1847,8 +1855,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797540832" defer></script>
-<script src="../js/gamificacao.js?v=1797540832" defer></script>
-<script src="../js/menu.js?v=1797540832" defer></script>
+<script src="../js/presenca.js?v=1797551757" defer></script>
+<script src="../js/gamificacao.js?v=1797551757" defer></script>
+<script src="../js/menu.js?v=1797551757" defer></script>
 </body>
 </html>
