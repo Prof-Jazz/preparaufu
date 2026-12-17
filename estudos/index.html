@@ -280,6 +280,16 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .spt{display:flex;flex-direction:column;gap:6px}.spt>b{font:800 16px var(--display)}
 .spst{align-self:flex-start;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}.spst.fut{background:rgba(232,163,23,.16);color:#E8A317}.spst.on{background:rgba(27,175,122,.16);color:#1BAF7A}.spst.fim{background:rgba(127,127,127,.18);color:var(--muted)}
 .spobs{margin:0;font-size:13.5px;color:var(--muted)}.spobs.on{color:var(--ink);background:rgba(58,140,203,.12);border-radius:10px;padding:8px 10px}.spclass{margin:0;font-size:14px}
+.spdoc{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}
+.spdoc .spth{width:84px;aspect-ratio:3/4;flex:none;border-radius:7px;overflow:hidden;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;position:relative;transition:transform .15s,box-shadow .15s}
+.spdoc .spth:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.2)}.spdoc .spth img{width:100%;height:100%;object-fit:cover;object-position:top}
+.spdoc .spth .ico3d{width:40px;height:40px}.spdoc .spth.ld::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);background-size:200% 100%;animation:spsh 1.2s infinite}
+@keyframes spsh{to{background-position:-200% 0}}
+.spdoc .sptx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.spdoc .sptx b{display:block;font-size:15px;line-height:1.25}.spdoc .sptx small{color:var(--muted);font-size:13px}
+.spdoc .spdb{display:flex;gap:8px;margin-top:6px}.spdoc .vbt{width:42px;height:42px}
+.spver[hidden]{display:none}.spver{position:fixed;inset:0;z-index:9999;background:rgba(8,14,26,.82);display:flex;flex-direction:column;padding:12px}
+.spver .visor{flex:1;display:flex;flex-direction:column;min-height:0;margin:0 auto;width:100%;max-width:1150px}.spver .visor .vpags{flex:1;max-height:none;min-height:0}.spver .vtopo b{font:700 16px var(--body,system-ui)!important;letter-spacing:0;text-align:left}.spver .vtopo{position:relative;z-index:1}
+@media(max-width:600px){.spver{padding:0}.spver .visor{border-radius:0}.spdoc{flex-wrap:wrap}.spdoc .spth{width:70px}}
 .spbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.spbt .btn{padding:8px 13px;font-size:14px}.spbt .ico3d{width:20px;height:20px}
 .spnota{display:flex;align-items:center;gap:12px}.spnota>b{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;flex:none}.spnota>b span{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 14px var(--display)}
 .spnota strong{display:block;font:800 18px var(--display)}.spnota small{color:var(--muted);font-size:12.5px}.spnota.big{justify-content:center}.spnota.big>b{width:110px;height:110px}.spnota.big>b span{width:86px;height:86px;font-size:22px}
@@ -449,8 +459,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797513933"></script>
-<script>(function(){var V='1797513933';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797514514"></script>
+<script>(function(){var V='1797514514';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -476,7 +486,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797513933"></script>
+<script src="../js/envio.js?v=1797514514"></script>
+<script src="../js/visor.js?v=1797514514"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1170,6 +1181,23 @@ const spFalta=ms=>{ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(m
 const spSeg=st=>st.fim?Math.max(0,Math.round((st.fim-st.inicio)/1000-(st.pausaSeg||0))):simLiquido(st);
 const spKey=id=>'bqufu-spresp-'+ALVO+'-'+id;
 let SPL=[],SPTICK=null;
+const SPTH={},SPURL={};
+async function spUrl(path){const c=SPURL[path];if(c&&c.t>Date.now())return c.u;const r=await SB.storage.from('simulados').createSignedUrl(path,900);
+  if(r.error||!r.data)throw new Error((r.error&&r.error.message)||'tente de novo');SPURL[path]={u:r.data.signedUrl,t:Date.now()+600000};return r.data.signedUrl;}
+/* ver a prova / resolução dentro da plataforma, em tela cheia (pdf.js do visor.js). "Fechar" só esconde: ao abrir de novo,
+   a prova volta no mesmo ponto em que o aluno parou (não baixa nem desenha tudo outra vez) */
+let SPOV=null;
+async function spVer(s,k){const p=s[k];if(!p)return;const nome=(k==='prova'?'Caderno de prova':'Resolução comentada');
+  const esc_=e=>{if(e.key==='Escape')some();},some=()=>{if(SPOV)SPOV.o.hidden=true;document.removeEventListener('keydown',esc_);document.body.style.overflow='';};
+  if(SPOV&&SPOV.p===p&&SPOV.o.isConnected&&SPOV.ok){SPOV.o.hidden=false;document.body.style.overflow='hidden';document.addEventListener('keydown',esc_);return;}
+  if(SPOV){SPOV.o.remove();SPOV=null;}
+  const o=document.createElement('div');o.className='spver';o.innerHTML='<div class="visor"></div>';document.body.appendChild(o);SPOV={p,o,ok:false};
+  document.addEventListener('keydown',esc_);document.body.style.overflow='hidden';
+  const vb=o.querySelector('.visor');
+  await visorMostra(vb,async()=>{const r=await fetch(await spUrl(p));if(!r.ok)throw new Error('não foi possível baixar o arquivo');return r.blob();},{nome:nome,tipo:'application/pdf'});
+  const f=vb.querySelector('.vfecha');
+  if(f&&vb.querySelector('.vpags')){f.onclick=some;SPOV.ok=true;}
+  else{const b=document.createElement('button');b.className='btn';b.textContent='Fechar';b.onclick=()=>{some();o.remove();SPOV=null;};vb.appendChild(b);}}
 async function spBaixa(path,nome){if(!path)return;const w=window.open('','_blank');
   const r=await SB.storage.from('simulados').createSignedUrl(path,900);
   if(r.error||!r.data){if(w)w.close();alert('Não foi possível abrir o arquivo agora: '+((r.error&&r.error.message)||'tente de novo'));return;}
@@ -1179,7 +1207,7 @@ async function spBloco(){const box=$('spBox');if(!box)return;clearInterval(SPTIC
   if(error){box.innerHTML='';return;}
   SPL=data||[];if(!SPL.length){box.innerHTML='';return;}
   const st=simEstado(),pode=PODE_AGIR();
-  box.innerHTML=`<div class="card spcard"><div class="sph"><h3>${ICO3('correcao_de_simulado')} Simulados PREPARA UFU</h3><p class="pend">Baixe a prova quando abrir, ligue o cronômetro e, ao terminar, lance as suas respostas aqui. A nota sai na hora; a correção questão a questão e a resolução comentada são liberadas quando o simulado encerra.</p></div>
+  box.innerHTML=`<div class="card spcard"><div class="sph"><h3>${ICO3('correcao_de_simulado')} Simulados PREPARA UFU</h3><p class="pend">Quando abrir, veja a prova aqui mesmo (no olho) ou baixe para imprimir, ligue o cronômetro e, ao terminar, lance as suas respostas aqui. A nota sai na hora; a correção questão a questão e a resolução comentada são liberadas quando o simulado encerra.</p></div>
     <div class="spgrid">${SPL.map(s=>{const ab=s.aberto,en=s.encerrado,v=s.envio,c=s.classif,rod=st&&st.sp===s.id;
       const pc=v&&v.questoes?Math.round(100*v.acertos/v.questoes):0;
       const est=!ab?`<span class="spst fut">Abre em <b data-spc="${new Date(s.abre).getTime()}">${spFalta(new Date(s.abre)-Date.now())}</b></span>`:!en?`<span class="spst on">Aberto · encerra em <b data-spc="${new Date(s.fecha).getTime()}">${spFalta(new Date(s.fecha)-Date.now())}</b></span>`:'<span class="spst fim">Encerrado</span>';
@@ -1192,16 +1220,22 @@ async function spBloco(){const box=$('spBox');if(!box)return;clearInterval(SPTIC
       else if(!ab)corpo=`<p class="spobs">Abre ${spQuando(s.abre)} e fica aberto até ${spQuando(s.fecha)}.</p>`;
       else corpo=`<p class="spobs">${en?'O prazo terminou, mas você ainda pode fazer: o resultado conta nas suas estatísticas, sem entrar na classificação.':'Aberto até '+spQuando(s.fecha)+'.'} ${s.nq} questões · tempo de prova: ${simDur(s.duracao_min*60)}.</p>${rod?'<p class="spobs on">Cronômetro ligado para este simulado. Quando terminar, clique em <b>Encerrar e lançar o resultado</b>, logo abaixo.</p>':''}`;
       const bts=[];
-      if(ab&&s.prova)bts.push(`<button class="btn" data-spb="prova" data-id="${s.id}">${ICO3('pdf')} Baixar a prova</button>`);
+
       if(ab&&!v&&pode&&!rod)bts.push(`<button class="btn" data-spi="${s.id}">${ICO3('ampulheta')} Iniciar o cronômetro</button>`);
       if(ab&&!v&&pode)bts.push(`<button class="btn pri" data-spf="${s.id}">Lançar minhas respostas</button>`);
       if(en&&v)bts.push(`<button class="btn pri" data-spp="${s.id}">Ver minha análise completa</button>`,`<button class="btn" data-spc2="${s.id}">Correção</button>`);
-      if(en&&s.resolucao)bts.push(`<button class="btn" data-spb="resolucao" data-id="${s.id}">${ICO3('pdf')} Resolução comentada</button>`);
-      return `<div class="spit${v?' feito':''}"><div class="spt"><b>${esc(s.titulo)}</b>${est}</div>${corpo}<div class="spbt">${bts.join('')}</div></div>`;}).join('')}</div></div>`;
+      const docs=[];if(ab&&s.prova)docs.push(['prova','Caderno de prova']);if(en&&s.resolucao)docs.push(['resolucao','Resolução comentada']);
+      const dh=docs.map(([k,t])=>`<div class="spdoc"><div class="spth ld" data-spv="${k}" data-id="${s.id}" title="Visualizar aqui">${ICO3('pdf')}</div><div class="sptx"><b>${t}</b><small data-spn="${k}-${s.id}">PDF</small><small>Clique no olho para ver aqui ou na seta para baixar</small><div class="spdb">${visorBotoes(k,{nome:'a.pdf'}).replace(/data-ver="(\w+)"/,`data-spv="$1" data-id="${s.id}"`).replace(/data-baixa="(\w+)"/,`data-spb="$1" data-id="${s.id}"`)}</div></div></div>`).join('');
+      return `<div class="spit${v?' feito':''}"><div class="spt"><b>${esc(s.titulo)}</b>${est}</div>${corpo}${dh}<div class="spbt">${bts.join('')}</div></div>`;}).join('')}</div></div>`;
   const tk=()=>{const L=box.querySelectorAll('[data-spc]');if(!L.length||!document.body.contains(box)){clearInterval(SPTICK);return;}let vira=false;
     L.forEach(e=>{const ms=+e.dataset.spc-Date.now();if(ms<=0)vira=true;e.textContent=spFalta(ms);});if(vira){clearInterval(SPTICK);spBloco();}};
   SPTICK=setInterval(tk,30000);
   box.querySelectorAll('[data-spb]').forEach(b=>b.onclick=()=>{const s=SPL.find(x=>x.id==b.dataset.id);spBaixa(s&&s[b.dataset.spb]);});
+  box.querySelectorAll('[data-spv]').forEach(b=>b.onclick=()=>{const s=SPL.find(x=>x.id==b.dataset.id);if(s)spVer(s,b.dataset.spv);});
+  box.querySelectorAll('.spth[data-spv]').forEach(async t=>{const s=SPL.find(x=>x.id==t.dataset.id),k=t.dataset.spv,p=s&&s[k];if(!p)return;
+    try{const m=SPTH[p]||(SPTH[p]=(async()=>{const u=await spUrl(p);return visorMiniatura(u,320);})());const r=await m;
+      if(!t.isConnected)return;t.innerHTML=`<img src="${r.url}" alt="">`;const n=box.querySelector(`[data-spn="${k}-${s.id}"]`);if(n)n.textContent=`PDF · ${r.pags} página${r.pags>1?'s':''}`;}
+    catch(e){delete SPTH[p];}finally{t.classList.remove('ld');}});
   box.querySelectorAll('[data-spi]').forEach(b=>b.onclick=()=>{const s=SPL.find(x=>x.id==b.dataset.spi);const cur=simEstado();
     if(cur&&!confirm('Já existe um cronômetro de simulado ligado. Descartar aquele e começar este?'))return;
     const v={dur:s.duracao_min*60,inicio:Date.now(),pausas:0,pausaSeg:0,pausadoEm:null,tipo:s.nq>=45?'completo':'micro',vest:((VESTS||[]).find(x=>/^UFU/i.test(x.nome))||{}).id||null,sp:s.id,spT:s.titulo};
@@ -1672,8 +1706,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797513933" defer></script>
-<script src="../js/gamificacao.js?v=1797513933" defer></script>
-<script src="../js/menu.js?v=1797513933" defer></script>
+<script src="../js/presenca.js?v=1797514514" defer></script>
+<script src="../js/gamificacao.js?v=1797514514" defer></script>
+<script src="../js/menu.js?v=1797514514" defer></script>
 </body>
 </html>

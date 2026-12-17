@@ -59,6 +59,12 @@
         box.querySelector('.vfecha').onclick=function(){box.hidden=true;box.innerHTML='';};
       }else box.innerHTML='<p class="vmsg">Este tipo de arquivo não abre aqui. Use o botão de download.</p>';
     }catch(e){box.innerHTML='<p class="vmsg">Não foi possível abrir: '+esc(e.message||e)+'</p>';}};
+  /* miniatura da 1ª página de um PDF (url ou Blob) → dataURL JPEG; com url o pdf.js pede só os pedaços necessários quando o servidor aceita */
+  window.visorMiniatura=async function(src,larg){var lib=await libPdf();larg=larg||360;
+    var arg=(typeof src==='string')?{url:src,disableAutoFetch:true,disableStream:true}:{data:new Uint8Array(await src.arrayBuffer())};
+    var doc=await lib.getDocument(arg).promise;try{var pg=await doc.getPage(1),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:larg/v0.width});
+      var c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+      var u=c.toDataURL('image/jpeg',0.85);c.width=0;c.height=0;return {url:u,pags:doc.numPages};}finally{try{doc.destroy();}catch(e){}}};
   function semAcento(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\x20-\x7E]/g,'');}
   window.visorBaixa=async function(blob,info){var out=blob,nome=info.nome||'arquivo';
     try{if(visorEhPdf(info)&&txt()){var L=await libPdfLib();var pdf=await L.PDFDocument.load(await blob.arrayBuffer(),{ignoreEncryption:true});

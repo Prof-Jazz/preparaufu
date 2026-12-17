@@ -36,7 +36,7 @@
      usando o último cliente criado na página (as páginas têm um só) para a sessão, a URL e a chave */
   var CLI=null;
   function patch(c){if(!c)return c;CLI=c;try{var st=c.storage,proto=Object.getPrototypeOf(st);
-    if(proto&&!proto.__envio){proto.__envio=1;var fr=proto.from;
+    if(proto&&proto!==Object.prototype&&!proto.__envio){proto.__envio=1;var fr=proto.from;
       proto.from=function(b){var api=fr.call(this,b),orig=api.upload.bind(api),c2=CLI;
         api.upload=function(path,file,opts){if(!c2||!file||!(file.size>150*1024)||typeof XMLHttpRequest==='undefined'||!c2.supabaseUrl)return orig(path,file,opts);
           return xhrUp(c2,b,path,file,opts||{}).catch(function(){return orig(path,file,opts);});};return api;};}}catch(e){}
