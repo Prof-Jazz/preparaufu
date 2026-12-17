@@ -216,3 +216,58 @@ grant execute on function public.sp_lista(text), public.sp_enviar(bigint,text,te
 -- 17/12/2026: simulado enviado depois do encerramento também não conta no Ranking da turma (só no desempenho do aluno).
 -- Aplicado em ranking_turma: no CTE "ses" foi acrescentado
 --   and not exists(select 1 from sp_envios v where v.sessao_id = s.id and not v.no_prazo)
+-- Painel de resultados (17/12/2026): equipe vê sempre (turma + aluno escolhido); aluno só depois do encerramento (ele + turma; classificação top 10 com nome abreviado).
+create or replace function public.sp_painel(p_sim bigint, p_email text default null) returns jsonb
+language plpgsql stable security definer set search_path=public as $$
+declare vs sp_simulados; vg sp_gabaritos; vst boolean := public.is_staff(); ve text; vout jsonb;
+begin
+  select * into vs from sp_simulados where id=p_sim;
+  if not found then return null; end if;
+  if vst then ve := lower(nullif(p_email,''));
+    if ve is not null and not public.staff_ve(ve) then ve := null; end if;
+  else
+    if not public.is_allowed() then raise exception 'Sem permissão.'; end if;
+    if now() < vs.fecha then raise exception 'A análise completa aparece depois do encerramento do simulado.'; end if;
+    ve := public.eu_email();
+  end if;
+  select * into vg from sp_gabaritos where sim=p_sim;
+  with qm as (
+    select i, coalesce((select f->>'m' from jsonb_array_elements(vs.materias) f where i between (f->>'de')::int and (f->>'ate')::int limit 1),'Outras') m
+    from generate_series(1,vs.nq) i),
+  env as (select v.*, coalesce((select nullif(a.nome,'') from allowed_emails a where a.email=v.email),(select nullif(mm.nome,'') from mentorados mm where lower(mm.email)=v.email),v.email) nome
+          from sp_envios v where v.sim=p_sim),
+  qa as (select v.email, v.no_prazo, qm.i, qm.m, substr(v.respostas,qm.i,1) r,
+           case when qm.m='Língua estrangeira' and v.lingua='Espanhol' and coalesce(vg.letras_esp,'')<>'' then substr(vg.letras_esp,qm.i,1) else substr(vg.letras,qm.i,1) end gl
+         from env v cross join qm),
+  qok as (select *, (gl='*' or r=gl) ok from qa),
+  turma_m as (select m, min(i) i0, count(distinct i) nq, round(100.0*avg(ok::int),1) pct from qok where no_prazo group by m),
+  aluno_m as (select m, count(*) q, sum(ok::int) a, round(100.0*avg(ok::int),1) pct from qok where email=ve group by m),
+  quest as (select qm.i, qm.m, substr(vg.letras,qm.i,1) g, case when qm.m='Língua estrangeira' then substr(coalesce(vg.letras_esp,''),qm.i,1) end ge,
+             (select round(100.0*avg(ok::int),1) from qok o where o.i=qm.i and o.no_prazo) pct,
+             (select jsonb_object_agg(r,n) from (select r, count(*) n from qok o where o.i=qm.i and o.no_prazo group by r) z) dist,
+             (select jsonb_build_object('r',o.r,'ok',o.ok) from qok o where o.i=qm.i and o.email=ve) eu
+           from qm),
+  rk as (select v.*, case when v.no_prazo then 1+(select count(*) from env o where o.no_prazo and o.acertos>v.acertos) end pos from env v)
+  select jsonb_build_object(
+    'sim', jsonb_build_object('id',vs.id,'titulo',vs.titulo,'nq',vs.nq,'abre',vs.abre,'fecha',vs.fecha,'encerrado',now()>=vs.fecha,'materias',vs.materias),
+    'turma', (select jsonb_build_object('n',count(*),'tarde',(select count(*) from env where not no_prazo),'media',round(avg(acertos)::numeric,1),
+               'mediana',percentile_cont(0.5) within group (order by acertos),'max',max(acertos),'min',min(acertos),
+               'pct',round(100.0*avg(acertos::numeric/nullif(questoes,0)),1),'tempo',round(avg(nullif(segundos,0))),
+               'f70',count(*) filter (where acertos>=0.7*questoes),'f50',count(*) filter (where acertos>=0.5*questoes and acertos<0.7*questoes),'f0',count(*) filter (where acertos<0.5*questoes))
+              from env where no_prazo),
+    'hist', (select jsonb_agg(coalesce(n,0) order by b) from generate_series(0,9) b left join (select least(9,floor(10.0*acertos/nullif(questoes,0))::int) bb, count(*) n from env where no_prazo group by 1) h on h.bb=b),
+    'materias', (select jsonb_agg(jsonb_build_object('m',t.m,'nq',t.nq,'turma',t.pct,'eu',a.pct,'eu_a',a.a,'eu_q',a.q) order by t.i0) from turma_m t left join aluno_m a on a.m=t.m),
+    'materias_eu', (select jsonb_agg(jsonb_build_object('m',a.m,'q',a.q,'a',a.a,'pct',a.pct)) from aluno_m a),
+    'questoes', (select jsonb_agg(jsonb_build_object('n',i,'m',m,'g',g,'ge',nullif(ge,''),'pct',pct,'dist',dist,'eu',eu) order by i) from quest),
+    'ranking', (select jsonb_agg(x order by (x->>'pos')::int nulls last, (x->>'acertos')::int desc) from (
+        select jsonb_build_object('pos',pos,'eu',email=ve,'acertos',acertos,'questoes',questoes,'no_prazo',no_prazo,'segundos',segundos,'enviado',enviado,
+          'nome', case when vst then nome else (case when position(' ' in trim(nome))>0 then split_part(trim(nome),' ',1)||' '||left(split_part(trim(nome),' ',array_length(string_to_array(trim(nome),' '),1)),1)||'.' else split_part(trim(nome),' ',1) end) end,
+          'email', case when vst then email end, 'disc', case when vst or email=ve then disc end) x
+        from rk where vst or email=ve or (no_prazo and pos<=10)) z),
+    'aluno', (select jsonb_build_object('email',v.email,'nome',v.nome,'acertos',v.acertos,'questoes',v.questoes,'no_prazo',v.no_prazo,'segundos',v.segundos,'enviado',v.enviado,'lingua',v.lingua,'pos',v.pos,
+               'total',(select count(*) from env where no_prazo),
+               'supera',(select count(*) from env o where o.no_prazo and o.acertos<v.acertos)) from rk v where v.email=ve)
+  ) into vout;
+  return vout;
+end $$;
+grant execute on function public.sp_painel(bigint,text) to authenticated;

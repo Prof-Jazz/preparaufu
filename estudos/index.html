@@ -304,6 +304,37 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .sptr .spn{width:26px;font:800 14px var(--body);color:var(--muted)}.sptr select{width:190px;font:500 14px var(--body);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .spl{display:flex;align-items:center;gap:5px}.spl small{width:58px;font-size:12px;color:var(--muted)}.spl button{width:34px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13.5px var(--body);cursor:pointer}.spl button.on{background:#1BAF7A;border-color:#1BAF7A;color:#fff}.spl button.anu{border-style:dashed;color:var(--muted)}.spl button.anu.on{background:#E8A317;border-color:#E8A317;color:#fff}
 .sptr.le .spe{flex-basis:100%;padding-left:240px}@media (max-width:640px){.sptr.le .spe{padding-left:0}.sptr select{width:100%}}
+.spdash{--sb:#0d1a38;--sp:#17305f;--sl:rgba(122,170,255,.22);--sm:#9fb6e0;--sy:#ffd84d;--sbl:#7fd6ff;background:radial-gradient(1200px 500px at 10% -10%,#1d3c7a 0,transparent 60%),linear-gradient(180deg,#0f2147,#0b1733);border:1px solid var(--sl);border-radius:22px;padding:18px;color:#e8f0ff;font-family:var(--body)}
+.spdash .sdh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 4px 14px;border-bottom:1px solid var(--sl);margin-bottom:14px}.spdash .sdlogo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#ffd84d,#e0a800);color:#0d1a38;font:900 16px var(--display);display:grid;place-items:center}
+.spdash .sdh h2{margin:0;font:800 20px var(--display);color:#fff}.spdash .sdh p{margin:3px 0 0;font:600 11.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--sm)}
+.spdash .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:6px;box-shadow:0 0 8px #3ddc84}
+.spdash .sdact{margin-left:auto;display:flex;gap:8px;align-items:center}.spdash .sdact select{background:var(--sp);color:#fff;border:1px solid var(--sl);border-radius:10px;padding:8px 10px;font:600 14px var(--body);max-width:280px}
+.spdash .sdb{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--sl);border-radius:10px;padding:8px 14px;font:700 14px var(--body);cursor:pointer}.spdash .sdb:hover{border-color:var(--sbl)}.spdash .sdb.sm{padding:5px 10px;font-size:12.5px}.spdash .sdb.del{color:#ff6b6b}
+.spdash .sdk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.spdash .sk,.spdash .sdp{background:linear-gradient(180deg,rgba(40,74,140,.55),rgba(23,48,95,.55));border:1px solid var(--sl);border-radius:14px;padding:14px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.spdash .sk span,.spdash .sdt span{font:700 10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sm)}
+.spdash .sk span{display:block}.spdash .sk b{display:block;font:800 28px var(--display);color:#fff;margin:4px 0 2px;line-height:1.1}.spdash .sk b i{font-style:normal;font-size:16px;color:var(--sm);font-weight:700}.spdash .sk small{font-size:12.5px;color:var(--sm)}
+.spdash em.up{font-style:normal;color:#3ddc84;font-weight:800}.spdash em.dn{font-style:normal;color:#ff6b6b;font-weight:800}
+.spdash .sdg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.spdash .c3{grid-column:span 3}.spdash .c4{grid-column:span 4}.spdash .c5{grid-column:span 5}.spdash .c8{grid-column:span 8}.spdash .c12{grid-column:span 12}
+.spdash .sdt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}.spdash .sdt b{font:800 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.spdash .sdt i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}.spdash .ly{background:var(--sy)}.spdash .lb{background:var(--sbl)}
+.spdash .spsvg{width:100%;height:auto;display:block}.spdash .spsvg .gr{stroke:rgba(159,182,224,.16)}.spdash .spsvg .ax{fill:var(--sm);font:600 10px ui-monospace,Menlo,monospace}.spdash .spsvg .lab{font-weight:800;letter-spacing:.06em}.spdash .spsvg .bv{font:800 10.5px ui-monospace,Menlo,monospace}.spdash .spsvg .bv.y{fill:var(--sy)}.spdash .spsvg .bv.b{fill:var(--sbl)}.spdash .spsvg .bv.w{fill:#fff;font-size:10px}
+.spdash .spgauge{width:100%;max-width:260px;display:block;margin:0 auto}.spdash .spgauge .gv{fill:#ffd84d;font:900 30px var(--display)}.spdash .spgauge .gl{fill:var(--sm);font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.spdash .sdchips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.spdash .sdchips div{border:1px solid var(--sl);border-radius:10px;padding:6px;text-align:center;background:rgba(0,0,0,.12)}.spdash .sdchips b{display:block;color:var(--c);font:800 16px var(--display)}.spdash .sdchips span{font:700 9.5px ui-monospace,Menlo,monospace;color:var(--sm);text-transform:uppercase}
+.spdash .sdhb{display:flex;flex-direction:column;gap:9px}.spdash .sdhb div{display:grid;grid-template-columns:1fr auto;gap:3px 8px}.spdash .sdhb span{font-size:13px;font-weight:600}.spdash .sdhb em{font:800 12.5px ui-monospace,Menlo,monospace;font-style:normal;color:#fff}.spdash .sdhb i{grid-column:1/-1;height:9px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}.spdash .sdhb i b{display:block;height:100%;border-radius:5px}
+.spdash .sdat{display:grid;grid-template-columns:1fr 1fr;gap:8px}.spdash .sdat div{border:1px solid var(--sl);border-radius:10px;padding:9px;background:rgba(0,0,0,.12);display:flex;flex-direction:column;gap:3px}.spdash .sdat b{font:900 22px var(--display)}.spdash .sdat b small{font-size:11px;margin-left:2px}.spdash .sdat span{font:700 10.5px ui-monospace,Menlo,monospace;text-transform:uppercase;color:var(--sm);line-height:1.35}.spdash .sdat i{height:3px;width:34px;border-radius:2px;margin-top:2px}
+.spdash .sdmap{display:flex;flex-direction:column;gap:8px}.spdash .sdmr{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}.spdash .sdmr>span{font:800 11px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.05em;color:#fff}
+.spdash .sdmr>div{display:flex;flex-wrap:wrap;gap:5px}.spdash .sdmr i{width:46px;height:40px;border-radius:8px;background:var(--c);color:#0d1a38;font:800 12px ui-monospace,Menlo,monospace;font-style:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;line-height:1.05;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.spdash .sdmr i b{font-size:9px;opacity:.75}.spdash .sdmr i em{position:absolute;top:-6px;right:-6px;width:17px;height:17px;border-radius:50%;font:800 10px var(--body);font-style:normal;display:grid;place-items:center;color:#fff}
+.spdash .sdmr i.ok{outline:3px solid #3ddc84;outline-offset:1px}.spdash .sdmr i.er{outline:3px solid #ff4d6d;outline-offset:1px}.spdash .sdmr i.ok em{background:#1f9d5a}.spdash .sdmr i.er em{background:#d6324f}
+.spdash .sdleg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--sm);text-transform:uppercase}.spdash .sdleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.spdash .sdrk{display:flex;flex-direction:column}.spdash .sdrk>div{display:grid;grid-template-columns:46px minmax(0,1.6fr) 74px minmax(120px,1fr) 70px auto;gap:12px;align-items:center;padding:9px 6px;border-top:1px solid var(--sl)}
+.spdash .sdrk>.h{border-top:0;font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sm)}.spdash .sdrk>div>span:first-child{font:800 15px var(--display);color:var(--sy)}
+.spdash .sdrk small{display:block;color:var(--sm);font-size:11.5px}.spdash .sdrk .bar{display:flex;align-items:center;gap:8px}.spdash .sdrk .bar i{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,#e0a800,#ffd84d);max-width:100%}.spdash .sdrk .bar em{font:800 12px ui-monospace,Menlo,monospace;font-style:normal}
+.spdash .sdrk .eu{background:rgba(255,216,77,.10);border-radius:10px}.spdash .sdrk .tarde{opacity:.7}.spdash .sdrk .cl{cursor:pointer}.spdash .sdrk .cl:hover{background:rgba(127,214,255,.08)}.spdash .sdrk>div>span:last-child{display:flex;gap:6px;justify-content:flex-end}
+.spdash .sdl{color:var(--sm);margin:0}.spdash .sdfoot{margin-top:12px;display:flex;justify-content:flex-end}
+@media (max-width:1000px){.spdash .sdk{grid-template-columns:repeat(3,minmax(0,1fr))}.spdash .c3,.spdash .c4,.spdash .c5,.spdash .c8{grid-column:span 12}}
+@media (max-width:600px){.spdash{padding:12px}.spdash .sdk{grid-template-columns:repeat(2,minmax(0,1fr))}.spdash .sdmr{grid-template-columns:1fr}.spdash .sdrk>div{grid-template-columns:36px 1fr 60px}.spdash .sdrk>div>span:nth-child(n+4){display:none}}
 .spgprev p{margin:4px 0;font-size:13.5px}.spgprev .bad{color:#E5484D}.spgprev .warn{color:#E8A317}.spgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;max-height:150px;overflow:auto}.spgl span{border:1px solid var(--line);border-radius:8px;text-align:center;font:700 13px var(--body);padding:3px 0;display:flex;flex-direction:column}.spgl span b{font-size:10.5px;color:var(--muted)}.spgl span.bad{border-color:#E5484D;color:#E5484D}
 .spfx{display:flex;flex-direction:column;gap:6px}.spfxl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.spfxl input{width:72px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.spfxl select{flex:1;min-width:160px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.spfxl .btn,.spfx>.btn{padding:6px 12px;align-self:flex-start}
 .dlg textarea{font:500 15px var(--body);padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);resize:vertical}.spat{display:flex;gap:8px;align-items:center;font-weight:600}
@@ -418,8 +449,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797481088"></script>
-<script>(function(){var V='1797481088';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797481636"></script>
+<script>(function(){var V='1797481636';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -1163,7 +1194,7 @@ async function spBloco(){const box=$('spBox');if(!box)return;clearInterval(SPTIC
       if(ab&&s.prova)bts.push(`<button class="btn" data-spb="prova" data-id="${s.id}">${ICO3('pdf')} Baixar a prova</button>`);
       if(ab&&!v&&pode&&!rod)bts.push(`<button class="btn" data-spi="${s.id}">${ICO3('ampulheta')} Iniciar o cronômetro</button>`);
       if(ab&&!v&&pode)bts.push(`<button class="btn pri" data-spf="${s.id}">Lançar minhas respostas</button>`);
-      if(en&&v)bts.push(`<button class="btn pri" data-spc2="${s.id}">Ver a correção</button>`);
+      if(en&&v)bts.push(`<button class="btn pri" data-spp="${s.id}">Ver minha análise completa</button>`,`<button class="btn" data-spc2="${s.id}">Correção</button>`);
       if(en&&s.resolucao)bts.push(`<button class="btn" data-spb="resolucao" data-id="${s.id}">${ICO3('pdf')} Resolução comentada</button>`);
       return `<div class="spit${v?' feito':''}"><div class="spt"><b>${esc(s.titulo)}</b>${est}</div>${corpo}<div class="spbt">${bts.join('')}</div></div>`;}).join('')}</div></div>`;
   const tk=()=>{const L=box.querySelectorAll('[data-spc]');if(!L.length||!document.body.contains(box)){clearInterval(SPTICK);return;}let vira=false;
@@ -1175,6 +1206,7 @@ async function spBloco(){const box=$('spBox');if(!box)return;clearInterval(SPTIC
     const v={dur:s.duracao_min*60,inicio:Date.now(),pausas:0,pausaSeg:0,pausadoEm:null,tipo:s.nq>=45?'completo':'micro',vest:((VESTS||[]).find(x=>/^UFU/i.test(x.nome))||{}).id||null,sp:s.id,spT:s.titulo};
     simGuarda(v);simAcao(v);spBloco();setTimeout(()=>{const a=$('simAcao');if(a)a.scrollIntoView({behavior:'smooth',block:'center'});},100);});
   box.querySelectorAll('[data-spf]').forEach(b=>b.onclick=()=>{const s=SPL.find(x=>x.id==b.dataset.spf);const cur=simEstado();spFolha(s,cur&&cur.sp===s.id?cur:null);});
+  box.querySelectorAll('[data-spp]').forEach(b=>b.onclick=()=>{telaSpPainel(+b.dataset.spp);window.scrollTo({top:0});});
   box.querySelectorAll('[data-spc2]').forEach(b=>b.onclick=()=>spCorrecao(SPL.find(x=>x.id==b.dataset.spc2),ALVO));}
 /* folha de respostas; st = estado do cronômetro deste simulado (ou null: o aluno informa quanto tempo levou) */
 function spFolha(s,st){if(!s)return;const n=s.nq,L=s.alts===5?['A','B','C','D','E']:['A','B','C','D'];
@@ -1251,7 +1283,7 @@ async function telaSpAdmin(){abas('tabSpA');clearInterval(SIMTICK);$('app').inne
         <div class="spaf">${pend.length?`<span class="sppend">Falta: ${pend.join(', ')}</span>`:'<span class="spokk">Tudo pronto: prova, gabarito e resolução</span>'}<span class="spbt"><button class="btn" data-res="${s.id}">Resultados</button>${REAL_ADMIN?`<button class="btn pri" data-ed="${s.id}">Editar</button>`:''}</span></div></div>`;}).join('')}</div>`:'<div class="card"><p class="pend" style="margin:0">Nenhum simulado criado ainda.</p></div>'}`;
   if($('spNovo'))$('spNovo').onclick=()=>spEdita(null);
   $('app').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>spEdita(S.find(x=>x.id==b.dataset.ed)));
-  $('app').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>spResultados(S.find(x=>x.id==b.dataset.res)));}
+  $('app').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>telaSpPainel(+b.dataset.res));}
 /* Gabarito em tabela (pedido do Prof. Jazz, 17/12): cada questão numa linha, com a matéria e a letra na frente.
    Mudar a matéria de uma linha leva a mesma matéria para as linhas de baixo que ainda estavam com a matéria antiga.
    "Língua estrangeira" mostra duas letras: Inglês e Espanhol. Estado: R=[{m,g,ge}] → materias (faixas contínuas), letras, letras_esp. */
@@ -1371,6 +1403,91 @@ async function spEdita(s){const novo=!s;let g={letras:'',letras_esp:''};
       if(up.error){msg('Não foi possível enviar o PDF: '+up.error.message);bt.disabled=false;bt.textContent='Salvar';return;}
       const old=s[col];await SB.from('sp_simulados').update({[col]:path}).eq('id',id);if(old)SB.storage.from('simulados').remove([old]).catch(()=>{});}
     fecha();telaSpAdmin();};}
+/* ===== Painel de resultados dos Simulados PREPARA UFU (17/12/2026) =====
+   Identidade visual pedida pelo Prof. Jazz (referência: painel "terminal" azul com amarelo e azul-claro, rótulos em caixa alta monoespaçada).
+   Professor: turma inteira (sp_painel sem e-mail) e, escolhendo um aluno, o desempenho dele comparado com a turma.
+   Aluno: depois do encerramento, o próprio desempenho comparado com a turma (sp_painel só libera para aluno após o encerramento). */
+const SPAB={'Português':'PORT','Literatura':'LIT','Língua estrangeira':'LÍNGUA','Inglês':'ING','Espanhol':'ESP','Matemática':'MAT','Biologia':'BIO','Física':'FÍS','Química':'QUÍ','Geografia':'GEO','História':'HIS','Filosofia':'FIL','Sociologia':'SOC','Outras':'OUTRAS'};
+const spN=(v,d=1)=>v==null?'—':Number(v).toLocaleString('pt-BR',{maximumFractionDigits:d,minimumFractionDigits:0});
+const spCor=p=>p==null?'#3b4f7a':p>=75?'#3ddc84':p>=60?'#b6d93b':p>=45?'#ffb347':'#ff6b6b';
+const spTempo=s=>{s=Math.round(s||0);if(!s)return '—';const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?`${h}h${String(m).padStart(2,'0')}`:`${m} min`;};
+function spGauge(p,rot){const v=Math.max(0,Math.min(100,p||0)),a=Math.PI*(1-v/100),cx=110,cy=104,R=82,x=cx+R*Math.cos(a),y=cy-R*Math.sin(a);
+  const arc=(p0,p1,c)=>{const a0=Math.PI*(1-p0/100),a1=Math.PI*(1-p1/100);return `<path d="M${cx+R*Math.cos(a0)} ${cy-R*Math.sin(a0)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a1)} ${cy-R*Math.sin(a1)}" stroke="${c}" stroke-width="14" fill="none" stroke-linecap="butt"/>`;};
+  return `<svg viewBox="0 0 220 130" class="spgauge">${arc(0,45,'#ff6b6b')}${arc(45.6,60,'#ffb347')}${arc(60.6,75,'#f6c343')}${arc(75.6,100,'#3ddc84')}
+    <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e8f0ff" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#e8f0ff"/>
+    <text x="${cx}" y="${cy-26}" text-anchor="middle" class="gv">${spN(p,0)}%</text><text x="${cx}" y="${cy+20}" text-anchor="middle" class="gl">${rot}</text></svg>`;}
+function spBarras(M,temEu){const W=640,H=250,pl=34,pb=34,pt=18,n=Math.max(1,M.length),gw=(W-pl-8)/n,bw=Math.min(26,gw/(temEu?2.6:1.6));
+  const y=v=>pt+(H-pt-pb)*(1-(v||0)/100);let g='';
+  [0,25,50,75,100].forEach(v=>{g+=`<line x1="${pl}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}" class="gr"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" class="ax">${v}%</text>`;});
+  M.forEach((m,i)=>{const cx=pl+gw*i+gw/2;
+    const bar=(v,x,c,cl)=>v==null?'':`<rect x="${x}" y="${y(v)}" width="${bw}" height="${Math.max(1,H-pb-y(v))}" rx="3" fill="${c}"/><text x="${x+bw/2}" y="${y(v)-5}" text-anchor="middle" class="bv ${cl}">${spN(v,0)}</text>`;
+    if(temEu){g+=bar(m.eu,cx-bw-2,'url(#spGy)','y')+bar(m.turma,cx+2,'url(#spGb)','b');}else g+=bar(m.turma,cx-bw/2,'url(#spGy)','y');
+    g+=`<text x="${cx}" y="${H-pb+16}" text-anchor="middle" class="ax lab">${SPAB[m.m]||m.m.slice(0,4).toUpperCase()}</text>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" class="spsvg"><defs><linearGradient id="spGy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#e0a800"/></linearGradient><linearGradient id="spGb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd6ff"/><stop offset="1" stop-color="#2f9bd8"/></linearGradient></defs>${g}</svg>`;}
+function spArea(H,eu,nq){const W=520,Ht=210,pl=28,pb=30,pt=14,mx=Math.max(1,...H),x=i=>pl+(W-pl-10)*i/9,y=v=>pt+(Ht-pt-pb)*(1-v/mx);
+  const P=H.map((v,i)=>[x(i),y(v)]);let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i],c=(x1-x0)/2;d+=` C${x0+c} ${y0} ${x1-c} ${y1} ${x1} ${y1}`;}
+  let g=`<path d="${d} L${P[9][0]} ${Ht-pb} L${P[0][0]} ${Ht-pb} Z" fill="url(#spGa)"/><path d="${d}" fill="none" stroke="#ffd84d" stroke-width="2.5"/>`;
+  for(let k=0;k<=mx;k+=Math.max(1,Math.ceil(mx/4)))g=`<line x1="${pl}" x2="${W-4}" y1="${y(k)}" y2="${y(k)}" class="gr"/><text x="${pl-6}" y="${y(k)+4}" text-anchor="end" class="ax">${k}</text>`+g;
+  H.forEach((v,i)=>{g+=`<text x="${x(i)}" y="${Ht-pb+16}" text-anchor="middle" class="ax">${i*10}%</text>`;if(v)g+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#ffd84d"/>`;});
+  if(eu!=null){const xe=pl+(W-pl-10)*Math.min(9,eu/10);g+=`<line x1="${xe}" x2="${xe}" y1="${pt}" y2="${Ht-pb}" stroke="#7fd6ff" stroke-width="2" stroke-dasharray="4 4"/><rect x="${xe-26}" y="${pt-2}" width="52" height="18" rx="9" fill="#2f9bd8"/><text x="${xe}" y="${pt+11}" text-anchor="middle" class="bv w">VOCÊ</text>`;}
+  return `<svg viewBox="0 0 ${W} ${Ht}" class="spsvg"><defs><linearGradient id="spGa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c343" stop-opacity=".75"/><stop offset="1" stop-color="#2f9bd8" stop-opacity=".15"/></linearGradient></defs>${g}</svg>`;}
+async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA':'tabSim');clearInterval(SIMTICK);
+  $('app').innerHTML='<div class="spdash"><p class="sdl">Montando o painel…</p></div>';
+  const {data:D,error}=await SB.rpc('sp_painel',{p_sim:id,p_email:adm?(email||null):(EXMODO?ALVO:null)});
+  if(error||!D){$('app').innerHTML=`<div class="card"><p class="pend">${esc(error?error.message:'Simulado não encontrado.')}</p><button class="btn" id="spVolta">‹ Voltar</button></div>`;$('spVolta').onclick=()=>adm?telaSpAdmin():telaSim();return;}
+  const T=D.turma||{},A=D.aluno,M=D.materias||[],Q=D.questoes||[],RK=D.ranking||[],nq=D.sim.nq,temEu=!!A;
+  const pE=A?Math.round(1000*A.acertos/Math.max(1,A.questoes))/10:null,pT=T.pct;
+  const dif=pE!=null&&pT!=null?pE-pT:null;
+  const kpi=(l,v,s,c)=>`<div class="sk"><span>${l}</span><b${c?` style="color:${c}"`:''}>${v}</b><small>${s||''}</small></div>`;
+  const kp=temEu?[
+    kpi('Nota',`${A.acertos}<i>/${A.questoes}</i>`,`${spN(pE)}% de acerto`,'#ffd84d'),
+    kpi('Posição',A.pos?`${A.pos}º`:'—',A.pos?`de ${A.total} no prazo`:'enviado depois do prazo · fora da classificação'),
+    kpi('Supera',A.total>1&&A.pos?`${Math.round(100*A.supera/Math.max(1,A.total-1))}%`:'—','da turma'),
+    kpi('Média da turma',`${spN(T.media)}<i>/${nq}</i>`,`${spN(pT)}%${dif!=null?` · <em class="${dif>=0?'up':'dn'}">${dif>=0?'+':''}${spN(dif)} p.p.</em>`:''}`),
+    kpi('Tempo de prova',spTempo(A.segundos),T.tempo?`turma: ${spTempo(T.tempo)}`:'')]:[
+    kpi('Envios no prazo',spN(T.n,0),T.tarde?`+ ${T.tarde} depois do prazo`:'nenhum depois do prazo','#ffd84d'),
+    kpi('Média da turma',`${spN(T.media)}<i>/${nq}</i>`,`${spN(pT)}% de acerto`),
+    kpi('Mediana',`${spN(T.mediana)}<i>/${nq}</i>`,'metade da turma acima'),
+    kpi('Maior · menor',`${spN(T.max,0)} · ${spN(T.min,0)}`,'acertos'),
+    kpi('Tempo médio',spTempo(T.tempo),'de prova')];
+  const ord=M.map(m=>({...m,v:temEu?m.eu:m.turma})).filter(m=>m.v!=null).sort((a,b)=>b.v-a.v);
+  const atn=temEu?M.filter(m=>m.eu!=null).map(m=>({m:m.m,v:m.eu,d:m.eu-m.turma})).sort((a,b)=>a.d-b.d).slice(0,4)
+               :Q.filter(q=>q.pct!=null).sort((a,b)=>a.pct-b.pct).slice(0,4);
+  const grupos=[];Q.forEach(q=>{const u=grupos[grupos.length-1];if(u&&u.m===q.m)u.q.push(q);else grupos.push({m:q.m,q:[q]});});
+  const maisMarc=q=>{const L=Object.entries(q.dist||{}).filter(([l])=>l!==q.g&&l!=='-').sort((a,b)=>b[1]-a[1]);return L.length?L[0]:null;};
+  const tot=Math.max(1,T.n||0);
+  const alunosSel=adm?RK.filter(r=>r.email):[];
+  $('app').innerHTML=`<div class="spdash">
+    <div class="sdh"><div class="sdlogo">PU</div><div><h2>${esc(D.sim.titulo)} · ${temEu?esc(adm?A.nome:'Minha análise'):'Painel da turma'}</h2>
+      <p><i class="live"></i>${D.sim.encerrado?'ENCERRADO':'EM ANDAMENTO'} · ${new Date(D.sim.fecha).toLocaleDateString('pt-BR')} · ${spN(T.n,0)} ENVIOS NO PRAZO · ${nq} QUESTÕES</p></div>
+      <div class="sdact">${adm?`<select id="spSelAl"><option value="">Turma inteira</option>${alunosSel.map(r=>`<option value="${esc(r.email)}"${A&&A.email===r.email?' selected':''}>${r.pos?r.pos+'º · ':''}${esc(r.nome)}</option>`).join('')}</select>`:''}<button class="sdb" id="spVolta">‹ Voltar</button></div></div>
+    ${T.n?'':'<div class="sdp"><p class="sdl">Ainda não há envios no prazo. Os gráficos aparecem assim que os alunos enviarem.</p></div>'}
+    <div class="sdk">${kp.join('')}</div>
+    <div class="sdg">
+      <div class="sdp c8"><div class="sdt"><b>Desempenho por matéria</b><span>${temEu?'<i class="ly"></i>'+(adm?'ALUNO':'VOCÊ')+' <i class="lb"></i>TURMA':'% DE ACERTO DA TURMA'}</span></div>${spBarras(M,temEu)}</div>
+      <div class="sdp c4"><div class="sdt"><b>Aproveitamento</b><span>${temEu?(adm?'DO ALUNO':'SEU'):'MÉDIA DA TURMA'}</span></div>${spGauge(temEu?pE:pT,temEu?`TURMA: ${spN(pT,0)}%`:'DE ACERTO')}
+        <div class="sdchips"><div style="--c:#3ddc84"><b>${Math.round(100*(T.f70||0)/tot)}%</b><span>70% ou mais</span></div><div style="--c:#f6c343"><b>${Math.round(100*(T.f50||0)/tot)}%</b><span>50 a 69%</span></div><div style="--c:#ff6b6b"><b>${Math.round(100*(T.f0||0)/tot)}%</b><span>abaixo de 50%</span></div></div></div>
+      <div class="sdp c5"><div class="sdt"><b>Distribuição das notas</b><span>ALUNOS POR FAIXA DE ACERTO</span></div>${spArea(D.hist||Array(10).fill(0),pE,nq)}</div>
+      <div class="sdp c4"><div class="sdt"><b>Matérias</b><span>${temEu?(adm?'DO ALUNO':'SUAS'):'DA TURMA'} · DA MELHOR PARA A PIOR</span></div><div class="sdhb">${ord.map(m=>`<div><span>${esc(m.m)}</span><em>${spN(m.v,0)}%</em><i><b style="width:${m.v}%;background:${m.v>=60?'linear-gradient(90deg,#2f9bd8,#7fd6ff)':'linear-gradient(90deg,#e0a800,#ffd84d)'}"></b></i></div>`).join('')}</div></div>
+      <div class="sdp c3"><div class="sdt"><b>${temEu?'Onde mais perdeu':'Questões críticas'}</b><span>${temEu?'EM RELAÇÃO À TURMA':'MENOR ACERTO DA TURMA'}</span></div><div class="sdat">${atn.map(x=>temEu?`<div><b style="color:${x.d<0?'#ffb347':'#3ddc84'}">${x.d>0?'+':''}${spN(x.d,0)}<small>p.p.</small></b><span>${esc(x.m)}</span><i style="background:${x.d<0?'#ffb347':'#3ddc84'}"></i></div>`:`<div><b style="color:${spCor(x.pct)}">${spN(x.pct,0)}%</b><span>Questão ${x.n} · ${esc(SPAB[x.m]||x.m)}${(()=>{const mm=maisMarc(x);return mm?`<br>erro comum: ${mm[0]==='-'?'branco':mm[0]}`:'';})()}</span><i style="background:${spCor(x.pct)}"></i></div>`).join('')||'<p class="sdl">Sem dados ainda.</p>'}</div></div>
+      <div class="sdp c12"><div class="sdt"><b>Mapa das questões</b><span>% DE ACERTO DA TURMA EM CADA QUESTÃO${temEu?' · CONTORNO VERDE = '+(adm?'ACERTOU':'VOCÊ ACERTOU')+' · VERMELHO = ERROU':''}</span></div>
+        <div class="sdmap">${grupos.map(g=>`<div class="sdmr"><span>${esc(g.m)}</span><div>${g.q.map(q=>{const mm=maisMarc(q),eu=q.eu;
+          return `<i class="${eu?(eu.ok?'ok':'er'):''}" style="--c:${spCor(q.pct)}" title="Questão ${q.n} · gabarito ${q.g==='*'?'anulada':q.g}${q.ge&&q.ge!==q.g?' (Espanhol: '+q.ge+')':''} · ${spN(q.pct,0)}% de acerto${mm?' · mais marcada errada: '+(mm[0]==='-'?'em branco':mm[0])+' ('+mm[1]+')':''}${eu?' · resposta: '+(eu.r==='-'?'em branco':eu.r):''}"><b>${q.n}</b>${spN(q.pct,0)}${eu?`<em>${eu.r==='-'?'–':eu.r}</em>`:''}</i>`;}).join('')}</div></div>`).join('')}</div>
+        <div class="sdleg"><span><i style="background:#3ddc84"></i>75% ou mais</span><span><i style="background:#b6d93b"></i>60 a 74%</span><span><i style="background:#ffb347"></i>45 a 59%</span><span><i style="background:#ff6b6b"></i>abaixo de 45%</span></div></div>
+      <div class="sdp c12"><div class="sdt"><b>Classificação</b><span>${adm?'TODOS OS ENVIOS · CLIQUE NO ALUNO PARA VER O DESEMPENHO DELE':'OS 10 PRIMEIROS'+(A&&(!A.pos||A.pos>10)?' E VOCÊ':'')}</span></div>
+        <div class="sdrk"><div class="h"><span>#</span><span>Aluno</span><span>Nota</span><span></span><span>Tempo</span><span>${adm?'':''}</span></div>${RK.map(r=>{const pc=Math.round(100*r.acertos/Math.max(1,r.questoes));
+          return `<div class="${r.eu?'eu ':''}${r.no_prazo?'':'tarde '}${adm?'cl':''}" ${adm?`data-al="${esc(r.email)}"`:''}><span>${r.pos?r.pos+'º':'—'}</span><span><b>${esc(r.nome)}${r.eu&&!adm?' (você)':''}</b>${r.no_prazo?'':'<small>depois do prazo · fora da classificação</small>'}</span><span><b>${r.acertos}</b>/${r.questoes}</span><span class="bar"><i style="width:${pc}%"></i><em>${pc}%</em></span><span>${spTempo(r.segundos)}</span><span>${adm?`<button class="sdb sm" data-cor="${esc(r.email)}">Correção</button>${REAL_ADMIN?`<button class="sdb sm del" data-ap="${esc(r.email)}" title="Apagar este envio">×</button>`:''}`:''}</span></div>`;}).join('')||'<p class="sdl">Ninguém enviou ainda.</p>'}</div></div>
+    </div>
+    ${!adm&&D.sim.encerrado?`<div class="sdfoot"><button class="sdb" id="spCorr">Ver a correção questão a questão</button></div>`:''}</div>`;
+  $('spVolta').onclick=()=>adm?telaSpAdmin():telaSim();
+  if($('spSelAl'))$('spSelAl').onchange=e=>telaSpPainel(id,e.target.value||null);
+  $('app').querySelectorAll('[data-al]').forEach(r=>r.onclick=ev=>{if(ev.target.closest('button'))return;telaSpPainel(id,r.dataset.al);window.scrollTo({top:0,behavior:'smooth'});});
+  const sObj={id,titulo:D.sim.titulo,resolucao:null};
+  $('app').querySelectorAll('[data-cor]').forEach(b=>b.onclick=()=>spCorrecao(sObj,b.dataset.cor));
+  $('app').querySelectorAll('[data-ap]').forEach(b=>b.onclick=async()=>{if(!confirm('Apagar o envio deste aluno? Sai também do gráfico e do Dashboard dele, e ele poderá enviar de novo.'))return;
+    const r=await SB.rpc('sp_apagar_envio',{p_sim:id,p_email:b.dataset.ap});if(r.error){alert(r.error.message);return;}telaSpPainel(id,A&&A.email!==b.dataset.ap?A.email:null);});
+  if($('spCorr'))$('spCorr').onclick=()=>{const s=SPL.find(x=>x.id===id)||sObj;spCorrecao(s,EXMODO?ALVO:null);};}
+
 async function spResultados(s){if(!s)return;const {data,error}=await SB.rpc('sp_resultados',{p_sim:s.id});
   const L=data||[],np=L.filter(x=>x.no_prazo),med=np.length?np.reduce((t,x)=>t+x.acertos,0)/np.length:0;
   const d=document.createElement('div');d.className='dlg spdlg';
@@ -1553,8 +1670,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797481088" defer></script>
-<script src="../js/gamificacao.js?v=1797481088" defer></script>
-<script src="../js/menu.js?v=1797481088" defer></script>
+<script src="../js/presenca.js?v=1797481636" defer></script>
+<script src="../js/gamificacao.js?v=1797481636" defer></script>
+<script src="../js/menu.js?v=1797481636" defer></script>
 </body>
 </html>
