@@ -339,11 +339,13 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .spdash .sdmr i.ok{outline:3px solid #3ddc84;outline-offset:1px}.spdash .sdmr i.er{outline:3px solid #ff4d6d;outline-offset:1px}.spdash .sdmr i.ok em{background:#1f9d5a}.spdash .sdmr i.er em{background:#d6324f}
 .spdash .sdleg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--sm);text-transform:uppercase}.spdash .sdleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
 .msth{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-.spdash .mshm{display:grid;grid-template-columns:62px repeat(var(--n),minmax(30px,1fr));gap:4px;align-items:center;overflow-x:auto}
+.spdash .mshm{display:grid;grid-template-columns:62px repeat(var(--n),minmax(42px,1fr));gap:4px;align-items:center;overflow-x:auto}
 .spdash .mshm>span{font:700 10.5px ui-monospace,Menlo,monospace;color:var(--sm);letter-spacing:.06em}
 .spdash .mshm>b{font:700 10px ui-monospace,Menlo,monospace;color:var(--sm);text-align:center;cursor:pointer;white-space:nowrap}.spdash .mshm>b:hover{color:#ffd84d}
-.spdash .mshm>i{height:28px;border-radius:6px;display:grid;place-items:center;font:800 11px ui-monospace,Menlo,monospace;font-style:normal;color:#0b1422;background:var(--c)}
+.spdash .mshm>i{height:40px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05;font:800 11.5px ui-monospace,Menlo,monospace;font-style:normal;color:#0b1422;background:var(--c)}
 .spdash .sdhb.ms2{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}@media(max-width:700px){.spdash .sdhb.ms2{grid-template-columns:1fr}}
+.spdash .sdhb .msx{font:600 11px ui-monospace,Menlo,monospace;color:var(--sm);margin-right:8px}
+.spdash .mshm>i small{font:700 10px ui-monospace,Menlo,monospace;opacity:.78}
 .spdash .mshm>i.vz{background:rgba(255,255,255,.04);border:1px dashed var(--sl)}
 .spdash .msrk>div{grid-template-columns:62px minmax(0,1.6fr) 74px minmax(120px,1fr) 70px}
 @media(max-width:600px){.spdash .msrk>div{grid-template-columns:52px minmax(0,1fr) 60px 64px}.spdash .msrk>div>span:nth-child(4){display:none}}
@@ -468,8 +470,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797540346"></script>
-<script>(function(){var V='1797540346';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797540482"></script>
+<script>(function(){var V='1797540482';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -495,8 +497,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797540346"></script>
-<script src="../js/visor.js?v=1797540346"></script>
+<script src="../js/envio.js?v=1797540482"></script>
+<script src="../js/visor.js?v=1797540482"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1575,7 +1577,7 @@ async function telaMsPainel(id){abas('tabSim');clearInterval(SIMTICK);
   const segQ=S.filter(s=>s.segundos>0),tq=segQ.length?segQ.reduce((t,s)=>t+s.segundos,0)/segQ.reduce((t,s)=>t+s.questoes,0):null;
   const tqTxt=v=>v==null?'—':v>=60?`${Math.floor(v/60)}min${String(Math.round(v%60)).padStart(2,'0')}`:`${Math.round(v)}s`;
   const chips=L=>{const f=k=>L.filter(k).length;return `<div class="sdchips"><div style="--c:#3ddc84"><b>${f(s=>pc(s)>=70)}</b><span>70% ou mais</span></div><div style="--c:#f6c343"><b>${f(s=>pc(s)>=50&&pc(s)<70)}</b><span>50 a 69%</span></div><div style="--c:#ff6b6b"><b>${f(s=>pc(s)<50)}</b><span>abaixo de 50%</span></div></div>`;};
-  const hb=L=>`<div class="sdhb">${L.map(m=>`<div><span>${esc(m.m)}</span><em>${spN(m.v,0)}%</em><i><b style="width:${m.v}%;background:${m.v>=60?'linear-gradient(90deg,#2f9bd8,#7fd6ff)':'linear-gradient(90deg,#e0a800,#ffd84d)'}"></b></i></div>`).join('')}</div>`;
+  const hb=L=>`<div class="sdhb">${L.map(m=>`<div><span>${esc(m.m)}</span><em>${m.x?`<small class="msx">${m.x.a}/${m.x.q}</small>`:''}${spN(m.v,0)}%</em><i><b style="width:${m.v}%;background:${m.v>=60?'linear-gradient(90deg,#2f9bd8,#7fd6ff)':'linear-gradient(90deg,#e0a800,#ffd84d)'}"></b></i></div>`).join('')}</div>`;
   const quem=EXMODO?'DO ALUNO':'SEU';
   let html;
   if(id==null){
@@ -1583,7 +1585,7 @@ async function telaMsPainel(id){abas('tabSim');clearInterval(SIMTICK);
     const melhor=S.reduce((a,b)=>pc(b)>pc(a)?b:a),comp=S.filter(s=>s.tipo==='completo').length;
     const ult3=msSoma(S.slice(-3));
     const M=mG.map(m=>({m,eu:msPct(ult3[m]),turma:msPct(geral[m])}));
-    const ord=mG.map(m=>({m,v:msPct(geral[m])})).sort((a,b)=>b.v-a.v);
+    const ord=mG.map(m=>({m,v:msPct(geral[m]),x:geral[m]})).sort((a,b)=>b.v-a.v);
     const tend=mG.filter(m=>ult3[m]&&geral[m]&&n>=4).map(m=>({m,d:msPct(ult3[m])-msPct(geral[m])})).sort((a,b)=>a.d-b.d);
     const atn=(tend.length?tend:ord.slice().reverse().map(x=>({m:x.m,d:x.v-med}))).slice(0,6);
     const cols=S.slice(-14);
@@ -1601,9 +1603,9 @@ async function telaMsPainel(id){abas('tabSim');clearInterval(SIMTICK);
         <div class="sdp c8"><div class="sdt"><b>Desempenho por matéria</b><span><i class="ly"></i>ÚLTIMOS 3 SIMULADOS <i class="lb"></i>MÉDIA GERAL</span></div>${spBarras(M,true)}</div>
         <div class="sdp c4"><div class="sdt"><b>${tend.length?'Tendência recente':'Pontos de atenção'}</b><span>${tend.length?'ÚLTIMOS 3 × MÉDIA GERAL':'MATÉRIA × SUA MÉDIA GERAL'}</span></div>
           <div class="sdat">${atn.map(x=>`<div><b style="color:${x.d<0?'#ffb347':'#3ddc84'}">${x.d>0?'+':''}${spN(x.d,0)}<small>p.p.</small></b><span>${esc(x.m)}</span><i style="background:${x.d<0?'#ffb347':'#3ddc84'}"></i></div>`).join('')||'<p class="sdl">Sem dados ainda.</p>'}</div></div>
-        <div class="sdp c8"><div class="sdt"><b>Mapa dos simulados</b><span>% DE ACERTO POR MATÉRIA EM CADA SIMULADO${n>cols.length?' · OS '+cols.length+' MAIS RECENTES':''}</span></div>
+        <div class="sdp c8"><div class="sdt"><b>Mapa dos simulados</b><span>% DE ACERTO E ACERTOS/QUESTÕES POR MATÉRIA EM CADA SIMULADO${n>cols.length?' · OS '+cols.length+' MAIS RECENTES':''}</span></div>
           <div class="mshm" style="--n:${cols.length}"><span></span>${cols.map(s=>`<b class="cl" data-ms="${s.id}" title="${esc(msNome(s))}">${msData(s)}</b>`).join('')}
-          ${mG.map(m=>`<span>${esc(SPAB[m]||m)}</span>${cols.map(s=>{const v=msDisc(s)[m],p=msPct(v);return p==null?'<i class="vz"></i>':`<i style="--c:${spCor(p)}" title="${esc(m)} · ${esc(msNome(s))} · ${v.a}/${v.q}">${spN(p,0)}</i>`;}).join('')}`).join('')}</div>
+          ${mG.map(m=>`<span>${esc(SPAB[m]||m)}</span>${cols.map(s=>{const v=msDisc(s)[m],p=msPct(v);return p==null?'<i class="vz"></i>':`<i style="--c:${spCor(p)}" title="${esc(m)} · ${esc(msNome(s))} · acertou ${v.a} de ${v.q}">${spN(p,0)}%<small>${v.a}/${v.q}</small></i>`;}).join('')}`).join('')}</div>
           <div class="sdleg"><span><i style="background:#3ddc84"></i>75% ou mais</span><span><i style="background:#b6d93b"></i>60 a 74%</span><span><i style="background:#ffb347"></i>45 a 59%</span><span><i style="background:#ff6b6b"></i>abaixo de 45%</span></div></div>
         <div class="sdp c4"><div class="sdt"><b>Matérias</b><span>MÉDIA GERAL · DA MELHOR PARA A PIOR</span></div>${hb(ord)}</div>
         <div class="sdp c4"><div class="sdt"><b>Tempo</b><span>POR QUESTÃO EM CADA SIMULADO</span></div>
@@ -1619,7 +1621,7 @@ async function telaMsPainel(id){abas('tabSim');clearInterval(SIMTICK);
     const rk=S.slice().sort((a,b)=>pc(b)-pc(a)).indexOf(s)+1,prev=S[i-1];
     const ms=MSORD.filter(m=>dS[m]).concat(Object.keys(dS).filter(m=>!MSORD.includes(m)));
     const M=ms.map(m=>({m,eu:msPct(dS[m]),turma:msPct(oS[m])}));
-    const ord=ms.map(m=>({m,v:msPct(dS[m])})).sort((a,b)=>b.v-a.v);
+    const ord=ms.map(m=>({m,v:msPct(dS[m]),x:dS[m]})).sort((a,b)=>b.v-a.v);
     const atn0=M.filter(m=>m.turma!=null).map(m=>({m:m.m,d:m.eu-m.turma})),perdeu=atn0.some(x=>x.d<0),atn=atn0.sort((a,b)=>perdeu?a.d-b.d:b.d-a.d).slice(0,6);
     html=`<div class="sdh"><div class="sdlogo"><img src="/img/icones/correcao_de_simulado.webp" alt=""></div><div><h2>${esc(msNome(s))} · ${EXMODO?'análise do aluno':'Minha análise'}</h2>
         <p><i class="live"></i>${new Date(s.inicio).toLocaleDateString('pt-BR')} · ${s.tipo==='completo'?'COMPLETO':'MICROSIMULADO'}${vNome(s.vestibular)?' · '+esc(vNome(s.vestibular)).toUpperCase():''} · ${s.questoes} QUESTÕES</p></div>
@@ -1825,8 +1827,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797540346" defer></script>
-<script src="../js/gamificacao.js?v=1797540346" defer></script>
-<script src="../js/menu.js?v=1797540346" defer></script>
+<script src="../js/presenca.js?v=1797540482" defer></script>
+<script src="../js/gamificacao.js?v=1797540482" defer></script>
+<script src="../js/menu.js?v=1797540482" defer></script>
 </body>
 </html>
