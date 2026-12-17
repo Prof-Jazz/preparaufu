@@ -292,7 +292,12 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .spcont{margin:0;font-size:14px}
 .spcor{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}.spcor span{border-radius:10px;padding:5px 4px;text-align:center;display:flex;flex-direction:column;line-height:1.2}.spcor span b{font-size:11px;opacity:.75}.spcor span i{font:800 16px var(--body);font-style:normal}.spcor span em{font-size:11.5px;font-style:normal;opacity:.85}
 .spcor .ok{background:rgba(27,175,122,.16);color:#1BAF7A}.spcor .err{background:rgba(229,72,77,.14);color:#E5484D}
-.spadm{display:flex;flex-direction:column}.spar{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.spar:first-child{border-top:0}.spar small{display:block;color:var(--muted);font-size:12.5px}.spenv{font-size:13px;color:var(--muted)}.spenv b{color:var(--ink)}
+.spadm{display:flex;flex-direction:column;gap:14px}.spar{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}.spar.off{opacity:.75}
+.spah{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.spah h4{margin:0;font:800 19px var(--display);line-height:1.25}.spoff{color:#e11d48;font-size:12.5px;font-weight:700}.spah .spst{flex:none}
+.spak{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.spak>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.spak span{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.spak b{font:800 15px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.spak small{font-size:12.5px;color:var(--muted)}
+.spaf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.sppend{font-size:13px;color:#E8A317;font-weight:600}.spokk{font-size:13px;color:#1BAF7A;font-weight:600}
+@media (max-width:760px){.spak{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .spgres{display:flex;align-items:center;gap:14px;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.spgres p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}.spgres p b{color:var(--ink)}
 .sptn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sptn label{display:flex;align-items:center;gap:8px;font-weight:600}.sptn input[type=number]{width:80px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.sptn .spcola{flex-basis:100%}.spxl{display:flex;gap:8px;flex-wrap:wrap}.spxl .ico3d{width:20px;height:20px}
 .sptb{max-height:56vh;overflow:auto;border:1px solid var(--line);border-radius:12px}.sptr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:7px 12px;border-top:1px solid var(--line)}.sptr:first-child{border-top:0}.sptr:nth-child(even){background:rgba(127,127,127,.06)}
@@ -303,7 +308,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .spfx{display:flex;flex-direction:column;gap:6px}.spfxl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.spfxl input{width:72px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.spfxl select{flex:1;min-width:160px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.spfxl .btn,.spfx>.btn{padding:6px 12px;align-self:flex-start}
 .dlg textarea{font:500 15px var(--body);padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);resize:vertical}.spat{display:flex;gap:8px;align-items:center;font-weight:600}
 .spres{display:flex;flex-direction:column;max-height:60vh;overflow:auto}.sprh,.sprl{display:grid;grid-template-columns:44px minmax(0,1fr) 70px 120px auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.sprh{font-size:12px;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:700}.sprl small{display:block;color:var(--muted);font-size:12px}.sprl.fora{opacity:.7}
-@media (max-width:640px){.spar{grid-template-columns:1fr}.sprh{display:none}.sprl{grid-template-columns:40px 1fr;}.sprl>span:nth-child(n+3){grid-column:2}}
+@media (max-width:640px){.sprh{display:none}.sprl{grid-template-columns:40px 1fr;}.sprl>span:nth-child(n+3){grid-column:2}}
 .dlg{position:fixed;inset:0;z-index:60;background:rgba(5,8,18,.6);display:flex;align-items:flex-start;justify-content:center;padding:30px 14px;overflow:auto}
 .dlg .box{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .dlg .top{padding:18px 20px;background:var(--c);color:#fff}.dlg .top h3{margin:0;font:800 21px var(--display)}.dlg .top p{margin:2px 0 0;opacity:.92}
@@ -413,8 +418,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797480653"></script>
-<script>(function(){var V='1797480653';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797481088"></script>
+<script>(function(){var V='1797481088';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -1238,12 +1243,12 @@ async function telaSpAdmin(){abas('tabSpA');clearInterval(SIMTICK);$('app').inne
   const agora=Date.now();
   $('app').innerHTML=`<div class="gm-hero" style="background:linear-gradient(120deg,#0b1f3a 0%,#16304F 45%,#3A8CCB 100%)"><img class="big" src="/img/trofeus/512/diad-1-batismo.webp" alt=""><div><h2>Simulados PREPARA UFU</h2><p>Crie o simulado com a data e a hora de abertura e de encerramento, suba a prova e a resolução em PDF e cole o gabarito. Os alunos (Assessoria, Curso de Matemática e assessoria individual) veem na aba Simulados.</p></div></div>
     ${REAL_ADMIN?'<div style="margin:0 0 14px"><button class="btn pri" id="spNovo">+ Novo simulado</button></div>':''}
-    <div class="card">${S.length?`<div class="spadm">${S.map(s=>{const a=new Date(s.abre)<=agora,f=new Date(s.fecha)<=agora,c=C[s.id]||[0,0];
+    ${S.length?`<div class="spadm">${S.map(s=>{const a=new Date(s.abre)<=agora,f=new Date(s.fecha)<=agora,c=C[s.id]||[0,0];
       const pend=[(!s.nq||(REAL_ADMIN&&(!GI[s.id]||GI[s.id].includes('?'))))&&'gabarito incompleto',!s.prova&&'sem prova',!s.resolucao&&'sem resolução'].filter(Boolean);
-      return `<div class="spar"><div><b>${esc(s.titulo)}</b><small>${spQuando(s.abre)} → ${spQuando(s.fecha)} · ${s.nq||0} questões${s.ativo?'':' · <span style="color:#e11d48">desativado</span>'}</small>${pend.length?`<small style="color:#E8A317">Falta: ${pend.join(', ')}</small>`:''}</div>
-        <span class="spst ${!a?'fut':!f?'on':'fim'}">${!a?'Ainda não abriu':!f?'Aberto':'Encerrado'}</span>
-        <span class="spenv"><b>${c[0]}</b> no prazo${c[1]?` · ${c[1]} depois`:''}</span>
-        <span class="spbt"><button class="btn" data-res="${s.id}">Resultados</button>${REAL_ADMIN?`<button class="btn" data-ed="${s.id}">Editar</button>`:''}</span></div>`;}).join('')}</div>`:'<p class="pend" style="margin:0">Nenhum simulado criado ainda.</p>'}</div>`;
+      const dia=x=>{const t=new Date(x);const w=t.toLocaleDateString('pt-BR',{weekday:'long'}).replace('-feira','');return `<b>${w.charAt(0).toUpperCase()+w.slice(1)}, ${dm(t)}</b><small>às ${t.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small>`;};
+      return `<div class="spar${s.ativo?'':' off'}"><div class="spah"><div><h4>${esc(s.titulo)}</h4>${s.ativo?'':'<small class="spoff">Escondido dos alunos</small>'}</div><span class="spst ${!a?'fut':!f?'on':'fim'}">${!a?'Ainda não abriu':!f?'Aberto':'Encerrado'}</span></div>
+        <div class="spak"><div><span>Abre</span>${dia(s.abre)}</div><div><span>Encerra</span>${dia(s.fecha)}</div><div><span>Questões</span><b>${s.nq||0}</b><small>${s.alts===5?'A a E':'A a D'}</small></div><div><span>Envios</span><b>${c[0]} no prazo</b><small>${c[1]?c[1]+' depois do prazo':'nenhum depois'}</small></div></div>
+        <div class="spaf">${pend.length?`<span class="sppend">Falta: ${pend.join(', ')}</span>`:'<span class="spokk">Tudo pronto: prova, gabarito e resolução</span>'}<span class="spbt"><button class="btn" data-res="${s.id}">Resultados</button>${REAL_ADMIN?`<button class="btn pri" data-ed="${s.id}">Editar</button>`:''}</span></div></div>`;}).join('')}</div>`:'<div class="card"><p class="pend" style="margin:0">Nenhum simulado criado ainda.</p></div>'}`;
   if($('spNovo'))$('spNovo').onclick=()=>spEdita(null);
   $('app').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>spEdita(S.find(x=>x.id==b.dataset.ed)));
   $('app').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>spResultados(S.find(x=>x.id==b.dataset.res)));}
@@ -1548,8 +1553,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797480653" defer></script>
-<script src="../js/gamificacao.js?v=1797480653" defer></script>
-<script src="../js/menu.js?v=1797480653" defer></script>
+<script src="../js/presenca.js?v=1797481088" defer></script>
+<script src="../js/gamificacao.js?v=1797481088" defer></script>
+<script src="../js/menu.js?v=1797481088" defer></script>
 </body>
 </html>
