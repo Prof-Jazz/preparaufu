@@ -468,8 +468,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797539757"></script>
-<script>(function(){var V='1797539757';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797539831"></script>
+<script>(function(){var V='1797539831';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -495,8 +495,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797539757"></script>
-<script src="../js/visor.js?v=1797539757"></script>
+<script src="../js/envio.js?v=1797539831"></script>
+<script src="../js/visor.js?v=1797539831"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1546,7 +1546,7 @@ const msPct=v=>v&&v.q?100*v.a/v.q:null;
 const msNome=s=>s.titulo||(s.tipo==='completo'?'Simulado completo':'Microsimulado');
 const msData=s=>new Date(s.inicio).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
 function spLinha(P,hl){/* P: [{v,rot}] em ordem cronológica; média móvel de 3 tracejada; hl = índice destacado */
-  const W=640,H=230,pl=34,pb=34,pt=16,n=P.length,x=i=>n<2?pl+(W-pl-14)/2:pl+(W-pl-14)*i/(n-1),y=v=>pt+(H-pt-pb)*(1-v/100);let g='';
+  const W=640,H=230,pl=34,pb=34,pt=16,n=P.length,x=i=>n<2?pl+(W-pl-30)/2:pl+(W-pl-30)*i/(n-1),y=v=>pt+(H-pt-pb)*(1-v/100);let g='';
   [0,25,50,75,100].forEach(v=>{g+=`<line x1="${pl}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}" class="gr"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" class="ax">${v}%</text>`;});
   if(!n)return `<svg viewBox="0 0 ${W} ${H}" class="spsvg">${g}</svg>`;
   const pts=P.map((p,i)=>[x(i),y(p.v)]);const curva=Q=>{let d=`M${Q[0][0]} ${Q[0][1]}`;for(let i=1;i<Q.length;i++){const [x0,y0]=Q[i-1],[x1,y1]=Q[i],c=(x1-x0)/2;d+=` C${x0+c} ${y0} ${x1-c} ${y1} ${x1} ${y1}`;}return d;};
@@ -1620,7 +1620,7 @@ async function telaMsPainel(id){abas('tabSim');clearInterval(SIMTICK);
     const ms=MSORD.filter(m=>dS[m]).concat(Object.keys(dS).filter(m=>!MSORD.includes(m)));
     const M=ms.map(m=>({m,eu:msPct(dS[m]),turma:msPct(oS[m])}));
     const ord=ms.map(m=>({m,v:msPct(dS[m])})).sort((a,b)=>b.v-a.v);
-    const atn=M.filter(m=>m.turma!=null).map(m=>({m:m.m,d:m.eu-m.turma})).sort((a,b)=>a.d-b.d).slice(0,6);
+    const atn0=M.filter(m=>m.turma!=null).map(m=>({m:m.m,d:m.eu-m.turma})),perdeu=atn0.some(x=>x.d<0),atn=atn0.sort((a,b)=>perdeu?a.d-b.d:b.d-a.d).slice(0,6);
     html=`<div class="sdh"><div class="sdlogo">PU</div><div><h2>${esc(msNome(s))} · ${EXMODO?'análise do aluno':'Minha análise'}</h2>
         <p><i class="live"></i>${new Date(s.inicio).toLocaleDateString('pt-BR')} · ${s.tipo==='completo'?'COMPLETO':'MICROSIMULADO'}${vNome(s.vestibular)?' · '+esc(vNome(s.vestibular)).toUpperCase():''} · ${s.questoes} QUESTÕES</p></div>
         <div class="sdact"><button class="sdb" id="msGeral">Visão geral</button><button class="sdb" id="msVolta">‹ Voltar</button></div></div>
@@ -1634,7 +1634,7 @@ async function telaMsPainel(id){abas('tabSim');clearInterval(SIMTICK);
         <div class="sdp c4"><div class="sdt"><b>Aproveitamento</b><span>NESTE SIMULADO</span></div>${spGauge(p,mOut==null?'DE ACERTO':`SUA MÉDIA: ${spN(mOut,0)}%`)}
           <div class="sdmini"><div><span>Acertos</span><b style="color:#3ddc84">${s.acertos}</b></div><div><span>Erros</span><b style="color:#ff6b6b">${s.questoes-s.acertos}</b></div><div><span>Questões</span><b>${s.questoes}</b></div></div></div>
         <div class="sdp c8"><div class="sdt"><b>Evolução</b><span>ESTE SIMULADO EM DESTAQUE</span></div>${spLinha(S.map(z=>({v:pc(z),rot:msData(z),t:msNome(z)})),i)}</div>
-        <div class="sdp c4"><div class="sdt"><b>Onde mais perdeu</b><span>EM RELAÇÃO À SUA MÉDIA</span></div><div class="sdat">${atn.map(x=>`<div><b style="color:${x.d<0?'#ffb347':'#3ddc84'}">${x.d>0?'+':''}${spN(x.d,0)}<small>p.p.</small></b><span>${esc(x.m)}</span><i style="background:${x.d<0?'#ffb347':'#3ddc84'}"></i></div>`).join('')||'<p class="sdl">Registre mais simulados para comparar.</p>'}</div></div>
+        <div class="sdp c4"><div class="sdt"><b>${perdeu||!atn.length?'Onde mais perdeu':'Onde mais avançou'}</b><span>EM RELAÇÃO À SUA MÉDIA</span></div><div class="sdat">${atn.map(x=>`<div><b style="color:${x.d<0?'#ffb347':'#3ddc84'}">${x.d>0?'+':''}${spN(x.d,0)}<small>p.p.</small></b><span>${esc(x.m)}</span><i style="background:${x.d<0?'#ffb347':'#3ddc84'}"></i></div>`).join('')||'<p class="sdl">Registre mais simulados para comparar.</p>'}</div></div>
         <div class="sdp c12"><div class="sdt"><b>Matérias</b><span>NESTE SIMULADO · DA MELHOR PARA A PIOR</span></div>${hb(ord).replace('class="sdhb"','class="sdhb ms2"')}</div>
       </div>`;
   }
@@ -1825,8 +1825,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797539757" defer></script>
-<script src="../js/gamificacao.js?v=1797539757" defer></script>
-<script src="../js/menu.js?v=1797539757" defer></script>
+<script src="../js/presenca.js?v=1797539831" defer></script>
+<script src="../js/gamificacao.js?v=1797539831" defer></script>
+<script src="../js/menu.js?v=1797539831" defer></script>
 </body>
 </html>
