@@ -294,7 +294,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .spcor .ok{background:rgba(27,175,122,.16);color:#1BAF7A}.spcor .err{background:rgba(229,72,77,.14);color:#E5484D}
 .spadm{display:flex;flex-direction:column}.spar{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.spar:first-child{border-top:0}.spar small{display:block;color:var(--muted);font-size:12.5px}.spenv{font-size:13px;color:var(--muted)}.spenv b{color:var(--ink)}
 .spgres{display:flex;align-items:center;gap:14px;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.spgres p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}.spgres p b{color:var(--ink)}
-.sptn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sptn label{display:flex;align-items:center;gap:8px;font-weight:600}.sptn input[type=number]{width:80px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.sptn .spcola{flex-basis:100%}
+.sptn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sptn label{display:flex;align-items:center;gap:8px;font-weight:600}.sptn input[type=number]{width:80px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.sptn .spcola{flex-basis:100%}.spxl{display:flex;gap:8px;flex-wrap:wrap}.spxl .ico3d{width:20px;height:20px}
 .sptb{max-height:56vh;overflow:auto;border:1px solid var(--line);border-radius:12px}.sptr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:7px 12px;border-top:1px solid var(--line)}.sptr:first-child{border-top:0}.sptr:nth-child(even){background:rgba(127,127,127,.06)}
 .sptr .spn{width:26px;font:800 14px var(--body);color:var(--muted)}.sptr select{width:190px;font:500 14px var(--body);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .spl{display:flex;align-items:center;gap:5px}.spl small{width:58px;font-size:12px;color:var(--muted)}.spl button{width:34px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13.5px var(--body);cursor:pointer}.spl button.on{background:#1BAF7A;border-color:#1BAF7A;color:#fff}.spl button.anu{border-style:dashed;color:var(--muted)}.spl button.anu.on{background:#E8A317;border-color:#E8A317;color:#fff}
@@ -413,8 +413,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797480390"></script>
-<script>(function(){var V='1797480390';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797480653"></script>
+<script>(function(){var V='1797480653';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -1259,6 +1259,8 @@ function spTabela(R0,alts,ok){let R=R0.map(r=>({...r}));const L=(alts===5?['A','
   const d=document.createElement('div');d.className='dlg spdlg sptab';
   d.innerHTML=`<div class="box" style="--c:#16304F;max-width:720px"><div class="top"><h3>Gabarito</h3><p>Cada questão com a matéria e a letra certa. X = anulada (vale para todos).</p></div><div class="bd">
     <div class="sptn"><label>Número de questões <input type="number" id="stN" min="1" max="200" value="${R.length||65}"></label><button class="btn" type="button" id="stNok">Montar a tabela</button>
+      <span class="spxl"><button class="btn" type="button" id="stXl">${ICO3('planilha')} Importar planilha do Excel</button><button class="btn" type="button" id="stMod">Baixar modelo</button><input type="file" id="stArq" accept=".xlsx,.xls,.csv" hidden></span>
+      <p class="pend" id="stXlMsg" style="margin:0;flex-basis:100%"></p>
       <details class="spcola"><summary>Colar as letras de uma vez</summary><input id="stCola" placeholder="Ex.: ABDCA… na ordem das questões"><button class="btn" type="button" id="stColaOk">Preencher</button></details></div>
     <p class="pend" style="margin:0">Escolha a matéria na primeira questão de cada bloco: as questões de baixo acompanham.</p>
     <div class="sptb" id="stTb"></div><p class="spcont" id="stCont"></p>
@@ -1280,9 +1282,45 @@ function spTabela(R0,alts,ok){let R=R0.map(r=>({...r}));const L=(alts===5?['A','
     while(R.length<n)R.push({m:R.length?R[R.length-1].m:'',g:'',ge:''});R=R.slice(0,n);desenha();};
   d.querySelector('#stColaOk').onclick=()=>{const t=spLeGab(d.querySelector('#stCola').value);if(!t)return;
     while(R.length<t.length)R.push({m:R.length?R[R.length-1].m:'',g:'',ge:''});[...t].forEach((c,i)=>{if(c!=='?')R[i].g=c;});d.querySelector('#stN').value=R.length;desenha();};
+  /* Importar do Excel (pedido do Prof. Jazz, 17/12): colunas Questão | Matéria | Gabarito (| Espanhol). Inglês e Espanhol com o mesmo número
+     viram "Língua estrangeira" com as duas letras. Cabeçalho é opcional (sem ele: 1ª coluna número, 2ª matéria, 3ª letra). */
+  const xmsg=(t,c)=>{const e=d.querySelector('#stXlMsg');e.innerHTML=t;e.style.color=c||'';};
+  d.querySelector('#stXl').onclick=()=>d.querySelector('#stArq').click();
+  d.querySelector('#stMod').onclick=async()=>{try{await spXlsx();}catch(e){xmsg('Não consegui carregar o Excel agora.','#e11d48');return;}
+    const L=[['Questão','Matéria','Gabarito','Espanhol (só língua estrangeira)']];const ex=[['Português',10],['Literatura',5],['Língua estrangeira',5],['Matemática',10],['Biologia',5],['Física',5],['Química',5],['Geografia',5],['História',5],['Filosofia',5],['Sociologia',5]];
+    let n=1;ex.forEach(([m,k])=>{for(let i=0;i<k;i++)L.push([n++,m,'','']);});
+    const ws=XLSX.utils.aoa_to_sheet(L);ws['!cols']=[{wch:9},{wch:20},{wch:10},{wch:30}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Gabarito');XLSX.writeFile(wb,'Modelo gabarito - Simulados PREPARA UFU.xlsx');};
+  d.querySelector('#stArq').onchange=async e=>{const arq=e.target.files[0];e.target.value='';if(!arq)return;xmsg('Lendo a planilha…');
+    try{await spXlsx();const wb=XLSX.read(await arq.arrayBuffer(),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];
+      const res=spDoExcel(XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''}),L);
+      if(!res.R.length){xmsg('Não encontrei questões na planilha. Use as colunas Questão, Matéria e Gabarito (baixe o modelo).','#e11d48');return;}
+      R=res.R;d.querySelector('#stN').value=R.length;desenha();
+      xmsg(`<b>${R.length} questões importadas.</b> Confira a tabela antes de concluir.${res.av.length?'<br><span style="color:#E8A317">'+res.av.map(esc).join('<br>')+'</span>':''}`,res.av.length?'':'#1BAF7A');}
+    catch(err){xmsg('Não consegui ler este arquivo: '+esc(err.message||String(err)),'#e11d48');}};
   d.querySelector('#stC').onclick=()=>d.remove();
   d.querySelector('#stOk').onclick=()=>{d.remove();ok(R);};
   if(!R.length)d.querySelector('#stNok').click();else desenha();}
+let XLSXP=null;
+function spXlsx(){if(window.XLSX)return Promise.resolve();if(XLSXP)return XLSXP;XLSXP=new Promise((ok,er)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=ok;sc.onerror=()=>{XLSXP=null;er(new Error('falha ao carregar'));};document.head.appendChild(sc);});return XLSXP;}
+const spSemAc=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function spMatNome(t){const x=spSemAc(t);if(!x)return '';
+  const M=[['lingua estrangeira','Língua estrangeira'],['estrangeira','Língua estrangeira'],['lem','Língua estrangeira'],['ingl','Inglês'],['espan','Espanhol'],['literat','Literatura'],['portug','Português'],['lingua portuguesa','Português'],['matem','Matemática'],['biolog','Biologia'],['fisic','Física'],['quimic','Química'],['geogr','Geografia'],['histor','História'],['filos','Filosofia'],['sociol','Sociologia']];
+  const f=M.find(([k])=>x===k||x.startsWith(k));return f?f[1]:'';}
+function spDoExcel(rows,L){const av=[];rows=rows.filter(r=>r.some(c=>String(c).trim()!==''));if(!rows.length)return {R:[],av};
+  let cQ=0,cM=1,cG=2,cE=-1,ini=0;const h=rows[0].map(spSemAc);
+  if(h.some(c=>/quest|gabar|resp|mater|disc/.test(c))){ini=1;h.forEach((c,i)=>{if(/^(n|no|num|numero|quest)/.test(c)&&!/gabar/.test(c))cQ=i;else if(/mater|disc/.test(c))cM=i;else if(/espan/.test(c))cE=i;else if(/gabar|resp|letra|ingl/.test(c))cG=i;});}
+  const P={};let ultM='',seq=0;const letra=v=>{const t=spSemAc(v).toUpperCase();if(/^(X|N|\*|ANULADA)$/.test(t))return '*';return /^[A-E]$/.test(t)?t:'';};
+  rows.slice(ini).forEach((r,k)=>{let n=parseInt(String(r[cQ]).replace(/\D/g,''),10);if(!n){n=++seq;}else seq=n;
+    const mRaw=String(r[cM]??'').trim(),m=mRaw?spMatNome(mRaw):ultM;if(mRaw&&!m)av.push(`Linha ${k+1+ini}: não reconheci a matéria "${mRaw}" (escolha na tabela).`);if(m)ultM=m;
+    const g=letra(r[cG]),ge=cE>=0?letra(r[cE]):'';if(String(r[cG]).trim()&&!g)av.push(`Questão ${n}: "${r[cG]}" não é uma letra válida.`);
+    if(g&&!L.includes(g==='*'?'X':g))av.push(`Questão ${n}: letra ${g} não existe com ${L.length-1} alternativas.`);
+    const q=P[n]=P[n]||{m:'',g:'',ge:''};
+    if(m==='Espanhol'&&q.m){q.m='Língua estrangeira';q.ge=g;}            // Inglês e Espanhol com o mesmo número
+    else if(m==='Inglês'&&q.m==='Espanhol'){q.ge=q.g;q.g=g;q.m='Língua estrangeira';}
+    else{q.m=m||q.m;q.g=g||q.g;if(ge)q.ge=ge;}});
+  const max=Math.max(0,...Object.keys(P).map(Number));const R=[];
+  for(let i=1;i<=max;i++){const q=P[i]||{m:'',g:'',ge:''};if(!P[i])av.push(`Questão ${i} não está na planilha.`);if(q.ge&&q.m!=='Língua estrangeira')q.m='Língua estrangeira';R.push(q);}
+  return {R,av:av.slice(0,12)};}
 async function spEdita(s){const novo=!s;let g={letras:'',letras_esp:''};
   if(s){const r=await SB.from('sp_gabaritos').select('*').eq('sim',s.id).maybeSingle();if(r.data)g=r.data;}
   else{const ab=new Date();ab.setDate(ab.getDate()+((5-ab.getDay()+7)%7||7));ab.setHours(23,59,0,0);const fe=new Date(ab);fe.setDate(fe.getDate()+3);
@@ -1510,8 +1548,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797480390" defer></script>
-<script src="../js/gamificacao.js?v=1797480390" defer></script>
-<script src="../js/menu.js?v=1797480390" defer></script>
+<script src="../js/presenca.js?v=1797480653" defer></script>
+<script src="../js/gamificacao.js?v=1797480653" defer></script>
+<script src="../js/menu.js?v=1797480653" defer></script>
 </body>
 </html>
