@@ -212,3 +212,7 @@ end $$;
 revoke all on function public.sp_enviar(bigint,text,text,int,timestamptz,timestamptz,int,int,boolean,text) from public, anon;
 grant execute on function public.sp_lista(text), public.sp_enviar(bigint,text,text,int,timestamptz,timestamptz,int,int,boolean,text),
   public.sp_correcao(bigint,text), public.sp_resultados(bigint), public.sp_apagar_envio(bigint,text), public.sp_pode_baixar(text), public.sp_quem(text) to authenticated;
+
+-- 17/12/2026: simulado enviado depois do encerramento também não conta no Ranking da turma (só no desempenho do aluno).
+-- Aplicado em ranking_turma: no CTE "ses" foi acrescentado
+--   and not exists(select 1 from sp_envios v where v.sessao_id = s.id and not v.no_prazo)
