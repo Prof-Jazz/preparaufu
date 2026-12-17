@@ -315,7 +315,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .spl{display:flex;align-items:center;gap:5px}.spl small{width:58px;font-size:12px;color:var(--muted)}.spl button{width:34px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13.5px var(--body);cursor:pointer}.spl button.on{background:#1BAF7A;border-color:#1BAF7A;color:#fff}.spl button.anu{border-style:dashed;color:var(--muted)}.spl button.anu.on{background:#E8A317;border-color:#E8A317;color:#fff}
 .sptr.le .spe{flex-basis:100%;padding-left:240px}@media (max-width:640px){.sptr.le .spe{padding-left:0}.sptr select{width:100%}}
 .spdash{--sb:#0d1a38;--sp:#17305f;--sl:rgba(122,170,255,.22);--sm:#9fb6e0;--sy:#ffd84d;--sbl:#7fd6ff;background:radial-gradient(1200px 500px at 10% -10%,#1d3c7a 0,transparent 60%),linear-gradient(180deg,#0f2147,#0b1733);border:1px solid var(--sl);border-radius:22px;padding:18px;color:#e8f0ff;font-family:var(--body)}
-.spdash .sdh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 4px 14px;border-bottom:1px solid var(--sl);margin-bottom:14px}.spdash .sdlogo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#ffd84d,#e0a800);color:#0d1a38;font:900 16px var(--display);display:grid;place-items:center}
+.spdash .sdh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 4px 14px;border-bottom:1px solid var(--sl);margin-bottom:14px}.spdash .sdlogo{width:54px;height:54px;flex:none;display:grid;place-items:center}.spdash .sdlogo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .spdash .sdh h2{margin:0;font:800 20px var(--display);color:#fff}.spdash .sdh p{margin:3px 0 0;font:600 11.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--sm)}
 .spdash .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:6px;box-shadow:0 0 8px #3ddc84}
 .spdash .sdact{margin-left:auto;display:flex;gap:8px;align-items:center}.spdash .sdact select{background:var(--sp);color:#fff;border:1px solid var(--sl);border-radius:10px;padding:8px 10px;font:600 14px var(--body);max-width:280px}
@@ -468,8 +468,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797539831"></script>
-<script>(function(){var V='1797539831';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797540346"></script>
+<script>(function(){var V='1797540346';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -495,8 +495,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797539831"></script>
-<script src="../js/visor.js?v=1797539831"></script>
+<script src="../js/envio.js?v=1797540346"></script>
+<script src="../js/visor.js?v=1797540346"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1504,7 +1504,7 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
   const tot=Math.max(1,T.n||0);
   const alunosSel=adm?RK.filter(r=>r.email):[];
   $('app').innerHTML=`<div class="spdash">
-    <div class="sdh"><div class="sdlogo">PU</div><div><h2>${esc(D.sim.titulo)} · ${temEu?esc(adm?A.nome:'Minha análise'):'Painel da turma'}</h2>
+    <div class="sdh"><div class="sdlogo"><img src="/img/icones/simulado_prepara.webp" alt=""></div><div><h2>${esc(D.sim.titulo)} · ${temEu?esc(adm?A.nome:'Minha análise'):'Painel da turma'}</h2>
       <p><i class="live"></i>${D.sim.encerrado?'ENCERRADO':'EM ANDAMENTO'} · ${new Date(D.sim.fecha).toLocaleDateString('pt-BR')} · ${spN(T.n,0)} ENVIOS NO PRAZO · ${nq} QUESTÕES</p></div>
       <div class="sdact">${adm?`<select id="spSelAl"><option value="">Turma inteira</option>${alunosSel.map(r=>`<option value="${esc(r.email)}"${A&&A.email===r.email?' selected':''}>${r.pos?r.pos+'º · ':''}${esc(r.nome)}</option>`).join('')}</select>`:''}<button class="sdb" id="spVolta">‹ Voltar</button></div></div>
     ${T.n?'':'<div class="sdp"><p class="sdl">Ainda não há envios no prazo. Os gráficos aparecem assim que os alunos enviarem.</p></div>'}
@@ -1587,7 +1587,7 @@ async function telaMsPainel(id){abas('tabSim');clearInterval(SIMTICK);
     const tend=mG.filter(m=>ult3[m]&&geral[m]&&n>=4).map(m=>({m,d:msPct(ult3[m])-msPct(geral[m])})).sort((a,b)=>a.d-b.d);
     const atn=(tend.length?tend:ord.slice().reverse().map(x=>({m:x.m,d:x.v-med}))).slice(0,6);
     const cols=S.slice(-14);
-    html=`<div class="sdh"><div class="sdlogo">PU</div><div><h2>Análise dos ${EXMODO?'simulados do aluno':'meus simulados'}</h2>
+    html=`<div class="sdh"><div class="sdlogo"><img src="/img/icones/correcao_de_simulado.webp" alt=""></div><div><h2>Análise dos ${EXMODO?'simulados do aluno':'meus simulados'}</h2>
         <p><i class="live"></i>${n} SIMULADO${n>1?'S':''} · ${comp} COMPLETO${comp!==1?'S':''} · ${n-comp} MICRO · ${totQ} QUESTÕES RESOLVIDAS</p></div>
         <div class="sdact"><button class="sdb" id="msVolta">‹ Voltar</button></div></div>
       <div class="sdk">${kpi('Acerto médio',`${spN(med)}%`,`${totA} de ${totQ} questões`,'#ffd84d')}
@@ -1621,7 +1621,7 @@ async function telaMsPainel(id){abas('tabSim');clearInterval(SIMTICK);
     const M=ms.map(m=>({m,eu:msPct(dS[m]),turma:msPct(oS[m])}));
     const ord=ms.map(m=>({m,v:msPct(dS[m])})).sort((a,b)=>b.v-a.v);
     const atn0=M.filter(m=>m.turma!=null).map(m=>({m:m.m,d:m.eu-m.turma})),perdeu=atn0.some(x=>x.d<0),atn=atn0.sort((a,b)=>perdeu?a.d-b.d:b.d-a.d).slice(0,6);
-    html=`<div class="sdh"><div class="sdlogo">PU</div><div><h2>${esc(msNome(s))} · ${EXMODO?'análise do aluno':'Minha análise'}</h2>
+    html=`<div class="sdh"><div class="sdlogo"><img src="/img/icones/correcao_de_simulado.webp" alt=""></div><div><h2>${esc(msNome(s))} · ${EXMODO?'análise do aluno':'Minha análise'}</h2>
         <p><i class="live"></i>${new Date(s.inicio).toLocaleDateString('pt-BR')} · ${s.tipo==='completo'?'COMPLETO':'MICROSIMULADO'}${vNome(s.vestibular)?' · '+esc(vNome(s.vestibular)).toUpperCase():''} · ${s.questoes} QUESTÕES</p></div>
         <div class="sdact"><button class="sdb" id="msGeral">Visão geral</button><button class="sdb" id="msVolta">‹ Voltar</button></div></div>
       <div class="sdk">${kpi('Nota',`${s.acertos}<i>/${s.questoes}</i>`,`${spN(p)}% de acerto`,'#ffd84d')}
@@ -1825,8 +1825,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797539831" defer></script>
-<script src="../js/gamificacao.js?v=1797539831" defer></script>
-<script src="../js/menu.js?v=1797539831" defer></script>
+<script src="../js/presenca.js?v=1797540346" defer></script>
+<script src="../js/gamificacao.js?v=1797540346" defer></script>
+<script src="../js/menu.js?v=1797540346" defer></script>
 </body>
 </html>
