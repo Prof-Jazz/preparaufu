@@ -76,6 +76,13 @@ create or replace function public.sp_quem(p_email text) returns text language sq
   select case when p_email is not null and p_email <> '' and public.is_admin() then lower(p_email) else public.eu_email() end
 $$;
 
+-- 17/12: gabarito lançado em tabela pelo professor; '?' = questão ainda sem letra. Só aparece para o aluno com o gabarito completo.
+create or replace function public.sp_gab_ok(p_sim bigint) returns boolean language sql stable security definer set search_path=public as $$
+  select exists(select 1 from sp_simulados s join sp_gabaritos g on g.sim=s.id where s.id=p_sim and s.nq>0 and length(g.letras)>=s.nq
+    and position('?' in left(g.letras,s.nq))=0 and (g.letras_esp is null or position('?' in left(g.letras_esp,s.nq))=0))
+$$;
+grant execute on function public.sp_gab_ok(bigint) to authenticated;
+
 -- Lista para o aluno: simulados ativos, situação, arquivos liberados e o meu resultado (classificação só depois do encerramento)
 create or replace function public.sp_lista(p_email text default null) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare e text := case when coalesce(p_email,'')<>'' and (lower(p_email)=public.eu_email() or public.staff_ve(p_email)) then lower(p_email) else public.eu_email() end; r jsonb;
@@ -86,7 +93,6 @@ begin
       'aberto', now()>=s.abre, 'encerrado', now()>=s.fecha,
       'prova', case when now()>=s.abre then s.prova end,
       'resolucao', case when now()>=s.fecha then s.resolucao end,
-      'tem_esp', (select g.letras_esp is not null and g.letras_esp<>'' from sp_gabaritos g where g.sim=s.id),
       'envio', (select jsonb_build_object('questoes',v.questoes,'acertos',v.acertos,'disc',v.disc,'no_prazo',v.no_prazo,'enviado',v.enviado,'segundos',v.segundos,'lingua',v.lingua) from sp_envios v where v.sim=s.id and v.email=e),
       'classif', case when now()>=s.fecha then (
          select jsonb_build_object('pos', (select 1+count(*) from sp_envios o where o.sim=s.id and o.no_prazo and o.acertos > v.acertos),
@@ -94,7 +100,7 @@ begin
                                    'media', (select round(avg(o.acertos)::numeric,1) from sp_envios o where o.sim=s.id and o.no_prazo),
                                    'no_prazo', v.no_prazo)
          from sp_envios v where v.sim=s.id and v.email=e) end) x
-    from sp_simulados s where s.ativo and s.nq > 0) t;
+    from sp_simulados s where s.ativo and public.sp_gab_ok(s.id)) t;
   return r;
 end $$;
 
@@ -111,7 +117,7 @@ begin
   if now() < s.abre then raise exception 'Este simulado ainda não abriu.'; end if;
   if exists(select 1 from sp_envios where sim=p_sim and email=e) then raise exception 'Você já enviou as respostas deste simulado.'; end if;
   select * into g from sp_gabaritos where sim=p_sim;
-  if not found or length(g.letras) < s.nq or s.nq = 0 then raise exception 'O gabarito deste simulado ainda não foi lançado. Avise o Prof. Jazz.'; end if;
+  if not found or not public.sp_gab_ok(p_sim) then raise exception 'O gabarito deste simulado ainda não foi lançado. Avise o Prof. Jazz.'; end if;
   resp := upper(rpad(coalesce(p_resp,''), s.nq, '-'));
   esp := lower(coalesce(p_lingua,'')) like 'esp%';
   for i in 1..s.nq loop

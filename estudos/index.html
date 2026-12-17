@@ -293,6 +293,12 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .spcor{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}.spcor span{border-radius:10px;padding:5px 4px;text-align:center;display:flex;flex-direction:column;line-height:1.2}.spcor span b{font-size:11px;opacity:.75}.spcor span i{font:800 16px var(--body);font-style:normal}.spcor span em{font-size:11.5px;font-style:normal;opacity:.85}
 .spcor .ok{background:rgba(27,175,122,.16);color:#1BAF7A}.spcor .err{background:rgba(229,72,77,.14);color:#E5484D}
 .spadm{display:flex;flex-direction:column}.spar{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.spar:first-child{border-top:0}.spar small{display:block;color:var(--muted);font-size:12.5px}.spenv{font-size:13px;color:var(--muted)}.spenv b{color:var(--ink)}
+.spgres{display:flex;align-items:center;gap:14px;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.spgres p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}.spgres p b{color:var(--ink)}
+.sptn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sptn label{display:flex;align-items:center;gap:8px;font-weight:600}.sptn input[type=number]{width:80px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.sptn .spcola{flex-basis:100%}
+.sptb{max-height:56vh;overflow:auto;border:1px solid var(--line);border-radius:12px}.sptr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:7px 12px;border-top:1px solid var(--line)}.sptr:first-child{border-top:0}.sptr:nth-child(even){background:rgba(127,127,127,.06)}
+.sptr .spn{width:26px;font:800 14px var(--body);color:var(--muted)}.sptr select{width:190px;font:500 14px var(--body);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.spl{display:flex;align-items:center;gap:5px}.spl small{width:58px;font-size:12px;color:var(--muted)}.spl button{width:34px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13.5px var(--body);cursor:pointer}.spl button.on{background:#1BAF7A;border-color:#1BAF7A;color:#fff}.spl button.anu{border-style:dashed;color:var(--muted)}.spl button.anu.on{background:#E8A317;border-color:#E8A317;color:#fff}
+.sptr.le .spe{flex-basis:100%;padding-left:240px}@media (max-width:640px){.sptr.le .spe{padding-left:0}.sptr select{width:100%}}
 .spgprev p{margin:4px 0;font-size:13.5px}.spgprev .bad{color:#E5484D}.spgprev .warn{color:#E8A317}.spgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;max-height:150px;overflow:auto}.spgl span{border:1px solid var(--line);border-radius:8px;text-align:center;font:700 13px var(--body);padding:3px 0;display:flex;flex-direction:column}.spgl span b{font-size:10.5px;color:var(--muted)}.spgl span.bad{border-color:#E5484D;color:#E5484D}
 .spfx{display:flex;flex-direction:column;gap:6px}.spfxl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.spfxl input{width:72px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.spfxl select{flex:1;min-width:160px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.spfxl .btn,.spfx>.btn{padding:6px 12px;align-self:flex-start}
 .dlg textarea{font:500 15px var(--body);padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);resize:vertical}.spat{display:flex;gap:8px;align-items:center;font-weight:600}
@@ -407,8 +413,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797480034"></script>
-<script>(function(){var V='1797480034';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797480390"></script>
+<script>(function(){var V='1797480390';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -1228,11 +1234,12 @@ async function telaSpAdmin(){abas('tabSpA');clearInterval(SIMTICK);$('app').inne
   const {data,error}=await SB.from('sp_simulados').select('*').order('abre',{ascending:false});
   if(error){$('app').innerHTML=`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;return;}
   const S=data||[];let C={};try{const e=await SB.from('sp_envios').select('sim,no_prazo');(e.data||[]).forEach(x=>{const c=C[x.sim]=C[x.sim]||[0,0];c[x.no_prazo?0:1]++;});}catch(e){}
+  let GI={};if(REAL_ADMIN){try{const gg=await SB.from('sp_gabaritos').select('sim,letras');(gg.data||[]).forEach(x=>GI[x.sim]=x.letras||'');}catch(e){}}
   const agora=Date.now();
   $('app').innerHTML=`<div class="gm-hero" style="background:linear-gradient(120deg,#0b1f3a 0%,#16304F 45%,#3A8CCB 100%)"><img class="big" src="/img/trofeus/512/diad-1-batismo.webp" alt=""><div><h2>Simulados PREPARA UFU</h2><p>Crie o simulado com a data e a hora de abertura e de encerramento, suba a prova e a resolução em PDF e cole o gabarito. Os alunos (Assessoria, Curso de Matemática e assessoria individual) veem na aba Simulados.</p></div></div>
     ${REAL_ADMIN?'<div style="margin:0 0 14px"><button class="btn pri" id="spNovo">+ Novo simulado</button></div>':''}
     <div class="card">${S.length?`<div class="spadm">${S.map(s=>{const a=new Date(s.abre)<=agora,f=new Date(s.fecha)<=agora,c=C[s.id]||[0,0];
-      const pend=[!s.nq&&'sem gabarito',!s.prova&&'sem prova',!s.resolucao&&'sem resolução'].filter(Boolean);
+      const pend=[(!s.nq||(REAL_ADMIN&&(!GI[s.id]||GI[s.id].includes('?'))))&&'gabarito incompleto',!s.prova&&'sem prova',!s.resolucao&&'sem resolução'].filter(Boolean);
       return `<div class="spar"><div><b>${esc(s.titulo)}</b><small>${spQuando(s.abre)} → ${spQuando(s.fecha)} · ${s.nq||0} questões${s.ativo?'':' · <span style="color:#e11d48">desativado</span>'}</small>${pend.length?`<small style="color:#E8A317">Falta: ${pend.join(', ')}</small>`:''}</div>
         <span class="spst ${!a?'fut':!f?'on':'fim'}">${!a?'Ainda não abriu':!f?'Aberto':'Encerrado'}</span>
         <span class="spenv"><b>${c[0]}</b> no prazo${c[1]?` · ${c[1]} depois`:''}</span>
@@ -1240,57 +1247,80 @@ async function telaSpAdmin(){abas('tabSpA');clearInterval(SIMTICK);$('app').inne
   if($('spNovo'))$('spNovo').onclick=()=>spEdita(null);
   $('app').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>spEdita(S.find(x=>x.id==b.dataset.ed)));
   $('app').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>spResultados(S.find(x=>x.id==b.dataset.res)));}
+/* Gabarito em tabela (pedido do Prof. Jazz, 17/12): cada questão numa linha, com a matéria e a letra na frente.
+   Mudar a matéria de uma linha leva a mesma matéria para as linhas de baixo que ainda estavam com a matéria antiga.
+   "Língua estrangeira" mostra duas letras: Inglês e Espanhol. Estado: R=[{m,g,ge}] → materias (faixas contínuas), letras, letras_esp. */
+function spRows(s,g){const n=s.nq||0,R=[];for(let i=1;i<=n;i++){const f=(s.materias||[]).find(f=>i>=f.de&&i<=f.ate);R.push({m:f?f.m:'',g:(g.letras||'')[i-1]||'',ge:(g.letras_esp||'')[i-1]||''});}
+  R.forEach(r=>{if(r.g==='?')r.g='';if(r.ge==='?')r.ge='';});return R;}
+function spResumo(R){if(!R.length)return 'Nenhuma questão lançada ainda.';const F=[];R.forEach((r,i)=>{const u=F[F.length-1];if(u&&u.m===r.m)u.ate=i+1;else F.push({m:r.m||'sem matéria',de:i+1,ate:i+1});});
+  const falta=R.filter(r=>!r.g||!r.m||(r.m==='Língua estrangeira'&&!r.ge)).length;
+  return `<b>${R.length} questões</b> · ${F.map(f=>`${esc(f.m)} ${f.de===f.ate?f.de:f.de+'–'+f.ate}`).join(' · ')}${falta?` · <span style="color:#E8A317">${falta} sem gabarito ou matéria</span>`:' · <span style="color:#1BAF7A">gabarito completo</span>'}`;}
+function spTabela(R0,alts,ok){let R=R0.map(r=>({...r}));const L=(alts===5?['A','B','C','D','E']:['A','B','C','D']).concat(['X']);
+  const d=document.createElement('div');d.className='dlg spdlg sptab';
+  d.innerHTML=`<div class="box" style="--c:#16304F;max-width:720px"><div class="top"><h3>Gabarito</h3><p>Cada questão com a matéria e a letra certa. X = anulada (vale para todos).</p></div><div class="bd">
+    <div class="sptn"><label>Número de questões <input type="number" id="stN" min="1" max="200" value="${R.length||65}"></label><button class="btn" type="button" id="stNok">Montar a tabela</button>
+      <details class="spcola"><summary>Colar as letras de uma vez</summary><input id="stCola" placeholder="Ex.: ABDCA… na ordem das questões"><button class="btn" type="button" id="stColaOk">Preencher</button></details></div>
+    <p class="pend" style="margin:0">Escolha a matéria na primeira questão de cada bloco: as questões de baixo acompanham.</p>
+    <div class="sptb" id="stTb"></div><p class="spcont" id="stCont"></p>
+    <div class="simbt"><button class="btn pri" type="button" id="stOk">Concluir</button><button class="btn" type="button" id="stC">Cancelar</button></div></div></div>`;
+  document.body.appendChild(d);const tb=d.querySelector('#stTb');
+  const linha=(r,i)=>`<div class="sptr${r.m==='Língua estrangeira'?' le':''}" data-i="${i}"><span class="spn">${String(i+1).padStart(2,'0')}</span>
+    <select data-k="m"><option value="">Matéria…</option>${SPMAT.filter(m=>m!=='Inglês'&&m!=='Espanhol'||r.m===m).map(m=>`<option${r.m===m?' selected':''}>${m}</option>`).join('')}</select>
+    <span class="spl">${r.m==='Língua estrangeira'?'<small>Inglês</small>':''}${L.map(l=>`<button type="button" data-g="${l}" class="${(r.g==='*'?'X':r.g)===l?'on':''}${l==='X'?' anu':''}">${l}</button>`).join('')}</span>
+    ${r.m==='Língua estrangeira'?`<span class="spl spe"><small>Espanhol</small>${L.map(l=>`<button type="button" data-ge="${l}" class="${(r.ge==='*'?'X':r.ge)===l?'on':''}${l==='X'?' anu':''}">${l}</button>`).join('')}</span>`:''}</div>`;
+  const desenha=()=>{tb.innerHTML=R.map(linha).join('');conta();};
+  const conta=()=>{const f=R.filter(r=>r.g&&r.m&&(r.m!=='Língua estrangeira'||r.ge)).length;d.querySelector('#stCont').innerHTML=`Completas: <b>${f}</b> de ${R.length}`;};
+  tb.onchange=e=>{const el=e.target;if(el.dataset.k!=='m')return;const i=+el.closest('.sptr').dataset.i,velho=R[i].m;R[i].m=el.value;
+    for(let j=i+1;j<R.length&&(R[j].m===velho||!R[j].m);j++)R[j].m=el.value;desenha();};
+  tb.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('.sptr').dataset.i;
+    if(b.dataset.g){const v=b.dataset.g==='X'?'*':b.dataset.g;R[i].g=R[i].g===v?'':v;}else if(b.dataset.ge){const v=b.dataset.ge==='X'?'*':b.dataset.ge;R[i].ge=R[i].ge===v?'':v;}else return;
+    const tr=tb.querySelector(`.sptr[data-i="${i}"]`);tr.outerHTML=linha(R[i],i);conta();};
+  d.querySelector('#stNok').onclick=()=>{const n=Math.max(1,Math.min(200,+d.querySelector('#stN').value||0));
+    if(n<R.length&&R.slice(n).some(r=>r.g)&&!confirm(`Tirar as questões ${n+1} a ${R.length}?`))return;
+    while(R.length<n)R.push({m:R.length?R[R.length-1].m:'',g:'',ge:''});R=R.slice(0,n);desenha();};
+  d.querySelector('#stColaOk').onclick=()=>{const t=spLeGab(d.querySelector('#stCola').value);if(!t)return;
+    while(R.length<t.length)R.push({m:R.length?R[R.length-1].m:'',g:'',ge:''});[...t].forEach((c,i)=>{if(c!=='?')R[i].g=c;});d.querySelector('#stN').value=R.length;desenha();};
+  d.querySelector('#stC').onclick=()=>d.remove();
+  d.querySelector('#stOk').onclick=()=>{d.remove();ok(R);};
+  if(!R.length)d.querySelector('#stNok').click();else desenha();}
 async function spEdita(s){const novo=!s;let g={letras:'',letras_esp:''};
   if(s){const r=await SB.from('sp_gabaritos').select('*').eq('sim',s.id).maybeSingle();if(r.data)g=r.data;}
   else{const ab=new Date();ab.setDate(ab.getDate()+((5-ab.getDay()+7)%7||7));ab.setHours(23,59,0,0);const fe=new Date(ab);fe.setDate(fe.getDate()+3);
-    s={titulo:'',abre:ab.toISOString(),fecha:fe.toISOString(),duracao_min:330,alts:4,materias:[],ativo:true};}
-  const F=(s.materias||[]).length?s.materias.slice():[{de:1,ate:'',m:''}];
+    s={titulo:'',abre:ab.toISOString(),fecha:fe.toISOString(),duracao_min:330,alts:4,materias:[],ativo:true,nq:0};}
+  let R=spRows(s,g);
   const d=document.createElement('div');d.className='dlg spdlg';
   d.innerHTML=`<form class="box" style="--c:#16304F;max-width:760px"><div class="top"><h3>${novo?'Novo simulado':'Editar simulado'}</h3><p>Simulados PREPARA UFU</p></div><div class="bd">
     <label class="f">Nome do simulado<input name="tit" required maxlength="100" value="${esc(s.titulo)}" placeholder="Ex.: Simulado 01 · UFU 2027-2"></label>
     <div class="row2"><label class="f">Abre em<input type="datetime-local" name="abre" required value="${spLocal(s.abre)}"></label><label class="f">Encerra em<input type="datetime-local" name="fecha" required value="${spLocal(s.fecha)}"></label></div>
     <div class="row2"><label class="f">Tempo de prova (para o cronômetro)<span class="simdur"><input type="number" name="dh" min="0" max="12" value="${Math.floor(s.duracao_min/60)}"> h <input type="number" name="dm" min="0" max="59" value="${s.duracao_min%60}"> min</span></label>
       <label class="f">Alternativas por questão<select name="alts"><option value="4"${s.alts!==5?' selected':''}>4 (A a D) · padrão UFU</option><option value="5"${s.alts===5?' selected':''}>5 (A a E)</option></select></label></div>
-    <label class="f">Gabarito<textarea name="gab" rows="4" placeholder="Cole aqui: ABCDA… ou uma coluna do Excel (com ou sem o número da questão). Anulada: X ou *">${esc(g.letras||'')}</textarea></label>
-    <div class="spgprev" id="spPrev"></div>
-    <div class="spfx"><b>Matéria de cada faixa de questões</b><small class="pend">É o que alimenta o desempenho por disciplina. Para Inglês/Espanhol nas mesmas questões, use "Língua estrangeira".</small><div id="spFx"></div><button type="button" class="btn" id="spFxAdd">+ Faixa</button></div>
-    <label class="f" id="spEspL">Gabarito de Espanhol (só se a prova tiver Inglês e Espanhol nas mesmas questões; cole o gabarito completo do Espanhol ou só as questões de língua com o número)<textarea name="gabe" rows="2">${esc(g.letras_esp||'')}</textarea></label>
+    <div class="spgres"><div><b>Gabarito</b><p id="spRes"></p></div><button type="button" class="btn pri" id="spGab">${R.length?'Editar gabarito':'Inserir gabarito'}</button></div>
     <div class="row2"><label class="f">Prova (PDF)<input type="file" name="prova" accept="application/pdf"><small class="pend">${s.prova?'Já tem prova. Escolha outro arquivo só para trocar.':'Ainda sem prova.'}</small></label>
       <label class="f">Resolução comentada (PDF)<input type="file" name="resol" accept="application/pdf"><small class="pend">${s.resolucao?'Já tem resolução. Escolha outro arquivo só para trocar.':'Pode subir depois.'}</small></label></div>
     <label class="spat"><input type="checkbox" name="ativo"${s.ativo!==false?' checked':''}> Visível para os alunos</label>
     <p class="pend" id="spEMsg" style="color:#e11d48;margin:0"></p>
     <div class="simbt"><button class="btn pri" type="submit">Salvar</button><button class="btn" type="button" id="spEC">Cancelar</button>${novo?'':'<button class="btn del" type="button" id="spEDel" style="margin-left:auto">Excluir simulado</button>'}</div></div></form>`;
   document.body.appendChild(d);const f=d.querySelector('form'),msg=t=>d.querySelector('#spEMsg').textContent=t,fecha=()=>d.remove();
-  const fxDraw=()=>{d.querySelector('#spFx').innerHTML=F.map((x,i)=>`<div class="spfxl" data-i="${i}"><input type="number" min="1" max="400" value="${x.de||''}" data-k="de" aria-label="De"> a <input type="number" min="1" max="400" value="${x.ate||''}" data-k="ate" aria-label="Até"><select data-k="m"><option value="">Matéria…</option>${SPMAT.map(m=>`<option${x.m===m?' selected':''}>${m}</option>`).join('')}</select><button type="button" class="btn" data-x title="Tirar esta faixa">×</button></div>`).join('');
-    d.querySelector('#spEspL').hidden=!F.some(x=>x.m==='Língua estrangeira');};
-  d.querySelector('#spFx').oninput=d.querySelector('#spFx').onchange=e=>{const l=e.target.closest('.spfxl');if(!l||!e.target.dataset.k)return;const x=F[+l.dataset.i];x[e.target.dataset.k]=e.target.dataset.k==='m'?e.target.value:(+e.target.value||'');d.querySelector('#spEspL').hidden=!F.some(x=>x.m==='Língua estrangeira');prev();};
-  d.querySelector('#spFx').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;F.splice(+b.closest('.spfxl').dataset.i,1);if(!F.length)F.push({de:1,ate:'',m:''});fxDraw();prev();};
-  d.querySelector('#spFxAdd').onclick=()=>{const u=F.length?(+F[F.length-1].ate||0)+1:1;F.push({de:u,ate:'',m:''});fxDraw();};
-  const prev=()=>{const L=spLeGab(f.gab.value),n=L.length,al=f.alts.value==='5'?'ABCDE*':'ABCD*';
-    const bad=[...L].map((c,i)=>al.includes(c)?null:i+1).filter(Boolean);
-    const cob=Array(n).fill(0);F.forEach(x=>{for(let i=+x.de;i<=+x.ate&&i<=n;i++)if(i>=1)cob[i-1]++;});
-    const sem=cob.map((c,i)=>c?null:i+1).filter(Boolean),dup=cob.map((c,i)=>c>1?i+1:null).filter(Boolean);
-    d.querySelector('#spPrev').innerHTML=n?`<p><b>${n} questões lidas.</b> Confira: </p><div class="spgl">${[...L].map((c,i)=>`<span class="${al.includes(c)?'':'bad'}"><b>${i+1}</b>${c==='*'?'anul.':c}</span>`).join('')}</div>
-      ${bad.length?`<p class="bad">Letra inválida nas questões ${bad.join(', ')}.</p>`:''}${sem.length?`<p class="warn">Sem matéria: questões ${sem.length>12?sem.slice(0,12).join(', ')+'…':sem.join(', ')}.</p>`:''}${dup.length?`<p class="bad">Questões em duas faixas: ${dup.join(', ')}.</p>`:''}`:'';
-    return {L,bad,dup};};
-  f.gab.oninput=prev;f.alts.onchange=prev;fxDraw();prev();
+  const res=()=>{d.querySelector('#spRes').innerHTML=spResumo(R);d.querySelector('#spGab').textContent=R.length?'Editar gabarito':'Inserir gabarito';};res();
+  d.querySelector('#spGab').onclick=()=>spTabela(R,+f.alts.value,novo=>{R=novo;res();});
   d.querySelector('#spEC').onclick=fecha;
   if(d.querySelector('#spEDel'))d.querySelector('#spEDel').onclick=async()=>{if(!confirm('Excluir este simulado? Os resultados dos alunos neste simulado também somem desta tela (o que já entrou nas estatísticas deles continua).'))return;
     await SB.from('sp_simulados').delete().eq('id',s.id);fecha();telaSpAdmin();};
-  f.onsubmit=async ev=>{ev.preventDefault();msg('');const {L,bad,dup}=prev();
+  f.onsubmit=async ev=>{ev.preventDefault();msg('');
     const abre=new Date(f.abre.value),fec=new Date(f.fecha.value);
     if(isNaN(abre)||isNaN(fec)||fec<=abre){msg('O encerramento precisa ser depois da abertura.');return;}
-    if(L&&(bad.length||dup.length||L.includes('?'))){msg('Confira o gabarito e as faixas antes de salvar.');return;}
-    const mats=F.filter(x=>x.m&&+x.de&&+x.ate).map(x=>({de:+x.de,ate:+x.ate,m:x.m})).sort((a,b)=>a.de-b.de);
-    let esp=spLeGab(f.gabe.value||'');
-    if(esp&&/\d/.test(f.gabe.value||'')===false&&esp.length<L.length){const le=mats.filter(x=>x.m==='Língua estrangeira');let k=0,arr=[...L];le.forEach(x=>{for(let i=x.de;i<=x.ate;i++)arr[i-1]=esp[k++]||arr[i-1];});esp=arr.join('');}
-    else if(esp&&esp.includes('?')){const arr=[...L];[...esp].forEach((c,i)=>{if(c!=='?')arr[i]=c;});esp=arr.join('');}
+    const alts=+f.alts.value,okL=alts===5?'ABCDE*':'ABCD*';
+    const falta=R.map((r,i)=>(!r.m||!r.g||!okL.includes(r.g)||(r.m==='Língua estrangeira'&&(!r.ge||!okL.includes(r.ge))))?i+1:null).filter(Boolean);
+    if(R.length&&falta.length&&!confirm(`Faltam matéria ou gabarito (ou há letra E num simulado de 4 alternativas) nas questões ${falta.slice(0,15).join(', ')}${falta.length>15?'…':''}. Os alunos só conseguem enviar com o gabarito completo. Salvar assim mesmo?`))return;
+    const mats=[];R.forEach((r,i)=>{const u=mats[mats.length-1];if(u&&u.m===r.m)u.ate=i+1;else if(r.m)mats.push({de:i+1,ate:i+1,m:r.m});});
+    const completo=R.length&&!falta.length;
+    const L=R.map(r=>r.g||'?').join(''),temLE=R.some(r=>r.m==='Língua estrangeira'),E=temLE?R.map(r=>r.m==='Língua estrangeira'?(r.ge||'?'):(r.g||'?')).join(''):null;
     const bt=f.querySelector('[type=submit]');bt.disabled=true;bt.textContent='Salvando…';
-    const row={titulo:f.tit.value.trim(),abre:abre.toISOString(),fecha:fec.toISOString(),duracao_min:Math.max(1,(+f.dh.value||0)*60+(+f.dm.value||0)),alts:+f.alts.value,nq:L.length,materias:mats,ativo:f.ativo.checked};
+    const row={titulo:f.tit.value.trim(),abre:abre.toISOString(),fecha:fec.toISOString(),duracao_min:Math.max(1,(+f.dh.value||0)*60+(+f.dm.value||0)),alts,nq:R.length,materias:mats,ativo:f.ativo.checked};
     let id=s.id,r;
     if(novo){r=await SB.from('sp_simulados').insert(row).select('id').single();if(!r.error)id=r.data.id;}else r=await SB.from('sp_simulados').update(row).eq('id',id);
     if(r.error){msg('Não foi possível salvar: '+r.error.message);bt.disabled=false;bt.textContent='Salvar';return;}
-    const rg=await SB.from('sp_gabaritos').upsert({sim:id,letras:L,letras_esp:mats.some(x=>x.m==='Língua estrangeira')&&esp?esp:null});
+    const rg=await SB.from('sp_gabaritos').upsert({sim:id,letras:L,letras_esp:E});
     if(rg.error){msg('Simulado salvo, mas o gabarito não: '+rg.error.message);bt.disabled=false;bt.textContent='Salvar';return;}
     for(const [campo,col] of [['prova','prova'],['resol','resolucao']]){const arq=f[campo].files[0];if(!arq)continue;
       bt.textContent='Enviando '+(campo==='prova'?'a prova':'a resolução')+'…';
@@ -1480,8 +1510,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797480034" defer></script>
-<script src="../js/gamificacao.js?v=1797480034" defer></script>
-<script src="../js/menu.js?v=1797480034" defer></script>
+<script src="../js/presenca.js?v=1797480390" defer></script>
+<script src="../js/gamificacao.js?v=1797480390" defer></script>
+<script src="../js/menu.js?v=1797480390" defer></script>
 </body>
 </html>
