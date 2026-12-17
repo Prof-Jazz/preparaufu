@@ -24,7 +24,7 @@ async def main():
         b=await p.chromium.launch()
         ctx=await b.new_context(**p.devices['Galaxy Tab S4 landscape'])
         pg=await ctx.new_page()
-        await pg.route('**/supabase.min.js',lambda r: r.fulfill(body=MOCK+EXTRA,content_type='application/javascript'))
+        await pg.route('**/supabase*.min.js',lambda r: r.fulfill(body=MOCK+EXTRA,content_type='application/javascript'))
         await pg.route('**/versao.txt*',lambda r: r.fulfill(body='0'))
         await pg.route('**/__data/**',data)
         await pg.route('**cdnjs**',lambda r: r.fulfill(body='',content_type='application/javascript'))

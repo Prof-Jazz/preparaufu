@@ -14,7 +14,7 @@ Plataforma do Prof. Jazz (preparação para o vestibular da UFU). Este manual ex
 
 ## 1. Como o site é feito
 
-- **Sem build.** Cada área é um `index.html` único (HTML + CSS + JS no mesmo arquivo), com `supabase-js` carregado da CDN.
+- **Sem build.** Cada área é um `index.html` único (HTML + CSS + JS no mesmo arquivo), com `supabase-js` carregado de `/js/vendor/` (desde 17/12/2026 nenhuma biblioteca vem de CDN; só Google Fonts).
 - Chave pública do Supabase (publishable) fica no próprio HTML: é pública por natureza; **a segurança está nas regras RLS** do banco.
 - Arquivos JS compartilhados em `/js/`:
   - `menu.js` — menu híbrido de todas as páginas (ver seção 4).
@@ -336,3 +336,4 @@ git add -A && git -c user.name=Prof-Jazz commit -m "..." && git push origin HEAD
 - 17/12/2026 · **Painel de resultados dos Simulados PREPARA UFU** (`telaSpPainel` + RPC `sp_painel`; visual "terminal" azul-marinho com amarelo/azul-claro, rótulos monoespaçados): KPIs, desempenho por matéria (aluno × turma), velocímetro de aproveitamento com faixas da turma, distribuição das notas (marca "VOCÊ"), matérias da melhor para a pior, onde mais perdeu (aluno) / questões críticas com erro mais comum (turma), mapa das questões (% de acerto por questão, contorno verde/vermelho = acerto/erro do aluno) e classificação. Professor: Equipe > Simulados PREPARA UFU > Resultados abre o painel da turma, com seletor de aluno (ou clique na linha). Aluno: depois do encerramento, "Ver minha análise completa" no cartão (classificação mostra o top 10 com nome abreviado). Estatísticas da turma só com envios no prazo. **Agenda:** evento do tipo Simulado leva o aluno direto para /estudos/#simulados (`verEvento`).
 - 17/12/2026 · **Envio de arquivos com barra de progresso** (`js/envio.js`, carregado logo depois do supabase-js em todas as páginas, antes do createClient): troca `storage.from(b).upload` de todo cliente por XMLHttpRequest com cartão no canto (nome, barra, %, MB) para arquivos acima de 150 KB; mesma resposta do supabase-js; se o XHR falhar antes de enviar, cai no upload normal. `msgCor(el,t)`: andamento em cinza, sucesso em verde, erro em vermelho (Minhas Aulas, Aulas/Materiais, Assessoria individual). Página nova que envie arquivos: incluir `<script src="../js/envio.js">` depois do supabase-js.
 - 17/12/2026: criado `_dev/ARQUITETURA.md` (mapa da arquitetura; plano Pro confirmado: banco 56 MB de 8 GB, storage ~2,3 GB de 100 GB, 76 contas; egress é o item a vigiar). Barra de progresso de envio (`js/envio.js`) e mensagens de sucesso em verde (`msgCor`).
+- 17/12/2026: bibliotecas trazidas para dentro do site (`js/vendor/`: supabase-js 2.45.4, xlsx 0.18.5, jsPDF 2.5.1, JSZip 3.10.1); o teste com Playwright intercepta `**/supabase*.min.js`.

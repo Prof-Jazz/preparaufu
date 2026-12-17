@@ -13,7 +13,7 @@ O detalhe de cada tela e de cada regra está no `_dev/MANUAL-TECNICO.md`. Aqui f
  │    index · estudos · bancodequestoes · assessoria · mentoria · aulas
  │    minhasaulas · atendimentos · apoio
  ├─ Módulos compartilhados /js/*.js  (menu, presença, envio, estatísticas…)
- └─ Bibliotecas de CDN (supabase-js, xlsx, jsPDF, JSZip, fontes Google)
+ └─ Bibliotecas em /js/vendor/ (supabase-js, xlsx, jsPDF, JSZip, pdf.js, pdf-lib); só as fontes vêm do Google
           │  HTTPS (chave pública; quem protege é o RLS)
           ▼
  Supabase — projeto "banco-questoes-ufu" (ygdlbhoqyqjsqoyyfizk, us-east-2, Postgres 17)
@@ -58,7 +58,7 @@ O detalhe de cada tela e de cada regra está no `_dev/MANUAL-TECNICO.md`. Aqui f
 | `qtexto.js`, `taxonomia.js`, `miniaturas.js` | questão em texto (OMML→HTML), árvore de assuntos, capas | banco, estudos, aulas |
 | `visor.js` + `vendor/` (pdf.js, pdf-lib) | visualizar/baixar PDF com marca d'água | aulas, mentoria |
 
-**Dependências de CDN fixadas por versão:** `@supabase/supabase-js@2.45.4`, `xlsx@0.18.5`, jsPDF e JSZip (cdnjs). Se a CDN cair, a página não carrega: é o principal ponto único de falha fora do Supabase. Mitigação possível: copiar essas bibliotecas para `/js/vendor/` (como já foi feito com pdf.js).
+**Bibliotecas dentro do site (desde 17/12/2026):** `js/vendor/supabase-2.45.4.min.js`, `xlsx-0.18.5.full.min.js`, `jspdf-2.5.1.umd.min.js`, `jszip-3.10.1.min.js` (copiadas dos pacotes npm oficiais, mesmos arquivos que a CDN servia), além de pdf.js e pdf-lib. A plataforma não depende mais de CDN externa; só as fontes (Google Fonts) vêm de fora, e se falharem o texto aparece na fonte do sistema. Para atualizar uma biblioteca: baixar a nova versão do npm, salvar com a versão no nome e trocar o caminho nas páginas (testar `envio.js` se for o supabase-js).
 
 ---
 
@@ -132,7 +132,7 @@ O limite de gasto (*spend cap*) do Pro vem ligado por padrão: passar do egress 
 5. **E-mail como chave.** Muitas tabelas ligam o aluno pelo e-mail, não pelo id do Auth. Trocar o e-mail de um aluno exige atualizar todas essas tabelas.
 6. **Questões fora do banco relacional.** O Banco de Questões vive em JSONs no Storage. É barato e rápido, mas não dá para consultar por SQL; estatísticas por questão usam `banco_resp` + o JSON.
 7. **Sem backup do código fora do GitHub** e backups diários do banco com 7 dias de retenção (Pro). Para mudança grande, exportar o banco antes (`pg_dump` pelo painel ou SQL).
-8. **Supabase-js fixado em 2.45.4.** Trocar de versão exige testar `envio.js`, que mexe no protótipo do StorageClient.
+8. **Supabase-js fixado em 2.45.4** (arquivo em `js/vendor/`). Trocar de versão exige testar `envio.js`, que mexe no protótipo do StorageClient.
 
 ### Roteiro para uma mudança estrutural
 1. Ler este mapa e o manual; levantar o estado real com as consultas da seção 3 do manual.

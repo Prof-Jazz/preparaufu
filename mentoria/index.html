@@ -434,9 +434,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos alunos</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1797513298"></script>
-<script src="../js/estatisticas.js?v=1797513298"></script>
-<script>(function(){var V='1797513298';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1797513933"></script>
+<script src="../js/estatisticas.js?v=1797513933"></script>
+<script>(function(){var V='1797513933';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -461,10 +461,10 @@ addEventListener('pageshow',function(e){if(e.persisted)confere(false);});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')confere(false);});
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/envio.js?v=1797513298"></script>
-<script src="../js/visor.js?v=1797513298"></script>
-<script src="../js/miniaturas.js?v=1797513298"></script>
+<script src="/js/vendor/supabase-2.45.4.min.js"></script>
+<script src="../js/envio.js?v=1797513933"></script>
+<script src="../js/visor.js?v=1797513933"></script>
+<script src="../js/miniaturas.js?v=1797513933"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1562,7 +1562,7 @@ function editaItem(it,P,novoComBase){const novo=!it||novoComBase;it=it||{semana:
     const {error}=novo?await SB.from('m_plano').insert(row):await SB.from('m_plano').update(row).eq('id',it.id);
     if(error){d.querySelector('.mmsg').textContent=error.message;return;}fecha();telaPlano(sem);};}
 function segDe(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
-let XLSXP=null;function xlsxLib(){if(window.XLSX)return Promise.resolve(window.XLSX);if(!XLSXP)XLSXP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>no(new Error('não foi possível carregar o leitor de Excel'));document.head.appendChild(s);});return XLSXP;}
+let XLSXP=null;function xlsxLib(){if(window.XLSX)return Promise.resolve(window.XLSX);if(!XLSXP)XLSXP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/js/vendor/xlsx-0.18.5.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>no(new Error('não foi possível carregar o leitor de Excel'));document.head.appendChild(s);});return XLSXP;}
 const CABEC=['Semana (segunda-feira)','Matéria','Frente','Assunto','Observação'];
 const brData=s=>{const d=pData(s);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();};
 function planilha(X,rows,nome){const wb=X.utils.book_new();const ws=X.utils.aoa_to_sheet([CABEC,...rows]);ws['!cols']=[{wch:22},{wch:14},{wch:30},{wch:60},{wch:36}];X.utils.book_append_sheet(wb,ws,'Plano');
@@ -2047,9 +2047,9 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1797513298" defer></script>
-<script src="../js/gamificacao.js?v=1797513298" defer></script>
-<script src="../js/menu.js?v=1797513298" defer></script>
-<script src="../js/barras.js?v=1797513298" defer></script>
+<script src="../js/presenca.js?v=1797513933" defer></script>
+<script src="../js/gamificacao.js?v=1797513933" defer></script>
+<script src="../js/menu.js?v=1797513933" defer></script>
+<script src="../js/barras.js?v=1797513933" defer></script>
 </body>
 </html>
