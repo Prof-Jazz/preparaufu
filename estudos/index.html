@@ -274,6 +274,30 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .ses .du{font:800 17px var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ses .del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px}
 /* diálogo */
+.spcard{margin:0}.sph h3{margin:0 0 4px;display:flex;align-items:center;gap:8px;font:800 19px var(--display)}.sph p{margin:0 0 12px}
+.spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.spit{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}.spit.feito{border-color:rgba(27,175,122,.55)}
+.spt{display:flex;flex-direction:column;gap:6px}.spt>b{font:800 16px var(--display)}
+.spst{align-self:flex-start;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}.spst.fut{background:rgba(232,163,23,.16);color:#E8A317}.spst.on{background:rgba(27,175,122,.16);color:#1BAF7A}.spst.fim{background:rgba(127,127,127,.18);color:var(--muted)}
+.spobs{margin:0;font-size:13.5px;color:var(--muted)}.spobs.on{color:var(--ink);background:rgba(58,140,203,.12);border-radius:10px;padding:8px 10px}.spclass{margin:0;font-size:14px}
+.spbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.spbt .btn{padding:8px 13px;font-size:14px}.spbt .ico3d{width:20px;height:20px}
+.spnota{display:flex;align-items:center;gap:12px}.spnota>b{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;flex:none}.spnota>b span{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 14px var(--display)}
+.spnota strong{display:block;font:800 18px var(--display)}.spnota small{color:var(--muted);font-size:12.5px}.spnota.big{justify-content:center}.spnota.big>b{width:110px;height:110px}.spnota.big>b span{width:86px;height:86px;font-size:22px}
+.dlg.spdlg .box{max-width:640px}.sptempo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:600}.sptempo input{width:64px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.sptempo small{flex-basis:100%;font-weight:400;color:var(--muted)}
+.splin{display:flex;align-items:center;gap:8px;font-weight:600}.splin select{font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.spcola summary{cursor:pointer;color:var(--azul);font-weight:600;font-size:14px}.spcola[open]{display:flex;flex-wrap:wrap;gap:8px}.spcola[open] summary{flex-basis:100%}.spcola input{flex:1;min-width:200px;font:500 15px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.spfolha{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;max-height:52vh;overflow:auto;padding:4px 2px}
+.spmat{grid-column:1/-1;font:800 13px var(--body);text-transform:uppercase;letter-spacing:.04em;color:var(--azul);margin:8px 0 2px}
+.spq{display:flex;align-items:center;gap:6px}.spq span{width:28px;font:700 14px var(--body);color:var(--muted)}.spq button{width:36px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px var(--body);cursor:pointer}.spq button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.spcont{margin:0;font-size:14px}
+.spcor{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}.spcor span{border-radius:10px;padding:5px 4px;text-align:center;display:flex;flex-direction:column;line-height:1.2}.spcor span b{font-size:11px;opacity:.75}.spcor span i{font:800 16px var(--body);font-style:normal}.spcor span em{font-size:11.5px;font-style:normal;opacity:.85}
+.spcor .ok{background:rgba(27,175,122,.16);color:#1BAF7A}.spcor .err{background:rgba(229,72,77,.14);color:#E5484D}
+.spadm{display:flex;flex-direction:column}.spar{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.spar:first-child{border-top:0}.spar small{display:block;color:var(--muted);font-size:12.5px}.spenv{font-size:13px;color:var(--muted)}.spenv b{color:var(--ink)}
+.spgprev p{margin:4px 0;font-size:13.5px}.spgprev .bad{color:#E5484D}.spgprev .warn{color:#E8A317}.spgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;max-height:150px;overflow:auto}.spgl span{border:1px solid var(--line);border-radius:8px;text-align:center;font:700 13px var(--body);padding:3px 0;display:flex;flex-direction:column}.spgl span b{font-size:10.5px;color:var(--muted)}.spgl span.bad{border-color:#E5484D;color:#E5484D}
+.spfx{display:flex;flex-direction:column;gap:6px}.spfxl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.spfxl input{width:72px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.spfxl select{flex:1;min-width:160px;font:500 15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.spfxl .btn,.spfx>.btn{padding:6px 12px;align-self:flex-start}
+.dlg textarea{font:500 15px var(--body);padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);resize:vertical}.spat{display:flex;gap:8px;align-items:center;font-weight:600}
+.spres{display:flex;flex-direction:column;max-height:60vh;overflow:auto}.sprh,.sprl{display:grid;grid-template-columns:44px minmax(0,1fr) 70px 120px auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.sprh{font-size:12px;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:700}.sprl small{display:block;color:var(--muted);font-size:12px}.sprl.fora{opacity:.7}
+@media (max-width:640px){.spar{grid-template-columns:1fr}.sprh{display:none}.sprl{grid-template-columns:40px 1fr;}.sprl>span:nth-child(n+3){grid-column:2}}
 .dlg{position:fixed;inset:0;z-index:60;background:rgba(5,8,18,.6);display:flex;align-items:flex-start;justify-content:center;padding:30px 14px;overflow:auto}
 .dlg .box{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .dlg .top{padding:18px 20px;background:var(--c);color:#fff}.dlg .top h3{margin:0;font:800 21px var(--display)}.dlg .top p{margin:2px 0 0;opacity:.92}
@@ -379,12 +403,12 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   <a class="logos" href="/" title="Início da plataforma PREPARA UFU"><img class="j" src="../bancodequestoes/logo/jazz_claro.png" alt="Jazz, Professor de Matemática"><span class="sep"></span><img class="p" src="../bancodequestoes/logo/prepara_transp.png" alt="Prepara UFU"></a>
   <nav class="tabs"><button class="theme" id="theme" aria-label="Alternar modo diurno e noturno" title="Modo diurno / noturno"><span class="sun">☀</span><span class="moon">☾</span></button><a href="../minhasaulas/">Minhas Aulas</a><a href="../bancodequestoes/">Banco de Questões</a><a href="../aulas/#agenda">Agenda</a><a href="../aulas/#materiais">Materiais</a><a class="am" href="../assessoria/">Assessoria</a><button id="sair">Sair</button></nav>
 </header>
-<nav class="subnav" aria-label="Sala de Estudos"><div class="in"><button id="tabSala" class="on">Sala de Estudos</button><button id="tabPainel" hidden>Meu Dashboard</button><button id="tabCad" hidden>Caderno de Erros</button><button id="tabSim" hidden>Simulados</button><button id="tabConq" hidden>Minhas Conquistas</button><button id="tabRank">Ranking da turma</button><button id="tabAlunos" hidden>Dashboard dos alunos</button><button id="tabDen" hidden>Denúncias</button><button id="tabEx" hidden>Ver como aluno</button></div></nav>
+<nav class="subnav" aria-label="Sala de Estudos"><div class="in"><button id="tabSala" class="on">Sala de Estudos</button><button id="tabPainel" hidden>Meu Dashboard</button><button id="tabCad" hidden>Caderno de Erros</button><button id="tabSim" hidden>Simulados</button><button id="tabSpA" hidden>Simulados PREPARA UFU</button><button id="tabConq" hidden>Minhas Conquistas</button><button id="tabRank">Ranking da turma</button><button id="tabAlunos" hidden>Dashboard dos alunos</button><button id="tabDen" hidden>Denúncias</button><button id="tabEx" hidden>Ver como aluno</button></div></nav>
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797365120"></script>
-<script>(function(){var V='1797365120';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797480034"></script>
+<script>(function(){var V='1797480034';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -476,6 +500,7 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
   $('tabCad').onclick=()=>{history.replaceState(null,'','#caderno');CADV={f:'rev',m:null,a:null};telaCaderno(ALVO);};
   $('tabSim').onclick=()=>{history.replaceState(null,'','#simulados');telaSim();};
   $('tabConq').onclick=()=>{history.replaceState(null,'','#conquistas');telaConq();};
+  $('tabSpA').onclick=()=>{history.replaceState(null,'','#spadmin');telaSpAdmin();};
   $('tabRank').onclick=()=>{history.replaceState(null,'','#ranking');telaRank();};
   $('tabDen').onclick=()=>{history.replaceState(null,'','#denuncias');telaDen();};
   $('tabAlunos').onclick=()=>{history.replaceState(null,'','#alunos');telaAlunos();};
@@ -485,7 +510,7 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
   if(EXMODO&&!MVER)verOpcoes();
   $('exSair').onclick=()=>{EXMODO=false;ALVO=EMAIL;PLANO=null;try{sessionStorage.removeItem('bqufu-exemplo');}catch(e){}verSet(null);menus();telaAlunos();};
   const al=new URLSearchParams(location.search).get('aluno');
-  if(REAL_ADMIN&&!EXMODO&&location.hash==='#denuncias')telaDen();else if(STAFF&&!EXMODO&&(al||location.hash==='#alunos'||(!REAL_ADMIN&&location.hash!=='#sala'&&location.hash!=='#ranking'&&location.hash!=='#simulados'&&location.hash!=='#conquistas')))telaAlunos(al);
+  if(STAFF&&!EXMODO&&location.hash==='#spadmin')telaSpAdmin();else if(REAL_ADMIN&&!EXMODO&&location.hash==='#denuncias')telaDen();else if(STAFF&&!EXMODO&&(al||location.hash==='#alunos'||(!REAL_ADMIN&&location.hash!=='#sala'&&location.hash!=='#ranking'&&location.hash!=='#simulados'&&location.hash!=='#conquistas')))telaAlunos(al);
   else if(location.hash==='#painel'&&$('tabPainel').hidden===false)telaPainel(ALVO);
   else if(location.hash==='#caderno'&&$('tabCad').hidden===false)telaCaderno(ALVO);
   else if(location.hash==='#ranking')telaRank();
@@ -496,8 +521,8 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
   if(REAL_ADMIN)setTimeout(()=>{limpaFotos(null).catch(()=>{});},5000);}
 function abreDoHash(ms){const m=location.hash.match(/^#mensagens(?:\/([^/]+)\/?(.*))?$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search+'#sala');
   setTimeout(()=>{try{if(m[1])abreChat(m[1],decodeURIComponent(m[2]||''));else abreCaixa();}catch(e){}},ms);}
-function menus(){const adm=REAL_ADMIN&&!EXMODO,stf=STAFF&&!EXMODO;$('tabPainel').hidden=!((ASSESSORIA||REC.includes('dash'))&&!stf);$('tabCad').hidden=stf;$('tabPainel').textContent='Meu Dashboard';$('tabAlunos').hidden=!stf;$('tabDen').hidden=!adm;$('tabEx').hidden=!stf;$('tabSim').hidden=stf;$('tabConq').hidden=stf||!(ASSESSORIA||EXMODO);$('exBar').hidden=!EXMODO||MVER;}
-const abas=on=>['tabSala','tabPainel','tabCad','tabSim','tabConq','tabRank','tabAlunos','tabDen'].forEach(t=>$(t).classList.toggle('on',t===on));
+function menus(){const adm=REAL_ADMIN&&!EXMODO,stf=STAFF&&!EXMODO;$('tabPainel').hidden=!((ASSESSORIA||REC.includes('dash'))&&!stf);$('tabCad').hidden=stf;$('tabPainel').textContent='Meu Dashboard';$('tabAlunos').hidden=!stf;$('tabDen').hidden=!adm;$('tabEx').hidden=!stf;$('tabSim').hidden=stf;$('tabSpA').hidden=!stf;$('tabConq').hidden=stf||!(ASSESSORIA||EXMODO);$('exBar').hidden=!EXMODO||MVER;}
+const abas=on=>['tabSala','tabPainel','tabCad','tabSim','tabSpA','tabConq','tabRank','tabAlunos','tabDen'].forEach(t=>$(t).classList.toggle('on',t===on));
 
 async function carregaPlano(){if(PLANO)return;
   const ck='bqufu-plano-'+(MENTORADO?'m-':'t-')+ALVO;
@@ -1022,7 +1047,7 @@ async function telaSim(){abas('tabSim');clearInterval(SIMTICK);$('app').innerHTM
   const vNome=id=>{const v=(VESTS||[]).find(x=>x.id===id);return v?v.nome:'';};
   $('app').innerHTML=`<div class="gm-hero" style="background:linear-gradient(120deg,#0b1f3a 0%,#7b2ff7 50%,#f107a3 100%)"><img class="big" src="/img/trofeus/512/diad-1-batismo.webp" alt=""><div><h2>Simulados</h2><p>Registre cada simulado e microsimulado com o resultado por disciplina. Eles formam o seu gráfico de evolução e valem pontos nos troféus do Dia D: completo (45 questões ou mais) vale 3 pontos; microsimulado (15 a 44, cronometrado aqui) vale 1.</p></div></div>
    <div class="gm-kpis"><div class="gm-kpi" style="background:linear-gradient(135deg,#7b2ff7,#f107a3)"><b>${S.length}</b><span>simulados registrados</span></div><div class="gm-kpi" style="background:linear-gradient(135deg,#2563eb,#06b6d4)"><b>${comp} · ${S.length-comp}</b><span>completos · microsimulados</span></div><div class="gm-kpi" style="background:linear-gradient(135deg,#f7b733,#fc4a1a)"><b>${pts}</b><span>pontos no Dia D</span></div><div class="gm-kpi" style="background:linear-gradient(135deg,#059669,#84cc16)"><b>${S.length?med+'%':'—'}</b><span>acerto médio</span></div></div>
-   <div id="simAcao"></div><div id="simGraf" style="margin:16px 0"></div>
+   <div id="spBox" style="margin:0 0 16px"></div><div id="simAcao"></div><div id="simGraf" style="margin:16px 0"></div>
    <div class="card"><h3 style="margin:0 0 10px">Seus simulados</h3>${S.length?`<div class="simlist">${S.map(s=>{const [p,mot]=simPontos(s);const pc=s.questoes?Math.round(100*s.acertos/s.questoes):0;
       return `<div class="simit"><div class="sd"><b>${new Date(s.inicio).toLocaleDateString('pt-BR')}</b><small>${new Date(s.inicio).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div>
         <div class="sn"><b>${esc(s.titulo||(s.tipo==='completo'?'Simulado completo':'Microsimulado'))}</b><small>${s.tipo==='completo'?'Completo':'Microsimulado'}${vNome(s.vestibular)?' · '+esc(vNome(s.vestibular)):''} · ${s.origem==='sala'?'cronometrado aqui':s.origem==='banco'?'Banco de Questões':'registrado depois'} · ${simDur(s.segundos)}</small>
@@ -1033,11 +1058,11 @@ async function telaSim(){abas('tabSim');clearInterval(SIMTICK);$('app').innerHTM
   $('app').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Excluir este simulado? Ele sai do gráfico (troféus já conquistados continuam).'))return;
     const {error}=await SB.from('simulados').delete().eq('id',b.dataset.del);if(error){alert('Não foi possível excluir: '+error.message);return;}telaSim();});
   window.Gami?Gami.simGraf($('simGraf'),{email:ALVO,vazio:'Registre o seu primeiro simulado para começar o gráfico.'}):gami().then(G=>G.simGraf($('simGraf'),{email:ALVO,vazio:'Registre o seu primeiro simulado para começar o gráfico.'}));
-  simAcao(st);}
+  simAcao(st);spBloco();}
 function vestOpts(sel){return (VESTS||[]).map(v=>`<option value="${v.id}"${v.id==sel?' selected':''}>${esc(v.nome)} · ${v.questoes} questões</option>`).join('');}
 function simAcao(st){const box=$('simAcao');clearInterval(SIMTICK);
   if(st){const pz=!!st.pausadoEm;
-    box.innerHTML=`<div class="simrun${pz?' pz':''}"><div class="simdial">${dialHTML('simDial','simRel','simLab',st.dur?'Tempo restante':'Tempo de prova')}</div><div class="simtx"><small>${st.tipo==='completo'?'Simulado':'Microsimulado'} em andamento${st.pausas?` · ${st.pausas} pausa${st.pausas>1?'s':''}`:''}</small><span>${pz?'Pausado: o tempo parado não conta.':'Faça a prova no seu material e lance o resultado ao terminar.'}</span></div>
+    box.innerHTML=`<div class="simrun${pz?' pz':''}"><div class="simdial">${dialHTML('simDial','simRel','simLab',st.dur?'Tempo restante':'Tempo de prova')}</div><div class="simtx"><small>${st.sp?esc(st.spT||'Simulado PREPARA UFU'):st.tipo==='completo'?'Simulado':'Microsimulado'} em andamento${st.pausas?` · ${st.pausas} pausa${st.pausas>1?'s':''}`:''}</small><span>${pz?'Pausado: o tempo parado não conta.':'Faça a prova no seu material e lance o resultado ao terminar.'}</span></div>
       <div class="simbt"><button class="btn" id="simPz">${pz?'Continuar':'Pausar'}</button><button class="btn pri" id="simFim">Encerrar e lançar o resultado</button><button class="btn" id="simDesc">Descartar</button></div></div>`;
     /* contagem regressiva a partir do tempo de prova que o aluno configurou; ao zerar, avisa e passa a mostrar o tempo extra */
     const simTk=()=>{const e=$('simRel');if(!e){clearInterval(SIMTICK);return;}const t=simLiquido(st);
@@ -1048,7 +1073,7 @@ function simAcao(st){const box=$('simAcao');clearInterval(SIMTICK);
     SIMTICK=setInterval(simTk,1000);simTk();
     $('simPz').onclick=()=>{if(st.pausadoEm){st.pausaSeg+=(Date.now()-st.pausadoEm)/1000;st.pausadoEm=null;}else{st.pausadoEm=Date.now();st.pausas++;}simGuarda(st);simAcao(st);};
     $('simDesc').onclick=()=>{if(confirm('Descartar este simulado? O tempo não será salvo.')){simGuarda(null);simAcao(null);}};
-    $('simFim').onclick=()=>{if(st.pausadoEm){st.pausaSeg+=(Date.now()-st.pausadoEm)/1000;st.pausadoEm=null;}st.fim=Date.now();simGuarda(st);simForm({...st,origem:'sala',segundos:simLiquido({...st,pausadoEm:null})});};
+    $('simFim').onclick=()=>{if(st.pausadoEm){st.pausaSeg+=(Date.now()-st.pausadoEm)/1000;st.pausadoEm=null;}st.fim=Date.now();simGuarda(st);if(st.sp){spAbre(st);return;}simForm({...st,origem:'sala',segundos:simLiquido({...st,pausadoEm:null})});};
     return;}
   box.innerHTML=`<div class="simesc"><div class="simop"><b>Fazer um simulado agora</b><small>Configure o tempo de prova: o cronômetro faz a contagem regressiva enquanto você faz a prova. Vale para todos os troféus do Dia D, inclusive o Ensaio Geral (sem pausa, no dia e no horário da prova).</small>
       <div class="simf"><label>Tipo<select id="simTipo"><option value="completo">Simulado</option><option value="micro">Microsimulado</option></select></label><label>Tempo de prova<span class="simdur"><input type="number" id="simH" min="0" max="8" value="4"> h <input type="number" id="simM" min="0" max="59" step="5" value="0"> min</span></label><label>Vestibular<select id="simVest">${vestOpts()}</select></label></div>
@@ -1088,6 +1113,207 @@ function simForm(st){const box=$('simAcao');const man=st.origem==='manual';clear
     if(!man&&sg>=60){try{await SB.from('sessoes').insert({email:ALVO,inicio:row.inicio,fim:row.fim,segundos:sg,tipo:'questoes',materia:SIMG,assunto:(row.titulo||(row.tipo==='completo'?'Simulado completo':'Microsimulado')).slice(0,200),questoes:q,acertos:a,erros:q-a,detalhe:{simulado:true,disc:D}});}catch(e){}}
     simGuarda(null);telaSim();};
   tot();}
+
+
+/* ===== Simulados PREPARA UFU (pedido do Prof. Jazz, 17/12/2026) =====
+   Professor: Equipe > Simulados PREPARA UFU (#spadmin) cria o simulado (janela, PDFs, gabarito colado, matérias por faixa).
+   Aluno (todos: Assessoria, Curso de Matemática, assessoria individual): bloco no topo da aba Simulados. Baixa a prova a partir da
+   abertura, liga o cronômetro da aba (st.sp) e envia a folha de respostas (sp_enviar corrige no banco e grava em simulados + sessoes,
+   alimentando Simulados e Dashboard). Nota na hora; questão a questão e resolução só depois do encerramento.
+   Envio depois do encerramento conta nas estatísticas, mas não na classificação. SQL: _dev/sql/simulados_prepara.sql */
+const SPMAT=['Português','Literatura','Língua estrangeira','Inglês','Espanhol','Matemática','Biologia','Física','Química','Geografia','História','Filosofia','Sociologia','Outras'];
+const spQuando=d=>{const x=new Date(d);return x.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})+' às '+x.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});};
+const spFalta=ms=>{ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.ceil(ms%36e5/6e4);return d?`${d} dia${d>1?'s':''}${h?' e '+h+' h':''}`:h?`${h} h${m&&m<60?' '+m+' min':''}`:`${m} min`;};
+const spSeg=st=>st.fim?Math.max(0,Math.round((st.fim-st.inicio)/1000-(st.pausaSeg||0))):simLiquido(st);
+const spKey=id=>'bqufu-spresp-'+ALVO+'-'+id;
+let SPL=[],SPTICK=null;
+async function spBaixa(path,nome){if(!path)return;const w=window.open('','_blank');
+  const r=await SB.storage.from('simulados').createSignedUrl(path,900);
+  if(r.error||!r.data){if(w)w.close();alert('Não foi possível abrir o arquivo agora: '+((r.error&&r.error.message)||'tente de novo'));return;}
+  if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl;}
+async function spBloco(){const box=$('spBox');if(!box)return;clearInterval(SPTICK);
+  const {data,error}=await SB.rpc('sp_lista',{p_email:ALVO});
+  if(error){box.innerHTML='';return;}
+  SPL=data||[];if(!SPL.length){box.innerHTML='';return;}
+  const st=simEstado(),pode=PODE_AGIR();
+  box.innerHTML=`<div class="card spcard"><div class="sph"><h3>${ICO3('correcao_de_simulado')} Simulados PREPARA UFU</h3><p class="pend">Baixe a prova quando abrir, ligue o cronômetro e, ao terminar, lance as suas respostas aqui. A nota sai na hora; a correção questão a questão e a resolução comentada são liberadas quando o simulado encerra.</p></div>
+    <div class="spgrid">${SPL.map(s=>{const ab=s.aberto,en=s.encerrado,v=s.envio,c=s.classif,rod=st&&st.sp===s.id;
+      const pc=v&&v.questoes?Math.round(100*v.acertos/v.questoes):0;
+      const est=!ab?`<span class="spst fut">Abre em <b data-spc="${new Date(s.abre).getTime()}">${spFalta(new Date(s.abre)-Date.now())}</b></span>`:!en?`<span class="spst on">Aberto · encerra em <b data-spc="${new Date(s.fecha).getTime()}">${spFalta(new Date(s.fecha)-Date.now())}</b></span>`:'<span class="spst fim">Encerrado</span>';
+      let corpo='';
+      if(v){corpo=`<div class="spnota"><b style="background:conic-gradient(#1BAF7A ${pc*3.6}deg,rgba(127,127,127,.2) 0)"><span>${pc}%</span></b><div><strong>${v.acertos} de ${v.questoes}</strong><small>enviado em ${new Date(v.enviado).toLocaleDateString('pt-BR')} às ${new Date(v.enviado).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}${v.segundos?' · '+simDur(v.segundos):''}</small></div></div>
+        <div class="sdisc">${Object.entries(v.disc||{}).map(([k,x])=>`<i>${esc(k)} ${x.a}/${x.q}</i>`).join('')}</div>
+        ${!v.no_prazo?'<p class="spobs">Enviado depois do encerramento: conta nas suas estatísticas e no seu gráfico, mas não entra na classificação.</p>':''}
+        ${en&&c&&c.no_prazo&&c.total?`<p class="spclass">Você ficou em <b>${c.pos}º lugar</b> de ${c.total} · média da turma: ${String(c.media).replace('.',',')} acertos</p>`:''}
+        ${en?'':`<p class="spobs">A correção questão a questão e a resolução comentada aparecem ${spQuando(s.fecha)}.</p>`}`;}
+      else if(!ab)corpo=`<p class="spobs">Abre ${spQuando(s.abre)} e fica aberto até ${spQuando(s.fecha)}.</p>`;
+      else corpo=`<p class="spobs">${en?'O prazo terminou, mas você ainda pode fazer: o resultado conta nas suas estatísticas, sem entrar na classificação.':'Aberto até '+spQuando(s.fecha)+'.'} ${s.nq} questões · tempo de prova: ${simDur(s.duracao_min*60)}.</p>${rod?'<p class="spobs on">Cronômetro ligado para este simulado. Quando terminar, clique em <b>Encerrar e lançar o resultado</b>, logo abaixo.</p>':''}`;
+      const bts=[];
+      if(ab&&s.prova)bts.push(`<button class="btn" data-spb="prova" data-id="${s.id}">${ICO3('pdf')} Baixar a prova</button>`);
+      if(ab&&!v&&pode&&!rod)bts.push(`<button class="btn" data-spi="${s.id}">${ICO3('ampulheta')} Iniciar o cronômetro</button>`);
+      if(ab&&!v&&pode)bts.push(`<button class="btn pri" data-spf="${s.id}">Lançar minhas respostas</button>`);
+      if(en&&v)bts.push(`<button class="btn pri" data-spc2="${s.id}">Ver a correção</button>`);
+      if(en&&s.resolucao)bts.push(`<button class="btn" data-spb="resolucao" data-id="${s.id}">${ICO3('pdf')} Resolução comentada</button>`);
+      return `<div class="spit${v?' feito':''}"><div class="spt"><b>${esc(s.titulo)}</b>${est}</div>${corpo}<div class="spbt">${bts.join('')}</div></div>`;}).join('')}</div></div>`;
+  const tk=()=>{const L=box.querySelectorAll('[data-spc]');if(!L.length||!document.body.contains(box)){clearInterval(SPTICK);return;}let vira=false;
+    L.forEach(e=>{const ms=+e.dataset.spc-Date.now();if(ms<=0)vira=true;e.textContent=spFalta(ms);});if(vira){clearInterval(SPTICK);spBloco();}};
+  SPTICK=setInterval(tk,30000);
+  box.querySelectorAll('[data-spb]').forEach(b=>b.onclick=()=>{const s=SPL.find(x=>x.id==b.dataset.id);spBaixa(s&&s[b.dataset.spb]);});
+  box.querySelectorAll('[data-spi]').forEach(b=>b.onclick=()=>{const s=SPL.find(x=>x.id==b.dataset.spi);const cur=simEstado();
+    if(cur&&!confirm('Já existe um cronômetro de simulado ligado. Descartar aquele e começar este?'))return;
+    const v={dur:s.duracao_min*60,inicio:Date.now(),pausas:0,pausaSeg:0,pausadoEm:null,tipo:s.nq>=45?'completo':'micro',vest:((VESTS||[]).find(x=>/^UFU/i.test(x.nome))||{}).id||null,sp:s.id,spT:s.titulo};
+    simGuarda(v);simAcao(v);spBloco();setTimeout(()=>{const a=$('simAcao');if(a)a.scrollIntoView({behavior:'smooth',block:'center'});},100);});
+  box.querySelectorAll('[data-spf]').forEach(b=>b.onclick=()=>{const s=SPL.find(x=>x.id==b.dataset.spf);const cur=simEstado();spFolha(s,cur&&cur.sp===s.id?cur:null);});
+  box.querySelectorAll('[data-spc2]').forEach(b=>b.onclick=()=>spCorrecao(SPL.find(x=>x.id==b.dataset.spc2),ALVO));}
+/* folha de respostas; st = estado do cronômetro deste simulado (ou null: o aluno informa quanto tempo levou) */
+function spFolha(s,st){if(!s)return;const n=s.nq,L=s.alts===5?['A','B','C','D','E']:['A','B','C','D'];
+  const temLE=(s.materias||[]).some(f=>f.m==='Língua estrangeira');
+  const matDe=i=>{const f=(s.materias||[]).find(f=>i>=f.de&&i<=f.ate);return f?f.m:'';};
+  let R=[];try{R=JSON.parse(localStorage.getItem(spKey(s.id))||'[]');}catch(e){}R=Array.from({length:n},(_,i)=>R[i]||'');
+  const seg=st?spSeg(st):0;
+  const d=document.createElement('div');d.className='dlg spdlg';
+  d.innerHTML=`<div class="box" style="--c:#16304F"><div class="top"><h3>Folha de respostas</h3><p>${esc(s.titulo)} · ${n} questões</p></div><div class="bd">
+    ${st?`<p class="pend" style="margin:0">Tempo de prova no cronômetro: <b>${simDur(seg)}</b>${st.pausas?` · ${st.pausas} pausa${st.pausas>1?'s':''}`:''}. Ao enviar, o cronômetro para.</p>`:`<div class="sptempo"><span>Quanto tempo você levou?</span><input type="number" id="spH" min="0" max="12" placeholder="h"> h <input type="number" id="spM" min="0" max="59" placeholder="min"> min<small>Se usou o cronômetro da aba, feche esta janela e clique em "Encerrar e lançar o resultado".</small></div>`}
+    ${temLE?`<label class="splin">Língua estrangeira que você fez <select id="spLin"><option${(LINGUA||'Inglês')==='Inglês'?' selected':''}>Inglês</option><option${LINGUA==='Espanhol'?' selected':''}>Espanhol</option></select></label>`:''}
+    <details class="spcola"><summary>Prefere colar as respostas de uma vez?</summary><input id="spCola" placeholder="Ex.: ABDCA BCDA… (uma letra por questão, na ordem)"><button class="btn" type="button" id="spColaOk">Preencher</button></details>
+    <div class="spfolha">${R.map((r,i)=>{const m=matDe(i+1),ini=i===0||matDe(i)!==m;return `${ini&&m?`<div class="spmat">${esc(m==='Língua estrangeira'?'Língua estrangeira':m)}</div>`:''}<div class="spq" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span>${L.map(l=>`<button type="button" class="${r===l?'on':''}" data-l="${l}">${l}</button>`).join('')}</div>`;}).join('')}</div>
+    <p class="spcont" id="spCont"></p><p class="pend" id="spMsg" style="color:#e11d48;margin:0"></p>
+    <div class="simbt"><button class="btn pri" id="spEnv">Enviar e ver a nota</button><button class="btn" id="spFecha">Fechar (as marcações ficam salvas)</button></div></div></div>`;
+  document.body.appendChild(d);
+  const guarda=()=>{try{localStorage.setItem(spKey(s.id),JSON.stringify(R));}catch(e){}};
+  const conta=()=>{const k=R.filter(Boolean).length;$('spCont').innerHTML=`Marcadas: <b>${k}</b> de ${n}${k<n?` · ${n-k} em branco (contam como erro)`:''}`;};
+  const pinta=()=>d.querySelectorAll('.spq').forEach(q=>{const i=+q.dataset.i;q.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===R[i]));});
+  d.querySelector('.spfolha').onclick=e=>{const b=e.target.closest('button[data-l]');if(!b)return;const i=+b.closest('.spq').dataset.i;R[i]=R[i]===b.dataset.l?'':b.dataset.l;pinta();guarda();conta();};
+  $('spColaOk').onclick=()=>{const t=($('spCola').value||'').toUpperCase().replace(/[^A-E\-]/g,'');if(!t){$('spMsg').textContent='Não encontrei letras para preencher.';return;}
+    t.slice(0,n).split('').forEach((c,i)=>R[i]=L.includes(c)?c:'');pinta();guarda();conta();$('spMsg').textContent='';};
+  const fecha=()=>d.remove();$('spFecha').onclick=fecha;d.onclick=e=>{if(e.target===d)fecha();};
+  $('spEnv').onclick=async()=>{const k=R.filter(Boolean).length,msg=t=>$('spMsg').textContent=t;
+    if(!k){msg('Marque as suas respostas antes de enviar.');return;}
+    if(k<n&&!confirm(`${n-k} questão(ões) em branco. Elas contam como erro. Enviar assim?`))return;
+    if(!confirm('Depois de enviar não dá para mudar as respostas. Enviar agora?'))return;
+    let sg=seg,ini=null,fim=new Date();
+    if(st){const s2=simEstado()||st;if(s2.pausadoEm){s2.pausaSeg+=(Date.now()-s2.pausadoEm)/1000;s2.pausadoEm=null;}sg=spSeg(s2);ini=new Date(s2.inicio);if(s2.fim)fim=new Date(s2.fim);st=s2;}
+    else{sg=((+($('spH')||{}).value||0)*3600)+((+($('spM')||{}).value||0)*60);}
+    const bt=$('spEnv');bt.disabled=true;bt.textContent='Enviando…';
+    const r=await SB.rpc('sp_enviar',{p_sim:s.id,p_resp:R.map(x=>x||'-').join(''),p_lingua:temLE?$('spLin').value:null,p_seg:sg,p_inicio:ini?ini.toISOString():null,p_fim:fim.toISOString(),
+      p_pausas:st?st.pausas||0:0,p_pausa_seg:st?Math.round(st.pausaSeg||0):0,p_cron:!!st,p_email:ALVO!==EMAIL?ALVO:null});
+    if(r.error){bt.disabled=false;bt.textContent='Enviar e ver a nota';msg(/row-level|JWT|expired/i.test(r.error.message)?'Sua sessão expirou. Recarregue a página e envie de novo (as marcações ficam salvas).':r.error.message);return;}
+    if(st)simGuarda(null);try{localStorage.removeItem(spKey(s.id));}catch(e){}
+    const x=r.data||{},pc=x.questoes?Math.round(100*x.acertos/x.questoes):0;
+    d.querySelector('.box').innerHTML=`<div class="top" style="--c:#1BAF7A"><h3>Respostas enviadas</h3><p>${esc(s.titulo)}</p></div><div class="bd" style="text-align:center">
+      <div class="spnota big"><b style="background:conic-gradient(#1BAF7A ${pc*3.6}deg,rgba(127,127,127,.2) 0)"><span>${pc}%</span></b></div>
+      <p style="font:800 22px var(--display);margin:0">Você acertou ${x.acertos} de ${x.questoes}</p>
+      <p class="pend" style="margin:0">${x.no_prazo?`A correção questão a questão e a resolução comentada ficam disponíveis ${spQuando(x.fecha)}.`:'Enviado depois do encerramento: conta nas suas estatísticas e no seu gráfico, mas não entra na classificação. A correção já está disponível.'}</p>
+      <button class="btn pri" id="spOk">Ok</button></div>`;
+    d.querySelector('#spOk').onclick=()=>{fecha();telaSim();};};
+  pinta();conta();}
+async function spCorrecao(s,email){if(!s)return;const {data,error}=await SB.rpc('sp_correcao',{p_sim:s.id,p_email:email});
+  if(error||!data){alert(error?error.message:'Não há respostas enviadas.');return;}
+  const G={};data.forEach(q=>{(G[q.m]=G[q.m]||[]).push(q);});
+  const d=document.createElement('div');d.className='dlg spdlg';
+  d.innerHTML=`<div class="box" style="--c:#16304F"><div class="top"><h3>Correção</h3><p>${esc(s.titulo)} · ${data.filter(q=>q.ok).length} de ${data.length} acertos</p></div><div class="bd">
+    ${Object.entries(G).map(([m,L])=>`<div><div class="spmat">${esc(m)} · ${L.filter(q=>q.ok).length}/${L.length}</div><div class="spcor">${L.map(q=>`<span class="${q.ok?'ok':'err'}" title="Sua resposta: ${q.r==='-'?'em branco':q.r} · gabarito: ${q.g==='*'?'anulada':q.g}"><b>${String(q.n).padStart(2,'0')}</b><i>${q.r==='-'?'–':q.r}</i><em>${q.g==='*'?'anul.':q.g}</em></span>`).join('')}</div></div>`).join('')}
+    <p class="pend" style="margin:0">Em cada quadrinho: número da questão, a sua resposta e, embaixo, o gabarito. Verde = acerto; vermelho = erro.</p>
+    <div class="simbt">${s.resolucao?'<button class="btn" id="spRes">Resolução comentada</button>':''}<button class="btn pri" id="spFc">Fechar</button></div></div></div>`;
+  document.body.appendChild(d);const fecha=()=>d.remove();d.querySelector('#spFc').onclick=fecha;d.onclick=e=>{if(e.target===d)fecha();};
+  const rb=d.querySelector('#spRes');if(rb)rb.onclick=()=>spBaixa(s.resolucao);}
+
+/* ---- tela do professor ---- */
+const spLocal=d=>{const x=new Date(d),z=n=>String(n).padStart(2,'0');return `${x.getFullYear()}-${z(x.getMonth()+1)}-${z(x.getDate())}T${z(x.getHours())}:${z(x.getMinutes())}`;};
+/* lê o gabarito colado: "ABCD…", "A B C", uma por linha, ou com número ("1 A", "1-A", "1) A", colunas do Excel); X, N ou * = anulada */
+function spLeGab(t){t=String(t||'').toUpperCase();const P=[...t.matchAll(/(\d{1,3})\s*[-.):\t ]*\s*(ANULADA|[A-E*XN])(?![A-Z])/g)];
+  if(P.length>=2){const R=[];P.forEach(m=>{const i=+m[1]-1;if(i>=0&&i<400)R[i]=/^(ANULADA|X|N|\*)$/.test(m[2])?'*':m[2];});return Array.from({length:R.length},(_,i)=>R[i]||'?').join('');}
+  return t.replace(/ANULADA/g,'*').replace(/[^A-E*XN]/g,'').replace(/[XN]/g,'*');}
+async function telaSpAdmin(){abas('tabSpA');clearInterval(SIMTICK);$('app').innerHTML='<p class="pend">Carregando os simulados…</p>';
+  const {data,error}=await SB.from('sp_simulados').select('*').order('abre',{ascending:false});
+  if(error){$('app').innerHTML=`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;return;}
+  const S=data||[];let C={};try{const e=await SB.from('sp_envios').select('sim,no_prazo');(e.data||[]).forEach(x=>{const c=C[x.sim]=C[x.sim]||[0,0];c[x.no_prazo?0:1]++;});}catch(e){}
+  const agora=Date.now();
+  $('app').innerHTML=`<div class="gm-hero" style="background:linear-gradient(120deg,#0b1f3a 0%,#16304F 45%,#3A8CCB 100%)"><img class="big" src="/img/trofeus/512/diad-1-batismo.webp" alt=""><div><h2>Simulados PREPARA UFU</h2><p>Crie o simulado com a data e a hora de abertura e de encerramento, suba a prova e a resolução em PDF e cole o gabarito. Os alunos (Assessoria, Curso de Matemática e assessoria individual) veem na aba Simulados.</p></div></div>
+    ${REAL_ADMIN?'<div style="margin:0 0 14px"><button class="btn pri" id="spNovo">+ Novo simulado</button></div>':''}
+    <div class="card">${S.length?`<div class="spadm">${S.map(s=>{const a=new Date(s.abre)<=agora,f=new Date(s.fecha)<=agora,c=C[s.id]||[0,0];
+      const pend=[!s.nq&&'sem gabarito',!s.prova&&'sem prova',!s.resolucao&&'sem resolução'].filter(Boolean);
+      return `<div class="spar"><div><b>${esc(s.titulo)}</b><small>${spQuando(s.abre)} → ${spQuando(s.fecha)} · ${s.nq||0} questões${s.ativo?'':' · <span style="color:#e11d48">desativado</span>'}</small>${pend.length?`<small style="color:#E8A317">Falta: ${pend.join(', ')}</small>`:''}</div>
+        <span class="spst ${!a?'fut':!f?'on':'fim'}">${!a?'Ainda não abriu':!f?'Aberto':'Encerrado'}</span>
+        <span class="spenv"><b>${c[0]}</b> no prazo${c[1]?` · ${c[1]} depois`:''}</span>
+        <span class="spbt"><button class="btn" data-res="${s.id}">Resultados</button>${REAL_ADMIN?`<button class="btn" data-ed="${s.id}">Editar</button>`:''}</span></div>`;}).join('')}</div>`:'<p class="pend" style="margin:0">Nenhum simulado criado ainda.</p>'}</div>`;
+  if($('spNovo'))$('spNovo').onclick=()=>spEdita(null);
+  $('app').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>spEdita(S.find(x=>x.id==b.dataset.ed)));
+  $('app').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>spResultados(S.find(x=>x.id==b.dataset.res)));}
+async function spEdita(s){const novo=!s;let g={letras:'',letras_esp:''};
+  if(s){const r=await SB.from('sp_gabaritos').select('*').eq('sim',s.id).maybeSingle();if(r.data)g=r.data;}
+  else{const ab=new Date();ab.setDate(ab.getDate()+((5-ab.getDay()+7)%7||7));ab.setHours(23,59,0,0);const fe=new Date(ab);fe.setDate(fe.getDate()+3);
+    s={titulo:'',abre:ab.toISOString(),fecha:fe.toISOString(),duracao_min:330,alts:4,materias:[],ativo:true};}
+  const F=(s.materias||[]).length?s.materias.slice():[{de:1,ate:'',m:''}];
+  const d=document.createElement('div');d.className='dlg spdlg';
+  d.innerHTML=`<form class="box" style="--c:#16304F;max-width:760px"><div class="top"><h3>${novo?'Novo simulado':'Editar simulado'}</h3><p>Simulados PREPARA UFU</p></div><div class="bd">
+    <label class="f">Nome do simulado<input name="tit" required maxlength="100" value="${esc(s.titulo)}" placeholder="Ex.: Simulado 01 · UFU 2027-2"></label>
+    <div class="row2"><label class="f">Abre em<input type="datetime-local" name="abre" required value="${spLocal(s.abre)}"></label><label class="f">Encerra em<input type="datetime-local" name="fecha" required value="${spLocal(s.fecha)}"></label></div>
+    <div class="row2"><label class="f">Tempo de prova (para o cronômetro)<span class="simdur"><input type="number" name="dh" min="0" max="12" value="${Math.floor(s.duracao_min/60)}"> h <input type="number" name="dm" min="0" max="59" value="${s.duracao_min%60}"> min</span></label>
+      <label class="f">Alternativas por questão<select name="alts"><option value="4"${s.alts!==5?' selected':''}>4 (A a D) · padrão UFU</option><option value="5"${s.alts===5?' selected':''}>5 (A a E)</option></select></label></div>
+    <label class="f">Gabarito<textarea name="gab" rows="4" placeholder="Cole aqui: ABCDA… ou uma coluna do Excel (com ou sem o número da questão). Anulada: X ou *">${esc(g.letras||'')}</textarea></label>
+    <div class="spgprev" id="spPrev"></div>
+    <div class="spfx"><b>Matéria de cada faixa de questões</b><small class="pend">É o que alimenta o desempenho por disciplina. Para Inglês/Espanhol nas mesmas questões, use "Língua estrangeira".</small><div id="spFx"></div><button type="button" class="btn" id="spFxAdd">+ Faixa</button></div>
+    <label class="f" id="spEspL">Gabarito de Espanhol (só se a prova tiver Inglês e Espanhol nas mesmas questões; cole o gabarito completo do Espanhol ou só as questões de língua com o número)<textarea name="gabe" rows="2">${esc(g.letras_esp||'')}</textarea></label>
+    <div class="row2"><label class="f">Prova (PDF)<input type="file" name="prova" accept="application/pdf"><small class="pend">${s.prova?'Já tem prova. Escolha outro arquivo só para trocar.':'Ainda sem prova.'}</small></label>
+      <label class="f">Resolução comentada (PDF)<input type="file" name="resol" accept="application/pdf"><small class="pend">${s.resolucao?'Já tem resolução. Escolha outro arquivo só para trocar.':'Pode subir depois.'}</small></label></div>
+    <label class="spat"><input type="checkbox" name="ativo"${s.ativo!==false?' checked':''}> Visível para os alunos</label>
+    <p class="pend" id="spEMsg" style="color:#e11d48;margin:0"></p>
+    <div class="simbt"><button class="btn pri" type="submit">Salvar</button><button class="btn" type="button" id="spEC">Cancelar</button>${novo?'':'<button class="btn del" type="button" id="spEDel" style="margin-left:auto">Excluir simulado</button>'}</div></div></form>`;
+  document.body.appendChild(d);const f=d.querySelector('form'),msg=t=>d.querySelector('#spEMsg').textContent=t,fecha=()=>d.remove();
+  const fxDraw=()=>{d.querySelector('#spFx').innerHTML=F.map((x,i)=>`<div class="spfxl" data-i="${i}"><input type="number" min="1" max="400" value="${x.de||''}" data-k="de" aria-label="De"> a <input type="number" min="1" max="400" value="${x.ate||''}" data-k="ate" aria-label="Até"><select data-k="m"><option value="">Matéria…</option>${SPMAT.map(m=>`<option${x.m===m?' selected':''}>${m}</option>`).join('')}</select><button type="button" class="btn" data-x title="Tirar esta faixa">×</button></div>`).join('');
+    d.querySelector('#spEspL').hidden=!F.some(x=>x.m==='Língua estrangeira');};
+  d.querySelector('#spFx').oninput=d.querySelector('#spFx').onchange=e=>{const l=e.target.closest('.spfxl');if(!l||!e.target.dataset.k)return;const x=F[+l.dataset.i];x[e.target.dataset.k]=e.target.dataset.k==='m'?e.target.value:(+e.target.value||'');d.querySelector('#spEspL').hidden=!F.some(x=>x.m==='Língua estrangeira');prev();};
+  d.querySelector('#spFx').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;F.splice(+b.closest('.spfxl').dataset.i,1);if(!F.length)F.push({de:1,ate:'',m:''});fxDraw();prev();};
+  d.querySelector('#spFxAdd').onclick=()=>{const u=F.length?(+F[F.length-1].ate||0)+1:1;F.push({de:u,ate:'',m:''});fxDraw();};
+  const prev=()=>{const L=spLeGab(f.gab.value),n=L.length,al=f.alts.value==='5'?'ABCDE*':'ABCD*';
+    const bad=[...L].map((c,i)=>al.includes(c)?null:i+1).filter(Boolean);
+    const cob=Array(n).fill(0);F.forEach(x=>{for(let i=+x.de;i<=+x.ate&&i<=n;i++)if(i>=1)cob[i-1]++;});
+    const sem=cob.map((c,i)=>c?null:i+1).filter(Boolean),dup=cob.map((c,i)=>c>1?i+1:null).filter(Boolean);
+    d.querySelector('#spPrev').innerHTML=n?`<p><b>${n} questões lidas.</b> Confira: </p><div class="spgl">${[...L].map((c,i)=>`<span class="${al.includes(c)?'':'bad'}"><b>${i+1}</b>${c==='*'?'anul.':c}</span>`).join('')}</div>
+      ${bad.length?`<p class="bad">Letra inválida nas questões ${bad.join(', ')}.</p>`:''}${sem.length?`<p class="warn">Sem matéria: questões ${sem.length>12?sem.slice(0,12).join(', ')+'…':sem.join(', ')}.</p>`:''}${dup.length?`<p class="bad">Questões em duas faixas: ${dup.join(', ')}.</p>`:''}`:'';
+    return {L,bad,dup};};
+  f.gab.oninput=prev;f.alts.onchange=prev;fxDraw();prev();
+  d.querySelector('#spEC').onclick=fecha;
+  if(d.querySelector('#spEDel'))d.querySelector('#spEDel').onclick=async()=>{if(!confirm('Excluir este simulado? Os resultados dos alunos neste simulado também somem desta tela (o que já entrou nas estatísticas deles continua).'))return;
+    await SB.from('sp_simulados').delete().eq('id',s.id);fecha();telaSpAdmin();};
+  f.onsubmit=async ev=>{ev.preventDefault();msg('');const {L,bad,dup}=prev();
+    const abre=new Date(f.abre.value),fec=new Date(f.fecha.value);
+    if(isNaN(abre)||isNaN(fec)||fec<=abre){msg('O encerramento precisa ser depois da abertura.');return;}
+    if(L&&(bad.length||dup.length||L.includes('?'))){msg('Confira o gabarito e as faixas antes de salvar.');return;}
+    const mats=F.filter(x=>x.m&&+x.de&&+x.ate).map(x=>({de:+x.de,ate:+x.ate,m:x.m})).sort((a,b)=>a.de-b.de);
+    let esp=spLeGab(f.gabe.value||'');
+    if(esp&&/\d/.test(f.gabe.value||'')===false&&esp.length<L.length){const le=mats.filter(x=>x.m==='Língua estrangeira');let k=0,arr=[...L];le.forEach(x=>{for(let i=x.de;i<=x.ate;i++)arr[i-1]=esp[k++]||arr[i-1];});esp=arr.join('');}
+    else if(esp&&esp.includes('?')){const arr=[...L];[...esp].forEach((c,i)=>{if(c!=='?')arr[i]=c;});esp=arr.join('');}
+    const bt=f.querySelector('[type=submit]');bt.disabled=true;bt.textContent='Salvando…';
+    const row={titulo:f.tit.value.trim(),abre:abre.toISOString(),fecha:fec.toISOString(),duracao_min:Math.max(1,(+f.dh.value||0)*60+(+f.dm.value||0)),alts:+f.alts.value,nq:L.length,materias:mats,ativo:f.ativo.checked};
+    let id=s.id,r;
+    if(novo){r=await SB.from('sp_simulados').insert(row).select('id').single();if(!r.error)id=r.data.id;}else r=await SB.from('sp_simulados').update(row).eq('id',id);
+    if(r.error){msg('Não foi possível salvar: '+r.error.message);bt.disabled=false;bt.textContent='Salvar';return;}
+    const rg=await SB.from('sp_gabaritos').upsert({sim:id,letras:L,letras_esp:mats.some(x=>x.m==='Língua estrangeira')&&esp?esp:null});
+    if(rg.error){msg('Simulado salvo, mas o gabarito não: '+rg.error.message);bt.disabled=false;bt.textContent='Salvar';return;}
+    for(const [campo,col] of [['prova','prova'],['resol','resolucao']]){const arq=f[campo].files[0];if(!arq)continue;
+      bt.textContent='Enviando '+(campo==='prova'?'a prova':'a resolução')+'…';
+      const path=`${id}/${col}-${Date.now()}.pdf`;const up=await SB.storage.from('simulados').upload(path,arq,{contentType:'application/pdf',upsert:true});
+      if(up.error){msg('Não foi possível enviar o PDF: '+up.error.message);bt.disabled=false;bt.textContent='Salvar';return;}
+      const old=s[col];await SB.from('sp_simulados').update({[col]:path}).eq('id',id);if(old)SB.storage.from('simulados').remove([old]).catch(()=>{});}
+    fecha();telaSpAdmin();};}
+async function spResultados(s){if(!s)return;const {data,error}=await SB.rpc('sp_resultados',{p_sim:s.id});
+  const L=data||[],np=L.filter(x=>x.no_prazo),med=np.length?np.reduce((t,x)=>t+x.acertos,0)/np.length:0;
+  const d=document.createElement('div');d.className='dlg spdlg';
+  d.innerHTML=`<div class="box" style="--c:#16304F;max-width:820px"><div class="top"><h3>Resultados</h3><p>${esc(s.titulo)} · ${np.length} no prazo${L.length>np.length?` · ${L.length-np.length} depois do encerramento`:''}${np.length?` · média ${med.toFixed(1).replace('.',',')} de ${s.nq}`:''}</p></div><div class="bd">
+    ${error?`<p class="pend">${esc(error.message)}</p>`:L.length?`<div class="spres"><div class="sprh"><span>#</span><span>Aluno</span><span>Nota</span><span>Enviado</span><span></span></div>${L.map(x=>`<div class="sprl${x.no_prazo?'':' fora'}"><span>${x.no_prazo?x.pos+'º':'—'}</span><span><b>${esc(x.nome)}</b><small>${Object.entries(x.disc||{}).map(([k,v])=>esc(k)+' '+v.a+'/'+v.q).join(' · ')}</small></span><span><b>${x.acertos}/${x.questoes}</b><small>${Math.round(100*x.acertos/Math.max(1,x.questoes))}%</small></span><span><small>${new Date(x.enviado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${x.no_prazo?'':' · depois do prazo'}${x.cronometrado?' · '+simDur(x.segundos):''}</small></span><span class="spbt"><button class="btn" data-cor="${esc(x.email)}">Correção</button>${REAL_ADMIN?`<button class="btn del" data-ap="${esc(x.email)}" title="Apagar este envio (o aluno poderá enviar de novo)">×</button>`:''}</span></div>`).join('')}</div>`:'<p class="pend" style="margin:0">Nenhum aluno enviou ainda.</p>'}
+    <div class="simbt"><button class="btn pri" id="spRF">Fechar</button></div></div></div>`;
+  document.body.appendChild(d);const fecha=()=>d.remove();d.querySelector('#spRF').onclick=fecha;d.onclick=e=>{if(e.target===d)fecha();};
+  d.querySelectorAll('[data-cor]').forEach(b=>b.onclick=()=>spCorrecao(s,b.dataset.cor));
+  d.querySelectorAll('[data-ap]').forEach(b=>b.onclick=async()=>{if(!confirm('Apagar o envio deste aluno? Sai também do gráfico e do Dashboard dele, e ele poderá enviar de novo.'))return;
+    const r=await SB.rpc('sp_apagar_envio',{p_sim:s.id,p_email:b.dataset.ap});if(r.error){alert(r.error.message);return;}fecha();spResultados(s);});}
+
+/* "Encerrar e lançar o resultado" de um cronômetro ligado para um Simulado PREPARA UFU abre a folha de respostas */
+async function spAbre(st){let s=SPL.find(x=>x.id===st.sp);if(!s){const r=await SB.rpc('sp_lista',{p_email:ALVO});SPL=r.data||[];s=SPL.find(x=>x.id===st.sp);}
+  if(!s){alert('Não encontrei este simulado. Ele pode ter sido retirado. Use "Descartar" no cronômetro.');return;}
+  if(s.envio){alert('Você já enviou as respostas deste simulado.');simGuarda(null);telaSim();return;}
+  spFolha(s,st);}
 
 /* Dashboard do aluno (visão da equipe): % do Plano de Estudos concluído. Aluno com plano próprio usa m_plano/m_plano_feito;
    os demais, o plano da turma (sem a língua estrangeira que ele não escolheu). "Esperado" = assuntos das semanas já começadas. */
@@ -1254,8 +1480,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797365120" defer></script>
-<script src="../js/gamificacao.js?v=1797365120" defer></script>
-<script src="../js/menu.js?v=1797365120" defer></script>
+<script src="../js/presenca.js?v=1797480034" defer></script>
+<script src="../js/gamificacao.js?v=1797480034" defer></script>
+<script src="../js/menu.js?v=1797480034" defer></script>
 </body>
 </html>

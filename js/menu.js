@@ -106,6 +106,7 @@
       I('Equipe','turma','Comportamento da turma','/assessoria/#turma','assessoria','tabGeral');
       I('Equipe','alunos','Alunos','/assessoria/#alunos','assessoria','tabResp');
       I('Equipe','dash','Dashboard dos alunos','/estudos/#alunos','estudos','tabAlunos');
+      I('Equipe','sim','Simulados PREPARA UFU','/estudos/#spadmin','estudos','tabSpA');
       if(!al)I('Equipe','plano','Plano de Estudos da turma','/assessoria/#plano','assessoria','tabPlano');
       if(r.adm)I('Equipe','cadastro','Cadastro','/assessoria/#cadastro','assessoria','tabCad');
       I('Equipe','agenda','Atendimentos','/atendimentos/','atendimentos',null,{fora:true});
