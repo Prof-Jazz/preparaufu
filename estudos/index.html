@@ -309,7 +309,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .spdash .sdh h2{margin:0;font:800 20px var(--display);color:#fff}.spdash .sdh p{margin:3px 0 0;font:600 11.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--sm)}
 .spdash .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:6px;box-shadow:0 0 8px #3ddc84}
 .spdash .sdact{margin-left:auto;display:flex;gap:8px;align-items:center}.spdash .sdact select{background:var(--sp);color:#fff;border:1px solid var(--sl);border-radius:10px;padding:8px 10px;font:600 14px var(--body);max-width:280px}
-.spdash .sdb{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--sl);border-radius:10px;padding:8px 14px;font:700 14px var(--body);cursor:pointer}.spdash .sdb:hover{border-color:var(--sbl)}.spdash .sdb.sm{padding:5px 10px;font-size:12.5px}.spdash .sdb.del{color:#ff6b6b}
+.spdash .sdb{white-space:nowrap;background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--sl);border-radius:10px;padding:8px 14px;font:700 14px var(--body);cursor:pointer}.spdash .sdb:hover{border-color:var(--sbl)}.spdash .sdb.sm{padding:5px 10px;font-size:12.5px}.spdash .sdb.del{color:#ff6b6b}
 .spdash .sdk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .spdash .sk,.spdash .sdp{background:linear-gradient(180deg,rgba(40,74,140,.55),rgba(23,48,95,.55));border:1px solid var(--sl);border-radius:14px;padding:14px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .spdash .sk span,.spdash .sdt span{font:700 10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sm)}
@@ -449,8 +449,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797481636"></script>
-<script>(function(){var V='1797481636';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797481670"></script>
+<script>(function(){var V='1797481670';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -1670,8 +1670,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797481636" defer></script>
-<script src="../js/gamificacao.js?v=1797481636" defer></script>
-<script src="../js/menu.js?v=1797481636" defer></script>
+<script src="../js/presenca.js?v=1797481670" defer></script>
+<script src="../js/gamificacao.js?v=1797481670" defer></script>
+<script src="../js/menu.js?v=1797481670" defer></script>
 </body>
 </html>
