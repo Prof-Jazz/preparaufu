@@ -283,7 +283,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app" class="va"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1797481951';var K='bqufu-recarga-';
+<script>(function(){var V='1797512667';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -309,7 +309,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1797481951"></script>
+<script src="../js/envio.js?v=1797512667"></script>
+<script src="../js/visor.js?v=1797512667"></script>
 <script>
 /* Material da videoaula aceita qualquer arquivo (11/12/2026): PDF e imagem abrem no visor com marca d'água; Word, PowerPoint, Excel etc. só baixam.
    O tipo sai da extensão guardada no path (va_pdfs não tem coluna de tipo). */
@@ -656,7 +657,7 @@ function editaCurso(c){const novo=!c;c=c||{titulo:'',descricao:'',turmas:['asses
     <div class="f"><b style="font-size:14px">Quem vê esta seção</b><div class="chk">${PUBLICO.map(([k,n])=>`<label><input type="checkbox" name="t_${k}"${(c.turmas||[]).includes(k)?' checked':''}> ${n}</label>`).join('')}</div></div>
     <label class="f" style="max-width:200px">Posição na lista<input type="number" name="ordem" min="0" step="1" value="${c.ordem}"></label>
     <p class="msg"></p><div class="btns"><button class="btn pri" type="submit">Salvar</button>${novo?'':'<button class="btn del" type="button" id="dlC" style="margin-left:auto">Excluir seção</button>'}</div>`);
-  const f=d.querySelector('form'),msg=t=>f.querySelector('.msg').textContent=t;
+  const f=d.querySelector('form'),msg=t=>msgCor(f.querySelector('.msg'),t);
   f.capa.onchange=()=>{const x=f.capa.files[0];if(!x)return;const u=URL.createObjectURL(x);$('pv').style.backgroundImage=`url('${u}')`;$('pv').textContent='';};
   if(!novo)$('dlC').onclick=async ev=>{const b=ev.target;const n=aulasDe(c.id).length;
     if(!b.dataset.ok){b.dataset.ok=1;b.textContent=n?`Confirmar: apagar a seção e as ${n} aulas`:'Confirmar exclusão';return;}
@@ -693,7 +694,7 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
     <div class="f"><b style="font-size:14px">Material da aula (arquivos)</b><p class="dica" style="margin:0">PDF, imagem, Word, PowerPoint, Excel ou outro arquivo. Aparecem embaixo de “Dúvidas e comentários”. PDF e imagem abrem na própria página, com o nome e o e-mail do aluno como marca d'água; os outros o aluno baixa.</p><div id="prows" style="display:flex;flex-direction:column;gap:6px"></div><div><label class="btn" style="cursor:pointer">+ Adicionar arquivo<input type="file" id="pAdd" multiple hidden></label></div></div>
     <label class="f" style="max-width:200px">Posição na seção<input type="number" name="ordem" min="0" step="1" value="${a.ordem}"></label>
     <p class="msg"></p><div class="btns"><button class="btn pri" type="submit">Salvar aula</button>${novo?'':'<button class="btn del" type="button" id="dlA" style="margin-left:auto">Excluir aula</button>'}</div>`);
-  const f=d.querySelector('form'),msg=t=>f.querySelector('.msg').textContent=t;
+  const f=d.querySelector('form'),msg=t=>msgCor(f.querySelector('.msg'),t);
   const prev=()=>{const v=ytId(f.video.value);$('ytp').innerHTML=f.video.value.trim()?(v?`<img src="${thumb(v)}" alt=""><span>Vídeo reconhecido ✓</span>`:'<span style="color:var(--bad)">Link do YouTube não reconhecido.</span>'):'';};f.video.oninput=prev;prev();
   const addRow=(l={})=>{const r=document.createElement('div');r.className='lrow';r.innerHTML=`<input type="text" class="ln" maxlength="100" placeholder="Resolução do exercício 1" value="${esc(l.nome||'')}"><input type="text" class="lu" placeholder="https://…" value="${esc(l.url||'')}"><button type="button" class="x" aria-label="Remover link">×</button>`;
     r.querySelector('.x').onclick=()=>r.remove();$('lrows').appendChild(r);return r;};
@@ -726,8 +727,8 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
 }
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797481951" defer></script>
-<script src="../js/gamificacao.js?v=1797481951" defer></script>
-<script src="../js/menu.js?v=1797481951" defer></script>
+<script src="../js/presenca.js?v=1797512667" defer></script>
+<script src="../js/gamificacao.js?v=1797512667" defer></script>
+<script src="../js/menu.js?v=1797512667" defer></script>
 </body>
 </html>

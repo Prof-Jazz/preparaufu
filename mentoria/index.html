@@ -434,9 +434,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos alunos</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1797481951"></script>
-<script src="../js/estatisticas.js?v=1797481951"></script>
-<script>(function(){var V='1797481951';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1797512667"></script>
+<script src="../js/estatisticas.js?v=1797512667"></script>
+<script>(function(){var V='1797512667';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -462,8 +462,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1797481951"></script>
-<script src="../js/miniaturas.js?v=1797481951"></script>
+<script src="../js/envio.js?v=1797512667"></script>
+<script src="../js/visor.js?v=1797512667"></script>
+<script src="../js/miniaturas.js?v=1797512667"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1533,7 +1534,7 @@ function planoAdm(P){const box=document.createElement('section');box.className='
   box.innerHTML=`<div class="mth"><b>${ICO3('ferramentas_do_professor')} Ferramentas do professor</b><span class="pend">${P.itens.length} assunto(s) em ${P.sem.length} semana(s). Só você vê esta caixa.</span></div>
    <div class="mtb"><button class="btn" data-a="copiar">${ICO3('copiar_plano_da_turma')} Copiar o plano da turma</button><button class="btn" data-a="modelo">${ICO3('baixar_plano')} Baixar modelo (Excel)</button><label class="btn">${ICO3('enviar_arquivos')} Subir planilha (Excel)<input type="file" accept=".xlsx,.xls,.csv" hidden data-a="subir"></label>${P.itens.length?'<button class="btn" data-a="exportar">'+ICO3('baixar_plano')+' Baixar este plano (Excel)</button>':''}${P.sem.length?`<button class="btn${P.edit?' pri':''}" data-a="editar">${P.edit?'✓ Concluir edição':ICO3('editar')+' Editar esta semana'}</button>`:''}<button class="btn" data-a="novo">+ Assunto</button></div><p class="mmsg" id="pMsg"></p>`;
   $('app').prepend(box);
-  const msg=t=>{$('pMsg').textContent=t;};const recarrega=()=>telaPlano(P.sem[P.sel]);
+  const msg=t=>msgCor($('pMsg'),t);const recarrega=()=>telaPlano(P.sem[P.sel]);
   box.querySelector('[data-a=copiar]').onclick=async()=>{if(P.itens.length&&!confirm(`Isso substitui o plano atual de ${ANOME} (${P.itens.length} assuntos, e as marcações de estudado) pela cópia do plano da turma. Continuar?`))return;msg('Copiando…');const {data,error}=await SB.rpc('m_copiar_plano',{p_email:ALVO,p_substituir:true});if(error){msg('Erro: '+error.message);return;}await SB.from('m_plano_remarcado').delete().eq('email',ALVO);await SB.from('plano_reag_hist').delete().eq('email',ALVO).eq('area','mentoria');msg(`✓ ${data} assuntos copiados.`);recarrega();};
   box.querySelector('[data-a=modelo]').onclick=()=>baixaModelo().catch(e=>msg('Erro: '+e.message));
   const ex=box.querySelector('[data-a=exportar]');if(ex)ex.onclick=()=>exportaPlano(P).catch(e=>msg('Erro: '+e.message));
@@ -1829,7 +1830,7 @@ async function abrePastaM(p,gerais){if(p)history.replaceState(null,'',(gerais?'#
     const rm=TT.filter(f=>f.origem!=='materiais').map(f=>f.path);if(rm.length)await SB.storage.from('mentoria').remove(rm);await SB.from('m_pastas').delete().eq('id',p.id);await mCarrega();
     const pai=p.parent&&MP.find(x=>x.id===p.parent);pai?abrePastaM(pai,gerais):(gerais?telaGerais():telaMat());};
   $('app').querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{const f=L.find(x=>x.id===b.dataset.rm);if(!confirm((f.origem==='materiais'?'Tirar “'+f.nome+'” desta pasta? O documento continua no material das turmas.':'Excluir “'+f.nome+'”?')))return;if(f.origem!=='materiais')await SB.storage.from('mentoria').remove([f.path]);await SB.from('m_arquivos').delete().eq('id',f.id);await mCarrega();abrePastaM(p,gerais);});
-  $('pUp').onchange=async ev=>{const fs=[...ev.target.files];if(!fs.length)return;const msg=t=>$('pMsg').textContent=t;
+  $('pUp').onchange=async ev=>{const fs=[...ev.target.files];if(!fs.length)return;const msg=t=>msgCor($('pMsg'),t);
     for(let i=0;i<fs.length;i++){const f=fs[i];if(f.size>200*1048576){msg(`“${f.name}” passa de 200 MB e ficou de fora.`);continue;}msg(`Enviando ${i+1} de ${fs.length}: ${f.name}…`);
       const limpo=f.name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.\-]+/g,'_');const path=`${p.email||'geral'}/${p.id}/${Date.now()}-${limpo}`;
       const up=await SB.storage.from('mentoria').upload(path,f,{contentType:f.type||'application/octet-stream'});if(up.error){msg('Erro ao enviar '+f.name+': '+up.error.message);return;}
@@ -2046,9 +2047,9 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1797481951" defer></script>
-<script src="../js/gamificacao.js?v=1797481951" defer></script>
-<script src="../js/menu.js?v=1797481951" defer></script>
-<script src="../js/barras.js?v=1797481951" defer></script>
+<script src="../js/presenca.js?v=1797512667" defer></script>
+<script src="../js/gamificacao.js?v=1797512667" defer></script>
+<script src="../js/menu.js?v=1797512667" defer></script>
+<script src="../js/barras.js?v=1797512667" defer></script>
 </body>
 </html>

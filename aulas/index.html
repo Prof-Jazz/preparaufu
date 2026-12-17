@@ -229,7 +229,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1797481951';var K='bqufu-recarga-';
+<script>(function(){var V='1797512667';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -255,8 +255,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/visor.js?v=1797481951"></script>
-<script src="../js/miniaturas.js?v=1797481951"></script>
+<script src="../js/envio.js?v=1797512667"></script>
+<script src="../js/visor.js?v=1797512667"></script>
+<script src="../js/miniaturas.js?v=1797512667"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -493,7 +494,7 @@ function formEstudo(k,x,iniMin,depois,pre){const novo=!x;const d=parse(k);
     <div class="row2"><label class="f">Começa às<input type="time" name="ini" step="300" required value="${esc(String(x.ini).slice(0,5))}"></label>
     <label class="f">Duração<select name="dur">${[...new Set([15,30,45,60,75,90,105,120,150,180,210,240,300,x.dur])].sort((a,b)=>a-b).map(m=>`<option value="${m}"${m===x.dur?' selected':''}>${durTxt(m)}</option>`).join('')}</select></label></div>
     <p class="msg"></p><div class="btns"><button class="btn pri" type="submit">Salvar</button>${novo?'':`<a class="btn" href="/estudos/?planejado=${x.id}">▶ Estudar agora</a><button class="btn del" type="button" id="exE" style="margin-left:auto">Excluir</button>`}</div></form>`);
-  const f=dlg.querySelector('form'),msg=t=>f.querySelector('.msg').textContent=t;
+  const f=dlg.querySelector('form'),msg=t=>msgCor(f.querySelector('.msg'),t);
   const monta=(keep)=>{const m=f.mat.value;const L=PLANO_A.filter(z=>matSalaA(z)===m);
     let h='<option value="">Sem assunto definido</option>';
     const ord=[semK,...sems.filter(w=>w!==semK)];
@@ -551,7 +552,7 @@ function editarEvento(a,dia){const novoEv=!a;a=a||{data:dia,ini:'19:00',fim:'20:
     <div class="f"><b style="font-size:14px">Materiais da aula</b>${novoEv?'<p class="pend" style="margin:0">Salve o evento primeiro; depois é só abrir de novo para anexar materiais.</p>':`<div class="arqs" id="evArqs"></div><div id="evUp"></div>`}</div>
     <p class="msg"></p>
     <div class="btns"><button class="btn pri" type="submit">Salvar</button><button class="btn" type="button" data-fecha>Cancelar</button>${novoEv?'':'<button class="btn del" type="button" data-x="del" style="margin-left:auto">Excluir evento</button>'}</div></form>`);
-  const f=dl.querySelector('form'),msg=t=>dl.querySelector('.msg').textContent=t;
+  const f=dl.querySelector('form'),msg=t=>msgCor(dl.querySelector('.msg'),t);
   const arqs=()=>{const el=dl.querySelector('#evArqs');if(!el)return;const L=ARQ.filter(x=>x.aula===a.id);el.innerHTML=L.length?L.map(x=>linhaArq(x,true)).join(''):'<p class="pend" style="margin:0">Nenhum material ainda.</p>';ligaArqs(el,()=>{arqs();desenhaAgenda();});};
   if(!novoEv){arqs();zonaUpload(dl.querySelector('#evUp'),'aula',a.id,()=>{arqs();desenhaAgenda();});}
   f.onsubmit=async ev=>{ev.preventDefault();const turmas=TURMAS.map(t=>t[0]).filter(k=>f['t_'+k].checked);
@@ -601,7 +602,7 @@ function editarPasta(p,pai){const nova=!p;p=p||{nome:'',descricao:''};const nome
    <div class="f"${(pai||p.parent)?' style="display:none"':''}><b style="font-size:14px">Capa (formato story do Instagram, 1080 × 1920, opcional)</b><div class="capaed"><div class="pv" id="cpPv"${p.capa?` style="background-image:url('${esc(capaURL(p.capa))}')"`:''}>${p.capa?'':'sem capa'}</div><div class="bx"><input type="file" name="capa" accept="image/*"><span class="pend" style="margin:0">Se a imagem tiver outro formato, o site enquadra pelo centro.</span>${p.capa?'<label style="display:inline-flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" name="semcapa"> Remover a capa</label>':''}</div></div></div>
    <p class="pend" style="margin:0">Para quem aparece é definido em cada documento: a pasta só aparece para a turma que tiver algum documento liberado dentro dela.</p>
    <p class="msg"></p><div class="btns"><button class="btn pri" type="submit">${nova?'Criar':'Salvar'}</button><button class="btn" type="button" data-fecha>Cancelar</button>${nova?'':'<button class="btn del" type="button" data-x="del" style="margin-left:auto">Excluir pasta</button>'}</div></form>`);
-  const f=dl.querySelector('form'),msg=t=>dl.querySelector('.msg').textContent=t;let blob=null;
+  const f=dl.querySelector('form'),msg=t=>msgCor(dl.querySelector('.msg'),t);let blob=null;
   f.capa.onchange=async()=>{const fl=f.capa.files[0];if(!fl)return;try{blob=await prepCapa(fl);const pv=dl.querySelector('#cpPv');pv.style.backgroundImage=`url('${URL.createObjectURL(blob)}')`;pv.textContent='';}catch(e){blob=null;msg('Não consegui ler essa imagem. Use JPG, PNG ou WEBP.');}};
   f.onsubmit=async ev=>{ev.preventDefault();const bt=f.querySelector('[type=submit]');bt.disabled=true;msg('');
     const row={nome:f.nome.value.trim(),descricao:f.descricao.value.trim()||null};
@@ -625,7 +626,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   try{const d=a.dataset.d,ini=new Date(d+'T'+(a.dataset.i||'00:00').slice(0,5)+':00'),fim=new Date(d+'T'+(a.dataset.f||'23:59').slice(0,5)+':00'),ag=new Date();
     if(ag>=new Date(ini.getTime()-30*60000)&&ag<=new Date(fim.getTime()+15*60000))SB.auth.getSession().then(r=>{const em=r&&r.data&&r.data.session&&(r.data.session.user.email||'').toLowerCase();if(em&&!sessionStorage.getItem('bqufu-exemplo'))SB.from('gam_eventos').insert({email:em,tipo:'ao_vivo',ref:String(a.dataset.aov)}).then(()=>{});});}catch(err){}});
 </script>
-<script src="../js/presenca.js?v=1797481951" defer></script>
-<script src="../js/menu.js?v=1797481951" defer></script>
+<script src="../js/presenca.js?v=1797512667" defer></script>
+<script src="../js/menu.js?v=1797512667" defer></script>
 </body>
 </html>
