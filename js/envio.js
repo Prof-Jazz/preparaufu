@@ -32,10 +32,15 @@
         else{var m=j.message||j.error||('erro '+x.status);fim(false,m);ok({data:null,error:{message:m,statusCode:String(j.statusCode||x.status)}});}};
       x.onerror=function(){fim(false,'A conexão caiu durante o envio.');ok({data:null,error:{message:'A conexão caiu durante o envio. Tente de novo.'}});};
       x.send(file);});});}
-  function patch(c){if(!c||!c.storage||c.__envio)return c;c.__envio=1;var fr=c.storage.from.bind(c.storage);
-    c.storage.from=function(b){var api=fr(b),orig=api.upload.bind(api);
-      api.upload=function(path,file,opts){if(!file||!(file.size>150*1024)||typeof XMLHttpRequest==='undefined'||!c.supabaseUrl)return orig(path,file,opts);
-        return xhrUp(c,b,path,file,opts||{}).catch(function(){return orig(path,file,opts);});};return api;};return c;}
+  /* client.storage é um getter que cria um StorageClient novo a cada acesso: o ajuste vai no protótipo, uma vez,
+     usando o último cliente criado na página (as páginas têm um só) para a sessão, a URL e a chave */
+  var CLI=null;
+  function patch(c){if(!c)return c;CLI=c;try{var st=c.storage,proto=Object.getPrototypeOf(st);
+    if(proto&&!proto.__envio){proto.__envio=1;var fr=proto.from;
+      proto.from=function(b){var api=fr.call(this,b),orig=api.upload.bind(api),c2=CLI;
+        api.upload=function(path,file,opts){if(!c2||!file||!(file.size>150*1024)||typeof XMLHttpRequest==='undefined'||!c2.supabaseUrl)return orig(path,file,opts);
+          return xhrUp(c2,b,path,file,opts||{}).catch(function(){return orig(path,file,opts);});};return api;};}}catch(e){}
+    return c;}
   if(window.supabase&&window.supabase.createClient){var cc=window.supabase.createClient;window.supabase.createClient=function(){return patch(cc.apply(this,arguments));};}
   window.msgCor=function(el,t){if(!el)return;t=t||'';el.textContent=t;
     el.style.color=!t?'':/^(Enviando|Salvando|Gerando|Lendo|Preparando|Carregando|Processando|Comprimindo|Montando|Atualizando|Excluindo|Apagando)/i.test(t)?'var(--muted)':
