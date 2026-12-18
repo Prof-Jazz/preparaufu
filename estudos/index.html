@@ -476,8 +476,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797551757"></script>
-<script>(function(){var V='1797551757';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797563043"></script>
+<script>(function(){var V='1797563043';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -503,8 +503,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797551757"></script>
-<script src="../js/visor.js?v=1797551757"></script>
+<script src="../js/envio.js?v=1797563043"></script>
+<script src="../js/visor.js?v=1797563043"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1240,7 +1240,7 @@ async function spBloco(){const box=$('spBox');if(!box)return;clearInterval(SPTIC
       const est=!ab?`<span class="spst fut">Abre em <b data-spc="${new Date(s.abre).getTime()}">${spFalta(new Date(s.abre)-Date.now())}</b></span>`:!en?`<span class="spst on">Aberto · encerra em <b data-spc="${new Date(s.fecha).getTime()}">${spFalta(new Date(s.fecha)-Date.now())}</b></span>`:'<span class="spst fim">Encerrado</span>';
       let corpo='';
       if(v){corpo=`<div class="spnota"><b style="background:conic-gradient(#1BAF7A ${pc*3.6}deg,rgba(127,127,127,.2) 0)"><span>${pc}%</span></b><div><strong>${v.acertos} de ${v.questoes}</strong><small>enviado em ${new Date(v.enviado).toLocaleDateString('pt-BR')} às ${new Date(v.enviado).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}${v.segundos?' · '+simDur(v.segundos):''}</small></div></div>
-        <div class="sdisc">${Object.entries(v.disc||{}).map(([k,x])=>`<i>${esc(k)} ${x.a}/${x.q}</i>`).join('')}</div>
+        <div class="sdisc">${Object.entries(v.disc||{}).sort((a,b)=>{const o=k=>{const i=MSORD.indexOf(MSL(k));return i<0?99:i;};return o(a[0])-o(b[0]);}).map(([k,x])=>`<i>${esc(k)} ${x.a}/${x.q}</i>`).join('')}</div>
         ${!v.no_prazo?'<p class="spobs">Enviado depois do encerramento: conta nas suas estatísticas e no seu gráfico, mas não entra na classificação.</p>':''}
         ${en&&c&&c.no_prazo&&c.total?`<p class="spclass">Você ficou em <b>${c.pos}º lugar</b> de ${c.total} · média da turma: ${String(c.media).replace('.',',')} acertos</p>`:''}
         ${en?'':`<p class="spobs">A correção questão a questão e a resolução comentada aparecem ${spQuando(s.fecha)}.</p>`}`;}
@@ -1855,8 +1855,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797551757" defer></script>
-<script src="../js/gamificacao.js?v=1797551757" defer></script>
-<script src="../js/menu.js?v=1797551757" defer></script>
+<script src="../js/presenca.js?v=1797563043" defer></script>
+<script src="../js/gamificacao.js?v=1797563043" defer></script>
+<script src="../js/menu.js?v=1797563043" defer></script>
 </body>
 </html>
