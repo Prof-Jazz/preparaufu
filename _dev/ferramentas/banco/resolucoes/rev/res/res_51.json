@@ -1,0 +1,13 @@
+{
+ "2022-2_78": {
+  "resp": "C",
+  "conf": "media",
+  "r": [
+   "Na pilha de limão, as duas placas mergulham no mesmo eletrólito (o suco ácido do limão) e o relógio fecha o circuito. Como o potencial de redução do zinco é menor que o do cobre, o zinco é o metal que tende a perder elétrons: ele sofre **oxidação**, Zn → Zn^{2+} + 2e^{−}, e sua placa é o **ânodo**. O cobre, de maior potencial de redução, é o **cátodo**, onde ocorre a redução.",
+   "Os elétrons liberados na oxidação do zinco saem da placa de zinco e percorrem o fio externo, passando pelo relógio, até a placa de cobre. A placa de onde os elétrons saem é o **polo negativo** da pilha; a placa que os recebe é o **polo positivo**. Assim, a placa de zinco perde massa, porque o metal passa para a solução na forma de íons Zn^{2+}, e a afirmação de que dela saem os elétrons, sendo ela o polo negativo, descreve corretamente o funcionamento da pilha.",
+   "Resposta: alternativa C."
+  ],
+  "nota": "Para que o relógio funcione, a placa de zinco (polo negativo da pilha) deve ser ligada ao polo negativo do relógio, e a placa de cobre (polo positivo) ao polo positivo. Por esse critério, a segunda frase da alternativa C, que liga o fio do zinco ao polo positivo do relógio, não está correta, e a alternativa A descreve a montagem adequada. O gabarito oficial definitivo da UFU, porém, manteve a alternativa C, que é a resposta registrada aqui.",
+  "obs": ""
+ }
+}
