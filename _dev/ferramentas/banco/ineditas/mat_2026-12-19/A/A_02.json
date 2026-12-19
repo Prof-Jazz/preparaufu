@@ -1,0 +1,222 @@
+{
+ "MAT1-02-01": {
+  "t": "Aritmética e problemas",
+  "s": "Porcentagem",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-02": {
+  "t": "Aritmética e problemas",
+  "s": "Porcentagem",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-03": {
+  "t": "Aritmética e problemas",
+  "s": "Porcentagem",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Imagem da resolução traz texto vazado de outra questão no fim: \"QUESTÃO 04 (UFU 2021) – Alternativa A\" com a resolução de Medicina Veterinária (N = 19 600)."
+ },
+ "MAT1-02-05": {
+  "t": "Aritmética e problemas",
+  "s": "Porcentagem",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-06": {
+  "t": "Aritmética e problemas",
+  "s": "Porcentagem",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-07": {
+  "t": "Aritmética e problemas",
+  "s": "Porcentagem",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-08": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-09": {
+  "t": "Aritmética e problemas",
+  "s": "Porcentagem",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Imagem da resolução traz texto vazado de outra questão no fim: \"QUESTÃO 10 (UFU 2016) – Alternativa B\" com a resolução do aluguel/depósito caução."
+ },
+ "MAT1-02-11": {
+  "t": "Aritmética e problemas",
+  "s": "Porcentagem",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-12": {
+  "t": "Aritmética e problemas",
+  "s": "Porcentagem",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-13": {
+  "t": "Aritmética e problemas",
+  "s": "Problemas de mistura",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-14": {
+  "t": "Aritmética e problemas",
+  "s": "Porcentagem",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-15": {
+  "t": "Aritmética e problemas",
+  "s": "Porcentagem",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Imagem da resolução traz texto vazado de outra questão no fim: \"QUESTÃO 16 (UFU 2019) – Alternativa D\" com a resolução do imposto anual (63 500 reais)."
+ },
+ "MAT1-02-17": {
+  "t": "Matemática financeira",
+  "s": "Juros compostos",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-18": {
+  "t": "Matemática financeira",
+  "s": "Juros compostos",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-19": {
+  "t": "Matemática financeira",
+  "s": "Juros simples",
+  "novo": true,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-20": {
+  "t": "Matemática financeira",
+  "s": "Juros compostos",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-21": {
+  "t": "Matemática financeira",
+  "s": "Juros simples",
+  "novo": true,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Imagem da resolução traz texto vazado de outra questão no fim: \"QUESTÃO 22 (UFU 2015) – Alternativa B\" com a resolução das parcelas P (5 383 reais)."
+ },
+ "MAT1-02-23": {
+  "t": "Aritmética e problemas",
+  "s": "Porcentagem",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-02-24": {
+  "t": "Matemática financeira",
+  "s": "Juros compostos",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

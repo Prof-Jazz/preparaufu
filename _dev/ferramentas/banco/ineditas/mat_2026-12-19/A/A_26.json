@@ -1,0 +1,222 @@
+{
+ "MAT3-14-01": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Traço horizontal solto (overline deslocado) sob o texto: 'medida dos eixos' no enunciado (linha acima de AB/BC)."
+ },
+ "MAT3-14-02": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-03": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-04": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-05": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Quebra de linha deixa vírgula isolada no início da linha (', em que a é um número natural')."
+ },
+ "MAT3-14-06": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-07": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-08": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-09": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Traço horizontal solto (overline deslocado) sob o texto: ', o que confirma' na resolução (linha acima do overline de AB)."
+ },
+ "MAT3-14-10": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-11": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-12": {
+  "t": "Geometria analítica",
+  "s": "Regiões do plano",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-13": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-14": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-15": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Traço horizontal solto (overline deslocado) sob o texto: 'com unidades' no enunciado (linha acima de AB)."
+ },
+ "MAT3-14-16": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "F",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-17": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Traço horizontal solto (overline deslocado) sob o texto: 'coordenados' no enunciado e 'quadrado' na resolução (linhas acima de BD)."
+ },
+ "MAT3-14-18": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Na resolução, o ponto final após t = 16/5 ficou sozinho numa linha."
+ },
+ "MAT3-14-19": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-14-20": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "MAT3-03-01": {
+  "n": "M",
+  "motivo": "ângulo 75° e (a+b)² ou cos/sen 75°; poucas etapas usuais"
+ },
+ "MAT3-03-03": {
+  "n": "M",
+  "motivo": "dízima em fração, tangente como razão de raios, quadrado"
+ },
+ "MAT3-03-08": {
+  "n": "M",
+  "motivo": "tangente, área e Pitágoras encadeados; cálculo usual"
+ },
+ "MAT3-03-12": {
+  "n": "D",
+  "motivo": "três diagonais por Pitágoras, lei dos cossenos e seno; visão espacial"
+ },
+ "MAT3-03-14": {
+  "n": "M",
+  "motivo": "dois triângulos retângulos com sen 30°; etapas usuais"
+ },
+ "MAT3-03-22": {
+  "n": "M",
+  "motivo": "seno pelo cosseno, projeção vertical e ajuste de raios"
+ },
+ "MAT3-04-09": {
+  "n": "D",
+  "motivo": "ângulo 150°, lei dos cossenos e lei dos senos encadeadas"
+ },
+ "MAT3-05-10": {
+  "n": "D",
+  "motivo": "PA, soma dos ângulos, equação do 2º grau e descarte por convexidade"
+ },
+ "MAT3-05-15": {
+  "n": "M",
+  "motivo": "ângulo externo dá lados; número de diagonais; duas aplicações diretas"
+ },
+ "MAT3-05-19": {
+  "n": "D",
+  "motivo": "hexágono equiângulo exige construção do triângulo equilátero"
+ },
+ "MAT3-05-20": {
+  "n": "D",
+  "motivo": "caça de ângulos com isósceles e simetria; construção não óbvia"
+ },
+ "MAT3-06-11": {
+  "n": "M",
+  "motivo": "correia com trechos retos dados; ângulo 45° e arcos"
+ },
+ "MAT3-06-13": {
+  "n": "M",
+  "motivo": "arcos por ângulos inscrito e central; ângulo excêntrico exterior"
+ },
+ "MAT3-06-16": {
+  "n": "D",
+  "motivo": "calcula tangente, ângulos, dois arcos distintos; várias etapas"
+ },
+ "MAT3-07-01": {
+  "n": "M",
+  "motivo": "altura do equilátero, setor de 120° e áreas; cálculos usuais"
+ },
+ "MAT3-07-05": {
+  "n": "D",
+  "motivo": "segmento circular, ângulo central e volumes encadeados"
+ },
+ "MAT3-07-07": {
+  "n": "M",
+  "motivo": "segmento circular padrão: setor menos triângulo"
+ },
+ "MAT3-07-16": {
+  "n": "M",
+  "motivo": "área como função quadrática e vértice; modelo clássico"
+ },
+ "MAT3-07-18": {
+  "n": "D",
+  "motivo": "decomposição não óbvia de áreas no hexágono"
+ },
+ "MAT3-08-03": {
+  "n": "M",
+  "motivo": "3F = 2A com Euler; duas etapas"
+ },
+ "MAT3-08-05": {
+  "n": "D",
+  "motivo": "padrão n², contagem de arestas e Euler encadeados"
+ },
+ "MAT3-08-10": {
+  "n": "M",
+  "motivo": "relações 2A = 5F e V = 5F/3 com Euler; álgebra simples"
+ },
+ "MAT3-08-11": {
+  "n": "M",
+  "motivo": "altura do trapézio, área, volume e conversão para litros"
+ },
+ "MAT3-08-13": {
+  "n": "D",
+  "motivo": "tronco de prisma decomposto em prisma e pirâmide; visão espacial"
+ },
+ "MAT3-08-23": {
+  "n": "D",
+  "motivo": "apótema do hexágono via distâncias ao centro; raciocínio fino"
+ },
+ "MAT3-09-15": {
+  "n": "D",
+  "motivo": "sólido de revolução com compensação de cones; insight"
+ },
+ "MAT3-10-06": {
+  "n": "D",
+  "motivo": "volume do tetraedro e manipulação de radicais cúbicos"
+ },
+ "MAT3-11-08": {
+  "n": "M",
+  "motivo": "volumes de cone e cilindro e proporção pelo ângulo"
+ },
+ "MAT3-11-09": {
+  "n": "D",
+  "motivo": "tronco de cone, seção média, equação do 2º grau e unidades"
+ },
+ "MAT3-11-17": {
+  "n": "M",
+  "motivo": "semelhança de cones com razão cúbica; modelo clássico"
+ },
+ "MAT3-12-01": {
+  "n": "M",
+  "motivo": "raio da seção, Pitágoras e volume; três etapas usuais"
+ },
+ "MAT3-12-02": {
+  "n": "M",
+  "motivo": "esfera inscrita no cone: seção meridiana clássica"
+ },
+ "MAT3-12-04": {
+  "n": "D",
+  "motivo": "modelagem de volumes com e sem esfera; álgebra literal"
+ },
+ "MAT3-13-05": {
+  "n": "M",
+  "motivo": "ponto médio das diagonais e baricentro; sistema simples"
+ },
+ "MAT3-13-08": {
+  "n": "M",
+  "motivo": "simetria, altura do equilátero e raio circunscrito"
+ },
+ "MAT3-13-14": {
+  "n": "M",
+  "motivo": "baricentro e incentro em coordenadas; distância"
+ },
+ "MAT3-13-16": {
+  "n": "D",
+  "motivo": "mediatriz, área por determinante, módulo e restrição de quadrante"
+ },
+ "MAT3-14-04": {
+  "n": "D",
+  "motivo": "interseção com parâmetro e inequações simultâneas"
+ },
+ "MAT3-14-16": {
+  "n": "M",
+  "motivo": "converter equações e comparar coeficientes angulares"
+ },
+ "MAT3-14-19": {
+  "n": "D",
+  "motivo": "área, altura, distância entre paralelas e escolha do sinal"
+ },
+ "MAT3-15-08": {
+  "n": "D",
+  "motivo": "completar quadrados, tangência, ponto mais próximo e setor"
+ },
+ "MAT3-15-11": {
+  "n": "D",
+  "motivo": "lugar geométrico (Apolônio) modelado e reconhecido como circunferência"
+ },
+ "MAT3-15-15": {
+  "n": "M",
+  "motivo": "subtrair equações e achar interseções; procedimento usual"
+ },
+ "MAT3-15-17": {
+  "n": "D",
+  "motivo": "centros, raios e tangente cruzada com triângulo auxiliar"
+ },
+ "MAT3-15-19": {
+  "n": "M",
+  "motivo": "equação da circunferência e escolha do sinal da raiz"
+ }
+}

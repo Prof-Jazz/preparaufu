@@ -1,0 +1,222 @@
+{
+ "MAT1-12-02": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-03": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-04": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-05": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-06": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "F",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução contém texto vazado de outra questão: bloco 'QUESTÃO 07 (UFU 2021) – Alternativa C' com a resolução das bombas/litros (z = y + 60 ... 90 litros) após 'Alternativa C.'; remover."
+ },
+ "MAT1-12-08": {
+  "t": "Trigonometria",
+  "s": "Adição e arco duplo",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-09": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-10": {
+  "t": "Polinômios",
+  "s": "Divisão de polinômios",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-11": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-12": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-13": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-14": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-15": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução contém texto vazado de outra questão: bloco 'QUESTÃO 16 (UFU 2022) – Alternativa A' (taças/copos, t, m, g) após 'Alternativa D.'; remover."
+ },
+ "MAT1-12-17": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "F",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-18": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-19": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-20": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-21": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-22": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-01-01": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Barras de segmento (overline) deslocadas: no enunciado aparece um traço solto '___' no início da linha 'Em seguida' e a barra de AC não fica sobre AC; barra sobre 'ra' de 'paralelo'. Na resolução, barras soltas sobre 'da' (da reta DE) e sobre 'corta'. Conteúdo e figuras corretos."
+ }
+}

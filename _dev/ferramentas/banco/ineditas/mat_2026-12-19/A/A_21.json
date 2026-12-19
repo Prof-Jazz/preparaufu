@@ -1,0 +1,222 @@
+{
+ "MAT3-08-19": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-20": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-21": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-22": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-23": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-24": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Alternativas em fração (3/8, 3/4, 4/3, 3/5) ficam muito comprimidas verticalmente, quase encostando umas nas outras; traço de fração pouco visível."
+ },
+ "MAT3-08-25": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": true,
+  "problema": "Resolução usa os pontos O e B (e Q) sem defini-los; não estão rotulados na figura (O seria o vértice apoiado no solo, B a outra extremidade do fundo). Cálculo e gabarito corretos."
+ },
+ "MAT3-08-26": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-01": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-02": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-03": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-04": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-05": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-06": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-08": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-09": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-10": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-11": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-12": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-13": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

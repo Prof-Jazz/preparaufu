@@ -1,0 +1,222 @@
+{
+ "MAT3-06-25": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-26": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-27": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-01": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-02": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-03": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-04": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-05": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": false,
+  "problema": "Resolução correta até 'Alternativa A', mas vazou ao final a resolução de outra questão ('QUESTÃO 06 (UFU 2019) – Alternativa B', peças/padrões, 350 cm²); remover esse trecho."
+ },
+ "MAT3-07-07": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-08": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-09": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-10": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-11": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-12": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-13": {
+  "t": "Funções",
+  "s": "Função modular",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-14": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-15": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-16": {
+  "t": "Funções",
+  "s": "Função quadrática",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": false,
+  "problema": "Resolução correta até 'Alternativa A', mas vazou ao final a resolução de outra questão ('QUESTÃO 17 (UFU 2026) – Alternativa B', semicírculo/setor 6π); remover esse trecho."
+ },
+ "MAT3-07-18": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-19": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Quebra de linha no enunciado: a vírgula após 'comprimento b' ficou isolada no início da 2ª linha (', com a > b'); juntar a vírgula ao b."
+ }
+}

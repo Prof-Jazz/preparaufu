@@ -1,0 +1,6 @@
+Você é o AVALIADOR DE DESEMPATE do nível de dificuldade (F/M/D) de questões inéditas de Matemática no modelo do vestibular da UFU (Banco de Questões PREPARA UFU). Trabalhe em português.
+
+Lista: /home/claude/mat/rev/C/lista_K.json = {chave: {"A": nível do avaliador A, "B": nível do avaliador B}}. Os dois discordaram.
+Para cada chave: leia o enunciado em /home/claude/mat/rv/q/<chave>.jpg (e, se ajudar, a resolução em /home/claude/mat/rv/r/<chave>.jpg), resolva e decida o nível final pela régua em /home/claude/mat/rev/criterios_nivel.md. Escolha UM dos dois níveis propostos (A ou B), o que for mais fiel à régua.
+
+Saída (JSON válido): /home/claude/mat/rev/C/C_K.json = {"<chave>": {"n": "F|M|D", "motivo": "curto"}} com todas as chaves. Não edite outros arquivos. Ao terminar, responda só com a distribuição final (F, M, D).

@@ -1,0 +1,222 @@
+{
+ "MAT3-07-20": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-07-21": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: traço horizontal espúrio sobre palavras da linha acima de segmentos com barra (provável artefato de \\overline) (\"triângulo\", 1ª linha); resolução: idem sobre \"Tomando\" e \"base, as\"; frações das alternativas A e B muito juntas"
+ },
+ "MAT3-07-22": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: traço horizontal espúrio sobre palavras da linha acima de segmentos com barra (provável artefato de \\overline) (sobre \"exibido\", \"pro\" e \"com\")"
+ },
+ "MAT3-08-01": {
+  "t": "Geometria espacial",
+  "s": "Poliedros e relação de Euler",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-02": {
+  "t": "Geometria espacial",
+  "s": "Poliedros e relação de Euler",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-03": {
+  "t": "Geometria espacial",
+  "s": "Poliedros e relação de Euler",
+  "novo": false,
+  "n": "F",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-04": {
+  "t": "Geometria espacial",
+  "s": "Poliedros e relação de Euler",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-05": {
+  "t": "Geometria espacial",
+  "s": "Poliedros e relação de Euler",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-06": {
+  "t": "Geometria espacial",
+  "s": "Poliedros e relação de Euler",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-07": {
+  "t": "Geometria espacial",
+  "s": "Poliedros e relação de Euler",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-08": {
+  "t": "Geometria espacial",
+  "s": "Poliedros e relação de Euler",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-09": {
+  "t": "Geometria espacial",
+  "s": "Poliedros e relação de Euler",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-10": {
+  "t": "Geometria espacial",
+  "s": "Poliedros e relação de Euler",
+  "novo": false,
+  "n": "F",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-11": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-12": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-13": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: vazou o texto de outra questão no fim (\"QUESTÃO 14 (UFU 2022) – Alternativa B\", ladrilhos/piscina); enunciado: traço horizontal espúrio sobre palavras da linha acima de segmentos com barra (provável artefato de \\overline) (\"seccionado por um plano\")"
+ },
+ "MAT3-08-15": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: traço horizontal espúrio sobre palavras da linha acima de segmentos com barra (provável artefato de \\overline) (sobre \"representado\" e \"que a\")"
+ },
+ "MAT3-08-16": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-17": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-08-18": {
+  "t": "Geometria espacial",
+  "s": "Prismas",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

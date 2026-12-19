@@ -1,0 +1,222 @@
+{
+ "MAT3-03-02": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-03": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-04": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-05": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-06": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: vazou o texto inteiro da 'QUESTÃO 07 (UFU 2016) – Alternativa A' (muro AD, custo 25,18 mil) depois de 'Alternativa C.'; remover. Enunciado: vírgula isolada no início da linha ('raio r / , que encosta')."
+ },
+ "MAT3-03-08": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-09": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-10": {
+  "t": "Geometria espacial",
+  "s": "Geometria de posição",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-11": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-12": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-13": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-14": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-15": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-16": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: vazou o texto inteiro da 'QUESTÃO 17 (UFU 2019) – Alternativa B' (encosto, x/d = √2 − 1) depois de 'Alternativa D.'; remover."
+ },
+ "MAT3-03-18": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-19": {
+  "t": "Geometria plana",
+  "s": "Triângulo retângulo e Pitágoras",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-20": {
+  "t": "Geometria plana",
+  "s": "Triângulo retângulo e Pitágoras",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-21": {
+  "t": "Geometria plana",
+  "s": "Triângulo retângulo e Pitágoras",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-22": {
+  "t": "Trigonometria",
+  "s": "Trigonometria no triângulo",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-01": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

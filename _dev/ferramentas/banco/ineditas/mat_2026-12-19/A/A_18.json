@@ -1,0 +1,222 @@
+{
+ "MAT3-06-02": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-03": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-04": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": false,
+  "problema": "Resolução contém texto vazado de outra questão: bloco 'QUESTÃO 05 (UFU 2026) – Alternativa B' (semicírculos, 5π) após 'Alternativa B.'"
+ },
+ "MAT3-06-06": {
+  "t": "Geometria plana",
+  "s": "Triângulo retângulo e Pitágoras",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-07": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-08": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": "Leve: alternativas em fração muito juntas verticalmente (denominador de D encosta na borda)."
+ },
+ "MAT3-06-09": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-10": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-11": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-12": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-13": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": false,
+  "problema": "Resolução contém texto vazado de outra questão: bloco 'QUESTÃO 14 (UFU 2021) – Alternativa D' (caminhos C1, C2, C3, itens I–IV) após 'Alternativa B.'; além disso, alternativas A e C aparecem como '22, 5°' e '57, 5°' (espaço após a vírgula decimal)."
+ },
+ "MAT3-06-15": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-16": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-17": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-18": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-19": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-20": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-21": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": false,
+  "problema": "Resolução contém texto vazado de outra questão: bloco 'QUESTÃO 22 (UFU 2024) – Alternativa A' (cortes/cordas, raio 25/2) após 'Alternativa B.'"
+ },
+ "MAT3-06-23": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-24": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "MAT1-08-01": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-02": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-03": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-04": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-05": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-06": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-07": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "F",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-08": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-09": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-10": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-11": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-12": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução vazou texto de outra questão: após 'Alternativa B.' aparece o bloco 'QUESTÃO 13 (UFU 2024) – Alternativa A' com a resolução da Q13 (C9,3=84; 84−20=64). Remover esse trecho."
+ },
+ "MAT1-08-14": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-15": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-16": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "F",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-17": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-18": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-08-19": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: linha 'Total: 360+90+5=455 equipes. Pelo complementar:' ficou justificada com espaços enormes entre as palavras (quebrar a linha após 'equipes.' ou alinhar à esquerda)."
+ },
+ "MAT1-08-20": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: os traços dos segmentos (overline de PQ, QR, RS) sobem e aparecem como sublinhados sob palavras da linha de cima ('terceiro', 'dos', 'contados duas', 'que tem'); aumentar entrelinha/renderização."
+ },
+ "MAT1-08-21": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

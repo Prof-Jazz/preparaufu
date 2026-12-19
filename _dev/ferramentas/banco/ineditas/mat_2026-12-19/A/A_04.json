@@ -1,0 +1,222 @@
+{
+ "MAT1-04-01": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-02": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-03": {
+  "t": "Sequências",
+  "s": "Sequências definidas por recorrência",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-04": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-05": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-06": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-07": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-08": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-09": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "A imagem da resolução traz, após 'Alternativa B.', texto vazado de outra questão: 'QUESTÃO 10 (UFU 2024) – Alternativa C' com a resolução da soma S10 = 2 046 (a1 = 1 024, a10 = 2 reais). Remover esse trecho."
+ },
+ "MAT1-04-11": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-12": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-13": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-14": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-15": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-16": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-17": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-18": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-19": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-20": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-04-21": {
+  "t": "Sequências",
+  "s": "Progressão geométrica",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

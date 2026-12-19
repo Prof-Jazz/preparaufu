@@ -1,0 +1,222 @@
+{
+ "MAT3-12-14": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-15": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-16": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-17": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-01": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-02": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-03": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-04": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-05": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-06": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-07": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-08": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Traço sobre o segmento (overline) da linha seguinte aparece deslocado para cima, riscando/sublinhando palavras da linha anterior (enunciado: traço de AB sob 'equilátero')."
+ },
+ "MAT3-13-09": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-10": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-11": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-12": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Traço sobre o segmento (overline) da linha seguinte aparece deslocado para cima, riscando/sublinhando palavras da linha anterior (resolução: traço de PQ sob 'está inscrito')."
+ },
+ "MAT3-13-13": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Traço sobre o segmento (overline) da linha seguinte aparece deslocado para cima, riscando/sublinhando palavras da linha anterior (enunciado: traços de AB, BC, CD sob '-a, em um plano')."
+ },
+ "MAT3-13-14": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-15": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-13-16": {
+  "t": "Geometria analítica",
+  "s": "Ponto e área no plano cartesiano",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

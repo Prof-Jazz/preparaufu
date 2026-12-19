@@ -1,0 +1,222 @@
+{
+ "MAT1-11-01": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-02": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-03": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-04": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-05": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-06": {
+  "t": "Probabilidade",
+  "s": "Probabilidade condicional",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": "(cosmético) na resolução, vírgula e parêntese quebram para o início da linha (', isto é' e '( 2 pares)')."
+ },
+ "MAT1-11-07": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": false,
+  "problema": "Resolução da 07 vazou texto de outra questão: ao fim aparece 'QUESTÃO 08 (UFU 2026) – Alternativa A' com a resolução da 08 (det A = 4m² − n² ...). Remover esse trecho; a resolução da 07 em si está correta."
+ },
+ "MAT1-11-09": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-10": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-11": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": "(cosmético) ponto final do parágrafo do enunciado ficou sozinho numa linha após 'de B'."
+ },
+ "MAT1-11-12": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": "(cosmético) 'cosx' sem espaço na matriz e em 3·cosx."
+ },
+ "MAT1-11-13": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-14": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-15": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-16": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-17": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-18": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-19": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-11-20": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-12-01": {
+  "t": "Aritmética e problemas",
+  "s": "Sistemas lineares",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

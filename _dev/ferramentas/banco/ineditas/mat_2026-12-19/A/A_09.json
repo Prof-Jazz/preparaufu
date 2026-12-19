@@ -1,0 +1,222 @@
+{
+ "MAT1-09-01": {
+  "t": "Probabilidade",
+  "s": "Eventos independentes",
+  "novo": false,
+  "n": "F",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Alternativas em fração encavaladas (numerador de uma alternativa encosta no denominador da anterior) — pouco espaço vertical entre as alternativas."
+ },
+ "MAT1-09-02": {
+  "t": "Probabilidade",
+  "s": "Conjuntos",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": true,
+  "problema": "Resolução com texto vazado de outra questão no fim: bloco 'QUESTÃO 03 (UFU 2026) – Alternativa C' com C6,2/C6+k,2 ... k = 4."
+ },
+ "MAT1-09-04": {
+  "t": "Probabilidade",
+  "s": "Probabilidade condicional",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-09-05": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-09-06": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": true,
+  "problema": "Resolução com texto vazado de outra questão no fim: 'QUESTÃO 07 (UFU 2019) – Alternativa A' (sem reposição 20/36·16/35 = 16/63)."
+ },
+ "MAT1-09-08": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "F",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Alternativas em fração encavaladas (numerador de uma alternativa encosta no denominador da anterior) — pouco espaço vertical entre as alternativas."
+ },
+ "MAT1-09-09": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-09-10": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": false,
+  "problema": "Resolução com texto vazado no fim: 'QUESTÃO 11 (UFU 2016) – Alternativa C' (compradores femininos/masculinos, 7/80). Alternativas em fração encavaladas (numerador de uma alternativa encosta no denominador da anterior) — pouco espaço vertical entre as alternativas."
+ },
+ "MAT1-09-12": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Alternativas em fração encavaladas (numerador de uma alternativa encosta no denominador da anterior) — pouco espaço vertical entre as alternativas."
+ },
+ "MAT1-09-13": {
+  "t": "Probabilidade",
+  "s": "Probabilidade condicional",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-09-14": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": false,
+  "problema": "Resolução com texto vazado no fim: 'QUESTÃO 15 (UFU 2022) – Alternativa B' (100 dos 200 passageiros, ≅25%). Alternativas em fração encavaladas (numerador de uma alternativa encosta no denominador da anterior) — pouco espaço vertical entre as alternativas."
+ },
+ "MAT1-09-16": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Na resolução (item II), o ponto final após '5·4·3 = 60' quebrou para o início da linha seguinte ('. A probabilidade...')."
+ },
+ "MAT1-09-17": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "F",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Alternativas em fração encavaladas (numerador de uma alternativa encosta no denominador da anterior) — pouco espaço vertical entre as alternativas."
+ },
+ "MAT1-09-18": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": true,
+  "problema": "Resolução com texto vazado no fim: 'QUESTÃO 19 (UFU 2024) – Alternativa D' (40−4=36 associados, P=0,75). Sugestão: também mostrar por que B, C e D são falsas."
+ },
+ "MAT1-09-20": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Alternativas em fração encavaladas (numerador de uma alternativa encosta no denominador da anterior) — pouco espaço vertical entre as alternativas."
+ },
+ "MAT1-09-21": {
+  "t": "Probabilidade",
+  "s": "Probabilidade condicional",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": true,
+  "problema": "Resolução com texto vazado no fim: 'QUESTÃO 22 (UFU 2023) – Alternativa C' (sintomas, x=12). Detalhe: '5.000' com ponto, enquanto o resto usa espaço (6 000, 3 480)."
+ },
+ "MAT1-09-23": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Alternativas em fração encavaladas (numerador de uma alternativa encosta no denominador da anterior) — pouco espaço vertical entre as alternativas."
+ },
+ "MAT1-09-24": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Alternativas em fração encavaladas (numerador de uma alternativa encosta no denominador da anterior) — pouco espaço vertical entre as alternativas."
+ },
+ "MAT1-09-25": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": false,
+  "problema": "Resolução com texto vazado no fim: 'QUESTÃO 26 (UFU 2021) – Alternativa A' (caminhos de A a B, 15/77). Alternativas em fração encavaladas (numerador de uma alternativa encosta no denominador da anterior) — pouco espaço vertical entre as alternativas."
+ },
+ "MAT1-09-27": {
+  "t": "Probabilidade",
+  "s": "Probabilidade simples",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

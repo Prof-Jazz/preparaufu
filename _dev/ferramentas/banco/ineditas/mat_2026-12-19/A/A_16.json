@@ -1,0 +1,222 @@
+{
+ "MAT3-04-02": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-03": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-04": {
+  "t": "Trigonometria",
+  "s": "Adição e arco duplo",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-05": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-06": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-07": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-08": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-09": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-10": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Alternativa C: na fração 3(√3 − 1)/2 o denominador 2 aparece sobreposto/encostado na barra de fração (renderização quebrada)."
+ },
+ "MAT3-04-11": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-12": {
+  "t": "Trigonometria",
+  "s": "Adição e arco duplo",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-13": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-14": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": false,
+  "problema": "Resolução contém texto vazado de outra questão: após 'Alternativa A.' aparece 'QUESTÃO 15 (UFU 2016) – Alternativa A' com a resolução inteira dessa outra questão (mediana CD, γ=150°, CBA=15°). Remover esse bloco."
+ },
+ "MAT3-04-16": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-17": {
+  "t": "Geometria plana",
+  "s": "Triângulo retângulo e Pitágoras",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-18": {
+  "t": "Geometria plana",
+  "s": "Triângulo retângulo e Pitágoras",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-19": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-20": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-04-21": {
+  "t": "Trigonometria",
+  "s": "Leis dos senos e dos cossenos",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-01": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Alternativa B aparece como '117, 5°' (espaço após a vírgula decimal); deveria ser 117,5°."
+ }
+}

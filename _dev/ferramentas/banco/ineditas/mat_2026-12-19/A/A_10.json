@@ -1,0 +1,222 @@
+{
+ "MAT1-10-01": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-02": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-03": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-04": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-05": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-06": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-07": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-08": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução com diagramação quebrada: ponto final isolado numa linha após '·M' e rótulos L1:, L2:, L3: deslocados (L2: e L3: no fim da linha anterior, longe das contas)."
+ },
+ "MAT1-10-09": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Texto vazado na resolução: após 'Alternativa A.' aparece a resolução de outra questão ('QUESTÃO 10 (UFU 2019) – Alternativa C', A² = −I, A²⁰¹⁹ ...). Remover esse trecho."
+ },
+ "MAT1-10-11": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-12": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-13": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: ponto final isolado em linha própria após a matriz (4 10; 3 7) na primeira linha (leve)."
+ },
+ "MAT1-10-14": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-15": {
+  "t": "Matrizes e determinantes",
+  "s": "Determinantes",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-16": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-17": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-18": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "F",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-19": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-20": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-10-21": {
+  "t": "Matrizes e determinantes",
+  "s": "Operações com matrizes",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

@@ -103,7 +103,9 @@
       case 'oMath':return mrow(c,ctx);
       default:if(!/Pr$/.test(ln))ctx.desc['m:'+ln]=1;return '';}}
   function mathml(n,ctx){ctx.nmath++;var bl=n.localName==='oMathPara';var h='';
-    (bl?kids(n,'oMath'):[n]).forEach(function(o){h+='<math'+(bl?' display="block"':'')+'>'+mrow(o,ctx)+'</math>';});return h;}
+    (bl?kids(n,'oMath'):[n]).forEach(function(o){h+='<math'+(bl?' display="block"':'')+'>'+mrow(o,ctx)+'</math>';});
+    /* vírgula decimal partida em dois runs ("22" "," "5°"): sem o espaço de separador entre os algarismos */
+    h=h.replace(/(<\/mn>(?:<\/mrow>)*)<mo>,<\/mo>((?:<m(?:sup|sub|subsup|row)>)*<mn>)/g,'$1<mo lspace="0" rspace="0">,</mo>$2');return h;}
   window.qtextoHTML=function(frag){var ctx={img:frag.img||{},desc:{},nimg:0,faltou:0,nmath:0};
     var x=String(frag.x||'').replace(/\{\{IMG:([^:}]+):(\d+):(\d+)\}\}/g,function(_,k,cx,cy){return '<w:r><w:img k="'+k+'" cx="'+cx+'" cy="'+cy+'"/></w:r>';});
     var doc=new DOMParser().parseFromString('<root xmlns:w="'+W+'" xmlns:m="'+M+'" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+x+'</root>','application/xml');

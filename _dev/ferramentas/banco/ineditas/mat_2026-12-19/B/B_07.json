@@ -1,0 +1,122 @@
+{
+ "MAT1-07-01": {
+  "resp": "C",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-02": {
+  "resp": "A",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-03": {
+  "resp": "D",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-04": {
+  "resp": "B",
+  "conf": "alta",
+  "n": "F",
+  "defeito": ""
+ },
+ "MAT1-07-05": {
+  "resp": "B",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-06": {
+  "resp": "C",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-07": {
+  "resp": "A",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-08": {
+  "resp": "D",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-09": {
+  "resp": "C",
+  "conf": "alta",
+  "n": "D",
+  "defeito": ""
+ },
+ "MAT1-07-10": {
+  "resp": "A",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-12": {
+  "resp": "D",
+  "conf": "alta",
+  "n": "D",
+  "defeito": ""
+ },
+ "MAT1-07-13": {
+  "resp": "B",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-14": {
+  "resp": "A",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-15": {
+  "resp": "D",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-16": {
+  "resp": "C",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-17": {
+  "resp": "B",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ },
+ "MAT1-07-18": {
+  "resp": "D",
+  "conf": "alta",
+  "n": "F",
+  "defeito": ""
+ },
+ "MAT1-07-19": {
+  "resp": "C",
+  "conf": "alta",
+  "n": "D",
+  "defeito": ""
+ },
+ "MAT1-07-20": {
+  "resp": "A",
+  "conf": "alta",
+  "n": "D",
+  "defeito": ""
+ },
+ "MAT1-07-21": {
+  "resp": "B",
+  "conf": "alta",
+  "n": "M",
+  "defeito": ""
+ }
+}

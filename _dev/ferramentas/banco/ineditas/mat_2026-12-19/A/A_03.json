@@ -1,0 +1,222 @@
+{
+ "MAT1-03-01": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-02": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-03": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: o ponto final após o conjunto {0, 1, ..., 9} quebrou para o início da linha seguinte ('. Ele informou'); frações das alternativas muito coladas umas nas outras."
+ },
+ "MAT1-03-04": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: primeira linha justificada com espaços enormes entre as palavras ('Sendo     r     a     razão     da     PA'); deixar alinhada à esquerda ou quebrar a fórmula."
+ },
+ "MAT1-03-05": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-06": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-07": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-08": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-09": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-10": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-11": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: linha 'Como a_{k+1} = a_1 + k·6 = 46, temos a_1 = 46 − 6k. Além disso,' justificada com espaços enormes entre as palavras."
+ },
+ "MAT1-03-12": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-13": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-14": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-15": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: 'O n-ésimo' quebrou na linha ('O n' / '-ésimo'), hífen no início da linha. (Resolução só justifica A; poderia refutar B: 380 = 19·20 não é triangular; C: 990 é o 44º; D: diferenças formam PA de razão 2.)"
+ },
+ "MAT1-03-16": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-17": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-18": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: linha 'Na segunda PA, de razão 2r: bc − ab = ... de onde b = 1; e' justificada com espaços enormes entre as palavras."
+ },
+ "MAT1-03-19": {
+  "t": "Sequências",
+  "s": "Progressão aritmética",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-03-20": {
+  "t": "Funções",
+  "s": "Função quadrática",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: 'f: R → R' com R comum em vez de ℝ. Resolução: primeira linha ('Temos f(p) − f(q) = ... Como p ≠ q,') justificada com espaços enormes."
+ }
+}

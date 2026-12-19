@@ -1,0 +1,182 @@
+{
+ "MAT1-01-01": {
+  "n": "D",
+  "motivo": "Modelagem com distâncias, equação do 2º grau e descarte de raiz"
+ },
+ "MAT1-01-03": {
+  "n": "M",
+  "motivo": "Escalas do gráfico e razões preço/massa; etapas usuais"
+ },
+ "MAT1-01-10": {
+  "n": "M",
+  "motivo": "Regra de três composta com percentual, 2-3 etapas"
+ },
+ "MAT1-02-12": {
+  "n": "D",
+  "motivo": "Quatro asserções com variações percentuais literais, exigem álgebra"
+ },
+ "MAT1-02-13": {
+  "n": "M",
+  "motivo": "Diluição sucessiva: fator repetido e equação simples"
+ },
+ "MAT1-03-10": {
+  "n": "D",
+  "motivo": "Somas de PA com inclusão-exclusão e armadilha de subtrair duas vezes"
+ },
+ "MAT1-04-04": {
+  "n": "M",
+  "motivo": "Tempos em PG de razão 0,8 e soma aproximada"
+ },
+ "MAT1-04-05": {
+  "n": "M",
+  "motivo": "PA e PG encadeadas em etapas usuais"
+ },
+ "MAT1-04-13": {
+  "n": "D",
+  "motivo": "PG infinita com duas soluções, descarte por PA de inteiros"
+ },
+ "MAT1-04-16": {
+  "n": "M",
+  "motivo": "Inequação exponencial e soma de PG, valores dados"
+ },
+ "MAT1-04-18": {
+  "n": "D",
+  "motivo": "Exige manipulação algébrica engenhosa com b²=ac"
+ },
+ "MAT1-05-01": {
+  "n": "D",
+  "motivo": "Sincronização com defasagens: sistema de congruências, não só MMC"
+ },
+ "MAT1-05-16": {
+  "n": "M",
+  "motivo": "Decomposição em primos e contagem de divisores com restrição"
+ },
+ "MAT1-06-07": {
+  "n": "M",
+  "motivo": "Arranjo e fatoração de produto de consecutivos"
+ },
+ "MAT1-06-15": {
+  "n": "D",
+  "motivo": "Contagem com duas restrições geométricas encadeadas"
+ },
+ "MAT1-06-17": {
+  "n": "M",
+  "motivo": "Princípio multiplicativo em três blocos usuais"
+ },
+ "MAT1-07-14": {
+  "n": "D",
+  "motivo": "Distribuição ordenada com cada haste não vazia, raciocínio não usual"
+ },
+ "MAT1-07-18": {
+  "n": "M",
+  "motivo": "Caminhos em grade com pontos intermediários, procedimento padrão"
+ },
+ "MAT1-08-02": {
+  "n": "M",
+  "motivo": "Combinação gerando equação do 2º grau"
+ },
+ "MAT1-08-09": {
+  "n": "M",
+  "motivo": "Soma de casos de combinações, cálculo usual"
+ },
+ "MAT1-08-14": {
+  "n": "D",
+  "motivo": "Vários casos com restrições de motoristas e irmãos"
+ },
+ "MAT1-08-16": {
+  "n": "M",
+  "motivo": "Combinações sucessivas com armadilha de dividir por 3!"
+ },
+ "MAT1-08-18": {
+  "n": "D",
+  "motivo": "Combinação com repetição e restrições, conteúdo pouco usual"
+ },
+ "MAT1-08-20": {
+  "n": "D",
+  "motivo": "Inclusão-exclusão com interseções sutis de segmentos"
+ },
+ "MAT1-09-01": {
+  "n": "F",
+  "motivo": "Probabilidade de dois casos simples e diretos"
+ },
+ "MAT1-09-17": {
+  "n": "M",
+  "motivo": "Probabilidade sem reposição somando três casos"
+ },
+ "MAT1-09-27": {
+  "n": "D",
+  "motivo": "Modelar razão de combinações e resolver produto de consecutivos"
+ },
+ "MAT1-10-08": {
+  "n": "M",
+  "motivo": "Produto matricial com leitura de linhas/colunas e contas"
+ },
+ "MAT1-10-09": {
+  "n": "D",
+  "motivo": "Equação matricial com inversa e transposta, ordem sutil nas alternativas"
+ },
+ "MAT1-10-18": {
+  "n": "M",
+  "motivo": "Reconhecer AB+BA e calcular dois produtos"
+ },
+ "MAT1-10-21": {
+  "n": "F",
+  "motivo": "Reconhecimento direto de linha de A como coluna da transposta"
+ },
+ "MAT1-11-11": {
+  "n": "M",
+  "motivo": "Propriedades diretas de determinantes em asserções"
+ },
+ "MAT1-11-14": {
+  "n": "D",
+  "motivo": "Determinante 3x3 longo ou percepção de posto deficiente"
+ },
+ "MAT1-12-06": {
+  "n": "M",
+  "motivo": "Sistema linear 3x3 simples com conversão de unidade"
+ },
+ "MAT1-12-08": {
+  "n": "D",
+  "motivo": "Sistema, arco duplo e sinal do seno encadeados"
+ },
+ "MAT1-12-10": {
+  "n": "D",
+  "motivo": "Sistema, multiplicidade e teorema do resto encadeados"
+ },
+ "MAT1-12-22": {
+  "n": "D",
+  "motivo": "Sistema indeterminado com dois parâmetros, exige combinação linear"
+ },
+ "MAT3-01-05": {
+  "n": "D",
+  "motivo": "Ângulo agudo das diagonais, incentro, complemento e radianos encadeados"
+ },
+ "MAT3-01-06": {
+  "n": "M",
+  "motivo": "Sistema simples e ângulos externos em 2-3 etapas"
+ },
+ "MAT3-01-10": {
+  "n": "M",
+  "motivo": "Ângulo externo e soma de ângulos, etapas usuais"
+ },
+ "MAT3-01-16": {
+  "n": "M",
+  "motivo": "Asserções conceituais diretas sobre mediatrizes e circuncentro"
+ },
+ "MAT3-01-20": {
+  "n": "D",
+  "motivo": "Relações de bissetrizes interna e externa, dedução exigente"
+ },
+ "MAT3-02-06": {
+  "n": "M",
+  "motivo": "Semelhança com armadilha da sombra no muro"
+ },
+ "MAT3-02-09": {
+  "n": "D",
+  "motivo": "Bissetriz, isósceles, semelhança e Pitágoras encadeados"
+ },
+ "MAT3-02-12": {
+  "n": "M",
+  "motivo": "Pitágoras e Tales em etapas usuais"
+ }
+}

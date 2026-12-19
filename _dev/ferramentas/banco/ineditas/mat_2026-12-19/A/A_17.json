@@ -1,0 +1,222 @@
+{
+ "MAT3-05-02": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-03": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-04": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-05": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-06": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-07": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução exibe texto vazado de outra questão ('QUESTÃO 08 (UFU 2022) – Alternativa A', retângulos EFGH) após o fim da resolução."
+ },
+ "MAT3-05-09": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-10": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-11": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-12": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-13": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-14": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-15": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "F",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-16": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: equação cortada na margem direita ('= 92 ⇒ 3n²' e depois só '.', falta '−3n−90=0'); e texto vazado de outra questão ('QUESTÃO 17 (UFU 2021) – Alternativa A', trapézio/foto distorcida) no fim."
+ },
+ "MAT3-05-18": {
+  "t": "Análise combinatória",
+  "s": "Combinações",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-19": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-20": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-21": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-05-22": {
+  "t": "Geometria plana",
+  "s": "Áreas e perímetros",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-06-01": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

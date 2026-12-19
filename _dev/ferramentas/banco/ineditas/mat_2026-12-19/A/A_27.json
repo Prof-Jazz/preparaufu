@@ -1,0 +1,222 @@
+{
+ "MAT3-14-21": {
+  "t": "Geometria analítica",
+  "s": "Estudo da reta",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-01": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-02": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-03": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: vírgula iniciando linha (', isto é, x = 14 ...') após '± 12' — quebra de linha antes da vírgula."
+ },
+ "MAT3-15-04": {
+  "t": "Geometria analítica",
+  "s": "Regiões do plano",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: espaços sobrando dentro de parênteses/radicais (ex.: 'M ( 3 − √3 , − √3 )', '18 − ( 2·3√3 + 2π )', '√( (√3)² + (√3)² )'); conteúdo correto."
+ },
+ "MAT3-15-05": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-06": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-07": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-08": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: vírgula iniciando linha (', em que k é uma constante real') após a equação; resolução com espaços sobrando em '( x − 2√3 )²', 'C ( 2√3 , 2 )', 'T ( 2√3 , 0 )'."
+ },
+ "MAT3-15-09": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-10": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-11": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-12": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-14": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-15": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-16": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-17": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-18": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-19": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-15-20": {
+  "t": "Geometria analítica",
+  "s": "Circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

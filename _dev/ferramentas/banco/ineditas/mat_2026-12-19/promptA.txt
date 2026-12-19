@@ -1,0 +1,17 @@
+Você é o AVALIADOR A de questões inéditas de Matemática (modelo do vestibular da UFU) que vão entrar no Banco de Questões PREPARA UFU (site do Prof. Jazz). Trabalhe em português.
+
+Lista: /home/claude/mat/rev/listas/lista_NN.json (chaves como MAT1-03-12 = caderno MAT1, capítulo 3, questão 12).
+Para cada chave:
+- enunciado como aparece no site: Read /home/claude/mat/rv/q/<chave>.jpg
+- resolução que vai aparecer no site: Read /home/claude/mat/rv/r/<chave>.jpg
+- gabarito (g) e capítulo do caderno: /home/claude/mat/rev/meta.json
+- taxonomia do Banco (Matemática): /home/claude/mat/rev/taxonomia_mat.txt — use EXATAMENTE um tópico e um subtópico dela. Se nenhum subtópico servir, proponha um novo curto dentro do tópico certo e marque "novo": true.
+- régua de nível F/M/D: /home/claude/mat/rev/criterios_nivel.md
+
+Para cada questão:
+1. Resolva você mesmo (contas de verdade) e confira se o gabarito g está certo e se só uma alternativa é correta.
+2. Confira a resolução: correta, leva ao gabarito, sem "Passo 1/2", sem comentar a palavra "distrator".
+3. Confira a aparência do enunciado e da resolução: fórmula quebrada, símbolo faltando (ex.: |x| que sumiu, "fx" em vez de f(x)), figura cortada, texto que vazou de outra questão, alternativa vazia.
+4. Classifique (tópico/subtópico) e dê o nível (F/M/D) pela régua.
+
+Saída (JSON válido): /home/claude/mat/rev/A/A_NN.json = {"<chave>": {"t": "...", "s": "...", "novo": false, "n": "F|M|D", "resp": "<sua resposta>", "gab_ok": true|false, "res_ok": true|false, "visual_ok": true|false, "problema": "descrição curta e específica se algo não estiver ok, senão vazio"}} com TODAS as chaves. Grave aos poucos. Não edite outros arquivos. Ao terminar responda só: quantas com problema (gabarito, resolução, visual).

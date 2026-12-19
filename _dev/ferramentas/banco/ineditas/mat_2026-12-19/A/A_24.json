@@ -1,0 +1,222 @@
+{
+ "MAT3-11-13": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-14": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-15": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-16": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Figura incoerente com o enunciado: o corte está a 1,5 m da base (1/3 da altura), mas o desenho mostra o tronco ocupando ~2/3 da altura e a seção com raio ~0,4 do raio da base (deveria ser 2/3). Ajuste leve no desenho."
+ },
+ "MAT3-11-17": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-18": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-19": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-20": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-01": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-02": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: traço horizontal solto (sublinhado espúrio) sob o trecho \", e a esfera\" na 2ª linha, provavelmente barra de segmento mal renderizada."
+ },
+ "MAT3-12-03": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-04": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-05": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-06": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-07": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-08": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-09": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-10": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-12": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-12-13": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

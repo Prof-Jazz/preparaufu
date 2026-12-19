@@ -1,0 +1,222 @@
+{
+ "MAT1-05-01": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-02": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-03": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-04": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-05": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-06": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-07": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-08": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-09": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-10": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução exibe ao final texto vazado de outra questão ('QUESTÃO 11 (UFU 2021) – Alternativa C' com a resolução do 3·(UAI)=AIU); remover esse trecho."
+ },
+ "MAT1-05-12": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-13": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-14": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-15": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-16": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-17": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-18": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Na resolução, o ponto final após a fração 305/36 ≅ 8,47 caiu sozinho no início da linha seguinte ('. Assim, k = ...')."
+ },
+ "MAT1-05-19": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-20": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-05-21": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "No enunciado, a vírgula após 'para certo valor de p' caiu sozinha no início da linha (', o máximo divisor comum...')."
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "MAT3-09-14": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-15": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-17": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-18": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-19": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-20": {
+  "t": "Geometria espacial",
+  "s": "Esfera",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-21": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-09-22": {
+  "t": "Geometria espacial",
+  "s": "Cilindro",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-01": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-02": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-03": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-04": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-05": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-06": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-07": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-08": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-09": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-10": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-11": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-13": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

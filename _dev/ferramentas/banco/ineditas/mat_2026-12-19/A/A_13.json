@@ -1,0 +1,222 @@
+{
+ "MAT3-01-02": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-01-03": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: traços sobrando na 2ª linha (sob \"que\" e \"seu\"), alinhados aos overlines de AC e AB da linha de baixo — overline renderizado duplicado/deslocado."
+ },
+ "MAT3-01-04": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-01-05": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: traço sobrando sob \"con\" (de congruentes) na 1ª linha, eco do overline de AB da linha de baixo. Enunciado: frações das alternativas muito coladas (denominador 12 de B quase encosta no 7π de C; 12 de D rente ao fim)."
+ },
+ "MAT3-01-06": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-01-07": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: traço sobrando sob \"Além\" no fim da 1ª linha, eco do overline de PR da linha de baixo."
+ },
+ "MAT3-01-08": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-01-09": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: traços sobrando sob \"paralela\" (linha 2) e sob \"partes\" (linha 3), ecos dos overlines CB e BA das linhas de baixo."
+ },
+ "MAT3-01-10": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-01-11": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: traços sobrando na 1ª linha (sob \"A estrutura\", \"formato\" e \"figura.\"), ecos dos overlines AM, BC e AC da linha de baixo."
+ },
+ "MAT3-01-12": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: traço sobrando sob \"ncia\" de \"circunferência\" (3ª linha), eco do overline de OA da linha de baixo."
+ },
+ "MAT3-01-13": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: vírgula isolada no início da 5ª linha (\", como representa a figura\"), quebra logo após \"32°\"."
+ },
+ "MAT3-01-14": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-01-15": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: frações das alternativas com espaçamento vertical apertado (denominador de uma quase encosta no numerador da seguinte). Leve."
+ },
+ "MAT3-01-16": {
+  "t": "Geometria plana",
+  "s": "Círculo e circunferência",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-01-17": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-01-18": {
+  "t": "Geometria plana",
+  "s": "Triângulo retângulo e Pitágoras",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-01-19": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: traços sobrando sob \"sobre\" (linha 2) e acima/sob \"ângulos\" (linha 2/3), ecos dos overlines BC e AC da linha de baixo."
+ },
+ "MAT3-01-20": {
+  "t": "Geometria plana",
+  "s": "Ângulos e polígonos",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-01": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Enunciado: frações das alternativas com espaçamento vertical apertado (denominador de uma quase encosta no numerador da seguinte). Leve."
+ }
+}

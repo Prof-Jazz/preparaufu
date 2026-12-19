@@ -1,0 +1,222 @@
+{
+ "MAT1-07-01": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-02": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-03": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-04": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-05": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-06": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-07": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-08": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-09": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Na resolução, o ponto final depois de '0 ≤ a, b, c, d ≤ 6' ficou sozinho numa linha (quebra depois da fórmula); cosmético."
+ },
+ "MAT1-07-10": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": false,
+  "problema": "Resolução tem texto vazado de outra questão no fim: 'QUESTÃO 11 (UFU 2024) – Alternativa C' com a conta (103)_2 = 1100111 e P_7^{5,2}=21; remover esse bloco."
+ },
+ "MAT1-07-12": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-13": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-14": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-15": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-16": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-17": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-18": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-19": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-20": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-07-21": {
+  "t": "Análise combinatória",
+  "s": "Permutações",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "MAT1-01-01": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-02": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-03": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-04": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução exibe texto vazado de outra questão no fim (\"QUESTÃO 05 (UFU 2026) – Alternativa B\" com resolução de carros A e B); remover esse trecho."
+ },
+ "MAT1-01-06": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-07": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "F",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-08": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-09": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-10": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-11": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-12": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução exibe texto vazado de outra questão no fim (\"QUESTÃO 13 (UFU 2022) – Alternativa A\" sobre recapeamento); remover esse trecho."
+ },
+ "MAT1-01-14": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-15": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-16": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-17": {
+  "t": "Aritmética e problemas",
+  "s": "Números e operações",
+  "novo": false,
+  "n": "D",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-18": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-19": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução exibe texto vazado de outra questão no fim (\"QUESTÃO 20 (UFU 2015) – Alternativa A\" sobre tanque com sal); remover esse trecho."
+ },
+ "MAT1-01-21": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-22": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT1-01-23": {
+  "t": "Aritmética e problemas",
+  "s": "Razão, proporção e regra de três",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

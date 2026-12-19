@@ -1,0 +1,222 @@
+{
+ "MAT3-02-02": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-03": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-04": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-05": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-06": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-07": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-08": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "F",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-09": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-10": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "F",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-11": {
+  "t": "Geometria plana",
+  "s": "Triângulo retângulo e Pitágoras",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-12": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": false,
+  "visual_ok": false,
+  "problema": "A imagem da resolução traz, depois de 'Alternativa C.', a resolução inteira de outra questão ('QUESTÃO 13 (UFU 2015) – Alternativa A', triângulo CHB, área πr²) que vazou para esta; remover esse trecho. A resolução própria da questão está correta."
+ },
+ "MAT3-02-14": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-15": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-16": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-17": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-18": {
+  "t": "Geometria plana",
+  "s": "Congruência de triângulos",
+  "novo": true,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-19": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-20": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-02-21": {
+  "t": "Geometria plana",
+  "s": "Semelhança e Teorema de Tales",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-03-01": {
+  "t": "Trigonometria",
+  "s": "Adição e arco duplo",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}

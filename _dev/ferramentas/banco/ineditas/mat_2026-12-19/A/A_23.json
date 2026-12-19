@@ -1,0 +1,222 @@
+{
+ "MAT3-10-14": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "D",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-15": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "D",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Barras de segmento (\\overline) do enunciado sobem e aparecem como traço/sublinhado sob palavras da linha de cima ('em que ABCDEFGH é um cubo'). Frações das alternativas muito juntas (3/16 quase encosta em 3/8)."
+ },
+ "MAT3-10-16": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Barras de segmento (\\overline) do enunciado sobem e aparecem como traço/sublinhado sob palavras da linha de cima ('com o cubo', 'aresta', 'Os segmentos')."
+ },
+ "MAT3-10-17": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Barras de segmento (\\overline) do enunciado sobem e aparecem como traço/sublinhado sob palavras da linha de cima ('tem altura', 'de cada') — vem de AF e AD na linha seguinte."
+ },
+ "MAT3-10-18": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Barras de segmento (\\overline) do enunciado sobem e aparecem como traço/sublinhado sob palavras da linha de cima ('dela um', 'vértice') — vem de AB e EC."
+ },
+ "MAT3-10-19": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-10-20": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Resolução: a barra de KK' aparece como sublinhado sob '(O e O' centros' na linha de cima."
+ },
+ "MAT3-10-21": {
+  "t": "Geometria espacial",
+  "s": "Pirâmides e tetraedro",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-01": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-02": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-03": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "F",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-04": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "F",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-05": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "D",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": false,
+  "problema": "Barras de segmento (\\overline) do enunciado sobem e aparecem como traço/sublinhado sob palavras da linha de cima ('circunferência da base'); na resolução, idem sob 'o segmento' (barra de PQ)."
+ },
+ "MAT3-11-06": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-07": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-08": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "F",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-09": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "C",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-10": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "A",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-11": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "D",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ },
+ "MAT3-11-12": {
+  "t": "Geometria espacial",
+  "s": "Cone",
+  "novo": false,
+  "n": "M",
+  "resp": "B",
+  "gab_ok": true,
+  "res_ok": true,
+  "visual_ok": true,
+  "problema": ""
+ }
+}
