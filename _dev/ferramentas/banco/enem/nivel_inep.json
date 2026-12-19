@@ -1,0 +1,11002 @@
+{
+"E2023_01": {
+"n": "F",
+"b": 512.4,
+"a": 2.919,
+"c": 0.2,
+"faixa": "Fácil",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2023_02": {
+"n": "M",
+"b": 627.9,
+"a": 2.118,
+"c": 0.125,
+"faixa": "Mediano",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2023_03": {
+"n": "F",
+"b": 521.7,
+"a": 2.79,
+"c": 0.5,
+"faixa": "Fácil",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2023_04": {
+"n": "M",
+"b": 591.5,
+"a": 2.407,
+"c": 0.102,
+"faixa": "Mediano",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2023_05": {
+"n": "F",
+"b": 539.2,
+"a": 2.479,
+"c": 0.337,
+"faixa": "Fácil",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2023_06": {
+"n": "F",
+"b": 525.1,
+"a": 3.151,
+"c": 0.174,
+"faixa": "Fácil",
+"hab": 20,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_07": {
+"n": "D",
+"b": 665.1,
+"a": 1.843,
+"c": 0.123,
+"faixa": "Difícil",
+"hab": 22,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_08": {
+"n": "F",
+"b": 440.8,
+"a": 1.262,
+"c": 0.011,
+"faixa": "Muito fácil",
+"hab": 21,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_09": {
+"n": "D",
+"b": 660.1,
+"a": 1.731,
+"c": 0.192,
+"faixa": "Difícil",
+"hab": 30,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2023_10": {
+"n": "F",
+"b": 534.0,
+"a": 3.044,
+"c": 0.183,
+"faixa": "Fácil",
+"hab": 29,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2023_11": {
+"n": "F",
+"b": 452.2,
+"a": 0.953,
+"c": 0.006,
+"faixa": "Muito fácil",
+"hab": 23,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_12": {
+"n": "D",
+"b": 692.0,
+"a": 1.748,
+"c": 0.199,
+"faixa": "Muito difícil",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2023_13": {
+"n": "F",
+"b": 541.6,
+"a": 3.325,
+"c": 0.188,
+"faixa": "Fácil",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2023_14": {
+"n": "M",
+"b": 619.8,
+"a": 2.592,
+"c": 0.23,
+"faixa": "Mediano",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2023_15": {
+"n": "M",
+"b": 583.4,
+"a": 2.113,
+"c": 0.218,
+"faixa": "Mediano",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2023_16": {
+"n": "D",
+"b": 745.2,
+"a": 3.542,
+"c": 0.116,
+"faixa": "Muito difícil",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2023_17": {
+"n": "F",
+"b": 519.6,
+"a": 1.224,
+"c": 0.206,
+"faixa": "Fácil",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_18": {
+"n": "F",
+"b": 486.8,
+"a": 0.994,
+"c": 0.022,
+"faixa": "Muito fácil",
+"hab": 19,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_19": {
+"n": "M",
+"b": 608.3,
+"a": 2.69,
+"c": 0.174,
+"faixa": "Mediano",
+"hab": 14,
+"area": "LC",
+"disc": "Artes"
+},
+"E2023_20": {
+"n": "D",
+"b": 666.9,
+"a": 1.726,
+"c": 0.271,
+"faixa": "Difícil",
+"hab": 13,
+"area": "LC",
+"disc": "Artes"
+},
+"E2023_21": {
+"n": "D",
+"b": 645.1,
+"a": 1.826,
+"c": 0.123,
+"faixa": "Difícil",
+"hab": 14,
+"area": "LC",
+"disc": "Artes"
+},
+"E2023_22": {
+"n": "F",
+"b": 472.4,
+"a": 2.006,
+"c": 0.098,
+"faixa": "Muito fácil",
+"hab": 11,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2023_23": {
+"n": "M",
+"b": 577.0,
+"a": 1.748,
+"c": 0.162,
+"faixa": "Mediano",
+"hab": 12,
+"area": "LC",
+"disc": "Artes"
+},
+"E2023_24": {
+"n": "M",
+"b": 623.2,
+"a": 1.331,
+"c": 0.222,
+"faixa": "Mediano",
+"hab": 12,
+"area": "LC",
+"disc": "Artes"
+},
+"E2023_25": {
+"n": "F",
+"b": 500.9,
+"a": 2.364,
+"c": 0.197,
+"faixa": "Fácil",
+"hab": 13,
+"area": "LC",
+"disc": "Artes"
+},
+"E2023_26": {
+"n": "M",
+"b": 590.6,
+"a": 1.358,
+"c": 0.16,
+"faixa": "Mediano",
+"hab": 1,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2023_27": {
+"n": "F",
+"b": 396.7,
+"a": 2.72,
+"c": 0.016,
+"faixa": "Muito fácil",
+"hab": 22,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_28": {
+"n": "M",
+"b": 567.9,
+"a": 1.42,
+"c": 0.213,
+"faixa": "Mediano",
+"hab": 3,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2023_29": {
+"n": "M",
+"b": 591.3,
+"a": 1.959,
+"c": 0.162,
+"faixa": "Mediano",
+"hab": 4,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2023_30": {
+"n": "M",
+"b": 553.7,
+"a": 1.89,
+"c": 0.204,
+"faixa": "Mediano",
+"hab": 11,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2023_31": {
+"n": "F",
+"b": 491.1,
+"a": 1.815,
+"c": 0.199,
+"faixa": "Fácil",
+"hab": 10,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2023_32": {
+"n": "F",
+"b": 496.9,
+"a": 2.598,
+"c": 0.21,
+"faixa": "Fácil",
+"hab": 10,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2023_33": {
+"n": "M",
+"b": 621.4,
+"a": 1.221,
+"c": 0.22,
+"faixa": "Mediano",
+"hab": 29,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2023_34": {
+"n": "F",
+"b": 494.0,
+"a": 1.671,
+"c": 0.087,
+"faixa": "Fácil",
+"hab": 30,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2023_35": {
+"n": "M",
+"b": 582.2,
+"a": 1.223,
+"c": 0.069,
+"faixa": "Mediano",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2023_36": {
+"n": "M",
+"b": 580.5,
+"a": 1.432,
+"c": 0.123,
+"faixa": "Mediano",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2023_37": {
+"n": "M",
+"b": 557.5,
+"a": 2.966,
+"c": 0.166,
+"faixa": "Mediano",
+"hab": 26,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_38": {
+"n": "M",
+"b": 559.7,
+"a": 3.238,
+"c": 0.2,
+"faixa": "Mediano",
+"hab": 27,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_39": {
+"n": "D",
+"b": 741.3,
+"a": 2.286,
+"c": 0.221,
+"faixa": "Muito difícil",
+"hab": 28,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2023_40": {
+"n": "F",
+"b": 500.9,
+"a": 1.636,
+"c": 0.205,
+"faixa": "Fácil",
+"hab": 23,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_41": {
+"n": "D",
+"b": 688.9,
+"a": 1.153,
+"c": 0.22,
+"faixa": "Difícil",
+"hab": 24,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_42": {
+"n": "F",
+"b": 528.1,
+"a": 2.537,
+"c": 0.184,
+"faixa": "Fácil",
+"hab": 25,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_43": {
+"n": "M",
+"b": 550.5,
+"a": 1.742,
+"c": 0.154,
+"faixa": "Mediano",
+"hab": 9,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2023_44": {
+"n": "M",
+"b": 615.0,
+"a": 1.359,
+"c": 0.234,
+"faixa": "Mediano",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2023_45": {
+"n": "M",
+"b": 552.1,
+"a": 2.205,
+"c": 0.139,
+"faixa": "Mediano",
+"hab": 27,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2023_201": {
+"n": "D",
+"b": 698.5,
+"a": 1.246,
+"c": 0.173,
+"faixa": "Muito difícil",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2023_202": {
+"n": "M",
+"b": 586.1,
+"a": 2.238,
+"c": 0.185,
+"faixa": "Mediano",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2023_203": {
+"n": "F",
+"b": 498.5,
+"a": 1.778,
+"c": 0.178,
+"faixa": "Fácil",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2023_204": {
+"n": "M",
+"b": 551.6,
+"a": 2.655,
+"c": 0.186,
+"faixa": "Mediano",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2023_205": {
+"n": "F",
+"b": 544.9,
+"a": 3.177,
+"c": 0.187,
+"faixa": "Fácil",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2023_46": {
+"n": "F",
+"b": 494.4,
+"a": 3.209,
+"c": 0.295,
+"faixa": "Muito fácil",
+"hab": 30,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_47": {
+"n": "M",
+"b": 647.0,
+"a": 2.018,
+"c": 0.236,
+"faixa": "Mediano",
+"hab": 4,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2023_48": {
+"n": "F",
+"b": 524.5,
+"a": 2.864,
+"c": 0.191,
+"faixa": "Muito fácil",
+"hab": 2,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2023_49": {
+"n": "F",
+"b": 511.5,
+"a": 1.701,
+"c": 0.112,
+"faixa": "Muito fácil",
+"hab": 3,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2023_50": {
+"n": "F",
+"b": 508.6,
+"a": 1.404,
+"c": 0.21,
+"faixa": "Muito fácil",
+"hab": 22,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2023_51": {
+"n": "F",
+"b": 479.7,
+"a": 2.592,
+"c": 0.176,
+"faixa": "Muito fácil",
+"hab": 16,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2023_52": {
+"n": "F",
+"b": 571.0,
+"a": 1.469,
+"c": 0.193,
+"faixa": "Fácil",
+"hab": 29,
+"area": "CH",
+"disc": "História"
+},
+"E2023_53": {
+"n": "F",
+"b": 557.3,
+"a": 1.228,
+"c": 0.224,
+"faixa": "Fácil",
+"hab": 9,
+"area": "CH",
+"disc": "História"
+},
+"E2023_54": {
+"n": "F",
+"b": 444.2,
+"a": 1.741,
+"c": 0.019,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2023_55": {
+"n": "F",
+"b": 544.0,
+"a": 2.796,
+"c": 0.155,
+"faixa": "Fácil",
+"hab": 6,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_56": {
+"n": "F",
+"b": 576.9,
+"a": 2.882,
+"c": 0.172,
+"faixa": "Fácil",
+"hab": 15,
+"area": "CH",
+"disc": "História"
+},
+"E2023_57": {
+"n": "D",
+"b": 690.0,
+"a": 0.933,
+"c": 0.094,
+"faixa": "Difícil",
+"hab": 19,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_58": {
+"n": "F",
+"b": 536.1,
+"a": 1.1,
+"c": 0.352,
+"faixa": "Fácil",
+"hab": 20,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_59": {
+"n": "D",
+"b": 737.9,
+"a": 1.979,
+"c": 0.245,
+"faixa": "Muito difícil",
+"hab": 12,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2023_60": {
+"n": "F",
+"b": 550.5,
+"a": 3.563,
+"c": 0.222,
+"faixa": "Fácil",
+"hab": 16,
+"area": "CH",
+"disc": "História"
+},
+"E2023_61": {
+"n": "F",
+"b": 524.1,
+"a": 1.151,
+"c": 0.011,
+"faixa": "Muito fácil",
+"hab": 28,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_62": {
+"n": "D",
+"b": 669.3,
+"a": 0.767,
+"c": 0.093,
+"faixa": "Difícil",
+"hab": 3,
+"area": "CH",
+"disc": "História"
+},
+"E2023_63": {
+"n": "M",
+"b": 604.4,
+"a": 2.983,
+"c": 0.228,
+"faixa": "Mediano",
+"hab": 14,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_64": {
+"n": "F",
+"b": 579.1,
+"a": 3.834,
+"c": 0.111,
+"faixa": "Fácil",
+"hab": 25,
+"area": "CH",
+"disc": "História"
+},
+"E2023_65": {
+"n": "F",
+"b": 574.4,
+"a": 3.812,
+"c": 0.241,
+"faixa": "Fácil",
+"hab": 7,
+"area": "CH",
+"disc": "História"
+},
+"E2023_66": {
+"n": "D",
+"b": 660.0,
+"a": 1.902,
+"c": 0.168,
+"faixa": "Difícil",
+"hab": 18,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2023_67": {
+"n": "D",
+"b": 656.0,
+"a": 0.818,
+"c": 0.234,
+"faixa": "Difícil",
+"hab": 8,
+"area": "CH",
+"disc": "História"
+},
+"E2023_68": {
+"n": "M",
+"b": 619.4,
+"a": 3.075,
+"c": 0.149,
+"faixa": "Mediano",
+"hab": 27,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_69": {
+"n": "D",
+"b": 697.6,
+"a": 1.806,
+"c": 0.178,
+"faixa": "Difícil",
+"hab": 11,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2023_70": {
+"n": "M",
+"b": 640.6,
+"a": 1.05,
+"c": 0.226,
+"faixa": "Mediano",
+"hab": 22,
+"area": "CH",
+"disc": "História"
+},
+"E2023_71": {
+"n": "M",
+"b": 619.1,
+"a": 3.297,
+"c": 0.156,
+"faixa": "Mediano",
+"hab": 5,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2023_72": {
+"n": "M",
+"b": 629.9,
+"a": 0.717,
+"c": 0.036,
+"faixa": "Mediano",
+"hab": 1,
+"area": "CH",
+"disc": "História"
+},
+"E2023_73": {
+"n": "M",
+"b": 618.5,
+"a": 1.581,
+"c": 0.139,
+"faixa": "Mediano",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2023_74": {
+"n": "F",
+"b": 582.1,
+"a": 2.789,
+"c": 0.257,
+"faixa": "Fácil",
+"hab": 26,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_75": {
+"n": "D",
+"b": 763.8,
+"a": 1.221,
+"c": 0.304,
+"faixa": "Muito difícil",
+"hab": 1,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2023_76": {
+"n": "F",
+"b": 567.3,
+"a": 2.432,
+"c": 0.278,
+"faixa": "Fácil",
+"hab": 21,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2023_77": {
+"n": "F",
+"b": 556.1,
+"a": 1.83,
+"c": 0.107,
+"faixa": "Fácil",
+"hab": 24,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2023_78": {
+"n": "F",
+"b": 566.4,
+"a": 2.533,
+"c": 0.17,
+"faixa": "Fácil",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2023_79": {
+"n": "F",
+"b": 519.3,
+"a": 1.825,
+"c": 0.251,
+"faixa": "Muito fácil",
+"hab": 6,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_80": {
+"n": "F",
+"b": 560.6,
+"a": 2.401,
+"c": 0.213,
+"faixa": "Fácil",
+"hab": 9,
+"area": "CH",
+"disc": "História"
+},
+"E2023_81": {
+"n": "M",
+"b": 594.9,
+"a": 3.069,
+"c": 0.177,
+"faixa": "Mediano",
+"hab": 17,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_82": {
+"n": "F",
+"b": 567.1,
+"a": 2.889,
+"c": 0.189,
+"faixa": "Fácil",
+"hab": 8,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_83": {
+"n": "F",
+"b": 539.3,
+"a": 2.585,
+"c": 0.178,
+"faixa": "Fácil",
+"hab": 7,
+"area": "CH",
+"disc": "História"
+},
+"E2023_84": {
+"n": "F",
+"b": 570.9,
+"a": 3.816,
+"c": 0.155,
+"faixa": "Fácil",
+"hab": 11,
+"area": "CH",
+"disc": "História"
+},
+"E2023_85": {
+"n": "F",
+"b": 531.8,
+"a": 1.205,
+"c": 0.227,
+"faixa": "Fácil",
+"hab": 27,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_86": {
+"n": "F",
+"b": 556.1,
+"a": 3.501,
+"c": 0.159,
+"faixa": "Fácil",
+"hab": 13,
+"area": "CH",
+"disc": "História"
+},
+"E2023_87": {
+"n": "F",
+"b": 438.0,
+"a": 2.422,
+"c": 0.096,
+"faixa": "Muito fácil",
+"hab": 15,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2023_88": {
+"n": "F",
+"b": 512.9,
+"a": 1.538,
+"c": 0.19,
+"faixa": "Muito fácil",
+"hab": 30,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_89": {
+"n": "F",
+"b": 508.1,
+"a": 2.593,
+"c": 0.146,
+"faixa": "Muito fácil",
+"hab": 26,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2023_90": {
+"n": "F",
+"b": 526.6,
+"a": 1.187,
+"c": 0.221,
+"faixa": "Muito fácil",
+"hab": 12,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2023_91": {
+"n": "D",
+"b": 706.7,
+"a": 0.828,
+"c": 0.06,
+"faixa": "Difícil",
+"hab": 1,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_92": {
+"n": "D",
+"b": 702.0,
+"a": 3.385,
+"c": 0.182,
+"faixa": "Difícil",
+"hab": 1,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_93": {
+"n": "D",
+"b": 735.8,
+"a": 2.669,
+"c": 0.055,
+"faixa": "Difícil",
+"hab": 23,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_94": {
+"n": "M",
+"b": 621.5,
+"a": 2.534,
+"c": 0.153,
+"faixa": "Mediano",
+"hab": 4,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_95": {
+"n": "D",
+"b": 698.9,
+"a": 1.785,
+"c": 0.108,
+"faixa": "Difícil",
+"hab": 6,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_96": {
+"n": "M",
+"b": 646.9,
+"a": 3.518,
+"c": 0.269,
+"faixa": "Mediano",
+"hab": 18,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_97": {
+"n": "M",
+"b": 659.4,
+"a": 2.604,
+"c": 0.263,
+"faixa": "Mediano",
+"hab": 21,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_98": {
+"n": "D",
+"b": 733.4,
+"a": 5.937,
+"c": 0.114,
+"faixa": "Difícil",
+"hab": 5,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_99": {
+"n": "F",
+"b": 569.5,
+"a": 2.687,
+"c": 0.153,
+"faixa": "Fácil",
+"hab": 11,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_100": {
+"n": "D",
+"b": 682.1,
+"a": 1.83,
+"c": 0.199,
+"faixa": "Difícil",
+"hab": 29,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_101": {
+"n": "M",
+"b": 677.9,
+"a": 3.781,
+"c": 0.057,
+"faixa": "Mediano",
+"hab": 6,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_102": {
+"n": "M",
+"b": 662.2,
+"a": 2.407,
+"c": 0.131,
+"faixa": "Mediano",
+"hab": 7,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_103": {
+"n": "M",
+"b": 627.1,
+"a": 3.681,
+"c": 0.1,
+"faixa": "Mediano",
+"hab": 3,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_104": {
+"n": "F",
+"b": 619.3,
+"a": 3.974,
+"c": 0.123,
+"faixa": "Fácil",
+"hab": 28,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_105": {
+"n": "D",
+"b": 735.8,
+"a": 2.218,
+"c": 0.116,
+"faixa": "Difícil",
+"hab": 30,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_106": {
+"n": "F",
+"b": 604.7,
+"a": 3.838,
+"c": 0.145,
+"faixa": "Fácil",
+"hab": 20,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_107": {
+"n": "D",
+"b": 720.9,
+"a": 2.189,
+"c": 0.135,
+"faixa": "Difícil",
+"hab": 14,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_108": {
+"n": "M",
+"b": 655.6,
+"a": 3.375,
+"c": 0.25,
+"faixa": "Mediano",
+"hab": 24,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_109": {
+"n": "D",
+"b": 697.1,
+"a": 1.77,
+"c": 0.143,
+"faixa": "Difícil",
+"hab": 16,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_110": {
+"n": "M",
+"b": 652.2,
+"a": 1.855,
+"c": 0.174,
+"faixa": "Mediano",
+"hab": 25,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_111": {
+"n": "F",
+"b": 601.2,
+"a": 2.181,
+"c": 0.203,
+"faixa": "Fácil",
+"hab": 8,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_112": {
+"n": "M",
+"b": 644.0,
+"a": 3.637,
+"c": 0.184,
+"faixa": "Mediano",
+"hab": 27,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_113": {
+"n": "M",
+"b": 675.3,
+"a": 1.568,
+"c": 0.186,
+"faixa": "Mediano",
+"hab": 29,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_114": {
+"n": "M",
+"b": 663.5,
+"a": 3.986,
+"c": 0.19,
+"faixa": "Mediano",
+"hab": 19,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_115": {
+"n": "F",
+"b": 454.4,
+"a": 1.872,
+"c": 0.198,
+"faixa": "Muito fácil",
+"hab": 2,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_116": {
+"n": "M",
+"b": 660.6,
+"a": 3.396,
+"c": 0.089,
+"faixa": "Mediano",
+"hab": 10,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_117": {
+"n": "F",
+"b": 532.9,
+"a": 3.092,
+"c": 0.158,
+"faixa": "Muito fácil",
+"hab": 12,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_118": {
+"n": "F",
+"b": 549.5,
+"a": 1.508,
+"c": 0.174,
+"faixa": "Muito fácil",
+"hab": 18,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_119": {
+"n": "F",
+"b": 596.0,
+"a": 1.524,
+"c": 0.152,
+"faixa": "Fácil",
+"hab": 21,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_120": {
+"n": "M",
+"b": 642.0,
+"a": 1.814,
+"c": 0.252,
+"faixa": "Mediano",
+"hab": 13,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_121": {
+"n": "M",
+"b": 621.0,
+"a": 2.324,
+"c": 0.104,
+"faixa": "Mediano",
+"hab": 2,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_122": {
+"n": "D",
+"b": 724.4,
+"a": 3.049,
+"c": 0.159,
+"faixa": "Difícil",
+"hab": 15,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_123": {
+"n": "F",
+"b": 514.7,
+"a": 1.255,
+"c": 0.006,
+"faixa": "Muito fácil",
+"hab": 4,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_124": {
+"n": "F",
+"b": 385.1,
+"a": 1.928,
+"c": 0.201,
+"faixa": "Muito fácil",
+"hab": 3,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_125": {
+"n": "F",
+"b": 532.9,
+"a": 2.731,
+"c": 0.137,
+"faixa": "Muito fácil",
+"hab": 12,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_126": {
+"n": "D",
+"b": 767.4,
+"a": 1.086,
+"c": 0.101,
+"faixa": "Muito difícil",
+"hab": 7,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_127": {
+"n": "D",
+"b": 713.3,
+"a": 1.036,
+"c": 0.249,
+"faixa": "Difícil",
+"hab": 28,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_128": {
+"n": "M",
+"b": 634.6,
+"a": 3.98,
+"c": 0.242,
+"faixa": "Mediano",
+"hab": 26,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_129": {
+"n": "D",
+"b": 699.3,
+"a": 3.203,
+"c": 0.203,
+"faixa": "Difícil",
+"hab": 17,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_130": {
+"n": "M",
+"b": 655.8,
+"a": 0.99,
+"c": 0.203,
+"faixa": "Mediano",
+"hab": 17,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_131": {
+"n": "M",
+"b": 677.3,
+"a": 2.337,
+"c": 0.108,
+"faixa": "Mediano",
+"hab": 10,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_132": {
+"n": "D",
+"b": 681.7,
+"a": 3.054,
+"c": 0.337,
+"faixa": "Difícil",
+"hab": 9,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2023_133": {
+"n": "D",
+"b": 698.2,
+"a": 2.714,
+"c": 0.059,
+"faixa": "Difícil",
+"hab": 22,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_134": {
+"n": "M",
+"b": 661.2,
+"a": 3.776,
+"c": 0.102,
+"faixa": "Mediano",
+"hab": 24,
+"area": "CN",
+"disc": "Química"
+},
+"E2023_135": {
+"n": "F",
+"b": 600.2,
+"a": 2.341,
+"c": 0.239,
+"faixa": "Fácil",
+"hab": 20,
+"area": "CN",
+"disc": "Física"
+},
+"E2023_136": {
+"n": "M",
+"b": 698.5,
+"a": 1.057,
+"c": 0.084,
+"faixa": "Mediano",
+"hab": 16,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2023_137": {
+"n": "M",
+"b": 727.0,
+"a": 2.255,
+"c": 0.244,
+"faixa": "Mediano",
+"hab": 9,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2023_138": {
+"n": "F",
+"b": 655.7,
+"a": 3.443,
+"c": 0.091,
+"faixa": "Fácil",
+"hab": 11,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2023_139": {
+"n": "F",
+"b": 616.5,
+"a": 1.526,
+"c": 0.055,
+"faixa": "Fácil",
+"hab": 26,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"E2023_140": {
+"n": "M",
+"b": 693.9,
+"a": 1.948,
+"c": 0.171,
+"faixa": "Mediano",
+"hab": 18,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2023_141": {
+"n": "F",
+"b": 653.9,
+"a": 2.396,
+"c": 0.119,
+"faixa": "Fácil",
+"hab": 3,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2023_142": {
+"n": "M",
+"b": 737.2,
+"a": 2.211,
+"c": 0.318,
+"faixa": "Mediano",
+"hab": 13,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2023_143": {
+"n": "M",
+"b": 711.2,
+"a": 2.602,
+"c": 0.264,
+"faixa": "Mediano",
+"hab": 10,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2023_144": {
+"n": "M",
+"b": 675.7,
+"a": 1.188,
+"c": 0.152,
+"faixa": "Mediano",
+"hab": 24,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"E2023_145": {
+"n": "M",
+"b": 719.6,
+"a": 1.719,
+"c": 0.087,
+"faixa": "Mediano",
+"hab": 27,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2023_146": {
+"n": "M",
+"b": 723.4,
+"a": 2.289,
+"c": 0.234,
+"faixa": "Mediano",
+"hab": 12,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2023_147": {
+"n": "M",
+"b": 719.1,
+"a": 1.587,
+"c": 0.242,
+"faixa": "Mediano",
+"hab": 9,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2023_148": {
+"n": "M",
+"b": 688.7,
+"a": 2.382,
+"c": 0.103,
+"faixa": "Mediano",
+"hab": 4,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2023_149": {
+"n": "F",
+"b": 636.8,
+"a": 2.703,
+"c": 0.161,
+"faixa": "Fácil",
+"hab": 28,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2023_150": {
+"n": "D",
+"b": 742.2,
+"a": 3.297,
+"c": 0.141,
+"faixa": "Difícil",
+"hab": 14,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2023_151": {
+"n": "F",
+"b": 652.6,
+"a": 2.098,
+"c": 0.107,
+"faixa": "Fácil",
+"hab": 5,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2023_152": {
+"n": "F",
+"b": 634.5,
+"a": 1.634,
+"c": 0.14,
+"faixa": "Fácil",
+"hab": 2,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2023_153": {
+"n": "F",
+"b": 652.4,
+"a": 0.96,
+"c": 0.148,
+"faixa": "Fácil",
+"hab": 15,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2023_154": {
+"n": "F",
+"b": 623.8,
+"a": 2.263,
+"c": 0.163,
+"faixa": "Fácil",
+"hab": 25,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"E2023_155": {
+"n": "D",
+"b": 755.6,
+"a": 1.371,
+"c": 0.172,
+"faixa": "Difícil",
+"hab": 5,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2023_156": {
+"n": "F",
+"b": 627.7,
+"a": 2.041,
+"c": 0.271,
+"faixa": "Fácil",
+"hab": 23,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2023_157": {
+"n": "M",
+"b": 738.0,
+"a": 2.112,
+"c": 0.173,
+"faixa": "Mediano",
+"hab": 29,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2023_158": {
+"n": "D",
+"b": 750.5,
+"a": 2.687,
+"c": 0.127,
+"faixa": "Difícil",
+"hab": 28,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2023_159": {
+"n": "F",
+"b": 577.8,
+"a": 1.724,
+"c": 0.189,
+"faixa": "Muito fácil",
+"hab": 2,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2023_160": {
+"n": "D",
+"b": 767.2,
+"a": 3.013,
+"c": 0.085,
+"faixa": "Difícil",
+"hab": 22,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2023_161": {
+"n": "F",
+"b": 645.1,
+"a": 2.263,
+"c": 0.238,
+"faixa": "Fácil",
+"hab": 19,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2023_162": {
+"n": "F",
+"b": 586.2,
+"a": 1.793,
+"c": 0.173,
+"faixa": "Fácil",
+"hab": 20,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2023_163": {
+"n": "D",
+"b": 800.1,
+"a": 3.586,
+"c": 0.192,
+"faixa": "Difícil",
+"hab": 22,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2023_164": {
+"n": "D",
+"b": 744.8,
+"a": 2.095,
+"c": 0.258,
+"faixa": "Difícil",
+"hab": 8,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2023_165": {
+"n": "F",
+"b": 608.0,
+"a": 3.336,
+"c": 0.209,
+"faixa": "Fácil",
+"hab": 27,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2023_166": {
+"n": "D",
+"b": 791.9,
+"a": 1.47,
+"c": 0.243,
+"faixa": "Difícil",
+"hab": 30,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2023_167": {
+"n": "D",
+"b": 784.3,
+"a": 2.956,
+"c": 0.245,
+"faixa": "Difícil",
+"hab": 15,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2023_168": {
+"n": "F",
+"b": 563.3,
+"a": 1.525,
+"c": 0.185,
+"faixa": "Muito fácil",
+"hab": 1,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2023_169": {
+"n": "F",
+"b": 574.3,
+"a": 1.785,
+"c": 0.189,
+"faixa": "Muito fácil",
+"hab": 30,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2023_171": {
+"n": "F",
+"b": 586.0,
+"a": 2.998,
+"c": 0.221,
+"faixa": "Fácil",
+"hab": 19,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2023_172": {
+"n": "D",
+"b": 757.7,
+"a": 2.408,
+"c": 0.045,
+"faixa": "Difícil",
+"hab": 6,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2023_173": {
+"n": "F",
+"b": 513.9,
+"a": 1.132,
+"c": 0.192,
+"faixa": "Muito fácil",
+"hab": 17,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2023_174": {
+"n": "M",
+"b": 691.6,
+"a": 2.33,
+"c": 0.084,
+"faixa": "Mediano",
+"hab": 7,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2023_175": {
+"n": "F",
+"b": 648.7,
+"a": 3.585,
+"c": 0.219,
+"faixa": "Fácil",
+"hab": 12,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2023_176": {
+"n": "F",
+"b": 537.8,
+"a": 1.727,
+"c": 0.172,
+"faixa": "Muito fácil",
+"hab": 20,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2023_178": {
+"n": "M",
+"b": 698.4,
+"a": 2.394,
+"c": 0.115,
+"faixa": "Mediano",
+"hab": 8,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2023_179": {
+"n": "F",
+"b": 471.1,
+"a": 1.553,
+"c": 0.182,
+"faixa": "Muito fácil",
+"hab": 6,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2023_180": {
+"n": "M",
+"b": 683.0,
+"a": 2.214,
+"c": 0.154,
+"faixa": "Mediano",
+"hab": 21,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2023_01": {
+"n": "M",
+"b": 622.7,
+"a": 3.027,
+"c": 0.156,
+"faixa": "Mediano",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2023_02": {
+"n": "M",
+"b": 600.7,
+"a": 2.259,
+"c": 0.177,
+"faixa": "Mediano",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2023_03": {
+"n": "M",
+"b": 579.3,
+"a": 2.512,
+"c": 0.172,
+"faixa": "Mediano",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2023_04": {
+"n": "M",
+"b": 612.4,
+"a": 2.694,
+"c": 0.134,
+"faixa": "Mediano",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2023_05": {
+"n": "F",
+"b": 535.7,
+"a": 2.773,
+"c": 0.18,
+"faixa": "Fácil",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2023_06": {
+"n": "M",
+"b": 604.2,
+"a": 1.202,
+"c": 0.193,
+"faixa": "Mediano",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2023_07": {
+"n": "M",
+"b": 576.7,
+"a": 2.038,
+"c": 0.245,
+"faixa": "Mediano",
+"hab": 30,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2023_08": {
+"n": "M",
+"b": 598.1,
+"a": 1.859,
+"c": 0.245,
+"faixa": "Mediano",
+"hab": 14,
+"area": "LC",
+"disc": "Artes"
+},
+"X2023_09": {
+"n": "M",
+"b": 593.5,
+"a": 2.805,
+"c": 0.171,
+"faixa": "Mediano",
+"hab": 22,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_10": {
+"n": "M",
+"b": 595.7,
+"a": 2.431,
+"c": 0.246,
+"faixa": "Mediano",
+"hab": 20,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_11": {
+"n": "F",
+"b": 486.6,
+"a": 1.951,
+"c": 0.196,
+"faixa": "Muito fácil",
+"hab": 26,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_12": {
+"n": "M",
+"b": 616.6,
+"a": 2.569,
+"c": 0.145,
+"faixa": "Mediano",
+"hab": 12,
+"area": "LC",
+"disc": "Artes"
+},
+"X2023_13": {
+"n": "M",
+"b": 599.8,
+"a": 1.248,
+"c": 0.194,
+"faixa": "Mediano",
+"hab": 13,
+"area": "LC",
+"disc": "Artes"
+},
+"X2023_14": {
+"n": "F",
+"b": 479.9,
+"a": 1.356,
+"c": 0.209,
+"faixa": "Muito fácil",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_15": {
+"n": "M",
+"b": 591.5,
+"a": 2.04,
+"c": 0.181,
+"faixa": "Mediano",
+"hab": 27,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_16": {
+"n": "M",
+"b": 563.0,
+"a": 2.158,
+"c": 0.148,
+"faixa": "Mediano",
+"hab": 26,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_17": {
+"n": "F",
+"b": 523.2,
+"a": 1.226,
+"c": 0.193,
+"faixa": "Fácil",
+"hab": 19,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_18": {
+"n": "F",
+"b": 542.1,
+"a": 1.898,
+"c": 0.211,
+"faixa": "Fácil",
+"hab": 24,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_19": {
+"n": "M",
+"b": 593.7,
+"a": 1.703,
+"c": 0.199,
+"faixa": "Mediano",
+"hab": 23,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_20": {
+"n": "M",
+"b": 605.3,
+"a": 1.623,
+"c": 0.22,
+"faixa": "Mediano",
+"hab": 25,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_21": {
+"n": "M",
+"b": 588.1,
+"a": 3.319,
+"c": 0.161,
+"faixa": "Mediano",
+"hab": 22,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_22": {
+"n": "F",
+"b": 454.2,
+"a": 1.309,
+"c": 0.206,
+"faixa": "Muito fácil",
+"hab": 4,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2023_23": {
+"n": "F",
+"b": 513.2,
+"a": 1.989,
+"c": 0.169,
+"faixa": "Fácil",
+"hab": 29,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2023_24": {
+"n": "M",
+"b": 599.7,
+"a": 2.538,
+"c": 0.244,
+"faixa": "Mediano",
+"hab": 2,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2023_25": {
+"n": "F",
+"b": 545.3,
+"a": 2.155,
+"c": 0.162,
+"faixa": "Fácil",
+"hab": 28,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2023_26": {
+"n": "F",
+"b": 528.2,
+"a": 1.207,
+"c": 0.189,
+"faixa": "Fácil",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2023_27": {
+"n": "F",
+"b": 481.9,
+"a": 3.622,
+"c": 0.187,
+"faixa": "Muito fácil",
+"hab": 20,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_28": {
+"n": "F",
+"b": 537.7,
+"a": 2.248,
+"c": 0.186,
+"faixa": "Fácil",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2023_29": {
+"n": "D",
+"b": 761.2,
+"a": 2.585,
+"c": 0.171,
+"faixa": "Muito difícil",
+"hab": 29,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2023_30": {
+"n": "M",
+"b": 621.0,
+"a": 1.296,
+"c": 0.148,
+"faixa": "Mediano",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2023_31": {
+"n": "M",
+"b": 554.2,
+"a": 1.147,
+"c": 0.138,
+"faixa": "Mediano",
+"hab": 3,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2023_32": {
+"n": "M",
+"b": 590.1,
+"a": 2.433,
+"c": 0.132,
+"faixa": "Mediano",
+"hab": 23,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_33": {
+"n": "M",
+"b": 582.6,
+"a": 2.201,
+"c": 0.212,
+"faixa": "Mediano",
+"hab": 14,
+"area": "LC",
+"disc": "Artes"
+},
+"X2023_34": {
+"n": "F",
+"b": 492.3,
+"a": 2.103,
+"c": 0.129,
+"faixa": "Fácil",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2023_35": {
+"n": "D",
+"b": 662.2,
+"a": 1.671,
+"c": 0.24,
+"faixa": "Difícil",
+"hab": 11,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2023_36": {
+"n": "F",
+"b": 495.7,
+"a": 1.638,
+"c": 0.138,
+"faixa": "Fácil",
+"hab": 9,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2023_37": {
+"n": "F",
+"b": 507.7,
+"a": 1.318,
+"c": 0.199,
+"faixa": "Fácil",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_38": {
+"n": "D",
+"b": 657.6,
+"a": 1.5,
+"c": 0.161,
+"faixa": "Difícil",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2023_39": {
+"n": "F",
+"b": 499.3,
+"a": 1.755,
+"c": 0.208,
+"faixa": "Fácil",
+"hab": 1,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2023_40": {
+"n": "F",
+"b": 538.9,
+"a": 1.147,
+"c": 0.23,
+"faixa": "Fácil",
+"hab": 12,
+"area": "LC",
+"disc": "Artes"
+},
+"X2023_41": {
+"n": "M",
+"b": 570.7,
+"a": 1.251,
+"c": 0.201,
+"faixa": "Mediano",
+"hab": 21,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_42": {
+"n": "F",
+"b": 457.2,
+"a": 2.666,
+"c": 0.193,
+"faixa": "Muito fácil",
+"hab": 3,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2023_43": {
+"n": "F",
+"b": 476.2,
+"a": 1.593,
+"c": 0.191,
+"faixa": "Muito fácil",
+"hab": 9,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2023_44": {
+"n": "M",
+"b": 581.2,
+"a": 2.309,
+"c": 0.166,
+"faixa": "Mediano",
+"hab": 10,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2023_45": {
+"n": "F",
+"b": 519.7,
+"a": 1.89,
+"c": 0.172,
+"faixa": "Fácil",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2023_201": {
+"n": "M",
+"b": 565.1,
+"a": 2.785,
+"c": 0.17,
+"faixa": "Mediano",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2023_202": {
+"n": "M",
+"b": 566.6,
+"a": 1.614,
+"c": 0.192,
+"faixa": "Mediano",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2023_203": {
+"n": "F",
+"b": 500.2,
+"a": 2.734,
+"c": 0.194,
+"faixa": "Fácil",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2023_204": {
+"n": "M",
+"b": 570.2,
+"a": 1.555,
+"c": 0.211,
+"faixa": "Mediano",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2023_205": {
+"n": "D",
+"b": 643.6,
+"a": 1.521,
+"c": 0.214,
+"faixa": "Difícil",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2023_46": {
+"n": "F",
+"b": 422.7,
+"a": 1.335,
+"c": 0.199,
+"faixa": "Muito fácil",
+"hab": 21,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2023_47": {
+"n": "F",
+"b": 527.8,
+"a": 2.639,
+"c": 0.175,
+"faixa": "Muito fácil",
+"hab": 22,
+"area": "CH",
+"disc": "História"
+},
+"X2023_48": {
+"n": "F",
+"b": 488.6,
+"a": 3.595,
+"c": 0.19,
+"faixa": "Muito fácil",
+"hab": 30,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_49": {
+"n": "F",
+"b": 495.9,
+"a": 2.505,
+"c": 0.185,
+"faixa": "Muito fácil",
+"hab": 25,
+"area": "CH",
+"disc": "História"
+},
+"X2023_50": {
+"n": "F",
+"b": 493.7,
+"a": 3.006,
+"c": 0.203,
+"faixa": "Muito fácil",
+"hab": 29,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_51": {
+"n": "F",
+"b": 563.3,
+"a": 2.814,
+"c": 0.204,
+"faixa": "Fácil",
+"hab": 28,
+"area": "CH",
+"disc": "História"
+},
+"X2023_52": {
+"n": "F",
+"b": 539.0,
+"a": 2.695,
+"c": 0.166,
+"faixa": "Fácil",
+"hab": 16,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_53": {
+"n": "M",
+"b": 597.5,
+"a": 2.828,
+"c": 0.322,
+"faixa": "Mediano",
+"hab": 20,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2023_54": {
+"n": "M",
+"b": 623.1,
+"a": 1.626,
+"c": 0.183,
+"faixa": "Mediano",
+"hab": 17,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_55": {
+"n": "M",
+"b": 629.5,
+"a": 3.932,
+"c": 0.201,
+"faixa": "Mediano",
+"hab": 6,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_56": {
+"n": "M",
+"b": 612.6,
+"a": 1.987,
+"c": 0.264,
+"faixa": "Mediano",
+"hab": 9,
+"area": "CH",
+"disc": "História"
+},
+"X2023_57": {
+"n": "D",
+"b": 705.6,
+"a": 2.007,
+"c": 0.295,
+"faixa": "Difícil",
+"hab": 3,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2023_58": {
+"n": "F",
+"b": 482.6,
+"a": 1.726,
+"c": 0.191,
+"faixa": "Muito fácil",
+"hab": 19,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_59": {
+"n": "M",
+"b": 611.1,
+"a": 1.735,
+"c": 0.244,
+"faixa": "Mediano",
+"hab": 9,
+"area": "CH",
+"disc": "História"
+},
+"X2023_60": {
+"n": "F",
+"b": 479.1,
+"a": 2.369,
+"c": 0.194,
+"faixa": "Muito fácil",
+"hab": 5,
+"area": "CH",
+"disc": "História"
+},
+"X2023_61": {
+"n": "F",
+"b": 457.0,
+"a": 1.936,
+"c": 0.199,
+"faixa": "Muito fácil",
+"hab": 3,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2023_62": {
+"n": "F",
+"b": 504.0,
+"a": 1.255,
+"c": 0.203,
+"faixa": "Muito fácil",
+"hab": 4,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2023_63": {
+"n": "F",
+"b": 563.0,
+"a": 2.768,
+"c": 0.18,
+"faixa": "Fácil",
+"hab": 14,
+"area": "CH",
+"disc": "História"
+},
+"X2023_64": {
+"n": "F",
+"b": 582.4,
+"a": 2.123,
+"c": 0.227,
+"faixa": "Fácil",
+"hab": 4,
+"area": "CH",
+"disc": "História"
+},
+"X2023_65": {
+"n": "F",
+"b": 519.9,
+"a": 1.081,
+"c": 0.203,
+"faixa": "Muito fácil",
+"hab": 1,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2023_66": {
+"n": "F",
+"b": 527.9,
+"a": 3.337,
+"c": 0.203,
+"faixa": "Muito fácil",
+"hab": 2,
+"area": "CH",
+"disc": "História"
+},
+"X2023_67": {
+"n": "F",
+"b": 520.0,
+"a": 1.859,
+"c": 0.193,
+"faixa": "Muito fácil",
+"hab": 2,
+"area": "CH",
+"disc": "História"
+},
+"X2023_68": {
+"n": "F",
+"b": 522.6,
+"a": 2.096,
+"c": 0.215,
+"faixa": "Muito fácil",
+"hab": 7,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_69": {
+"n": "F",
+"b": 536.0,
+"a": 1.064,
+"c": 0.21,
+"faixa": "Fácil",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2023_70": {
+"n": "F",
+"b": 484.1,
+"a": 1.647,
+"c": 0.196,
+"faixa": "Muito fácil",
+"hab": 26,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_71": {
+"n": "F",
+"b": 526.2,
+"a": 2.249,
+"c": 0.21,
+"faixa": "Muito fácil",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2023_72": {
+"n": "F",
+"b": 528.8,
+"a": 2.45,
+"c": 0.172,
+"faixa": "Muito fácil",
+"hab": 27,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_73": {
+"n": "F",
+"b": 528.9,
+"a": 2.217,
+"c": 0.209,
+"faixa": "Muito fácil",
+"hab": 28,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_74": {
+"n": "D",
+"b": 743.9,
+"a": 2.46,
+"c": 0.132,
+"faixa": "Muito difícil",
+"hab": 1,
+"area": "CH",
+"disc": "História"
+},
+"X2023_75": {
+"n": "D",
+"b": 665.5,
+"a": 1.161,
+"c": 0.175,
+"faixa": "Difícil",
+"hab": 14,
+"area": "CH",
+"disc": "História"
+},
+"X2023_76": {
+"n": "D",
+"b": 668.2,
+"a": 2.011,
+"c": 0.194,
+"faixa": "Difícil",
+"hab": 7,
+"area": "CH",
+"disc": "História"
+},
+"X2023_77": {
+"n": "D",
+"b": 671.7,
+"a": 2.738,
+"c": 0.234,
+"faixa": "Difícil",
+"hab": 26,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_78": {
+"n": "D",
+"b": 747.6,
+"a": 2.155,
+"c": 0.287,
+"faixa": "Muito difícil",
+"hab": 24,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2023_79": {
+"n": "F",
+"b": 567.5,
+"a": 1.893,
+"c": 0.185,
+"faixa": "Fácil",
+"hab": 15,
+"area": "CH",
+"disc": "História"
+},
+"X2023_80": {
+"n": "F",
+"b": 566.0,
+"a": 3.919,
+"c": 0.174,
+"faixa": "Fácil",
+"hab": 15,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_81": {
+"n": "F",
+"b": 544.0,
+"a": 1.831,
+"c": 0.196,
+"faixa": "Fácil",
+"hab": 19,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_82": {
+"n": "F",
+"b": 550.3,
+"a": 3.762,
+"c": 0.178,
+"faixa": "Fácil",
+"hab": 18,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2023_83": {
+"n": "F",
+"b": 583.5,
+"a": 1.331,
+"c": 0.24,
+"faixa": "Fácil",
+"hab": 6,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_84": {
+"n": "F",
+"b": 546.6,
+"a": 1.381,
+"c": 0.212,
+"faixa": "Fácil",
+"hab": 8,
+"area": "CH",
+"disc": "História"
+},
+"X2023_85": {
+"n": "F",
+"b": 557.9,
+"a": 2.541,
+"c": 0.177,
+"faixa": "Fácil",
+"hab": 11,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2023_86": {
+"n": "F",
+"b": 522.0,
+"a": 1.69,
+"c": 0.191,
+"faixa": "Muito fácil",
+"hab": 8,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2023_87": {
+"n": "F",
+"b": 522.2,
+"a": 2.277,
+"c": 0.202,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2023_88": {
+"n": "F",
+"b": 510.0,
+"a": 2.488,
+"c": 0.183,
+"faixa": "Muito fácil",
+"hab": 13,
+"area": "CH",
+"disc": "História"
+},
+"X2023_89": {
+"n": "F",
+"b": 515.4,
+"a": 2.647,
+"c": 0.185,
+"faixa": "Muito fácil",
+"hab": 11,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2023_90": {
+"n": "F",
+"b": 479.3,
+"a": 3.111,
+"c": 0.206,
+"faixa": "Muito fácil",
+"hab": 12,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2023_91": {
+"n": "D",
+"b": 707.4,
+"a": 1.876,
+"c": 0.079,
+"faixa": "Difícil",
+"hab": 18,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_92": {
+"n": "M",
+"b": 658.8,
+"a": 2.804,
+"c": 0.34,
+"faixa": "Mediano",
+"hab": 19,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_93": {
+"n": "D",
+"b": 728.9,
+"a": 3.057,
+"c": 0.295,
+"faixa": "Difícil",
+"hab": 20,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_94": {
+"n": "F",
+"b": 529.2,
+"a": 1.794,
+"c": 0.165,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_95": {
+"n": "F",
+"b": 580.5,
+"a": 1.43,
+"c": 0.162,
+"faixa": "Fácil",
+"hab": 11,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_96": {
+"n": "D",
+"b": 747.0,
+"a": 2.433,
+"c": 0.299,
+"faixa": "Muito difícil",
+"hab": 12,
+"area": "CN",
+"disc": "Química"
+},
+"X2023_97": {
+"n": "M",
+"b": 634.0,
+"a": 2.857,
+"c": 0.119,
+"faixa": "Mediano",
+"hab": 6,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_98": {
+"n": "M",
+"b": 677.9,
+"a": 1.625,
+"c": 0.094,
+"faixa": "Mediano",
+"hab": 5,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_99": {
+"n": "M",
+"b": 647.3,
+"a": 3.691,
+"c": 0.205,
+"faixa": "Mediano",
+"hab": 7,
+"area": "CN",
+"disc": "Química"
+},
+"X2023_100": {
+"n": "D",
+"b": 698.0,
+"a": 1.678,
+"c": 0.289,
+"faixa": "Difícil",
+"hab": 20,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_101": {
+"n": "D",
+"b": 697.2,
+"a": 1.976,
+"c": 0.152,
+"faixa": "Difícil",
+"hab": 1,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_102": {
+"n": "F",
+"b": 593.3,
+"a": 3.085,
+"c": 0.243,
+"faixa": "Fácil",
+"hab": 1,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_103": {
+"n": "D",
+"b": 722.0,
+"a": 1.299,
+"c": 0.27,
+"faixa": "Difícil",
+"hab": 2,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_104": {
+"n": "D",
+"b": 731.4,
+"a": 1.717,
+"c": 0.303,
+"faixa": "Difícil",
+"hab": 2,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_105": {
+"n": "M",
+"b": 669.1,
+"a": 2.878,
+"c": 0.053,
+"faixa": "Mediano",
+"hab": 3,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_106": {
+"n": "D",
+"b": 700.6,
+"a": 1.598,
+"c": 0.082,
+"faixa": "Difícil",
+"hab": 8,
+"area": "CN",
+"disc": "Química"
+},
+"X2023_107": {
+"n": "M",
+"b": 658.5,
+"a": 1.659,
+"c": 0.247,
+"faixa": "Mediano",
+"hab": 9,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_108": {
+"n": "M",
+"b": 633.6,
+"a": 1.759,
+"c": 0.233,
+"faixa": "Mediano",
+"hab": 10,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_109": {
+"n": "D",
+"b": 683.6,
+"a": 2.649,
+"c": 0.205,
+"faixa": "Difícil",
+"hab": 30,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_110": {
+"n": "D",
+"b": 762.6,
+"a": 2.038,
+"c": 0.23,
+"faixa": "Muito difícil",
+"hab": 4,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_111": {
+"n": "M",
+"b": 639.1,
+"a": 2.247,
+"c": 0.184,
+"faixa": "Mediano",
+"hab": 4,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_112": {
+"n": "F",
+"b": 585.4,
+"a": 1.816,
+"c": 0.177,
+"faixa": "Fácil",
+"hab": 28,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_113": {
+"n": "M",
+"b": 644.1,
+"a": 1.194,
+"c": 0.115,
+"faixa": "Mediano",
+"hab": 29,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_114": {
+"n": "F",
+"b": 525.1,
+"a": 1.155,
+"c": 0.127,
+"faixa": "Muito fácil",
+"hab": 30,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_115": {
+"n": "F",
+"b": 518.5,
+"a": 1.971,
+"c": 0.165,
+"faixa": "Muito fácil",
+"hab": 12,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_116": {
+"n": "F",
+"b": 619.0,
+"a": 2.424,
+"c": 0.264,
+"faixa": "Fácil",
+"hab": 13,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_117": {
+"n": "F",
+"b": 534.1,
+"a": 1.676,
+"c": 0.195,
+"faixa": "Muito fácil",
+"hab": 14,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_118": {
+"n": "F",
+"b": 569.9,
+"a": 2.949,
+"c": 0.206,
+"faixa": "Fácil",
+"hab": 15,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_119": {
+"n": "F",
+"b": 607.2,
+"a": 0.952,
+"c": 0.219,
+"faixa": "Fácil",
+"hab": 16,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_120": {
+"n": "M",
+"b": 678.5,
+"a": 2.928,
+"c": 0.129,
+"faixa": "Mediano",
+"hab": 24,
+"area": "CN",
+"disc": "Química"
+},
+"X2023_121": {
+"n": "M",
+"b": 671.0,
+"a": 3.567,
+"c": 0.192,
+"faixa": "Mediano",
+"hab": 25,
+"area": "CN",
+"disc": "Química"
+},
+"X2023_122": {
+"n": "M",
+"b": 674.9,
+"a": 1.107,
+"c": 0.201,
+"faixa": "Mediano",
+"hab": 26,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_123": {
+"n": "F",
+"b": 473.8,
+"a": 1.302,
+"c": 0.101,
+"faixa": "Muito fácil",
+"hab": 22,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_124": {
+"n": "D",
+"b": 754.3,
+"a": 1.302,
+"c": 0.154,
+"faixa": "Muito difícil",
+"hab": 23,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_125": {
+"n": "D",
+"b": 711.5,
+"a": 2.45,
+"c": 0.187,
+"faixa": "Difícil",
+"hab": 9,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2023_126": {
+"n": "F",
+"b": 400.0,
+"a": 1.629,
+"c": 0.095,
+"faixa": "Muito fácil",
+"hab": 8,
+"area": "CN",
+"disc": "Química"
+},
+"X2023_127": {
+"n": "F",
+"b": 553.5,
+"a": 3.548,
+"c": 0.18,
+"faixa": "Muito fácil",
+"hab": 26,
+"area": "CN",
+"disc": "Química"
+},
+"X2023_128": {
+"n": "D",
+"b": 710.1,
+"a": 2.128,
+"c": 0.115,
+"faixa": "Difícil",
+"hab": 27,
+"area": "CN",
+"disc": "Química"
+},
+"X2023_129": {
+"n": "M",
+"b": 665.7,
+"a": 3.417,
+"c": 0.191,
+"faixa": "Mediano",
+"hab": 21,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_130": {
+"n": "D",
+"b": 689.6,
+"a": 3.55,
+"c": 0.199,
+"faixa": "Difícil",
+"hab": 21,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_131": {
+"n": "D",
+"b": 727.4,
+"a": 1.988,
+"c": 0.112,
+"faixa": "Difícil",
+"hab": 22,
+"area": "CN",
+"disc": "Química"
+},
+"X2023_132": {
+"n": "M",
+"b": 623.5,
+"a": 1.032,
+"c": 0.128,
+"faixa": "Mediano",
+"hab": 17,
+"area": "CN",
+"disc": "Física"
+},
+"X2023_133": {
+"n": "F",
+"b": 591.2,
+"a": 2.646,
+"c": 0.213,
+"faixa": "Fácil",
+"hab": 18,
+"area": "CN",
+"disc": "Química"
+},
+"X2023_134": {
+"n": "M",
+"b": 624.1,
+"a": 3.656,
+"c": 0.313,
+"faixa": "Mediano",
+"hab": 17,
+"area": "CN",
+"disc": "Química"
+},
+"X2023_135": {
+"n": "F",
+"b": 570.0,
+"a": 3.663,
+"c": 0.309,
+"faixa": "Fácil",
+"hab": 19,
+"area": "CN",
+"disc": "Química"
+},
+"X2023_136": {
+"n": "D",
+"b": 817.5,
+"a": 1.886,
+"c": 0.203,
+"faixa": "Difícil",
+"hab": 5,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2023_137": {
+"n": "D",
+"b": 811.3,
+"a": 1.212,
+"c": 0.103,
+"faixa": "Difícil",
+"hab": 29,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2023_138": {
+"n": "F",
+"b": 600.0,
+"a": 1.574,
+"c": 0.199,
+"faixa": "Fácil",
+"hab": 16,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2023_139": {
+"n": "F",
+"b": 607.0,
+"a": 1.704,
+"c": 0.17,
+"faixa": "Fácil",
+"hab": 24,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2023_140": {
+"n": "M",
+"b": 739.7,
+"a": 2.856,
+"c": 0.214,
+"faixa": "Mediano",
+"hab": 14,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2023_141": {
+"n": "M",
+"b": 727.3,
+"a": 3.535,
+"c": 0.147,
+"faixa": "Mediano",
+"hab": 10,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2023_142": {
+"n": "F",
+"b": 657.9,
+"a": 1.43,
+"c": 0.136,
+"faixa": "Fácil",
+"hab": 6,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2023_143": {
+"n": "F",
+"b": 499.9,
+"a": 1.569,
+"c": 0.12,
+"faixa": "Muito fácil",
+"hab": 20,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2023_144": {
+"n": "M",
+"b": 678.7,
+"a": 2.979,
+"c": 0.195,
+"faixa": "Mediano",
+"hab": 19,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2023_145": {
+"n": "M",
+"b": 696.6,
+"a": 2.719,
+"c": 0.122,
+"faixa": "Mediano",
+"hab": 23,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2023_146": {
+"n": "M",
+"b": 703.8,
+"a": 2.569,
+"c": 0.209,
+"faixa": "Mediano",
+"hab": 8,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2023_147": {
+"n": "F",
+"b": 587.6,
+"a": 1.953,
+"c": 0.131,
+"faixa": "Fácil",
+"hab": 5,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2023_148": {
+"n": "D",
+"b": 822.0,
+"a": 2.322,
+"c": 0.065,
+"faixa": "Muito difícil",
+"hab": 3,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2023_149": {
+"n": "F",
+"b": 575.9,
+"a": 1.565,
+"c": 0.326,
+"faixa": "Muito fácil",
+"hab": 27,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2023_150": {
+"n": "F",
+"b": 598.0,
+"a": 2.171,
+"c": 0.198,
+"faixa": "Fácil",
+"hab": 11,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2023_151": {
+"n": "M",
+"b": 705.1,
+"a": 2.193,
+"c": 0.076,
+"faixa": "Mediano",
+"hab": 2,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2023_152": {
+"n": "F",
+"b": 545.1,
+"a": 2.479,
+"c": 0.178,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2023_153": {
+"n": "F",
+"b": 599.1,
+"a": 2.416,
+"c": 0.118,
+"faixa": "Fácil",
+"hab": 3,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2023_154": {
+"n": "M",
+"b": 726.4,
+"a": 1.224,
+"c": 0.164,
+"faixa": "Mediano",
+"hab": 4,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2023_155": {
+"n": "F",
+"b": 504.5,
+"a": 1.641,
+"c": 0.175,
+"faixa": "Muito fácil",
+"hab": 18,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2023_156": {
+"n": "F",
+"b": 658.1,
+"a": 2.104,
+"c": 0.193,
+"faixa": "Fácil",
+"hab": 1,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2023_157": {
+"n": "F",
+"b": 636.5,
+"a": 2.222,
+"c": 0.139,
+"faixa": "Fácil",
+"hab": 17,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2023_158": {
+"n": "F",
+"b": 556.3,
+"a": 1.845,
+"c": 0.223,
+"faixa": "Muito fácil",
+"hab": 4,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2023_159": {
+"n": "M",
+"b": 718.3,
+"a": 3.052,
+"c": 0.22,
+"faixa": "Mediano",
+"hab": 22,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2023_160": {
+"n": "D",
+"b": 787.4,
+"a": 2.947,
+"c": 0.067,
+"faixa": "Difícil",
+"hab": 8,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2023_161": {
+"n": "F",
+"b": 514.5,
+"a": 1.974,
+"c": 0.195,
+"faixa": "Muito fácil",
+"hab": 2,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2023_162": {
+"n": "F",
+"b": 540.9,
+"a": 2.232,
+"c": 0.152,
+"faixa": "Muito fácil",
+"hab": 26,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2023_163": {
+"n": "M",
+"b": 709.3,
+"a": 2.602,
+"c": 0.174,
+"faixa": "Mediano",
+"hab": 9,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2023_164": {
+"n": "D",
+"b": 801.1,
+"a": 2.491,
+"c": 0.082,
+"faixa": "Difícil",
+"hab": 11,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2023_165": {
+"n": "F",
+"b": 549.8,
+"a": 2.937,
+"c": 0.151,
+"faixa": "Muito fácil",
+"hab": 26,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2023_166": {
+"n": "M",
+"b": 725.1,
+"a": 1.137,
+"c": 0.148,
+"faixa": "Mediano",
+"hab": 9,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2023_167": {
+"n": "F",
+"b": 628.9,
+"a": 2.349,
+"c": 0.18,
+"faixa": "Fácil",
+"hab": 15,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2023_168": {
+"n": "D",
+"b": 797.8,
+"a": 1.744,
+"c": 0.098,
+"faixa": "Difícil",
+"hab": 13,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2023_169": {
+"n": "D",
+"b": 796.8,
+"a": 1.835,
+"c": 0.307,
+"faixa": "Difícil",
+"hab": 12,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2023_170": {
+"n": "F",
+"b": 615.2,
+"a": 2.255,
+"c": 0.17,
+"faixa": "Fácil",
+"hab": 23,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2023_171": {
+"n": "F",
+"b": 617.8,
+"a": 2.928,
+"c": 0.173,
+"faixa": "Fácil",
+"hab": 30,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2023_172": {
+"n": "D",
+"b": 785.9,
+"a": 2.167,
+"c": 0.08,
+"faixa": "Difícil",
+"hab": 30,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2023_173": {
+"n": "D",
+"b": 775.3,
+"a": 2.378,
+"c": 0.281,
+"faixa": "Difícil",
+"hab": 21,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2023_174": {
+"n": "M",
+"b": 667.5,
+"a": 1.945,
+"c": 0.088,
+"faixa": "Mediano",
+"hab": 29,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2023_175": {
+"n": "F",
+"b": 646.3,
+"a": 2.002,
+"c": 0.239,
+"faixa": "Fácil",
+"hab": 7,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2023_176": {
+"n": "D",
+"b": 753.9,
+"a": 1.752,
+"c": 0.166,
+"faixa": "Difícil",
+"hab": 25,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2023_177": {
+"n": "D",
+"b": 743.0,
+"a": 1.837,
+"c": 0.109,
+"faixa": "Difícil",
+"hab": 28,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2023_178": {
+"n": "M",
+"b": 681.5,
+"a": 2.088,
+"c": 0.224,
+"faixa": "Mediano",
+"hab": 24,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2023_179": {
+"n": "M",
+"b": 668.6,
+"a": 1.591,
+"c": 0.135,
+"faixa": "Mediano",
+"hab": 1,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2023_180": {
+"n": "M",
+"b": 730.0,
+"a": 3.859,
+"c": 0.323,
+"faixa": "Mediano",
+"hab": 18,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2024_01": {
+"n": "F",
+"b": 508.8,
+"a": 3.857,
+"c": 0.5,
+"faixa": "Fácil",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2024_02": {
+"n": "M",
+"b": 581.1,
+"a": 4.671,
+"c": 0.333,
+"faixa": "Mediano",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2024_03": {
+"n": "M",
+"b": 550.1,
+"a": 5.009,
+"c": 0.137,
+"faixa": "Mediano",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2024_04": {
+"n": "M",
+"b": 588.6,
+"a": 3.845,
+"c": 0.103,
+"faixa": "Mediano",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2024_05": {
+"n": "M",
+"b": 552.1,
+"a": 2.785,
+"c": 0.15,
+"faixa": "Mediano",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2024_06": {
+"n": "M",
+"b": 581.7,
+"a": 2.591,
+"c": 0.211,
+"faixa": "Mediano",
+"hab": 9,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2024_07": {
+"n": "F",
+"b": 503.8,
+"a": 2.397,
+"c": 0.265,
+"faixa": "Fácil",
+"hab": 2,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2024_08": {
+"n": "F",
+"b": 488.0,
+"a": 1.858,
+"c": 0.082,
+"faixa": "Muito fácil",
+"hab": 4,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2024_09": {
+"n": "F",
+"b": 516.8,
+"a": 3.159,
+"c": 0.172,
+"faixa": "Fácil",
+"hab": 20,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_10": {
+"n": "F",
+"b": 467.7,
+"a": 2.792,
+"c": 0.164,
+"faixa": "Muito fácil",
+"hab": 3,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2024_11": {
+"n": "F",
+"b": 499.1,
+"a": 2.449,
+"c": 0.195,
+"faixa": "Fácil",
+"hab": 14,
+"area": "LC",
+"disc": "Artes"
+},
+"E2024_12": {
+"n": "M",
+"b": 588.7,
+"a": 0.98,
+"c": 0.021,
+"faixa": "Mediano",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2024_13": {
+"n": "F",
+"b": 421.1,
+"a": 1.458,
+"c": 0.013,
+"faixa": "Muito fácil",
+"hab": 21,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_14": {
+"n": "M",
+"b": 623.5,
+"a": 2.633,
+"c": 0.15,
+"faixa": "Mediano",
+"hab": 28,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2024_15": {
+"n": "M",
+"b": 550.3,
+"a": 2.733,
+"c": 0.089,
+"faixa": "Mediano",
+"hab": 12,
+"area": "LC",
+"disc": "Artes"
+},
+"E2024_16": {
+"n": "F",
+"b": 504.6,
+"a": 4.007,
+"c": 0.255,
+"faixa": "Fácil",
+"hab": 9,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2024_17": {
+"n": "F",
+"b": 499.1,
+"a": 1.579,
+"c": 0.054,
+"faixa": "Fácil",
+"hab": 4,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2024_18": {
+"n": "F",
+"b": 461.0,
+"a": 0.585,
+"c": 0.012,
+"faixa": "Muito fácil",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2024_19": {
+"n": "D",
+"b": 705.5,
+"a": 0.494,
+"c": 0.1,
+"faixa": "Muito difícil",
+"hab": 13,
+"area": "LC",
+"disc": "Artes"
+},
+"E2024_20": {
+"n": "D",
+"b": 635.5,
+"a": 3.233,
+"c": 0.149,
+"faixa": "Difícil",
+"hab": 14,
+"area": "LC",
+"disc": "Artes"
+},
+"E2024_21": {
+"n": "D",
+"b": 681.8,
+"a": 2.248,
+"c": 0.178,
+"faixa": "Difícil",
+"hab": 22,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_22": {
+"n": "M",
+"b": 563.8,
+"a": 2.109,
+"c": 0.128,
+"faixa": "Mediano",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_23": {
+"n": "F",
+"b": 539.7,
+"a": 2.323,
+"c": 0.162,
+"faixa": "Fácil",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2024_24": {
+"n": "F",
+"b": 531.8,
+"a": 3.547,
+"c": 0.125,
+"faixa": "Fácil",
+"hab": 27,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_25": {
+"n": "F",
+"b": 529.9,
+"a": 5.244,
+"c": 0.195,
+"faixa": "Fácil",
+"hab": 20,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_26": {
+"n": "F",
+"b": 496.6,
+"a": 3.15,
+"c": 0.206,
+"faixa": "Fácil",
+"hab": 19,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_27": {
+"n": "M",
+"b": 601.0,
+"a": 3.03,
+"c": 0.249,
+"faixa": "Mediano",
+"hab": 25,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_28": {
+"n": "D",
+"b": 638.7,
+"a": 1.218,
+"c": 0.101,
+"faixa": "Difícil",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2024_29": {
+"n": "M",
+"b": 599.5,
+"a": 5.126,
+"c": 0.155,
+"faixa": "Mediano",
+"hab": 22,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_30": {
+"n": "D",
+"b": 706.7,
+"a": 2.186,
+"c": 0.203,
+"faixa": "Muito difícil",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2024_31": {
+"n": "F",
+"b": 546.2,
+"a": 2.195,
+"c": 0.122,
+"faixa": "Fácil",
+"hab": 30,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2024_32": {
+"n": "M",
+"b": 561.1,
+"a": 3.922,
+"c": 0.248,
+"faixa": "Mediano",
+"hab": 13,
+"area": "LC",
+"disc": "Artes"
+},
+"E2024_33": {
+"n": "F",
+"b": 496.8,
+"a": 4.327,
+"c": 0.148,
+"faixa": "Fácil",
+"hab": 23,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_34": {
+"n": "F",
+"b": 462.1,
+"a": 2.127,
+"c": 0.006,
+"faixa": "Muito fácil",
+"hab": 11,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2024_35": {
+"n": "M",
+"b": 574.1,
+"a": 1.304,
+"c": 0.041,
+"faixa": "Mediano",
+"hab": 24,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_36": {
+"n": "D",
+"b": 638.8,
+"a": 2.41,
+"c": 0.251,
+"faixa": "Difícil",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_37": {
+"n": "M",
+"b": 587.6,
+"a": 3.886,
+"c": 0.199,
+"faixa": "Mediano",
+"hab": 1,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2024_38": {
+"n": "D",
+"b": 634.9,
+"a": 1.944,
+"c": 0.142,
+"faixa": "Difícil",
+"hab": 25,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_39": {
+"n": "M",
+"b": 616.5,
+"a": 2.213,
+"c": 0.216,
+"faixa": "Mediano",
+"hab": 13,
+"area": "LC",
+"disc": "Artes"
+},
+"E2024_40": {
+"n": "F",
+"b": 455.8,
+"a": 2.118,
+"c": 0.196,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2024_41": {
+"n": "F",
+"b": 528.5,
+"a": 4.014,
+"c": 0.205,
+"faixa": "Fácil",
+"hab": 29,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2024_42": {
+"n": "D",
+"b": 678.4,
+"a": 1.562,
+"c": 0.151,
+"faixa": "Difícil",
+"hab": 26,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_43": {
+"n": "M",
+"b": 601.9,
+"a": 2.384,
+"c": 0.123,
+"faixa": "Mediano",
+"hab": 10,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2024_44": {
+"n": "M",
+"b": 572.6,
+"a": 2.137,
+"c": 0.236,
+"faixa": "Mediano",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2024_45": {
+"n": "F",
+"b": 533.3,
+"a": 1.329,
+"c": 0.013,
+"faixa": "Fácil",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2024_201": {
+"n": "M",
+"b": 567.1,
+"a": 1.902,
+"c": 0.168,
+"faixa": "Mediano",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2024_202": {
+"n": "M",
+"b": 608.5,
+"a": 1.941,
+"c": 0.161,
+"faixa": "Mediano",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2024_203": {
+"n": "F",
+"b": 532.8,
+"a": 0.886,
+"c": 0.02,
+"faixa": "Fácil",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2024_204": {
+"n": "M",
+"b": 597.2,
+"a": 2.849,
+"c": 0.15,
+"faixa": "Mediano",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2024_205": {
+"n": "M",
+"b": 621.8,
+"a": 1.22,
+"c": 0.23,
+"faixa": "Mediano",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2024_46": {
+"n": "M",
+"b": 607.0,
+"a": 2.31,
+"c": 0.192,
+"faixa": "Mediano",
+"hab": 5,
+"area": "CH",
+"disc": "História"
+},
+"E2024_47": {
+"n": "M",
+"b": 618.5,
+"a": 1.594,
+"c": 0.237,
+"faixa": "Mediano",
+"hab": 13,
+"area": "CH",
+"disc": "História"
+},
+"E2024_48": {
+"n": "F",
+"b": 508.1,
+"a": 2.424,
+"c": 0.192,
+"faixa": "Muito fácil",
+"hab": 6,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_49": {
+"n": "D",
+"b": 1614.2,
+"a": 0.207,
+"c": 0.171,
+"faixa": "Muito difícil",
+"hab": 4,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2024_50": {
+"n": "F",
+"b": 567.9,
+"a": 1.982,
+"c": 0.246,
+"faixa": "Fácil",
+"hab": 21,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2024_51": {
+"n": "F",
+"b": 532.4,
+"a": 3.4,
+"c": 0.198,
+"faixa": "Fácil",
+"hab": 15,
+"area": "CH",
+"disc": "História"
+},
+"E2024_52": {
+"n": "F",
+"b": 556.8,
+"a": 1.71,
+"c": 0.122,
+"faixa": "Fácil",
+"hab": 10,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2024_53": {
+"n": "M",
+"b": 624.6,
+"a": 2.469,
+"c": 0.178,
+"faixa": "Mediano",
+"hab": 26,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_54": {
+"n": "F",
+"b": 527.3,
+"a": 1.412,
+"c": 0.081,
+"faixa": "Muito fácil",
+"hab": 11,
+"area": "CH",
+"disc": "História"
+},
+"E2024_55": {
+"n": "F",
+"b": 528.2,
+"a": 1.766,
+"c": 0.126,
+"faixa": "Muito fácil",
+"hab": 27,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_56": {
+"n": "M",
+"b": 626.5,
+"a": 3.406,
+"c": 0.133,
+"faixa": "Mediano",
+"hab": 16,
+"area": "CH",
+"disc": "História"
+},
+"E2024_57": {
+"n": "M",
+"b": 591.7,
+"a": 1.594,
+"c": 0.187,
+"faixa": "Mediano",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2024_58": {
+"n": "F",
+"b": 525.1,
+"a": 1.299,
+"c": 0.018,
+"faixa": "Muito fácil",
+"hab": 3,
+"area": "CH",
+"disc": "História"
+},
+"E2024_59": {
+"n": "M",
+"b": 615.6,
+"a": 1.563,
+"c": 0.133,
+"faixa": "Mediano",
+"hab": 30,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_60": {
+"n": "M",
+"b": 602.2,
+"a": 1.124,
+"c": 0.123,
+"faixa": "Mediano",
+"hab": 11,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2024_61": {
+"n": "F",
+"b": 554.9,
+"a": 3.453,
+"c": 0.166,
+"faixa": "Fácil",
+"hab": 14,
+"area": "CH",
+"disc": "História"
+},
+"E2024_62": {
+"n": "F",
+"b": 566.1,
+"a": 3.727,
+"c": 0.171,
+"faixa": "Fácil",
+"hab": 5,
+"area": "CH",
+"disc": "História"
+},
+"E2024_63": {
+"n": "F",
+"b": 572.8,
+"a": 2.405,
+"c": 0.147,
+"faixa": "Fácil",
+"hab": 10,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2024_64": {
+"n": "D",
+"b": 657.9,
+"a": 0.74,
+"c": 0.139,
+"faixa": "Difícil",
+"hab": 26,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_65": {
+"n": "F",
+"b": 587.4,
+"a": 1.827,
+"c": 0.162,
+"faixa": "Fácil",
+"hab": 12,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2024_66": {
+"n": "F",
+"b": 564.6,
+"a": 1.276,
+"c": 0.118,
+"faixa": "Fácil",
+"hab": 3,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2024_67": {
+"n": "M",
+"b": 621.2,
+"a": 2.779,
+"c": 0.196,
+"faixa": "Mediano",
+"hab": 2,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2024_68": {
+"n": "F",
+"b": 513.2,
+"a": 2.581,
+"c": 0.182,
+"faixa": "Muito fácil",
+"hab": 15,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2024_69": {
+"n": "F",
+"b": 525.6,
+"a": 1.952,
+"c": 0.211,
+"faixa": "Muito fácil",
+"hab": 24,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2024_70": {
+"n": "M",
+"b": 649.1,
+"a": 1.827,
+"c": 0.205,
+"faixa": "Mediano",
+"hab": 28,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_71": {
+"n": "D",
+"b": 669.9,
+"a": 3.4,
+"c": 0.13,
+"faixa": "Difícil",
+"hab": 7,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_72": {
+"n": "M",
+"b": 616.2,
+"a": 1.4,
+"c": 0.177,
+"faixa": "Mediano",
+"hab": 18,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2024_73": {
+"n": "F",
+"b": 453.4,
+"a": 1.638,
+"c": 0.195,
+"faixa": "Muito fácil",
+"hab": 4,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2024_74": {
+"n": "F",
+"b": 523.1,
+"a": 1.86,
+"c": 0.129,
+"faixa": "Muito fácil",
+"hab": 2,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2024_75": {
+"n": "D",
+"b": 716.4,
+"a": 2.469,
+"c": 0.134,
+"faixa": "Muito difícil",
+"hab": 1,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2024_76": {
+"n": "F",
+"b": 566.6,
+"a": 2.738,
+"c": 0.175,
+"faixa": "Fácil",
+"hab": 7,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_77": {
+"n": "D",
+"b": 697.9,
+"a": 3.037,
+"c": 0.097,
+"faixa": "Difícil",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2024_78": {
+"n": "F",
+"b": 586.5,
+"a": 3.329,
+"c": 0.167,
+"faixa": "Fácil",
+"hab": 8,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_79": {
+"n": "F",
+"b": 407.4,
+"a": 1.089,
+"c": 0.01,
+"faixa": "Muito fácil",
+"hab": 21,
+"area": "CH",
+"disc": "História"
+},
+"E2024_80": {
+"n": "D",
+"b": 771.3,
+"a": 0.446,
+"c": 0.01,
+"faixa": "Muito difícil",
+"hab": 5,
+"area": "CH",
+"disc": "História"
+},
+"E2024_81": {
+"n": "M",
+"b": 643.7,
+"a": 1.987,
+"c": 0.218,
+"faixa": "Mediano",
+"hab": 3,
+"area": "CH",
+"disc": "História"
+},
+"E2024_82": {
+"n": "F",
+"b": 520.5,
+"a": 1.05,
+"c": 0.009,
+"faixa": "Muito fácil",
+"hab": 1,
+"area": "CH",
+"disc": "História"
+},
+"E2024_83": {
+"n": "F",
+"b": 560.6,
+"a": 2.665,
+"c": 0.123,
+"faixa": "Fácil",
+"hab": 20,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2024_84": {
+"n": "F",
+"b": 568.8,
+"a": 2.741,
+"c": 0.193,
+"faixa": "Fácil",
+"hab": 16,
+"area": "CH",
+"disc": "História"
+},
+"E2024_85": {
+"n": "F",
+"b": 531.9,
+"a": 1.796,
+"c": 0.197,
+"faixa": "Fácil",
+"hab": 19,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_86": {
+"n": "F",
+"b": 572.0,
+"a": 2.342,
+"c": 0.128,
+"faixa": "Fácil",
+"hab": 29,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_87": {
+"n": "F",
+"b": 433.9,
+"a": 1.349,
+"c": 0.005,
+"faixa": "Muito fácil",
+"hab": 22,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2024_88": {
+"n": "F",
+"b": 549.9,
+"a": 3.424,
+"c": 0.118,
+"faixa": "Fácil",
+"hab": 17,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_89": {
+"n": "M",
+"b": 608.5,
+"a": 2.465,
+"c": 0.27,
+"faixa": "Mediano",
+"hab": 9,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2024_90": {
+"n": "F",
+"b": 424.8,
+"a": 1.484,
+"c": 0.01,
+"faixa": "Muito fácil",
+"hab": 25,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2024_91": {
+"n": "D",
+"b": 715.3,
+"a": 3.379,
+"c": 0.103,
+"faixa": "Difícil",
+"hab": 15,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_92": {
+"n": "M",
+"b": 650.9,
+"a": 2.548,
+"c": 0.259,
+"faixa": "Mediano",
+"hab": 8,
+"area": "CN",
+"disc": "Química"
+},
+"E2024_93": {
+"n": "F",
+"b": 518.6,
+"a": 1.544,
+"c": 0.024,
+"faixa": "Muito fácil",
+"hab": 28,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_94": {
+"n": "M",
+"b": 627.3,
+"a": 1.531,
+"c": 0.124,
+"faixa": "Mediano",
+"hab": 2,
+"area": "CN",
+"disc": "Química"
+},
+"E2024_95": {
+"n": "F",
+"b": 589.1,
+"a": 1.692,
+"c": 0.111,
+"faixa": "Fácil",
+"hab": 23,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_96": {
+"n": "F",
+"b": 610.0,
+"a": 4.244,
+"c": 0.28,
+"faixa": "Fácil",
+"hab": 24,
+"area": "CN",
+"disc": "Química"
+},
+"E2024_97": {
+"n": "F",
+"b": 570.2,
+"a": 3.366,
+"c": 0.215,
+"faixa": "Fácil",
+"hab": 15,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_98": {
+"n": "F",
+"b": 604.1,
+"a": 3.98,
+"c": 0.062,
+"faixa": "Fácil",
+"hab": 22,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_99": {
+"n": "M",
+"b": 656.5,
+"a": 2.096,
+"c": 0.452,
+"faixa": "Mediano",
+"hab": 11,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_100": {
+"n": "F",
+"b": 578.8,
+"a": 0.571,
+"c": 0.023,
+"faixa": "Fácil",
+"hab": 21,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_101": {
+"n": "F",
+"b": 537.6,
+"a": 1.77,
+"c": 0.21,
+"faixa": "Muito fácil",
+"hab": 23,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_103": {
+"n": "M",
+"b": 628.8,
+"a": 2.185,
+"c": 0.124,
+"faixa": "Mediano",
+"hab": 8,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_104": {
+"n": "D",
+"b": 684.3,
+"a": 3.88,
+"c": 0.259,
+"faixa": "Difícil",
+"hab": 20,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_105": {
+"n": "M",
+"b": 622.5,
+"a": 2.019,
+"c": 0.124,
+"faixa": "Mediano",
+"hab": 30,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_106": {
+"n": "M",
+"b": 669.9,
+"a": 1.215,
+"c": 0.151,
+"faixa": "Mediano",
+"hab": 20,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_107": {
+"n": "D",
+"b": 739.2,
+"a": 1.754,
+"c": 0.28,
+"faixa": "Difícil",
+"hab": 27,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_108": {
+"n": "M",
+"b": 622.1,
+"a": 3.018,
+"c": 0.116,
+"faixa": "Mediano",
+"hab": 26,
+"area": "CN",
+"disc": "Química"
+},
+"E2024_109": {
+"n": "D",
+"b": 722.6,
+"a": 1.19,
+"c": 0.219,
+"faixa": "Difícil",
+"hab": 5,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_110": {
+"n": "D",
+"b": 731.7,
+"a": 1.246,
+"c": 0.088,
+"faixa": "Difícil",
+"hab": 5,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_111": {
+"n": "D",
+"b": 721.7,
+"a": 0.826,
+"c": 0.164,
+"faixa": "Difícil",
+"hab": 25,
+"area": "CN",
+"disc": "Química"
+},
+"E2024_112": {
+"n": "D",
+"b": 766.3,
+"a": 2.272,
+"c": 0.355,
+"faixa": "Muito difícil",
+"hab": 24,
+"area": "CN",
+"disc": "Química"
+},
+"E2024_113": {
+"n": "D",
+"b": 703.1,
+"a": 2.116,
+"c": 0.044,
+"faixa": "Difícil",
+"hab": 11,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_114": {
+"n": "F",
+"b": 555.2,
+"a": 2.32,
+"c": 0.134,
+"faixa": "Muito fácil",
+"hab": 1,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_115": {
+"n": "D",
+"b": 694.8,
+"a": 2.605,
+"c": 0.179,
+"faixa": "Difícil",
+"hab": 25,
+"area": "CN",
+"disc": "Química"
+},
+"E2024_116": {
+"n": "M",
+"b": 677.5,
+"a": 1.683,
+"c": 0.078,
+"faixa": "Mediano",
+"hab": 16,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_117": {
+"n": "M",
+"b": 627.5,
+"a": 0.927,
+"c": 0.081,
+"faixa": "Mediano",
+"hab": 7,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_118": {
+"n": "M",
+"b": 677.3,
+"a": 1.936,
+"c": 0.246,
+"faixa": "Mediano",
+"hab": 6,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_119": {
+"n": "F",
+"b": 546.8,
+"a": 1.805,
+"c": 0.001,
+"faixa": "Muito fácil",
+"hab": 18,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_120": {
+"n": "M",
+"b": 663.1,
+"a": 3.051,
+"c": 0.249,
+"faixa": "Mediano",
+"hab": 26,
+"area": "CN",
+"disc": "Química"
+},
+"E2024_121": {
+"n": "F",
+"b": 578.9,
+"a": 3.401,
+"c": 0.128,
+"faixa": "Fácil",
+"hab": 3,
+"area": "CN",
+"disc": "Química"
+},
+"E2024_122": {
+"n": "M",
+"b": 630.0,
+"a": 0.759,
+"c": 0.006,
+"faixa": "Mediano",
+"hab": 9,
+"area": "CN",
+"disc": "Química"
+},
+"E2024_123": {
+"n": "F",
+"b": 560.8,
+"a": 2.533,
+"c": 0.28,
+"faixa": "Fácil",
+"hab": 12,
+"area": "CN",
+"disc": "Química"
+},
+"E2024_124": {
+"n": "F",
+"b": 581.3,
+"a": 2.828,
+"c": 0.108,
+"faixa": "Fácil",
+"hab": 17,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_125": {
+"n": "M",
+"b": 629.4,
+"a": 2.175,
+"c": 0.091,
+"faixa": "Mediano",
+"hab": 2,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_126": {
+"n": "M",
+"b": 679.7,
+"a": 1.895,
+"c": 0.075,
+"faixa": "Mediano",
+"hab": 18,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_127": {
+"n": "D",
+"b": 741.0,
+"a": 1.471,
+"c": 0.272,
+"faixa": "Muito difícil",
+"hab": 12,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_128": {
+"n": "F",
+"b": 609.3,
+"a": 3.004,
+"c": 0.12,
+"faixa": "Fácil",
+"hab": 10,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_129": {
+"n": "M",
+"b": 646.3,
+"a": 1.111,
+"c": 0.222,
+"faixa": "Mediano",
+"hab": 19,
+"area": "CN",
+"disc": "Física"
+},
+"E2024_130": {
+"n": "F",
+"b": 592.7,
+"a": 2.267,
+"c": 0.276,
+"faixa": "Fácil",
+"hab": 29,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_131": {
+"n": "M",
+"b": 641.3,
+"a": 3.509,
+"c": 0.289,
+"faixa": "Mediano",
+"hab": 4,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_132": {
+"n": "F",
+"b": 599.4,
+"a": 1.989,
+"c": 0.183,
+"faixa": "Fácil",
+"hab": 14,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_133": {
+"n": "F",
+"b": 504.9,
+"a": 2.433,
+"c": 0.361,
+"faixa": "Muito fácil",
+"hab": 28,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_134": {
+"n": "F",
+"b": 599.5,
+"a": 2.301,
+"c": 0.056,
+"faixa": "Fácil",
+"hab": 14,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_135": {
+"n": "F",
+"b": 576.7,
+"a": 2.343,
+"c": 0.199,
+"faixa": "Fácil",
+"hab": 13,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2024_136": {
+"n": "M",
+"b": 673.9,
+"a": 2.469,
+"c": 0.238,
+"faixa": "Mediano",
+"hab": 25,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"E2024_137": {
+"n": "F",
+"b": 573.5,
+"a": 1.94,
+"c": 0.123,
+"faixa": "Muito fácil",
+"hab": 27,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2024_138": {
+"n": "M",
+"b": 706.9,
+"a": 2.795,
+"c": 0.294,
+"faixa": "Mediano",
+"hab": 16,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2024_139": {
+"n": "D",
+"b": 742.5,
+"a": 3.123,
+"c": 0.113,
+"faixa": "Difícil",
+"hab": 2,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2024_140": {
+"n": "D",
+"b": 786.9,
+"a": 1.498,
+"c": 0.212,
+"faixa": "Difícil",
+"hab": 30,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2024_141": {
+"n": "M",
+"b": 673.6,
+"a": 2.906,
+"c": 0.095,
+"faixa": "Mediano",
+"hab": 19,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2024_142": {
+"n": "M",
+"b": 701.9,
+"a": 1.35,
+"c": 0.219,
+"faixa": "Mediano",
+"hab": 3,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2024_143": {
+"n": "D",
+"b": 760.8,
+"a": 1.497,
+"c": 0.142,
+"faixa": "Difícil",
+"hab": 5,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2024_144": {
+"n": "M",
+"b": 729.8,
+"a": 1.971,
+"c": 0.146,
+"faixa": "Mediano",
+"hab": 12,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2024_145": {
+"n": "M",
+"b": 712.4,
+"a": 1.007,
+"c": 0.217,
+"faixa": "Mediano",
+"hab": 8,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2024_146": {
+"n": "F",
+"b": 625.9,
+"a": 1.97,
+"c": 0.168,
+"faixa": "Fácil",
+"hab": 15,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2024_147": {
+"n": "D",
+"b": 787.2,
+"a": 5.449,
+"c": 0.154,
+"faixa": "Difícil",
+"hab": 22,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2024_148": {
+"n": "M",
+"b": 673.5,
+"a": 1.14,
+"c": 0.101,
+"faixa": "Mediano",
+"hab": 17,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2024_149": {
+"n": "D",
+"b": 772.7,
+"a": 1.266,
+"c": 0.134,
+"faixa": "Difícil",
+"hab": 28,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2024_150": {
+"n": "M",
+"b": 729.4,
+"a": 3.583,
+"c": 0.312,
+"faixa": "Mediano",
+"hab": 21,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2024_151": {
+"n": "M",
+"b": 693.9,
+"a": 3.292,
+"c": 0.136,
+"faixa": "Mediano",
+"hab": 12,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2024_152": {
+"n": "F",
+"b": 645.1,
+"a": 2.383,
+"c": 0.184,
+"faixa": "Fácil",
+"hab": 24,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"E2024_153": {
+"n": "M",
+"b": 738.7,
+"a": 1.847,
+"c": 0.243,
+"faixa": "Mediano",
+"hab": 15,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2024_154": {
+"n": "F",
+"b": 564.5,
+"a": 1.913,
+"c": 0.181,
+"faixa": "Muito fácil",
+"hab": 27,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2024_155": {
+"n": "M",
+"b": 723.7,
+"a": 2.96,
+"c": 0.165,
+"faixa": "Mediano",
+"hab": 9,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2024_156": {
+"n": "F",
+"b": 591.2,
+"a": 3.842,
+"c": 0.206,
+"faixa": "Fácil",
+"hab": 19,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2024_157": {
+"n": "M",
+"b": 684.5,
+"a": 3.376,
+"c": 0.193,
+"faixa": "Mediano",
+"hab": 16,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2024_158": {
+"n": "M",
+"b": 678.4,
+"a": 2.466,
+"c": 0.215,
+"faixa": "Mediano",
+"hab": 10,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2024_159": {
+"n": "F",
+"b": 643.6,
+"a": 1.762,
+"c": 0.274,
+"faixa": "Fácil",
+"hab": 4,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2024_160": {
+"n": "F",
+"b": 611.7,
+"a": 2.783,
+"c": 0.113,
+"faixa": "Fácil",
+"hab": 23,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2024_161": {
+"n": "F",
+"b": 647.1,
+"a": 2.819,
+"c": 0.156,
+"faixa": "Fácil",
+"hab": 29,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2024_162": {
+"n": "M",
+"b": 663.0,
+"a": 2.278,
+"c": 0.096,
+"faixa": "Mediano",
+"hab": 6,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2024_163": {
+"n": "D",
+"b": 755.3,
+"a": 2.16,
+"c": 0.122,
+"faixa": "Difícil",
+"hab": 13,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2024_164": {
+"n": "M",
+"b": 662.3,
+"a": 2.867,
+"c": 0.153,
+"faixa": "Mediano",
+"hab": 28,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2024_165": {
+"n": "M",
+"b": 705.0,
+"a": 2.793,
+"c": 0.25,
+"faixa": "Mediano",
+"hab": 3,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2024_166": {
+"n": "F",
+"b": 550.2,
+"a": 2.27,
+"c": 0.1,
+"faixa": "Muito fácil",
+"hab": 26,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"E2024_167": {
+"n": "M",
+"b": 660.6,
+"a": 2.522,
+"c": 0.236,
+"faixa": "Mediano",
+"hab": 4,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2024_168": {
+"n": "M",
+"b": 701.9,
+"a": 2.394,
+"c": 0.172,
+"faixa": "Mediano",
+"hab": 20,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2024_169": {
+"n": "M",
+"b": 661.7,
+"a": 2.352,
+"c": 0.087,
+"faixa": "Mediano",
+"hab": 2,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2024_170": {
+"n": "D",
+"b": 792.0,
+"a": 1.879,
+"c": 0.209,
+"faixa": "Difícil",
+"hab": 18,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2024_171": {
+"n": "F",
+"b": 636.5,
+"a": 2.56,
+"c": 0.222,
+"faixa": "Fácil",
+"hab": 7,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2024_172": {
+"n": "F",
+"b": 613.0,
+"a": 3.092,
+"c": 0.2,
+"faixa": "Fácil",
+"hab": 8,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2024_173": {
+"n": "D",
+"b": 836.2,
+"a": 1.027,
+"c": 0.187,
+"faixa": "Muito difícil",
+"hab": 13,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2024_174": {
+"n": "D",
+"b": 750.4,
+"a": 3.905,
+"c": 0.112,
+"faixa": "Difícil",
+"hab": 11,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2024_175": {
+"n": "F",
+"b": 604.0,
+"a": 2.703,
+"c": 0.09,
+"faixa": "Fácil",
+"hab": 25,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"E2024_176": {
+"n": "F",
+"b": 622.8,
+"a": 2.736,
+"c": 0.146,
+"faixa": "Fácil",
+"hab": 1,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2024_177": {
+"n": "D",
+"b": 809.9,
+"a": 1.524,
+"c": 0.15,
+"faixa": "Difícil",
+"hab": 22,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2024_178": {
+"n": "F",
+"b": 601.8,
+"a": 1.825,
+"c": 0.1,
+"faixa": "Fácil",
+"hab": 1,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2024_179": {
+"n": "D",
+"b": 776.1,
+"a": 1.892,
+"c": 0.199,
+"faixa": "Difícil",
+"hab": 21,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2024_180": {
+"n": "M",
+"b": 703.3,
+"a": 3.12,
+"c": 0.149,
+"faixa": "Mediano",
+"hab": 14,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2024_01": {
+"n": "D",
+"b": 662.1,
+"a": 2.6,
+"c": 0.5,
+"faixa": "Difícil",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2024_02": {
+"n": "M",
+"b": 612.7,
+"a": 2.205,
+"c": 0.183,
+"faixa": "Mediano",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2024_03": {
+"n": "M",
+"b": 595.7,
+"a": 1.842,
+"c": 0.208,
+"faixa": "Mediano",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2024_04": {
+"n": "F",
+"b": 445.6,
+"a": 1.59,
+"c": 0.2,
+"faixa": "Muito fácil",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2024_05": {
+"n": "F",
+"b": 540.3,
+"a": 2.452,
+"c": 0.203,
+"faixa": "Fácil",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2024_06": {
+"n": "M",
+"b": 624.7,
+"a": 2.039,
+"c": 0.216,
+"faixa": "Mediano",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2024_07": {
+"n": "D",
+"b": 733.8,
+"a": 3.044,
+"c": 0.086,
+"faixa": "Muito difícil",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2024_08": {
+"n": "M",
+"b": 568.5,
+"a": 0.973,
+"c": 0.208,
+"faixa": "Mediano",
+"hab": 4,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2024_09": {
+"n": "F",
+"b": 518.3,
+"a": 1.056,
+"c": 0.21,
+"faixa": "Fácil",
+"hab": 28,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2024_10": {
+"n": "F",
+"b": 438.1,
+"a": 2.905,
+"c": 0.201,
+"faixa": "Muito fácil",
+"hab": 23,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_11": {
+"n": "M",
+"b": 587.5,
+"a": 2.246,
+"c": 0.182,
+"faixa": "Mediano",
+"hab": 25,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_12": {
+"n": "F",
+"b": 523.6,
+"a": 1.935,
+"c": 0.198,
+"faixa": "Fácil",
+"hab": 13,
+"area": "LC",
+"disc": "Artes"
+},
+"X2024_13": {
+"n": "F",
+"b": 523.3,
+"a": 1.531,
+"c": 0.207,
+"faixa": "Fácil",
+"hab": 27,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_14": {
+"n": "F",
+"b": 476.5,
+"a": 2.37,
+"c": 0.123,
+"faixa": "Muito fácil",
+"hab": 1,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2024_15": {
+"n": "D",
+"b": 724.5,
+"a": 1.305,
+"c": 0.322,
+"faixa": "Muito difícil",
+"hab": 13,
+"area": "LC",
+"disc": "Artes"
+},
+"X2024_16": {
+"n": "F",
+"b": 511.9,
+"a": 2.587,
+"c": 0.21,
+"faixa": "Fácil",
+"hab": 30,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2024_17": {
+"n": "D",
+"b": 668.9,
+"a": 2.384,
+"c": 0.257,
+"faixa": "Difícil",
+"hab": 19,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_18": {
+"n": "D",
+"b": 641.0,
+"a": 2.242,
+"c": 0.182,
+"faixa": "Difícil",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2024_19": {
+"n": "D",
+"b": 689.9,
+"a": 2.205,
+"c": 0.165,
+"faixa": "Difícil",
+"hab": 10,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2024_20": {
+"n": "F",
+"b": 526.1,
+"a": 4.087,
+"c": 0.217,
+"faixa": "Fácil",
+"hab": 11,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2024_22": {
+"n": "F",
+"b": 479.5,
+"a": 3.685,
+"c": 0.204,
+"faixa": "Muito fácil",
+"hab": 11,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2024_23": {
+"n": "F",
+"b": 492.9,
+"a": 2.308,
+"c": 0.201,
+"faixa": "Fácil",
+"hab": 20,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_24": {
+"n": "M",
+"b": 565.0,
+"a": 0.405,
+"c": 0.301,
+"faixa": "Mediano",
+"hab": 2,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2024_25": {
+"n": "M",
+"b": 550.5,
+"a": 4.197,
+"c": 0.215,
+"faixa": "Mediano",
+"hab": 3,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2024_26": {
+"n": "F",
+"b": 540.1,
+"a": 1.402,
+"c": 0.215,
+"faixa": "Fácil",
+"hab": 19,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_27": {
+"n": "F",
+"b": 501.0,
+"a": 1.689,
+"c": 0.205,
+"faixa": "Fácil",
+"hab": 29,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2024_28": {
+"n": "M",
+"b": 596.7,
+"a": 2.853,
+"c": 0.126,
+"faixa": "Mediano",
+"hab": 22,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_29": {
+"n": "M",
+"b": 571.7,
+"a": 2.622,
+"c": 0.12,
+"faixa": "Mediano",
+"hab": 26,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_30": {
+"n": "F",
+"b": 538.3,
+"a": 1.689,
+"c": 0.173,
+"faixa": "Fácil",
+"hab": 9,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2024_31": {
+"n": "M",
+"b": 558.5,
+"a": 2.9,
+"c": 0.176,
+"faixa": "Mediano",
+"hab": 21,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_32": {
+"n": "F",
+"b": 504.6,
+"a": 1.071,
+"c": 0.216,
+"faixa": "Fácil",
+"hab": 2,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2024_33": {
+"n": "D",
+"b": 657.2,
+"a": 1.108,
+"c": 0.277,
+"faixa": "Difícil",
+"hab": 21,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_34": {
+"n": "F",
+"b": 522.8,
+"a": 1.635,
+"c": 0.184,
+"faixa": "Fácil",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_35": {
+"n": "D",
+"b": 675.3,
+"a": 2.481,
+"c": 0.237,
+"faixa": "Difícil",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2024_36": {
+"n": "M",
+"b": 589.9,
+"a": 1.811,
+"c": 0.143,
+"faixa": "Mediano",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_37": {
+"n": "D",
+"b": 644.6,
+"a": 1.778,
+"c": 0.159,
+"faixa": "Difícil",
+"hab": 30,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2024_38": {
+"n": "M",
+"b": 604.8,
+"a": 3.031,
+"c": 0.229,
+"faixa": "Mediano",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_39": {
+"n": "D",
+"b": 648.8,
+"a": 1.39,
+"c": 0.277,
+"faixa": "Difícil",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2024_40": {
+"n": "F",
+"b": 472.6,
+"a": 2.881,
+"c": 0.192,
+"faixa": "Muito fácil",
+"hab": 24,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2024_41": {
+"n": "D",
+"b": 659.4,
+"a": 1.711,
+"c": 0.121,
+"faixa": "Difícil",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2024_42": {
+"n": "D",
+"b": 641.1,
+"a": 2.477,
+"c": 0.211,
+"faixa": "Difícil",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2024_43": {
+"n": "F",
+"b": 536.0,
+"a": 0.842,
+"c": 0.235,
+"faixa": "Fácil",
+"hab": 9,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2024_44": {
+"n": "F",
+"b": 481.1,
+"a": 1.315,
+"c": 0.199,
+"faixa": "Muito fácil",
+"hab": 29,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2024_45": {
+"n": "M",
+"b": 564.3,
+"a": 1.724,
+"c": 0.262,
+"faixa": "Mediano",
+"hab": 13,
+"area": "LC",
+"disc": "Artes"
+},
+"X2024_201": {
+"n": "M",
+"b": 590.4,
+"a": 2.944,
+"c": 0.178,
+"faixa": "Mediano",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2024_202": {
+"n": "F",
+"b": 540.5,
+"a": 1.475,
+"c": 0.18,
+"faixa": "Fácil",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2024_203": {
+"n": "D",
+"b": 688.0,
+"a": 1.6,
+"c": 0.121,
+"faixa": "Difícil",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2024_204": {
+"n": "F",
+"b": 506.8,
+"a": 1.903,
+"c": 0.178,
+"faixa": "Fácil",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2024_205": {
+"n": "M",
+"b": 629.9,
+"a": 1.685,
+"c": 0.176,
+"faixa": "Mediano",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2024_46": {
+"n": "F",
+"b": 511.5,
+"a": 1.476,
+"c": 0.206,
+"faixa": "Muito fácil",
+"hab": 14,
+"area": "CH",
+"disc": "História"
+},
+"X2024_47": {
+"n": "M",
+"b": 637.5,
+"a": 1.817,
+"c": 0.121,
+"faixa": "Mediano",
+"hab": 11,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2024_48": {
+"n": "M",
+"b": 617.6,
+"a": 2.595,
+"c": 0.313,
+"faixa": "Mediano",
+"hab": 9,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_49": {
+"n": "F",
+"b": 572.1,
+"a": 4.705,
+"c": 0.223,
+"faixa": "Fácil",
+"hab": 19,
+"area": "CH",
+"disc": "História"
+},
+"X2024_50": {
+"n": "D",
+"b": 687.7,
+"a": 2.567,
+"c": 0.118,
+"faixa": "Difícil",
+"hab": 3,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2024_51": {
+"n": "M",
+"b": 618.5,
+"a": 1.504,
+"c": 0.256,
+"faixa": "Mediano",
+"hab": 16,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_52": {
+"n": "D",
+"b": 732.5,
+"a": 2.134,
+"c": 0.172,
+"faixa": "Muito difícil",
+"hab": 9,
+"area": "CH",
+"disc": "História"
+},
+"X2024_53": {
+"n": "M",
+"b": 592.8,
+"a": 1.264,
+"c": 0.23,
+"faixa": "Mediano",
+"hab": 12,
+"area": "CH",
+"disc": "História"
+},
+"X2024_54": {
+"n": "F",
+"b": 473.6,
+"a": 3.516,
+"c": 0.192,
+"faixa": "Muito fácil",
+"hab": 6,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_55": {
+"n": "F",
+"b": 491.6,
+"a": 2.591,
+"c": 0.187,
+"faixa": "Muito fácil",
+"hab": 5,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2024_56": {
+"n": "M",
+"b": 620.6,
+"a": 2.828,
+"c": 0.177,
+"faixa": "Mediano",
+"hab": 21,
+"area": "CH",
+"disc": "História"
+},
+"X2024_57": {
+"n": "F",
+"b": 519.2,
+"a": 2.187,
+"c": 0.202,
+"faixa": "Muito fácil",
+"hab": 25,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2024_58": {
+"n": "F",
+"b": 413.5,
+"a": 1.396,
+"c": 0.204,
+"faixa": "Muito fácil",
+"hab": 17,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_59": {
+"n": "M",
+"b": 611.3,
+"a": 3.074,
+"c": 0.174,
+"faixa": "Mediano",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2024_60": {
+"n": "F",
+"b": 579.0,
+"a": 3.277,
+"c": 0.16,
+"faixa": "Fácil",
+"hab": 7,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_61": {
+"n": "F",
+"b": 475.2,
+"a": 1.151,
+"c": 0.199,
+"faixa": "Muito fácil",
+"hab": 24,
+"area": "CH",
+"disc": "História"
+},
+"X2024_62": {
+"n": "D",
+"b": 697.3,
+"a": 3.054,
+"c": 0.358,
+"faixa": "Difícil",
+"hab": 4,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2024_63": {
+"n": "M",
+"b": 598.0,
+"a": 2.444,
+"c": 0.207,
+"faixa": "Mediano",
+"hab": 18,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_64": {
+"n": "F",
+"b": 556.2,
+"a": 1.657,
+"c": 0.198,
+"faixa": "Fácil",
+"hab": 10,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2024_65": {
+"n": "F",
+"b": 492.7,
+"a": 1.615,
+"c": 0.204,
+"faixa": "Muito fácil",
+"hab": 6,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_66": {
+"n": "M",
+"b": 595.5,
+"a": 2.083,
+"c": 0.229,
+"faixa": "Mediano",
+"hab": 28,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_67": {
+"n": "M",
+"b": 621.7,
+"a": 2.588,
+"c": 0.177,
+"faixa": "Mediano",
+"hab": 20,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2024_68": {
+"n": "F",
+"b": 561.2,
+"a": 1.9,
+"c": 0.242,
+"faixa": "Fácil",
+"hab": 26,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_69": {
+"n": "F",
+"b": 516.5,
+"a": 3.526,
+"c": 0.182,
+"faixa": "Muito fácil",
+"hab": 22,
+"area": "CH",
+"disc": "História"
+},
+"X2024_70": {
+"n": "M",
+"b": 604.2,
+"a": 2.052,
+"c": 0.173,
+"faixa": "Mediano",
+"hab": 10,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_71": {
+"n": "D",
+"b": 801.1,
+"a": 2.563,
+"c": 0.038,
+"faixa": "Muito difícil",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2024_72": {
+"n": "F",
+"b": 524.8,
+"a": 2.875,
+"c": 0.237,
+"faixa": "Muito fácil",
+"hab": 3,
+"area": "CH",
+"disc": "História"
+},
+"X2024_73": {
+"n": "M",
+"b": 610.7,
+"a": 0.777,
+"c": 0.242,
+"faixa": "Mediano",
+"hab": 1,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2024_74": {
+"n": "F",
+"b": 508.8,
+"a": 3.159,
+"c": 0.188,
+"faixa": "Muito fácil",
+"hab": 30,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_75": {
+"n": "F",
+"b": 568.1,
+"a": 2.269,
+"c": 0.275,
+"faixa": "Fácil",
+"hab": 20,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2024_76": {
+"n": "F",
+"b": 581.8,
+"a": 3.482,
+"c": 0.238,
+"faixa": "Fácil",
+"hab": 15,
+"area": "CH",
+"disc": "História"
+},
+"X2024_77": {
+"n": "M",
+"b": 622.3,
+"a": 2.809,
+"c": 0.374,
+"faixa": "Mediano",
+"hab": 27,
+"area": "CH",
+"disc": "História"
+},
+"X2024_78": {
+"n": "F",
+"b": 518.1,
+"a": 2.77,
+"c": 0.182,
+"faixa": "Muito fácil",
+"hab": 13,
+"area": "CH",
+"disc": "História"
+},
+"X2024_79": {
+"n": "F",
+"b": 514.2,
+"a": 1.621,
+"c": 0.19,
+"faixa": "Muito fácil",
+"hab": 16,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2024_80": {
+"n": "F",
+"b": 545.3,
+"a": 3.33,
+"c": 0.151,
+"faixa": "Fácil",
+"hab": 27,
+"area": "CH",
+"disc": "História"
+},
+"X2024_81": {
+"n": "M",
+"b": 619.6,
+"a": 1.236,
+"c": 0.173,
+"faixa": "Mediano",
+"hab": 2,
+"area": "CH",
+"disc": "História"
+},
+"X2024_82": {
+"n": "M",
+"b": 625.1,
+"a": 1.308,
+"c": 0.186,
+"faixa": "Mediano",
+"hab": 26,
+"area": "CH",
+"disc": "História"
+},
+"X2024_83": {
+"n": "M",
+"b": 648.3,
+"a": 1.851,
+"c": 0.344,
+"faixa": "Mediano",
+"hab": 5,
+"area": "CH",
+"disc": "História"
+},
+"X2024_84": {
+"n": "F",
+"b": 548.7,
+"a": 2.786,
+"c": 0.176,
+"faixa": "Fácil",
+"hab": 29,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_85": {
+"n": "M",
+"b": 627.5,
+"a": 1.585,
+"c": 0.124,
+"faixa": "Mediano",
+"hab": 15,
+"area": "CH",
+"disc": "História"
+},
+"X2024_86": {
+"n": "F",
+"b": 527.5,
+"a": 3.648,
+"c": 0.207,
+"faixa": "Muito fácil",
+"hab": 8,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_87": {
+"n": "F",
+"b": 424.9,
+"a": 0.524,
+"c": 0.221,
+"faixa": "Muito fácil",
+"hab": 3,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2024_88": {
+"n": "M",
+"b": 611.0,
+"a": 3.052,
+"c": 0.254,
+"faixa": "Mediano",
+"hab": 1,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2024_89": {
+"n": "F",
+"b": 520.1,
+"a": 2.154,
+"c": 0.2,
+"faixa": "Muito fácil",
+"hab": 29,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2024_90": {
+"n": "F",
+"b": 577.4,
+"a": 1.798,
+"c": 0.191,
+"faixa": "Fácil",
+"hab": 24,
+"area": "CH",
+"disc": "História"
+},
+"X2024_91": {
+"n": "F",
+"b": 553.6,
+"a": 1.577,
+"c": 0.178,
+"faixa": "Muito fácil",
+"hab": 29,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_92": {
+"n": "F",
+"b": 547.4,
+"a": 1.427,
+"c": 0.225,
+"faixa": "Muito fácil",
+"hab": 28,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_93": {
+"n": "F",
+"b": 590.3,
+"a": 1.449,
+"c": 0.297,
+"faixa": "Fácil",
+"hab": 4,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_94": {
+"n": "F",
+"b": 429.1,
+"a": 0.902,
+"c": 0.206,
+"faixa": "Muito fácil",
+"hab": 3,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_95": {
+"n": "F",
+"b": 575.5,
+"a": 1.51,
+"c": 0.135,
+"faixa": "Fácil",
+"hab": 11,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_96": {
+"n": "F",
+"b": 592.1,
+"a": 2.182,
+"c": 0.185,
+"faixa": "Fácil",
+"hab": 10,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_97": {
+"n": "F",
+"b": 513.9,
+"a": 1.164,
+"c": 0.238,
+"faixa": "Muito fácil",
+"hab": 27,
+"area": "CN",
+"disc": "Química"
+},
+"X2024_98": {
+"n": "M",
+"b": 628.9,
+"a": 1.965,
+"c": 0.189,
+"faixa": "Mediano",
+"hab": 28,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_99": {
+"n": "F",
+"b": 430.6,
+"a": 0.932,
+"c": 0.204,
+"faixa": "Muito fácil",
+"hab": 30,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_100": {
+"n": "F",
+"b": 617.0,
+"a": 3.565,
+"c": 0.08,
+"faixa": "Fácil",
+"hab": 13,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_101": {
+"n": "M",
+"b": 637.1,
+"a": 2.864,
+"c": 0.253,
+"faixa": "Mediano",
+"hab": 5,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_102": {
+"n": "M",
+"b": 644.7,
+"a": 3.468,
+"c": 0.272,
+"faixa": "Mediano",
+"hab": 16,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_103": {
+"n": "M",
+"b": 655.2,
+"a": 2.511,
+"c": 0.043,
+"faixa": "Mediano",
+"hab": 25,
+"area": "CN",
+"disc": "Química"
+},
+"X2024_104": {
+"n": "F",
+"b": 603.2,
+"a": 1.887,
+"c": 0.156,
+"faixa": "Fácil",
+"hab": 17,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_105": {
+"n": "F",
+"b": 561.1,
+"a": 1.833,
+"c": 0.166,
+"faixa": "Fácil",
+"hab": 30,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_106": {
+"n": "F",
+"b": 548.3,
+"a": 3.606,
+"c": 0.148,
+"faixa": "Muito fácil",
+"hab": 17,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_107": {
+"n": "F",
+"b": 537.9,
+"a": 2.113,
+"c": 0.205,
+"faixa": "Muito fácil",
+"hab": 15,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_108": {
+"n": "M",
+"b": 661.2,
+"a": 3.178,
+"c": 0.086,
+"faixa": "Mediano",
+"hab": 27,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_109": {
+"n": "M",
+"b": 677.6,
+"a": 2.051,
+"c": 0.189,
+"faixa": "Mediano",
+"hab": 22,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_110": {
+"n": "D",
+"b": 749.7,
+"a": 1.563,
+"c": 0.146,
+"faixa": "Muito difícil",
+"hab": 16,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_111": {
+"n": "M",
+"b": 642.9,
+"a": 1.902,
+"c": 0.173,
+"faixa": "Mediano",
+"hab": 9,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_112": {
+"n": "D",
+"b": 743.5,
+"a": 1.484,
+"c": 0.156,
+"faixa": "Muito difícil",
+"hab": 20,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_113": {
+"n": "D",
+"b": 693.4,
+"a": 2.989,
+"c": 0.221,
+"faixa": "Difícil",
+"hab": 12,
+"area": "CN",
+"disc": "Química"
+},
+"X2024_114": {
+"n": "D",
+"b": 696.3,
+"a": 3.88,
+"c": 0.207,
+"faixa": "Difícil",
+"hab": 24,
+"area": "CN",
+"disc": "Química"
+},
+"X2024_115": {
+"n": "D",
+"b": 725.5,
+"a": 1.03,
+"c": 0.227,
+"faixa": "Difícil",
+"hab": 6,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_116": {
+"n": "D",
+"b": 732.6,
+"a": 2.59,
+"c": 0.134,
+"faixa": "Difícil",
+"hab": 1,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_117": {
+"n": "D",
+"b": 728.9,
+"a": 2.886,
+"c": 0.2,
+"faixa": "Difícil",
+"hab": 21,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_118": {
+"n": "D",
+"b": 699.0,
+"a": 3.68,
+"c": 0.073,
+"faixa": "Difícil",
+"hab": 7,
+"area": "CN",
+"disc": "Química"
+},
+"X2024_119": {
+"n": "F",
+"b": 604.2,
+"a": 3.263,
+"c": 0.2,
+"faixa": "Fácil",
+"hab": 3,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_120": {
+"n": "F",
+"b": 519.0,
+"a": 1.047,
+"c": 0.213,
+"faixa": "Muito fácil",
+"hab": 14,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_121": {
+"n": "M",
+"b": 624.5,
+"a": 3.205,
+"c": 0.277,
+"faixa": "Mediano",
+"hab": 19,
+"area": "CN",
+"disc": "Química"
+},
+"X2024_122": {
+"n": "M",
+"b": 671.9,
+"a": 1.487,
+"c": 0.186,
+"faixa": "Mediano",
+"hab": 18,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_123": {
+"n": "M",
+"b": 635.8,
+"a": 2.25,
+"c": 0.222,
+"faixa": "Mediano",
+"hab": 14,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_124": {
+"n": "F",
+"b": 588.5,
+"a": 1.164,
+"c": 0.209,
+"faixa": "Fácil",
+"hab": 2,
+"area": "CN",
+"disc": "Química"
+},
+"X2024_125": {
+"n": "F",
+"b": 572.2,
+"a": 1.227,
+"c": 0.214,
+"faixa": "Fácil",
+"hab": 26,
+"area": "CN",
+"disc": "Química"
+},
+"X2024_126": {
+"n": "F",
+"b": 565.3,
+"a": 2.901,
+"c": 0.112,
+"faixa": "Fácil",
+"hab": 21,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_127": {
+"n": "F",
+"b": 483.3,
+"a": 0.908,
+"c": 0.2,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_128": {
+"n": "D",
+"b": 749.6,
+"a": 1.345,
+"c": 0.241,
+"faixa": "Muito difícil",
+"hab": 23,
+"area": "CN",
+"disc": "Química"
+},
+"X2024_129": {
+"n": "M",
+"b": 679.5,
+"a": 2.445,
+"c": 0.198,
+"faixa": "Mediano",
+"hab": 18,
+"area": "CN",
+"disc": "Química"
+},
+"X2024_130": {
+"n": "D",
+"b": 753.1,
+"a": 2.765,
+"c": 0.084,
+"faixa": "Muito difícil",
+"hab": 23,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_131": {
+"n": "D",
+"b": 694.2,
+"a": 1.122,
+"c": 0.195,
+"faixa": "Difícil",
+"hab": 8,
+"area": "CN",
+"disc": "Química"
+},
+"X2024_132": {
+"n": "D",
+"b": 783.0,
+"a": 2.085,
+"c": 0.297,
+"faixa": "Muito difícil",
+"hab": 5,
+"area": "CN",
+"disc": "Física"
+},
+"X2024_133": {
+"n": "M",
+"b": 649.5,
+"a": 2.108,
+"c": 0.143,
+"faixa": "Mediano",
+"hab": 11,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_134": {
+"n": "M",
+"b": 659.8,
+"a": 1.489,
+"c": 0.215,
+"faixa": "Mediano",
+"hab": 12,
+"area": "CN",
+"disc": "Química"
+},
+"X2024_135": {
+"n": "F",
+"b": 567.5,
+"a": 2.335,
+"c": 0.206,
+"faixa": "Fácil",
+"hab": 29,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2024_136": {
+"n": "F",
+"b": 634.9,
+"a": 1.707,
+"c": 0.154,
+"faixa": "Fácil",
+"hab": 4,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2024_137": {
+"n": "M",
+"b": 691.1,
+"a": 1.473,
+"c": 0.195,
+"faixa": "Mediano",
+"hab": 27,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2024_138": {
+"n": "F",
+"b": 634.9,
+"a": 1.224,
+"c": 0.179,
+"faixa": "Fácil",
+"hab": 30,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2024_139": {
+"n": "M",
+"b": 695.2,
+"a": 1.568,
+"c": 0.232,
+"faixa": "Mediano",
+"hab": 13,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2024_140": {
+"n": "F",
+"b": 642.2,
+"a": 2.106,
+"c": 0.101,
+"faixa": "Fácil",
+"hab": 22,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2024_141": {
+"n": "M",
+"b": 663.5,
+"a": 1.898,
+"c": 0.193,
+"faixa": "Mediano",
+"hab": 16,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2024_142": {
+"n": "M",
+"b": 699.6,
+"a": 2.531,
+"c": 0.139,
+"faixa": "Mediano",
+"hab": 12,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2024_143": {
+"n": "F",
+"b": 652.4,
+"a": 3.61,
+"c": 0.318,
+"faixa": "Fácil",
+"hab": 25,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2024_144": {
+"n": "M",
+"b": 700.4,
+"a": 2.772,
+"c": 0.041,
+"faixa": "Mediano",
+"hab": 19,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2024_145": {
+"n": "M",
+"b": 699.9,
+"a": 2.465,
+"c": 0.19,
+"faixa": "Mediano",
+"hab": 21,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2024_146": {
+"n": "D",
+"b": 746.9,
+"a": 1.393,
+"c": 0.178,
+"faixa": "Difícil",
+"hab": 25,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2024_147": {
+"n": "F",
+"b": 654.1,
+"a": 2.87,
+"c": 0.121,
+"faixa": "Fácil",
+"hab": 20,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2024_148": {
+"n": "M",
+"b": 724.7,
+"a": 2.196,
+"c": 0.278,
+"faixa": "Mediano",
+"hab": 14,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2024_149": {
+"n": "M",
+"b": 700.7,
+"a": 3.254,
+"c": 0.237,
+"faixa": "Mediano",
+"hab": 9,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2024_150": {
+"n": "F",
+"b": 659.2,
+"a": 1.356,
+"c": 0.164,
+"faixa": "Fácil",
+"hab": 5,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2024_151": {
+"n": "M",
+"b": 704.3,
+"a": 3.142,
+"c": 0.135,
+"faixa": "Mediano",
+"hab": 18,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2024_152": {
+"n": "M",
+"b": 663.2,
+"a": 2.198,
+"c": 0.132,
+"faixa": "Mediano",
+"hab": 10,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2024_153": {
+"n": "M",
+"b": 711.9,
+"a": 2.07,
+"c": 0.044,
+"faixa": "Mediano",
+"hab": 4,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2024_154": {
+"n": "M",
+"b": 717.0,
+"a": 2.407,
+"c": 0.191,
+"faixa": "Mediano",
+"hab": 3,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2024_155": {
+"n": "M",
+"b": 670.1,
+"a": 1.684,
+"c": 0.1,
+"faixa": "Mediano",
+"hab": 16,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2024_156": {
+"n": "F",
+"b": 657.3,
+"a": 3.26,
+"c": 0.15,
+"faixa": "Fácil",
+"hab": 15,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2024_157": {
+"n": "M",
+"b": 671.8,
+"a": 2.67,
+"c": 0.179,
+"faixa": "Mediano",
+"hab": 20,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2024_158": {
+"n": "M",
+"b": 735.0,
+"a": 1.568,
+"c": 0.292,
+"faixa": "Mediano",
+"hab": 15,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2024_159": {
+"n": "M",
+"b": 672.9,
+"a": 2.088,
+"c": 0.184,
+"faixa": "Mediano",
+"hab": 7,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2024_160": {
+"n": "D",
+"b": 741.3,
+"a": 2.59,
+"c": 0.202,
+"faixa": "Difícil",
+"hab": 21,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2024_161": {
+"n": "M",
+"b": 673.0,
+"a": 3.539,
+"c": 0.053,
+"faixa": "Mediano",
+"hab": 8,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2024_162": {
+"n": "F",
+"b": 594.3,
+"a": 1.496,
+"c": 0.185,
+"faixa": "Fácil",
+"hab": 12,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2024_163": {
+"n": "F",
+"b": 602.5,
+"a": 1.7,
+"c": 0.22,
+"faixa": "Fácil",
+"hab": 28,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2024_164": {
+"n": "M",
+"b": 683.8,
+"a": 1.463,
+"c": 0.273,
+"faixa": "Mediano",
+"hab": 7,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2024_165": {
+"n": "F",
+"b": 633.7,
+"a": 2.262,
+"c": 0.215,
+"faixa": "Fácil",
+"hab": 8,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2024_166": {
+"n": "M",
+"b": 688.9,
+"a": 2.025,
+"c": 0.19,
+"faixa": "Mediano",
+"hab": 23,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2024_167": {
+"n": "M",
+"b": 676.9,
+"a": 1.739,
+"c": 0.186,
+"faixa": "Mediano",
+"hab": 3,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2024_168": {
+"n": "M",
+"b": 680.5,
+"a": 2.152,
+"c": 0.131,
+"faixa": "Mediano",
+"hab": 18,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2024_169": {
+"n": "D",
+"b": 749.6,
+"a": 1.926,
+"c": 0.138,
+"faixa": "Difícil",
+"hab": 6,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2024_170": {
+"n": "F",
+"b": 570.2,
+"a": 1.758,
+"c": 0.153,
+"faixa": "Muito fácil",
+"hab": 2,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2024_171": {
+"n": "F",
+"b": 584.0,
+"a": 1.787,
+"c": 0.159,
+"faixa": "Fácil",
+"hab": 29,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2024_172": {
+"n": "D",
+"b": 826.7,
+"a": 2.468,
+"c": 0.248,
+"faixa": "Muito difícil",
+"hab": 14,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2024_173": {
+"n": "F",
+"b": 586.8,
+"a": 2.259,
+"c": 0.229,
+"faixa": "Fácil",
+"hab": 1,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2024_174": {
+"n": "D",
+"b": 768.9,
+"a": 2.767,
+"c": 0.146,
+"faixa": "Difícil",
+"hab": 11,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2024_175": {
+"n": "F",
+"b": 558.4,
+"a": 1.645,
+"c": 0.193,
+"faixa": "Muito fácil",
+"hab": 26,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2024_176": {
+"n": "D",
+"b": 798.3,
+"a": 3.296,
+"c": 0.145,
+"faixa": "Difícil",
+"hab": 19,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2024_177": {
+"n": "D",
+"b": 798.6,
+"a": 2.255,
+"c": 0.19,
+"faixa": "Difícil",
+"hab": 11,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2024_178": {
+"n": "F",
+"b": 550.7,
+"a": 1.35,
+"c": 0.16,
+"faixa": "Muito fácil",
+"hab": 26,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2024_179": {
+"n": "D",
+"b": 756.9,
+"a": 1.405,
+"c": 0.295,
+"faixa": "Difícil",
+"hab": 17,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2024_180": {
+"n": "F",
+"b": 452.9,
+"a": 1.279,
+"c": 0.212,
+"faixa": "Muito fácil",
+"hab": 24,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"E2025_01": {
+"n": "F",
+"b": 518.6,
+"a": 2.28,
+"c": 0.2,
+"faixa": "Fácil",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2025_02": {
+"n": "M",
+"b": 571.2,
+"a": 4.902,
+"c": 0.175,
+"faixa": "Mediano",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2025_03": {
+"n": "M",
+"b": 559.9,
+"a": 2.945,
+"c": 0.246,
+"faixa": "Mediano",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2025_04": {
+"n": "M",
+"b": 567.7,
+"a": 2.386,
+"c": 0.187,
+"faixa": "Mediano",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2025_05": {
+"n": "F",
+"b": 537.2,
+"a": 3.728,
+"c": 0.171,
+"faixa": "Fácil",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"E2025_06": {
+"n": "M",
+"b": 603.7,
+"a": 3.443,
+"c": 0.137,
+"faixa": "Mediano",
+"hab": 30,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2025_07": {
+"n": "M",
+"b": 608.5,
+"a": 3.672,
+"c": 0.138,
+"faixa": "Mediano",
+"hab": 22,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_08": {
+"n": "M",
+"b": 589.8,
+"a": 2.052,
+"c": 0.208,
+"faixa": "Mediano",
+"hab": 1,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2025_09": {
+"n": "F",
+"b": 548.9,
+"a": 2.913,
+"c": 0.101,
+"faixa": "Fácil",
+"hab": 4,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2025_10": {
+"n": "M",
+"b": 623.9,
+"a": 1.741,
+"c": 0.119,
+"faixa": "Mediano",
+"hab": 29,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2025_11": {
+"n": "M",
+"b": 574.3,
+"a": 2.037,
+"c": 0.211,
+"faixa": "Mediano",
+"hab": 13,
+"area": "LC",
+"disc": "Artes"
+},
+"E2025_12": {
+"n": "M",
+"b": 596.0,
+"a": 1.641,
+"c": 0.191,
+"faixa": "Mediano",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2025_13": {
+"n": "D",
+"b": 694.9,
+"a": 1.568,
+"c": 0.237,
+"faixa": "Muito difícil",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_14": {
+"n": "F",
+"b": 497.2,
+"a": 2.442,
+"c": 0.196,
+"faixa": "Fácil",
+"hab": 9,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2025_15": {
+"n": "F",
+"b": 470.2,
+"a": 1.821,
+"c": 0.196,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2025_16": {
+"n": "M",
+"b": 562.2,
+"a": 2.217,
+"c": 0.197,
+"faixa": "Mediano",
+"hab": 20,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_17": {
+"n": "M",
+"b": 580.3,
+"a": 2.234,
+"c": 0.163,
+"faixa": "Mediano",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2025_18": {
+"n": "M",
+"b": 563.3,
+"a": 2.052,
+"c": 0.211,
+"faixa": "Mediano",
+"hab": 2,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2025_19": {
+"n": "M",
+"b": 586.1,
+"a": 2.26,
+"c": 0.186,
+"faixa": "Mediano",
+"hab": 24,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_20": {
+"n": "M",
+"b": 592.5,
+"a": 1.171,
+"c": 0.048,
+"faixa": "Mediano",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2025_21": {
+"n": "F",
+"b": 518.6,
+"a": 2.299,
+"c": 0.185,
+"faixa": "Fácil",
+"hab": 11,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2025_22": {
+"n": "M",
+"b": 580.5,
+"a": 4.609,
+"c": 0.106,
+"faixa": "Mediano",
+"hab": 27,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_23": {
+"n": "F",
+"b": 531.9,
+"a": 1.039,
+"c": 0.007,
+"faixa": "Fácil",
+"hab": 21,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_24": {
+"n": "D",
+"b": 672.4,
+"a": 2.378,
+"c": 0.147,
+"faixa": "Difícil",
+"hab": 20,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_25": {
+"n": "F",
+"b": 511.4,
+"a": 0.671,
+"c": 0.008,
+"faixa": "Fácil",
+"hab": 28,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2025_26": {
+"n": "D",
+"b": 650.5,
+"a": 4.017,
+"c": 0.063,
+"faixa": "Difícil",
+"hab": 29,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2025_27": {
+"n": "F",
+"b": 520.7,
+"a": 2.094,
+"c": 0.131,
+"faixa": "Fácil",
+"hab": 2,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2025_28": {
+"n": "M",
+"b": 596.3,
+"a": 1.577,
+"c": 0.096,
+"faixa": "Mediano",
+"hab": 19,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_29": {
+"n": "D",
+"b": 631.0,
+"a": 1.261,
+"c": 0.279,
+"faixa": "Difícil",
+"hab": 23,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_30": {
+"n": "M",
+"b": 600.9,
+"a": 3.645,
+"c": 0.206,
+"faixa": "Mediano",
+"hab": 26,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_31": {
+"n": "F",
+"b": 440.4,
+"a": 2.897,
+"c": 0.024,
+"faixa": "Muito fácil",
+"hab": 26,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_32": {
+"n": "F",
+"b": 495.9,
+"a": 2.404,
+"c": 0.084,
+"faixa": "Fácil",
+"hab": 9,
+"area": "LC",
+"disc": "Educação física"
+},
+"E2025_33": {
+"n": "M",
+"b": 554.1,
+"a": 1.232,
+"c": 0.105,
+"faixa": "Mediano",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2025_34": {
+"n": "M",
+"b": 607.1,
+"a": 2.235,
+"c": 0.131,
+"faixa": "Mediano",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2025_35": {
+"n": "F",
+"b": 528.4,
+"a": 2.965,
+"c": 0.143,
+"faixa": "Fácil",
+"hab": 12,
+"area": "LC",
+"disc": "Artes"
+},
+"E2025_36": {
+"n": "M",
+"b": 601.3,
+"a": 2.293,
+"c": 0.093,
+"faixa": "Mediano",
+"hab": 14,
+"area": "LC",
+"disc": "Artes"
+},
+"E2025_37": {
+"n": "M",
+"b": 566.2,
+"a": 1.171,
+"c": 0.008,
+"faixa": "Mediano",
+"hab": 3,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2025_38": {
+"n": "M",
+"b": 566.4,
+"a": 3.225,
+"c": 0.254,
+"faixa": "Mediano",
+"hab": 24,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_39": {
+"n": "M",
+"b": 559.5,
+"a": 2.622,
+"c": 0.259,
+"faixa": "Mediano",
+"hab": 4,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2025_40": {
+"n": "F",
+"b": 536.9,
+"a": 2.939,
+"c": 0.188,
+"faixa": "Fácil",
+"hab": 30,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"E2025_41": {
+"n": "D",
+"b": 653.5,
+"a": 1.605,
+"c": 0.213,
+"faixa": "Difícil",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"E2025_42": {
+"n": "M",
+"b": 590.4,
+"a": 3.432,
+"c": 0.281,
+"faixa": "Mediano",
+"hab": 22,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_43": {
+"n": "M",
+"b": 597.6,
+"a": 4.754,
+"c": 0.184,
+"faixa": "Mediano",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_44": {
+"n": "M",
+"b": 597.9,
+"a": 1.563,
+"c": 0.229,
+"faixa": "Mediano",
+"hab": 12,
+"area": "LC",
+"disc": "Artes"
+},
+"E2025_45": {
+"n": "M",
+"b": 573.0,
+"a": 2.684,
+"c": 0.151,
+"faixa": "Mediano",
+"hab": 25,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"E2025_201": {
+"n": "M",
+"b": 594.2,
+"a": 2.772,
+"c": 0.201,
+"faixa": "Mediano",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2025_202": {
+"n": "F",
+"b": 536.5,
+"a": 1.125,
+"c": 0.207,
+"faixa": "Fácil",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2025_203": {
+"n": "D",
+"b": 632.3,
+"a": 1.821,
+"c": 0.197,
+"faixa": "Difícil",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2025_204": {
+"n": "F",
+"b": 544.3,
+"a": 2.329,
+"c": 0.201,
+"faixa": "Fácil",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2025_205": {
+"n": "D",
+"b": 666.3,
+"a": 2.904,
+"c": 0.125,
+"faixa": "Difícil",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"E2025_46": {
+"n": "M",
+"b": 594.0,
+"a": 1.847,
+"c": 0.21,
+"faixa": "Mediano",
+"hab": 18,
+"area": "CH",
+"disc": "História"
+},
+"E2025_47": {
+"n": "D",
+"b": 718.4,
+"a": 4.665,
+"c": 0.249,
+"faixa": "Muito difícil",
+"hab": 12,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2025_48": {
+"n": "F",
+"b": 548.3,
+"a": 2.717,
+"c": 0.159,
+"faixa": "Fácil",
+"hab": 20,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2025_49": {
+"n": "M",
+"b": 600.2,
+"a": 2.3,
+"c": 0.164,
+"faixa": "Mediano",
+"hab": 7,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_50": {
+"n": "M",
+"b": 598.0,
+"a": 1.935,
+"c": 0.166,
+"faixa": "Mediano",
+"hab": 29,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_51": {
+"n": "M",
+"b": 615.3,
+"a": 3.638,
+"c": 0.146,
+"faixa": "Mediano",
+"hab": 2,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2025_52": {
+"n": "F",
+"b": 532.7,
+"a": 1.452,
+"c": 0.257,
+"faixa": "Fácil",
+"hab": 26,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_53": {
+"n": "F",
+"b": 562.4,
+"a": 1.312,
+"c": 0.05,
+"faixa": "Fácil",
+"hab": 9,
+"area": "CH",
+"disc": "História"
+},
+"E2025_54": {
+"n": "M",
+"b": 638.5,
+"a": 3.193,
+"c": 0.099,
+"faixa": "Mediano",
+"hab": 26,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_55": {
+"n": "D",
+"b": 651.9,
+"a": 2.244,
+"c": 0.22,
+"faixa": "Difícil",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2025_56": {
+"n": "F",
+"b": 501.7,
+"a": 0.936,
+"c": 0.007,
+"faixa": "Muito fácil",
+"hab": 24,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2025_57": {
+"n": "M",
+"b": 630.3,
+"a": 2.105,
+"c": 0.132,
+"faixa": "Mediano",
+"hab": 21,
+"area": "CH",
+"disc": "História"
+},
+"E2025_58": {
+"n": "M",
+"b": 601.1,
+"a": 2.13,
+"c": 0.185,
+"faixa": "Mediano",
+"hab": 4,
+"area": "CH",
+"disc": "História"
+},
+"E2025_59": {
+"n": "F",
+"b": 538.2,
+"a": 2.891,
+"c": 0.194,
+"faixa": "Fácil",
+"hab": 8,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_60": {
+"n": "M",
+"b": 619.2,
+"a": 2.647,
+"c": 0.199,
+"faixa": "Mediano",
+"hab": 16,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2025_61": {
+"n": "F",
+"b": 543.9,
+"a": 3.395,
+"c": 0.217,
+"faixa": "Fácil",
+"hab": 27,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_62": {
+"n": "F",
+"b": 517.4,
+"a": 0.966,
+"c": 0.027,
+"faixa": "Muito fácil",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2025_63": {
+"n": "D",
+"b": 772.1,
+"a": 1.732,
+"c": 0.145,
+"faixa": "Muito difícil",
+"hab": 24,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2025_64": {
+"n": "D",
+"b": 767.9,
+"a": 4.599,
+"c": 0.271,
+"faixa": "Muito difícil",
+"hab": 10,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_65": {
+"n": "F",
+"b": 561.3,
+"a": 3.199,
+"c": 0.201,
+"faixa": "Fácil",
+"hab": 6,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_66": {
+"n": "M",
+"b": 636.9,
+"a": 1.096,
+"c": 0.157,
+"faixa": "Mediano",
+"hab": 1,
+"area": "CH",
+"disc": "História"
+},
+"E2025_67": {
+"n": "F",
+"b": 586.9,
+"a": 2.575,
+"c": 0.174,
+"faixa": "Fácil",
+"hab": 17,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_68": {
+"n": "M",
+"b": 602.3,
+"a": 2.261,
+"c": 0.168,
+"faixa": "Mediano",
+"hab": 25,
+"area": "CH",
+"disc": "História"
+},
+"E2025_69": {
+"n": "F",
+"b": 549.8,
+"a": 2.33,
+"c": 0.181,
+"faixa": "Fácil",
+"hab": 3,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2025_70": {
+"n": "F",
+"b": 567.1,
+"a": 1.554,
+"c": 0.036,
+"faixa": "Fácil",
+"hab": 4,
+"area": "CH",
+"disc": "História"
+},
+"E2025_71": {
+"n": "D",
+"b": 765.2,
+"a": 3.024,
+"c": 0.311,
+"faixa": "Muito difícil",
+"hab": 7,
+"area": "CH",
+"disc": "História"
+},
+"E2025_72": {
+"n": "F",
+"b": 551.0,
+"a": 0.88,
+"c": 0.008,
+"faixa": "Fácil",
+"hab": 22,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2025_73": {
+"n": "M",
+"b": 614.5,
+"a": 1.864,
+"c": 0.261,
+"faixa": "Mediano",
+"hab": 19,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_74": {
+"n": "D",
+"b": 709.1,
+"a": 1.49,
+"c": 0.132,
+"faixa": "Difícil",
+"hab": 13,
+"area": "CH",
+"disc": "História"
+},
+"E2025_75": {
+"n": "D",
+"b": 656.7,
+"a": 2.191,
+"c": 0.148,
+"faixa": "Difícil",
+"hab": 22,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2025_76": {
+"n": "F",
+"b": 535.5,
+"a": 2.194,
+"c": 0.255,
+"faixa": "Fácil",
+"hab": 28,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_77": {
+"n": "F",
+"b": 589.7,
+"a": 2.427,
+"c": 0.187,
+"faixa": "Fácil",
+"hab": 11,
+"area": "CH",
+"disc": "História"
+},
+"E2025_78": {
+"n": "D",
+"b": 719.2,
+"a": 1.755,
+"c": 0.16,
+"faixa": "Muito difícil",
+"hab": 12,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2025_79": {
+"n": "F",
+"b": 577.0,
+"a": 2.527,
+"c": 0.126,
+"faixa": "Fácil",
+"hab": 30,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_80": {
+"n": "M",
+"b": 641.0,
+"a": 1.973,
+"c": 0.208,
+"faixa": "Mediano",
+"hab": 25,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2025_81": {
+"n": "F",
+"b": 546.1,
+"a": 1.27,
+"c": 0.013,
+"faixa": "Fácil",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2025_82": {
+"n": "D",
+"b": 659.0,
+"a": 1.339,
+"c": 0.132,
+"faixa": "Difícil",
+"hab": 21,
+"area": "CH",
+"disc": "História"
+},
+"E2025_83": {
+"n": "F",
+"b": 541.8,
+"a": 2.31,
+"c": 0.159,
+"faixa": "Fácil",
+"hab": 28,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_84": {
+"n": "F",
+"b": 540.7,
+"a": 1.482,
+"c": 0.057,
+"faixa": "Fácil",
+"hab": 14,
+"area": "CH",
+"disc": "História"
+},
+"E2025_85": {
+"n": "D",
+"b": 675.2,
+"a": 1.487,
+"c": 0.12,
+"faixa": "Difícil",
+"hab": 27,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_86": {
+"n": "F",
+"b": 531.8,
+"a": 2.849,
+"c": 0.215,
+"faixa": "Fácil",
+"hab": 5,
+"area": "CH",
+"disc": "História"
+},
+"E2025_87": {
+"n": "M",
+"b": 623.1,
+"a": 2.518,
+"c": 0.136,
+"faixa": "Mediano",
+"hab": 1,
+"area": "CH",
+"disc": "Filosofia"
+},
+"E2025_88": {
+"n": "F",
+"b": 539.1,
+"a": 3.38,
+"c": 0.295,
+"faixa": "Fácil",
+"hab": 15,
+"area": "CH",
+"disc": "História"
+},
+"E2025_89": {
+"n": "D",
+"b": 664.7,
+"a": 3.084,
+"c": 0.153,
+"faixa": "Difícil",
+"hab": 11,
+"area": "CH",
+"disc": "Sociologia"
+},
+"E2025_90": {
+"n": "F",
+"b": 579.8,
+"a": 2.694,
+"c": 0.221,
+"faixa": "Fácil",
+"hab": 19,
+"area": "CH",
+"disc": "Geografia"
+},
+"E2025_91": {
+"n": "F",
+"b": 581.2,
+"a": 3.421,
+"c": 0.399,
+"faixa": "Fácil",
+"hab": 21,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_92": {
+"n": "F",
+"b": 505.7,
+"a": 1.403,
+"c": 0.183,
+"faixa": "Muito fácil",
+"hab": 16,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_93": {
+"n": "F",
+"b": 562.4,
+"a": 2.647,
+"c": 0.211,
+"faixa": "Fácil",
+"hab": 11,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_94": {
+"n": "F",
+"b": 488.9,
+"a": 3.0,
+"c": 0.21,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_95": {
+"n": "F",
+"b": 497.6,
+"a": 1.283,
+"c": 0.089,
+"faixa": "Muito fácil",
+"hab": 28,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_96": {
+"n": "F",
+"b": 477.9,
+"a": 1.129,
+"c": 0.207,
+"faixa": "Muito fácil",
+"hab": 25,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_97": {
+"n": "F",
+"b": 598.8,
+"a": 1.544,
+"c": 0.379,
+"faixa": "Fácil",
+"hab": 22,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_98": {
+"n": "F",
+"b": 486.3,
+"a": 0.668,
+"c": 0.011,
+"faixa": "Muito fácil",
+"hab": 30,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_99": {
+"n": "M",
+"b": 653.7,
+"a": 0.768,
+"c": 0.057,
+"faixa": "Mediano",
+"hab": 14,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_100": {
+"n": "F",
+"b": 533.5,
+"a": 2.406,
+"c": 0.354,
+"faixa": "Muito fácil",
+"hab": 4,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_101": {
+"n": "M",
+"b": 662.6,
+"a": 2.791,
+"c": 0.113,
+"faixa": "Mediano",
+"hab": 1,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_102": {
+"n": "F",
+"b": 562.8,
+"a": 1.675,
+"c": 0.188,
+"faixa": "Fácil",
+"hab": 13,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_103": {
+"n": "D",
+"b": 700.4,
+"a": 2.433,
+"c": 0.068,
+"faixa": "Difícil",
+"hab": 3,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_104": {
+"n": "D",
+"b": 691.1,
+"a": 2.882,
+"c": 0.114,
+"faixa": "Difícil",
+"hab": 20,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_105": {
+"n": "F",
+"b": 559.9,
+"a": 1.78,
+"c": 0.157,
+"faixa": "Fácil",
+"hab": 1,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_106": {
+"n": "F",
+"b": 614.4,
+"a": 0.914,
+"c": 0.077,
+"faixa": "Fácil",
+"hab": 24,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_107": {
+"n": "F",
+"b": 610.2,
+"a": 2.327,
+"c": 0.142,
+"faixa": "Fácil",
+"hab": 23,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_108": {
+"n": "F",
+"b": 604.0,
+"a": 2.263,
+"c": 0.257,
+"faixa": "Fácil",
+"hab": 3,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_109": {
+"n": "F",
+"b": 600.8,
+"a": 2.026,
+"c": 0.22,
+"faixa": "Fácil",
+"hab": 27,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_110": {
+"n": "F",
+"b": 604.3,
+"a": 3.121,
+"c": 0.17,
+"faixa": "Fácil",
+"hab": 22,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_111": {
+"n": "M",
+"b": 641.2,
+"a": 2.862,
+"c": 0.108,
+"faixa": "Mediano",
+"hab": 9,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_112": {
+"n": "M",
+"b": 627.0,
+"a": 3.219,
+"c": 0.163,
+"faixa": "Mediano",
+"hab": 19,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_113": {
+"n": "M",
+"b": 679.8,
+"a": 3.096,
+"c": 0.263,
+"faixa": "Mediano",
+"hab": 5,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_114": {
+"n": "D",
+"b": 693.0,
+"a": 3.421,
+"c": 0.069,
+"faixa": "Difícil",
+"hab": 26,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_116": {
+"n": "D",
+"b": 709.4,
+"a": 1.556,
+"c": 0.142,
+"faixa": "Difícil",
+"hab": 17,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_117": {
+"n": "M",
+"b": 625.2,
+"a": 3.5,
+"c": 0.255,
+"faixa": "Mediano",
+"hab": 12,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_118": {
+"n": "D",
+"b": 744.4,
+"a": 6.003,
+"c": 0.286,
+"faixa": "Muito difícil",
+"hab": 6,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_119": {
+"n": "D",
+"b": 722.4,
+"a": 3.073,
+"c": 0.099,
+"faixa": "Difícil",
+"hab": 7,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_120": {
+"n": "M",
+"b": 665.0,
+"a": 2.302,
+"c": 0.315,
+"faixa": "Mediano",
+"hab": 23,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_122": {
+"n": "M",
+"b": 625.2,
+"a": 1.972,
+"c": 0.097,
+"faixa": "Mediano",
+"hab": 28,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_123": {
+"n": "D",
+"b": 692.5,
+"a": 2.984,
+"c": 0.187,
+"faixa": "Difícil",
+"hab": 21,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_124": {
+"n": "M",
+"b": 675.7,
+"a": 2.029,
+"c": 0.2,
+"faixa": "Mediano",
+"hab": 18,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_125": {
+"n": "D",
+"b": 788.1,
+"a": 1.318,
+"c": 0.294,
+"faixa": "Muito difícil",
+"hab": 2,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_126": {
+"n": "D",
+"b": 718.3,
+"a": 1.719,
+"c": 0.182,
+"faixa": "Difícil",
+"hab": 24,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_128": {
+"n": "M",
+"b": 662.8,
+"a": 2.299,
+"c": 0.16,
+"faixa": "Mediano",
+"hab": 20,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_129": {
+"n": "F",
+"b": 612.2,
+"a": 4.858,
+"c": 0.194,
+"faixa": "Fácil",
+"hab": 8,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_130": {
+"n": "F",
+"b": 551.7,
+"a": 2.307,
+"c": 0.184,
+"faixa": "Muito fácil",
+"hab": 17,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_131": {
+"n": "F",
+"b": 563.7,
+"a": 1.198,
+"c": 0.134,
+"faixa": "Fácil",
+"hab": 15,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_132": {
+"n": "F",
+"b": 581.1,
+"a": 2.673,
+"c": 0.111,
+"faixa": "Fácil",
+"hab": 7,
+"area": "CN",
+"disc": "Química"
+},
+"E2025_133": {
+"n": "F",
+"b": 553.4,
+"a": 2.726,
+"c": 0.226,
+"faixa": "Muito fácil",
+"hab": 29,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_134": {
+"n": "F",
+"b": 603.5,
+"a": 2.619,
+"c": 0.15,
+"faixa": "Fácil",
+"hab": 28,
+"area": "CN",
+"disc": "Biologia"
+},
+"E2025_135": {
+"n": "M",
+"b": 647.4,
+"a": 1.94,
+"c": 0.116,
+"faixa": "Mediano",
+"hab": 5,
+"area": "CN",
+"disc": "Física"
+},
+"E2025_136": {
+"n": "D",
+"b": 790.8,
+"a": 1.013,
+"c": 0.311,
+"faixa": "Difícil",
+"hab": 9,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2025_137": {
+"n": "D",
+"b": 792.5,
+"a": 3.466,
+"c": 0.079,
+"faixa": "Difícil",
+"hab": 18,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2025_138": {
+"n": "M",
+"b": 691.6,
+"a": 1.713,
+"c": 0.249,
+"faixa": "Mediano",
+"hab": 5,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2025_139": {
+"n": "F",
+"b": 598.9,
+"a": 1.518,
+"c": 0.203,
+"faixa": "Fácil",
+"hab": 27,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2025_140": {
+"n": "F",
+"b": 577.4,
+"a": 1.202,
+"c": 0.162,
+"faixa": "Muito fácil",
+"hab": 17,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2025_141": {
+"n": "D",
+"b": 798.0,
+"a": 1.412,
+"c": 0.149,
+"faixa": "Difícil",
+"hab": 7,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2025_142": {
+"n": "F",
+"b": 481.1,
+"a": 1.444,
+"c": 0.198,
+"faixa": "Muito fácil",
+"hab": 20,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2025_143": {
+"n": "F",
+"b": 585.0,
+"a": 1.254,
+"c": 0.213,
+"faixa": "Fácil",
+"hab": 3,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2025_144": {
+"n": "M",
+"b": 677.9,
+"a": 2.2,
+"c": 0.171,
+"faixa": "Mediano",
+"hab": 6,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2025_145": {
+"n": "M",
+"b": 690.0,
+"a": 3.13,
+"c": 0.083,
+"faixa": "Mediano",
+"hab": 28,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2025_146": {
+"n": "F",
+"b": 587.8,
+"a": 1.844,
+"c": 0.134,
+"faixa": "Fácil",
+"hab": 4,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2025_147": {
+"n": "D",
+"b": 743.4,
+"a": 2.276,
+"c": 0.156,
+"faixa": "Difícil",
+"hab": 22,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2025_148": {
+"n": "F",
+"b": 618.4,
+"a": 1.554,
+"c": 0.183,
+"faixa": "Fácil",
+"hab": 26,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"E2025_149": {
+"n": "F",
+"b": 597.2,
+"a": 2.495,
+"c": 0.106,
+"faixa": "Fácil",
+"hab": 24,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"E2025_150": {
+"n": "F",
+"b": 607.4,
+"a": 1.876,
+"c": 0.14,
+"faixa": "Fácil",
+"hab": 11,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2025_151": {
+"n": "M",
+"b": 735.4,
+"a": 2.358,
+"c": 0.241,
+"faixa": "Mediano",
+"hab": 8,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2025_152": {
+"n": "F",
+"b": 653.0,
+"a": 2.055,
+"c": 0.267,
+"faixa": "Fácil",
+"hab": 16,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2025_153": {
+"n": "F",
+"b": 509.1,
+"a": 1.577,
+"c": 0.171,
+"faixa": "Muito fácil",
+"hab": 1,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2025_154": {
+"n": "M",
+"b": 722.7,
+"a": 2.022,
+"c": 0.161,
+"faixa": "Mediano",
+"hab": 28,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2025_155": {
+"n": "F",
+"b": 531.6,
+"a": 1.554,
+"c": 0.238,
+"faixa": "Muito fácil",
+"hab": 25,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"E2025_156": {
+"n": "M",
+"b": 683.5,
+"a": 1.107,
+"c": 0.185,
+"faixa": "Mediano",
+"hab": 8,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2025_157": {
+"n": "M",
+"b": 696.4,
+"a": 1.256,
+"c": 0.249,
+"faixa": "Mediano",
+"hab": 29,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2025_158": {
+"n": "M",
+"b": 673.4,
+"a": 2.593,
+"c": 0.096,
+"faixa": "Mediano",
+"hab": 30,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2025_159": {
+"n": "D",
+"b": 923.7,
+"a": 0.925,
+"c": 0.121,
+"faixa": "Muito difícil",
+"hab": 19,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2025_160": {
+"n": "F",
+"b": 626.9,
+"a": 2.021,
+"c": 0.177,
+"faixa": "Fácil",
+"hab": 6,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2025_161": {
+"n": "D",
+"b": 746.3,
+"a": 2.383,
+"c": 0.186,
+"faixa": "Difícil",
+"hab": 23,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2025_162": {
+"n": "M",
+"b": 728.6,
+"a": 0.942,
+"c": 0.12,
+"faixa": "Mediano",
+"hab": 2,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2025_163": {
+"n": "F",
+"b": 638.9,
+"a": 2.362,
+"c": 0.081,
+"faixa": "Fácil",
+"hab": 11,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2025_164": {
+"n": "F",
+"b": 624.4,
+"a": 2.712,
+"c": 0.273,
+"faixa": "Fácil",
+"hab": 19,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"E2025_165": {
+"n": "M",
+"b": 683.0,
+"a": 2.169,
+"c": 0.226,
+"faixa": "Mediano",
+"hab": 18,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2025_166": {
+"n": "F",
+"b": 639.5,
+"a": 1.46,
+"c": 0.266,
+"faixa": "Fácil",
+"hab": 12,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2025_167": {
+"n": "M",
+"b": 719.0,
+"a": 2.154,
+"c": 0.104,
+"faixa": "Mediano",
+"hab": 15,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"E2025_168": {
+"n": "M",
+"b": 737.4,
+"a": 3.041,
+"c": 0.301,
+"faixa": "Mediano",
+"hab": 12,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2025_169": {
+"n": "D",
+"b": 780.8,
+"a": 1.927,
+"c": 0.081,
+"faixa": "Difícil",
+"hab": 29,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"E2025_170": {
+"n": "F",
+"b": 545.6,
+"a": 1.623,
+"c": 0.178,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2025_171": {
+"n": "M",
+"b": 727.5,
+"a": 2.567,
+"c": 0.132,
+"faixa": "Mediano",
+"hab": 2,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2025_172": {
+"n": "M",
+"b": 672.1,
+"a": 3.863,
+"c": 0.216,
+"faixa": "Mediano",
+"hab": 25,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"E2025_173": {
+"n": "F",
+"b": 531.7,
+"a": 1.421,
+"c": 0.015,
+"faixa": "Muito fácil",
+"hab": 4,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2025_174": {
+"n": "M",
+"b": 702.3,
+"a": 2.217,
+"c": 0.277,
+"faixa": "Mediano",
+"hab": 14,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2025_175": {
+"n": "D",
+"b": 757.4,
+"a": 2.332,
+"c": 0.106,
+"faixa": "Difícil",
+"hab": 9,
+"area": "MT",
+"disc": "Geometria"
+},
+"E2025_177": {
+"n": "M",
+"b": 716.5,
+"a": 1.89,
+"c": 0.17,
+"faixa": "Mediano",
+"hab": 13,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"E2025_179": {
+"n": "D",
+"b": 846.4,
+"a": 1.786,
+"c": 0.092,
+"faixa": "Muito difícil",
+"hab": 3,
+"area": "MT",
+"disc": "Números e operações"
+},
+"E2025_180": {
+"n": "F",
+"b": 605.5,
+"a": 1.699,
+"c": 0.169,
+"faixa": "Fácil",
+"hab": 16,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2025_01": {
+"n": "M",
+"b": 574.0,
+"a": 2.572,
+"c": 0.184,
+"faixa": "Mediano",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2025_02": {
+"n": "M",
+"b": 595.3,
+"a": 2.698,
+"c": 0.158,
+"faixa": "Mediano",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2025_03": {
+"n": "D",
+"b": 633.7,
+"a": 2.666,
+"c": 0.206,
+"faixa": "Difícil",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2025_04": {
+"n": "M",
+"b": 615.9,
+"a": 2.868,
+"c": 0.18,
+"faixa": "Mediano",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2025_05": {
+"n": "M",
+"b": 592.1,
+"a": 2.886,
+"c": 0.269,
+"faixa": "Mediano",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (inglês)"
+},
+"X2025_06": {
+"n": "M",
+"b": 567.8,
+"a": 1.523,
+"c": 0.248,
+"faixa": "Mediano",
+"hab": 9,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2025_07": {
+"n": "F",
+"b": 549.7,
+"a": 2.084,
+"c": 0.235,
+"faixa": "Fácil",
+"hab": 1,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2025_08": {
+"n": "D",
+"b": 708.6,
+"a": 1.732,
+"c": 0.136,
+"faixa": "Muito difícil",
+"hab": 20,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_09": {
+"n": "M",
+"b": 616.5,
+"a": 1.375,
+"c": 0.171,
+"faixa": "Mediano",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_10": {
+"n": "M",
+"b": 588.1,
+"a": 1.168,
+"c": 0.203,
+"faixa": "Mediano",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2025_11": {
+"n": "M",
+"b": 604.4,
+"a": 2.138,
+"c": 0.242,
+"faixa": "Mediano",
+"hab": 29,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2025_12": {
+"n": "F",
+"b": 457.2,
+"a": 2.431,
+"c": 0.206,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2025_13": {
+"n": "D",
+"b": 648.4,
+"a": 2.248,
+"c": 0.151,
+"faixa": "Difícil",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2025_14": {
+"n": "F",
+"b": 533.5,
+"a": 2.393,
+"c": 0.185,
+"faixa": "Fácil",
+"hab": 28,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2025_15": {
+"n": "F",
+"b": 516.7,
+"a": 2.301,
+"c": 0.197,
+"faixa": "Fácil",
+"hab": 4,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2025_16": {
+"n": "M",
+"b": 565.7,
+"a": 1.695,
+"c": 0.198,
+"faixa": "Mediano",
+"hab": 15,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2025_17": {
+"n": "M",
+"b": 560.4,
+"a": 1.994,
+"c": 0.192,
+"faixa": "Mediano",
+"hab": 22,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_18": {
+"n": "M",
+"b": 568.6,
+"a": 0.982,
+"c": 0.226,
+"faixa": "Mediano",
+"hab": 12,
+"area": "LC",
+"disc": "Artes"
+},
+"X2025_19": {
+"n": "F",
+"b": 507.0,
+"a": 3.305,
+"c": 0.183,
+"faixa": "Fácil",
+"hab": 23,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_20": {
+"n": "F",
+"b": 449.4,
+"a": 1.062,
+"c": 0.205,
+"faixa": "Muito fácil",
+"hab": 21,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_21": {
+"n": "M",
+"b": 600.4,
+"a": 1.7,
+"c": 0.136,
+"faixa": "Mediano",
+"hab": 18,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_22": {
+"n": "M",
+"b": 579.2,
+"a": 2.706,
+"c": 0.19,
+"faixa": "Mediano",
+"hab": 24,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_23": {
+"n": "F",
+"b": 522.3,
+"a": 2.176,
+"c": 0.194,
+"faixa": "Fácil",
+"hab": 20,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_24": {
+"n": "F",
+"b": 544.4,
+"a": 1.291,
+"c": 0.219,
+"faixa": "Fácil",
+"hab": 19,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_25": {
+"n": "F",
+"b": 543.0,
+"a": 3.446,
+"c": 0.124,
+"faixa": "Fácil",
+"hab": 19,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_26": {
+"n": "M",
+"b": 620.5,
+"a": 2.428,
+"c": 0.155,
+"faixa": "Mediano",
+"hab": 23,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_27": {
+"n": "D",
+"b": 705.2,
+"a": 2.009,
+"c": 0.229,
+"faixa": "Muito difícil",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2025_28": {
+"n": "M",
+"b": 598.2,
+"a": 1.738,
+"c": 0.23,
+"faixa": "Mediano",
+"hab": 14,
+"area": "LC",
+"disc": "Artes"
+},
+"X2025_29": {
+"n": "M",
+"b": 629.2,
+"a": 1.354,
+"c": 0.189,
+"faixa": "Mediano",
+"hab": 11,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2025_30": {
+"n": "M",
+"b": 560.5,
+"a": 1.235,
+"c": 0.205,
+"faixa": "Mediano",
+"hab": 16,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2025_31": {
+"n": "F",
+"b": 543.1,
+"a": 2.256,
+"c": 0.124,
+"faixa": "Fácil",
+"hab": 22,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_32": {
+"n": "M",
+"b": 587.2,
+"a": 1.921,
+"c": 0.19,
+"faixa": "Mediano",
+"hab": 25,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_33": {
+"n": "F",
+"b": 489.7,
+"a": 1.329,
+"c": 0.169,
+"faixa": "Muito fácil",
+"hab": 26,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_34": {
+"n": "F",
+"b": 526.5,
+"a": 3.264,
+"c": 0.187,
+"faixa": "Fácil",
+"hab": 30,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2025_35": {
+"n": "M",
+"b": 598.8,
+"a": 1.53,
+"c": 0.171,
+"faixa": "Mediano",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2025_36": {
+"n": "M",
+"b": 567.8,
+"a": 3.99,
+"c": 0.184,
+"faixa": "Mediano",
+"hab": 24,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_37": {
+"n": "M",
+"b": 562.0,
+"a": 1.42,
+"c": 0.228,
+"faixa": "Mediano",
+"hab": 13,
+"area": "LC",
+"disc": "Artes"
+},
+"X2025_38": {
+"n": "M",
+"b": 565.3,
+"a": 2.608,
+"c": 0.154,
+"faixa": "Mediano",
+"hab": 27,
+"area": "LC",
+"disc": "Língua portuguesa"
+},
+"X2025_39": {
+"n": "F",
+"b": 476.4,
+"a": 1.137,
+"c": 0.212,
+"faixa": "Muito fácil",
+"hab": 11,
+"area": "LC",
+"disc": "Educação física"
+},
+"X2025_40": {
+"n": "D",
+"b": 652.0,
+"a": 1.773,
+"c": 0.157,
+"faixa": "Difícil",
+"hab": 17,
+"area": "LC",
+"disc": "Literatura"
+},
+"X2025_41": {
+"n": "M",
+"b": 599.2,
+"a": 1.464,
+"c": 0.181,
+"faixa": "Mediano",
+"hab": 3,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2025_42": {
+"n": "F",
+"b": 501.5,
+"a": 1.599,
+"c": 0.206,
+"faixa": "Fácil",
+"hab": 3,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2025_43": {
+"n": "F",
+"b": 548.1,
+"a": 2.634,
+"c": 0.206,
+"faixa": "Fácil",
+"hab": 1,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2025_44": {
+"n": "F",
+"b": 492.5,
+"a": 3.219,
+"c": 0.188,
+"faixa": "Fácil",
+"hab": 28,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2025_45": {
+"n": "F",
+"b": 467.6,
+"a": 2.67,
+"c": 0.201,
+"faixa": "Muito fácil",
+"hab": 2,
+"area": "LC",
+"disc": "Tecnologias da comunicação"
+},
+"X2025_201": {
+"n": "M",
+"b": 619.4,
+"a": 1.801,
+"c": 0.208,
+"faixa": "Mediano",
+"hab": 8,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2025_202": {
+"n": "F",
+"b": 506.4,
+"a": 1.301,
+"c": 0.2,
+"faixa": "Fácil",
+"hab": 7,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2025_203": {
+"n": "F",
+"b": 485.4,
+"a": 2.561,
+"c": 0.202,
+"faixa": "Muito fácil",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2025_204": {
+"n": "M",
+"b": 570.0,
+"a": 2.354,
+"c": 0.178,
+"faixa": "Mediano",
+"hab": 5,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2025_205": {
+"n": "M",
+"b": 562.5,
+"a": 1.308,
+"c": 0.221,
+"faixa": "Mediano",
+"hab": 6,
+"area": "LC",
+"disc": "Língua estrangeira (espanhol)"
+},
+"X2025_46": {
+"n": "F",
+"b": 494.3,
+"a": 1.318,
+"c": 0.209,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "CH",
+"disc": "História"
+},
+"X2025_47": {
+"n": "F",
+"b": 545.9,
+"a": 2.711,
+"c": 0.176,
+"faixa": "Fácil",
+"hab": 18,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_48": {
+"n": "M",
+"b": 641.9,
+"a": 2.466,
+"c": 0.24,
+"faixa": "Mediano",
+"hab": 22,
+"area": "CH",
+"disc": "História"
+},
+"X2025_49": {
+"n": "F",
+"b": 581.0,
+"a": 2.225,
+"c": 0.168,
+"faixa": "Fácil",
+"hab": 29,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_50": {
+"n": "F",
+"b": 499.8,
+"a": 1.644,
+"c": 0.206,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "CH",
+"disc": "História"
+},
+"X2025_51": {
+"n": "F",
+"b": 506.0,
+"a": 3.173,
+"c": 0.2,
+"faixa": "Muito fácil",
+"hab": 13,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2025_52": {
+"n": "F",
+"b": 582.7,
+"a": 2.522,
+"c": 0.224,
+"faixa": "Fácil",
+"hab": 9,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_54": {
+"n": "M",
+"b": 597.2,
+"a": 1.484,
+"c": 0.182,
+"faixa": "Mediano",
+"hab": 13,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2025_55": {
+"n": "F",
+"b": 563.9,
+"a": 1.253,
+"c": 0.218,
+"faixa": "Fácil",
+"hab": 1,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2025_56": {
+"n": "F",
+"b": 542.3,
+"a": 2.105,
+"c": 0.202,
+"faixa": "Fácil",
+"hab": 10,
+"area": "CH",
+"disc": "História"
+},
+"X2025_57": {
+"n": "F",
+"b": 563.8,
+"a": 2.207,
+"c": 0.166,
+"faixa": "Fácil",
+"hab": 12,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2025_58": {
+"n": "M",
+"b": 648.7,
+"a": 1.657,
+"c": 0.157,
+"faixa": "Mediano",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2025_59": {
+"n": "F",
+"b": 508.2,
+"a": 2.662,
+"c": 0.193,
+"faixa": "Muito fácil",
+"hab": 8,
+"area": "CH",
+"disc": "História"
+},
+"X2025_60": {
+"n": "F",
+"b": 542.1,
+"a": 2.279,
+"c": 0.189,
+"faixa": "Fácil",
+"hab": 27,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_61": {
+"n": "D",
+"b": 776.6,
+"a": 1.626,
+"c": 0.197,
+"faixa": "Muito difícil",
+"hab": 24,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2025_62": {
+"n": "M",
+"b": 594.4,
+"a": 2.525,
+"c": 0.164,
+"faixa": "Mediano",
+"hab": 25,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2025_63": {
+"n": "F",
+"b": 544.3,
+"a": 1.501,
+"c": 0.201,
+"faixa": "Fácil",
+"hab": 21,
+"area": "CH",
+"disc": "História"
+},
+"X2025_64": {
+"n": "F",
+"b": 521.9,
+"a": 2.033,
+"c": 0.218,
+"faixa": "Muito fácil",
+"hab": 28,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_65": {
+"n": "M",
+"b": 641.2,
+"a": 2.66,
+"c": 0.189,
+"faixa": "Mediano",
+"hab": 16,
+"area": "CH",
+"disc": "História"
+},
+"X2025_66": {
+"n": "F",
+"b": 501.0,
+"a": 0.656,
+"c": 0.228,
+"faixa": "Muito fácil",
+"hab": 26,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_67": {
+"n": "F",
+"b": 545.9,
+"a": 2.353,
+"c": 0.202,
+"faixa": "Fácil",
+"hab": 5,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_68": {
+"n": "M",
+"b": 617.0,
+"a": 1.6,
+"c": 0.228,
+"faixa": "Mediano",
+"hab": 14,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2025_69": {
+"n": "D",
+"b": 686.2,
+"a": 1.601,
+"c": 0.305,
+"faixa": "Difícil",
+"hab": 14,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2025_70": {
+"n": "F",
+"b": 576.6,
+"a": 1.547,
+"c": 0.196,
+"faixa": "Fácil",
+"hab": 15,
+"area": "CH",
+"disc": "História"
+},
+"X2025_71": {
+"n": "F",
+"b": 479.3,
+"a": 1.319,
+"c": 0.197,
+"faixa": "Muito fácil",
+"hab": 7,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_72": {
+"n": "M",
+"b": 617.1,
+"a": 1.33,
+"c": 0.319,
+"faixa": "Mediano",
+"hab": 29,
+"area": "CH",
+"disc": "História"
+},
+"X2025_73": {
+"n": "D",
+"b": 748.2,
+"a": 2.278,
+"c": 0.276,
+"faixa": "Muito difícil",
+"hab": 15,
+"area": "CH",
+"disc": "História"
+},
+"X2025_74": {
+"n": "M",
+"b": 617.9,
+"a": 1.26,
+"c": 0.188,
+"faixa": "Mediano",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2025_75": {
+"n": "M",
+"b": 594.1,
+"a": 2.081,
+"c": 0.065,
+"faixa": "Mediano",
+"hab": 17,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2025_76": {
+"n": "F",
+"b": 465.7,
+"a": 2.026,
+"c": 0.182,
+"faixa": "Muito fácil",
+"hab": 3,
+"area": "CH",
+"disc": "História"
+},
+"X2025_77": {
+"n": "M",
+"b": 630.7,
+"a": 2.721,
+"c": 0.214,
+"faixa": "Mediano",
+"hab": 4,
+"area": "CH",
+"disc": "História"
+},
+"X2025_78": {
+"n": "F",
+"b": 510.6,
+"a": 2.548,
+"c": 0.213,
+"faixa": "Muito fácil",
+"hab": 22,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2025_79": {
+"n": "D",
+"b": 665.5,
+"a": 2.943,
+"c": 0.194,
+"faixa": "Difícil",
+"hab": 7,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_80": {
+"n": "F",
+"b": 581.0,
+"a": 2.324,
+"c": 0.158,
+"faixa": "Fácil",
+"hab": 19,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_81": {
+"n": "M",
+"b": 645.0,
+"a": 2.581,
+"c": 0.14,
+"faixa": "Mediano",
+"hab": 2,
+"area": "CH",
+"disc": "História"
+},
+"X2025_82": {
+"n": "F",
+"b": 494.1,
+"a": 1.969,
+"c": 0.202,
+"faixa": "Muito fácil",
+"hab": 11,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2025_83": {
+"n": "D",
+"b": 690.5,
+"a": 1.428,
+"c": 0.16,
+"faixa": "Difícil",
+"hab": 2,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2025_84": {
+"n": "D",
+"b": 785.3,
+"a": 2.483,
+"c": 0.333,
+"faixa": "Muito difícil",
+"hab": 28,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_85": {
+"n": "F",
+"b": 479.6,
+"a": 1.19,
+"c": 0.197,
+"faixa": "Muito fácil",
+"hab": 3,
+"area": "CH",
+"disc": "História"
+},
+"X2025_86": {
+"n": "F",
+"b": 495.8,
+"a": 1.194,
+"c": 0.208,
+"faixa": "Muito fácil",
+"hab": 30,
+"area": "CH",
+"disc": "Sociologia"
+},
+"X2025_87": {
+"n": "M",
+"b": 609.2,
+"a": 0.908,
+"c": 0.214,
+"faixa": "Mediano",
+"hab": 26,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_88": {
+"n": "M",
+"b": 642.1,
+"a": 2.183,
+"c": 0.168,
+"faixa": "Mediano",
+"hab": 11,
+"area": "CH",
+"disc": "História"
+},
+"X2025_89": {
+"n": "F",
+"b": 570.9,
+"a": 2.73,
+"c": 0.175,
+"faixa": "Fácil",
+"hab": 15,
+"area": "CH",
+"disc": "Geografia"
+},
+"X2025_90": {
+"n": "F",
+"b": 507.2,
+"a": 1.802,
+"c": 0.17,
+"faixa": "Muito fácil",
+"hab": 23,
+"area": "CH",
+"disc": "Filosofia"
+},
+"X2025_91": {
+"n": "M",
+"b": 632.5,
+"a": 1.129,
+"c": 0.277,
+"faixa": "Mediano",
+"hab": 16,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_92": {
+"n": "M",
+"b": 638.7,
+"a": 1.42,
+"c": 0.136,
+"faixa": "Mediano",
+"hab": 28,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_93": {
+"n": "D",
+"b": 707.6,
+"a": 1.752,
+"c": 0.084,
+"faixa": "Difícil",
+"hab": 10,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_94": {
+"n": "F",
+"b": 575.3,
+"a": 1.986,
+"c": 0.143,
+"faixa": "Fácil",
+"hab": 12,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_95": {
+"n": "F",
+"b": 542.3,
+"a": 1.758,
+"c": 0.156,
+"faixa": "Muito fácil",
+"hab": 22,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_96": {
+"n": "M",
+"b": 660.7,
+"a": 3.263,
+"c": 0.266,
+"faixa": "Mediano",
+"hab": 9,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_97": {
+"n": "M",
+"b": 621.6,
+"a": 2.211,
+"c": 0.237,
+"faixa": "Mediano",
+"hab": 18,
+"area": "CN",
+"disc": "Física"
+},
+"X2025_98": {
+"n": "F",
+"b": 529.1,
+"a": 2.187,
+"c": 0.169,
+"faixa": "Muito fácil",
+"hab": 14,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_99": {
+"n": "F",
+"b": 598.8,
+"a": 3.336,
+"c": 0.197,
+"faixa": "Fácil",
+"hab": 2,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_100": {
+"n": "F",
+"b": 471.9,
+"a": 2.251,
+"c": 0.201,
+"faixa": "Muito fácil",
+"hab": 30,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_101": {
+"n": "F",
+"b": 467.9,
+"a": 1.149,
+"c": 0.207,
+"faixa": "Muito fácil",
+"hab": 3,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_102": {
+"n": "F",
+"b": 485.1,
+"a": 0.897,
+"c": 0.221,
+"faixa": "Muito fácil",
+"hab": 4,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_103": {
+"n": "F",
+"b": 525.9,
+"a": 2.032,
+"c": 0.236,
+"faixa": "Muito fácil",
+"hab": 18,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_104": {
+"n": "M",
+"b": 635.8,
+"a": 2.909,
+"c": 0.264,
+"faixa": "Mediano",
+"hab": 26,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_105": {
+"n": "D",
+"b": 763.4,
+"a": 1.573,
+"c": 0.182,
+"faixa": "Muito difícil",
+"hab": 29,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_106": {
+"n": "D",
+"b": 700.2,
+"a": 2.788,
+"c": 0.183,
+"faixa": "Difícil",
+"hab": 3,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_107": {
+"n": "D",
+"b": 739.7,
+"a": 3.99,
+"c": 0.325,
+"faixa": "Difícil",
+"hab": 6,
+"area": "CN",
+"disc": "Física"
+},
+"X2025_108": {
+"n": "D",
+"b": 740.9,
+"a": 1.7,
+"c": 0.221,
+"faixa": "Muito difícil",
+"hab": 25,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_109": {
+"n": "D",
+"b": 731.4,
+"a": 2.119,
+"c": 0.286,
+"faixa": "Difícil",
+"hab": 25,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_110": {
+"n": "F",
+"b": 457.8,
+"a": 1.257,
+"c": 0.229,
+"faixa": "Muito fácil",
+"hab": 12,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_111": {
+"n": "M",
+"b": 672.7,
+"a": 3.071,
+"c": 0.315,
+"faixa": "Mediano",
+"hab": 25,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_112": {
+"n": "M",
+"b": 679.7,
+"a": 2.513,
+"c": 0.235,
+"faixa": "Mediano",
+"hab": 23,
+"area": "CN",
+"disc": "Física"
+},
+"X2025_113": {
+"n": "M",
+"b": 674.9,
+"a": 3.173,
+"c": 0.26,
+"faixa": "Mediano",
+"hab": 20,
+"area": "CN",
+"disc": "Física"
+},
+"X2025_114": {
+"n": "M",
+"b": 639.1,
+"a": 3.045,
+"c": 0.198,
+"faixa": "Mediano",
+"hab": 27,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_115": {
+"n": "M",
+"b": 652.2,
+"a": 1.914,
+"c": 0.125,
+"faixa": "Mediano",
+"hab": 11,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_116": {
+"n": "M",
+"b": 631.9,
+"a": 7.351,
+"c": 0.126,
+"faixa": "Mediano",
+"hab": 7,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_117": {
+"n": "F",
+"b": 593.1,
+"a": 2.497,
+"c": 0.317,
+"faixa": "Fácil",
+"hab": 15,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_118": {
+"n": "M",
+"b": 679.3,
+"a": 1.761,
+"c": 0.184,
+"faixa": "Mediano",
+"hab": 19,
+"area": "CN",
+"disc": "Física"
+},
+"X2025_119": {
+"n": "M",
+"b": 629.6,
+"a": 2.559,
+"c": 0.194,
+"faixa": "Mediano",
+"hab": 17,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_120": {
+"n": "F",
+"b": 615.9,
+"a": 1.428,
+"c": 0.218,
+"faixa": "Fácil",
+"hab": 19,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_121": {
+"n": "F",
+"b": 600.6,
+"a": 1.18,
+"c": 0.296,
+"faixa": "Fácil",
+"hab": 13,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_122": {
+"n": "D",
+"b": 752.2,
+"a": 2.416,
+"c": 0.389,
+"faixa": "Muito difícil",
+"hab": 5,
+"area": "CN",
+"disc": "Física"
+},
+"X2025_123": {
+"n": "F",
+"b": 619.2,
+"a": 1.267,
+"c": 0.214,
+"faixa": "Fácil",
+"hab": 8,
+"area": "CN",
+"disc": "Física"
+},
+"X2025_124": {
+"n": "F",
+"b": 548.7,
+"a": 1.97,
+"c": 0.176,
+"faixa": "Muito fácil",
+"hab": 9,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_125": {
+"n": "F",
+"b": 535.2,
+"a": 1.401,
+"c": 0.211,
+"faixa": "Muito fácil",
+"hab": 29,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_126": {
+"n": "F",
+"b": 527.0,
+"a": 2.385,
+"c": 0.174,
+"faixa": "Muito fácil",
+"hab": 16,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_127": {
+"n": "F",
+"b": 420.8,
+"a": 1.064,
+"c": 0.211,
+"faixa": "Muito fácil",
+"hab": 16,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_128": {
+"n": "F",
+"b": 475.4,
+"a": 1.471,
+"c": 0.207,
+"faixa": "Muito fácil",
+"hab": 4,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_129": {
+"n": "D",
+"b": 687.8,
+"a": 2.906,
+"c": 0.098,
+"faixa": "Difícil",
+"hab": 6,
+"area": "CN",
+"disc": "Física"
+},
+"X2025_130": {
+"n": "M",
+"b": 622.6,
+"a": 6.52,
+"c": 0.221,
+"faixa": "Mediano",
+"hab": 21,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_131": {
+"n": "D",
+"b": 692.6,
+"a": 2.336,
+"c": 0.113,
+"faixa": "Difícil",
+"hab": 7,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_132": {
+"n": "M",
+"b": 644.6,
+"a": 5.335,
+"c": 0.195,
+"faixa": "Mediano",
+"hab": 13,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_133": {
+"n": "M",
+"b": 675.5,
+"a": 3.632,
+"c": 0.069,
+"faixa": "Mediano",
+"hab": 22,
+"area": "CN",
+"disc": "Química"
+},
+"X2025_134": {
+"n": "M",
+"b": 675.9,
+"a": 1.872,
+"c": 0.271,
+"faixa": "Mediano",
+"hab": 30,
+"area": "CN",
+"disc": "Biologia"
+},
+"X2025_135": {
+"n": "M",
+"b": 665.9,
+"a": 3.943,
+"c": 0.3,
+"faixa": "Mediano",
+"hab": 5,
+"area": "CN",
+"disc": "Física"
+},
+"X2025_136": {
+"n": "F",
+"b": 607.0,
+"a": 3.238,
+"c": 0.107,
+"faixa": "Fácil",
+"hab": 11,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2025_137": {
+"n": "M",
+"b": 733.1,
+"a": 2.211,
+"c": 0.183,
+"faixa": "Mediano",
+"hab": 18,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2025_138": {
+"n": "M",
+"b": 672.6,
+"a": 2.277,
+"c": 0.279,
+"faixa": "Mediano",
+"hab": 30,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2025_139": {
+"n": "M",
+"b": 679.1,
+"a": 1.258,
+"c": 0.122,
+"faixa": "Mediano",
+"hab": 5,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2025_140": {
+"n": "M",
+"b": 717.3,
+"a": 1.624,
+"c": 0.184,
+"faixa": "Mediano",
+"hab": 13,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2025_141": {
+"n": "F",
+"b": 591.3,
+"a": 1.885,
+"c": 0.106,
+"faixa": "Fácil",
+"hab": 4,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2025_142": {
+"n": "M",
+"b": 719.2,
+"a": 3.712,
+"c": 0.054,
+"faixa": "Mediano",
+"hab": 20,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2025_143": {
+"n": "F",
+"b": 629.6,
+"a": 1.504,
+"c": 0.214,
+"faixa": "Fácil",
+"hab": 1,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2025_144": {
+"n": "F",
+"b": 393.5,
+"a": 1.495,
+"c": 0.201,
+"faixa": "Muito fácil",
+"hab": 1,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2025_145": {
+"n": "M",
+"b": 715.8,
+"a": 3.623,
+"c": 0.222,
+"faixa": "Mediano",
+"hab": 3,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2025_146": {
+"n": "F",
+"b": 642.2,
+"a": 1.68,
+"c": 0.113,
+"faixa": "Fácil",
+"hab": 16,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2025_147": {
+"n": "M",
+"b": 738.1,
+"a": 1.617,
+"c": 0.145,
+"faixa": "Mediano",
+"hab": 25,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2025_148": {
+"n": "D",
+"b": 783.9,
+"a": 3.769,
+"c": 0.203,
+"faixa": "Difícil",
+"hab": 28,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2025_149": {
+"n": "M",
+"b": 675.6,
+"a": 2.166,
+"c": 0.152,
+"faixa": "Mediano",
+"hab": 27,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2025_150": {
+"n": "D",
+"b": 740.2,
+"a": 3.443,
+"c": 0.111,
+"faixa": "Difícil",
+"hab": 15,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2025_151": {
+"n": "M",
+"b": 677.7,
+"a": 1.614,
+"c": 0.141,
+"faixa": "Mediano",
+"hab": 6,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2025_152": {
+"n": "D",
+"b": 744.6,
+"a": 2.237,
+"c": 0.151,
+"faixa": "Difícil",
+"hab": 23,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2025_153": {
+"n": "M",
+"b": 683.2,
+"a": 1.779,
+"c": 0.181,
+"faixa": "Mediano",
+"hab": 2,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2025_154": {
+"n": "M",
+"b": 661.0,
+"a": 2.066,
+"c": 0.162,
+"faixa": "Mediano",
+"hab": 9,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2025_155": {
+"n": "M",
+"b": 700.8,
+"a": 1.039,
+"c": 0.186,
+"faixa": "Mediano",
+"hab": 24,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2025_156": {
+"n": "M",
+"b": 701.6,
+"a": 3.029,
+"c": 0.124,
+"faixa": "Mediano",
+"hab": 14,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2025_157": {
+"n": "D",
+"b": 755.3,
+"a": 1.048,
+"c": 0.193,
+"faixa": "Difícil",
+"hab": 7,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2025_158": {
+"n": "F",
+"b": 573.3,
+"a": 1.812,
+"c": 0.218,
+"faixa": "Muito fácil",
+"hab": 27,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2025_159": {
+"n": "M",
+"b": 685.1,
+"a": 2.145,
+"c": 0.09,
+"faixa": "Mediano",
+"hab": 12,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2025_160": {
+"n": "F",
+"b": 643.8,
+"a": 1.995,
+"c": 0.122,
+"faixa": "Fácil",
+"hab": 26,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2025_161": {
+"n": "M",
+"b": 735.3,
+"a": 2.774,
+"c": 0.072,
+"faixa": "Mediano",
+"hab": 28,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2025_162": {
+"n": "F",
+"b": 658.1,
+"a": 1.61,
+"c": 0.123,
+"faixa": "Fácil",
+"hab": 25,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2025_163": {
+"n": "M",
+"b": 666.7,
+"a": 2.573,
+"c": 0.245,
+"faixa": "Mediano",
+"hab": 29,
+"area": "MT",
+"disc": "Estatística e probabilidade"
+},
+"X2025_164": {
+"n": "M",
+"b": 688.4,
+"a": 3.17,
+"c": 0.212,
+"faixa": "Mediano",
+"hab": 19,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2025_165": {
+"n": "D",
+"b": 800.1,
+"a": 2.712,
+"c": 0.095,
+"faixa": "Difícil",
+"hab": 14,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2025_166": {
+"n": "M",
+"b": 688.3,
+"a": 2.026,
+"c": 0.215,
+"faixa": "Mediano",
+"hab": 24,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2025_167": {
+"n": "D",
+"b": 791.4,
+"a": 1.949,
+"c": 0.281,
+"faixa": "Difícil",
+"hab": 22,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2025_168": {
+"n": "M",
+"b": 678.9,
+"a": 2.088,
+"c": 0.128,
+"faixa": "Mediano",
+"hab": 17,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2025_169": {
+"n": "M",
+"b": 707.3,
+"a": 2.429,
+"c": 0.219,
+"faixa": "Mediano",
+"hab": 2,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2025_170": {
+"n": "M",
+"b": 683.9,
+"a": 2.446,
+"c": 0.142,
+"faixa": "Mediano",
+"hab": 9,
+"area": "MT",
+"disc": "Geometria"
+},
+"X2025_171": {
+"n": "M",
+"b": 712.3,
+"a": 2.336,
+"c": 0.085,
+"faixa": "Mediano",
+"hab": 19,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2025_172": {
+"n": "D",
+"b": 829.6,
+"a": 3.106,
+"c": 0.171,
+"faixa": "Muito difícil",
+"hab": 5,
+"area": "MT",
+"disc": "Números e operações"
+},
+"X2025_173": {
+"n": "D",
+"b": 768.8,
+"a": 2.328,
+"c": 0.17,
+"faixa": "Difícil",
+"hab": 16,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2025_174": {
+"n": "M",
+"b": 694.6,
+"a": 2.982,
+"c": 0.127,
+"faixa": "Mediano",
+"hab": 13,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2025_175": {
+"n": "D",
+"b": 753.5,
+"a": 1.493,
+"c": 0.183,
+"faixa": "Difícil",
+"hab": 26,
+"area": "MT",
+"disc": "Gráficos e tabelas"
+},
+"X2025_176": {
+"n": "M",
+"b": 701.5,
+"a": 1.097,
+"c": 0.14,
+"faixa": "Mediano",
+"hab": 17,
+"area": "MT",
+"disc": "Proporcionalidade"
+},
+"X2025_177": {
+"n": "M",
+"b": 700.2,
+"a": 2.387,
+"c": 0.202,
+"faixa": "Mediano",
+"hab": 21,
+"area": "MT",
+"disc": "Álgebra e funções"
+},
+"X2025_178": {
+"n": "F",
+"b": 416.7,
+"a": 0.91,
+"c": 0.19,
+"faixa": "Muito fácil",
+"hab": 10,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2025_179": {
+"n": "D",
+"b": 743.1,
+"a": 1.142,
+"c": 0.22,
+"faixa": "Difícil",
+"hab": 11,
+"area": "MT",
+"disc": "Grandezas e medidas"
+},
+"X2025_180": {
+"n": "D",
+"b": 756.0,
+"a": 2.298,
+"c": 0.248,
+"faixa": "Difícil",
+"hab": 23,
+"area": "MT",
+"disc": "Álgebra e funções"
+}
+}

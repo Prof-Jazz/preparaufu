@@ -1,0 +1,32 @@
+<!doctype html><html data-theme="light"><head><meta charset="utf-8"><link rel="stylesheet" href="site.css">
+<style>body{margin:0;background:#fff}#box{width:642px;padding:0;background:#fff}.folha{width:642px;margin:0;background:#fff;color:#111}</style>
+<script src="qtexto.js"></script><style>.folha{width:642px;margin:0 auto;font:400 14px/1.5 Arial,Helvetica,sans-serif;color:#111;white-space:pre-wrap;word-wrap:break-word;text-align:left}.folha p.ln{position:relative;white-space:pre;text-indent:0}.folha p.ln span:not(.lnum){font-size:inherit!important}.folha p.ln .lnum{position:absolute;left:0;top:0;text-align:right;text-align-last:right;font-size:.9em}</style></head><body><div id="box"></div>
+<script>
+function encaixaLinhas(f){const L=[...f.querySelectorAll('p.ln')];if(!L.length)return;L.forEach(p=>{p.style.fontSize='';p.style.textAlignLast='';});if(f.classList.contains('estreita'))return;
+  let r=1;L.forEach(p=>{const w=p.scrollWidth,c=p.clientWidth;if(w>c+1)r=Math.min(r,c/w);});if(r<1){let px=Math.floor(14*r*4)/4;const poe=()=>L.forEach(p=>p.style.fontSize=px+'px');poe();for(let k=0;k<8&&px>9&&L.some(p=>p.scrollWidth>p.clientWidth+1);k++){px-=.25;poe();}}
+  justificaLinhas(L);}
+/* linhas numeradas de texto em prosa: cada linha que ocupa a largura e continua na seguinte fica justificada, como na prova; a última linha do parágrafo, poemas e equações não */
+function justificaLinhas(L){const txt=p=>{let t='';p.childNodes.forEach(n=>{if(!(n.classList&&n.classList.contains('lnum')))t+=n.textContent;});return t.replace(/\u200b/g,'');};
+  const larg=p=>{const n=p.querySelector('.lnum'),r=document.createRange();if(n)r.setStartAfter(n);else r.setStart(p,0);r.setEnd(p,p.childNodes.length);const w=r.getBoundingClientRect().width,cs=getComputedStyle(p);
+    const esc=p.getBoundingClientRect().width/(p.offsetWidth||1),disp=(p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*esc;return disp>0?w/disp:0;};
+  const R=L.map(p=>{const t=txt(p);return {p,t,l:t.trim()?t.match(/^[\s\u00a0]*/)[0].replace(/\t/g,'    ').length:-1,r:larg(p)};});
+  const base=Math.min(...R.filter(x=>x.l>=0).map(x=>x.l));
+  R.forEach((x,i)=>{const nx=R[i+1];if(!nx||nx.p!==x.p.nextElementSibling)return;if(x.l<0||nx.l<0||nx.l>base)return;if(x.r<.7||x.r>1.02)return;x.p.style.textAlignLast='justify';});}
+async function montaTexto(c){const o=B.find(x=>x.i===c.dataset.i),box=c.querySelector('.img'),f=box.querySelector('.folha');if(!o||!f)return;
+  let r=null;if(o.b)try{const fr=(await docxQ(o.b))[o.i];if(fr)r=qtextoHTML(fr);}catch(e){}
+  if(!c.isConnected)return;if(!r||!r.html){verOriginal(c,o,true,true);return;}
+  f.innerHTML=r.html;ajustaFolha(c);f.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>desenhaAnot(c),{once:true});});desenhaAnot(c);}
+/* inéditas: resolução comentada (campo r do pacote docx), abaixo da questão */
+async function verResolucao(c,o,b){let box=c.querySelector('.resol');
+  if(box){const on=box.hidden;box.hidden=!on;b.textContent=on?'Ocultar resolução':'Ver resolução';return;}
+  box=document.createElement('div');box.className='resol';box.innerHTML='<p class="fcar">Carregando a resolução…</p>';c.querySelector('.foot').after(box);b.textContent='Ocultar resolução';
+  try{const fr=(await docxQ(o.b))[o.i];const r=fr&&fr.r?qtextoHTML({x:fr.r,img:fr.img}):null;
+    box.innerHTML='<h4>Resolução</h4>'+(r&&r.html?r.html:'<p>Esta questão não tem resolução comentada.</p>');}
+  catch(e){box.innerHTML='<p>Não foi possível carregar a resolução. Tente de novo.</p>';}}
+async function verOriginal(c,o,on,semTexto){const box=c.querySelector('.img'),im=box.querySelector(':scope>img'),f=box.querySelector('.folha'),bt=c.querySelector('[data-a="orig"]');
+  box.dataset.vis=on?'i':'t';im.hidden=!on;f.hidden=on;if(bt){bt.textContent=on?'Ver em texto':'Ver original';bt.hidden=!!semTexto;}
+  if(on&&!im.getAttribute('src')){try{im.src=await imgURL(o);}catch(e){im.alt='Não foi possível carregar a imagem desta questão.';}}else desenhaAnot(c);if(!on)ajustaFolha(c);}
+window.rend=function(fr){const b=document.getElementById('box');b.innerHTML='';const d=document.createElement('div');d.className='folha';const r=qtextoHTML(fr);if(!r.html)return {erro:r.erro||'nulo'};d.innerHTML=r.html;b.appendChild(d);try{encaixaLinhas(d)}catch(e){}
+ const ov=[...d.querySelectorAll('p,table')].filter(p=>p.scrollWidth>p.clientWidth+2).length;
+ return {desc:Object.keys(r.ctx.desc),faltou:r.ctx.faltou,nimg:r.ctx.nimg,nmath:r.ctx.nmath,ov,h:d.offsetHeight,larg:d.scrollWidth};};
+</script></body></html>
