@@ -350,3 +350,4 @@ git add -A && git -c user.name=Prof-Jazz commit -m "..." && git push origin HEAD
 - 19/12/2026 — Banco: resolução da UFU 2022 Química (pilha de limão, `2022-2_78`). O gabarito oficial definitivo (Tipo 1, questão 78) é C, e foi mantido; a resolução termina com "Observação da plataforma" explicando que a alternativa A descreve a ligação correta. Gravada direto no pacote `docx/2022-2_QUI.json` (cópia em `_backup/20261219-pilha/`) e no `resolvidas.json` (500 ids).
 
 - 19/12: Painel Simulados PREPARA UFU, cards "Onde mais perdeu" (spCardQ/.sdat): o texto vazava da caixa. Grade agora auto-fit minmax(min(100%,150px),1fr) (vira 1 coluna quando o painel é estreito), min-width:0 e quebra de linha nos textos.
+- 19/12: Assessoria individual: aluno com acesso desativado (mentorados.desativado_em) não entra mais em "Mensalidades para renovar" nem mostra etiqueta de vencida/vencendo; no cadastro aparece "sem cobrança (desativado)". Ao reativar, a cobrança volta normalmente.

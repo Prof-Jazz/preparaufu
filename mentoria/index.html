@@ -434,9 +434,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos alunos</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1797731714"></script>
-<script src="../js/estatisticas.js?v=1797731714"></script>
-<script>(function(){var V='1797731714';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1797732406"></script>
+<script src="../js/estatisticas.js?v=1797732406"></script>
+<script>(function(){var V='1797732406';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -462,9 +462,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797731714"></script>
-<script src="../js/visor.js?v=1797731714"></script>
-<script src="../js/miniaturas.js?v=1797731714"></script>
+<script src="../js/envio.js?v=1797732406"></script>
+<script src="../js/visor.js?v=1797732406"></script>
+<script src="../js/miniaturas.js?v=1797732406"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1608,7 +1608,7 @@ function editaMensal(a,depois){
   const f=d.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const val=f.valor.value.trim()?parseFloat(f.valor.value.replace(/\./g,'').replace(',','.')):null;
     const {error}=await SB.from('mentorados').update({nome:f.nome.value.trim(),valor:isNaN(val)?null:val,vencimento:f.venc.value||null,whatsapp:f.whats.value.trim()||null}).eq('email',a.email);
     if(error){d.querySelector('.mmsg').textContent=error.message;return;}fecha();depois&&depois();};}
-function cobrancasHTML(L){const C=L.filter(a=>a.email!==EXEMPLO&&a.vencimento&&['vencido','hoje','vence'].includes(stVenc(a.vencimento).tipo)).sort((x,y)=>x.vencimento<y.vencimento?-1:1);
+function cobrancasHTML(L){const C=L.filter(a=>a.email!==EXEMPLO&&!a.desativado_em&&a.vencimento&&['vencido','hoje','vence'].includes(stVenc(a.vencimento).tipo)).sort((x,y)=>x.vencimento<y.vencimento?-1:1);
   if(!C.length)return '';
   return `<section class="cobr"><div class="cobh"><span class="hico" style="background:#E5484D">${ICO.cal}</span><div><b>Mensalidades para renovar</b><small>${C.length} aluno${C.length>1?'s':''} com a assessoria vencendo ou vencida</small></div></div>
    <div class="cobl">${C.map(a=>{const s=stVenc(a.vencimento),lk=linkWa(a);return `<div class="cobi ${s.tipo}"><div class="cobt"><b>${esc(a.nome)}</b><span>${s.tipo==='vencido'?ICO3('alerta')+' Assessoria vencida':ICO3('ampulheta')+' Assessoria vencendo'}: ${quandoVence(a.vencimento)}${a.valor!=null?' · '+brl(a.valor):''}</span></div>
@@ -1631,7 +1631,7 @@ async function telaMentorados(){abas('tabResp');$('app').innerHTML='<p class="pe
   const prox=reais.filter(a=>a.proximo&&a.proximo<=semFim).length;
   const card=a=>{const pct=a.itens?Math.round(100*a.feitos/a.itens):0;
     return `<button class="mcard" data-e="${esc(a.email)}" data-n="${esc(a.nome)}">${AVMM[String(a.email).toLowerCase()]&&window.Gami?Gami.avHtml(AVMM[String(a.email).toLowerCase()],a.nome,44):`<span class="mav">${esc(iniciais(a.nome))}</span>`}<span class="mci"><b>${esc(a.nome)}</b><small>${esc(a.email)}</small>
-      <span class="mtags">${a.desativado_em?'<i class="t ruim">acesso desativado</i>':''}${(()=>{const v=stVenc(a.vencimento);return !v||a.email===EXEMPLO?'':v.tipo==='vencido'?`<i class="t ruim">vencida ${dm(pData(a.vencimento))}</i>`:v.tipo==='ok'?`<i class="t">vence ${dm(pData(a.vencimento))}</i>`:`<i class="t amv">vence ${dm(pData(a.vencimento))}</i>`;})()}${a.email===EXEMPLO?'<i class="t am">para testar</i>':a.cadastrado?'<i class="t ok">já entrou</i>':'<i class="t">ainda não entrou</i>'}${a.checkup_em?'<i class="t ok">perfil enviado</i>':'<i class="t">perfil pendente</i>'}</span>
+      <span class="mtags">${a.desativado_em?'<i class="t ruim">acesso desativado</i>':''}${(()=>{const v=stVenc(a.vencimento);return !v||a.email===EXEMPLO||a.desativado_em?'':v.tipo==='vencido'?`<i class="t ruim">vencida ${dm(pData(a.vencimento))}</i>`:v.tipo==='ok'?`<i class="t">vence ${dm(pData(a.vencimento))}</i>`:`<i class="t amv">vence ${dm(pData(a.vencimento))}</i>`;})()}${a.email===EXEMPLO?'<i class="t am">para testar</i>':a.cadastrado?'<i class="t ok">já entrou</i>':'<i class="t">ainda não entrou</i>'}${a.checkup_em?'<i class="t ok">perfil enviado</i>':'<i class="t">perfil pendente</i>'}</span>
       <span class="mbar"><em style="width:${pct}%"></em></span><small>${a.itens?`Plano: ${a.feitos} de ${a.itens} assuntos (${pct}%)`:'Plano ainda não montado'} · ${a.proximo?'próximo encontro '+dm(pData(a.proximo))+(a.proximo===hojeS?' (hoje)':''):'sem encontro marcado'}</small></span><span class="seta">›</span></button>`;};
   $('app').innerHTML=`<div class="intro"><h2>Assessoria individual</h2><p>Os seus alunos da assessoria individual. Clique num aluno para entrar na área dele: você vê tudo como ele vê e, além disso, monta o plano, marca os encontros e envia os materiais.</p></div>
    ${cobrancasHTML(L)}
@@ -1650,7 +1650,7 @@ async function telaCad(){abas('tabCad');$('app').innerHTML='<p class="pend">Carr
     <label class="chk" style="grid-column:1/-1"><input type="checkbox" id="mCopia" checked> Já começar com uma cópia do plano de estudos da turma (você ajusta depois)</label></form><p class="cadmsg" id="cadMsg" role="status"></p></div>
    <div class="cadbox"><h3>Alunos da assessoria (${L.length})</h3><div style="overflow:auto"><table class="cadt"><thead><tr><th>Aluno</th><th>Situação</th><th>Mensalidade</th><th>Plano</th><th></th></tr></thead><tbody>${L.map(a=>`<tr><td><b>${esc(a.nome)}</b><br><span class="em" style="color:var(--muted);font-size:13px">${esc(a.email)}</span></td>
      <td>${a.desativado_em?`<span class="tg ruim">acesso desativado</span><br><span style="font-size:12px;color:var(--muted)">desde ${fdt(a.desativado_em)}</span><br>`:''}${a.cadastrado?`<span class="tg ok">já criou senha</span>${a.ultimo_acesso?`<br><span style="font-size:12px;color:var(--muted)">último acesso ${fdt(a.ultimo_acesso)}</span>`:''}`:'<span class="tg">ainda não entrou</span>'}</td>
-     <td>${a.valor!=null?`<b>${brl(a.valor)}</b>`:'<span style="color:var(--muted)">sem valor</span>'}<br>${a.vencimento?(()=>{const v=stVenc(a.vencimento);return `<span class="tg ${v.tipo==='vencido'?'ruim':v.tipo==='ok'?'':'amv'}">${v.tipo==='vencido'?'vencida em':'vence em'} ${dm(pData(a.vencimento))}</span>`;})():'<span style="font-size:12px;color:var(--muted)">sem vencimento</span>'}</td>
+     <td>${a.valor!=null?`<b>${brl(a.valor)}</b>`:'<span style="color:var(--muted)">sem valor</span>'}<br>${a.vencimento&&!a.desativado_em?(()=>{const v=stVenc(a.vencimento);return `<span class="tg ${v.tipo==='vencido'?'ruim':v.tipo==='ok'?'':'amv'}">${v.tipo==='vencido'?'vencida em':'vence em'} ${dm(pData(a.vencimento))}</span>`;})():`<span style="font-size:12px;color:var(--muted)">${a.desativado_em?'sem cobrança (desativado)':'sem vencimento'}</span>`}</td>
      <td>${a.itens?`${a.itens} assuntos`:'<span style="color:var(--muted)">—</span>'}</td>
      <td style="white-space:nowrap;text-align:right"><button class="x" data-o="${esc(a.email)}" data-n="${esc(a.nome)}">Abrir</button><button class="x" data-ed="${esc(a.email)}">Editar</button>${a.vencimento?`<button class="x" data-pg="${esc(a.email)}">Pagou</button>`:''}${a.cadastrado?`<button class="x" data-z="${esc(a.email)}">Zerar senha</button>`:''}${a.desativado_em?`<button class="x" data-at="${esc(a.email)}" style="color:#1BAF7A;font-weight:800">Reativar</button>`:`<button class="x del" data-ds="${esc(a.email)}">Desativar</button>`}<button class="x del" data-r="${esc(a.email)}">Remover</button></td></tr>`).join('')||'<tr><td colspan="5" class="pend">Nenhum aluno ainda.</td></tr>'}</tbody></table></div></div>`;
   const msgf=t=>{$('cadMsg').textContent=t;};
@@ -2047,9 +2047,9 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1797731714" defer></script>
-<script src="../js/gamificacao.js?v=1797731714" defer></script>
-<script src="../js/menu.js?v=1797731714" defer></script>
-<script src="../js/barras.js?v=1797731714" defer></script>
+<script src="../js/presenca.js?v=1797732406" defer></script>
+<script src="../js/gamificacao.js?v=1797732406" defer></script>
+<script src="../js/menu.js?v=1797732406" defer></script>
+<script src="../js/barras.js?v=1797732406" defer></script>
 </body>
 </html>
