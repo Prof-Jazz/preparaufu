@@ -39,10 +39,12 @@
 
   window.Mini={
     modo:modo,
+    /* se a miniatura falhar (rede lenta, cache), tenta de novo até 3 vezes com um pequeno atraso */
+    denovo:function(im){var n=+(im.dataset.t||0);if(n>=3)return;im.dataset.t=n+1;setTimeout(function(){var b=im.src.split('?')[0];im.src=b+'?r='+Date.now();},800*(n+1));},
     classe:function(){return modo()==='grade'?' vgrade':'';},
     barra:function(){var m=modo();return '<div class="vmodo" role="group" aria-label="Modo de visualização"><button type="button" data-vm="grade" class="'+(m==='grade'?'on':'')+'" aria-pressed="'+(m==='grade')+'">'+GRADE+'Miniaturas</button><button type="button" data-vm="lista" class="'+(m==='lista'?'on':'')+'" aria-pressed="'+(m==='lista')+'">'+LISTA+'Lista</button></div>';},
     th:function(SB,f){var u=f.capa?url(SB,f.capa):'';
-      return '<div class="th" data-th="'+esc(f.id)+'" title="Abrir '+esc(f.nome)+'">'+(u?'<img class="cap" loading="lazy" alt="" src="'+esc(u)+'">':ico(tipoIco(f)))+'</div>';},
+      return '<div class="th" data-th="'+esc(f.id)+'" title="Abrir '+esc(f.nome)+'">'+(u?'<img class="cap" loading="lazy" alt="" src="'+esc(u)+'" onerror="Mini.denovo(this)">':ico(tipoIco(f)))+'</div>';},
     /* liga a troca de modo, o clique na miniatura e (professor) a geração das miniaturas que faltam */
     liga:function(root,SB,L,opt){
       root.querySelectorAll('[data-vm]').forEach(function(b){b.onclick=function(){setModo(b.dataset.vm);root.querySelectorAll('[data-vm]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
