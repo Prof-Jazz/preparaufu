@@ -477,8 +477,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797783716"></script>
-<script>(function(){var V='1797783716';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797783787"></script>
+<script>(function(){var V='1797783787';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -504,8 +504,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797783716"></script>
-<script src="../js/visor.js?v=1797783716"></script>
+<script src="../js/envio.js?v=1797783787"></script>
+<script src="../js/visor.js?v=1797783787"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1506,7 +1506,7 @@ function spArea(H,eu,nq){const W=520,Ht=210,pl=28,pb=30,pt=14,mx=Math.max(1,...H
   return `<svg viewBox="0 0 ${W} ${Ht}" class="spsvg"><defs><linearGradient id="spGa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c343" stop-opacity=".75"/><stop offset="1" stop-color="#2f9bd8" stop-opacity=".15"/></linearGradient></defs>${g}</svg>`;}
 /* aluno não vê o nome dos colegas no ranking do simulado (sigilo); só a própria posição */
 function spMinhaPos(A,T){if(!A)return '';const n=T&&T.n||0;
-  return `<div class="sdp c12 spmp"><div class="sdt"><b>Sua classificação</b><span>OS NOMES DOS COLEGAS NÃO APARECEM, PARA PRESERVAR O SIGILO DE TODOS</span></div>
+  return `<div class="sdp c12 spmp"><div class="sdt"><b>Sua classificação</b><span>NO PRAZO</span></div>
    <div class="spmpc"><b>${A.pos?A.pos+'º':'—'}</b><div><strong>${A.pos?`lugar entre ${n} aluno${n>1?'s':''} que enviaram no prazo`:'enviado depois do prazo · fora da classificação'}</strong><small>Sua nota: ${A.acertos}/${A.questoes}${T&&T.max!=null?` · maior nota da turma: ${T.max}/${A.questoes}`:''}${T&&T.media!=null?` · média: ${spN(T.media)}`:''}</small></div></div></div>`;}
 async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA':'tabSim');clearInterval(SIMTICK);
   $('app').innerHTML='<div class="spdash"><p class="sdl">Montando o painel…</p></div>';
@@ -1861,8 +1861,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797783716" defer></script>
-<script src="../js/gamificacao.js?v=1797783716" defer></script>
-<script src="../js/menu.js?v=1797783716" defer></script>
+<script src="../js/presenca.js?v=1797783787" defer></script>
+<script src="../js/gamificacao.js?v=1797783787" defer></script>
+<script src="../js/menu.js?v=1797783787" defer></script>
 </body>
 </html>
