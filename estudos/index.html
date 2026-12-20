@@ -338,6 +338,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .spdash .sdq span,.sdq em{overflow-wrap:break-word}.sdq span{font:700 10.5px ui-monospace,Menlo,monospace;text-transform:uppercase;color:#e8f0ff;line-height:1.35}
 .spdash .sdq em{font:600 10.5px ui-monospace,Menlo,monospace;font-style:normal;color:var(--sm);line-height:1.4}
 .spdash .sdq i{height:3px;width:34px;border-radius:2px;margin-top:2px}
+.spmpc{display:flex;align-items:center;gap:16px;padding:6px 2px}.spmpc>b{font:900 44px var(--display);color:#ffd84d;line-height:1}.spmpc strong{display:block;font-size:15px;color:#e8f0ff}.spmpc small{display:block;margin-top:4px;font:600 11.5px ui-monospace,Menlo,monospace;color:var(--sm)}
 .spdash .sdat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}.spdash .sdat>div{min-width:0}.spdash .sdat div{border:1px solid var(--sl);border-radius:10px;padding:9px;background:rgba(0,0,0,.12);display:flex;flex-direction:column;gap:3px}.spdash .sdat b{font:900 22px var(--display)}.spdash .sdat b small{font-size:11px;margin-left:2px}.spdash .sdat span{font:700 10.5px ui-monospace,Menlo,monospace;text-transform:uppercase;color:var(--sm);line-height:1.35}.spdash .sdat i{height:3px;width:34px;border-radius:2px;margin-top:2px}
 .spdash .sdmap{display:flex;flex-direction:column;gap:8px}.spdash .sdmr{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}.spdash .sdmr>span{font:800 11px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.05em;color:#fff}
 .spdash .sdmr>div{display:flex;flex-wrap:wrap;gap:5px}.spdash .sdmr i{width:46px;height:40px;border-radius:8px;background:var(--c);color:#0d1a38;font:800 12px ui-monospace,Menlo,monospace;font-style:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;line-height:1.05;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
@@ -476,8 +477,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797737470"></script>
-<script>(function(){var V='1797737470';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797783716"></script>
+<script>(function(){var V='1797783716';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -503,8 +504,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797737470"></script>
-<script src="../js/visor.js?v=1797737470"></script>
+<script src="../js/envio.js?v=1797783716"></script>
+<script src="../js/visor.js?v=1797783716"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1503,6 +1504,10 @@ function spArea(H,eu,nq){const W=520,Ht=210,pl=28,pb=30,pt=14,mx=Math.max(1,...H
   H.forEach((v,i)=>{g+=`<text x="${x(i)}" y="${Ht-pb+16}" text-anchor="middle" class="ax">${i*10}%</text>`;if(v)g+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#ffd84d"/>`;});
   if(eu!=null){const xe=pl+(W-pl-10)*Math.min(9,eu/10);g+=`<line x1="${xe}" x2="${xe}" y1="${pt}" y2="${Ht-pb}" stroke="#7fd6ff" stroke-width="2" stroke-dasharray="4 4"/><rect x="${xe-26}" y="${pt-2}" width="52" height="18" rx="9" fill="#2f9bd8"/><text x="${xe}" y="${pt+11}" text-anchor="middle" class="bv w">VOCÊ</text>`;}
   return `<svg viewBox="0 0 ${W} ${Ht}" class="spsvg"><defs><linearGradient id="spGa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c343" stop-opacity=".75"/><stop offset="1" stop-color="#2f9bd8" stop-opacity=".15"/></linearGradient></defs>${g}</svg>`;}
+/* aluno não vê o nome dos colegas no ranking do simulado (sigilo); só a própria posição */
+function spMinhaPos(A,T){if(!A)return '';const n=T&&T.n||0;
+  return `<div class="sdp c12 spmp"><div class="sdt"><b>Sua classificação</b><span>OS NOMES DOS COLEGAS NÃO APARECEM, PARA PRESERVAR O SIGILO DE TODOS</span></div>
+   <div class="spmpc"><b>${A.pos?A.pos+'º':'—'}</b><div><strong>${A.pos?`lugar entre ${n} aluno${n>1?'s':''} que enviaram no prazo`:'enviado depois do prazo · fora da classificação'}</strong><small>Sua nota: ${A.acertos}/${A.questoes}${T&&T.max!=null?` · maior nota da turma: ${T.max}/${A.questoes}`:''}${T&&T.media!=null?` · média: ${spN(T.media)}`:''}</small></div></div></div>`;}
 async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA':'tabSim');clearInterval(SIMTICK);
   $('app').innerHTML='<div class="spdash"><p class="sdl">Montando o painel…</p></div>';
   const {data:D,error}=await SB.rpc('sp_painel',{p_sim:id,p_email:adm?(email||null):(EXMODO?ALVO:null)});
@@ -1510,6 +1515,9 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
   const T=D.turma||{},A=D.aluno,M=D.materias||[],Q=D.questoes||[],RK=D.ranking||[],nq=D.sim.nq,temEu=!!A;
   const pE=A?Math.round(1000*A.acertos/Math.max(1,A.questoes))/10:null,pT=T.pct;
   const dif=pE!=null&&pT!=null?pE-pT:null;
+  const spRkHTML=()=>`<div class="sdp c12"><div class="sdt"><b>Classificação</b><span>${adm?'TODOS OS ENVIOS · CLIQUE NO ALUNO PARA VER O DESEMPENHO DELE':'OS 10 PRIMEIROS'+(A&&(!A.pos||A.pos>10)?' E VOCÊ':'')}</span></div>
+        <div class="sdrk"><div class="h"><span>#</span><span>Aluno</span><span>Nota</span><span></span><span>Tempo</span><span>${adm?'':''}</span></div>${RK.map(r=>{const pc=Math.round(100*r.acertos/Math.max(1,r.questoes));
+          return `<div class="${r.eu?'eu ':''}${r.no_prazo?'':'tarde '}${adm?'cl':''}" ${adm?`data-al="${esc(r.email)}"`:''}><span>${r.pos?r.pos+'º':'—'}</span><span><b>${esc(r.nome)}${r.eu&&!adm?' (você)':''}</b>${r.no_prazo?'':'<small>depois do prazo · fora da classificação</small>'}</span><span><b>${r.acertos}</b>/${r.questoes}</span><span class="bar"><i style="width:${pc}%"></i><em>${pc}%</em></span><span>${spTempo(r.segundos)}</span><span>${adm?`<button class="sdb sm" data-cor="${esc(r.email)}">Correção</button>${REAL_ADMIN?`<button class="sdb sm del" data-ap="${esc(r.email)}" title="Apagar este envio">×</button>`:''}`:''}</span></div>`;}).join('')||'<p class="sdl">Ninguém enviou ainda.</p>'}</div></div>`;
   const kpi=(l,v,s,c)=>`<div class="sk"><span>${l}</span><b${c?` style="color:${c}"`:''}>${v}</b><small>${s||''}</small></div>`;
   const kp=temEu?[
     kpi('Nota',`${A.acertos}<i>/${A.questoes}</i>`,`${spN(pE)}% de acerto`,'#ffd84d'),
@@ -1548,9 +1556,7 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
         <div class="sdmap">${grupos.map(g=>`<div class="sdmr"><span>${esc(g.m)}</span><div>${g.q.map(q=>{const mm=maisMarc(q),eu=q.eu;
           return `<i class="${eu?(eu.ok?'ok':'er'):''}" style="--c:${spCor(q.pct)}" title="Questão ${q.n} · gabarito ${q.g==='*'?'anulada':q.g}${q.ge&&q.ge!==q.g?' (Espanhol: '+q.ge+')':''} · ${spN(q.pct,0)}% de acerto${mm?' · mais marcada errada: '+(mm[0]==='-'?'em branco':mm[0])+' ('+mm[1]+')':''}${eu?' · resposta: '+(eu.r==='-'?'em branco':eu.r):''}"><b>${q.n}</b>${spN(q.pct,0)}${eu?`<em>${eu.r==='-'?'–':eu.r}</em>`:''}</i>`;}).join('')}</div></div>`).join('')}</div>
         <div class="sdleg"><span><i style="background:#3ddc84"></i>75% ou mais</span><span><i style="background:#b6d93b"></i>60 a 74%</span><span><i style="background:#ffb347"></i>45 a 59%</span><span><i style="background:#ff6b6b"></i>abaixo de 45%</span></div></div>
-      <div class="sdp c12"><div class="sdt"><b>Classificação</b><span>${adm?'TODOS OS ENVIOS · CLIQUE NO ALUNO PARA VER O DESEMPENHO DELE':'OS 10 PRIMEIROS'+(A&&(!A.pos||A.pos>10)?' E VOCÊ':'')}</span></div>
-        <div class="sdrk"><div class="h"><span>#</span><span>Aluno</span><span>Nota</span><span></span><span>Tempo</span><span>${adm?'':''}</span></div>${RK.map(r=>{const pc=Math.round(100*r.acertos/Math.max(1,r.questoes));
-          return `<div class="${r.eu?'eu ':''}${r.no_prazo?'':'tarde '}${adm?'cl':''}" ${adm?`data-al="${esc(r.email)}"`:''}><span>${r.pos?r.pos+'º':'—'}</span><span><b>${esc(r.nome)}${r.eu&&!adm?' (você)':''}</b>${r.no_prazo?'':'<small>depois do prazo · fora da classificação</small>'}</span><span><b>${r.acertos}</b>/${r.questoes}</span><span class="bar"><i style="width:${pc}%"></i><em>${pc}%</em></span><span>${spTempo(r.segundos)}</span><span>${adm?`<button class="sdb sm" data-cor="${esc(r.email)}">Correção</button>${REAL_ADMIN?`<button class="sdb sm del" data-ap="${esc(r.email)}" title="Apagar este envio">×</button>`:''}`:''}</span></div>`;}).join('')||'<p class="sdl">Ninguém enviou ainda.</p>'}</div></div>
+      ${adm?spRkHTML():spMinhaPos(A,T)}
     </div>
     ${!adm&&D.sim.encerrado?`<div class="sdfoot"><button class="sdb" id="spCorr">Ver a correção questão a questão</button></div>`:''}</div>`;
   $('spVolta').onclick=()=>adm?telaSpAdmin():telaSim();
@@ -1855,8 +1861,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797737470" defer></script>
-<script src="../js/gamificacao.js?v=1797737470" defer></script>
-<script src="../js/menu.js?v=1797737470" defer></script>
+<script src="../js/presenca.js?v=1797783716" defer></script>
+<script src="../js/gamificacao.js?v=1797783716" defer></script>
+<script src="../js/menu.js?v=1797783716" defer></script>
 </body>
 </html>
