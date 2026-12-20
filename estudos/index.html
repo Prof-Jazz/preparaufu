@@ -477,8 +477,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797783787"></script>
-<script>(function(){var V='1797783787';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797783941"></script>
+<script>(function(){var V='1797783941';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -504,8 +504,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797783787"></script>
-<script src="../js/visor.js?v=1797783787"></script>
+<script src="../js/envio.js?v=1797783941"></script>
+<script src="../js/visor.js?v=1797783941"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1082,7 +1082,7 @@ async function telaRank(){abas('tabRank');$('app').innerHTML='<p class="pend">Ca
   const L=data||[],eu=L.find(r=>r.eu);
   const pos=(c,r)=>{const v=c.v(r);if(v<=0)return null;return 1+L.filter(x=>c.v(x)>v).length;};
   const perTxt={semana:'desta semana',mes:'deste mês',geral:'desde o início'}[RKP];
-  const cards=RKCAT.map(c=>{const S=L.filter(r=>c.v(r)>0).sort((a,b)=>c.v(b)-c.v(a));const top=S.slice(0,10);const pe=eu?pos(c,eu):null;
+  const cards=RKCAT.map(c=>{const S=L.filter(r=>c.v(r)>0).sort((a,b)=>c.v(b)-c.v(a));const top=S.slice(0,8);const pe=eu?pos(c,eu):null;
     const pod=[1,0,2].map(i=>top[i]?`<div class="pd p${i+1}${top[i].eu?' eu':''}"><div class="pdn">${esc(top[i].pos_nome)}</div><div class="pdv">${c.f(c.v(top[i]))}</div><div class="pdb"><b>${1+S.filter(x=>c.v(x)>c.v(top[i])).length}º</b></div></div>`:'<div class="pd vazio"></div>').join('');
     return `<section class="rk" style="--g:${c.g}"><header>${rkIco(c.k)}<div><h3>${c.t}</h3><p>${c.d}</p></div></header>
       ${S.length?`<div class="podio">${pod}</div><ol class="rkl" start="4">${top.slice(3).map(r=>`<li class="${r.eu?'eu':''}"><span class="rp">${1+S.filter(x=>c.v(x)>c.v(r)).length}º</span><span class="rn">${esc(r.pos_nome)}</span><b>${c.f(c.v(r))}</b></li>`).join('')}</ol>`:'<p class="rkvz">Ninguém pontuou ainda neste período. Que tal ser o primeiro?</p>'}
@@ -1505,6 +1505,7 @@ function spArea(H,eu,nq){const W=520,Ht=210,pl=28,pb=30,pt=14,mx=Math.max(1,...H
   if(eu!=null){const xe=pl+(W-pl-10)*Math.min(9,eu/10);g+=`<line x1="${xe}" x2="${xe}" y1="${pt}" y2="${Ht-pb}" stroke="#7fd6ff" stroke-width="2" stroke-dasharray="4 4"/><rect x="${xe-26}" y="${pt-2}" width="52" height="18" rx="9" fill="#2f9bd8"/><text x="${xe}" y="${pt+11}" text-anchor="middle" class="bv w">VOCÊ</text>`;}
   return `<svg viewBox="0 0 ${W} ${Ht}" class="spsvg"><defs><linearGradient id="spGa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c343" stop-opacity=".75"/><stop offset="1" stop-color="#2f9bd8" stop-opacity=".15"/></linearGradient></defs>${g}</svg>`;}
 /* aluno não vê o nome dos colegas no ranking do simulado (sigilo); só a própria posição */
+function spNomeCurto(n){const p=String(n||'').trim().split(/\s+/);return p.length>1?p[0]+' '+p[p.length-1][0]+'.':p[0]||'';}
 function spMinhaPos(A,T){if(!A)return '';const n=T&&T.n||0;
   return `<div class="sdp c12 spmp"><div class="sdt"><b>Sua classificação</b><span>NO PRAZO</span></div>
    <div class="spmpc"><b>${A.pos?A.pos+'º':'—'}</b><div><strong>${A.pos?`lugar entre ${n} aluno${n>1?'s':''} que enviaram no prazo`:'enviado depois do prazo · fora da classificação'}</strong><small>Sua nota: ${A.acertos}/${A.questoes}${T&&T.max!=null?` · maior nota da turma: ${T.max}/${A.questoes}`:''}${T&&T.media!=null?` · média: ${spN(T.media)}`:''}</small></div></div></div>`;}
@@ -1515,9 +1516,9 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
   const T=D.turma||{},A=D.aluno,M=D.materias||[],Q=D.questoes||[],RK=D.ranking||[],nq=D.sim.nq,temEu=!!A;
   const pE=A?Math.round(1000*A.acertos/Math.max(1,A.questoes))/10:null,pT=T.pct;
   const dif=pE!=null&&pT!=null?pE-pT:null;
-  const spRkHTML=()=>`<div class="sdp c12"><div class="sdt"><b>Classificação</b><span>${adm?'TODOS OS ENVIOS · CLIQUE NO ALUNO PARA VER O DESEMPENHO DELE':'OS 10 PRIMEIROS'+(A&&(!A.pos||A.pos>10)?' E VOCÊ':'')}</span></div>
-        <div class="sdrk"><div class="h"><span>#</span><span>Aluno</span><span>Nota</span><span></span><span>Tempo</span><span>${adm?'':''}</span></div>${RK.map(r=>{const pc=Math.round(100*r.acertos/Math.max(1,r.questoes));
-          return `<div class="${r.eu?'eu ':''}${r.no_prazo?'':'tarde '}${adm?'cl':''}" ${adm?`data-al="${esc(r.email)}"`:''}><span>${r.pos?r.pos+'º':'—'}</span><span><b>${esc(r.nome)}${r.eu&&!adm?' (você)':''}</b>${r.no_prazo?'':'<small>depois do prazo · fora da classificação</small>'}</span><span><b>${r.acertos}</b>/${r.questoes}</span><span class="bar"><i style="width:${pc}%"></i><em>${pc}%</em></span><span>${spTempo(r.segundos)}</span><span>${adm?`<button class="sdb sm" data-cor="${esc(r.email)}">Correção</button>${REAL_ADMIN?`<button class="sdb sm del" data-ap="${esc(r.email)}" title="Apagar este envio">×</button>`:''}`:''}</span></div>`;}).join('')||'<p class="sdl">Ninguém enviou ainda.</p>'}</div></div>`;
+  const spRkHTML=()=>`<div class="sdp c12"><div class="sdt"><b>Classificação</b><span>${adm?'TODOS OS ENVIOS · CLIQUE NO ALUNO PARA VER O DESEMPENHO DELE':'OS 8 PRIMEIROS'+(A&&(!A.pos||A.pos>10)?' E VOCÊ':'')}</span></div>
+        <div class="sdrk"><div class="h"><span>#</span><span>Aluno</span><span>Nota</span><span></span><span>Tempo</span><span>${adm?'':''}</span></div>${(adm?RK:RK.filter(r=>r.eu||(r.no_prazo&&r.pos&&r.pos<=8))).map(r=>{const pc=Math.round(100*r.acertos/Math.max(1,r.questoes));
+          return `<div class="${r.eu?'eu ':''}${r.no_prazo?'':'tarde '}${adm?'cl':''}" ${adm?`data-al="${esc(r.email)}"`:''}><span>${r.pos?r.pos+'º':'—'}</span><span><b>${esc(adm?r.nome:spNomeCurto(r.nome))}${r.eu&&!adm?' (você)':''}</b>${r.no_prazo?'':'<small>depois do prazo · fora da classificação</small>'}</span><span><b>${r.acertos}</b>/${r.questoes}</span><span class="bar"><i style="width:${pc}%"></i><em>${pc}%</em></span><span>${spTempo(r.segundos)}</span><span>${adm?`<button class="sdb sm" data-cor="${esc(r.email)}">Correção</button>${REAL_ADMIN?`<button class="sdb sm del" data-ap="${esc(r.email)}" title="Apagar este envio">×</button>`:''}`:''}</span></div>`;}).join('')||'<p class="sdl">Ninguém enviou ainda.</p>'}</div></div>`;
   const kpi=(l,v,s,c)=>`<div class="sk"><span>${l}</span><b${c?` style="color:${c}"`:''}>${v}</b><small>${s||''}</small></div>`;
   const kp=temEu?[
     kpi('Nota',`${A.acertos}<i>/${A.questoes}</i>`,`${spN(pE)}% de acerto`,'#ffd84d'),
@@ -1556,7 +1557,7 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
         <div class="sdmap">${grupos.map(g=>`<div class="sdmr"><span>${esc(g.m)}</span><div>${g.q.map(q=>{const mm=maisMarc(q),eu=q.eu;
           return `<i class="${eu?(eu.ok?'ok':'er'):''}" style="--c:${spCor(q.pct)}" title="Questão ${q.n} · gabarito ${q.g==='*'?'anulada':q.g}${q.ge&&q.ge!==q.g?' (Espanhol: '+q.ge+')':''} · ${spN(q.pct,0)}% de acerto${mm?' · mais marcada errada: '+(mm[0]==='-'?'em branco':mm[0])+' ('+mm[1]+')':''}${eu?' · resposta: '+(eu.r==='-'?'em branco':eu.r):''}"><b>${q.n}</b>${spN(q.pct,0)}${eu?`<em>${eu.r==='-'?'–':eu.r}</em>`:''}</i>`;}).join('')}</div></div>`).join('')}</div>
         <div class="sdleg"><span><i style="background:#3ddc84"></i>75% ou mais</span><span><i style="background:#b6d93b"></i>60 a 74%</span><span><i style="background:#ffb347"></i>45 a 59%</span><span><i style="background:#ff6b6b"></i>abaixo de 45%</span></div></div>
-      ${adm?spRkHTML():spMinhaPos(A,T)}
+      ${adm?spRkHTML():''}
     </div>
     ${!adm&&D.sim.encerrado?`<div class="sdfoot"><button class="sdb" id="spCorr">Ver a correção questão a questão</button></div>`:''}</div>`;
   $('spVolta').onclick=()=>adm?telaSpAdmin():telaSim();
@@ -1861,8 +1862,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797783787" defer></script>
-<script src="../js/gamificacao.js?v=1797783787" defer></script>
-<script src="../js/menu.js?v=1797783787" defer></script>
+<script src="../js/presenca.js?v=1797783941" defer></script>
+<script src="../js/gamificacao.js?v=1797783941" defer></script>
+<script src="../js/menu.js?v=1797783941" defer></script>
 </body>
 </html>

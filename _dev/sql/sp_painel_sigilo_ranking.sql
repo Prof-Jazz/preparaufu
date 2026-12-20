@@ -1,6 +1,6 @@
--- 20/12/2026: sigilo no ranking dos Simulados PREPARA UFU.
--- Em sp_painel, aluno (não staff) recebe no 'ranking' só a própria linha (antes: top 10 + ele).
--- Professor/assessora continuam vendo todos os envios com nome.
+-- 20/12/2026: ranking dos Simulados PREPARA UFU só para professor/assessora.
+-- Em sp_painel, aluno (não staff) recebe no 'ranking' só a própria linha (antes: top 10 + ele);
+-- a tela do aluno não mostra o painel de classificação (só o KPI Posição).
 -- Aplicado trocando, na definição da função:
 --   from rk where vst or email=ve or (no_prazo and pos<=10)) z)
 -- por
