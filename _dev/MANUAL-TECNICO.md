@@ -357,3 +357,4 @@ git add -A && git -c user.name=Prof-Jazz commit -m "..." && git push origin HEAD
 - 20/12: Aviso "Material novo no ar" (js/presenca.js): no celular ocupava só metade da largura (left:50% + translate encolhia a caixa); agora centraliza com margin:auto/width:fit-content e, no celular, fica acima do aviso de "Nova mensagem".
 - 21/12: o bloco "Redação do simulado" foi retirado a pedido do Jazz (revertido); arquivos simulados/redacao/ apagados e sp_pode_baixar voltou ao original.
 - 21/12: Mapa das questões (painel da turma, sem aluno escolhido): a letra do gabarito aparece pequena no canto de cada quadradinho (Inglês/Espanhol como "B/D" quando diferem; anulada = ×), como a resposta do aluno aparece no painel individual.
+- 21/12: Mapa das questões: Língua estrangeira separada em duas linhas, Inglês e Espanhol, cada uma com o gabarito e o % só de quem fez aquela língua (sp_painel → chave mapa; _dev/sql/sp_painel_mapa_linguas.sql). O resto do painel segue igual.

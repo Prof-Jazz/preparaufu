@@ -477,8 +477,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797872791"></script>
-<script>(function(){var V='1797872791';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797872962"></script>
+<script>(function(){var V='1797872962';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -504,8 +504,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797872791"></script>
-<script src="../js/visor.js?v=1797872791"></script>
+<script src="../js/envio.js?v=1797872962"></script>
+<script src="../js/visor.js?v=1797872962"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1535,7 +1535,8 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
   const nqM={};Q.forEach(q=>{nqM[q.m]=(nqM[q.m]||0)+1;});
   const atn=temEu?M.filter(m=>m.eu!=null).map(m=>{const nq=nqM[m.m]||0,d=m.eu-m.turma;return {m:m.m,v:m.eu,d,dq:d/100*nq,det:nq?`${spQn(m.eu/100*nq)}/${nq} · turma ${spQn(m.turma/100*nq)}/${nq} · ${d>0?'+':''}${spN(d,0)} p.p.`:''};}).sort((a,b)=>a.d-b.d).slice(0,6)
                :Q.filter(q=>q.pct!=null).sort((a,b)=>a.pct-b.pct).slice(0,6);
-  const grupos=[];Q.forEach(q=>{const u=grupos[grupos.length-1];if(u&&u.m===q.m)u.q.push(q);else grupos.push({m:q.m,q:[q]});});
+  /* mapa: Língua estrangeira separada em Inglês e Espanhol (cada uma com o % só de quem fez aquela língua) */
+  const grupos=[];(D.mapa||Q).forEach(q=>{const u=grupos.find(x=>x.m===q.m);if(u)u.q.push(q);else grupos.push({m:q.m,q:[q]});});
   const maisMarc=q=>{const L=Object.entries(q.dist||{}).filter(([l])=>l!==q.g&&l!=='-').sort((a,b)=>b[1]-a[1]);return L.length?L[0]:null;};
   const tot=Math.max(1,T.n||0);
   const alunosSel=adm?RK.filter(r=>r.email):[];
@@ -1553,9 +1554,9 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
         <div class="sdmini">${temEu?`<div><span>${adm?'Nota do aluno':'Sua nota'}</span><b style="color:#ffd84d">${A.acertos}</b></div>`:`<div><span>Maior nota</span><b style="color:#ffd84d">${spN(T.max,0)}</b></div>`}<div><span>Média</span><b>${spN(T.media)}</b></div><div><span>Mediana</span><b>${spN(T.mediana)}</b></div><div><span>Menor nota</span><b>${spN(T.min,0)}</b></div></div></div>
       <div class="sdp c4"><div class="sdt"><b>Matérias</b><span>${temEu?(adm?'DO ALUNO':'SUAS'):'DA TURMA'} · DA MELHOR PARA A PIOR</span></div><div class="sdhb">${ord.map(m=>`<div><span>${esc(m.m)}</span><em>${spN(m.v,0)}%</em><i><b style="width:${m.v}%;background:${m.v>=60?'linear-gradient(90deg,#2f9bd8,#7fd6ff)':'linear-gradient(90deg,#e0a800,#ffd84d)'}"></b></i></div>`).join('')}</div></div>
       <div class="sdp c3"><div class="sdt"><b>${temEu?'Onde mais perdeu':'Questões críticas'}</b><span>${temEu?'EM QUESTÕES · EM RELAÇÃO À TURMA':'MENOR ACERTO DA TURMA'}</span></div><div class="sdat">${atn.map(x=>temEu?spCardQ(x):`<div><b style="color:${spCor(x.pct)}">${spN(x.pct,0)}%</b><span>Questão ${x.n} · ${esc(SPAB[x.m]||x.m)}${(()=>{const mm=maisMarc(x);return mm?`<br>erro comum: ${mm[0]==='-'?'branco':mm[0]}`:'';})()}</span><i style="background:${spCor(x.pct)}"></i></div>`).join('')||'<p class="sdl">Sem dados ainda.</p>'}</div></div>
-      <div class="sdp c12"><div class="sdt"><b>Mapa das questões</b><span>% DE ACERTO DA TURMA EM CADA QUESTÃO${temEu?' · CONTORNO VERDE = '+(adm?'ACERTOU':'VOCÊ ACERTOU')+' · VERMELHO = ERROU':' · NO CANTO, O GABARITO (INGLÊS/ESPANHOL)'}</span></div>
+      <div class="sdp c12"><div class="sdt"><b>Mapa das questões</b><span>% DE ACERTO DA TURMA EM CADA QUESTÃO${temEu?' · CONTORNO VERDE = '+(adm?'ACERTOU':'VOCÊ ACERTOU')+' · VERMELHO = ERROU':' · NO CANTO, O GABARITO'}</span></div>
         <div class="sdmap">${grupos.map(g=>`<div class="sdmr"><span>${esc(g.m)}</span><div>${g.q.map(q=>{const mm=maisMarc(q),eu=q.eu;
-          return `<i class="${eu?(eu.ok?'ok':'er'):''}" style="--c:${spCor(q.pct)}" title="Questão ${q.n} · gabarito ${q.g==='*'?'anulada':q.g}${q.ge&&q.ge!==q.g?' (Espanhol: '+q.ge+')':''} · ${spN(q.pct,0)}% de acerto${mm?' · mais marcada errada: '+(mm[0]==='-'?'em branco':mm[0])+' ('+mm[1]+')':''}${eu?' · resposta: '+(eu.r==='-'?'em branco':eu.r):''}"><b>${q.n}</b>${spN(q.pct,0)}${eu?`<em>${eu.r==='-'?'–':eu.r}</em>`:`<em>${q.g==='*'?'×':q.g}${q.ge&&q.ge!==q.g?'/'+q.ge:''}</em>`}</i>`;}).join('')}</div></div>`).join('')}</div>
+          return `<i class="${eu?(eu.ok?'ok':'er'):''}" style="--c:${q.pct==null?'rgba(127,127,127,.35)':spCor(q.pct)}" title="Questão ${q.n} · gabarito ${q.g==='*'?'anulada':q.g}${q.ge&&q.ge!==q.g?' (Espanhol: '+q.ge+')':''} · ${spN(q.pct,0)}% de acerto${mm?' · mais marcada errada: '+(mm[0]==='-'?'em branco':mm[0])+' ('+mm[1]+')':''}${eu?' · resposta: '+(eu.r==='-'?'em branco':eu.r):''}"><b>${q.n}</b>${q.pct==null?'–':spN(q.pct,0)}${eu?`<em>${eu.r==='-'?'–':eu.r}</em>`:`<em>${q.g==='*'?'×':q.g}${q.ge&&q.ge!==q.g?'/'+q.ge:''}</em>`}</i>`;}).join('')}</div></div>`).join('')}</div>
         <div class="sdleg"><span><i style="background:#3ddc84"></i>75% ou mais</span><span><i style="background:#b6d93b"></i>60 a 74%</span><span><i style="background:#ffb347"></i>45 a 59%</span><span><i style="background:#ff6b6b"></i>abaixo de 45%</span></div></div>
       ${adm?spRkHTML():''}
     </div>
@@ -1862,8 +1863,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797872791" defer></script>
-<script src="../js/gamificacao.js?v=1797872791" defer></script>
-<script src="../js/menu.js?v=1797872791" defer></script>
+<script src="../js/presenca.js?v=1797872962" defer></script>
+<script src="../js/gamificacao.js?v=1797872962" defer></script>
+<script src="../js/menu.js?v=1797872962" defer></script>
 </body>
 </html>

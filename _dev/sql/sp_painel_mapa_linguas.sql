@@ -1,0 +1,4 @@
+-- 21/12/2026: sp_painel ganha a chave 'mapa' (Mapa das questões): igual a 'questoes', mas a Língua estrangeira
+-- vem separada em linhas 'Inglês' e 'Espanhol', cada uma com gabarito, % e distribuição só de quem fez aquela língua.
+-- Aplicado editando a definição: coluna lg (Inglês/Espanhol pela lingua do envio) em qa, CTE mapa antes de rk,
+-- e 'mapa' no jsonb de saída (ordenado por questão, Inglês antes de Espanhol).
