@@ -338,6 +338,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .spdash .sdq span,.sdq em{overflow-wrap:break-word}.sdq span{font:700 10.5px ui-monospace,Menlo,monospace;text-transform:uppercase;color:#e8f0ff;line-height:1.35}
 .spdash .sdq em{font:600 10.5px ui-monospace,Menlo,monospace;font-style:normal;color:var(--sm);line-height:1.4}
 .spdash .sdq i{height:3px;width:34px;border-radius:2px;margin-top:2px}
+.spred{margin-top:14px;border:1px solid var(--sl);border-radius:14px;background:rgba(127,127,127,.06)}.spred>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px}.spred>summary::-webkit-details-marker{display:none}.spred .sprico img{width:40px;height:40px}.spred summary>span:nth-child(2){flex:1;min-width:0}.spred summary b{display:block;font-size:15.5px}.spred summary small{display:block;color:var(--sm);font-size:12.5px;margin-top:2px}.spred summary i{font-style:normal;font-weight:800;font-size:12.5px;color:#3b8ed0;white-space:nowrap}.spred[open] summary i{display:none}.spredc{padding:0 14px 14px}.spredg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:10px 0}.spredp{border:1px solid var(--sl);border-radius:12px;padding:12px 14px}.spredp h4{margin:0 0 6px;font-size:14px}.spredp ol{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13.5px;line-height:1.45}.spredp a{color:#3b8ed0;font-weight:700}.spredf{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border:1px dashed rgba(242,200,17,.55);border-radius:12px;padding:10px 12px;margin-bottom:12px}.spredf>div{flex:1;min-width:200px}.spredf b{display:block}.spredf small{color:var(--sm);font-size:12.5px}.spredv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.spredv figure{margin:0;text-align:center}.spredv video{display:block;margin:0 auto;height:min(480px,70vh);max-width:100%;aspect-ratio:540/1170;background:#000;border-radius:12px}@media(max-width:560px){.spred summary i{display:none}}.spredv figcaption{font-size:12.5px;color:var(--sm);margin-top:6px}
 .spmpc{display:flex;align-items:center;gap:16px;padding:6px 2px}.spmpc>b{font:900 44px var(--display);color:#ffd84d;line-height:1}.spmpc strong{display:block;font-size:15px;color:#e8f0ff}.spmpc small{display:block;margin-top:4px;font:600 11.5px ui-monospace,Menlo,monospace;color:var(--sm)}
 .spdash .sdat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}.spdash .sdat>div{min-width:0}.spdash .sdat div{border:1px solid var(--sl);border-radius:10px;padding:9px;background:rgba(0,0,0,.12);display:flex;flex-direction:column;gap:3px}.spdash .sdat b{font:900 22px var(--display)}.spdash .sdat b small{font-size:11px;margin-left:2px}.spdash .sdat span{font:700 10.5px ui-monospace,Menlo,monospace;text-transform:uppercase;color:var(--sm);line-height:1.35}.spdash .sdat i{height:3px;width:34px;border-radius:2px;margin-top:2px}
 .spdash .sdmap{display:flex;flex-direction:column;gap:8px}.spdash .sdmr{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}.spdash .sdmr>span{font:800 11px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.05em;color:#fff}
@@ -477,8 +478,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797804684"></script>
-<script>(function(){var V='1797804684';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797859463"></script>
+<script>(function(){var V='1797859463';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -504,8 +505,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797804684"></script>
-<script src="../js/visor.js?v=1797804684"></script>
+<script src="../js/envio.js?v=1797859463"></script>
+<script src="../js/visor.js?v=1797859463"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1230,6 +1231,30 @@ async function spBaixa(path,nome){if(!path)return;const w=window.open('','_blank
   const r=await SB.storage.from('simulados').createSignedUrl(path,900);
   if(r.error||!r.data){if(w)w.close();alert('Não foi possível abrir o arquivo agora: '+((r.error&&r.error.message)||'tente de novo'));return;}
   if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl;}
+/* Redação do simulado: é enviada na Plataforma Redigir (equipe Miri e Meu Anjo). Vídeos e folha ficam no bucket 'simulados', pasta redacao/ (qualquer aluno liberado lê). */
+const SPRED={acesso:'redacao/acesso-redigir.mp4',envio:'redacao/enviar-redacao.mp4',folha:'redacao/folha-de-redacao-ufu.pdf'};
+function spRedHTML(){return `<details class="spred"><summary><span class="sprico">${ICO3('editar')}</span><span><b>Redação do simulado</b><small>Como entrar na Plataforma Redigir e enviar a sua redação</small></span><i>Ver passo a passo</i></summary>
+  <div class="spredc">
+   <p class="pend">A redação do simulado é corrigida pela equipe da <b>Miri e Meu Anjo</b> e enviada na <b>Plataforma Redigir</b>. A proposta tem duas situações: você escolhe <b>uma</b> e escreve à mão, na folha de redação oficial.</p>
+   <div class="spredg">
+    <div class="spredp"><h4>1. Primeiro acesso à Redigir</h4><ol>
+     <li><b>Procure o e-mail de cadastro</b> da Plataforma Redigir (se não estiver na caixa de entrada, olhe o Spam).</li>
+     <li>Entre em <a href="https://plataformaredigir.com.br" target="_blank" rel="noopener">plataformaredigir.com.br</a>. Se abrir a página da empresa, clique em <b>Redigir para aluno</b>.</li>
+     <li>Faça o login com o <b>e-mail cadastrado</b> e a <b>senha provisória</b> enviada pela equipe, ou entre direto com a sua <b>conta Google</b>.</li>
+     <li>Depois, troque a senha por uma sua e salve o acesso no navegador.</li></ol></div>
+    <div class="spredp"><h4>2. Enviar a redação</h4><ol>
+     <li>No menu da esquerda, clique em <b>Minhas Turmas</b> e abra a sua turma (Assessoria UFU ou Curso de Matemática).</li>
+     <li>Abra o tema do simulado e escolha a <b>Situação A</b> ou a <b>Situação B</b>. Leia a proposta na aba <b>Proposta</b>.</li>
+     <li>Escreva a redação à mão na <b>folha de redação</b> (baixe abaixo e imprima algumas cópias).</li>
+     <li>Na aba <b>Texto</b>, clique em <b>Enviar foto</b> e tire uma foto nítida da folha, inteira e sem sombra.</li></ol></div>
+   </div>
+   <div class="spredf"><div><b>Folha de redação oficial</b><small>Use sempre essa folha para escrever e enviar os textos.</small></div><button class="btn pri" type="button" data-spr="folha">Baixar a folha de redação</button><a class="btn" href="https://plataformaredigir.com.br" target="_blank" rel="noopener">Abrir a Plataforma Redigir</a></div>
+   <div class="spredv"><figure><video controls playsinline preload="metadata" data-sprv="acesso"></video><figcaption>Como acessar a Plataforma Redigir</figcaption></figure>
+    <figure><video controls playsinline preload="metadata" data-sprv="envio"></video><figcaption>Onde encontrar o tema e enviar a foto da redação</figcaption></figure></div>
+  </div></details>`;}
+function spRedLiga(box){const d=box.querySelector('.spred');if(!d)return;
+  d.addEventListener('toggle',async()=>{if(!d.open)return;for(const v of d.querySelectorAll('video[data-sprv]')){if(v.src)continue;try{v.src=(await spUrl(SPRED[v.dataset.sprv]))+'#t=3';}catch(e){}}});
+  const b=d.querySelector('[data-spr="folha"]');if(b)b.onclick=()=>spBaixa(SPRED.folha,'Folha de redação UFU.pdf');}
 async function spBloco(){const box=$('spBox');if(!box)return;clearInterval(SPTICK);
   const {data,error}=await SB.rpc('sp_lista',{p_email:ALVO});
   if(error){box.innerHTML='';return;}
@@ -1254,7 +1279,8 @@ async function spBloco(){const box=$('spBox');if(!box)return;clearInterval(SPTIC
       if(en&&v)bts.push(`<button class="btn pri" data-spp="${s.id}">Ver minha análise completa</button>`,`<button class="btn" data-spc2="${s.id}">Correção</button>`);
       const docs=[];if(ab&&s.prova)docs.push(['prova','Caderno de prova']);if(en&&s.resolucao)docs.push(['resolucao','Resolução comentada']);
       const dh=docs.map(([k,t])=>`<div class="spdoc"><div class="spth ld" data-spv="${k}" data-id="${s.id}" title="Visualizar aqui">${ICO3('pdf')}</div><div class="sptx"><b>${t}</b><small data-spn="${k}-${s.id}">PDF</small><small>Clique no olho para ver aqui ou na seta para baixar</small><div class="spdb">${visorBotoes(k,{nome:'a.pdf'}).replace(/data-ver="(\w+)"/,`data-spv="$1" data-id="${s.id}"`).replace(/data-baixa="(\w+)"/,`data-spb="$1" data-id="${s.id}"`)}</div></div></div>`).join('');
-      return `<div class="spit${v?' feito':''}"><div class="spt"><b>${esc(s.titulo)}</b>${est}</div>${corpo}${dh}<div class="spbt">${bts.join('')}</div></div>`;}).join('')}</div></div>`;
+      return `<div class="spit${v?' feito':''}"><div class="spt"><b>${esc(s.titulo)}</b>${est}</div>${corpo}${dh}<div class="spbt">${bts.join('')}</div></div>`;}).join('')}</div>${spRedHTML()}</div>`;
+  spRedLiga(box);
   const tk=()=>{const L=box.querySelectorAll('[data-spc]');if(!L.length||!document.body.contains(box)){clearInterval(SPTICK);return;}let vira=false;
     L.forEach(e=>{const ms=+e.dataset.spc-Date.now();if(ms<=0)vira=true;e.textContent=spFalta(ms);});if(vira){clearInterval(SPTICK);spBloco();}};
   SPTICK=setInterval(tk,30000);
@@ -1862,8 +1888,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797804684" defer></script>
-<script src="../js/gamificacao.js?v=1797804684" defer></script>
-<script src="../js/menu.js?v=1797804684" defer></script>
+<script src="../js/presenca.js?v=1797859463" defer></script>
+<script src="../js/gamificacao.js?v=1797859463" defer></script>
+<script src="../js/menu.js?v=1797859463" defer></script>
 </body>
 </html>
