@@ -342,7 +342,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .spdash .sdat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}.spdash .sdat>div{min-width:0}.spdash .sdat div{border:1px solid var(--sl);border-radius:10px;padding:9px;background:rgba(0,0,0,.12);display:flex;flex-direction:column;gap:3px}.spdash .sdat b{font:900 22px var(--display)}.spdash .sdat b small{font-size:11px;margin-left:2px}.spdash .sdat span{font:700 10.5px ui-monospace,Menlo,monospace;text-transform:uppercase;color:var(--sm);line-height:1.35}.spdash .sdat i{height:3px;width:34px;border-radius:2px;margin-top:2px}
 .spdash .sdmap{display:flex;flex-direction:column;gap:8px}.spdash .sdmr{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}.spdash .sdmr>span{font:800 11px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.05em;color:#fff}
 .spdash .sdmr>div{display:flex;flex-wrap:wrap;gap:5px}.spdash .sdmr i{width:46px;height:40px;border-radius:8px;background:var(--c);color:#0d1a38;font:800 12px ui-monospace,Menlo,monospace;font-style:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;line-height:1.05;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
-.spdash .sdmr i b{font-size:9px;opacity:.75}.spdash .sdmr i em{position:absolute;top:-6px;right:-6px;width:17px;height:17px;border-radius:50%;font:800 10px var(--body);font-style:normal;display:grid;place-items:center;color:#fff}
+.spdash .sdmr i b{font-size:9px;opacity:.75}.spdash .sdmr i em{position:absolute;top:-6px;right:-6px;width:17px;height:17px;border-radius:50%;font:800 10px var(--body);font-style:normal;display:grid;place-items:center;color:#fff}.sdmr i:not(.ok):not(.er) em{width:auto;min-width:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#1b3d78;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
 .spdash .sdmr i.ok{outline:3px solid #3ddc84;outline-offset:1px}.spdash .sdmr i.er{outline:3px solid #ff4d6d;outline-offset:1px}.spdash .sdmr i.ok em{background:#1f9d5a}.spdash .sdmr i.er em{background:#d6324f}
 .spdash .sdleg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--sm);text-transform:uppercase}.spdash .sdleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
 .msth{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
@@ -477,8 +477,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797859730"></script>
-<script>(function(){var V='1797859730';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797872791"></script>
+<script>(function(){var V='1797872791';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -504,8 +504,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797859730"></script>
-<script src="../js/visor.js?v=1797859730"></script>
+<script src="../js/envio.js?v=1797872791"></script>
+<script src="../js/visor.js?v=1797872791"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1553,9 +1553,9 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
         <div class="sdmini">${temEu?`<div><span>${adm?'Nota do aluno':'Sua nota'}</span><b style="color:#ffd84d">${A.acertos}</b></div>`:`<div><span>Maior nota</span><b style="color:#ffd84d">${spN(T.max,0)}</b></div>`}<div><span>Média</span><b>${spN(T.media)}</b></div><div><span>Mediana</span><b>${spN(T.mediana)}</b></div><div><span>Menor nota</span><b>${spN(T.min,0)}</b></div></div></div>
       <div class="sdp c4"><div class="sdt"><b>Matérias</b><span>${temEu?(adm?'DO ALUNO':'SUAS'):'DA TURMA'} · DA MELHOR PARA A PIOR</span></div><div class="sdhb">${ord.map(m=>`<div><span>${esc(m.m)}</span><em>${spN(m.v,0)}%</em><i><b style="width:${m.v}%;background:${m.v>=60?'linear-gradient(90deg,#2f9bd8,#7fd6ff)':'linear-gradient(90deg,#e0a800,#ffd84d)'}"></b></i></div>`).join('')}</div></div>
       <div class="sdp c3"><div class="sdt"><b>${temEu?'Onde mais perdeu':'Questões críticas'}</b><span>${temEu?'EM QUESTÕES · EM RELAÇÃO À TURMA':'MENOR ACERTO DA TURMA'}</span></div><div class="sdat">${atn.map(x=>temEu?spCardQ(x):`<div><b style="color:${spCor(x.pct)}">${spN(x.pct,0)}%</b><span>Questão ${x.n} · ${esc(SPAB[x.m]||x.m)}${(()=>{const mm=maisMarc(x);return mm?`<br>erro comum: ${mm[0]==='-'?'branco':mm[0]}`:'';})()}</span><i style="background:${spCor(x.pct)}"></i></div>`).join('')||'<p class="sdl">Sem dados ainda.</p>'}</div></div>
-      <div class="sdp c12"><div class="sdt"><b>Mapa das questões</b><span>% DE ACERTO DA TURMA EM CADA QUESTÃO${temEu?' · CONTORNO VERDE = '+(adm?'ACERTOU':'VOCÊ ACERTOU')+' · VERMELHO = ERROU':''}</span></div>
+      <div class="sdp c12"><div class="sdt"><b>Mapa das questões</b><span>% DE ACERTO DA TURMA EM CADA QUESTÃO${temEu?' · CONTORNO VERDE = '+(adm?'ACERTOU':'VOCÊ ACERTOU')+' · VERMELHO = ERROU':' · NO CANTO, O GABARITO (INGLÊS/ESPANHOL)'}</span></div>
         <div class="sdmap">${grupos.map(g=>`<div class="sdmr"><span>${esc(g.m)}</span><div>${g.q.map(q=>{const mm=maisMarc(q),eu=q.eu;
-          return `<i class="${eu?(eu.ok?'ok':'er'):''}" style="--c:${spCor(q.pct)}" title="Questão ${q.n} · gabarito ${q.g==='*'?'anulada':q.g}${q.ge&&q.ge!==q.g?' (Espanhol: '+q.ge+')':''} · ${spN(q.pct,0)}% de acerto${mm?' · mais marcada errada: '+(mm[0]==='-'?'em branco':mm[0])+' ('+mm[1]+')':''}${eu?' · resposta: '+(eu.r==='-'?'em branco':eu.r):''}"><b>${q.n}</b>${spN(q.pct,0)}${eu?`<em>${eu.r==='-'?'–':eu.r}</em>`:''}</i>`;}).join('')}</div></div>`).join('')}</div>
+          return `<i class="${eu?(eu.ok?'ok':'er'):''}" style="--c:${spCor(q.pct)}" title="Questão ${q.n} · gabarito ${q.g==='*'?'anulada':q.g}${q.ge&&q.ge!==q.g?' (Espanhol: '+q.ge+')':''} · ${spN(q.pct,0)}% de acerto${mm?' · mais marcada errada: '+(mm[0]==='-'?'em branco':mm[0])+' ('+mm[1]+')':''}${eu?' · resposta: '+(eu.r==='-'?'em branco':eu.r):''}"><b>${q.n}</b>${spN(q.pct,0)}${eu?`<em>${eu.r==='-'?'–':eu.r}</em>`:`<em>${q.g==='*'?'×':q.g}${q.ge&&q.ge!==q.g?'/'+q.ge:''}</em>`}</i>`;}).join('')}</div></div>`).join('')}</div>
         <div class="sdleg"><span><i style="background:#3ddc84"></i>75% ou mais</span><span><i style="background:#b6d93b"></i>60 a 74%</span><span><i style="background:#ffb347"></i>45 a 59%</span><span><i style="background:#ff6b6b"></i>abaixo de 45%</span></div></div>
       ${adm?spRkHTML():''}
     </div>
@@ -1862,8 +1862,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797859730" defer></script>
-<script src="../js/gamificacao.js?v=1797859730" defer></script>
-<script src="../js/menu.js?v=1797859730" defer></script>
+<script src="../js/presenca.js?v=1797872791" defer></script>
+<script src="../js/gamificacao.js?v=1797872791" defer></script>
+<script src="../js/menu.js?v=1797872791" defer></script>
 </body>
 </html>
