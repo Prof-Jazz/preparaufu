@@ -12,6 +12,7 @@
 .preag>div:first-child{flex:1;min-width:240px;display:flex;flex-direction:column;gap:2px}.preag span{color:var(--muted);font-size:14px}
 .preb{display:flex;gap:8px;flex-wrap:wrap}
 .prem{display:block;font:600 11.5px var(--body);color:#C9A227;margin-top:2px}
+.rini{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}.rini select{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink,inherit)}
 .ralerta{background:rgba(221,221,36,.12);border:1px solid rgba(221,221,36,.5);border-radius:12px;padding:10px 12px;font-size:14px}
 #rlist{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto}
 .rdisc{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;background:var(--bg)}
@@ -434,9 +435,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos alunos</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1797941522"></script>
-<script src="../js/estatisticas.js?v=1797941522"></script>
-<script>(function(){var V='1797941522';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1797960070"></script>
+<script src="../js/estatisticas.js?v=1797960070"></script>
+<script>(function(){var V='1797960070';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -462,9 +463,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797941522"></script>
-<script src="../js/visor.js?v=1797941522"></script>
-<script src="../js/miniaturas.js?v=1797941522"></script>
+<script src="../js/envio.js?v=1797960070"></script>
+<script src="../js/visor.js?v=1797960070"></script>
+<script src="../js/miniaturas.js?v=1797960070"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1278,49 +1279,50 @@ async function desfazUltimo(){const {data,error}=await SB.from('plano_reag_hist'
 
 const discDe=x=>x.materia==='Português'?(/^literatura/i.test(x.frente||'')?'Literatura':/^reda/i.test(x.frente||'')?'Redação':'Português'):x.materia;
 const MAXSEM=5;
+/* o plano vai até a última semana de março: depois disso é época de vestibular (revisão) */
+const FIM_REAG='2027-03-29';
+const nFim=P=>{let k=0;P.sem.forEach((w,i)=>{if(w<=FIM_REAG)k=i+1;});return k||P.sem.length;};
 function inicioReag(P){const d=new Date().getDay();let i=P.cur+((d===6||d===0)?1:0);return Math.min(i,P.sem.length);}
-function atrasados(P){const ini=inicioReag(P);const lim=P.sem[ini]||'9999';return {ini,L:P.itens.filter(x=>x.semana<lim&&!P.feito.has(x.id)).sort((a,b)=>a.semana0.localeCompare(b.semana0)||a.id-b.id)};}
-/* distribui, por disciplina, os atrasados escolhidos + os assuntos futuros não estudados, mantendo a ordem (pré-requisitos antes) */
-function planejaDisc(P,ini,late,fut){const n=P.sem.length;const S=late.map(x=>({x,min:ini})).concat(fut.map(x=>({x,min:Math.max(ini,P.sem.indexOf(x.semana))})));
-  const base=Math.max(1,...P.sem.slice(ini).map(w=>fut.filter(x=>x.semana===w).length));
+function atrasados(P,ini){if(ini==null)ini=inicioReag(P);const lim=P.sem[ini]||'9999';return {ini,L:P.itens.filter(x=>x.semana<lim&&!P.feito.has(x.id)).sort((a,b)=>a.semana0.localeCompare(b.semana0)||a.id-b.id)};}
+/* distribui, por disciplina, os atrasados + os assuntos futuros não estudados, mantendo a ordem (pré-requisitos antes), sem passar da última semana de março */
+function planejaDisc(P,ini,late,fut){const n=nFim(P);const S=late.map(x=>({x,min:ini})).concat(fut.map(x=>({x,min:Math.max(ini,P.sem.indexOf(x.semana))})));
+  const base=Math.max(1,...P.sem.slice(ini,n).map(w=>fut.filter(x=>x.semana===w).length));
   const tenta=T=>{const load=new Array(n).fill(0),out=[];let w=ini;for(const it of S){w=Math.max(w,it.min);while(w<n&&load[w]>=T)w++;if(w>=n)return null;load[w]++;out.push([it.x,w]);}return {out,T,max:Math.max(...load)};};
   for(let T=Math.max(base,Math.ceil(S.length/Math.max(1,n-ini)));T<=MAXSEM;T++){const r=tenta(T);if(r)return r;}
   return null;}
-function maxCabem(P,ini,late,fut){let lo=0,hi=late.length;while(lo<hi){const m=Math.ceil((lo+hi)/2);if(planejaDisc(P,ini,late.slice(0,m),fut))lo=m;else hi=m-1;}return lo;}
-function reagendar(P){const {ini,L}=atrasados(P);const n=P.sem.length;
+function reagendar(P){const n=nFim(P);
   const d=document.createElement('div');d.className='dlg';document.body.appendChild(d);
   const fecha=()=>d.remove();d.addEventListener('mousedown',e=>{if(e.target===d)fecha();});
-  if(ini>=n){d.innerHTML=`<div class="box"><div class="top"><h3>Reagendar plano de estudos</h3><button class="x">×</button></div><div class="bd"><p>O plano já chegou à última semana: não há mais semanas para reagendar. Fale com o Prof. Jazz.</p></div></div>`;d.querySelector('.x').onclick=fecha;return;}
-  if(!L.length){d.innerHTML=`<div class="box"><div class="top"><h3>Reagendar plano de estudos</h3><button class="x">×</button></div><div class="bd"><p><b>Nenhum assunto atrasado.</b> Você está em dia com o plano. Parabéns!</p></div></div>`;d.querySelector('.x').onclick=fecha;return;}
-  const discs=[...new Set(L.map(discDe))].sort((a,b)=>PMAT.findIndex(z=>z[0]===a)-PMAT.findIndex(z=>z[0]===b));
-  const sel=new Set(L.map(x=>x.id));
-  d.innerHTML=`<div class="box" style="max-width:760px"><div class="top"><div><h3>${ICO3('reagendar_plano')} Reagendar plano de estudos</h3><p>Os assuntos atrasados serão distribuídos da semana ${ini+1} até a semana ${n} (${dm(pData(P.sem[ini]))} a ${dm(new Date(pData(P.sem[n-1]).getTime()+6*864e5))}), sem sair do plano.</p></div><button class="x">×</button></div>
-    <div class="bd"><div class="ralerta"><b>Atenção:</b> conteúdo atrasado significa <b>mais conteúdo nas semanas que restam</b>. Cuidado com o seu planejamento: reagendar não diminui o que falta estudar, só reorganiza.</div>
-    <p class="pend" style="margin:0">Marque o que você quer reagendar. A ordem dos conteúdos é mantida: o que é pré-requisito continua vindo antes. O que você <b>desmarcar</b> sai das semanas do plano e vai para <b>“Retirados do plano de estudos”</b>, lá embaixo, onde você ainda pode estudá-lo e marcar. Assim, nas semanas que já passaram fica só o que você cumpriu. Se for deixar algum assunto de lado, combine antes com o Prof. Jazz ou com a sua assessora.</p>
-    <div id="rlist"></div><div id="rres"></div>
-    <div class="btns"><button class="btn pri" id="rOk">Reagendar</button><button class="btn" id="rTodos">Marcar todos</button><button class="btn" id="rNenhum">Desmarcar todos</button></div></div></div>`;
-  d.querySelector('.x').onclick=fecha;
-  let plano=null;
-  const calc=()=>{const res={},prob=[];discs.forEach(ds=>{const late=L.filter(x=>discDe(x)===ds&&sel.has(x.id));const fut=P.itens.filter(x=>discDe(x)===ds&&x.semana>=P.sem[ini]&&!P.feito.has(x.id)).sort((a,b)=>a.semana.localeCompare(b.semana)||a.semana0.localeCompare(b.semana0)||a.id-b.id);
-      if(!late.length){res[ds]={ok:true,n:0};return;}const r=planejaDisc(P,ini,late,fut);if(r){res[ds]={ok:true,n:late.length,r};return;}const c=cortaDisc(P,ini,late,fut,planejaDisc);if(c){res[ds]={ok:true,n:late.length,r:c.r,cortes:c.cortes};return;}const k=maxCabem(P,ini,late,fut);res[ds]={ok:false,n:late.length,cabe:k};prob.push(ds);});return {res,prob};};
-  const desenha=()=>{const {res,prob}=calc();plano=prob.length?null:res;
-    $('rlist').innerHTML=discs.map(ds=>{const it=L.filter(x=>discDe(x)===ds),r=res[ds];const cor=CORD[(PMAT.find(z=>z[0]===ds)||PMAT.find(z=>z[0]==='Português'))[1]]||'#3A8CCB';
-      return `<details class="rdisc${r.ok?'':' ruim'}" open style="--c:${cor}"><summary><b>${esc(ds)}</b><span>${it.filter(x=>sel.has(x.id)).length} de ${it.length} marcado${it.length>1?'s':''}</span>${r.ok?(r.n?`<em class="rok">ok · até ${r.r.max} por semana${r.cortes?' · '+r.cortes.length+(r.cortes.length>1?' saem':' sai')+' do plano':''}</em>`:''):`<em class="rbad">não cabe: desmarque ${r.n-r.cabe}</em>`}</summary>
-        <div class="ritens">${it.map(x=>`<label><input type="checkbox" data-id="${x.id}"${sel.has(x.id)?' checked':''}><span><small>Semana ${P.sem.indexOf(x.semana)+1}${x.frente?' · '+esc(x.frente):''}</small>${esc(x.assunto)}${incidTag(x)}</span></label>`).join('')}</div>${r.cortes?htmlCortes(r.cortes):''}</details>`;}).join('');
-    $('rlist').querySelectorAll('input[data-id]').forEach(c=>c.onchange=()=>{c.checked?sel.add(+c.dataset.id):sel.delete(+c.dataset.id);desenha();});
-    const tot=sel.size,nTir=L.length-tot;const nC=prob.length?0:Object.values(res).reduce((t,r)=>t+(r.cortes?r.cortes.length:0),0);const nSai=nC+nTir;
-    $('rres').innerHTML=prob.length?`<div class="rerro"><b>Não é possível reagendar com essa quantidade de assuntos atrasados.</b> Em ${prob.map(esc).join(', ')}, a semana ficaria com mais de ${MAXSEM} assuntos da mesma disciplina. Selecione uma quantidade menor de assuntos para reorganizar. É hora de definir as suas prioridades: converse com o Prof. Jazz ou com a sua assessora para decidir o que fica de fora.</div>`
-      :`<div class="rinfo">${tot?`${tot} assunto${tot>1?'s':''} ${tot>1?'serão':'será'} reorganizado${tot>1?'s':''} para as próximas semanas. Nenhuma semana passa de ${MAXSEM} assuntos da mesma disciplina.`:'Nenhum assunto marcado para reagendar.'}${nTir?` ${nTir} assunto${nTir>1?'s':''} desmarcado${nTir>1?'s':''} ${nTir>1?'saem':'sai'} do plano.`:''}${nC?` Para caber, ${nC} assunto${nC>1?'s':''} de menor incidência ${nC>1?'saem':'sai'} do plano.`:''}${nSai?` ${nSai>1?'Eles vão':'Ele vai'} para “Retirados do plano de estudos”, onde você ainda pode estudá-${nSai>1?'los':'lo'} se sobrar tempo.<label class="rciente"><input type="checkbox" id="rCiente"> Estou ciente de que ${nSai>1?'esses '+nSai+' assuntos saem':'esse assunto sai'} do meu plano de estudos.</label>`:''}</div>`;
-    $('rOk').disabled=!!prob.length||(!tot&&!nSai)||(nSai>0&&!($('rCiente')&&$('rCiente').checked));if($('rCiente'))$('rCiente').onchange=()=>{$('rOk').disabled=!$('rCiente').checked;};};
-
+  const ini0=inicioReag(P);
+  if(ini0>=n){d.innerHTML=`<div class="box"><div class="top"><h3>Reagendar plano de estudos</h3><button class="x">×</button></div><div class="bd"><p>O plano vai só até a última semana de março; depois disso é revisão para o vestibular. Fale com o Prof. Jazz.</p></div></div>`;d.querySelector('.x').onclick=fecha;return;}
+  const opc=[];for(let i=ini0;i<n;i++)opc.push(i);
+  const nomeSem=i=>i===P.cur?`esta semana (${dm(pData(P.sem[i]))})`:`segunda-feira, ${dm(pData(P.sem[i]))}`;
+  d.innerHTML=`<div class="box" style="max-width:720px"><div class="top"><h3>${ICO3('reagendar_plano')} Reagendar plano de estudos</h3><button class="x">×</button></div>
+    <div class="bd"><label class="rini"><b>Reagendamento válido a partir de</b><select id="rIni">${opc.map(i=>`<option value="${i}">${nomeSem(i)}</option>`).join('')}</select></label>
+    <div id="rres"></div><div id="rlist"></div>
+    <div class="btns"><button class="btn pri" id="rOk">Reagendar</button><button class="btn" id="rCanc">Cancelar</button></div></div></div>`;
+  d.querySelector('.x').onclick=fecha;$('rCanc').onclick=fecha;
+  let plano=null,ini=ini0,L=[],cortes=[];
+  const calc=()=>{const R=atrasados(P,ini);L=R.L;const discs=[...new Set(L.map(discDe))];const res={},prob=[];
+    discs.forEach(ds=>{const late=L.filter(x=>discDe(x)===ds);const fut=P.itens.filter(x=>discDe(x)===ds&&x.semana>=P.sem[ini]&&x.semana<=P.sem[n-1]&&!P.feito.has(x.id)).sort((a,b)=>a.semana.localeCompare(b.semana)||a.semana0.localeCompare(b.semana0)||a.id-b.id);
+      const r=planejaDisc(P,ini,late,fut);if(r){res[ds]={r};return;}const c=cortaDisc(P,ini,late,fut,planejaDisc);if(c){res[ds]={r:c.r,cortes:c.cortes};return;}prob.push(ds);});
+    return {res,prob};};
+  const desenha=()=>{const {res,prob}=calc();plano=prob.length?null:res;cortes=prob.length?[]:Object.values(res).flatMap(r=>r.cortes||[]);
+    
+    if(!L.length){$('rres').innerHTML=`<div class="rinfo"><b>Nenhum assunto atrasado até essa data.</b> Você está em dia com o plano.</div>`;$('rlist').innerHTML='';$('rOk').disabled=true;return;}
+    if(prob.length){$('rres').innerHTML=`<div class="rerro"><b>Não cabe até o fim de março.</b> Em ${prob.map(esc).join(', ')}, mesmo tirando os assuntos de baixa incidência, alguma semana passaria de ${MAXSEM} assuntos. Converse com o Prof. Jazz ou com a sua assessora.</div>`;$('rlist').innerHTML='';$('rOk').disabled=true;return;}
+    $('rres').innerHTML=`<div class="rinfo"><b>${L.length} assunto${L.length>1?'s':''} atrasado${L.length>1?'s':''}</b> ${L.length>1?'vão':'vai'} para as semanas de ${dm(pData(P.sem[ini]))} até a de ${dm(pData(P.sem[n-1]))} (a última de março), no máximo ${MAXSEM} por disciplina em cada semana.</div>`;
+    $('rlist').innerHTML=cortes.length?`<div class="rcorte"><b>Para caber até o fim de março, sugerimos tirar do plano ${cortes.length>1?'estes '+cortes.length+' assuntos':'este assunto'} de baixa incidência na UFU:</b><ul>${[...new Set(cortes.map(x=>x.materia))].map(m=>{const g=cortes.filter(x=>x.materia===m);return `<li><b>${esc(m)}</b> (${g.length}): ${g.map(x=>esc(x.assunto)).join(' · ')}</li>`;}).join('')}</ul><p class="pend" style="margin:6px 0 0">Os de média e alta incidência e os pré-requisitos ficam. O que sair vai para “Retirados do plano de estudos”, lá embaixo, para você consultar.</p><label class="rciente"><input type="checkbox" id="rCiente"> Concordo em tirar ${cortes.length>1?'esses assuntos':'esse assunto'} do plano.</label></div>`:'';
+    $('rOk').disabled=cortes.length>0&&!($('rCiente')&&$('rCiente').checked);if($('rCiente'))$('rCiente').onchange=()=>{$('rOk').disabled=!$('rCiente').checked;};};
+  $('rIni').onchange=()=>{ini=+$('rIni').value;desenha();};
   desenha();
-  $('rTodos').onclick=()=>{L.forEach(x=>sel.add(x.id));desenha();};$('rNenhum').onclick=()=>{sel.clear();desenha();};
   $('rOk').onclick=async()=>{if(!plano)return;const b=$('rOk');b.disabled=true;b.textContent='Reagendando…';
-    const ups=[],dels=[];let nCort=0;const nTir=L.filter(x=>!sel.has(x.id)).length;L.forEach(x=>{if(!sel.has(x.id))ups.push({email:ALVO,item:x.id,semana:null,em:new Date().toISOString()});});Object.values(plano).forEach(r=>{(r.cortes||[]).forEach(x=>{nCort++;ups.push({email:ALVO,item:x.id,semana:null,em:new Date().toISOString()});});if(!r.r)return;r.r.out.forEach(([x,w])=>{const nova=P.sem[w];if(nova===x.semana0)dels.push(x.id);else if(nova!==x.semana)ups.push({email:ALVO,item:x.id,semana:nova,em:new Date().toISOString()});else if(x.semana!==x.semana0){} });});
+    const ups=[],dels=[],agora=new Date().toISOString();cortes.forEach(x=>ups.push({email:ALVO,item:x.id,semana:null,em:agora}));
+    Object.values(plano).forEach(r=>{if(!r.r)return;r.r.out.forEach(([x,w])=>{const nova=P.sem[w];if(nova===x.semana0)dels.push(x.id);else if(nova!==x.semana)ups.push({email:ALVO,item:x.id,semana:nova,em:agora});});});
     try{await guardaCenario(P);if(ups.length){const r=await SB.from('m_plano_remarcado').upsert(ups,{onConflict:'email,item'});if(r.error)throw r.error;}
       if(dels.length){const r=await SB.from('m_plano_remarcado').delete().eq('email',ALVO).in('item',dels);if(r.error)throw r.error;}
       fecha();await telaPlano();
-      const t=document.createElement('div');t.className='rtoast';t.textContent=(sel.size?'Plano reagendado: '+sel.size+' assunto'+(sel.size>1?'s':'')+' redistribuído'+(sel.size>1?'s':''):'Plano atualizado')+((nCort+nTir)?'; '+(nCort+nTir)+' assunto'+((nCort+nTir)>1?'s foram':' foi')+' para “Retirados do plano de estudos”':'')+'.';document.body.appendChild(t);setTimeout(()=>t.remove(),5000);
+      const t=document.createElement('div');t.className='rtoast';t.textContent='Plano reagendado a partir de '+dm(pData(P.sem[ini]))+(cortes.length?'; '+cortes.length+' assunto'+(cortes.length>1?'s foram':' foi')+' para “Retirados do plano de estudos”':'')+'.';document.body.appendChild(t);setTimeout(()=>t.remove(),5000);
     }catch(e){b.disabled=false;b.textContent='Reagendar';alert('Não foi possível reagendar: '+(e.message||e));}};}
 function desenhaPlano0(P){
   const s=P.sem[P.sel],ini=pData(s),fim=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+6);
@@ -2047,9 +2049,9 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1797941522" defer></script>
-<script src="../js/gamificacao.js?v=1797941522" defer></script>
-<script src="../js/menu.js?v=1797941522" defer></script>
-<script src="../js/barras.js?v=1797941522" defer></script>
+<script src="../js/presenca.js?v=1797960070" defer></script>
+<script src="../js/gamificacao.js?v=1797960070" defer></script>
+<script src="../js/menu.js?v=1797960070" defer></script>
+<script src="../js/barras.js?v=1797960070" defer></script>
 </body>
 </html>
