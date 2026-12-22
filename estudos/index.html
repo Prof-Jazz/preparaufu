@@ -477,8 +477,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1797872962"></script>
-<script>(function(){var V='1797872962';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1797941522"></script>
+<script>(function(){var V='1797941522';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -504,8 +504,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797872962"></script>
-<script src="../js/visor.js?v=1797872962"></script>
+<script src="../js/envio.js?v=1797941522"></script>
+<script src="../js/visor.js?v=1797941522"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1080,12 +1080,14 @@ async function telaRank(){abas('tabRank');$('app').innerHTML='<p class="pend">Ca
   const {data,error}=await SB.rpc('ranking_turma',{p_periodo:RKP,p_email:EXMODO?ALVO:null});
   if(error){$('app').innerHTML=`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;return;}
   const L=data||[],eu=L.find(r=>r.eu);
-  const pos=(c,r)=>{const v=c.v(r);if(v<=0)return null;return 1+L.filter(x=>c.v(x)>v).length;};
+  /* posição densa: empate divide a posição e a seguinte não é pulada (1º, 2º, 2º, 3º) */
+  const dpos=(A,c,v)=>1+new Set(A.filter(x=>c.v(x)>v).map(x=>c.v(x))).size;
+  const pos=(c,r)=>{const v=c.v(r);if(v<=0)return null;return dpos(L,c,v);};
   const perTxt={semana:'desta semana',mes:'deste mês',geral:'desde o início'}[RKP];
-  const cards=RKCAT.map(c=>{const S=L.filter(r=>c.v(r)>0).sort((a,b)=>c.v(b)-c.v(a));const top=S.slice(0,8);const pe=eu?pos(c,eu):null;
-    const pod=[1,0,2].map(i=>top[i]?`<div class="pd p${i+1}${top[i].eu?' eu':''}"><div class="pdn">${esc(top[i].pos_nome)}</div><div class="pdv">${c.f(c.v(top[i]))}</div><div class="pdb"><b>${1+S.filter(x=>c.v(x)>c.v(top[i])).length}º</b></div></div>`:'<div class="pd vazio"></div>').join('');
+  const cards=RKCAT.map(c=>{const S=L.filter(r=>c.v(r)>0).sort((a,b)=>c.v(b)-c.v(a));const top=S.filter(r=>dpos(S,c,c.v(r))<=8);const pe=eu?pos(c,eu):null;
+    const pod=[1,0,2].map(i=>top[i]?`<div class="pd p${i+1}${top[i].eu?' eu':''}"><div class="pdn">${esc(top[i].pos_nome)}</div><div class="pdv">${c.f(c.v(top[i]))}</div><div class="pdb"><b>${dpos(S,c,c.v(top[i]))}º</b></div></div>`:'<div class="pd vazio"></div>').join('');
     return `<section class="rk" style="--g:${c.g}"><header>${rkIco(c.k)}<div><h3>${c.t}</h3><p>${c.d}</p></div></header>
-      ${S.length?`<div class="podio">${pod}</div><ol class="rkl" start="4">${top.slice(3).map(r=>`<li class="${r.eu?'eu':''}"><span class="rp">${1+S.filter(x=>c.v(x)>c.v(r)).length}º</span><span class="rn">${esc(r.pos_nome)}</span><b>${c.f(c.v(r))}</b></li>`).join('')}</ol>`:'<p class="rkvz">Ninguém pontuou ainda neste período. Que tal ser o primeiro?</p>'}
+      ${S.length?`<div class="podio">${pod}</div><ol class="rkl" start="4">${top.slice(3).map(r=>`<li class="${r.eu?'eu':''}"><span class="rp">${dpos(S,c,c.v(r))}º</span><span class="rn">${esc(r.pos_nome)}</span><b>${c.f(c.v(r))}</b></li>`).join('')}</ol>`:'<p class="rkvz">Ninguém pontuou ainda neste período. Que tal ser o primeiro?</p>'}
       <footer><span>${eu?(pe?`Você: <b>${pe}º lugar</b> · ${c.f(c.v(eu))}`:(c.k==='acerto'&&eu.questoes<RKMIN[RKP]?`Você: faltam ${RKMIN[RKP]-eu.questoes} questões para entrar`:'Você ainda não pontuou aqui')):''}</span>${c.nota?`<small>${c.nota()}</small>`:''}</footer></section>`;}).join('');
   const minhas=eu?RKCAT.map(c=>{const p=pos(c,eu);return `<div class="mp" style="--g:${c.g}">${rkIco(c.k,'mini')}<b>${p?p+'º':'—'}</b><span>${c.t}</span></div>`;}).join(''):'';
   $('app').innerHTML=`<div class="rkhero">${rkIco('trofeu','big')}<div><h2>Ranking da turma</h2><p>Quem está estudando mais na plataforma ${perTxt}. Conta o tempo da Sala de Estudos, as questões resolvidas na Sala e no Banco de Questões e os assuntos concluídos do plano.</p></div></div>
@@ -1863,8 +1865,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797872962" defer></script>
-<script src="../js/gamificacao.js?v=1797872962" defer></script>
-<script src="../js/menu.js?v=1797872962" defer></script>
+<script src="../js/presenca.js?v=1797941522" defer></script>
+<script src="../js/gamificacao.js?v=1797941522" defer></script>
+<script src="../js/menu.js?v=1797941522" defer></script>
 </body>
 </html>
