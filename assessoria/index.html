@@ -466,9 +466,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1797960848"></script>
-<script src="../js/estatisticas.js?v=1797960848"></script>
-<script>(function(){var V='1797960848';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1797969926"></script>
+<script src="../js/estatisticas.js?v=1797969926"></script>
+<script>(function(){var V='1797969926';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -494,7 +494,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797960848"></script>
+<script src="../js/envio.js?v=1797969926"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1351,7 +1351,7 @@ const FAQ=[
   ['Apareceu "A quantidade de horas que você estuda é insuficiente". E agora?','Significa que as horas que você marcou não comportam todas as matérias de que você precisa. As que ficaram de fora aparecem no aviso. Você pode aumentar as horas no perfil ou conversar com o assessor no seu encontro.'],
   ['Como imprimo ou salvo em PDF?','Clique em "Imprimir / PDF" e, na janela de impressão, escolha a impressora ou "Salvar como PDF".']]],
  ['Acesso',[
-  ['Esqueci a minha senha. O que faço?','Fale com o Prof. Jazz: ele zera a sua senha e você cria uma nova em "Primeiro acesso? Crie sua senha", com o mesmo e-mail.'],
+  ['Esqueci a minha senha. O que faço?','Na tela de entrada, clique em "Esqueci minha senha", digite o seu e-mail e abra o link que chega na sua caixa de entrada (confira também o spam). O link vale por 1 hora. Se não chegar, fale com o Prof. Jazz.'],
   ['A senha é a mesma do Banco de Questões?','Sim. É a mesma conta: você entra no Banco de Questões e na área da Assessoria com o mesmo e-mail e a mesma senha.']]]];
 
 /* cadastro de alunos (professor) */
@@ -1597,9 +1597,9 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797960848" defer></script>
-<script src="../js/gamificacao.js?v=1797960848" defer></script>
-<script src="../js/menu.js?v=1797960848" defer></script>
-<script src="../js/barras.js?v=1797960848" defer></script>
+<script src="../js/presenca.js?v=1797969926" defer></script>
+<script src="../js/gamificacao.js?v=1797969926" defer></script>
+<script src="../js/menu.js?v=1797969926" defer></script>
+<script src="../js/barras.js?v=1797969926" defer></script>
 </body>
 </html>
