@@ -17,6 +17,7 @@
 .preb{display:flex;gap:8px;flex-wrap:wrap}
 .prem{display:block;font:600 11.5px var(--body);color:#C9A227;margin-top:2px}
 .rini{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}.rini select{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink,inherit)}
+.rconc{display:flex;gap:8px;align-items:center;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(242,201,76,.12);border:1px solid rgba(242,201,76,.55)}#rlist .rcorte ul{max-height:240px;overflow:auto}
 .ralerta{background:rgba(221,221,36,.12);border:1px solid rgba(221,221,36,.5);border-radius:12px;padding:10px 12px;font-size:14px}
 #rlist{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto}
 .rdisc{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;background:var(--bg)}
@@ -465,9 +466,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1797960070"></script>
-<script src="../js/estatisticas.js?v=1797960070"></script>
-<script>(function(){var V='1797960070';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1797960402"></script>
+<script src="../js/estatisticas.js?v=1797960402"></script>
+<script>(function(){var V='1797960402';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -493,7 +494,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1797960070"></script>
+<script src="../js/envio.js?v=1797960402"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1521,7 +1522,7 @@ function reagendar(P){const n=nFim(P);
   const nomeSem=i=>i===P.cur?`esta semana (${dm(pData(P.sem[i]))})`:`segunda-feira, ${dm(pData(P.sem[i]))}`;
   d.innerHTML=`<div class="box" style="max-width:720px"><div class="top"><h3>${ICO3('reagendar_plano')} Reagendar plano de estudos</h3><button class="x">×</button></div>
     <div class="bd"><label class="rini"><b>Reagendamento válido a partir de</b><select id="rIni">${opc.map(i=>`<option value="${i}">${nomeSem(i)}</option>`).join('')}</select></label>
-    <div id="rres"></div><div id="rlist"></div>
+    <div id="rres"></div><div id="rlist"></div><div id="rconc"></div>
     <div class="btns"><button class="btn pri" id="rOk">Reagendar</button><button class="btn" id="rCanc">Cancelar</button></div></div></div>`;
   d.querySelector('.x').onclick=fecha;$('rCanc').onclick=fecha;
   let plano=null,ini=ini0,L=[],cortes=[];
@@ -1531,10 +1532,11 @@ function reagendar(P){const n=nFim(P);
     return {res,prob};};
   const desenha=()=>{const {res,prob}=calc();plano=prob.length?null:res;cortes=prob.length?[]:Object.values(res).flatMap(r=>r.cortes||[]);
     
-    if(!L.length){$('rres').innerHTML=`<div class="rinfo"><b>Nenhum assunto atrasado até essa data.</b> Você está em dia com o plano.</div>`;$('rlist').innerHTML='';$('rOk').disabled=true;return;}
-    if(prob.length){$('rres').innerHTML=`<div class="rerro"><b>Não cabe até o fim de março.</b> Em ${prob.map(esc).join(', ')}, mesmo tirando os assuntos de baixa incidência, alguma semana passaria de ${MAXSEM} assuntos. Converse com o Prof. Jazz ou com a sua assessora.</div>`;$('rlist').innerHTML='';$('rOk').disabled=true;return;}
+    if(!L.length){$('rres').innerHTML=`<div class="rinfo"><b>Nenhum assunto atrasado até essa data.</b> Você está em dia com o plano.</div>`;$('rlist').innerHTML='';$('rconc').innerHTML='';$('rOk').disabled=true;return;}
+    if(prob.length){$('rres').innerHTML=`<div class="rerro"><b>Não cabe até o fim de março.</b> Em ${prob.map(esc).join(', ')}, mesmo tirando os assuntos de baixa incidência, alguma semana passaria de ${MAXSEM} assuntos. Converse com o Prof. Jazz ou com a sua assessora.</div>`;$('rlist').innerHTML='';$('rconc').innerHTML='';$('rOk').disabled=true;return;}
     $('rres').innerHTML=`<div class="rinfo"><b>${L.length} assunto${L.length>1?'s':''} atrasado${L.length>1?'s':''}</b> ${L.length>1?'vão':'vai'} para as semanas de ${dm(pData(P.sem[ini]))} até a de ${dm(pData(P.sem[n-1]))} (a última de março), no máximo ${MAXSEM} por disciplina em cada semana.</div>`;
-    $('rlist').innerHTML=cortes.length?`<div class="rcorte"><b>Para caber até o fim de março, sugerimos tirar do plano ${cortes.length>1?'estes '+cortes.length+' assuntos':'este assunto'} de baixa incidência na UFU:</b><ul>${[...new Set(cortes.map(x=>x.materia))].map(m=>{const g=cortes.filter(x=>x.materia===m);return `<li><b>${esc(m)}</b> (${g.length}): ${g.map(x=>esc(x.assunto)).join(' · ')}</li>`;}).join('')}</ul><p class="pend" style="margin:6px 0 0">Os de média e alta incidência e os pré-requisitos ficam. O que sair vai para “Retirados do plano de estudos”, lá embaixo, para você consultar.</p><label class="rciente"><input type="checkbox" id="rCiente"> Concordo em tirar ${cortes.length>1?'esses assuntos':'esse assunto'} do plano.</label></div>`:'';
+    $('rlist').innerHTML=cortes.length?`<div class="rcorte"><b>Para caber até o fim de março, sugerimos tirar do plano ${cortes.length>1?'estes '+cortes.length+' assuntos':'este assunto'} de baixa incidência na UFU:</b><ul>${[...new Set(cortes.map(x=>x.materia))].map(m=>{const g=cortes.filter(x=>x.materia===m);return `<li><b>${esc(m)}</b> (${g.length}): ${g.map(x=>esc(x.assunto)).join(' · ')}</li>`;}).join('')}</ul><p class="pend" style="margin:6px 0 0">Os de média e alta incidência e os pré-requisitos ficam. O que sair vai para “Retirados do plano de estudos”, lá embaixo, para você consultar.</p></div>`:'';
+    $('rconc').innerHTML=cortes.length?`<label class="rciente rconc"><input type="checkbox" id="rCiente"> <b>Concordo em tirar ${cortes.length>1?'esses '+cortes.length+' assuntos':'esse assunto'} do plano.</b></label>`:'';
     $('rOk').disabled=cortes.length>0&&!($('rCiente')&&$('rCiente').checked);if($('rCiente'))$('rCiente').onchange=()=>{$('rOk').disabled=!$('rCiente').checked;};};
   $('rIni').onchange=()=>{ini=+$('rIni').value;desenha();};
   desenha();
@@ -1595,9 +1597,9 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1797960070" defer></script>
-<script src="../js/gamificacao.js?v=1797960070" defer></script>
-<script src="../js/menu.js?v=1797960070" defer></script>
-<script src="../js/barras.js?v=1797960070" defer></script>
+<script src="../js/presenca.js?v=1797960402" defer></script>
+<script src="../js/gamificacao.js?v=1797960402" defer></script>
+<script src="../js/menu.js?v=1797960402" defer></script>
+<script src="../js/barras.js?v=1797960402" defer></script>
 </body>
 </html>
