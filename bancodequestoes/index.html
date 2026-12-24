@@ -268,9 +268,8 @@ body.an .wrap{grid-template-columns:260px minmax(0,1fr)}
 .rxh{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;padding:22px 24px;border-radius:20px;color:#fff;background:radial-gradient(700px 300px at 100% 0,#2c6ea6 0,transparent 65%),linear-gradient(120deg,#0f2147,#16304F);border-bottom:4px solid var(--amarelo)}
 .rxh span{font:700 12.5px var(--body);text-transform:uppercase;letter-spacing:.08em;color:#DDDD24}.rxh h2{margin:2px 0 4px;font:800 28px/1.15 var(--display);color:#fff}.rxh h2 em{font-style:normal;font-weight:600;color:#BFD6EE}.rxh p{margin:0;font-size:14.5px;color:#D6E6F5}
 .rxa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rxa .btn:not(.pri){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}.rxa .msg{color:#fff;text-transform:none;letter-spacing:0}.rxn{margin:0 0 14px}
-.rxduo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}.rxduo .chart{margin:0;height:100%}.rxduo .bar{grid-template-columns:minmax(90px,136px) 1fr 94px!important}.rxduo .bv{white-space:nowrap}body.an #count{display:none}
-.rxduo .chart:last-child{display:flex;flex-direction:column}.rxduo .nva{flex:1}.rxduo .nva>div{flex:1 1 17px;max-height:36px}.rxduo .nva .nvb{height:100%;min-height:17px}
-.bar[data-rxd]{cursor:pointer;border-radius:10px}.bar[data-rxd]:hover .bl,.bar[data-rxd]:focus-visible .bl{color:var(--azul);text-decoration:underline}
+body.an #count{display:none}
+
 .hi.c{background:linear-gradient(#1BAF7A,#E8A317,#E5484D)}
 .nvk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.nvk>div{display:flex;flex-direction:column;padding:10px 12px;border-radius:12px;background:var(--soft);border-top:4px solid var(--c)}.nvk b{font:800 21px var(--display);font-variant-numeric:tabular-nums}.nvk span{font-weight:700;font-size:13.5px}.nvk small{color:var(--muted);font-size:12.5px}
 .nvb{display:flex;gap:2px;height:20px;border-radius:7px;overflow:hidden}.nvb i{display:grid;place-items:center;min-width:3px;font:700 11.5px var(--body);font-style:normal;color:#0d1a26;overflow:hidden}
@@ -281,12 +280,11 @@ body.an .wrap{grid-template-columns:260px minmax(0,1fr)}
 .rxc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px;min-width:0}
 .rxc .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid var(--line)}.rxc h4{margin:0;font:800 19px/1.2 var(--display)}.rxc .hd small{color:var(--muted);font-size:13px}.rxc .n{text-align:right;flex:none}.rxc .n b{display:block;font:800 24px/1 var(--display);font-variant-numeric:tabular-nums}
 .rxc .ls{display:flex;flex-direction:column;gap:9px;padding:12px 0;flex:1}.rxl{display:grid;grid-template-columns:minmax(0,1fr) auto 28px;gap:3px 8px;align-items:baseline;font-size:14.5px}.rxl .a{overflow-wrap:anywhere;line-height:1.25}.rxl b{font-variant-numeric:tabular-nums}.rxl small{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}.rxl .t{grid-column:1/-1}
-.rxl .t,.rxt .t{display:block;height:7px;border-radius:9px;background:var(--soft);overflow:hidden}.rxl .t i,.rxt .t i{display:block;height:100%;border-radius:9px}
+.rxl .t{display:block;height:7px;border-radius:9px;background:var(--soft);overflow:hidden}.rxl .t i{display:block;height:100%;border-radius:9px}
 .rxc details summary{cursor:pointer;font:700 13.5px var(--body);color:var(--azul);padding:2px 0}.rxc details summary small{color:var(--muted);font-weight:500}.rxc details[open]{display:flex;flex-direction:column}.rxc details .rxl{margin-top:9px}
 .rxc .ft{display:flex;flex-direction:column;gap:6px}.rxc .ft p{margin:0;font-size:13.5px;color:var(--muted)}.rxc .ft p b{color:var(--ink)}.nvt{display:flex;gap:14px;font-size:12px;color:var(--muted)}.nvt span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:#1BAF7A}.nvt span:nth-child(2)::before{background:#E8A317}.nvt span:nth-child(3)::before{background:#E5484D}.rxc .ft .btn{margin-top:6px;width:100%}
-.rxt{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}.rxt li{display:grid;grid-template-columns:30px minmax(0,1.1fr) minmax(0,1fr) 58px 88px;gap:12px;align-items:center}.rxt em{font:800 14px var(--display);font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--c);color:#fff}.rxt li div{display:flex;flex-direction:column;min-width:0}.rxt b{font-size:15px;line-height:1.2}.rxt small{color:var(--muted);font-size:13px}.rxt strong{font:800 15px var(--display);text-align:right}.rxt .q{text-align:right}.rxt .t i{background:var(--c)}
-@media (max-width:1100px){.rxduo{grid-template-columns:minmax(0,1fr)}}@media (max-width:900px){.rxg{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:560px){.rxh{padding:18px}.rxh h2{font-size:23px}.rxt li{grid-template-columns:30px minmax(0,1fr) 58px}.rxt .t{grid-column:2/-1;grid-row:2}.rxt .q{display:none}.rxduo .bar{grid-template-columns:1fr 94px!important}}
+@media (max-width:900px){.rxg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.rxh{padding:18px}.rxh h2{font-size:23px}}
 .anbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .dwrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:10px}
 .dwrap .donut{flex:0 0 220px;width:220px;height:220px;display:block}
@@ -434,7 +432,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1798151972';var K='bqufu-recarga-';
+<script>(function(){var V='1798153319';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -460,8 +458,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798151972"></script>
-<script src="../js/qtexto.js?v=1798151972"></script>
+<script src="../js/envio.js?v=1798153319"></script>
+<script src="../js/qtexto.js?v=1798153319"></script>
 <script src="/js/vendor/jspdf-2.5.1.umd.min.js"></script>
 <script src="/js/vendor/jszip-3.10.1.min.js"></script>
 <script>
@@ -734,9 +732,8 @@ function analysis(L){L=L.filter(o=>INCB_NOME[o.bc]&&(o.bc!=='U'||(o.a>=2015&&o.p
   const dd=discSel(),d=dd.length===1?dd[0]:'',tt=topSel(),t=d&&tt.length===1?msNome(tt[0]):'',anos=anoSel().map(String).sort();
   const ctx={tot,d,t,anos:anos.length?anos.join(', '):(L.length?Math.min(...L.map(o=>o.a))+' a '+Math.max(...L.map(o=>o.a)):''),banca:(()=>{const bs=Object.keys(INCB_NOME).filter(k=>L.some(o=>o.bc===k)).map(k=>INCB_NOME[k]);return bs.length===Object.keys(INCB_NOME).length?'todas as bancas':bs.length>1&&bs.every(x=>/^ENEM /.test(x))?'ENEM ('+listaE(['regular','reaplicação','digital'].filter(x=>bs.includes('ENEM '+x)))+')':listaE(bs);})(),niveis:nivSel().map(k=>LV[k]).join(', ')};
   const charts=[];
-  if(!d){charts.push({title:'Questões por disciplina',kind:'bars',disc:1,rows:cnt('d')});charts.push({title:'Nível de dificuldade',kind:'niv',L});
-    charts.push({title:'O que mais cai em cada disciplina',kind:'cards',por:'d',cards:cartoes(L,'d','t')});
-    charts.push({title:'Os 10 tópicos que mais caem na prova',kind:'top',rows:topGeral(L,10)});}
+  if(!d){charts.push({title:'Nível de dificuldade',kind:'niv',L});
+    charts.push({title:'O que mais cai em cada disciplina',kind:'cards',por:'d',cards:cartoes(L,'d','t')});}
   else if(L.every(UMNIV)){if(!t)charts.push({title:'Assuntos mais cobrados',kind:'donut',rows:cnt('t')});charts.push({title:'Questões por ano',kind:'bars',rows:cnt('a').map(([k,n])=>[String(k),n]).sort((a,b)=>b[0]-a[0])});charts.push({title:'Nível de dificuldade',kind:'niv',L});}
   else if(!t){charts.push({title:'Tópicos mais cobrados',kind:'donut',rows:cnt('t')});charts.push({title:'Nível de dificuldade',kind:'niv',L});charts.push({title:'Os subtópicos de cada tópico',kind:'cards',por:'t',d,cards:cartoes(L,'t','s')});charts.push({title:'Subtópicos mais cobrados da disciplina',kind:'bars',rows:cnt('s').slice(0,12)});}
   else{charts.push({title:'Subtópicos mais cobrados em '+t,kind:'bars',rows:cnt('s').slice(0,20)});charts.push({title:'Nível de dificuldade',kind:'niv',L});}
@@ -767,6 +764,9 @@ function kpiData(L,ctx){
   return {t:{l:ctx.t?'Tópico escolhido':'Tópico mais cobrado',v:t[0],n:t[1],f:t[1]/L.length},s:{l:'Subtópico mais cobrado',v:s[0],n:s[1],f:s[1]/L.length}};
 }
 function renderI(L){
+  /* sem banca escolhida: só os quatro indicadores com tracinho (pedido do Jazz, 24/12) */
+  if(!bancaSel().length){lastAnalysis=null;const v=(l,k)=>`<div class="kpi${k?' k-a':''}"><span class="ico${k?'':' dash'}">${k?ICO3('questoes_analisadas'):'—'}</span><div><span>${l}</span><b${k?'':' class="nm"'}>—</b><small>escolha uma banca</small></div></div>`;
+    $('viewI').innerHTML='<div class="kpis">'+v('Questões analisadas',1)+v('Disciplina com mais questões')+v('Tópico mais cobrado')+v('Nível que mais aparece')+'</div>';return;}
   if(!analysis(L).L.length){$('viewI').innerHTML='<div class="empty">Nenhuma questão de prova oficial com esses filtros (as inéditas não entram na análise).</div>';return;}
   const A=analysis(L);lastAnalysis=A;const {ctx}=A;
   const ring=(f,c,lab)=>{const r=26,C=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" class="rv">${lab}</text></svg>`;};
@@ -777,16 +777,14 @@ function renderI(L){
   let h=`<div class="rxh"><div><span>${ctx.d?'Raio-x da disciplina':'Raio-x da prova'}</span><h2>${ctx.d?esc(ctx.d)+(ctx.t?' <em>› '+esc(ctx.t)+'</em>':''):esc(ctx.banca)}</h2><p>${ctx.d?esc(ctx.banca)+' · ':''}${esc(ctx.anos)}${ctx.d?'':` · ${nd} disciplina${nd>1?'s':''} · ${ntp} tópicos`}</p></div><div class="rxa">${ctx.d?'<button class="btn" id="rxVolta">‹ Ver a prova inteira</button>':''}<button class="btn pri" id="anPdf">Baixar em PDF</button><span class="msg" id="anMsg" role="status"></span></div></div><div class="kpis"><div class="kpi k-a"><span class="ico">${ICO3('questoes_analisadas')}</span><div><span>Questões analisadas</span><b>${ctx.tot}</b><small>${esc(ctx.anos)}</small></div></div>
   ${ctx.d?`<div class="kpi"><span class="ico disc">${esc(ctx.d.slice(0,2).toUpperCase())}</span><div><span>Disciplina</span><b class="nm">${esc(ctx.d)}</b><small>filtro escolhido</small></div></div>`:card(K.d,'#EB6834')}
   ${card(K.t,'#3A8CCB')}${card(K.s,K.s.c||'#DDDD24')}</div>
-  <p class="note rxn">O raio-x segue os filtros da esquerda: banca, ano, dificuldade e disciplina. ${ctx.d?'':'Clique numa disciplina para abrir os subtópicos dela.'}</p>`;
+  <p class="note rxn">O raio-x segue os filtros da esquerda: banca, ano, dificuldade e disciplina. ${ctx.d?'':'Clique em “Ver subtópicos” para abrir uma disciplina.'}</p>`;
   const barra=v=>v.tot?`<span class="nvb" role="img" aria-label="${['F','M','D'].map(k=>NIVN[k]+' '+pct(v[k],v.tot)).join(', ')}">${['F','M','D'].filter(k=>v[k]).map(k=>`<i style="flex:${v[k]};background:${NIVC[k]}" title="${NIVN[k]}: ${v[k]} (${pct(v[k],v.tot)})">${v[k]/v.tot>=.1?Math.round(v[k]/v.tot*100)+'%':''}</i>`).join('')}</span>`:'';
   const lin=(x,c)=>([k,n])=>`<div class="rxl"><span class="a" title="${esc(k)}">${esc(k)}</span><b>${pct(n,x.n)}</b><small>${n}</small><span class="t"><i style="width:${Math.max(n/x.rows[0][1]*100,2)}%;background:linear-gradient(90deg,${lighten(c,.35)},${c})"></i></span></div>`;
-  A.charts.forEach((c,ci)=>{
-    if(!ctx.d&&ci===0)h+='<div class="rxduo">';
+  A.charts.forEach(c=>{
     if(c.kind==='niv'){const v=nivDe(c.L),an=nivAnos(c.L),ex=ctx.d?null:nivExt(c.L);
       h+=`<section class="chart"><h3><i class="hi c"></i>${esc(c.title)}</h3><div class="nvk">${['F','M','D'].map(k=>`<div style="--c:${NIVC[k]}"><b>${pct(v[k],v.tot||1)}</b><span>${NIVN[k]}</span><small>${v[k]} quest${v[k]===1?'ão':'ões'}</small></div>`).join('')}</div>${barra(v)}
       ${ex?`<div class="nve"><p><span>Disciplina mais difícil</span><b>${esc(ex.dif[0])}</b><small>${Math.round(ex.dif[1]*100)}% são difíceis</small></p><p><span>Disciplina mais fácil</span><b>${esc(ex.fac[0])}</b><small>${Math.round(ex.fac[1]*100)}% são fáceis</small></p></div>`:''}
       ${an.length>1?`<h4>Ano a ano</h4><div class="nva">${an.map(([a,x])=>`<div><b>${esc(a)}</b>${barra(x)}<small>${x.tot}</small></div>`).join('')}</div>`:''}</section>`;}
-    else if(c.kind==='top'){h+=`<section class="chart"><h3><i class="hi a"></i>${esc(c.title)}</h3><ol class="rxt">${c.rows.map(([t,n,d],i)=>`<li style="--c:${CORD[d]||'#3A8CCB'}"><em>${i+1}</em><div><b>${esc(t)}</b><small>${esc(d)}</small></div><span class="t"><i style="width:${n/c.rows[0][1]*100}%"></i></span><strong>${pct(n,ctx.tot)}</strong><small class="q">${n} quest${n>1?'ões':'ão'}</small></li>`).join('')}</ol></section>`;}
     else if(c.kind==='cards'){h+=`<div class="rxs"><h3><i class="hi b"></i>${esc(c.title)}</h3><p class="note">As porcentagens de cada cartão são dentro ${c.por==='d'?'da própria disciplina':'do próprio tópico'}.</p></div><div class="rxg">${c.cards.map(x=>{const a=x.rows.slice(0,6),b=x.rows.slice(6),nb=b.reduce((z,r)=>z+r[1],0),tr=x.rows.slice(0,3).reduce((z,r)=>z+r[1],0),nome=c.por==='d'?'tópico':'subtópico';
         return `<article class="rxc" style="--c:${x.c}"><div class="hd"><div><h4>${esc(x.nm)}</h4><small>${x.rows.length} ${nome}${x.rows.length>1?'s':''}</small></div><div class="n"><b>${x.n}</b><small>${pct(x.n,ctx.tot)} ${c.por==='d'?'da prova':'da disciplina'}</small></div></div>
         <div class="ls">${a.map(lin(x,x.c)).join('')}${b.length?`<details><summary>Mais ${b.length} ${nome}${b.length>1?'s':''} <small>${pct(nb,x.n)}</small></summary>${b.map(lin(x,x.c)).join('')}</details>`:''}</div>
@@ -794,12 +792,11 @@ function renderI(L){
     else if(c.kind==='donut'){const D=donutSVG(c.rows,ctx.tot);
       h+=`<section class="chart"><h3><i class="hi a"></i>${esc(c.title)}</h3><div class="dwrap">${D.svg}<div class="legend">${D.rows.map(([k,n],i)=>`<div class="lg"><i style="background:${PAL[i%PAL.length]}"></i><span>${esc(k)}</span><b>${pct(n,ctx.tot)}</b><small>${n}</small></div>`).join('')}</div></div></section>`;}
     else{const mx=Math.max(...c.rows.map(r=>r[1]));
-      h+=`<section class="chart"><h3><i class="hi b"></i>${esc(c.title)}</h3><div class="bars">${c.rows.map(([k,n],i)=>{const col=c.disc?(CORD[k]||PAL[i%PAL.length]):PAL[i%PAL.length];
-        return `<div class="bar"${c.disc?` data-rxd="${esc(k)}" role="button" tabindex="0"`:''}><span class="bl" title="${esc(k)}">${esc(k)}</span><span class="bt"><span class="bf" style="width:${Math.max(n/mx*100,8)}%;background:linear-gradient(90deg,${lighten(col,.35)},${col});color:${palText(col)}">${pct(n,ctx.tot)}</span></span><span class="bv">${n} quest${n>1?'ões':'ão'}</span></div>`}).join('')}</div></section>`;}
-    if(!ctx.d&&ci===1)h+='</div>';
+      h+=`<section class="chart"><h3><i class="hi b"></i>${esc(c.title)}</h3><div class="bars">${c.rows.map(([k,n],i)=>{const col=PAL[i%PAL.length];
+        return `<div class="bar"><span class="bl" title="${esc(k)}">${esc(k)}</span><span class="bt"><span class="bf" style="width:${Math.max(n/mx*100,8)}%;background:linear-gradient(90deg,${lighten(col,.35)},${col});color:${palText(col)}">${pct(n,ctx.tot)}</span></span><span class="bv">${n} quest${n>1?'ões':'ão'}</span></div>`}).join('')}</div></section>`;}
   });
   $('viewI').innerHTML=h;
-  $('viewI').querySelectorAll('[data-rxd]').forEach(b=>{b.onclick=()=>irD(b.dataset.rxd);if(b.tagName!=='BUTTON')b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click();}};});
+  $('viewI').querySelectorAll('[data-rxd]').forEach(b=>{b.onclick=()=>irD(b.dataset.rxd);});
   if($('rxVolta'))$('rxVolta').onclick=()=>irD('');
   $('anPdf').onclick=()=>savePdf(analysisPdf,'Raio-x '+ctx.banca+(ctx.d?' - '+ctx.d:'')+(ctx.t?' - '+ctx.t:''),$('anPdf'));
 }
@@ -830,7 +827,7 @@ async function analysisPdf(defName){
       if(an.length>1)an.forEach(([a,x])=>{if(!x.tot)return;if(F.y+7>BOT)F.newPage();doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(34,35,34);doc.text(String(a),M,F.y+3.8);barN(M+14,F.y,CW-26,5,x);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(94,102,112);doc.text(String(x.tot),M+CW,F.y+3.8,{align:'right'});F.y+=6.5;});
       else{barN(M,F.y,CW,5,v);F.y+=6.5;}
       F.y+=5;continue;}
-    if(c.kind==='cards'){F.newPage();tit(c.title);const g=6,w=(CW-g)/2,LIM=c.por==='d'?8:7,alt=x=>28+Math.min(x.rows.length,LIM)*5.6+(x.rows.length>LIM?5:0);
+    if(c.kind==='cards'){const g=6,w=(CW-g)/2,LIM=c.por==='d'?8:7,alt=x=>28+Math.min(x.rows.length,LIM)*5.6+(x.rows.length>LIM?5:0);if(F.y+11+Math.max(...c.cards.slice(0,2).map(alt))>BOT)F.newPage();tit(c.title);
       for(let i=0;i<c.cards.length;i+=2){const par=c.cards.slice(i,i+2),H=Math.max(...par.map(alt));if(F.y+H>BOT)F.newPage();
         par.forEach((x,j)=>{const X=M+j*(w+g),Y=F.y;doc.setDrawColor(216,222,232);doc.setLineWidth(.25);doc.roundedRect(X,Y,w,H-3,2,2,'S');doc.setFillColor(...hex(x.c));doc.rect(X,Y+3,1.6,9,'F');
           doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(34,35,34);doc.text(corta(x.nm,w-34),X+4.5,Y+7);doc.setFontSize(11);doc.text(String(x.n),X+w-4,Y+7,{align:'right'});
@@ -853,8 +850,8 @@ async function analysisPdf(defName){
         doc.setFont('helvetica','bold');doc.text(pct(n,ctx.tot),M+CW-14,ly,{align:'right'});doc.setFont('helvetica','normal');doc.setTextColor(94,102,112);doc.text(String(n),M+CW,ly,{align:'right'});ly+=6.2;});
       F.y=Math.max(F.y+62,ly+2);
     }else{
-      const mx=Math.max(...c.rows.map(r=>r[1])),lw=c.kind==='top'?84:62,bw=CW-lw-22;
-      c.rows.forEach(([k,n,d],i)=>{if(F.y+7>BOT)F.newPage();const col=c.disc?(CORD[k]||PAL[i%PAL.length]):d?(CORD[d]||PAL[i%PAL.length]):PAL[i%PAL.length];if(d)k=k+' ('+d+')';
+      const mx=Math.max(...c.rows.map(r=>r[1])),lw=62,bw=CW-lw-22;
+      c.rows.forEach(([k,n],i)=>{if(F.y+7>BOT)F.newPage();const col=PAL[i%PAL.length];
         doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(34,35,34);doc.text(corta(k,lw-2),M,F.y+4);
         doc.setFillColor(234,242,249);doc.roundedRect(M+lw,F.y,bw,5.6,1.2,1.2,'F');
         const w=Math.max(bw*n/mx,14);doc.setFillColor(...hex(col));doc.roundedRect(M+lw,F.y,w,5.6,1.2,1.2,'F');
@@ -1426,9 +1423,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798151972" defer></script>
-<script src="../js/menu.js?v=1798151972" defer></script>
-<script src="../js/barras.js?v=1798151972" defer></script>
+<script src="../js/presenca.js?v=1798153319" defer></script>
+<script src="../js/menu.js?v=1798153319" defer></script>
+<script src="../js/barras.js?v=1798153319" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
