@@ -441,7 +441,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1798154134';var K='bqufu-recarga-';
+<script>(function(){var V='1798156102';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -467,8 +467,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798154134"></script>
-<script src="../js/qtexto.js?v=1798154134"></script>
+<script src="../js/envio.js?v=1798156102"></script>
+<script src="../js/qtexto.js?v=1798156102"></script>
+<script src="../js/visor.js?v=1798156102"></script>
 <script src="/js/vendor/jspdf-2.5.1.umd.min.js"></script>
 <script src="/js/vendor/jszip-3.10.1.min.js"></script>
 <script>
@@ -790,7 +791,7 @@ function renderI(L){
   const card=(k,c)=>k.v?`<div class="kpi">${ring(k.f,c,Math.round(k.f*100)+'%')}<div><span>${k.l}</span><b class="nm" title="${esc(k.v)}">${esc(k.v)}</b><small>${k.x?esc(k.x)+' · '+pct(k.n,ctx.tot):pct(k.n,ctx.tot)+' das questões'} · ${k.n} quest${k.n>1?'ões':'ão'}</small></div></div>`
     :`<div class="kpi"><span class="ico dash">—</span><div><span>${k.l}</span><b class="nm">—</b><small>${k.hint}</small></div></div>`;
   const nd=new Set(A.L.map(o=>o.d)).size,ntp=new Set(A.L.map(o=>o.d+SEP+o.t)).size,irD=d=>{MS.fDisc.sel.clear();if(d)MS.fDisc.sel.add(d);msLista(MS.fDisc);msLimpa();cascade();render();window.scrollTo({top:0,behavior:'smooth'});};
-  let h=`<div class="rxh"><div><span>${ctx.d?'Raio-x da disciplina':'Raio-x da prova'}</span><h2>${ctx.d?esc(ctx.d)+(ctx.t?' <em>› '+esc(ctx.t)+'</em>':''):esc(ctx.banca)}</h2><p>${ctx.d?esc(ctx.banca)+' · ':''}${esc(ctx.anos)}${ctx.d?'':` · ${nd} disciplina${nd>1?'s':''} · ${ntp} tópicos`}</p></div><div class="rxa">${ctx.d?'<button class="btn" id="rxVolta">‹ Ver a prova inteira</button>':''}<button class="btn pri" id="anPdf">Baixar em PDF</button><span class="msg" id="anMsg" role="status"></span></div></div><div class="kpis"><div class="kpi k-a"><span class="ico">${ICO3('questoes_analisadas')}</span><div><span>Questões analisadas</span><b>${ctx.tot}</b><small>${esc(ctx.anos)}</small></div></div>
+  let h=`<div class="rxh"><div><span>${ctx.d?'Raio-x da disciplina':'Raio-x da prova'}</span><h2>${ctx.d?esc(ctx.d)+(ctx.t?' <em>› '+esc(ctx.t)+'</em>':''):esc(ctx.banca)}</h2><p>${ctx.d?esc(ctx.banca)+' · ':''}${esc(ctx.anos)}${ctx.d?'':` · ${nd} disciplina${nd>1?'s':''} · ${ntp} tópicos`}</p></div><div class="rxa">${ctx.d?'<button class="btn" id="rxVolta">‹ Ver a prova inteira</button>':''}<button class="btn" data-impr>Imprimir</button><button class="btn pri" id="anPdf">Baixar em PDF</button><span class="msg" id="anMsg" role="status"></span></div></div><div class="kpis"><div class="kpi k-a"><span class="ico">${ICO3('questoes_analisadas')}</span><div><span>Questões analisadas</span><b>${ctx.tot}</b><small>${esc(ctx.anos)}</small></div></div>
   ${ctx.d?`<div class="kpi"><span class="ico icd">${ICO3(ICOD[ctx.d]||'outros')}</span><div><span>Disciplina</span><b class="nm">${esc(ctx.d)}</b><small>filtro escolhido</small></div></div>`:card(K.d,'#EB6834')}
   ${card(K.t,'#3A8CCB')}${card(K.s,K.s.c||'#DDDD24')}</div>
   <p class="note rxn">O raio-x segue os filtros da esquerda: banca, ano, dificuldade e disciplina. ${ctx.d?'':'Clique em “Ver subtópicos” para abrir uma disciplina.'}</p>`;
@@ -1274,7 +1275,8 @@ async function makePdf(){
 async function savePdf(maker,defName,btn){
   btn.disabled=true;const msg=(btn.id==='pdfBtn'||btn.id==='docBtn')?$('pdfMsg'):$('anMsg');if(msg)msg.textContent='Gerando o PDF…';
   try{const {blob,name,ext}=await maker(defName);const fn=name.replace(/[\\/:*?"<>|]+/g,' ').trim()+'.'+(ext||'pdf');
-    if(dl){await dl.save({filename:fn,data:blob});}
+    if(maker===analysisPdf&&window.visorBaixa){await visorQuem(SB);await visorBaixa(blob,{nome:fn,tipo:'application/pdf'});} /* raio-x baixado leva a marca d'água de quem baixou (admin sem marca) */
+    else if(dl){await dl.save({filename:fn,data:blob});}
     else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
     if(msg)msg.textContent='Arquivo pronto: “'+fn+'”.';}
   catch(e){if(msg)msg.textContent=e&&e.code==='declined'?'Download cancelado.':'Não foi possível gerar o PDF ('+((e&&(e.message||e.code))||'erro')+'). Tente de novo.';}
@@ -1447,9 +1449,10 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798154134" defer></script>
-<script src="../js/menu.js?v=1798154134" defer></script>
-<script src="../js/barras.js?v=1798154134" defer></script>
+<script src="../js/presenca.js?v=1798156102" defer></script>
+<script src="../js/menu.js?v=1798156102" defer></script>
+<script src="../js/impressao.js?v=1798156102" defer></script>
+<script src="../js/barras.js?v=1798156102" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */

@@ -477,8 +477,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1798154134"></script>
-<script>(function(){var V='1798154134';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1798156102"></script>
+<script>(function(){var V='1798156102';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -504,8 +504,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798154134"></script>
-<script src="../js/visor.js?v=1798154134"></script>
+<script src="../js/envio.js?v=1798156102"></script>
+<script src="../js/visor.js?v=1798156102"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1322,7 +1322,7 @@ async function spCorrecao(s,email){if(!s)return;const {data,error}=await SB.rpc(
   d.innerHTML=`<div class="box" style="--c:#16304F"><div class="top"><h3>Correção</h3><p>${esc(s.titulo)} · ${data.filter(q=>q.ok).length} de ${data.length} acertos</p></div><div class="bd">
     ${Object.entries(G).map(([m,L])=>`<div><div class="spmat">${esc(m)} · ${L.filter(q=>q.ok).length}/${L.length}</div><div class="spcor">${L.map(q=>`<span class="${q.ok?'ok':'err'}" title="Sua resposta: ${q.r==='-'?'em branco':q.r} · gabarito: ${q.g==='*'?'anulada':q.g}"><b>${String(q.n).padStart(2,'0')}</b><i>${q.r==='-'?'–':q.r}</i><em>${q.g==='*'?'anul.':q.g}</em></span>`).join('')}</div></div>`).join('')}
     <p class="pend" style="margin:0">Em cada quadrinho: número da questão, a sua resposta e, embaixo, o gabarito. Verde = acerto; vermelho = erro.</p>
-    <div class="simbt">${s.resolucao?'<button class="btn" id="spRes">Resolução comentada</button>':''}<button class="btn pri" id="spFc">Fechar</button></div></div></div>`;
+    <div class="simbt">${s.resolucao?'<button class="btn" id="spRes">Resolução comentada</button>':''}<button class="btn" data-impr>Imprimir</button><button class="btn pri" id="spFc">Fechar</button></div></div></div>`;
   document.body.appendChild(d);const fecha=()=>d.remove();d.querySelector('#spFc').onclick=fecha;d.onclick=e=>{if(e.target===d)fecha();};
   const rb=d.querySelector('#spRes');if(rb)rb.onclick=()=>spBaixa(s.resolucao);}
 
@@ -1545,7 +1545,7 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
   $('app').innerHTML=`<div class="spdash">
     <div class="sdh"><div class="sdlogo"><img src="/img/icones/simulado_prepara.webp" alt=""></div><div><h2>${esc(D.sim.titulo)} · ${temEu?esc(adm?A.nome:'Minha análise'):'Painel da turma'}</h2>
       <p><i class="live"></i>${D.sim.encerrado?'ENCERRADO':'EM ANDAMENTO'} · ${new Date(D.sim.fecha).toLocaleDateString('pt-BR')} · ${spN(T.n,0)} ENVIOS NO PRAZO · ${nq} QUESTÕES</p></div>
-      <div class="sdact">${adm?`<select id="spSelAl"><option value="">Turma inteira</option>${alunosSel.map(r=>`<option value="${esc(r.email)}"${A&&A.email===r.email?' selected':''}>${r.pos?r.pos+'º · ':''}${esc(r.nome)}</option>`).join('')}</select>`:''}<button class="sdb" id="spVolta">‹ Voltar</button></div></div>
+      <div class="sdact">${adm?`<select id="spSelAl"><option value="">Turma inteira</option>${alunosSel.map(r=>`<option value="${esc(r.email)}"${A&&A.email===r.email?' selected':''}>${r.pos?r.pos+'º · ':''}${esc(r.nome)}</option>`).join('')}</select>`:''}<button class="sdb" data-impr>Imprimir</button><button class="sdb" id="spVolta">‹ Voltar</button></div></div>
     ${T.n?'':'<div class="sdp"><p class="sdl">Ainda não há envios no prazo. Os gráficos aparecem assim que os alunos enviarem.</p></div>'}
     <div class="sdk">${kp.join('')}</div>
     <div class="sdg">
@@ -1626,7 +1626,7 @@ async function telaMsPainel(id){abas('tabSim');clearInterval(SIMTICK);
     const cols=S.slice(-14);
     html=`<div class="sdh"><div class="sdlogo"><img src="/img/icones/correcao_de_simulado.webp" alt=""></div><div><h2>Análise dos ${EXMODO?'simulados do aluno':'meus simulados'}</h2>
         <p><i class="live"></i>${n} SIMULADO${n>1?'S':''} · ${comp} COMPLETO${comp!==1?'S':''} · ${n-comp} MICRO · ${totQ} QUESTÕES RESOLVIDAS</p></div>
-        <div class="sdact"><button class="sdb" id="msVolta">‹ Voltar</button></div></div>
+        <div class="sdact"><button class="sdb" data-impr>Imprimir</button><button class="sdb" id="msVolta">‹ Voltar</button></div></div>
       <div class="sdk">${kpi('Acerto médio',`${spN(med)}%`,`${totA} de ${totQ} questões`,'#ffd84d')}
         ${kpi('Último simulado',`${spN(pc(ult))}%`,mAnt!=null?`${dif(pc(ult),mAnt)} sobre ${ant.length===1?'o anterior':`os ${ant.length} anteriores`}`:esc(msNome(ult)))}
         ${kpi('Melhor resultado',`${spN(pc(melhor))}%`,`${esc(msNome(melhor))} · ${msData(melhor)}`)}
@@ -1661,7 +1661,7 @@ async function telaMsPainel(id){abas('tabSim');clearInterval(SIMTICK);
       return {m,v,u,ant,d:u?msDif(v.a,v.q,u.a,u.q):null};}).sort((a,b)=>(a.d==null)-(b.d==null)||a.d-b.d);
     html=`<div class="sdh"><div class="sdlogo"><img src="/img/icones/correcao_de_simulado.webp" alt=""></div><div><h2>${esc(msNome(s))} · ${EXMODO?'análise do aluno':'Minha análise'}</h2>
         <p><i class="live"></i>${new Date(s.inicio).toLocaleDateString('pt-BR')} · ${s.tipo==='completo'?'COMPLETO':'MICROSIMULADO'}${vNome(s.vestibular)?' · '+esc(vNome(s.vestibular)).toUpperCase():''} · ${s.questoes} QUESTÕES</p></div>
-        <div class="sdact"><button class="sdb" id="msGeral">Visão geral</button><button class="sdb" id="msVolta">‹ Voltar</button></div></div>
+        <div class="sdact"><button class="sdb" data-impr>Imprimir</button><button class="sdb" id="msGeral">Visão geral</button><button class="sdb" id="msVolta">‹ Voltar</button></div></div>
       <div class="sdk">${kpi('Nota',`${s.acertos}<i>/${s.questoes}</i>`,`${spN(p)}% de acerto`,'#ffd84d')}
         ${kpi('Entre os seus',`${rk}º`,`de ${n} simulado${n>1?'s':''} (pelo % de acerto)`)}
         ${kpi('Sua média nos outros',mOut==null?'—':`${spN(mOut)}%`,mOut==null?'é o seu primeiro simulado':dif(p,mOut))}
@@ -1865,8 +1865,9 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798154134" defer></script>
-<script src="../js/gamificacao.js?v=1798154134" defer></script>
-<script src="../js/menu.js?v=1798154134" defer></script>
+<script src="../js/presenca.js?v=1798156102" defer></script>
+<script src="../js/gamificacao.js?v=1798156102" defer></script>
+<script src="../js/menu.js?v=1798156102" defer></script>
+<script src="../js/impressao.js?v=1798156102" defer></script>
 </body>
 </html>

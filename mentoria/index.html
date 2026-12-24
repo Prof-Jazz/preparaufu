@@ -214,6 +214,7 @@ body.imprimindo #printArea{display:block;width:1040px;margin:0 auto;padding:4px;
 .cdlg .btns{display:flex;gap:8px;flex-wrap:wrap}.cdlg .del{color:var(--bad)}
 .cerr{margin:0;color:var(--bad);font-size:13.5px;min-height:0}
 @media print{.ctb,.chint,.cdlg{display:none!important}}
+.plinha{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.plinha .btn{flex:none}
 #exBar{background:var(--amarelo);color:#16304F;font:600 14px var(--body);padding:8px 16px;text-align:center;position:sticky;top:0;z-index:30}
 #exBar[hidden]{display:none}
 #exBar button{margin-left:10px;font:700 13px var(--body);background:#16304F;color:#fff;border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
@@ -436,9 +437,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos alunos</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1798154134"></script>
-<script src="../js/estatisticas.js?v=1798154134"></script>
-<script>(function(){var V='1798154134';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1798156102"></script>
+<script src="../js/estatisticas.js?v=1798156102"></script>
+<script>(function(){var V='1798156102';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -464,9 +465,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798154134"></script>
-<script src="../js/visor.js?v=1798154134"></script>
-<script src="../js/miniaturas.js?v=1798154134"></script>
+<script src="../js/envio.js?v=1798156102"></script>
+<script src="../js/visor.js?v=1798156102"></script>
+<script src="../js/miniaturas.js?v=1798156102"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -980,7 +981,7 @@ CORD.OUT='#364FC7';
 const SIMLBL='Simulado · provas antigas da UFU · matéria atrasada';
 function paraBlocos(g){let id=1;return DS.flatMap(d=>g.dias[d].filter(b=>!['fixo','prepara'].includes(b.tipo)).map(b=>({id:id++,d,ini:b.ini,fim:b.fim,tipo:b.tipo,k:b.k||(b.tipo==='rev'?'REV':b.tipo==='sim'?'SIM':'OUT'),label:b.label})));}
 function fixosVis(p){const g=gerar(p);return DS.flatMap(d=>g.dias[d].filter(b=>b.tipo==='fixo'||b.tipo==='prepara').map(b=>({...b,d})));}
-function corBloco(b){if(b.tipo==='estudo'||b.tipo==='red')return `background:${CORD[b.k]||CORD.OUT};color:#fff`;return '';}
+function corBloco(b){if(b.tipo==='estudo'||b.tipo==='red')return `--bc:${CORD[b.k]||CORD.OUT};background:${CORD[b.k]||CORD.OUT};color:#fff`;return '';}
 function opcoesMateria(p){const LE=p.lingua&&p.lingua!=='Ainda não sei'?p.lingua:'Língua Estrangeira';
   return DISC.map(([k,n])=>[k,k==='LE'?LE:n]).concat([['RED','Redação'],['REV','Revisão'],['SIM','Simulado / provas antigas'],['OUT','Outro (escrever)']]);}
 function janelasDia(p,d){
@@ -1343,7 +1344,7 @@ function desenhaPlano0(P){
       return `<button class="pw${i===P.sel?' on':''}${i===P.cur?' cur':''}${p===100?' ok':''}" data-i="${i}"><b>S${i+1}</b><span>${dm(pData(x))}</span><i><em style="width:${p}%"></em></i>${i===P.cur?'<small>agora</small>':''}</button>`;}).join('')}</div><button class="pnav" id="pProx" aria-label="Próxima semana" ${P.sel===P.sem.length-1?'disabled':''}>›</button></div>
    ${P.lingua==='Francês'?'<p class="pend" style="margin:0">Francês: use os assuntos de leitura de Inglês e Espanhol como guia de estratégias; o Prof. Jazz orienta o material no encontro.</p>':''}
    ${grupos.length?'':`<div class="pvazio">${P.sel<P.cur?'Nesta semana não ficou nenhum assunto: o que não foi estudado foi reagendado para as próximas semanas ou retirado do plano.':'Nenhum assunto nesta semana.'}</div>`}
-   ${grupos.length?incidLegenda():''}
+   ${grupos.length?`<div class="plinha">${incidLegenda()}<button class="btn" data-impr>Imprimir a semana</button></div>`:''}
    <div class="pgrid">${grupos.map(g=>{const f=g.L.filter(x=>P.feito.has(x.id)).length,cor=CORD[g.k==='LE'?'LE':g.k],nb=nBlocos(g.k);
       return `<section class="pcard${f===g.L.length?' done':''}" style="--c:${cor}"><svg class="pdec" viewBox="0 0 240 240" aria-hidden="true" stroke="currentColor" fill="currentColor">${PDEC[g.k]}</svg>
         <header><span class="pic">${PICO[g.k]}</span><div><h3>${esc(g.n)}</h3><small>${f} de ${g.L.length} estudado${g.L.length>1?'s':''}</small></div><span class="pbar"><em style="width:${Math.round(100*f/g.L.length)}%"></em></span></header>
@@ -2051,9 +2052,10 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1798154134" defer></script>
-<script src="../js/gamificacao.js?v=1798154134" defer></script>
-<script src="../js/menu.js?v=1798154134" defer></script>
-<script src="../js/barras.js?v=1798154134" defer></script>
+<script src="../js/presenca.js?v=1798156102" defer></script>
+<script src="../js/gamificacao.js?v=1798156102" defer></script>
+<script src="../js/menu.js?v=1798156102" defer></script>
+<script src="../js/impressao.js?v=1798156102" defer></script>
+<script src="../js/barras.js?v=1798156102" defer></script>
 </body>
 </html>
