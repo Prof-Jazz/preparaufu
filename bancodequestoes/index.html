@@ -441,7 +441,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1798153750';var K='bqufu-recarga-';
+<script>(function(){var V='1798153839';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -467,8 +467,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798153750"></script>
-<script src="../js/qtexto.js?v=1798153750"></script>
+<script src="../js/envio.js?v=1798153839"></script>
+<script src="../js/qtexto.js?v=1798153839"></script>
 <script src="/js/vendor/jspdf-2.5.1.umd.min.js"></script>
 <script src="/js/vendor/jszip-3.10.1.min.js"></script>
 <script>
@@ -636,8 +636,8 @@ let RESP={},EMAIL_B='';const LETRAS=['A','B','C','D'],LETRAS5=['A','B','C','D','
 const nomeBanca=o=>o.bc==='E'||o.bc==='X'||o.bc==='D'?'ENEM':o.bc==='F'?'FUVEST':o.bc==='P'?'UNESP':o.bc==='C'?'UNICAMP':o.bc==='R'?'FAMERP':o.bc==='M'?'FAMEMA':o.bc==='J'?'UERJ':o.bc==='T'?'ITA':o.bc==='G'?'UFMG Seriado':'UFU';
 const MATB=d=>d==='Língua Portuguesa'?'Português':d;
 const MOTB=[['lacuna','Lacuna teórica','#E5484D'],['interpretacao','Interpretação','#EB6834'],['distracao','Distração','#C9A227'],['tempo','Gestão de tempo','#7B4FC9']];
-/* ícone 3D de cada disciplina; Literatura, Artes e Educação Física usam ícones emprestados até terem os próprios em img/icones */
-const ICOD={'Matemática':'matematica','Física':'fisica','Química':'quimica','Biologia':'biologia','Língua Portuguesa':'lingua_portuguesa','Literatura':'outros','História':'historia','Geografia':'geografia','Filosofia':'filosofia','Sociologia':'sociologia','Inglês':'lingua_estrangeira','Espanhol':'lingua_estrangeira','Artes':'imagem','Educação Física':'dias_estudados_sequencia'};
+/* ícone 3D de cada disciplina; Literatura e Artes usam ícones emprestados até terem os próprios em img/icones */
+const ICOD={'Matemática':'matematica','Física':'fisica','Química':'quimica','Biologia':'biologia','Língua Portuguesa':'lingua_portuguesa','Literatura':'outros','História':'historia','Geografia':'geografia','Filosofia':'filosofia','Sociologia':'sociologia','Inglês':'lingua_estrangeira','Espanhol':'lingua_estrangeira','Artes':'imagem','Educação Física':'educacao_fisica'};
 const CORD={'Matemática':'#D9480F','Física':'#1864AB','Química':'#5F3DC4','Biologia':'#2B8A3E','Língua Portuguesa':'#C92A2A','Literatura':'#A61E4D','História':'#7F4F24','Geografia':'#5C7A0A','Filosofia':'#495057','Sociologia':'#8C6500','Inglês':'#0B7285','Espanhol':'#0B7285','Artes':'#9C36B5','Educação Física':'#D99A00'};
 /* Disciplina de um nível só (Educação Física, pedido do Prof. Jazz, 24/12/2026): disciplina → assunto, sem subtópico; no JSON, t = s = assunto */
 const UMNIV=o=>o.d==='Educação Física';
@@ -1447,9 +1447,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798153750" defer></script>
-<script src="../js/menu.js?v=1798153750" defer></script>
-<script src="../js/barras.js?v=1798153750" defer></script>
+<script src="../js/presenca.js?v=1798153839" defer></script>
+<script src="../js/menu.js?v=1798153839" defer></script>
+<script src="../js/barras.js?v=1798153839" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
