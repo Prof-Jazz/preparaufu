@@ -434,7 +434,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1798151859';var K='bqufu-recarga-';
+<script>(function(){var V='1798151972';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -460,8 +460,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798151859"></script>
-<script src="../js/qtexto.js?v=1798151859"></script>
+<script src="../js/envio.js?v=1798151972"></script>
+<script src="../js/qtexto.js?v=1798151972"></script>
 <script src="/js/vendor/jspdf-2.5.1.umd.min.js"></script>
 <script src="/js/vendor/jszip-3.10.1.min.js"></script>
 <script>
@@ -785,7 +785,7 @@ function renderI(L){
     if(c.kind==='niv'){const v=nivDe(c.L),an=nivAnos(c.L),ex=ctx.d?null:nivExt(c.L);
       h+=`<section class="chart"><h3><i class="hi c"></i>${esc(c.title)}</h3><div class="nvk">${['F','M','D'].map(k=>`<div style="--c:${NIVC[k]}"><b>${pct(v[k],v.tot||1)}</b><span>${NIVN[k]}</span><small>${v[k]} quest${v[k]===1?'ão':'ões'}</small></div>`).join('')}</div>${barra(v)}
       ${ex?`<div class="nve"><p><span>Disciplina mais difícil</span><b>${esc(ex.dif[0])}</b><small>${Math.round(ex.dif[1]*100)}% são difíceis</small></p><p><span>Disciplina mais fácil</span><b>${esc(ex.fac[0])}</b><small>${Math.round(ex.fac[1]*100)}% são fáceis</small></p></div>`:''}
-      ${an.length>1?`<h4>Ano a ano</h4><div class="nva">${an.map(([a,x])=>`<div><b>${esc(a)}</b>${barra(x)}<small>${x.tot}</small></div>`).join('')}</div>`:''}<p class="note">Nível atribuído pela plataforma, questão a questão.</p></section>`;}
+      ${an.length>1?`<h4>Ano a ano</h4><div class="nva">${an.map(([a,x])=>`<div><b>${esc(a)}</b>${barra(x)}<small>${x.tot}</small></div>`).join('')}</div>`:''}</section>`;}
     else if(c.kind==='top'){h+=`<section class="chart"><h3><i class="hi a"></i>${esc(c.title)}</h3><ol class="rxt">${c.rows.map(([t,n,d],i)=>`<li style="--c:${CORD[d]||'#3A8CCB'}"><em>${i+1}</em><div><b>${esc(t)}</b><small>${esc(d)}</small></div><span class="t"><i style="width:${n/c.rows[0][1]*100}%"></i></span><strong>${pct(n,ctx.tot)}</strong><small class="q">${n} quest${n>1?'ões':'ão'}</small></li>`).join('')}</ol></section>`;}
     else if(c.kind==='cards'){h+=`<div class="rxs"><h3><i class="hi b"></i>${esc(c.title)}</h3><p class="note">As porcentagens de cada cartão são dentro ${c.por==='d'?'da própria disciplina':'do próprio tópico'}.</p></div><div class="rxg">${c.cards.map(x=>{const a=x.rows.slice(0,6),b=x.rows.slice(6),nb=b.reduce((z,r)=>z+r[1],0),tr=x.rows.slice(0,3).reduce((z,r)=>z+r[1],0),nome=c.por==='d'?'tópico':'subtópico';
         return `<article class="rxc" style="--c:${x.c}"><div class="hd"><div><h4>${esc(x.nm)}</h4><small>${x.rows.length} ${nome}${x.rows.length>1?'s':''}</small></div><div class="n"><b>${x.n}</b><small>${pct(x.n,ctx.tot)} ${c.por==='d'?'da prova':'da disciplina'}</small></div></div>
@@ -829,7 +829,7 @@ async function analysisPdf(defName){
       const w=(CW-8)/3;['F','M','D'].forEach((k,i)=>{const x=M+i*(w+4);doc.setFillColor(...hex(NIVC[k]));doc.roundedRect(x,F.y,1.6,10,.8,.8,'F');doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(34,35,34);doc.text(pct(v[k],v.tot),x+4,F.y+5);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(94,102,112);doc.text(`${NIVN[k]} · ${v[k]} quest${v[k]===1?'ão':'ões'}`,x+4,F.y+9.4);});F.y+=14;
       if(an.length>1)an.forEach(([a,x])=>{if(!x.tot)return;if(F.y+7>BOT)F.newPage();doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(34,35,34);doc.text(String(a),M,F.y+3.8);barN(M+14,F.y,CW-26,5,x);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(94,102,112);doc.text(String(x.tot),M+CW,F.y+3.8,{align:'right'});F.y+=6.5;});
       else{barN(M,F.y,CW,5,v);F.y+=6.5;}
-      doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(94,102,112);doc.text('Nível atribuído pela plataforma, questão a questão.',M,F.y+2.5);F.y+=9;continue;}
+      F.y+=5;continue;}
     if(c.kind==='cards'){F.newPage();tit(c.title);const g=6,w=(CW-g)/2,LIM=c.por==='d'?8:7,alt=x=>28+Math.min(x.rows.length,LIM)*5.6+(x.rows.length>LIM?5:0);
       for(let i=0;i<c.cards.length;i+=2){const par=c.cards.slice(i,i+2),H=Math.max(...par.map(alt));if(F.y+H>BOT)F.newPage();
         par.forEach((x,j)=>{const X=M+j*(w+g),Y=F.y;doc.setDrawColor(216,222,232);doc.setLineWidth(.25);doc.roundedRect(X,Y,w,H-3,2,2,'S');doc.setFillColor(...hex(x.c));doc.rect(X,Y+3,1.6,9,'F');
@@ -1426,9 +1426,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798151859" defer></script>
-<script src="../js/menu.js?v=1798151859" defer></script>
-<script src="../js/barras.js?v=1798151859" defer></script>
+<script src="../js/presenca.js?v=1798151972" defer></script>
+<script src="../js/menu.js?v=1798151972" defer></script>
+<script src="../js/barras.js?v=1798151972" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
