@@ -477,8 +477,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1798150663"></script>
-<script>(function(){var V='1798150663';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1798150993"></script>
+<script>(function(){var V='1798150993';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -504,8 +504,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798150663"></script>
-<script src="../js/visor.js?v=1798150663"></script>
+<script src="../js/envio.js?v=1798150993"></script>
+<script src="../js/visor.js?v=1798150993"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -525,7 +525,7 @@ const MATS=['Matemática','Física','Química','Biologia','Português','Literatu
 const REVG='Revisão geral';
 const SIMG='Simulado';
 const TERR=[['lacuna','Lacuna teórica','Não sabia o conteúdo','#E5484D'],['interpretacao','Interpretação','Entendeu errado o enunciado','#EB6834'],['distracao','Distração','Sabia, mas errou por desatenção','#C9A227'],['tempo','Gestão de tempo','Faltou tempo ou chutou','#7B4FC9']];
-const CORM={'Revisão geral':'#1BAF7A','Simulado':'#7B4FC9','Matemática':'#D9480F','Física':'#1864AB','Química':'#5F3DC4','Biologia':'#2B8A3E','Português':'#C92A2A','Literatura':'#A61E4D','Redação':'#C2255C','História':'#7F4F24','Geografia':'#5C7A0A','Filosofia':'#495057','Sociologia':'#8C6500','Inglês':'#0B7285','Espanhol':'#0B7285','Francês':'#0B7285','Artes':'#9C36B5'};
+const CORM={'Revisão geral':'#1BAF7A','Simulado':'#7B4FC9','Matemática':'#D9480F','Física':'#1864AB','Química':'#5F3DC4','Biologia':'#2B8A3E','Português':'#C92A2A','Literatura':'#A61E4D','Redação':'#C2255C','História':'#7F4F24','Geografia':'#5C7A0A','Filosofia':'#495057','Sociologia':'#8C6500','Inglês':'#0B7285','Espanhol':'#0B7285','Francês':'#0B7285','Artes':'#9C36B5','Educação Física':'#D99A00'};
 const PROVA=new Date(2027,3,4);
 const KEY='bqufu-sessao';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1865,8 +1865,8 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798150663" defer></script>
-<script src="../js/gamificacao.js?v=1798150663" defer></script>
-<script src="../js/menu.js?v=1798150663" defer></script>
+<script src="../js/presenca.js?v=1798150993" defer></script>
+<script src="../js/gamificacao.js?v=1798150993" defer></script>
+<script src="../js/menu.js?v=1798150993" defer></script>
 </body>
 </html>

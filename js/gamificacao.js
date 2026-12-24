@@ -21,7 +21,7 @@
     ['secreto','Baú Secreto','Conquistas escondidas. Descubra estudando.']];
   var ART={'Matemática':'da Matemática','Física':'da Física','Química':'da Química','Biologia':'da Biologia','História':'da História','Geografia':'da Geografia',
     'Português':'da Língua Portuguesa','Literatura':'da Literatura','Filosofia':'da Filosofia','Sociologia':'da Sociologia','Redação':'da Redação',
-    'Inglês':'do Inglês','Espanhol':'do Espanhol','Francês':'do Francês'};
+    'Inglês':'do Inglês','Espanhol':'do Espanhol','Francês':'do Francês','Artes':'de Artes','Educação Física':'da Educação Física'};
   var UNID={chama:['dia','dias'],ampulheta:['h','h'],escalada:['questão','questões'],fenix:['virada','viradas'],campus:['semana','semanas'],diad:['ponto','pontos'],aulas:['aula','aulas']};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function img(id,g){return '/img/trofeus/'+(g?'512':'256')+'/'+id+'.webp';}
