@@ -23,7 +23,7 @@ Retrato da plataforma em **24/12/2026** (o anterior era de 17/12). Serve para en
           ▼
  Supabase — projeto "banco-questoes-ufu" (ygdlbhoqyqjsqoyyfizk, us-east-2, Postgres 17)
  ├─ Auth: e-mail + senha; só cria conta quem está liberado (gatilho bloqueia_cadastro)
- ├─ Postgres: 56 tabelas, 113 funções, 134 regras de acesso, 17 gatilhos; RLS em TODAS as tabelas
+ ├─ Postgres: 56 tabelas, 115 funções, 134 regras de acesso, 17 gatilhos; RLS em TODAS as tabelas
  ├─ Storage: banco · materiais · caderno · capas · simulados · mentoria · apoio (só `capas` é público)
  └─ Sem Edge Functions, sem Realtime e sem cron: "ao vivo" é consulta periódica do navegador
           │
@@ -64,7 +64,7 @@ Retrato da plataforma em **24/12/2026** (o anterior era de 17/12). Serve para en
 | `/bancodequestoes/` | 198 | Banco (10 bancas + inéditas), responder, anotar, listas em PDF/Word, **raio-x (Análise de Incidência)**, erros reportados | bucket `banco`, `banco_resp`, `banco_anot`, `banco_erros` |
 | `/assessoria/` | 210 | Turmas: Perfil, Cronograma (gerador), Plano, Comportamento da turma, Alunos, Cadastro | `checkup`, `cronograma`, `plano_*`, `incidencia`, `allowed_emails` |
 | `/mentoria/` | 281 | Assessoria individual: as mesmas ferramentas + encontros, materiais, cobranças, raio-x do aluno | `mentorados`, `m_*`, `checkup`, `cronograma` |
-| `/aulas/` | 82 | Agenda (aulas ao vivo + planejamento do aluno) e Materiais | `aulas`, `agenda_estudos`, `pastas`, `arquivos` |
+| `/aulas/` | 82 | Agenda (aulas ao vivo + planejamento do aluno) e Materiais | `aulas_lista()`, `aulas`, `agenda_estudos`, `pastas`, `arquivos` |
 | `/minhasaulas/` | 85 | Videoaulas do YouTube, material da aula, avaliação e dúvidas | `va_*` |
 | `/atendimentos/` | 86 | Agenda de atendimentos da equipe | `atendimentos`, `atend_limites`, `livres_envios` |
 | `/apoio/` | 42 | Salinha de Apoio (chat de dúvidas, com foto e áudio) | `apoio_*` |
@@ -115,6 +115,7 @@ Mudar `sessoes` ou `banco_resp` mexe em todos os painéis, no ranking e nos trof
 ### Regras de acesso (padrão)
 - **Do aluno:** lê e grava só onde `email = eu_email()`; a equipe lê por `staff_ve(email)`.
 - **Conteúdo:** lê se liberado para a turma (`ve_turmas`, `ve_pasta`, `ve_arquivo`, `m_ve_pasta`, `va_ve`); só o professor grava.
+- **Aulas ao vivo:** o aluno não lê a tabela `aulas`; só `aulas_lista()` (link do Meet travado até 1 h antes).
 - **Sem escrita direta:** `trofeus_aluno`, `sp_envios`, `mensagens`, `presenca`, `apoio_posts` passam por função `security definer`.
 - Tabela nova: criar RLS e testar "o aluno salva o que é dele" e "não vê o dos outros".
 
@@ -170,7 +171,8 @@ JSONs no bucket `banco`, carregados juntos ao abrir a página (`iniciar()`); cad
 ## 7. Calendário das aulas (tabela `aulas`)
 
 - Jan–mar/2027: Matemática às **segundas, quartas e quintas**, 19h–20h30, um capítulo da apostila por aula (caps. 5 a 37, 04/01 a 25/03), um link de Meet por aula. Sem aula em 03/02 e no Carnaval (08 a 10/02). 29/03 a 01/04: só revisão. Prova: 04/04. SQL em `sql/agenda_matematica_2027.sql`.
-- **Pendência conhecida:** o gerador do Cronograma Semanal (`gerar0`, em `assessoria` e `mentoria`) e o aviso de choque de horário têm **segunda e quinta fixas no código** como dias de aula ao vivo; ainda não reservam as quartas.
+- **Link do Meet:** o aluno só recebe de **1 hora antes** do início até 1 hora depois do fim. A trava é no banco: a tabela `aulas` só é lida pela equipe; o aluno recebe tudo por `aulas_lista()` (página `/aulas/`), que devolve `link` nulo e `tem_link` fora do horário (`aula_link_aberto`). A página aberta busca de novo sozinha quando chega a hora. Tela nova que mostre aula: usar `aulas_lista()`, nunca devolver o link direto. SQL em `sql/aulas_link_1h.sql`.
+- **Dias da aula no Cronograma Semanal:** constante `DAULA` (`Seg`, `Qua`, `Qui`) em `assessoria` e `mentoria`; o gerador reserva 19h–20h30 nesses dias. `DAULA_REORG` diz em quais dias o cronograma **já salvo** se reorganiza sozinho ao ser aberto quando um bloco bate com a aula (a quarta espera o ok do Jazz). Na assessoria individual, `TURMA_AULAS=false`: não há bloco de aula ao vivo.
 
 ---
 

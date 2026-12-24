@@ -28,6 +28,7 @@
     return Promise.resolve(out).then(res,rej);};
   window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{user:{email:window.__EMAIL||'aluno@x.com'}}}}),signOut:async()=>({})},
     rpc:async(n,args)=>{const D=window.__DB;if(window.__RPC&&n in window.__RPC)return {data:window.__RPC[n]};D.msgs=D.msgs||[{id:1,minha:false,texto:'Oi! Bora estudar junto? 💪',criada:new Date(Date.now()-600000).toISOString()}];
+ if(n==='aulas_lista')return {data:(D.aulas||[]).map(x=>Object.assign({},x,{tem_link:!!x.link,link:(window.__PAPEL==='admin'||window.__LINK)?x.link:null}))};
  if(n==='admin_lista')return {data:[{email:'aluno@x.com',nome:'Aluna Teste',assessoria:true}]};
  if(n==='quem_online')return {data:[{uid:'u0',nome:'Aluna T.',estudando:false,eu:true,oculto:false},{uid:'u1',nome:'Emily S.',estudando:true,materia:'Química',tipo:'teoria,questoes',desde:new Date(Date.now()-42*60000).toISOString()},{uid:'u2',nome:'Pedro H.',estudando:true,materia:'Matemática',tipo:'questoes',desde:new Date(Date.now()-95*60000).toISOString()},{uid:'u3',nome:'Ana L.',estudando:false},{uid:'u4',nome:'Prof. Jazz',estudando:false}]};
  if(n==='nao_lidas')return {data:1};if(n==='meu_estado')return {data:[{uid:'u0',oculto:false}]};

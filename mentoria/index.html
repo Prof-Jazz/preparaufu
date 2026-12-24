@@ -437,9 +437,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden><span id="exTxt"></span> <button type="button" id="exPuro"></button> <button type="button" id="exSair">Voltar aos alunos</button><button type="button" id="exTroca" hidden></button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1798156102"></script>
-<script src="../js/estatisticas.js?v=1798156102"></script>
-<script>(function(){var V='1798156102';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1798156732"></script>
+<script src="../js/estatisticas.js?v=1798156732"></script>
+<script>(function(){var V='1798156732';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -465,9 +465,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798156102"></script>
-<script src="../js/visor.js?v=1798156102"></script>
-<script src="../js/miniaturas.js?v=1798156102"></script>
+<script src="../js/envio.js?v=1798156732"></script>
+<script src="../js/visor.js?v=1798156732"></script>
+<script src="../js/miniaturas.js?v=1798156732"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -556,6 +556,9 @@ function campo(f){
 const CAMPOS=S.flatMap(s=>s.f);
 const TIPOS=['Escola','Cursinho','Trabalho / estágio','Academia / esporte','Consulta médica','Fisioterapia','Psicólogo / terapia','Mentoria','Aula particular','Curso de idioma','Música / arte','Igreja','Deslocamento','Outro'];
 const DS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+/* dias da aula ao vivo do PREPARA UFU (19h–20h30). Mudou o dia da aula? Troque aqui, em assessoria e mentoria.
+   DAULA_REORG = dias em que o cronograma já salvo se reorganiza sozinho quando um bloco bate com a aula */
+const DAULA=['Seg','Qua','Qui'],DAULA_REORG=['Seg','Qui'];
 function fxLinha(v={}){const d=document.createElement('div');d.className='fxl';
   d.innerHTML=`<div class="fxt"><select class="fx-tipo" aria-label="Tipo de compromisso"><option value="">Tipo…</option>${TIPOS.map(t=>`<option${v.tipo===t?' selected':''}>${t}</option>`).join('')}</select><input type="text" class="fx-desc" placeholder="Detalhe (ex.: Colégio X, natação, Dra. Ana)" value="${esc(v.desc||'')}"><button type="button" class="fx-del" aria-label="Remover compromisso" title="Remover">✕</button></div>
   <div class="fxd">${DS.map(x=>`<label><input type="checkbox" value="${x}"${(v.dias||[]).includes(x)?' checked':''}> ${x}</label>`).join('')}</div>
@@ -831,7 +834,7 @@ function sono(p){const W=tmin(p.acorda)??420;let SL=tmin(p.dorme)??1380;
   return [W,SL];}
 function choques(p){const L=[];DS.forEach((d,i)=>{
   const ev=(p.fixos||[]).filter(x=>(x.dias||[]).includes(d)).map(x=>{const a=tmin(x.ini),b=tmin(x.fim);return a==null||b==null?null:{n:x.tipo.split(' / ')[0],a,b:b>a?b:1440};}).filter(Boolean);
-  if(TURMA_AULAS&&(d==='Seg'||d==='Qui'))ev.push({n:'a aula do PREPARA UFU',a:1140,b:1230});
+  if(TURMA_AULAS&&DAULA.includes(d))ev.push({n:'a aula do PREPARA UFU',a:1140,b:1230});
   for(let x=0;x<ev.length;x++)for(let y=x+1;y<ev.length;y++){const A=ev[x],B=ev[y];if(A.a<B.b&&B.a<A.b)
     L.push(`Choque de horário na ${DIAS[i].toLowerCase()}: ${A.n} (${hm(A.a)}–${hm(A.b)}) bate com ${B.n} (${hm(B.a)}–${hm(B.b)}).`);}});
   return L;}
@@ -845,7 +848,7 @@ function gerar0(p,aj,enxuto){
   DS.forEach(d=>out.dias[d]=[]);
   // blocos fixos exibidos
   DS.forEach(d=>{fixosDia(d).forEach(f=>out.dias[d].push({tipo:'fixo',ini:f.ini,fim:f.fim,label:f.label}));
-    if(TURMA_AULAS&&(d==='Seg'||d==='Qui'))out.dias[d].push({tipo:'prepara',ini:1140,fim:1230,label:'PREPARA UFU — aula ao vivo com o Prof. Jazz'});});
+    if(TURMA_AULAS&&DAULA.includes(d))out.dias[d].push({tipo:'prepara',ini:1140,fim:1230,label:'PREPARA UFU — aula ao vivo com o Prof. Jazz'});});
   // tempo livre por dia (seg a sáb)
   const cap={},livre={};
   const HD=horasDia(p);
@@ -854,10 +857,10 @@ function gerar0(p,aj,enxuto){
     L=L.map(([a,b])=>[Math.max(a,iniDia),Math.min(b,fimDia)]).filter(([a,b])=>b>a);
     L.sort((x,y)=>x[0]-y[0]);const M=[];L.forEach(x=>{const l=M[M.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else M.push([...x]);});L=M;
     const F=fixosDia(d);F.forEach(f=>L=subtrai(L,f.ini-15,f.fim+15));
-    if(d==='Seg'||d==='Qui')L=subtrai(L,1125,1245);
+    if(DAULA.includes(d))L=subtrai(L,1125,1245);
     const almocoBloq=F.find(f=>f.ini<780&&f.fim>720);const alm=almocoBloq&&almocoBloq.fim<=870?[almocoBloq.fim+15,almocoBloq.fim+75]:[720,780];
     L=subtrai(L,alm[0],alm[1]);L=subtrai(L,1110,1140);
-    livre[d]=L.map(([a,b])=>({a,b,prev:(d==='Seg'||d==='Qui')&&a===1245?'EX':null}));cap[d]=Math.round((HD[d]||0)*60);});
+    livre[d]=L.map(([a,b])=>({a,b,prev:DAULA.includes(d)&&a===1245?'EX':null}));cap[d]=Math.round((HD[d]||0)*60);});
   const dispTot=DS.slice(0,6).reduce((t,d)=>t+Math.min(cap[d],livre[d].reduce((a,iv)=>a+iv.b-iv.a,0)),0);
   const usado={};DS.forEach(d=>usado[d]=0);
   function achaIv(d,dur,grupo,relax){if(usado[d]+dur>cap[d])return null;let m=null;
@@ -992,18 +995,18 @@ function janelasDia(p,d){
   let L=marc.length?TURNOS.map((t,j)=>marc.includes(DIAS[i]+'|'+t)?[[360,720,1080][j],[720,1080,1440][j]]:null).filter(Boolean):[[0,1440]];
   L=L.map(([a,b])=>[Math.max(a,iniDia),Math.min(b,fimDia)]).filter(([a,b])=>b>a);
   F.forEach(([a,b])=>L=subtrai(L,a-15,b+15));
-  if(d==='Seg'||d==='Qui')L=subtrai(L,1125,1245);
+  if(DAULA.includes(d))L=subtrai(L,1125,1245);
   const ab=F.find(([a,b])=>a<780&&b>720);L=subtrai(L,...(ab&&ab[1]<=870?[ab[1]+15,ab[1]+75]:[720,780]));L=subtrai(L,1110,1140);
   return L;}
 function reorganizar(B,p){
   // só conta como conflito o que é rígido: sono, compromissos fixos e PREPARA (o aluno pode ter movido blocos para fora dos períodos marcados de propósito)
   const W=tmin(p.acorda)??420,SL=tmin(p.dorme)??1380,fimD=SL<=W+120?1440:SL;
   const dentro=b=>{if(b.ini<W||b.fim>fimD)return false;
-    if(TURMA_AULAS&&(b.d==='Seg'||b.d==='Qui')&&b.ini<1230&&b.fim>1140)return false;
+    if(TURMA_AULAS&&(DAULA_REORG.includes(b.d))&&b.ini<1230&&b.fim>1140)return false;
     return !(p.fixos||[]).some(x=>(x.dias||[]).includes(b.d)&&tmin(x.ini)!=null&&b.ini<(tmin(x.fim)>tmin(x.ini)?tmin(x.fim):1440)&&b.fim>tmin(x.ini));};
   const ok=B.filter(dentro),fora=B.filter(b=>!dentro(b));if(!fora.length)return {B,mov:0,rem:[]};
   const dias=DS;const res=[...ok];let mov=0;const rem=[];
-  const exDia=d=>res.filter(b=>b.d===d&&['MAT','FIS','QUI'].includes(b.k)).length+(TURMA_AULAS&&(d==='Seg'||d==='Qui')?1:0);
+  const exDia=d=>res.filter(b=>b.d===d&&['MAT','FIS','QUI'].includes(b.k)).length+(TURMA_AULAS&&DAULA.includes(d)?1:0);
   fora.forEach(b=>{const dur=b.fim-b.ini,i0=dias.indexOf(b.d);
     const ordem=dias.slice().sort((x,y)=>Math.abs(dias.indexOf(x)-i0)-Math.abs(dias.indexOf(y)-i0)).filter(d=>b.tipo==='sim'?d==='Dom':d!=='Dom');
     let achou=null;
@@ -1068,7 +1071,7 @@ function desenhar(st){
   const R={};B.forEach(b=>{const k=b.tipo==='rev'?'REV':b.tipo==='sim'?'SIM':(b.k==='OUT'?'OUT:'+b.label:b.k);(R[k]=R[k]||{n:b.tipo==='rev'?'Revisão':b.tipo==='sim'?'Simulado / provas antigas':b.label,k:b.k,v:0,min:0,tipo:b.tipo});R[k].v++;R[k].min+=b.fim-b.ini;});
   const ordem=Object.values(R).sort((a,b)=>b.min-a.min);const tot=ordem.reduce((s,x)=>s+x.min,0);
   const sw=x=>x.tipo==='rev'?'background:#fff;border:2px solid #868E96':x.tipo==='sim'?'background:#212529;border:2px solid var(--amarelo)':`background:${CORD[x.k]||CORD.OUT}`;
-  const resumo=`<table class="cr"><tr><th>Disciplina</th><th>Blocos na semana</th><th>Horas</th></tr>${ordem.map(x=>`<tr><td><i style="${sw(x)}"></i>${esc(x.n)}</td><td>${x.v}</td><td>${hfmt(x.min/60)}</td></tr>`).join('')}<tr class="tt"><td>Total de estudo na semana</td><td></td><td>${hfmt(tot/60)}</td></tr></table><p class="pend" style="margin:6px 0 0">As aulas ao vivo do PREPARA UFU (segunda e quinta, 19h–20h30) não contam como tempo de estudo: as suas horas de estudo são além delas.</p>`;
+  const resumo=`<table class="cr"><tr><th>Disciplina</th><th>Blocos na semana</th><th>Horas</th></tr>${ordem.map(x=>`<tr><td><i style="${sw(x)}"></i>${esc(x.n)}</td><td>${x.v}</td><td>${hfmt(x.min/60)}</td></tr>`).join('')}<tr class="tt"><td>Total de estudo na semana</td><td></td><td>${hfmt(tot/60)}</td></tr></table><p class="pend" style="margin:6px 0 0">As aulas ao vivo do PREPARA UFU (segunda, quarta e quinta, 19h–20h30) não contam como tempo de estudo: as suas horas de estudo são além delas.</p>`;
   const quem=st.info&&st.info.atualizado_por?(st.info.atualizado_por===ADMIN?(st.email===EXEMPLO?'você':'Prof. Jazz'):(st.info.atualizado_por===st.email?(st.quem==='prof'?'o aluno':'você'):st.info.atualizado_por===EMAIL?'você':(ASSNOMES[st.info.atualizado_por]?'assessor(a) '+ASSNOMES[st.info.atualizado_por].split(' ')[0]:'a assessoria'))):'';
   st.el.innerHTML=`${choques(st.p).map(a=>`<div class="caviso choque">${ICO3('alerta')} ${esc(a)} Não dá para estar nos dois ao mesmo tempo: corrija os compromissos no seu perfil de estudos.</div>`).join('')}${st.avisos.map(a=>`<div class="caviso">${esc(a)}</div>`).join('')}${(()=>{const L=opcoesMateria(st.p).filter(([k])=>GRUPO[k]&&!B.some(b=>b.k===k)).map(o=>o[1]);return L.length?`<div class="caviso">Atenção: ${esc(L.join(', '))} não aparece${L.length>1?'m':''} no cronograma. Toda matéria precisa aparecer pelo menos uma vez na semana.</div>`:'';})()}
    ${conf.size?'<div class="caviso">Há blocos se sobrepondo a outros compromissos (contorno vermelho). Arraste-os para outro horário.</div>':''}
@@ -2052,10 +2055,10 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mvenc b{font:800 18px var(--display)}.mvenc p{margin:4px 0 0;line-height:1.5}
 </style>
 
-<script src="../js/presenca.js?v=1798156102" defer></script>
-<script src="../js/gamificacao.js?v=1798156102" defer></script>
-<script src="../js/menu.js?v=1798156102" defer></script>
-<script src="../js/impressao.js?v=1798156102" defer></script>
-<script src="../js/barras.js?v=1798156102" defer></script>
+<script src="../js/presenca.js?v=1798156732" defer></script>
+<script src="../js/gamificacao.js?v=1798156732" defer></script>
+<script src="../js/menu.js?v=1798156732" defer></script>
+<script src="../js/impressao.js?v=1798156732" defer></script>
+<script src="../js/barras.js?v=1798156732" defer></script>
 </body>
 </html>

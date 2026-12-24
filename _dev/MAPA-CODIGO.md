@@ -30,10 +30,10 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 - **Telas e geradores (funções):** `desenhaFichaEnv`
 - **Guardado no navegador:** `bqufu-aviso-fechado-`, `bqufu-menu-mini-`, `bqufu-mnpre`, `bqufu-sig-v2`, `bqufu-tema-v2`, `bqufu-volta`
 
-### `/aulas/` · 82 KB
+### `/aulas/` · 84 KB
 - **Módulos:** `envio.js`, `impressao.js`, `menu.js`, `miniaturas.js`, `presenca.js`, `vendor/supabase-2.45.4.min.js`, `visor.js`
 - **Tabelas:** `agenda_estudos`, `arquivos`, `aulas`, `checkup`, `cronograma`, `gam_eventos`, `m_arquivos`, `m_pastas`, `m_plano`, `m_plano_remarcado`, `pastas`, `plano_itens`, `plano_remarcado`
-- **Funções do banco (RPC):** `email_permitido`, `is_allowed`, `meus_atendimentos`, `minhas_areas`
+- **Funções do banco (RPC):** `aulas_lista`, `email_permitido`, `is_allowed`, `meus_atendimentos`, `minhas_areas`
 - **Buckets:** `capas`, `materiais`
 - **Telas e geradores (funções):** `abreDia`, `abrePasta`, `desenhaAgenda`, `desenhaPastas`, `telaAgenda`, `telaMat`
 - **Guardado no navegador:** `bqufu-aviso-fechado-`, `bqufu-exemplo`, `bqufu-mentoria-puro`, `bqufu-mentoria-ver`, `bqufu-menu-mini-`, `bqufu-mnpre`, `bqufu-sig-v2`, `bqufu-tema-v2`, `bqufu-ver`, `bqufu-volta`
@@ -183,6 +183,7 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 | `atend_alunos` | /atendimentos/ |
 | `atend_lista` | /atendimentos/ |
 | `atend_visto` | js/presenca.js |
+| `aulas_lista` | /aulas/ |
 | `avatares_lista` | js/gamificacao.js |
 | `avatares_uid` | js/gamificacao.js |
 | `banco_erros_alertas` | js/presenca.js |

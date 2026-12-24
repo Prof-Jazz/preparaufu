@@ -229,7 +229,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Modo aluno exemplo — é assim que o aluno da turma <select id="exTurma"><option value="assessoria">Assessoria PREPARA UFU</option><option value="matematica">Curso de Matemática</option></select> vê esta página. <button type="button" id="exSair">Sair do modo exemplo</button></div>
 <main id="app"></main>
 
-<script>(function(){var V='1798156102';var K='bqufu-recarga-';
+<script>(function(){var V='1798156732';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -255,9 +255,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798156102"></script>
-<script src="../js/visor.js?v=1798156102"></script>
-<script src="../js/miniaturas.js?v=1798156102"></script>
+<script src="../js/envio.js?v=1798156732"></script>
+<script src="../js/visor.js?v=1798156732"></script>
+<script src="../js/miniaturas.js?v=1798156732"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -288,6 +288,11 @@ const ext=n=>(String(n).split('.').pop()||'').toLowerCase();
 const fic=n=>{const e=ext(n);const c=e==='pdf'?'pdf':['png','jpg','jpeg','gif','webp','svg','heic'].includes(e)?'img':['doc','docx','odt','txt'].includes(e)?'doc':['xls','xlsx','csv','ods'].includes(e)?'xls':['ppt','pptx','key','odp'].includes(e)?'ppt':['mp4','mov','avi','mkv','mp3','m4a'].includes(e)?'vid':'';return `<div class="fi ${c}">${esc((e||'arq').slice(0,4).toUpperCase())}</div>`;};
 const tags=t=>(t||[]).map(k=>{const x=TURMAS.find(z=>z[0]===k);return x?`<span class="tg ${x[2]}">${x[1]}</span>`:'';}).join('');
 const titulo=a=>a.titulo||(a.tipo==='aula'?(IS_ADMIN?'Aula prevista — clique para cadastrar':'Aula ao vivo · tema em breve'):(TIPOS.find(t=>t[0]===a.tipo)||['','Evento'])[1]);
+/* o link da aula ao vivo só chega ao aluno de 1 h antes até 1 h depois da aula; quem trava é o banco (aulas_lista em _dev/sql/aulas_link_1h.sql) */
+const agoraSP=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+function linkAberto(a){const t=h=>{const [y,m,d]=a.data.split('-').map(Number),[H,M]=h.split(':').map(Number);return new Date(y,m-1,d,H,M).getTime();};const n=agoraSP().getTime(),h=36e5;
+  const i=t(a.ini||'00:00')-h,f=(a.fim?t(a.fim):a.ini?t(a.ini)+2*h:t('23:59'))+h;return n>=i&&n<=f;}
+const horaLink=a=>{if(!a.ini)return '1 hora antes de começar';const [H,M]=a.ini.split(':').map(Number),x=(H*60+M+1380)%1440;return 'às '+hm(String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0'))+(a.data===HOJE?'':' do dia da aula')+', 1 hora antes de começar';};
 const linkOk=u=>/^https:\/\//i.test(u||'');
 const capaURL=p=>p?SB.storage.from('capas').getPublicUrl(p).data.publicUrl:'';
 async function prepCapa(file){const img=await createImageBitmap(file);const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;
@@ -331,9 +336,13 @@ function exemplo(t){EXT=t;PLANO_A=null;CRONO_A=[];try{t?sessionStorage.setItem('
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 const abas=on=>['tabAg','tabMat'].forEach(t=>$(t).classList.toggle('on',t===on));
 
+/* página aberta: quando chega a hora (ou passa), busca de novo para o botão aparecer sem o aluno recarregar */
+setInterval(()=>{if(IS_ADMIN||MENT_A||document.hidden||!$('tabAg').classList.contains('on')||document.querySelector('.dlg'))return;
+  if(AULAS.some(a=>a.tem_link&&linkAberto(a)!==!!a.link))carregar().then(desenhaAgenda).catch(()=>{});},30000);
 async function carregar(){
-  const [a,b,c]=await Promise.all([SB.from('aulas').select('*').order('data').order('ini',{nullsFirst:true}),SB.from('arquivos').select('*').order('criado_em'),SB.from('pastas').select('*').order('ordem').order('criado_em')]);
-  const err=a.error||b.error||c.error;if(err)throw err;AULAS=a.data||[];ARQ=(b.data||[]).sort((x,y)=>String(x.nome||'').localeCompare(String(y.nome||''),'pt',{numeric:true,sensitivity:'base'}));PASTAS=c.data||[];
+  const [a,b,c]=await Promise.all([SB.rpc('aulas_lista'),SB.from('arquivos').select('*').order('criado_em'),SB.from('pastas').select('*').order('ordem').order('criado_em')]);
+  const err=a.error||b.error||c.error;if(err)throw err;AULAS=a.data||[];if(EXT)AULAS=AULAS.map(x=>({...x,link:linkAberto(x)?x.link:null})); /* Ver como aluno: esconde como o banco esconde do aluno */
+  ARQ=(b.data||[]).sort((x,y)=>String(x.nome||'').localeCompare(String(y.nome||''),'pt',{numeric:true,sensitivity:'base'}));PASTAS=c.data||[];
   if(IS_ADMIN&&!EXT)await carregaMent();
   ATS=[];if(!IS_ADMIN){try{const ra=await SB.rpc('meus_atendimentos',(EXT||MVER_A)?{p_email:verEmail()}:{});ATS=(ra.data||[]).filter(x=>!x.cancelado);}catch(e){}}
   if(!IS_ADMIN){const r=await SB.from('agenda_estudos').select('*').eq('email',verReal()?verEmail():EMAIL).order('data').order('ini');MEUS=r.data||[];}
@@ -423,7 +432,7 @@ function desenhaAgenda(){
   const proxAt=ATS.filter(x=>new Date(x.fim)>new Date())[0];
   $('app').innerHTML=`${proxAt?cardAtend(proxAt):''}${prox?`<div class="prox"><div class="dt"><b>${parse(prox.data).getDate()}</b><span>${MESES[parse(prox.data).getMonth()].slice(0,3)}</span></div>
      <div class="inf"><div class="k">${prox.data===HOJE?'Hoje':'Próxima aula'} · ${DSEM[parse(prox.data).getDay()]}, ${esc(faixa(prox))}</div><h3>${esc(prox.titulo||'Aula ao vivo · tema em breve')}</h3><p>${prox.professor?'com '+esc(prox.professor):'PREPARA UFU'}</p></div>
-     <div class="act">${linkOk(prox.link)?`<a class="btn live" href="${esc(prox.link)}" target="_blank" rel="noopener" data-aov="${esc(prox.id)}" data-d="${esc(prox.data)}" data-i="${esc(prox.ini||'')}" data-f="${esc(prox.fim||'')}">Clique aqui para a aula ao vivo</a>`:'<span class="pend" style="color:#D6E6F5">O link da aula aparece aqui antes de começar.</span>'}<button class="btn" data-id="${prox.id}">Ver detalhes e materiais</button></div></div>`:''}
+     <div class="act">${linkOk(prox.link)?`<a class="btn live" href="${esc(prox.link)}" target="_blank" rel="noopener" data-aov="${esc(prox.id)}" data-d="${esc(prox.data)}" data-i="${esc(prox.ini||'')}" data-f="${esc(prox.fim||'')}">Clique aqui para a aula ao vivo</a>`:`<span class="pend" style="color:#D6E6F5">O link da aula aparece aqui ${horaLink(prox)}.</span>`}<button class="btn" data-id="${prox.id}">Ver detalhes e materiais</button></div></div>`:''}
    <div class="card"><div class="calh"><h2>${MESES[m]} <small>${y}</small></h2><div class="nav"><button class="hoje" id="mHoje">Hoje</button><button id="mAnt" aria-label="Mês anterior">‹</button><button id="mProx" aria-label="Próximo mês">›</button></div></div>
    ${IS_ADMIN?'<p class="pend" style="margin:-4px 0 12px">Clique numa aula para cadastrar o tema, o professor, o link do Meet, os materiais e as turmas. Clique num dia vazio para criar outro evento.</p>':''}
    <div class="cal">${['dom','seg','ter','qua','qui','sex','sáb'].map(d=>`<div class="dw">${d}</div>`).join('')}
@@ -536,7 +545,7 @@ function verEvento(a){if(!a)return;if(IS_ADMIN){editarEvento(a);return;}
   const d=parse(a.data);const L=ARQ.filter(f=>f.aula===a.id);
   const [dl]=dialogo(`<div class="top"><div><h3>${esc(titulo(a))}</h3><p>${DSEM[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}${faixa(a)?' · '+esc(faixa(a)):''}</p></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
    <div class="bd">${a.professor?`<p style="margin:0"><b>Professor:</b> ${esc(a.professor)}</p>`:''}${a.descricao?`<p style="margin:0;white-space:pre-wrap">${esc(a.descricao)}</p>`:''}
-   ${['aula','revisao','outro'].includes(a.tipo)?(linkOk(a.link)?`<a class="btn live" href="${esc(a.link)}" target="_blank" rel="noopener" style="align-self:flex-start" data-aov="${esc(a.id)}" data-d="${esc(a.data)}" data-i="${esc(a.ini||'')}" data-f="${esc(a.fim||'')}">Clique aqui para a aula ao vivo</a>`:'<p class="pend" style="margin:0">O link da aula ao vivo aparece aqui antes de a aula começar.</p>'):''}
+   ${['aula','revisao','outro'].includes(a.tipo)?(linkOk(a.link)?`<a class="btn live" href="${esc(a.link)}" target="_blank" rel="noopener" style="align-self:flex-start" data-aov="${esc(a.id)}" data-d="${esc(a.data)}" data-i="${esc(a.ini||'')}" data-f="${esc(a.fim||'')}">Clique aqui para a aula ao vivo</a>`:a.data<HOJE?'':`<p class="pend" style="margin:0">O link da aula ao vivo aparece aqui ${horaLink(a)}.</p>`):''}
    <div><h4 style="margin:0 0 8px;font:700 16px var(--display)">Materiais da aula</h4>${L.length?`<div class="arqs">${L.map(f=>linhaArq(f,false)).join('')}</div>`:'<p class="pend" style="margin:0">Nenhum material anexado ainda.</p>'}</div></div>`);
   ligaArqs(dl,()=>{});}
 function editarEvento(a,dia){const novoEv=!a;a=a||{data:dia,ini:'19:00',fim:'20:30',tipo:'aula',turmas:['assessoria','matematica']};
@@ -546,7 +555,7 @@ function editarEvento(a,dia){const novoEv=!a;a=a||{data:dia,ini:'19:00',fim:'20:
     <label class="f">Professor<input name="professor" type="text" value="${esc(a.professor||'')}" placeholder="ex.: Prof. Jazz"></label>
     <div class="row"><label class="f">Data<input name="data" type="date" value="${a.data}" required></label><label class="f">Início<input name="ini" type="time" value="${(a.ini||'').slice(0,5)}"></label><label class="f">Término<input name="fim" type="time" value="${(a.fim||'').slice(0,5)}"></label></div>
     <label class="f">Tipo<select name="tipo">${TIPOS.map(([k,n])=>`<option value="${k}"${a.tipo===k?' selected':''}>${n}</option>`).join('')}</select></label>
-    <label class="f">Link do Google Meet<input name="link" type="url" value="${esc(a.link||'')}" placeholder="https://meet.google.com/abc-defg-hij"><span class="pend" style="font-weight:400">Para o aluno aparece o botão “Clique aqui para a aula ao vivo”.</span></label>
+    <label class="f">Link do Google Meet<input name="link" type="url" value="${esc(a.link||'')}" placeholder="https://meet.google.com/abc-defg-hij"><span class="pend" style="font-weight:400">O aluno só vê o botão “Clique aqui para a aula ao vivo” a partir de 1 hora antes da aula.</span></label>
     <label class="f">Observações (opcional)<textarea name="descricao" placeholder="ex.: trazer a lista 3 impressa">${esc(a.descricao||'')}</textarea></label>
     <div class="f"><b style="font-size:14px">Liberar para as turmas</b><div class="chk">${TURMAS.map(([k,n])=>`<label><input type="checkbox" name="t_${k}"${(a.turmas||[]).includes(k)?' checked':''}> ${n}</label>`).join('')}</div></div>
     <div class="f"><b style="font-size:14px">Materiais da aula</b>${novoEv?'<p class="pend" style="margin:0">Salve o evento primeiro; depois é só abrir de novo para anexar materiais.</p>':`<div class="arqs" id="evArqs"></div><div id="evUp"></div>`}</div>
@@ -626,8 +635,8 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   try{const d=a.dataset.d,ini=new Date(d+'T'+(a.dataset.i||'00:00').slice(0,5)+':00'),fim=new Date(d+'T'+(a.dataset.f||'23:59').slice(0,5)+':00'),ag=new Date();
     if(ag>=new Date(ini.getTime()-30*60000)&&ag<=new Date(fim.getTime()+15*60000))SB.auth.getSession().then(r=>{const em=r&&r.data&&r.data.session&&(r.data.session.user.email||'').toLowerCase();if(em&&!sessionStorage.getItem('bqufu-exemplo'))SB.from('gam_eventos').insert({email:em,tipo:'ao_vivo',ref:String(a.dataset.aov)}).then(()=>{});});}catch(err){}});
 </script>
-<script src="../js/presenca.js?v=1798156102" defer></script>
-<script src="../js/menu.js?v=1798156102" defer></script>
-<script src="../js/impressao.js?v=1798156102" defer></script>
+<script src="../js/presenca.js?v=1798156732" defer></script>
+<script src="../js/menu.js?v=1798156732" defer></script>
+<script src="../js/impressao.js?v=1798156732" defer></script>
 </body>
 </html>
