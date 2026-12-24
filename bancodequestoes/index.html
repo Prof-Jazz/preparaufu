@@ -262,19 +262,28 @@ body.an .wrap{grid-template-columns:260px minmax(0,1fr)}
 .ring{width:64px;height:64px}.ring .rv{font:800 15px var(--display);fill:var(--ink)}
 .k-a .ring .rv{fill:#fff}
 .of{font:600 14px var(--body);color:var(--muted);font-style:normal}
-.kpi b.nm{font-size:20px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kpi b.nm{font-size:18.5px;overflow-wrap:anywhere;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ico.disc{background:linear-gradient(135deg,#DDDD24,#C9A227);color:#141A2E;font:800 20px var(--display)}.ico.dash{background:var(--soft);color:var(--muted);font:800 22px var(--display)}
 .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.16)}
 .rxh{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;padding:22px 24px;border-radius:20px;color:#fff;background:radial-gradient(700px 300px at 100% 0,#2c6ea6 0,transparent 65%),linear-gradient(120deg,#0f2147,#16304F);border-bottom:4px solid var(--amarelo)}
 .rxh span{font:700 12.5px var(--body);text-transform:uppercase;letter-spacing:.08em;color:#DDDD24}.rxh h2{margin:2px 0 4px;font:800 28px/1.15 var(--display);color:#fff}.rxh h2 em{font-style:normal;font-weight:600;color:#BFD6EE}.rxh p{margin:0;font-size:14.5px;color:#D6E6F5}
 .rxa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rxa .btn:not(.pri){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}.rxa .msg{color:#fff;text-transform:none;letter-spacing:0}.rxn{margin:0 0 14px}
 body.an #count{display:none}
+/* nível de dificuldade: rosca · colunas por ano · mais difícil e mais fácil */
+.ico.icd{background:none;width:62px;height:62px}.ico.icd .ico3d{width:60px;height:60px}
+.nvg{display:grid;gap:16px;margin-bottom:16px;grid-template-columns:minmax(0,1fr)}.nvg.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.nvg.n3{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr)}
+.nvc{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px;display:flex;flex-direction:column;min-width:0}.nvc h4{margin:0 0 10px;font:700 16px var(--display);display:flex;justify-content:space-between;align-items:baseline}.nvc h4 small{font:500 12.5px var(--body);color:var(--muted)}
+.nvdw{display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;justify-content:space-between}.nvd{width:176px;height:176px;display:block}.nvd .dn{font:800 30px var(--display);fill:var(--ink)}.nvd .dl{font:700 10px var(--body);letter-spacing:.1em;fill:var(--muted)}
+.nvl{width:100%;max-width:340px;display:flex;flex-direction:column;gap:9px}.nvl>div{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center}.nvl i{width:14px;height:14px;border-radius:5px;background:var(--c)}.nvl span{font-weight:700;font-size:14.5px;line-height:1.2}.nvl small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}.nvl b{font:800 20px var(--display);font-variant-numeric:tabular-nums}
+.nvy{display:flex;gap:12px;flex:1;min-height:270px;justify-content:space-around}.nvy.mt{gap:6px}.nvy>div{flex:1 1 0;min-width:0;max-width:58px;display:flex;flex-direction:column;align-items:stretch;gap:7px}.nvy span{flex:1;display:flex;flex-direction:column;gap:3px}.nvy i{display:grid;place-items:center;border-radius:7px;font:800 14px var(--display);font-style:normal;color:#0d1a26;min-height:4px}.nvy.mt i{font-size:12px;border-radius:5px}.nvy b{text-align:center;font:700 13px var(--body);color:var(--muted)}.nvy.mt b{font-size:12.5px}
+.nvg.n1 .nvdw{flex-direction:row;justify-content:center;gap:40px;flex-wrap:wrap}
+.nvts{display:grid;grid-template-rows:1fr 1fr;gap:16px;min-width:0}.nvt2{border-radius:18px;padding:16px 18px;color:#fff;display:flex;flex-direction:column;min-width:0;box-shadow:var(--shadow)}.nvt2.D{background:linear-gradient(135deg,#9F1239,#E11D48)}.nvt2.F{background:linear-gradient(135deg,#065F46,#0B8A62)}
+.nvt2>span{font:700 12px var(--body);text-transform:uppercase;letter-spacing:.07em;opacity:.92}.nvt2>b{font:800 21px/1.15 var(--display);margin-top:3px;overflow-wrap:anywhere}.nvt2 .p{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.nvt2 .p strong{font:800 36px/1 var(--display)}.nvt2 .p small{font-size:13px;line-height:1.25;opacity:.95}
+.nvt2 ol{list-style:none;margin:auto 0 0;padding:9px 0 0;display:flex;flex-direction:column;gap:4px;font-size:13.5px}.nvt2 li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px;border-top:1px solid rgba(255,255,255,.22);padding-top:4px}.nvt2 li *{font-style:normal;text-decoration:none}.nvt2 li em{opacity:.8}.nvt2 li i{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nvt2 li u{font-weight:700}
+@media (max-width:1180px){.nvg.n3{grid-template-columns:repeat(2,minmax(0,1fr))}.nvg.n3 .nvts{grid-column:1/-1;grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:900px){.nvg.n2,.nvg.n3{grid-template-columns:minmax(0,1fr)}.nvg .nvts{grid-column:auto}}@media (max-width:560px){.nvg.n3 .nvts,.nvts{grid-template-columns:minmax(0,1fr)}.nvy{gap:5px}.nvy.mt{gap:4px}}
 
 .hi.c{background:linear-gradient(#1BAF7A,#E8A317,#E5484D)}
-.nvk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.nvk>div{display:flex;flex-direction:column;padding:10px 12px;border-radius:12px;background:var(--soft);border-top:4px solid var(--c)}.nvk b{font:800 21px var(--display);font-variant-numeric:tabular-nums}.nvk span{font-weight:700;font-size:13.5px}.nvk small{color:var(--muted);font-size:12.5px}
 .nvb{display:flex;gap:2px;height:20px;border-radius:7px;overflow:hidden}.nvb i{display:grid;place-items:center;min-width:3px;font:700 11.5px var(--body);font-style:normal;color:#0d1a26;overflow:hidden}
-.nve{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}.nve p{margin:0;display:flex;flex-direction:column}.nve span,.nve small{font-size:12.5px;color:var(--muted)}.nve b{font:700 15.5px var(--display)}
-.chart h4{margin:14px 0 6px;font:700 14px var(--display)}.nva{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.nva>div{display:grid;grid-template-columns:40px 1fr 30px;gap:8px;align-items:center;font-size:13.5px}.nva .nvb{height:17px}.nva small{color:var(--muted);text-align:right}.nvb+.note{margin-top:10px}
 .rxs{margin:22px 0 12px}.rxs h3{font:800 21px var(--display);margin:0 0 3px;display:flex;align-items:center;gap:10px}.rxs .hi{width:12px;height:26px;border-radius:6px}
 .rxg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
 .rxc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px;min-width:0}
@@ -432,7 +441,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1798153319';var K='bqufu-recarga-';
+<script>(function(){var V='1798153750';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -458,8 +467,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798153319"></script>
-<script src="../js/qtexto.js?v=1798153319"></script>
+<script src="../js/envio.js?v=1798153750"></script>
+<script src="../js/qtexto.js?v=1798153750"></script>
 <script src="/js/vendor/jspdf-2.5.1.umd.min.js"></script>
 <script src="/js/vendor/jszip-3.10.1.min.js"></script>
 <script>
@@ -627,6 +636,8 @@ let RESP={},EMAIL_B='';const LETRAS=['A','B','C','D'],LETRAS5=['A','B','C','D','
 const nomeBanca=o=>o.bc==='E'||o.bc==='X'||o.bc==='D'?'ENEM':o.bc==='F'?'FUVEST':o.bc==='P'?'UNESP':o.bc==='C'?'UNICAMP':o.bc==='R'?'FAMERP':o.bc==='M'?'FAMEMA':o.bc==='J'?'UERJ':o.bc==='T'?'ITA':o.bc==='G'?'UFMG Seriado':'UFU';
 const MATB=d=>d==='Língua Portuguesa'?'Português':d;
 const MOTB=[['lacuna','Lacuna teórica','#E5484D'],['interpretacao','Interpretação','#EB6834'],['distracao','Distração','#C9A227'],['tempo','Gestão de tempo','#7B4FC9']];
+/* ícone 3D de cada disciplina; Literatura, Artes e Educação Física usam ícones emprestados até terem os próprios em img/icones */
+const ICOD={'Matemática':'matematica','Física':'fisica','Química':'quimica','Biologia':'biologia','Língua Portuguesa':'lingua_portuguesa','Literatura':'outros','História':'historia','Geografia':'geografia','Filosofia':'filosofia','Sociologia':'sociologia','Inglês':'lingua_estrangeira','Espanhol':'lingua_estrangeira','Artes':'imagem','Educação Física':'dias_estudados_sequencia'};
 const CORD={'Matemática':'#D9480F','Física':'#1864AB','Química':'#5F3DC4','Biologia':'#2B8A3E','Língua Portuguesa':'#C92A2A','Literatura':'#A61E4D','História':'#7F4F24','Geografia':'#5C7A0A','Filosofia':'#495057','Sociologia':'#8C6500','Inglês':'#0B7285','Espanhol':'#0B7285','Artes':'#9C36B5','Educação Física':'#D99A00'};
 /* Disciplina de um nível só (Educação Física, pedido do Prof. Jazz, 24/12/2026): disciplina → assunto, sem subtópico; no JSON, t = s = assunto */
 const UMNIV=o=>o.d==='Educação Física';
@@ -726,17 +737,22 @@ const agrupa=(L,k)=>{const g={};L.forEach(o=>(g[o[k]]=g[o[k]]||[]).push(o));retu
 const cartoes=(L,k,sub)=>{const g=agrupa(L,k);return contaK(L,k).map(([nm,n],i)=>({nm,n,rows:contaK(g[nm],sub),niv:nivDe(g[nm]),c:k==='d'?(CORD[nm]||'#3A8CCB'):PAL[i%PAL.length]}));};
 const topGeral=(L,q)=>{const g={};L.forEach(o=>{const x=o.d+SEP+o.t;g[x]=(g[x]||0)+1;});return Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,q).map(([x,n])=>{const [d,t]=x.split(SEP);return [t,n,d];});};
 const nivAnos=L=>Object.entries(agrupa(L,'a')).sort((a,b)=>b[0]-a[0]).map(([a,x])=>[a,nivDe(x)]);
-const nivExt=L=>{const G=Object.entries(agrupa(L,'d')).map(([d,x])=>[d,nivDe(x)]).filter(([,v])=>v.tot>=10);if(G.length<2)return null;const f=k=>G.slice().sort((a,b)=>b[1][k]/b[1].tot-a[1][k]/a[1].tot)[0];const a=f('D'),b=f('F');return {dif:[a[0],a[1].D/a[1].tot],fac:[b[0],b[1].F/b[1].tot]};};
+/* ranking de dificuldade: por disciplina (prova inteira), por tópico (disciplina) ou por subtópico (tópico); só entra quem tem questões suficientes para comparar */
+const nivRank=(L,k,min)=>{const G=Object.entries(agrupa(L,k)).map(([d,x])=>[d,nivDe(x)]).filter(([,v])=>v.tot>=min);if(G.length<4)return null;
+  const f=z=>G.map(([d,v])=>[d,v[z]/v.tot,v[z],v.tot]).sort((a,b)=>b[1]-a[1]||b[3]-a[3]).slice(0,3).filter(x=>x[1]>0);const D=f('D'),F=f('F');return D.length&&F.length?{D,F}:null;};
+const NIVG={F:['#34D399','#0EA371'],M:['#FBBF24','#F08C00'],D:['#FB7185','#E11D48']};
+function nivDonut(v){const R=70,C=2*Math.PI*R,n=['F','M','D'].filter(k=>v[k]),gap=n.length>1?5:0;let a=0;
+  return `<svg viewBox="0 0 200 200" class="nvd" role="img" aria-label="${n.map(k=>NIVN[k]+' '+pct(v[k],v.tot)).join(', ')}"><defs>${n.map(k=>`<linearGradient id="nv${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${NIVG[k][0]}"/><stop offset="1" stop-color="${NIVG[k][1]}"/></linearGradient>`).join('')}</defs>${n.map(k=>{const f=v[k]/v.tot*C,o=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="url(#nv${k})" stroke-width="26" stroke-dasharray="${Math.max(f-gap,1)} ${C}" stroke-dashoffset="${-a}" transform="rotate(-90 100 100)"/>`;a+=f;return o;}).join('')}<text x="100" y="103" text-anchor="middle" class="dn">${v.tot.toLocaleString('pt-BR')}</text><text x="100" y="121" text-anchor="middle" class="dl">QUESTÕES</text></svg>`;}
 function analysis(L){L=L.filter(o=>INCB_NOME[o.bc]&&(o.bc!=='U'||(o.a>=2015&&o.p!=='2022-2C'))); /* a prova cancelada de 2022.2 não entra na incidência */ /* incidência = só provas oficiais da UFU de 2015 em diante (das provas antigas só entraram as questões que passaram na triagem) */
   const tot=L.length,cnt=k=>{const c={};L.forEach(o=>c[o[k]]=(c[o[k]]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]);};
   const dd=discSel(),d=dd.length===1?dd[0]:'',tt=topSel(),t=d&&tt.length===1?msNome(tt[0]):'',anos=anoSel().map(String).sort();
-  const ctx={tot,d,t,anos:anos.length?anos.join(', '):(L.length?Math.min(...L.map(o=>o.a))+' a '+Math.max(...L.map(o=>o.a)):''),banca:(()=>{const bs=Object.keys(INCB_NOME).filter(k=>L.some(o=>o.bc===k)).map(k=>INCB_NOME[k]);return bs.length===Object.keys(INCB_NOME).length?'todas as bancas':bs.length>1&&bs.every(x=>/^ENEM /.test(x))?'ENEM ('+listaE(['regular','reaplicação','digital'].filter(x=>bs.includes('ENEM '+x)))+')':listaE(bs);})(),niveis:nivSel().map(k=>LV[k]).join(', ')};
+  const ctx={tot,d,t,anos:anos.length?anos.join(', '):(L.length?[...new Set([Math.min(...L.map(o=>o.a)),Math.max(...L.map(o=>o.a))])].join(' a '):''),banca:(()=>{const bs=Object.keys(INCB_NOME).filter(k=>L.some(o=>o.bc===k)).map(k=>INCB_NOME[k]);return bs.length===Object.keys(INCB_NOME).length?'todas as bancas':bs.length>1&&bs.every(x=>/^ENEM /.test(x))?'ENEM ('+listaE(['regular','reaplicação','digital'].filter(x=>bs.includes('ENEM '+x)))+')':listaE(bs);})(),niveis:nivSel().map(k=>LV[k]).join(', ')};
   const charts=[];
-  if(!d){charts.push({title:'Nível de dificuldade',kind:'niv',L});
+  if(!d){charts.push({title:'Nível de dificuldade',kind:'niv',L,por:'d',min:10});
     charts.push({title:'O que mais cai em cada disciplina',kind:'cards',por:'d',cards:cartoes(L,'d','t')});}
-  else if(L.every(UMNIV)){if(!t)charts.push({title:'Assuntos mais cobrados',kind:'donut',rows:cnt('t')});charts.push({title:'Questões por ano',kind:'bars',rows:cnt('a').map(([k,n])=>[String(k),n]).sort((a,b)=>b[0]-a[0])});charts.push({title:'Nível de dificuldade',kind:'niv',L});}
-  else if(!t){charts.push({title:'Tópicos mais cobrados',kind:'donut',rows:cnt('t')});charts.push({title:'Nível de dificuldade',kind:'niv',L});charts.push({title:'Os subtópicos de cada tópico',kind:'cards',por:'t',d,cards:cartoes(L,'t','s')});charts.push({title:'Subtópicos mais cobrados da disciplina',kind:'bars',rows:cnt('s').slice(0,12)});}
-  else{charts.push({title:'Subtópicos mais cobrados em '+t,kind:'bars',rows:cnt('s').slice(0,20)});charts.push({title:'Nível de dificuldade',kind:'niv',L});}
+  else if(L.every(UMNIV)){if(!t)charts.push({title:'Assuntos mais cobrados',kind:'donut',rows:cnt('t')});charts.push({title:'Questões por ano',kind:'bars',rows:cnt('a').map(([k,n])=>[String(k),n]).sort((a,b)=>b[0]-a[0])});charts.push({title:'Nível de dificuldade',kind:'niv',L,por:t?'':'t',min:5});}
+  else if(!t){charts.push({title:'Tópicos mais cobrados',kind:'donut',rows:cnt('t')});charts.push({title:'Nível de dificuldade',kind:'niv',L,por:'t',min:5});charts.push({title:'Os subtópicos de cada tópico',kind:'cards',por:'t',d,cards:cartoes(L,'t','s')});charts.push({title:'Subtópicos mais cobrados da disciplina',kind:'bars',rows:cnt('s').slice(0,12)});}
+  else{charts.push({title:'Subtópicos mais cobrados em '+t,kind:'bars',rows:cnt('s').slice(0,20)});charts.push({title:'Nível de dificuldade',kind:'niv',L,por:'s',min:5});}
   return {ctx,charts,L};
 }
 function donutSVG(rows,tot){
@@ -770,21 +786,23 @@ function renderI(L){
   if(!analysis(L).L.length){$('viewI').innerHTML='<div class="empty">Nenhuma questão de prova oficial com esses filtros (as inéditas não entram na análise).</div>';return;}
   const A=analysis(L);lastAnalysis=A;const {ctx}=A;
   const ring=(f,c,lab)=>{const r=26,C=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" class="rv">${lab}</text></svg>`;};
-  const K=kpiData(L,ctx);
+  const K=kpiData(A.L,ctx);
   const card=(k,c)=>k.v?`<div class="kpi">${ring(k.f,c,Math.round(k.f*100)+'%')}<div><span>${k.l}</span><b class="nm" title="${esc(k.v)}">${esc(k.v)}</b><small>${k.x?esc(k.x)+' · '+pct(k.n,ctx.tot):pct(k.n,ctx.tot)+' das questões'} · ${k.n} quest${k.n>1?'ões':'ão'}</small></div></div>`
     :`<div class="kpi"><span class="ico dash">—</span><div><span>${k.l}</span><b class="nm">—</b><small>${k.hint}</small></div></div>`;
   const nd=new Set(A.L.map(o=>o.d)).size,ntp=new Set(A.L.map(o=>o.d+SEP+o.t)).size,irD=d=>{MS.fDisc.sel.clear();if(d)MS.fDisc.sel.add(d);msLista(MS.fDisc);msLimpa();cascade();render();window.scrollTo({top:0,behavior:'smooth'});};
   let h=`<div class="rxh"><div><span>${ctx.d?'Raio-x da disciplina':'Raio-x da prova'}</span><h2>${ctx.d?esc(ctx.d)+(ctx.t?' <em>› '+esc(ctx.t)+'</em>':''):esc(ctx.banca)}</h2><p>${ctx.d?esc(ctx.banca)+' · ':''}${esc(ctx.anos)}${ctx.d?'':` · ${nd} disciplina${nd>1?'s':''} · ${ntp} tópicos`}</p></div><div class="rxa">${ctx.d?'<button class="btn" id="rxVolta">‹ Ver a prova inteira</button>':''}<button class="btn pri" id="anPdf">Baixar em PDF</button><span class="msg" id="anMsg" role="status"></span></div></div><div class="kpis"><div class="kpi k-a"><span class="ico">${ICO3('questoes_analisadas')}</span><div><span>Questões analisadas</span><b>${ctx.tot}</b><small>${esc(ctx.anos)}</small></div></div>
-  ${ctx.d?`<div class="kpi"><span class="ico disc">${esc(ctx.d.slice(0,2).toUpperCase())}</span><div><span>Disciplina</span><b class="nm">${esc(ctx.d)}</b><small>filtro escolhido</small></div></div>`:card(K.d,'#EB6834')}
+  ${ctx.d?`<div class="kpi"><span class="ico icd">${ICO3(ICOD[ctx.d]||'outros')}</span><div><span>Disciplina</span><b class="nm">${esc(ctx.d)}</b><small>filtro escolhido</small></div></div>`:card(K.d,'#EB6834')}
   ${card(K.t,'#3A8CCB')}${card(K.s,K.s.c||'#DDDD24')}</div>
   <p class="note rxn">O raio-x segue os filtros da esquerda: banca, ano, dificuldade e disciplina. ${ctx.d?'':'Clique em “Ver subtópicos” para abrir uma disciplina.'}</p>`;
   const barra=v=>v.tot?`<span class="nvb" role="img" aria-label="${['F','M','D'].map(k=>NIVN[k]+' '+pct(v[k],v.tot)).join(', ')}">${['F','M','D'].filter(k=>v[k]).map(k=>`<i style="flex:${v[k]};background:${NIVC[k]}" title="${NIVN[k]}: ${v[k]} (${pct(v[k],v.tot)})">${v[k]/v.tot>=.1?Math.round(v[k]/v.tot*100)+'%':''}</i>`).join('')}</span>`:'';
   const lin=(x,c)=>([k,n])=>`<div class="rxl"><span class="a" title="${esc(k)}">${esc(k)}</span><b>${pct(n,x.n)}</b><small>${n}</small><span class="t"><i style="width:${Math.max(n/x.rows[0][1]*100,2)}%;background:linear-gradient(90deg,${lighten(c,.35)},${c})"></i></span></div>`;
   A.charts.forEach(c=>{
-    if(c.kind==='niv'){const v=nivDe(c.L),an=nivAnos(c.L),ex=ctx.d?null:nivExt(c.L);
-      h+=`<section class="chart"><h3><i class="hi c"></i>${esc(c.title)}</h3><div class="nvk">${['F','M','D'].map(k=>`<div style="--c:${NIVC[k]}"><b>${pct(v[k],v.tot||1)}</b><span>${NIVN[k]}</span><small>${v[k]} quest${v[k]===1?'ão':'ões'}</small></div>`).join('')}</div>${barra(v)}
-      ${ex?`<div class="nve"><p><span>Disciplina mais difícil</span><b>${esc(ex.dif[0])}</b><small>${Math.round(ex.dif[1]*100)}% são difíceis</small></p><p><span>Disciplina mais fácil</span><b>${esc(ex.fac[0])}</b><small>${Math.round(ex.fac[1]*100)}% são fáceis</small></p></div>`:''}
-      ${an.length>1?`<h4>Ano a ano</h4><div class="nva">${an.map(([a,x])=>`<div><b>${esc(a)}</b>${barra(x)}<small>${x.tot}</small></div>`).join('')}</div>`:''}</section>`;}
+    if(c.kind==='niv'){const v=nivDe(c.L),an=nivAnos(c.L).filter(x=>x[1].tot).reverse(),rk=c.por?nivRank(c.L,c.por,c.min):null,oq={d:'Disciplina',t:'Tópico',s:'Subtópico'}[c.por];if(!v.tot)return;
+      const tile=(k,R,l)=>`<div class="nvt2 ${k}"><span>${l}</span><b title="${esc(R[0][0])}">${esc(R[0][0])}</b><div class="p"><strong>${Math.round(R[0][1]*100)}%</strong><small>das questões<br>são ${k==='D'?'difíceis':'fáceis'}</small></div>${R.length>1?`<ol>${R.slice(1).map((x,i)=>`<li><em>${i+2}º</em><i>${esc(x[0])}</i><u>${Math.round(x[1]*100)}%</u></li>`).join('')}</ol>`:''}</div>`;
+      h+=`<div class="rxs"><h3><i class="hi c"></i>${esc(c.title)}</h3></div><div class="nvg n${1+(an.length>1)+(rk?1:0)}">
+      <section class="nvc"><h4>Distribuição</h4><div class="nvdw">${nivDonut(v)}<div class="nvl">${['F','M','D'].map(k=>`<div style="--c:${NIVG[k][1]}"><i></i><span>${NIVN[k]}<small>${v[k].toLocaleString('pt-BR')} quest${v[k]===1?'ão':'ões'}</small></span><b>${pct(v[k],v.tot)}</b></div>`).join('')}</div></div></section>
+      ${an.length>1?`<section class="nvc"><h4>Ano a ano <small>% das questões</small></h4><div class="nvy${an.length>7?' mt':''}">${an.map(([a,x])=>`<div title="${esc(a)}: ${['F','M','D'].map(k=>NIVN[k]+' '+pct(x[k],x.tot)).join(', ')}"><span>${['D','M','F'].filter(k=>x[k]).map(k=>`<i style="flex:${x[k]};background:linear-gradient(${NIVG[k][0]},${NIVG[k][1]})">${x[k]/x.tot>=.09?Math.round(x[k]/x.tot*100):''}</i>`).join('')}</span><b>${an.length>7?'’'+String(a).slice(2):esc(a)}</b></div>`).join('')}</div></section>`:''}
+      ${rk?`<div class="nvts">${tile('D',rk.D,oq+' mais difícil')}${tile('F',rk.F,oq+' mais fácil')}</div>`:''}</div>`;}
     else if(c.kind==='cards'){h+=`<div class="rxs"><h3><i class="hi b"></i>${esc(c.title)}</h3><p class="note">As porcentagens de cada cartão são dentro ${c.por==='d'?'da própria disciplina':'do próprio tópico'}.</p></div><div class="rxg">${c.cards.map(x=>{const a=x.rows.slice(0,6),b=x.rows.slice(6),nb=b.reduce((z,r)=>z+r[1],0),tr=x.rows.slice(0,3).reduce((z,r)=>z+r[1],0),nome=c.por==='d'?'tópico':'subtópico';
         return `<article class="rxc" style="--c:${x.c}"><div class="hd"><div><h4>${esc(x.nm)}</h4><small>${x.rows.length} ${nome}${x.rows.length>1?'s':''}</small></div><div class="n"><b>${x.n}</b><small>${pct(x.n,ctx.tot)} ${c.por==='d'?'da prova':'da disciplina'}</small></div></div>
         <div class="ls">${a.map(lin(x,x.c)).join('')}${b.length?`<details><summary>Mais ${b.length} ${nome}${b.length>1?'s':''} <small>${pct(nb,x.n)}</small></summary>${b.map(lin(x,x.c)).join('')}</details>`:''}</div>
@@ -822,11 +840,17 @@ async function analysisPdf(defName){
   const corta=(t,w)=>{if(doc.getTextWidth(t)<=w)return t;while(t.length>3&&doc.getTextWidth(t+'…')>w)t=t.slice(0,-1);return t.trimEnd()+'…';};
   const tit=t=>{doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.setTextColor(34,35,34);doc.text(t,M,F.y+4);doc.setFillColor(221,221,36);doc.rect(M,F.y+6,18,1,'F');F.y+=11;};
   for(const c of A.charts){
-    if(c.kind==='niv'){const v=nivDe(c.L),an=nivAnos(c.L),nec=30+(an.length>1?an.length*6.5+6:0);if(!v.tot)continue;if(F.y+Math.min(nec,110)>BOT)F.newPage();tit(c.title);
-      const w=(CW-8)/3;['F','M','D'].forEach((k,i)=>{const x=M+i*(w+4);doc.setFillColor(...hex(NIVC[k]));doc.roundedRect(x,F.y,1.6,10,.8,.8,'F');doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(34,35,34);doc.text(pct(v[k],v.tot),x+4,F.y+5);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(94,102,112);doc.text(`${NIVN[k]} · ${v[k]} quest${v[k]===1?'ão':'ões'}`,x+4,F.y+9.4);});F.y+=14;
-      if(an.length>1)an.forEach(([a,x])=>{if(!x.tot)return;if(F.y+7>BOT)F.newPage();doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(34,35,34);doc.text(String(a),M,F.y+3.8);barN(M+14,F.y,CW-26,5,x);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(94,102,112);doc.text(String(x.tot),M+CW,F.y+3.8,{align:'right'});F.y+=6.5;});
-      else{barN(M,F.y,CW,5,v);F.y+=6.5;}
-      F.y+=5;continue;}
+    if(c.kind==='niv'){const v=nivDe(c.L),an=nivAnos(c.L).filter(x=>x[1].tot).reverse(),rk=c.por?nivRank(c.L,c.por,c.min):null,oq={d:'DISCIPLINA',t:'TÓPICO',s:'SUBTÓPICO'}[c.por];if(!v.tot)continue;const H=62;if(F.y+H+11>BOT)F.newPage();tit(c.title);
+      const y0=F.y,temA=an.length>1,wD=56,wR=rk?54:0,wA=CW-wD-wR-(rk?6:0)-6;doc.setDrawColor(216,222,232);doc.setLineWidth(.25);doc.roundedRect(M,y0,wD,H,2.5,2.5,'S');
+      const sv=nivDonut(v).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" ').replace('class="dn"','font-family="Helvetica" font-weight="800" font-size="30" fill="#141A2E"').replace('class="dl"','font-family="Helvetica" font-weight="700" font-size="10" letter-spacing="1" fill="#5C6380"');
+      doc.addImage(await svgToPng(sv,500),'PNG',M+wD/2-18,y0+2,36,36);
+      ['F','M','D'].forEach((k,i)=>{const y=y0+44+i*6.4;doc.setFillColor(...hex(NIVG[k][1]));doc.roundedRect(M+5,y-3,3.6,3.6,.9,.9,'F');doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(34,35,34);doc.text(NIVN[k],M+11,y);doc.setFont('helvetica','bold');doc.text(pct(v[k],v.tot),M+wD-5,y,{align:'right'});});
+      if(temA){const X=M+wD+6;doc.setDrawColor(216,222,232);doc.roundedRect(X,y0,wA,H,2.5,2.5,'S');doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(34,35,34);doc.text('Ano a ano (%)',X+4,y0+6);
+        const st=(wA-8)/an.length,bw=Math.min(st-1.4,12),hb=H-18;an.forEach(([a,x],i)=>{const cx=X+4+st*(i+.5);let y=y0+10;['D','M','F'].forEach(k=>{const z=hb*x[k]/x.tot;if(!z)return;doc.setFillColor(...hex(NIVG[k][1]));doc.roundedRect(cx-bw/2,y,bw,Math.max(z-.5,.4),.8,.8,'F');if(z>5){doc.setFont('helvetica','bold');doc.setFontSize(bw<7?6.5:8);doc.setTextColor(...(k==='M'?[34,35,34]:[255,255,255]));doc.text(String(Math.round(x[k]/x.tot*100)),cx,y+z/2+1,{align:'center'});}y+=z;});
+          doc.setFont('helvetica','normal');doc.setFontSize(bw<7?6.5:8);doc.setTextColor(94,102,112);doc.text(an.length>7?"'"+String(a).slice(2):String(a),cx,y0+H-3.5,{align:'center'});});}
+      if(rk)[['D',rk.D,'MAIS DIFÍCIL','difíceis',[190,24,70]],['F',rk.F,'MAIS FÁCIL','fáceis',[6,120,85]]].forEach(([k,R,l,q,cor],i)=>{const h=(H-4)/2,X=temA?M+CW-wR:M+wD+6,y=y0+i*(h+4);doc.setFillColor(...cor);doc.roundedRect(X,y,wR,h,2.5,2.5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.text(oq+' '+l,X+4,y+5.5);
+        doc.setFontSize(11);doc.text(corta(R[0][0],wR-20),X+4,y+12);doc.setFontSize(14);doc.text(Math.round(R[0][1]*100)+'%',X+wR-4,y+12,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.text('das questões são '+q,X+4,y+16.3);R.slice(1).forEach((x,n)=>{doc.text(corta(`${n+2}º ${x[0]}`,wR-18),X+4,y+21.3+n*4.2);doc.text(Math.round(x[1]*100)+'%',X+wR-4,y+21.3+n*4.2,{align:'right'});});});
+      F.y=y0+H+8;continue;}
     if(c.kind==='cards'){const g=6,w=(CW-g)/2,LIM=c.por==='d'?8:7,alt=x=>28+Math.min(x.rows.length,LIM)*5.6+(x.rows.length>LIM?5:0);if(F.y+11+Math.max(...c.cards.slice(0,2).map(alt))>BOT)F.newPage();tit(c.title);
       for(let i=0;i<c.cards.length;i+=2){const par=c.cards.slice(i,i+2),H=Math.max(...par.map(alt));if(F.y+H>BOT)F.newPage();
         par.forEach((x,j)=>{const X=M+j*(w+g),Y=F.y;doc.setDrawColor(216,222,232);doc.setLineWidth(.25);doc.roundedRect(X,Y,w,H-3,2,2,'S');doc.setFillColor(...hex(x.c));doc.rect(X,Y+3,1.6,9,'F');
@@ -1423,9 +1447,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798153319" defer></script>
-<script src="../js/menu.js?v=1798153319" defer></script>
-<script src="../js/barras.js?v=1798153319" defer></script>
+<script src="../js/presenca.js?v=1798153750" defer></script>
+<script src="../js/menu.js?v=1798153750" defer></script>
+<script src="../js/barras.js?v=1798153750" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
