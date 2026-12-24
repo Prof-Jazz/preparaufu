@@ -1,0 +1,89 @@
+Artes > Arte Brasileira: Arte indígena; Arte no Brasil Colônia; Arte popular e artesanato; Artistas contemporâneos nacionais; Barroco brasileiro; Dança afro-brasileira; Modernismo brasileiro; Música popular brasileira; Semana de Arte Moderna de 1922; Teatro brasileiro; Tropicalismo
+Artes > Arte Moderna e Contemporânea: Abstracionismo; Arte conceitual; Arte latino-americana; Cubismo; Dadaísmo; Dança contemporânea; Expressionismo; Fotografia e imagem digital; Impressionismo; Música erudita e popular; Pop Art; Surrealismo
+Artes > História da Arte Geral: Arte Gótica; Arte na Antiguidade; Neoclassicismo; Realismo; Renascimento; Romantismo
+Artes > Patrimônio e Cultura: Bienais; Diversidade cultural; Museus; Preservação do patrimônio histórico e cultural
+Biologia > Botânica: Diversidade e ciclos de vida vegetais; Fisiologia vegetal; Morfologia e histologia vegetal; Reprodução das angiospermas
+Biologia > Citologia e bioquímica: Ácidos nucleicos e código genético; Bioquímica; Citologia: organelas; Divisão celular; Membrana e transporte
+Biologia > Ecologia: Biomas; Ciclos biogeoquímicos; Dinâmica de populações; Ecologia experimental; Fluxo de energia; Impactos ambientais; Relações ecológicas; Sucessão ecológica
+Biologia > Fisiologia humana: Mecanismos fisiológicos diversos; Sistema circulatório e sangue; Sistema digestório; Sistema endócrino; Sistema nervoso; Sistema reprodutor
+Biologia > Genética e evolução: Biotecnologia e engenharia genética; Cariótipo e número cromossômico; Evolução; Genética de populações; Herança ligada ao sexo; Interação gênica; Leis de Mendel e heredogramas; Linkage e mapas genéticos; Origem da vida; Sistemática e filogenia
+Biologia > Histologia: Histologia animal
+Biologia > Microbiologia e saúde: Bactérias; Fungos; Parasitoses e doenças tropicais; Vacinas e imunidade; Viroses
+Biologia > Zoologia: Comportamento animal; Diversidade animal; Embriologia; Fisiologia animal comparada
+Espanhol > Compreensão de texto: Compreensão de detalhes e inferência; Gênero e finalidade do texto; Tema e ideia central
+Espanhol > Recursos linguísticos: Referência e coesão; Reflexão linguística; Vocabulário em contexto
+Espanhol > Texto multimodal: Texto multimodal
+Filosofia > Filosofia antiga: Aristóteles; Ceticismo; Cícero; Helenismo e estoicismo; Heráclito; Lógica e argumentação; Origem da filosofia; Parmênides; Platão; Sócrates; Sócrates e os sofistas
+Filosofia > Filosofia contemporânea: Arendt; Beauvoir; Camus; Deleuze e Guattari; Dussel e filosofia da libertação; Escola de Frankfurt; Estética; Ética; Ética e tecnologia; Filosofia da ciência; Filosofia da linguagem; Foucault; Hegel; Heidegger; Husserl; Lugar de fala; Marx; Mbembe; Merleau-Ponty; Nietzsche; Peter Singer; Sartre
+Filosofia > Filosofia medieval: Agostinho; Fé e razão; Querela dos universais; Tomás de Aquino
+Filosofia > Filosofia moderna: Contratualistas; Descartes; Hobbes; Hume; Kant; Locke; Maquiavel; Mary Wollstonecraft; Montesquieu; Revolução Científica; Rousseau; Utilitarismo
+Física > Eletricidade: Circuitos elétricos; Eletrostática; Energia e potência elétrica
+Física > Eletromagnetismo: Força magnética; Ímãs e campo magnético; Indução eletromagnética
+Física > Física moderna e astronomia: Astronomia e cosmologia; Espectros e LEDs; Física quântica; Relatividade
+Física > Mecânica: Atrito; Cinemática; Estática; Grandezas e análise dimensional; Gravitação universal; Hidrodinâmica; Hidrostática; Impulso e quantidade de movimento; Leis de Newton; Movimento circular; Trabalho, energia e potência
+Física > Ondulatória: Fenômenos ondulatórios; MHS e pêndulo; Ondas eletromagnéticas; Velocidade e propagação das ondas
+Física > Óptica: Espelhos; Lentes e instrumentos ópticos; Princípios da óptica geométrica; Refração da luz
+Física > Termologia: 2ª lei da Termodinâmica e máquinas térmicas; Calorimetria; Gases e 1ª lei da Termodinâmica; Mudanças de estado; Propagação do calor; Termologia aplicada ao ambiente; Termometria
+Geografia > Cartografia: Cartografia social; Cartografia temática; Coordenadas geográficas; Curvas de nível; Escalas; Fusos horários; Geotecnologias e sensoriamento remoto; Linguagem cartográfica; Projeções cartográficas
+Geografia > Geografia agrária e social: Agropecuária brasileira; Estrutura fundiária; Modernização agrícola; Povos e comunidades tradicionais; Povos indígenas e territórios; Trabalho no campo
+Geografia > Geografia econômica: Capitalismo e apropriação da natureza; Desigualdade e concentração de renda; Economia brasileira; Fontes de energia; Industrialização; Meio técnico-científico-informacional e globalização; Transportes e logística
+Geografia > Geografia física: Biomas e vegetação; Clima; Estrutura geológica; Hidrografia; Relevo e domínios morfoclimáticos; Solos
+Geografia > Geografia urbana e população: Estrutura e dinâmica populacional; Migrações; Rede e hierarquia urbana; Urbanização e problemas urbanos
+Geografia > Geopolítica e globalização: Blocos econômicos e comércio internacional; Conflitos no Oriente Médio; Estado, nação e conflitos territoriais; Geopolítica dos países
+Geografia > Questões ambientais: Degradação ambiental; Legislação ambiental; Mudanças climáticas e conferências ambientais; Poluição e desastres ambientais; Recursos hídricos; Resíduos sólidos
+História > América: América pré-colombiana; Colonização da América; Estados nacionais na América Latina (século XIX); Expansão territorial dos EUA; Independência dos EUA; Mundo contemporâneo; Revoluções e ditaduras na América Latina
+História > Brasil Colônia: Administração e economia colonial; Escravidão e resistência; Igreja e indígenas na Colônia; Período joanino; Reformas religiosas; Sociedade colonial
+História > Brasil Império: Período Regencial; Primeiro Reinado; Segundo Reinado; Transição do feudalismo para o capitalismo
+História > Brasil República: Ditadura militar; Era Vargas; Movimentos sociais na Primeira República; Nova República; Primeira República; República de 1946–1964
+História > História antiga: Egito Antigo; Grécia Antiga; Pré-história; Roma Antiga
+História > História contemporânea: Crise de 1929; Descolonização e apartheid; Europa no século XIX; Imperialismo e neocolonialismo; Mundo contemporâneo; Revolução Industrial e trabalho; Revolução Russa; Segunda Guerra Mundial; Totalitarismos e Holocausto
+História > História da África: História da África; Organização política africana antes da expansão europeia
+História > História medieval: Crise do século XIV; Cultura medieval; Expansão islâmica; Feudalismo e Idade Média; Renascimento comercial e urbano; Transição do feudalismo para o capitalismo
+História > História moderna: Absolutismo e Revoluções Inglesas; Comércio mediterrâneo e cosmopolitismo; Cultura popular na Idade Moderna; Expansão marítima; Iluminismo; Reformas religiosas; Renascimento; Revolução Francesa; Revolução Industrial e trabalho; Transição do feudalismo para o capitalismo
+História > Teoria e historiografia: Teoria da História e fontes
+Inglês > Compreensão de texto: Compreensão de detalhes e inferência; Gênero e finalidade do texto; Tema e ideia central
+Inglês > Recursos linguísticos: Gramática em contexto; Recursos expressivos; Referência e coesão; Tempos verbais; Variação linguística; Vocabulário em contexto
+Inglês > Texto multimodal: Texto multimodal
+Língua Portuguesa > Coesão e coerência: Coerência e progressão textual; Coesão referencial; Conectivos e relações de sentido; Reescrita e paráfrase
+Língua Portuguesa > Gêneros e intertextualidade: Gêneros e sequências textuais; Intertextualidade e discurso citado
+Língua Portuguesa > Gramática em contexto: Classes de palavras; Concordância nominal; Concordância verbal; Formação de palavras; Período composto; Pontuação e recursos gráficos; Termos da oração; Termos da oração e topicalização; Vozes verbais
+Língua Portuguesa > Leitura e interpretação: Argumentação; Compreensão e interpretação de texto; Inferência e implícitos
+Língua Portuguesa > Semântica e estilística: Figuras de linguagem; Funções da linguagem; Modalização; Semântica e sentido das palavras
+Língua Portuguesa > Variação linguística e norma: Variação linguística e norma-padrão
+Literatura > Escolas literárias e historiografia: Arcadismo; Barroco; Classicismo; Humanismo; Iracema × samba-enredo; Literatura contemporânea; Literatura estrangeira; Literatura portuguesa contemporânea; Literaturas africanas de língua portuguesa; Modernismo brasileiro; Modernismo e artes plásticas; Modernismo português; Naturalismo; Parnasianismo; Poesia contemporânea × Trovadorismo; Pré-Modernismo; Quinhentismo; Realismo; Romance de 30 (regionalismo); Romantismo; Simbolismo no Brasil; Trovadorismo
+Literatura > Intertextualidade e outras linguagens: Arcadismo × ensaios de interpretação do Brasil; Canção; Canção e Sermão da Sexagésima; Canção popular; Cinema × escolas literárias; Conto e pintura; Cordel; Fragmentos; Poema contemporâneo × Navio Negreiro; Poema em prosa
+Literatura > Teoria literária e gêneros: Conto contemporâneo; Espaço narrativo; Figuras de linguagem em poema; Foco narrativo e gêneros literários; Poema; Poema contemporâneo; RAP; Recursos dramatúrgicos; Texto dramático; Versificação
+Matemática > Análise combinatória: Combinações; Permutações; Princípio da casa dos pombos; Princípio fundamental da contagem
+Matemática > Aritmética e problemas: Números e operações; Porcentagem; Problemas de mistura; Razão, proporção e regra de três; Sistemas lineares
+Matemática > Estatística: Medidas de dispersão; Medidas de tendência central
+Matemática > Funções: Função afim; Função composta e inversa; Função modular; Função quadrática; Leitura de gráficos de funções
+Matemática > Funções exponencial e logarítmica: Função exponencial; Logaritmos e função logarítmica
+Matemática > Geometria analítica: Circunferência; Cônicas; Estudo da reta; Ponto e área no plano cartesiano; Regiões do plano
+Matemática > Geometria espacial: Cilindro; Cone; Esfera; Geometria de posição; Pirâmides e tetraedro; Poliedros e relação de Euler; Prismas
+Matemática > Geometria plana: Ângulos e polígonos; Áreas e perímetros; Círculo e circunferência; Congruência de triângulos; Localização e orientação espacial; Semelhança e Teorema de Tales; Triângulo retângulo e Pitágoras
+Matemática > Matemática financeira: Juros compostos; Juros simples
+Matemática > Matrizes e determinantes: Determinantes; Operações com matrizes
+Matemática > Números complexos: Forma algébrica e plano de Argand-Gauss; Forma trigonométrica; Potências de i
+Matemática > Polinômios: Binômio de Newton; Divisão de polinômios; Equações polinomiais; Grau de polinômios; Relações de Girard
+Matemática > Probabilidade: Conjuntos; Eventos independentes; Probabilidade condicional; Probabilidade simples
+Matemática > Sequências: Progressão aritmética; Progressão geométrica; Sequências definidas por recorrência
+Matemática > Trigonometria: Adição e arco duplo; Ciclo trigonométrico; Equações e inequações trigonométricas; Funções trigonométricas; Leis dos senos e dos cossenos; Trigonometria no triângulo
+Química > Cinética e equilíbrio: Cinética química; Equilíbrio químico
+Química > Eletroquímica: Eletrólise; Oxirredução; Pilhas e potenciais de redução
+Química > Estequiometria: Balanceamento de equações; Cálculo estequiométrico
+Química > Química ambiental: Ciclos biogeoquímicos; Efeito estufa e acidificação; Poluição da água; Poluição por mineração e metais; Química e saúde; Química e sustentabilidade; Química na agricultura
+Química > Química geral: Alotropia; Densidade; Gases; Leis ponderais; Ligações e propriedades dos materiais; Método científico; Misturas e separação; Modelos atômicos; Mudanças de estado; Níveis de representação da Química; Radioatividade; Tabela periódica
+Química > Química inorgânica: Funções inorgânicas
+Química > Química orgânica: Bioquímica; Funções orgânicas; Isomeria; Polímeros; Propriedades físicas dos compostos orgânicos; Reações orgânicas
+Química > Soluções e propriedades coligativas: Concentração e diluição; pH e pOH; Propriedades coligativas
+Química > Termoquímica: Combustão; Entalpia e diagramas de energia
+Sociologia > Antropologia e cultura: Corpo e padrões de beleza; Cultura, etnocentrismo e alteridade; Esporte e sociedade; Futebol e identidade social; Juventude e cultura digital; Memória e apagamento histórico; Mercantilização da cultura; Migrações; Os parceiros do Rio Bonito; Parentesco e família; Povos indígenas
+Sociologia > Cidadania e direitos: Cidadania e direitos; Comissão Nacional da Verdade
+Sociologia > Ciência política: Categorias políticas brasileiras; Democracia e participação; Fascismo; Ideologias políticas; Montesquieu; Sistema político e partidos; Soberania estatal e OMS na pandemia
+Sociologia > Desigualdade e estratificação: Bourdieu; Cidadania e direitos; Desigualdade e estratificação; Socialização e imaginação sociológica
+Sociologia > Gênero e sexualidade: Gênero e sexualidade; Racismo e relações étnico-raciais
+Sociologia > Movimentos sociais e participação: Democracia e participação; Gênero e sexualidade; Movimentos sociais; Povos indígenas
+Sociologia > Raça e etnia: Racismo e relações étnico-raciais
+Sociologia > Sociologia clássica e conceitos: Durkheim; Juventude e cultura digital; Marx; Migrações; Modernidade e aceleração social; Norbert Elias; Simmel; Socialização e imaginação sociológica; Surgimento da Sociologia e positivismo; Weber
+Sociologia > Trabalho e economia: Cidadania e direitos; Marx; Neoliberalismo; Sociedade em rede; Trabalho e precarização
+Sociologia > Violência e segurança: Violência e controle social

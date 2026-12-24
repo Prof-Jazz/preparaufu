@@ -52,10 +52,14 @@
     var mar=kid(tblPr,'tblCellMar'),ml=mar&&kid(mar,'left'),mr=mar&&kid(mar,'right');var pad='padding:2px '+(mr?tw(attr(mr,'w')):6)+'px 2px '+(ml?tw(attr(ml,'w')):6)+'px;';
     var tot=0;var gr=kid(t,'tblGrid');if(gr)kids(gr,'gridCol').forEach(function(g){tot+=+attr(g,'w')||0;});var tbw=kid(tblPr,'tblW');if(!tot&&tbw)tot=+attr(tbw,'w')||0;
     var h='<table class="qtab'+(borda?' bd':'')+'"><tbody>';
-    kids(t,'tr').forEach(function(tr){h+='<tr>';kids(tr,'tc').forEach(function(tc){var tcPr=kid(tc,'tcPr'),wd=kid(tcPr,'tcW'),gs=kid(tcPr,'gridSpan'),va=kid(tcPr,'vAlign'),sh=kid(tcPr,'shd');
+    /* vMerge (célula mesclada na vertical): a que começa ganha rowspan, as continuações não são desenhadas */
+    var trs=kids(t,'tr'),grade=trs.map(function(tr){var c=0;return kids(tr,'tc').map(function(tc){var pr=kid(tc,'tcPr'),g=kid(pr,'gridSpan'),vm=kid(pr,'vMerge'),o={c:c,vm:vm?(val(vm)==='restart'?1:2):0};c+=g?+val(g)||1:1;return o;});});
+    trs.forEach(function(tr,ri){h+='<tr>';kids(tr,'tc').forEach(function(tc,ci){var cel=grade[ri][ci],rs=1;if(cel.vm===2)return;
+        if(cel.vm===1)for(var r2=ri+1;r2<grade.length&&grade[r2].some(function(x){return x.c===cel.c&&x.vm===2;});r2++)rs++;
+        var tcPr=kid(tc,'tcPr'),wd=kid(tcPr,'tcW'),gs=kid(tcPr,'gridSpan'),va=kid(tcPr,'vAlign'),sh=kid(tcPr,'shd');
         var st=pad;if(wd&&attr(wd,'type')==='dxa'&&tot)st+='width:'+Math.round(+attr(wd,'w')/tot*1000)/10+'%;';if(va)st+='vertical-align:'+(val(va)==='center'?'middle':val(va)==='bottom'?'bottom':'top')+';';else st+='vertical-align:top;';
         if(sh){var f=sh.getAttributeNS(W,'fill')||sh.getAttribute('w:fill');if(f&&f!=='auto')st+='background:#'+f+';';}
-        h+='<td'+(gs?' colspan="'+val(gs)+'"':'')+' style="'+st+'">'+bloco(tc,ctx)+'</td>';});h+='</tr>';});
+        h+='<td'+(gs?' colspan="'+val(gs)+'"':'')+(rs>1?' rowspan="'+rs+'"':'')+' style="'+st+'">'+bloco(tc,ctx)+'</td>';});h+='</tr>';});
     return h+'</tbody></table>';}
   function bloco(n,ctx){var h='';kids(n).forEach(function(c){var ln=c.localName,ns=c.namespaceURI;
       if(ln==='p'&&ns===W)h+=paragrafo(c,ctx);else if(ln==='tbl')h+=tabela(c,ctx);else if(ns===M&&ln==='oMathPara')h+='<p style="text-align:center;margin:4px 0 8px">'+mathml(c,ctx)+'</p>';
