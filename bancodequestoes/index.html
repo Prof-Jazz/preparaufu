@@ -441,7 +441,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1798154023';var K='bqufu-recarga-';
+<script>(function(){var V='1798154134';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -467,8 +467,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798154023"></script>
-<script src="../js/qtexto.js?v=1798154023"></script>
+<script src="../js/envio.js?v=1798154134"></script>
+<script src="../js/qtexto.js?v=1798154134"></script>
 <script src="/js/vendor/jspdf-2.5.1.umd.min.js"></script>
 <script src="/js/vendor/jszip-3.10.1.min.js"></script>
 <script>
@@ -743,7 +743,7 @@ const nivRank=(L,k,min)=>{const G=Object.entries(agrupa(L,k)).map(([d,x])=>[d,ni
 const NIVG={F:['#34D399','#0EA371'],M:['#FBBF24','#F08C00'],D:['#FB7185','#E11D48']};
 function nivDonut(v){const R=70,C=2*Math.PI*R,n=['F','M','D'].filter(k=>v[k]),gap=n.length>1?5:0;let a=0;
   return `<svg viewBox="0 0 200 200" class="nvd" role="img" aria-label="${n.map(k=>NIVN[k]+' '+pct(v[k],v.tot)).join(', ')}"><defs>${n.map(k=>`<linearGradient id="nv${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${NIVG[k][0]}"/><stop offset="1" stop-color="${NIVG[k][1]}"/></linearGradient>`).join('')}</defs>${n.map(k=>{const f=v[k]/v.tot*C,o=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="url(#nv${k})" stroke-width="26" stroke-dasharray="${Math.max(f-gap,1)} ${C}" stroke-dashoffset="${-a}" transform="rotate(-90 100 100)"/>`;a+=f;return o;}).join('')}<text x="100" y="103" text-anchor="middle" class="dn">${v.tot.toLocaleString('pt-BR')}</text><text x="100" y="121" text-anchor="middle" class="dl">QUESTÕES</text></svg>`;}
-function analysis(L){L=L.filter(o=>INCB_NOME[o.bc]&&(o.bc!=='U'||(o.a>=2015&&o.p!=='2022-2C'))); /* a prova cancelada de 2022.2 não entra na incidência */ /* incidência = só provas oficiais da UFU de 2015 em diante (das provas antigas só entraram as questões que passaram na triagem) */
+function analysis(L){L=L.filter(o=>INCB_NOME[o.bc]); /* todas as provas da banca, todos os anos (na UFU, desde 2011 e com a 2022.2 cancelada; pedido do Jazz, 24/12); só as inéditas ficam fora */
   const tot=L.length,cnt=k=>{const c={};L.forEach(o=>c[o[k]]=(c[o[k]]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]);};
   const dd=discSel(),d=dd.length===1?dd[0]:'',tt=topSel(),t=d&&tt.length===1?msNome(tt[0]):'',anos=anoSel().map(String).sort();
   const ctx={tot,d,t,anos:anos.length?anos.join(', '):(L.length?[...new Set([Math.min(...L.map(o=>o.a)),Math.max(...L.map(o=>o.a))])].join(' a '):''),banca:(()=>{const bs=Object.keys(INCB_NOME).filter(k=>L.some(o=>o.bc===k)).map(k=>INCB_NOME[k]);return bs.length===Object.keys(INCB_NOME).length?'todas as bancas':bs.length>1&&bs.every(x=>/^ENEM /.test(x))?'ENEM ('+listaE(['regular','reaplicação','digital'].filter(x=>bs.includes('ENEM '+x)))+')':listaE(bs);})(),niveis:nivSel().map(k=>LV[k]).join(', ')};
@@ -846,8 +846,8 @@ async function analysisPdf(defName){
       doc.addImage(await svgToPng(sv,500),'PNG',M+wD/2-18,y0+2,36,36);
       ['F','M','D'].forEach((k,i)=>{const y=y0+44+i*6.4;doc.setFillColor(...hex(NIVG[k][1]));doc.roundedRect(M+5,y-3,3.6,3.6,.9,.9,'F');doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(34,35,34);doc.text(NIVN[k],M+11,y);doc.setFont('helvetica','bold');doc.text(pct(v[k],v.tot),M+wD-5,y,{align:'right'});});
       if(temA){const X=M+wD+6;doc.setDrawColor(216,222,232);doc.roundedRect(X,y0,wA,H,2.5,2.5,'S');doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(34,35,34);doc.text('Ano a ano (%)',X+4,y0+6);
-        const st=(wA-8)/an.length,bw=Math.min(st-1.4,12),hb=H-18;an.forEach(([a,x],i)=>{const cx=X+4+st*(i+.5);let y=y0+10;['D','M','F'].forEach(k=>{const z=hb*x[k]/x.tot;if(!z)return;doc.setFillColor(...hex(NIVG[k][1]));doc.roundedRect(cx-bw/2,y,bw,Math.max(z-.5,.4),.8,.8,'F');if(z>5){doc.setFont('helvetica','bold');doc.setFontSize(bw<7?6.5:8);doc.setTextColor(...(k==='M'?[34,35,34]:[255,255,255]));doc.text(String(Math.round(x[k]/x.tot*100)),cx,y+z/2+1,{align:'center'});}y+=z;});
-          doc.setFont('helvetica','normal');doc.setFontSize(bw<7?6.5:8);doc.setTextColor(94,102,112);doc.text(an.length>7?"'"+String(a).slice(2):String(a),cx,y0+H-3.5,{align:'center'});});}
+        const st=(wA-8)/an.length,bw=Math.min(st-1.4,12),hb=H-18;an.forEach(([a,x],i)=>{const cx=X+4+st*(i+.5);let y=y0+10;['D','M','F'].forEach(k=>{const z=hb*x[k]/x.tot;if(!z)return;doc.setFillColor(...hex(NIVG[k][1]));doc.roundedRect(cx-bw/2,y,bw,Math.max(z-.5,.4),.8,.8,'F');if(z>5){doc.setFont('helvetica','bold');doc.setFontSize(bw<4?5.2:bw<7?6.5:8);doc.setTextColor(...(k==='M'?[34,35,34]:[255,255,255]));doc.text(String(Math.round(x[k]/x.tot*100)),cx,y+z/2+1,{align:'center'});}y+=z;});
+          doc.setFont('helvetica','normal');doc.setFontSize(bw<4?5.2:bw<7?6.5:8);doc.setTextColor(94,102,112);doc.text(an.length>7?"'"+String(a).slice(2):String(a),cx,y0+H-3.5,{align:'center'});});}
       if(rk)[['D',rk.D,'MAIS DIFÍCIL','difíceis',[190,24,70]],['F',rk.F,'MAIS FÁCIL','fáceis',[6,120,85]]].forEach(([k,R,l,q,cor],i)=>{const h=(H-4)/2,X=temA?M+CW-wR:M+wD+6,y=y0+i*(h+4);doc.setFillColor(...cor);doc.roundedRect(X,y,wR,h,2.5,2.5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.text(oq+' '+l,X+4,y+5.5);
         doc.setFontSize(11);doc.text(corta(R[0][0],wR-20),X+4,y+12);doc.setFontSize(14);doc.text(Math.round(R[0][1]*100)+'%',X+wR-4,y+12,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.text('das questões são '+q,X+4,y+16.3);R.slice(1).forEach((x,n)=>{doc.text(corta(`${n+2}º ${x[0]}`,wR-18),X+4,y+21.3+n*4.2);doc.text(Math.round(x[1]*100)+'%',X+wR-4,y+21.3+n*4.2,{align:'right'});});});
       F.y=y0+H+8;continue;}
@@ -1447,9 +1447,9 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798154023" defer></script>
-<script src="../js/menu.js?v=1798154023" defer></script>
-<script src="../js/barras.js?v=1798154023" defer></script>
+<script src="../js/presenca.js?v=1798154134" defer></script>
+<script src="../js/menu.js?v=1798154134" defer></script>
+<script src="../js/barras.js?v=1798154134" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
