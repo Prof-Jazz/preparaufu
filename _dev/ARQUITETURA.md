@@ -77,7 +77,7 @@ Retrato da plataforma em **24/12/2026** (o anterior era de 17/12). Serve para en
 | `gamificacao.js` | avatar, troféus e avisos de conquista |
 | `envio.js` | barra de progresso de envio e cor das mensagens |
 | `estatisticas.js` | transforma `banco_resp` em "sessões" para os painéis |
-| `barras.js` | rolagem e barras |
+| `barras.js` | rótulo das barras dos gráficos (sai para fora quando a barra é curta) |
 | `incidencia.js` | etiquetas e cortes por incidência no Plano (tabela `incidencia`, UFU 2020–2026; **não** é o raio-x do Banco) |
 | `qtexto.js` · `taxonomia.js` | questão em texto editável · árvore disciplina > tópico > subtópico |
 | `miniaturas.js` · `visor.js` | capa de documento · ver e baixar com marca d'água |
