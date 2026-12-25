@@ -172,7 +172,7 @@ JSONs no bucket `banco`, carregados juntos ao abrir a página (`iniciar()`); cad
 
 - Jan–mar/2027: Matemática às **segundas, quartas e quintas**, 19h–20h30, um capítulo da apostila por aula (caps. 5 a 37, 04/01 a 25/03), um link de Meet por aula. Sem aula em 03/02 e no Carnaval (08 a 10/02). 29/03 a 01/04: só revisão. Prova: 04/04. SQL em `sql/agenda_matematica_2027.sql`.
 - **Link do Meet:** o aluno só recebe de **1 hora antes** do início até 1 hora depois do fim. A trava é no banco: a tabela `aulas` só é lida pela equipe; o aluno recebe tudo por `aulas_lista()` (página `/aulas/`), que devolve `link` nulo e `tem_link` fora do horário (`aula_link_aberto`). A página aberta busca de novo sozinha quando chega a hora. Tela nova que mostre aula: usar `aulas_lista()`, nunca devolver o link direto. SQL em `sql/aulas_link_1h.sql`.
-- **Dias da aula no Cronograma Semanal:** constante `DAULA` (`Seg`, `Qua`, `Qui`) em `assessoria` e `mentoria`; o gerador reserva 19h–20h30 nesses dias. `DAULA_REORG` diz em quais dias o cronograma **já salvo** se reorganiza sozinho ao ser aberto quando um bloco bate com a aula (a quarta espera o ok do Jazz). Na assessoria individual, `TURMA_AULAS=false`: não há bloco de aula ao vivo.
+- **Dias da aula no Cronograma Semanal** (`assessoria`): constante `DAULA` (`Seg`, `Qua`, `Qui`), 19h–20h30, lida por `aulaNoDia(p,d)`. **Quarta é exceção:** aluno com compromisso fixo ou bloco de estudo já salvo nesse horário fica como está, sem a aula na grade e sem aviso (decisão do Jazz, 24/12). Segunda e quinta reorganizam sozinhas o que bater com a aula (`DAULA_REORG`). Na assessoria individual não há aula ao vivo (`TURMA_AULAS=false`) e a quarta fica livre.
 
 ---
 

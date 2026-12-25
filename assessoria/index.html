@@ -467,9 +467,9 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <span id="exObs"></span><button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"></main>
 
-<script src="../js/incidencia.js?v=1798156732"></script>
-<script src="../js/estatisticas.js?v=1798156732"></script>
-<script>(function(){var V='1798156732';var K='bqufu-recarga-';
+<script src="../js/incidencia.js?v=1798156914"></script>
+<script src="../js/estatisticas.js?v=1798156914"></script>
+<script>(function(){var V='1798156914';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -495,7 +495,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798156732"></script>
+<script src="../js/envio.js?v=1798156914"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -584,9 +584,12 @@ function campo(f){
 const CAMPOS=S.flatMap(s=>s.f);
 const TIPOS=['Escola','Cursinho','Trabalho / estágio','Academia / esporte','Consulta médica','Fisioterapia','Psicólogo / terapia','Mentoria','Aula particular','Curso de idioma','Música / arte','Igreja','Deslocamento','Outro'];
 const DS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
-/* dias da aula ao vivo do PREPARA UFU (19h–20h30). Mudou o dia da aula? Troque aqui, em assessoria e mentoria.
-   DAULA_REORG = dias em que o cronograma já salvo se reorganiza sozinho quando um bloco bate com a aula */
+/* dias da aula ao vivo do PREPARA UFU (19h–20h30). Mudou o dia da aula? Troque aqui.
+   Quarta entrou em 24/12/2026: quem já tinha compromisso fixo ou bloco de estudo nesse horário fica como estava, sem a aula
+   na grade e sem aviso (decisão do Jazz). DAULA_REORG = dias em que o cronograma já salvo se reorganiza sozinho ao bater com a aula */
 const DAULA=['Seg','Qua','Qui'],DAULA_REORG=['Seg','Qui'];
+const bateAula=(a,b)=>a<1230&&b>1140;
+const aulaNoDia=(p,d)=>DAULA.includes(d)&&!(d==='Qua'&&(p.fixos||[]).some(x=>{if(!(x.dias||[]).includes(d))return false;const a=tmin(x.ini),b=tmin(x.fim);return a!=null&&b!=null&&bateAula(a,b>a?b:1440);}));
 function fxLinha(v={}){const d=document.createElement('div');d.className='fxl';
   d.innerHTML=`<div class="fxt"><select class="fx-tipo" aria-label="Tipo de compromisso"><option value="">Tipo…</option>${TIPOS.map(t=>`<option${v.tipo===t?' selected':''}>${t}</option>`).join('')}</select><input type="text" class="fx-desc" placeholder="Detalhe (ex.: Colégio X, natação, Dra. Ana)" value="${esc(v.desc||'')}"><button type="button" class="fx-del" aria-label="Remover compromisso" title="Remover">✕</button></div>
   <div class="fxd">${DS.map(x=>`<label><input type="checkbox" value="${x}"${(v.dias||[]).includes(x)?' checked':''}> ${x}</label>`).join('')}</div>
@@ -988,7 +991,7 @@ function sono(p){const W=tmin(p.acorda)??420;let SL=tmin(p.dorme)??1380;
   return [W,SL];}
 function choques(p){const L=[];DS.forEach((d,i)=>{
   const ev=(p.fixos||[]).filter(x=>(x.dias||[]).includes(d)).map(x=>{const a=tmin(x.ini),b=tmin(x.fim);return a==null||b==null?null:{n:x.tipo.split(' / ')[0],a,b:b>a?b:1440};}).filter(Boolean);
-  if(DAULA.includes(d))ev.push({n:'a aula do PREPARA UFU',a:1140,b:1230});
+  if(aulaNoDia(p,d))ev.push({n:'a aula do PREPARA UFU',a:1140,b:1230});
   for(let x=0;x<ev.length;x++)for(let y=x+1;y<ev.length;y++){const A=ev[x],B=ev[y];if(A.a<B.b&&B.a<A.b)
     L.push(`Choque de horário na ${DIAS[i].toLowerCase()}: ${A.n} (${hm(A.a)}–${hm(A.b)}) bate com ${B.n} (${hm(B.a)}–${hm(B.b)}).`);}});
   return L;}
@@ -1002,7 +1005,7 @@ function gerar0(p,aj,enxuto){
   DS.forEach(d=>out.dias[d]=[]);
   // blocos fixos exibidos
   DS.forEach(d=>{fixosDia(d).forEach(f=>out.dias[d].push({tipo:'fixo',ini:f.ini,fim:f.fim,label:f.label}));
-    if(DAULA.includes(d))out.dias[d].push({tipo:'prepara',ini:1140,fim:1230,label:'PREPARA UFU — aula ao vivo com o Prof. Jazz'});});
+    if(aulaNoDia(p,d))out.dias[d].push({tipo:'prepara',ini:1140,fim:1230,label:'PREPARA UFU — aula ao vivo com o Prof. Jazz'});});
   // tempo livre por dia (seg a sáb)
   const cap={},livre={};
   const HD=horasDia(p);
@@ -1011,10 +1014,10 @@ function gerar0(p,aj,enxuto){
     L=L.map(([a,b])=>[Math.max(a,iniDia),Math.min(b,fimDia)]).filter(([a,b])=>b>a);
     L.sort((x,y)=>x[0]-y[0]);const M=[];L.forEach(x=>{const l=M[M.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else M.push([...x]);});L=M;
     const F=fixosDia(d);F.forEach(f=>L=subtrai(L,f.ini-15,f.fim+15));
-    if(DAULA.includes(d))L=subtrai(L,1125,1245);
+    if(aulaNoDia(p,d))L=subtrai(L,1125,1245);
     const almocoBloq=F.find(f=>f.ini<780&&f.fim>720);const alm=almocoBloq&&almocoBloq.fim<=870?[almocoBloq.fim+15,almocoBloq.fim+75]:[720,780];
     L=subtrai(L,alm[0],alm[1]);L=subtrai(L,1110,1140);
-    livre[d]=L.map(([a,b])=>({a,b,prev:DAULA.includes(d)&&a===1245?'EX':null}));cap[d]=Math.round((HD[d]||0)*60);});
+    livre[d]=L.map(([a,b])=>({a,b,prev:aulaNoDia(p,d)&&a===1245?'EX':null}));cap[d]=Math.round((HD[d]||0)*60);});
   const dispTot=DS.slice(0,6).reduce((t,d)=>t+Math.min(cap[d],livre[d].reduce((a,iv)=>a+iv.b-iv.a,0)),0);
   const usado={};DS.forEach(d=>usado[d]=0);
   function achaIv(d,dur,grupo,relax){if(usado[d]+dur>cap[d])return null;let m=null;
@@ -1149,7 +1152,7 @@ function janelasDia(p,d){
   let L=marc.length?TURNOS.map((t,j)=>marc.includes(DIAS[i]+'|'+t)?[[360,720,1080][j],[720,1080,1440][j]]:null).filter(Boolean):[[0,1440]];
   L=L.map(([a,b])=>[Math.max(a,iniDia),Math.min(b,fimDia)]).filter(([a,b])=>b>a);
   F.forEach(([a,b])=>L=subtrai(L,a-15,b+15));
-  if(DAULA.includes(d))L=subtrai(L,1125,1245);
+  if(aulaNoDia(p,d))L=subtrai(L,1125,1245);
   const ab=F.find(([a,b])=>a<780&&b>720);L=subtrai(L,...(ab&&ab[1]<=870?[ab[1]+15,ab[1]+75]:[720,780]));L=subtrai(L,1110,1140);
   return L;}
 function reorganizar(B,p){
@@ -1160,7 +1163,7 @@ function reorganizar(B,p){
     return !(p.fixos||[]).some(x=>(x.dias||[]).includes(b.d)&&tmin(x.ini)!=null&&b.ini<(tmin(x.fim)>tmin(x.ini)?tmin(x.fim):1440)&&b.fim>tmin(x.ini));};
   const ok=B.filter(dentro),fora=B.filter(b=>!dentro(b));if(!fora.length)return {B,mov:0,rem:[]};
   const dias=DS;const res=[...ok];let mov=0;const rem=[];
-  const exDia=d=>res.filter(b=>b.d===d&&['MAT','FIS','QUI'].includes(b.k)).length+(DAULA.includes(d)?1:0);
+  const exDia=d=>res.filter(b=>b.d===d&&['MAT','FIS','QUI'].includes(b.k)).length+(aulaNoDia(p,d)?1:0);
   fora.forEach(b=>{const dur=b.fim-b.ini,i0=dias.indexOf(b.d);
     const ordem=dias.slice().sort((x,y)=>Math.abs(dias.indexOf(x)-i0)-Math.abs(dias.indexOf(y)-i0)).filter(d=>b.tipo==='sim'?d==='Dom':d!=='Dom');
     let achou=null;
@@ -1178,7 +1181,7 @@ async function montarCrono(el,p,email,quem){
   const st={el,p,email,quem,fix:fixosVis(p),avisos:[],B:null,info:data,curso:pesoCurso(p.curso)};
   const okB=b=>b&&Number.isFinite(b.ini)&&Number.isFinite(b.fim)&&b.fim>b.ini&&DS.includes(b.d);
   if(data&&Array.isArray(data.blocos)&&data.blocos.length&&!data.blocos.every(okB)){const g=gerar(p);st.B=paraBlocos(g);st.avisos=g.avisos;desenhar(st);salvar(st);return;}
-  if(data&&Array.isArray(data.blocos)){st.B=data.blocos;
+  if(data&&Array.isArray(data.blocos)){st.B=data.blocos;if(st.B.some(b=>b.d==='Qua'&&bateAula(b.ini,b.fim)))st.fix=st.fix.filter(f=>!(f.tipo==='prepara'&&f.d==='Qua'));
     const r=reorganizar(st.B,p);
     if(r.mov||r.rem.length){st.B=r.B;st.avisos.push(`A rotina no perfil de estudos mudou, e o cronograma se reorganizou sozinho: ${r.mov} bloco(s) foram para outro horário${r.rem.length?' e '+r.rem.length+' não couberam mais ('+r.rem.join(', ')+')':''}. Confira e ajuste se quiser.`);desenhar(st);salvar(st);return;}}
   else{const g=gerar(p);st.B=paraBlocos(g);st.avisos=g.avisos;}
@@ -1240,7 +1243,7 @@ function desenhar(st){
   st.el.querySelector('[data-a=print]').onclick=()=>imprimir(st);
   st.el.querySelectorAll('.cgc').forEach(col=>{col.title='Clique num horário vazio para adicionar um bloco';col.onclick=ev=>{if(ev.target!==col)return;
     const y=ev.clientY-col.getBoundingClientRect().top;const ini=Math.max(0,Math.min(1380,Math.floor(y/st.geo.px+st.geo.H0)*60));editar(st,null,{d:col.dataset.d,ini,fim:ini+60});};});
-  st.el.querySelector('[data-a=refazer]').onclick=()=>{if(!confirm('Isso apaga todas as mudanças feitas e monta o cronograma de novo a partir do perfil de estudos. Continuar?'))return;const g=gerar(st.p);st.B=paraBlocos(g);st.avisos=g.avisos;desenhar(st);salvar(st);};
+  st.el.querySelector('[data-a=refazer]').onclick=()=>{if(!confirm('Isso apaga todas as mudanças feitas e monta o cronograma de novo a partir do perfil de estudos. Continuar?'))return;const g=gerar(st.p);st.B=paraBlocos(g);st.fix=fixosVis(st.p);st.avisos=g.avisos;desenhar(st);salvar(st);};
   st.el.querySelectorAll('.cli.mov').forEach(e=>e.onclick=()=>editar(st,B.find(b=>b.id==e.dataset.id)));
   st.el.querySelectorAll('.cb.mov').forEach(e=>arrastavel(st,e));}
 /* Encaixe sem sobreposição (03/12, pedido do Prof. Jazz): o bloco solto/alterado fica onde foi colocado; se caiu sobre outro bloco,
@@ -1605,10 +1608,10 @@ async function entrar(){const {data:{session}}=await SB.auth.getSession();if(!se
 $('sair').onclick=async()=>{try{localStorage.removeItem('bqufu-sig-v2');}catch(e){}await SB.auth.signOut();location.href='/';};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798156732" defer></script>
-<script src="../js/gamificacao.js?v=1798156732" defer></script>
-<script src="../js/menu.js?v=1798156732" defer></script>
-<script src="../js/impressao.js?v=1798156732" defer></script>
-<script src="../js/barras.js?v=1798156732" defer></script>
+<script src="../js/presenca.js?v=1798156914" defer></script>
+<script src="../js/gamificacao.js?v=1798156914" defer></script>
+<script src="../js/menu.js?v=1798156914" defer></script>
+<script src="../js/impressao.js?v=1798156914" defer></script>
+<script src="../js/barras.js?v=1798156914" defer></script>
 </body>
 </html>
