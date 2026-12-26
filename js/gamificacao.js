@@ -188,7 +188,7 @@
     var ds=['Total'];S.forEach(function(s){Object.keys(s.disc||{}).forEach(function(k){if(ds.indexOf(k)<0&&(s.disc[k].q|0)>0)ds.push(k);});});
     var sel='Total';
     function desenha(){var P=S.map(function(s){var q,a;if(sel==='Total'){q=s.questoes;a=s.acertos;}else{var x=(s.disc||{})[sel];q=x?x.q|0:0;a=x?x.a|0:0;}return q?{s:s,p:100*a/q,q:q,a:a}:null;}).filter(Boolean);
-      var W=760,H=280,L=44,Rm=16,T=18,B=40,n=P.length,iw=W-L-Rm,ih=H-T-B;
+      var W=Math.max(760,Math.min(1300,Math.round((el.clientWidth||0)/1.3))),H=280,L=44,Rm=16,T=18,B=40,n=P.length,iw=W-L-Rm,ih=H-T-B;
       var X=function(i){return L+(n<=1?iw/2:iw*i/(n-1));},Y=function(p){return T+ih*(1-p/100);};
       var line=P.map(function(p,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(p.p).toFixed(1);}).join(' ');
       var area=n?line+' L'+X(n-1).toFixed(1)+' '+(T+ih)+' L'+X(0).toFixed(1)+' '+(T+ih)+' Z':'';

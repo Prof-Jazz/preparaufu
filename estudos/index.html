@@ -168,7 +168,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .visor .vbar{position:absolute;left:18px;right:18px;bottom:12px;height:5px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}.visor .vbar em{display:block;height:100%;width:0;background:var(--amarelo);border-radius:9px;transition:width .5s}
 .visor.pausa b{opacity:.55}
 /* mostrador circular (Sala de Estudos e Simulados): rosto escuro, marcações de minuto e arco em degradê azul→roxo */
-.rdial{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:2px auto 0;container-type:inline-size;isolation:isolate}
+.rdial{position:relative;width:clamp(min(300px,78vw),19vw,420px);aspect-ratio:1;margin:2px auto 0;container-type:inline-size;isolation:isolate}
 /* brilho colorido em volta do mostrador */
 .rdial::before{content:'';position:absolute;inset:-7%;border-radius:50%;z-index:-1;background:conic-gradient(from 210deg,#38BDF8,#3A8CCB,#8B5CF6,#EC4899,#38BDF8);filter:blur(30px);opacity:.32;transition:opacity .4s}
 .rdial.idle::before{animation:rdGira 60s linear infinite;opacity:.42}
@@ -220,7 +220,7 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 @media (max-width:520px){.cron .tipo small{display:none}.cron .tipo{padding:16px 10px 16px 50px}.cron .tipo .ic{left:12px;font-size:24px}}
 .hstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hstat div{background:var(--soft);border-radius:12px;padding:10px 8px;text-align:center}.hstat b{display:block;font:800 20px var(--display)}.hstat span{font-size:12px;color:var(--muted,#8a94a6)}
 .lado{display:flex;flex-direction:column;gap:16px;min-width:0}
-#vivoBox .vh{display:flex;align-items:center;gap:10px;margin-bottom:4px}#vivoBox .vh h3{margin:0;font:800 18px var(--display)}
+#vivoBox .vh{display:flex;align-items:center;gap:10px;margin-bottom:4px}.vh{flex-wrap:wrap}#vivoBox .vh h3{margin:0;font:800 18px var(--display)}
 .vcount{display:inline-flex;align-items:center;gap:6px;font:800 14px var(--body);background:color-mix(in srgb,#1BAF7A 18%,transparent);color:#1BAF7A;padding:3px 10px;border-radius:999px}
 .vcount i{width:8px;height:8px;border-radius:50%;background:#1BAF7A}
 @keyframes vpulse{0%{box-shadow:0 0 0 0 rgba(27,175,122,.6)}70%{box-shadow:0 0 0 7px rgba(27,175,122,0)}100%{box-shadow:0 0 0 0 rgba(27,175,122,0)}}
@@ -400,6 +400,8 @@ select,input[type=number],input[type=text]{font:500 16px var(--body);padding:11p
 .heat .ml{font-size:11px;color:var(--muted);white-space:nowrap;line-height:16px}
 .heat .c{width:15px;height:15px;border-radius:4px;background:var(--soft)}
 .hleg .c{background:var(--soft)}.hleg .c.l1,.heat .c.l1{background:color-mix(in srgb,var(--verde) 30%,var(--soft))}.hleg .c.l2,.heat .c.l2{background:color-mix(in srgb,var(--verde) 55%,var(--soft))}.hleg .c.l3,.heat .c.l3{background:color-mix(in srgb,var(--verde) 80%,var(--soft))}.hleg .c.l4{background:var(--verde)}.heat .c.l4{background:var(--verde)}
+@media screen and (min-width:1500px){.heat .grid{grid-template-rows:18px repeat(7,24px);gap:5px}.heat .c{width:24px;height:24px;border-radius:6px}.heat .dl{line-height:24px;font-size:12.5px}.heat .ml{font-size:12.5px}}
+@media screen and (min-width:2100px){.heat .grid{grid-template-rows:20px repeat(7,32px);gap:6px}.heat .c{width:32px;height:32px;border-radius:8px}.heat .dl{line-height:32px;font-size:14px}.heat .ml{font-size:14px}}
 .heat .c.hj{outline:2px solid var(--amarelo);outline-offset:1px}.heat .c.fut{opacity:.35}.heat .c.prova{background:var(--amarelo)}
 .hleg{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);margin-top:8px}.hleg .c{width:12px;height:12px;border-radius:3px}
 .wbars{display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:10px}
@@ -477,8 +479,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1798294945"></script>
-<script>(function(){var V='1798294945';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1798296269"></script>
+<script>(function(){var V='1798296269';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -504,8 +506,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798294945"></script>
-<script src="../js/visor.js?v=1798294945"></script>
+<script src="../js/envio.js?v=1798296269"></script>
+<script src="../js/visor.js?v=1798296269"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1491,7 +1493,9 @@ function spGauge(p,rot){const v=Math.max(0,Math.min(100,p||0)),a=Math.PI*(1-v/10
   return `<svg viewBox="0 0 220 130" class="spgauge">${arc(0,45,'#ff6b6b')}${arc(45.6,60,'#ffb347')}${arc(60.6,75,'#f6c343')}${arc(75.6,100,'#3ddc84')}
     <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e8f0ff" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#e8f0ff"/>
     <text x="${cx}" y="${cy-26}" text-anchor="middle" class="gv">${spN(p,0)}%</text><text x="${cx}" y="${cy+20}" text-anchor="middle" class="gl">${rot}</text></svg>`;}
-function spBarras(M,temEu){const W=640,H=250,pl=34,pb=34,pt=18,n=Math.max(1,M.length),gw=(W-pl-8)/n,bw=Math.min(26,gw/(temEu?2.6:1.6));
+/* telas largas: o gráfico ganha largura, não altura nem letra gigante */
+const spK=()=>Math.max(1,Math.min(1.6,($('app').clientWidth||0)/1500));
+function spBarras(M,temEu){const W=Math.round(640*spK()),H=250,pl=34,pb=34,pt=18,n=Math.max(1,M.length),gw=(W-pl-8)/n,bw=Math.min(26,gw/(temEu?2.6:1.6));
   const y=v=>pt+(H-pt-pb)*(1-(v||0)/100);let g='';
   [0,25,50,75,100].forEach(v=>{g+=`<line x1="${pl}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}" class="gr"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" class="ax">${v}%</text>`;});
   M.forEach((m,i)=>{const cx=pl+gw*i+gw/2;
@@ -1499,7 +1503,7 @@ function spBarras(M,temEu){const W=640,H=250,pl=34,pb=34,pt=18,n=Math.max(1,M.le
     if(temEu){g+=bar(m.eu,cx-bw-2,'url(#spGy)','y')+bar(m.turma,cx+2,'url(#spGb)','b');}else g+=bar(m.turma,cx-bw/2,'url(#spGy)','y');
     g+=`<text x="${cx}" y="${H-pb+16}" text-anchor="middle" class="ax lab">${SPAB[m.m]||m.m.slice(0,4).toUpperCase()}</text>`;});
   return `<svg viewBox="0 0 ${W} ${H}" class="spsvg"><defs><linearGradient id="spGy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#e0a800"/></linearGradient><linearGradient id="spGb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd6ff"/><stop offset="1" stop-color="#2f9bd8"/></linearGradient></defs>${g}</svg>`;}
-function spArea(H,eu,nq){const W=520,Ht=210,pl=28,pb=30,pt=14,mx=Math.max(1,...H),x=i=>pl+(W-pl-10)*i/9,y=v=>pt+(Ht-pt-pb)*(1-v/mx);
+function spArea(H,eu,nq){const W=Math.round(520*spK()),Ht=210,pl=28,pb=30,pt=14,mx=Math.max(1,...H),x=i=>pl+(W-pl-10)*i/9,y=v=>pt+(Ht-pt-pb)*(1-v/mx);
   const P=H.map((v,i)=>[x(i),y(v)]);let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i],c=(x1-x0)/2;d+=` C${x0+c} ${y0} ${x1-c} ${y1} ${x1} ${y1}`;}
   let g=`<path d="${d} L${P[9][0]} ${Ht-pb} L${P[0][0]} ${Ht-pb} Z" fill="url(#spGa)"/><path d="${d}" fill="none" stroke="#ffd84d" stroke-width="2.5"/>`;
   for(let k=0;k<=mx;k+=Math.max(1,Math.ceil(mx/4)))g=`<line x1="${pl}" x2="${W-4}" y1="${y(k)}" y2="${y(k)}" class="gr"/><text x="${pl-6}" y="${y(k)+4}" text-anchor="end" class="ax">${k}</text>`+g;
@@ -1583,7 +1587,7 @@ const msPct=v=>v&&v.q?100*v.a/v.q:null;
 const msNome=s=>s.titulo||(s.tipo==='completo'?'Simulado completo':'Microsimulado');
 const msData=s=>new Date(s.inicio).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
 function spLinha(P,hl,Wl){/* P: [{v,rot}] em ordem cronológica; média móvel de 3 tracejada; hl = índice destacado */
-  const W=Wl||640,H=230,pl=34,pb=34,pt=16,n=P.length,x=i=>n<2?pl+(W-pl-30)/2:pl+(W-pl-30)*i/(n-1),y=v=>pt+(H-pt-pb)*(1-v/100);let g='';
+  const W=Math.round((Wl||640)*spK()),H=230,pl=34,pb=34,pt=16,n=P.length,x=i=>n<2?pl+(W-pl-30)/2:pl+(W-pl-30)*i/(n-1),y=v=>pt+(H-pt-pb)*(1-v/100);let g='';
   [0,25,50,75,100].forEach(v=>{g+=`<line x1="${pl}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}" class="gr"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" class="ax">${v}%</text>`;});
   if(!n)return `<svg viewBox="0 0 ${W} ${H}" class="spsvg">${g}</svg>`;
   const pts=P.map((p,i)=>[x(i),y(p.v)]);const curva=Q=>{let d=`M${Q[0][0]} ${Q[0][1]}`;for(let i=1;i<Q.length;i++){const [x0,y0]=Q[i-1],[x1,y1]=Q[i],c=(x1-x0)/2;d+=` C${x0+c} ${y0} ${x1-c} ${y1} ${x1} ${y1}`;}return d;};
@@ -1865,9 +1869,9 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798294945" defer></script>
-<script src="../js/gamificacao.js?v=1798294945" defer></script>
-<script src="../js/menu.js?v=1798294945" defer></script>
-<script src="../js/impressao.js?v=1798294945" defer></script>
+<script src="../js/presenca.js?v=1798296269" defer></script>
+<script src="../js/gamificacao.js?v=1798296269" defer></script>
+<script src="../js/menu.js?v=1798296269" defer></script>
+<script src="../js/impressao.js?v=1798296269" defer></script>
 </body>
 </html>

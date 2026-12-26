@@ -118,6 +118,7 @@
   var CSS='\
  #mnSide a.it,#mnTop .dd a{position:relative}.mnEsp{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#E5484D;color:#fff;font:800 11px/20px var(--body,system-ui);text-align:center;flex:none}body.mn-mini #mnSide .mnEsp{position:absolute;top:4px;right:8px;min-width:16px;height:16px;line-height:16px;font-size:10px;padding:0 4px}.mnEspG{display:inline-block;width:8px;height:8px;border-radius:50%;background:#E5484D;margin-left:4px;vertical-align:middle}\
 body.mn{padding-left:248px}body.mn>header{margin-left:-248px}\
+@media screen and (min-width:1001px){body.mn>main,body.mn>main.largo,body.mn>main.va,body.mn>main.ap{max-width:2400px;padding-left:clamp(16px,1.5vw,36px);padding-right:clamp(16px,1.5vw,36px)}body.mn .subnav .in{max-width:2400px}body.mn-topo .wrap{max-width:2600px;padding-left:clamp(18px,1.5vw,36px);padding-right:clamp(18px,1.5vw,36px)}}\
 body.mn>header nav.tabs>a,.mn-esc{display:none!important}\
 #mnSide{position:fixed;left:0;top:0;bottom:0;width:248px;z-index:40;background:var(--card,#132238);border-right:1px solid var(--line,#2a3a55);display:flex;flex-direction:column;font-family:var(--body,system-ui)}\
 #mnSide .tb{display:grid;gap:3px;margin:12px 12px 8px;padding:3px;border-radius:12px;background:var(--soft,rgba(127,140,160,.15))}\

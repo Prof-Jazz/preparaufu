@@ -202,7 +202,8 @@ main.va{max-width:1440px}
 .side .nada{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center}
 /* player */
 .ply{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;user-select:none;-webkit-user-select:none}
-.ply:fullscreen{border-radius:0;aspect-ratio:auto;width:100%;height:100%}
+@media (min-width:981px){.ply{width:100%;max-width:max(560px,calc((100vh - 250px)*16/9));margin:0 auto}}
+.ply:fullscreen{max-width:none;border-radius:0;aspect-ratio:auto;width:100%;height:100%}
 .ply .vw{position:absolute;inset:0;overflow:hidden}
 .ply .vw iframe,.ply .vw>div{position:absolute;left:0;width:100%;top:-100%;height:300%;border:0;pointer-events:none}
 .ply .hit{position:absolute;inset:0;z-index:2;cursor:pointer}
@@ -283,7 +284,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 </header>
 <main id="app" class="va"><p class="pend">Carregando…</p></main>
 
-<script>(function(){var V='1798294945';var K='bqufu-recarga-';
+<script>(function(){var V='1798296269';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -309,8 +310,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798294945"></script>
-<script src="../js/visor.js?v=1798294945"></script>
+<script src="../js/envio.js?v=1798296269"></script>
+<script src="../js/visor.js?v=1798296269"></script>
 <script>
 /* Material da videoaula aceita qualquer arquivo (11/12/2026): PDF e imagem abrem no visor com marca d'água; Word, PowerPoint, Excel etc. só baixam.
    O tipo sai da extensão guardada no path (va_pdfs não tem coluna de tipo). */
@@ -727,9 +728,9 @@ async function editaAula(a,cid){const novo=!a;const L=aulasDe(cid);
 }
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798294945" defer></script>
-<script src="../js/gamificacao.js?v=1798294945" defer></script>
-<script src="../js/menu.js?v=1798294945" defer></script>
-<script src="../js/impressao.js?v=1798294945" defer></script>
+<script src="../js/presenca.js?v=1798296269" defer></script>
+<script src="../js/gamificacao.js?v=1798296269" defer></script>
+<script src="../js/menu.js?v=1798296269" defer></script>
+<script src="../js/impressao.js?v=1798296269" defer></script>
 </body>
 </html>

@@ -19,7 +19,7 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{min-height:100vh;color:var(--ink);font:400 16px/1.5 var(--body);background:radial-gradient(1200px 700px at 78% 30%,#24507F 0%,transparent 60%),linear-gradient(160deg,#0E2238 0%,#0B1020 70%);overflow-x:hidden}
-.wrap{max-width:1180px;margin:0 auto;min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:end;gap:20px;padding:0 28px}
+.wrap{max-width:max(1180px,min(1680px,88vw));margin:0 auto;min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:end;gap:20px;padding:0 28px}
 .txt{align-self:center;padding:48px 0}
 .logos{display:flex;align-items:center;gap:16px;margin-bottom:34px}
 .logos img.j{height:46px}.logos img.p{height:34px}.logos img.u{height:40px}
@@ -29,7 +29,7 @@ h1{font:800 clamp(34px,4.6vw,56px)/1.05 var(--display);margin:0 0 14px;letter-sp
 h1 span{color:var(--amarelo)}
 .lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);margin:0 0 30px;max-width:520px}
 .lead b{color:var(--ink)}
-.opcoes{display:grid;gap:14px;max-width:540px}
+.opcoes{display:grid;gap:14px;max-width:max(540px,min(700px,40vw))}
 .op{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);background:rgba(21,28,46,.78);border:1px solid #2B3654;border-radius:18px;padding:18px 20px;transition:transform .15s,border-color .15s,background .15s;backdrop-filter:blur(4px)}
 .op:hover,.op:focus-visible{transform:translateY(-2px);border-color:var(--azul);background:rgba(30,40,66,.9);outline:none}
 .op .ic{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center}
@@ -43,9 +43,9 @@ h1 span{color:var(--amarelo)}
 .op .seta{margin-left:auto;font-size:22px;color:var(--muted)}
 .op.ass{border-color:rgba(221,221,36,.45)}
 .op.ass:hover{border-color:var(--amarelo)}
-.sub{margin:24px 0 10px;font:700 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#9AA1BD;display:flex;align-items:center;gap:10px;max-width:540px}
+.sub{margin:24px 0 10px;font:700 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#9AA1BD;display:flex;align-items:center;gap:10px;max-width:max(540px,min(700px,40vw))}
 .sub::after{content:"";flex:1;height:1px;background:#2B3654}
-.dupla{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:540px}
+.dupla{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:max(540px,min(700px,40vw))}
 .mini{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:rgba(21,28,46,.78);border:1px solid #2B3654;border-radius:16px;padding:15px 16px;transition:transform .15s,border-color .15s,background .15s;backdrop-filter:blur(4px)}
 .mini:hover,.mini:focus-visible{transform:translateY(-2px);border-color:var(--azul);background:rgba(30,40,66,.9);outline:none}
 .mini .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
@@ -80,7 +80,7 @@ body:not([data-tela="areas"]) #areas{display:none}
 body:not([data-tela="home"]) #trocaArea{display:none}
 @media (max-width:720px){.areas2{grid-template-columns:1fr}#trocaArea{right:auto;left:16px}}
 body[data-tela]{animation:fadein .35s ease}@keyframes fadein{from{opacity:0}to{opacity:1}}
-#login{min-height:100vh;max-width:1180px;margin:0 auto;padding:40px 28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;position:relative}
+#login{min-height:100vh;max-width:max(1180px,min(1560px,84vw));margin:0 auto;padding:40px 28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;position:relative}
 #login .marca{position:relative;z-index:1}
 #login .marca .logos{margin-bottom:40px}
 #login h1{font-size:clamp(34px,4.4vw,54px)}
@@ -199,8 +199,8 @@ body[data-tela]{animation:fadein .35s ease}@keyframes fadein{from{opacity:0}to{o
   <div class="foto"><picture><source srcset="img/jazz.webp" type="image/webp"><img src="img/jazz.png" alt="Professor Jazz" width="644" height="900"></picture></div>
 </main>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="js/envio.js?v=1798294945"></script>
-<script src="js/gamificacao.js?v=1798294945"></script>
+<script src="js/envio.js?v=1798296269"></script>
+<script src="js/gamificacao.js?v=1798296269"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -295,7 +295,7 @@ $('sairTopo').onclick=async()=>{try{Object.keys(sessionStorage).filter(x=>x.star
 inicio();
 })();
 </script>
-<script>(function(){var V='1798294945';var K='bqufu-recarga-';
+<script>(function(){var V='1798296269';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -320,6 +320,6 @@ addEventListener('pageshow',function(e){if(e.persisted)confere(false);});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')confere(false);});
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
-<script src="js/presenca.js?v=1798294945" defer></script>
+<script src="js/presenca.js?v=1798296269" defer></script>
 </body>
 </html>
