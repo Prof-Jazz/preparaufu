@@ -425,6 +425,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
     <div class="list" id="cartList"></div>
     <div><label class="t" for="pdfName">Nome da lista</label><input id="pdfName" type="text" value="Lista de exercícios UFU"></div>
     <label class="chip"><input type="checkbox" id="pdfGab" checked> Gabarito no final</label>
+    <label class="chip"><input type="checkbox" id="pdfRes" checked> Resolução comentada no final</label>
     <label class="chip"><input type="checkbox" id="pdfSrc" checked> Mostrar a prova de origem</label>
     <label class="chip"><input type="checkbox" id="pdfNiv"> Cores da dificuldade (fácil, média, difícil)</label>
     <button class="btn pri" id="resLista" disabled style="background:var(--verde,#1BAF7A);border-color:var(--verde,#1BAF7A);padding:10px 12px">Resolver a lista aqui</button>
@@ -441,7 +442,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1798298410';var K='bqufu-recarga-';
+<script>(function(){var V='1798304505';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -467,9 +468,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798298410"></script>
-<script src="../js/qtexto.js?v=1798298410"></script>
-<script src="../js/visor.js?v=1798298410"></script>
+<script src="../js/envio.js?v=1798304505"></script>
+<script src="../js/qtexto.js?v=1798304505"></script>
+<script src="../js/visor.js?v=1798304505"></script>
 <script src="/js/vendor/jspdf-2.5.1.umd.min.js"></script>
 <script src="/js/vendor/jszip-3.10.1.min.js"></script>
 <script>
@@ -1246,6 +1247,33 @@ async function pdfFrame(title,info){info=info||{sub:'Banco de Questões',tag:'An
     let t=assuntoQ(o,info.src);while(doc.getTextWidth(t)>CW-40&&t.length>20)t=t.slice(0,-2);doc.text(t,W-M,y+5.6,{align:'right'});};
   return F;
 }
+/* Resolução comentada no fim da lista impressa (Prof. Jazz, 26/12/2026): sai depois do gabarito, na mesma numeração, só das questões que têm (campo r do pacote docx).
+   No Word entra o próprio texto (editável); no PDF a resolução é desenhada pelo navegador (HTML + MathML dentro de um SVG) e cortada só entre linhas. */
+const querRes=()=>$('pdfGab').checked&&$('pdfRes').checked;
+const temRes=o=>!!(o.bc==='I'||o.p==='2022-2C'||o.rs);
+async function resolQ(o){if(!temRes(o)||!o.b)return null;const fr=(await docxQ(o.b))[o.i];return fr&&fr.r?{r:fr.r,img:fr.img||{}}:null;}
+$('pdfGab').addEventListener('change',()=>{const c=$('pdfRes');c.disabled=!$('pdfGab').checked;c.closest('label').style.opacity=c.disabled?.5:1;});
+const RES_W=690,RES_CSS=`.rz{all:initial;display:block;box-sizing:border-box;width:${RES_W}px;padding:0 1px;font:400 14px/1.5 Arial,Helvetica,sans-serif;color:#111;background:#fff;text-align:left;word-wrap:break-word}.rz p{margin:0 0 6px}.rz sub,.rz sup{font-size:.72em;line-height:0}.rz img{max-width:100%;height:auto;vertical-align:middle}.rz math{math-style:normal;font-size:1.08em;font-family:'Cambria Math','STIX Two Math','Latin Modern Math',serif}.rz math[display=block]{margin:4px 0}.rz table{max-width:100%;border-collapse:collapse;color:inherit;font:inherit}.rz td,.rz th{font:inherit;color:inherit;vertical-align:top}.rz .qtab{width:100%;table-layout:fixed;margin:2px 0 8px}.rz .qtab.bd td{border:1px solid #333;padding:2px 5px}.rz .qtab td p{margin:0 0 2px}`;
+async function desenhaResol(res){const h=qtextoHTML({x:res.r,img:res.img});if(!h||!h.html)return null;
+  const host=document.createElement('div');host.style.cssText='position:absolute;left:-9999px;top:0;width:'+RES_W+'px';const sh=host.attachShadow({mode:'open'});sh.innerHTML='<style>'+RES_CSS+'</style><div class="rz"></div>';const el=sh.querySelector('.rz');el.innerHTML=h.html;document.body.appendChild(host);
+  try{
+    await Promise.all([...el.querySelectorAll('img')].map(im=>im.decode?im.decode().catch(()=>{}):0));
+    el.querySelectorAll('math:not([display=block])').forEach(m=>{let q=m,x=null;while(q!==el&&!(x=q.nextSibling)&&q.tagName!=='P')q=q.parentNode;while(x&&x.nodeType===1&&x.tagName!=='math'&&x.firstChild)x=x.firstChild;const g=x&&x.nodeType===3&&x.data.match(/^[.,;:)!?]+/);if(!g)return; /* pontuação depois da fórmula não cai sozinha na linha de baixo */
+      const s=document.createElement('span');s.style.whiteSpace='nowrap';m.replaceWith(s);s.append(m,g[0]);x.data=x.data.slice(g[0].length);});
+    el.querySelectorAll('p').forEach(p=>{const k=p.clientWidth/p.scrollWidth;if(k<.995)p.style.fontSize=(14*k*.98).toFixed(2)+'px';}); /* equação larga demais: diminui para caber */
+    const R0=el.getBoundingClientRect(),HT=Math.ceil(R0.height)+2,ln=[];
+    const poe=q=>{for(const r of q)if(r.height>1&&r.width>0)ln.push([r.top-R0.top,r.bottom-R0.top]);};
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let nd;while(nd=w.nextNode()){if(!nd.data.trim()||nd.parentElement.closest('math'))continue;const g=document.createRange();g.selectNodeContents(nd);poe(g.getClientRects());}
+    el.querySelectorAll('img,math,.qtab.bd tr').forEach(e=>poe([e.getBoundingClientRect()]));
+    ln.sort((a,b)=>a[0]-b[0]);const cortes=[];let fim=0;ln.forEach(([a,b])=>{if(fim&&a>=fim-1.5)cortes.push((a+fim)/2);fim=Math.max(fim,b);});cortes.push(HT);
+    const xml=new XMLSerializer().serializeToString(el),svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${RES_W}" height="${HT}"><foreignObject x="0" y="0" width="100%" height="100%"><style xmlns="http://www.w3.org/1999/xhtml">${RES_CSS.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</style>${xml}</foreignObject></svg>`;
+    const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await new Promise((ok,er)=>{im.onload=ok;im.onerror=()=>er(new Error('resolução'));});
+    const k=Math.min(2,Math.sqrt(15e6/(RES_W*HT))),c=document.createElement('canvas');c.width=Math.round(RES_W*k);c.height=Math.round(HT*k);const x=c.getContext('2d');
+    const pinta=()=>{x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);};
+    pinta();if(el.querySelector('img')&&/^((?!chrome|android|crios|edg).)*safari/i.test(navigator.userAgent)){await new Promise(s=>setTimeout(s,250));pinta();} /* Safari só mostra as figuras de dentro do SVG na segunda pintura */
+    x.getImageData(0,0,1,1);
+    return {c,k,cortes,HT};
+  }finally{host.remove();}}
 async function makePdf(){
   const name=($('pdfName').value.trim()||'Lista de exercícios UFU');const LQ=cart.map(id=>B.find(o=>o.i===id)).filter(Boolean);
   const F=await pdfFrame(name,{sub:'Banco de Questões · '+LQ.length+' questões',tema:temaLista(LQ),nome:await nomeLista(),qtd:LQ.length+' questões',niv:$('pdfNiv').checked,src:$('pdfSrc').checked}),{doc,W,H,M,CW,TOP,BOT}=F;let y=F.y;
@@ -1272,15 +1300,27 @@ async function makePdf(){
     cart.forEach((id,n)=>{const o=B.find(x=>x.i===id),c=n%cols,r=Math.floor(n/cols);if(c===0&&y+r*8>BOT)newPage();
       const yy=y+r*8;doc.setFont('helvetica','bold');doc.text(String(n+1).padStart(2,'0')+'  ',M+c*cw,yy);doc.setFont('helvetica','normal');doc.text(o.g==='N'?'Anulada':o.g,M+c*cw+9,yy);});
   }
+  if(querRes()){let abriu=false,falhou=0;const sc=CW/RES_W;
+    for(let n=0;n<cart.length;n++){const o=B.find(x=>x.i===cart[n]);if(!temRes(o))continue;
+      $('pdfMsg').textContent=`Montando a resolução da questão ${n+1} de ${cart.length}…`;
+      let d=null;try{const rs=await resolQ(o);if(!rs)continue;d=await desenhaResol(rs);}catch(e){falhou++;continue;}if(!d)continue;
+      if(!abriu){abriu=true;newPage();try{doc.setFont('ArchivoBlack','normal');}catch(e){doc.setFont('helvetica','bold');}doc.setFontSize(16);doc.setTextColor(29,29,29);doc.text('Resolução comentada',M,y+6);doc.setFillColor(...F.AZ);doc.rect(M,y+9.5,46,1.4,'F');doc.setFillColor(...F.AM);doc.rect(M+46,y+9.5,23,1.4,'F');y+=17;}
+      const lab=10;if(y+lab+Math.min(d.HT*sc,32)>BOT)newPage();F.qhead(n+1,o,y);y+=lab;let sy=0;
+      while(sy<d.HT-3){const cabe=sy+(BOT-y)/sc;let ate=0;for(const q of d.cortes)if(q<=cabe&&q>sy+4)ate=q;
+        if(!ate){if(y>TOP+lab+2){newPage();continue;}ate=Math.min(d.HT,cabe);}
+        const a=Math.round(sy*d.k),h=Math.max(1,Math.min(d.c.height,Math.round(ate*d.k))-a),c2=document.createElement('canvas');c2.width=d.c.width;c2.height=h;c2.getContext('2d').drawImage(d.c,0,a,d.c.width,h,0,0,d.c.width,h);
+        doc.addImage(c2.toDataURL('image/jpeg',.88),'JPEG',M,y,CW,(ate-sy)*sc);y+=(ate-sy)*sc;sy=ate;if(sy<d.HT-3)newPage();}
+      y+=6;}
+    if(falhou)return {blob:doc.output('blob'),name,aviso:'Este navegador não conseguiu desenhar '+(falhou===1?'uma resolução':falhou+' resoluções')+' no PDF. Baixe em Word para ter todas.'};}
   return {blob:doc.output('blob'),name};
 }
 async function savePdf(maker,defName,btn){
   btn.disabled=true;const msg=(btn.id==='pdfBtn'||btn.id==='docBtn')?$('pdfMsg'):$('anMsg');if(msg)msg.textContent='Gerando o PDF…';
-  try{const {blob,name,ext}=await maker(defName);const fn=name.replace(/[\\/:*?"<>|]+/g,' ').trim()+'.'+(ext||'pdf');
+  try{const {blob,name,ext,aviso}=await maker(defName);const fn=name.replace(/[\\/:*?"<>|]+/g,' ').trim()+'.'+(ext||'pdf');
     if(maker===analysisPdf&&window.visorBaixa){await visorQuem(SB);await visorBaixa(blob,{nome:fn,tipo:'application/pdf'});} /* raio-x baixado leva a marca d'água de quem baixou (admin sem marca) */
     else if(dl){await dl.save({filename:fn,data:blob});}
     else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
-    if(msg)msg.textContent='Arquivo pronto: “'+fn+'”.';}
+    if(msg)msg.textContent='Arquivo pronto: “'+fn+'”.'+(aviso?' '+aviso:'');}
   catch(e){if(msg)msg.textContent=e&&e.code==='declined'?'Download cancelado.':'Não foi possível gerar o PDF ('+((e&&(e.message||e.code))||'erro')+'). Tente de novo.';}
   btn.disabled=(btn.id==='pdfBtn'||btn.id==='docBtn')?!cart.length:false;
 }
@@ -1346,6 +1386,12 @@ function buildDocx(JSZip, tplBuf, titulo, questoes, op) {
     }
     body += `<w:tbl><w:tblPr><w:tblW w:w="${cw * 5}" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${('<w:gridCol w:w="' + cw + '"/>').repeat(5)}</w:tblGrid>${rows}</w:tbl><w:p/>`;
   }
+  if (op.gab !== false && questoes.some(q => q.resol)) {
+    body += `<w:p><w:pPr><w:pageBreakBefore/><w:spacing w:after="80"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/><w:color w:val="1D1D1D"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t>Resolução comentada</w:t></w:r></w:p>` + tbl([2600, 1300], cel(2600, AZ, P0) + cel(1300, AM, P0), 80);
+    questoes.forEach((q, i) => { if (!q.resol) return;
+      body += `<w:p><w:pPr><w:keepNext/><w:spacing w:before="160" w:after="0"/></w:pPr></w:p>` + qcab('QUESTÃO ' + String(i + 1).padStart(2, '0'), q.assunto || '', op.niv ? NIVHEX[q.n] : '') + `<w:p><w:pPr><w:keepNext/><w:spacing w:after="80"/></w:pPr></w:p>`
+        + q.resol.r.replace(/\{\{IMG:([^:}]+):(\d+):(\d+)\}\}/g, (_, k, cx, cy) => q.resol.img[k] ? drawing(q.resol.img[k], cx, cy) : ''); });
+  }
   return JSZip.loadAsync(tplBuf).then(async zip => {
     let doc = await zip.file('word/document.xml').async('string');
     try { let hd = await zip.file('word/header1.xml').async('string');
@@ -1375,7 +1421,8 @@ async function makeDocx(){
     const o=B.find(x=>x.i===cart[n]);let frag=null;if(o.b)try{frag=(await docxBundle(o.b))[o.i];}catch(e){}
     let fallback=null;if(!frag){const im=await loadImg(await imgURL(o));const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
       const w=Math.min(im.naturalWidth*72/100,481.9);fallback=[c.toDataURL('image/jpeg',.9),Math.round(w*12700),Math.round(w*im.naturalHeight/im.naturalWidth*12700)];}
-    qs.push({frag,fallback,label:'('+label(o).replace(/ · Q\d+$/,'')+')',assunto:assuntoQ(o,$('pdfSrc').checked),n:o.n,gab:o.g});}
+    let resol=null;if(querRes())try{resol=await resolQ(o);}catch(e){}
+    qs.push({frag,fallback,resol,label:'('+label(o).replace(/ · Q\d+$/,'')+')',assunto:assuntoQ(o,$('pdfSrc').checked),n:o.n,gab:o.g});}
   const LQ=cart.map(id=>B.find(o=>o.i===id)).filter(Boolean);
   const blob=await buildDocx(JSZip,tpl,name,qs,{src:$('pdfSrc').checked,gab:$('pdfGab').checked,niv:$('pdfNiv').checked,tema:temaLista(LQ),nome:await nomeLista(),qtd:LQ.length+' questões',sub:'Banco de Questões · '+LQ.length+' questões'});
   return {blob,name,ext:'docx'};
@@ -1451,10 +1498,10 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798298410" defer></script>
-<script src="../js/menu.js?v=1798298410" defer></script>
-<script src="../js/impressao.js?v=1798298410" defer></script>
-<script src="../js/barras.js?v=1798298410" defer></script>
+<script src="../js/presenca.js?v=1798304505" defer></script>
+<script src="../js/menu.js?v=1798304505" defer></script>
+<script src="../js/impressao.js?v=1798304505" defer></script>
+<script src="../js/barras.js?v=1798304505" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
