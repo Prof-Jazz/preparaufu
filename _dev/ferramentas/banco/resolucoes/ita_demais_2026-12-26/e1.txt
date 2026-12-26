@@ -1,0 +1,414 @@
+## T2027_37
+O texto define os dois termos por meio de exemplos. No quarto parágrafo, as considerações **upstream** incluem desenvolver sistemas com inclusão, segurança e proteção de dados desde a origem e garantir que os dados usados para treinar algoritmos não tenham vieses. Trata-se da fase em que a solução é concebida e construída.
+No quinto parágrafo, as considerações **downstream** incluem manter a liberdade de escolha do consumidor e proteger o sustento, a saúde e o bem-estar dos usuários. São os efeitos dos produtos e serviços depois de entregues.
+A frase que introduz a ideia confirma essa leitura: as empresas responsáveis buscam reduzir efeitos negativos no desenvolvimento (\it{upstream development}) e nos impactos dos produtos e serviços (\it{downstream impacts}).
+A alternativa D reúne exatamente os dois sentidos: fase de concepção e impactos das soluções entregues. As demais captam só uma parte. A alternativa B limita o primeiro termo à segurança, a C reduz o segundo à percepção social, e a A e a E falam em planejamento ou modelagem, sem abranger todo o desenvolvimento.
+## T2027_38
+Traduzindo o trecho: "Sem um entendimento comum sobre o que é \it{tech for good}, não surpreende que ainda não haja consenso sobre se a tecnologia está trazendo um impacto positivo".
+A preposição \it{without} introduz a circunstância da qual depende o que se afirma em seguida. A ideia pode ser reescrita com uma oração condicional: "**Se não há** (ou enquanto não houver) um entendimento comum, é natural que a questão continue em aberto". Com esse entendimento, a avaliação seria possível. A relação é, portanto, de condição.
+Não há oposição nem concessão, porque as duas partes da frase não se contrariam: a falta de definição combina com a falta de resposta. Também não se trata de finalidade, pois o trecho não indica um objetivo. A conclusão está na segunda parte da frase (\it{it's no surprise that...}), e não no termo \it{without}, que apresenta a base para ela.
+Vale notar a expressão idiomática \it{the jury's still out}, que significa que ainda não há uma decisão sobre o assunto.
+## T2027_39
+O trecho pede atenção a duas expressões: \it{inherently} e \it{values-driven}.
+O advérbio \it{inherently} indica algo que faz parte da própria natureza de uma coisa, ou seja, "inerentemente", "essencialmente". Não expressa intensidade, como "extremamente", nem intenção, como "conscientemente".
+O adjetivo composto \it{values-driven} junta \it{values} (valores) com \it{driven}, particípio de \it{drive} (conduzir, impulsionar). Nesse tipo de composto, como em \it{data-driven} (orientado por dados), o sentido é "orientado", "guiado". Não equivale a "controlado", "criado" nem "dependente".
+A tradução mais fiel é, então, "as tecnologias digitais podem ser essencialmente orientadas por valores", da alternativa C.
+O contexto apoia essa escolha. O autor argumenta que, como as tecnologias carregam valores desde a concepção, os desenvolvedores devem incorporar inclusão, segurança e transparência já no início do projeto.
+## T2027_40
+A expressão idiomática \it{to put a foot wrong} significa "dar um passo em falso", "cometer um erro". O advérbio \it{barely} tem valor quase negativo: "mal", "quase não". Juntos, \it{barely puts a foot wrong} quer dizer que o filme quase não comete erros.
+A primeira parte da frase completa o sentido. O filme é \it{a heady mix}, uma mistura intensa, com muitos personagens e situações inusitadas. A conjunção \it{but} mostra que, apesar dessa complexidade, o resultado é bem conduzido. É o que diz a alternativa D: o filme evita a maior parte dos erros narrativos, embora tenha uma estrutura complexa.
+As outras alternativas apresentam avaliações negativas, como execução irregular, dependência de fórmulas, falta de coerência ou inconsistências. Elas contrariam o tom do texto, que elogia as atuações (\it{the performances are superb}) e considera o filme realmente especial (\it{truly special}). O erro mais comum seria ler \it{wrong} isoladamente e não perceber o efeito de \it{barely}.
+## T2027_41
+O último parágrafo trata do ritmo do filme. Segundo o crítico, a obra tem um andamento ousadamente lento (\it{a daringly languid pace}), e, pouco a pouco, uma paranoia perturbadora começa a se infiltrar em tudo, até que mesmo a luz do sol parece estranha.
+O advérbio \it{gradually} e a imagem da luz do sol mostram a função desse ritmo: ele desestabiliza aos poucos a sensação de segurança de quem assiste. O resultado é uma atmosfera cada vez mais inquietante, como afirma a alternativa C.
+As demais alternativas contrariam o texto. O crítico não diz que o estilo prejudica a coerência ou o envolvimento do público (A); ao contrário, afirma que o esforço de acompanhar a história compensa. O ritmo lento não serve para aliviar a tensão (B) nem reduz o impacto dramático (D). E o texto não aponta a transformação psicológica do protagonista como foco da narrativa (E).
+## T2027_42
+Traduzindo a frase: "Por que exatamente eles o perseguem não fica claro no início".
+Dois elementos precisam aparecer na paráfrase. O primeiro é a falta de clareza sobre o motivo da perseguição (\it{why they are targeting him}). O segundo é a ideia de tempo dada por \it{initially}: a dúvida existe no começo, o que deixa aberta a possibilidade de ser esclarecida depois.
+A alternativa B conserva os dois. \it{At first} é sinônimo de \it{initially}, e \it{may not be clear} mantém a noção de que o motivo não é evidente.
+A alternativa A perde a indicação de tempo e sugere que o motivo está parcialmente claro (\it{not thoroughly evident}). A C afirma que a razão dificilmente será conhecida, o oposto do que \it{initially} sugere. A D atribui uma intenção à narrativa, o que a frase não faz. A E diz que não existe explicação possível, um exagero sem apoio no texto.
+## T2027_43
+A frase original combina \it{hardly} com um comparativo. O advérbio \it{hardly} significa "dificilmente", "quase não". Literalmente: "A produção do Brasil, ainda em início, dificilmente poderia ter vindo em melhor hora". O sentido é muito positivo: o momento é praticamente ideal.
+A alternativa C reproduz essa estrutura com sinônimos. \it{Emerging} equivale a \it{incipient}, \it{scarcely} equivale a \it{hardly}, e \it{a more opportune moment} corresponde a \it{better timed}.
+A alternativa A elimina o advérbio e inverte o sentido: "poderia ter vindo em um momento mais oportuno" indica que o momento não foi bom. A B afirma diretamente que o momento não foi oportuno. A D fala em atraso. A E, ao dizer que o momento foi razoavelmente bom, enfraquece a avaliação.
+O contexto confirma: a China acabara de restringir as exportações de terras-raras, o que abriu espaço para a produção brasileira.
+## T2027_44
+O verbo \it{to covet} significa desejar intensamente algo, em geral algo que muitos também desejam. O particípio \it{coveted}, usado como adjetivo, corresponde a "cobiçado".
+No texto, a palavra se refere aos elementos mais disputados do grupo das terras-raras, como o neodímio e o térbio, usados em motores elétricos e turbinas eólicas. A demanda por eles dobrou entre 2015 e 2023, o que explica o interesse que despertam.
+"Procurados" (\it{sought-after}) é próximo, mas não traz a ideia de desejo intenso contida em \it{covet}; por isso, "cobiçados" é a tradução mais precisa. "Valiosos" seria \it{valuable}, "raros" seria \it{rare}, e "encontrados", \it{found}. Um elemento pode ter esses atributos, mas não é isso que a palavra diz.
+O enunciado pede a **melhor** tradução, e a alternativa D é a que mantém todo o sentido do termo original.
+## T2027_45
+\it{Has issued} está no \it{present perfect}, formado por \it{has} mais o particípio. Esse tempo verbal liga o passado ao presente: a ação já ocorreu, mas o que interessa é seu resultado ou sua relevância agora. Não há, por isso, uma data definida na frase.
+No terceiro parágrafo, o governo brasileiro lançou uma chamada pública, com previsão de investimento de 5 bilhões de reais, para estimular o setor de minerais estratégicos. A medida é recente, e seus efeitos ainda estão em curso: os projetos serão selecionados e financiados. É o que afirma a alternativa A.
+A alternativa B descreve o uso do \it{simple past} (\it{issued}), que apresenta a ação como encerrada e sem ligação com o presente. A C diz que a medida perdeu a relevância, o contrário do que o tempo verbal sugere. A D exigiria uma forma contínua (\it{was issuing}). A E corresponderia ao \it{past perfect} (\it{had issued}), usado para um fato anterior a outro também passado.
+## T2027_46
+Para reconstituir o texto, observamos o que vem logo antes e logo depois de cada lacuna.
+[I] A introdução apresenta Ozires Silva. Em seguida, o texto diz que ele entrou para a Força Aérea aos 17 anos. Entre as duas partes cabe o parágrafo **B**, que conta onde sua história começa: o nascimento em Bauru, em 1931.
+[II] Depois da experiência na Amazônia, o texto continua com \it{After graduation}. Falta, então, o ingresso na faculdade, que está no parágrafo **C**, sobre o ITA.
+[III] O parágrafo anterior termina com um obstáculo: nenhum investidor apoiava o projeto. O seguinte começa com \it{Under his leadership, Embraer}. O parágrafo **A** faz a ligação: Silva recorre ao governo, a Embraer é criada em 1969, e ele se torna o primeiro presidente.
+[IV] O trecho seguinte abre com \it{The privatization}, com artigo definido, o que indica que o assunto já foi mencionado. O parágrafo **D** termina justamente com a palavra \it{privatization}.
+A sequência é B – C – A – D.
+## T2027_47
+Traduzindo: "Embora a empresa tivesse crescido, Silva percebeu que o sucesso da Embraer no longo prazo exigia independência dos ciclos políticos". A conjunção \it{though} introduz uma oração concessiva: o crescimento levaria a esperar que tudo estivesse bem, mas a percepção de Silva contraria essa expectativa.
+Para substituir \it{though} na mesma posição, é preciso um conectivo que também inicie uma oração subordinada concessiva. \it{Much as} tem esse uso e equivale a "embora", "por mais que": \it{Much as the company grew, Silva realized...}
+As demais não servem. \it{Because} expressa causa, e \it{therefore}, conclusão. \it{Whereas} indica contraste entre dois elementos comparados, e não concessão. \it{Nonetheless} ("apesar disso") tem valor concessivo, mas é um advérbio que liga duas frases independentes. Não pode ser colocado no lugar de \it{though} sem que o período seja reorganizado: \it{The company grew. Nonetheless, Silva realized...}
+@ O comando pede que se preserve a "mesma relação lógico-discursiva" e não exige expressamente que a estrutura da frase seja mantida. Como \it{nonetheless} também expressa contraexpectativa, a alternativa D foi defendida por alguns cursinhos. Mantém-se o gabarito oficial, B, a única opção que substitui diretamente o termo na frase dada.
+## T2027_48
+Na tirinha, Wallace descobre que é o primeiro dia de aula. A mãe tenta animá-lo e lembra que os amigos também estarão na escola. Ele, então, diz lamentar que o destino deles esteja selado, assim como o seu.
+\it{Their fate is sealed} é uma expressão dramática, usada para algo que não pode mais ser evitado. O humor vem do contraste entre a linguagem solene e uma situação comum: ir à escola. Wallace se mostra resignado, pois sabe que nem ele nem os amigos podem escapar desse compromisso. É o que descreve a alternativa C.
+A alternativa A fala em toda a vida dele, o que vai além da fala. A B supõe que os amigos pensem como ele, algo que Wallace não afirma. A D cria uma comparação de dificuldades que não aparece na tirinha. A E é incorreta porque o comentário é figurado, e não uma interpretação literal da explicação da mãe.
+## T2026_37
+A questão pede a ideia que **não** está no texto. O autor distingue dois casos: nos campos econômico, político, moral e artístico, o progresso não é garantido; no conhecimento humano, ele faz parte da natureza das coisas.
+A alternativa D afirma que o conhecimento avança de modo **inconstante** (\it{inconsistently}). O texto diz o contrário. Citando Pascal, sustenta que a humanidade progride constantemente (\it{constantly progresses}), porque a memória coletiva guarda o que foi aprendido e acrescenta novas descobertas. Um único advérbio torna a afirmação incompatível com o texto.
+As demais ideias estão presentes. O progresso do conhecimento decorre da capacidade de conservar o aprendizado anterior (A); livros e outros meios garantem a continuidade entre gerações (B); muitos escritos romantizam a ideia de melhora constante em tudo (C); e o progresso do indivíduo e o da humanidade crescem com a experiência acumulada (E).
+## T2026_38
+Analisamos a função de cada palavra no primeiro parágrafo.
+\it{Dealing}, em \it{literature dealing with the idea of human progress}, qualifica \it{literature} e equivale a "que trata". Tem função adjetiva. A indicação está correta.
+\it{Writings}, em \it{some of these writings}, é um substantivo no plural ("escritos"). Correta.
+\it{During}, em \it{during the nineteenth century}, é uma **preposição**. Ela termina em \it{-ing}, mas não vem de um verbo em uso e não qualifica nenhum substantivo. Com o complemento, forma uma expressão de tempo, de valor adverbial. A indicação de função adjetiva está errada.
+\it{Comforting}, em \it{comforting prospect}, qualifica \it{prospect} ("perspectiva reconfortante"). Tem função adjetiva. Correta.
+\it{Growing}, em \it{we are growing better and better}, faz parte do \it{present continuous}, com função verbal. Correta.
+A exceção é, portanto, \it{during}. A questão mostra que a terminação \it{-ing} não define sozinha a classe da palavra.
+## T2026_39
+O adjetivo \it{cogent} descreve um argumento claro, bem fundamentado e capaz de convencer. O advérbio \it{cogently} corresponde, então, a "de modo convincente", "persuasivamente".
+No texto, o autor diz que, no caso do conhecimento, é possível argumentar \it{cogently} que o progresso está na natureza das coisas. Em seguida, apresenta as razões: a citação de Pascal, a acumulação da experiência e a memória coletiva. O advérbio modifica o verbo \it{argue} e indica como se pode argumentar, isto é, de maneira persuasiva.
+"Indiscutivelmente" e "indubitavelmente" iriam além: significariam que não há espaço para dúvida, e um argumento convincente não é o mesmo que uma verdade indiscutível. "Urgentemente" (\it{urgently}) e "concomitantemente" (\it{concurrently}) não têm relação com o sentido.
+A alternativa correta é a C. Um cuidado útil é verificar qual palavra o advérbio modifica: aqui, a forma de argumentar, e não a certeza do fato.
+## T2026_40
+O artigo defende que a queda da leitura entre adolescentes acompanha o avanço da tecnologia e das redes sociais e pode prejudicar a educação. Essa preocupação com a aprendizagem aparece no fim do primeiro parágrafo e é retomada no último, em que o autor diz que, sem um bom nível de leitura, os estudantes teriam dificuldade em todas as disciplinas. A alternativa B é a que expressa essa relação entre tecnologia e preocupação com o aprendizado.
+As outras contêm erros identificáveis. O texto não trata de socialização (A). Não diz que as redes bloqueiam o lançamento de livros, apenas que os jovens preferem vídeos e redes a clássicos (C). As adaptações para o cinema, segundo o autor, diminuem o interesse pelo original, e não o contrário (D). As lições de casa são citadas como uma das causas, e não como a **principal** (E).
+O texto é um artigo de opinião e não cita especialistas nominalmente, mas essa é a única alternativa compatível com sua ideia central.
+## T2026_41
+A frase afirma que quase todo best-seller virou filme e que o filme ou prejudica a imagem do livro ou é tão elogiado que faz sombra a ele.
+Três expressões são decisivas. \it{Just about every} significa "quase todo". \it{Gives a bad rap} quer dizer "dá má fama". \it{Overshadows} é "ofusca".
+A alternativa A mantém tudo: \it{nearly every}, \it{tarnishes the book's image} (mancha a imagem) e \it{outshines the book} (brilha mais que o livro). \it{Rave reviews} são críticas entusiasmadas, equivalentes a \it{great reviews}.
+Cada uma das outras altera um ponto. Na B, o filme **melhora** (\it{improves}) a reputação do livro. Na C, os livros são \it{substandard}, isto é, de baixa qualidade, o oposto de \it{all-time great}. Na D, as críticas são \it{annoying} (irritantes) e o filme "ilumina" o livro. Na E, o filme "elogia" (\it{praises}) o livro, em vez de ofuscá-lo.
+## T2026_42
+O texto relata que vários estados americanos restringiram os celulares nas escolas. As razões aparecem ao longo dos parágrafos: alunos que conversavam ou entravam em redes sociais durante a aula, distração apontada por 72% dos professores do ensino médio, prejuízos à saúde mental, \it{bullying} on-line e até brigas marcadas e filmadas. Conclui-se que o uso indevido contribuiu para a proibição, como afirma a alternativa D.
+A alternativa A generaliza: a proibição atingia pelo menos oito estados, e não todo o país. A B distorce o exemplo do professor, que, com a proibição, passou a ter **mais** tempo para ensinar a interpretar dados. A C contraria o texto, segundo o qual professores de todo o país enfrentam o problema. A E começa certa, pois as regras variam de um lugar para outro, mas erra no fim: todas nascem das **mesmas** preocupações (\it{all stem from the same concerns}).
+## T2026_43
+Na frase, os estados pretendem \it{limit or outright ban cellphones}. Há uma gradação: limitar ou, de forma mais radical, proibir **por completo**. \it{Outright} significa "total", "completo", "sem restrições".
+Entre as opções, \it{thorough} é a que traz a ideia de algo completo, que não deixa partes de fora. É a substituição mais adequada.
+\it{Partial} (parcial) e \it{confined} (restrito) indicam o oposto e anulariam o contraste com \it{limit}. \it{Legal} e \it{illicit} tratam da relação com a lei, e não do alcance da proibição.
+O contexto ajuda mesmo quem não conhece a palavra. A conjunção \it{or} separa duas medidas de intensidade diferente, e o trecho seguinte fala em proibir os aparelhos durante todo o dia escolar (\it{during the school day altogether}). O advérbio \it{altogether} reforça a noção de totalidade.
+## T2026_44
+Traduzindo a fala: "Preocupa-me que as redes sociais sejam um importante fator dessa crise, que **devemos** enfrentar com urgência".
+O verbo modal \it{must} expressa obrigação ou necessidade forte. A presença de \it{urgently} reforça essa leitura: agir não é uma opção, mas algo indispensável. Por isso, o modal indica a necessidade de agir em relação à crise, como na alternativa B.
+Os outros sentidos pediriam modais diferentes. A possibilidade seria expressa por \it{may} ou \it{might}. A capacidade, por \it{can}. A recomendação, mais fraca que a necessidade, por \it{should} ou \it{ought to}. Já um pedido seria feito com \it{could} ou \it{would}, em geral em forma de pergunta.
+A diferença entre B e D é de intensidade. Quem recomenda sugere um caminho; quem usa \it{must}, sobretudo uma autoridade de saúde que fala em crise nacional, afirma que é preciso agir.
+## T2026_45
+Na voz ativa, o sujeito é \it{seventy-two percent of high school teachers}, o verbo é \it{cite}, no \it{simple present}, e o objeto é \it{cellphones}.
+Para formar a voz passiva, o objeto passa a sujeito, o verbo vira \it{to be} mais o particípio, no mesmo tempo da frase original, e o antigo sujeito é introduzido por \it{by}:
+\it{Cellphones} + \it{are cited} + \it{as a major distraction in the classroom} + \it{by seventy-two percent of high school teachers}.
+É a alternativa B. O verbo fica no plural (\it{are}) porque \it{cellphones} é plural.
+As alternativas A e D mantêm os professores como sujeito, como se eles é que fossem citados. A D ainda muda o tempo para o passado (\it{were}). A C altera o sentido, ao transformar a porcentagem em parte da distração. A E não usa a passiva: \it{cites} é uma forma ativa, no singular, sem o verbo \it{to be}.
+## T2026_46
+O título já anuncia a tese: o problema da expressão "inteligência artificial" é que ela não é nem artificial nem inteligente. No segundo parágrafo, o autor propõe abandonar esse rótulo desgastado (\it{retiring the hackneyed label}). No fim, defende que, se queremos preservar a criatividade, devemos financiar também a arte, a ficção e a história, e não apenas centros de dados.
+A alternativa B une os dois pontos: abandonar o termo enganoso e cultivar a criatividade humana. É, portanto, a melhor síntese.
+As demais tratam de partes do raciocínio, usadas como argumentos. A incapacidade das máquinas de ter emoção (A) e a combinação de lógica e emoção na inteligência humana (C) sustentam a tese, mas não são a tese. O risco de um mundo mais previsível (D) é uma consequência citada no fim. A dependência de dados produzidos por humanos (E) é outro argumento de apoio.
+Em questões de ideia principal, é útil perguntar qual alternativa explica **por que** as demais informações estão no texto.
+## T2026_47
+\it{The former} e \it{the latter} retomam dois elementos já citados: o primeiro e o segundo, respectivamente. É preciso, então, voltar à frase anterior e identificar o par.
+Ela apresenta a bi-lógica como uma fusão de duas lógicas: \it{the static and timeless logic of formal reasoning} (a lógica do raciocínio formal) e \it{the contextual and highly dynamic logic of emotion} (a lógica da emoção). Nessa ordem, \it{the former} é a lógica do raciocínio formal, e \it{the latter}, a da emoção, como indica a alternativa D.
+O sentido confirma. A primeira "procura diferenças", como a razão que classifica e separa. A segunda "é rápida em apagá-las". O exemplo de Duchamp ilustra as duas: a mente sabia que o mictório pertencia ao banheiro; o coração, não.
+A alternativa E inverte a ordem. As alternativas A, B e C citam elementos que não formam o par mencionado na frase imediatamente anterior.
+## T2026_48
+Para passar a frase ao passado, todos os verbos devem recuar de forma coerente:
+\it{is} passa a \it{was}; \it{describe}, a \it{described}; \it{believe}, a \it{believed}; \it{will benefit}, a \it{would benefit}; e \it{are put}, a \it{were put}.
+O resultado é a alternativa C: \it{The goal was to give society time to adapt to what the signatories described as an "AI summer", which they believed would ultimately benefit humanity, as long as the right guardrails were put in place.}
+As demais falham em pelo menos um verbo. Na A, \it{believe} ficou no presente, e \it{was ultimately benefit} não existe. Na B, \it{believe} também ficou no presente, e \it{had described} recua um tempo a mais. A D mistura \it{would be}, \it{describe} e \it{believe} e troca o futuro por \it{had benefited}, como se o benefício já tivesse ocorrido. A E usa \it{would be} no lugar de \it{was} e mantém \it{believe}.
+O ponto central é que, em um relato no passado, o futuro \it{will} se transforma em \it{would}.
+## T2025_37
+O autor observa que a cobertura sobre descobertas cósmicas cresceu e atribui isso a um aumento real do interesse do público pela ciência. Em seguida, apresenta as provas: séries de TV inspiradas na ciência, sucesso de filmes de ficção científica, cinebiografias de cientistas, festivais, convenções e documentários. É exatamente o que diz a alternativa C.
+As outras distorcem o texto. A alternativa A afirma que as notícias são escassas, mas o autor diz que quase não passa uma semana sem uma manchete. A B dá como causa principal o interesse de quem controla a mídia, hipótese que o autor menciona apenas para preferir outra (\it{likely comes from a genuine increase in the public's appetite}).
+A D interpreta mal \it{a genre unto itself}, que significa "um gênero à parte", e não que os cientistas sejam voltados para si mesmos. Além disso, \it{theatrical release} é lançamento nos cinemas, e não no teatro. A E fala em pessimismo e transitoriedade da vida, ideias ausentes: a astrofísica atrai porque responde a perguntas que todos já fizeram ao olhar o céu.
+## T2025_38
+Traduzindo: "**Embora** a maioria dos ramos da ciência tenha ascendido nesta época, o campo da astrofísica persistentemente chega ao topo".
+A conjunção \it{while} pode indicar tempo ("enquanto") ou oposição de ideias ("embora", "ao passo que"). Aqui, a frase compara dois casos: os outros ramos, que cresceram, e a astrofísica, que se destaca acima de todos. O sentido é de **contraste**.
+Um teste simples é substituir \it{while} por \it{although} ou \it{whereas}: a frase mantém o sentido. Se a ideia fosse de simultaneidade, seria possível trocá-la por "durante o tempo em que", o que não funciona, porque o autor não fala de duas ações que acontecem no mesmo momento.
+Também não há semelhança, consequência nem proporção. A ascensão da astrofísica não é resultado do crescimento das outras áreas nem aumenta na mesma medida que elas.
+## T2025_39
+O adjetivo \it{grossing} vem do verbo \it{to gross}, usado para a receita bruta, isto é, o total arrecadado antes dos descontos. \it{The highest grossing film} é, portanto, "o filme que mais arrecadou", o de maior **bilheteria**.
+O contexto ajuda: o autor cita provas do interesse popular pela ciência, e o fato de o filme de maior público e arrecadação se passar em um planeta que orbita outra estrela é um argumento forte.
+Dois enganos são comuns. Um é associar \it{gross} a "grosseiro" ou a emoção, o que não cabe aqui. Outro é confundir arrecadação com orçamento: quanto um filme custou (\it{budget}) é diferente de quanto ele rendeu. "Mais bem produzido" e "mais aclamado pela crítica" tratam de qualidade e de avaliação, e não de dinheiro. O segundo seria \it{the most critically acclaimed film}.
+## T2025_40
+A definição aparece logo no segundo parágrafo: o problema dos três corpos é um enigma (\it{conundrum}) da astronomia e da matemática que explica por que costuma ser difícil prever a trajetória de longo prazo de planetas, luas e estrelas.
+A alternativa B diz o mesmo com outras palavras: uma dificuldade em prever como os corpos celestes vão se comportar em seu movimento no espaço, no futuro. \it{Foreseeing} corresponde a \it{predict}, e \it{celestial bodies}, a \it{planets, moons and stars}.
+As demais confundem o problema científico com outros elementos do texto. A alternativa A descreve a trilogia de Liu Cixin, e a C, o grupo de personagens da série, que nem é uma reunião de ex-alunos com esse nome técnico. A D fala em uma teoria sobre eventos em uma galáxia com três sóis, o que é o cenário da ficção. A E menciona a medição de distâncias, assunto que não aparece.
+O enunciado pede o sentido **em astronomia e matemática**, o que já exclui as referências à obra.
+## T2025_41
+No quinto parágrafo, o texto resume a trama: uma raça alienígena se dirige à Terra para colonizá-la e tenta intimidar os cientistas para tornar o planeta mais fácil de conquistar. A expressão \it{hell-bent on taking over our planet} significa "totalmente decididos a tomar nosso planeta". A alternativa D diz isso com \it{determined to get control of the Earth}.
+A alternativa A é desmentida pelo quarto parágrafo: a adaptação é menos detalhada que os livros, mas ainda está repleta de ideias científicas (\it{still crammed with scientific ideas}). A B é imprecisa. A história se baseia na trilogia, mas o texto destaca \it{The Three-Body Problem} como o primeiro livro e não afirma que a série cobre a obra inteira.
+A C inverte o objetivo dos alienígenas, que querem **frear** o avanço tecnológico, e não apoiá-lo. A E contraria a informação de que as credenciais científicas são abundantes no grupo: há pesquisadores, um professor de Física e uma diretora científica.
+## T2025_42
+\it{Hence} introduz uma consequência e equivale a "daí", "por isso". Nas duas ocorrências, a relação é a mesma.
+Na primeira, o planeta fica em um sistema com três sóis, **daí** o nome \it{Trisolarans}. Na segunda, o sistema é instável e dificulta a vida, **daí** o desejo de viajar para o nosso Sistema Solar. O que vem antes é a causa; o que vem depois, o resultado.
+\it{And therefore} ("e, portanto") mantém essa relação e pode ocupar o lugar de \it{hence} nos dois casos.
+\it{And nevertheless} e \it{and although} indicam oposição ou concessão, o que quebraria a lógica. \it{And because of} inverteria a relação, pois introduz a causa, e não o efeito. \it{Moreover} ("além disso") apenas acrescenta uma informação.
+Um detalhe gramatical: \it{hence} costuma ser seguido diretamente por um substantivo (\it{hence their name}), sem verbo, uma construção comum em textos formais.
+## T2025_43
+O primeiro parágrafo organiza as detecções em ordem de expectativa. Os alvos principais eram aviões e navios. Receber ecos do terreno e de tempestades não foi surpresa (\it{It was no surprise}). Já a descoberta, durante a Segunda Guerra Mundial, de que os **pássaros** eram detectáveis com frequência foi menos esperada (\it{was less expected}).
+A resposta é, portanto, a alternativa C.
+As alternativas A e B correspondem ao que o texto diz explicitamente não ter surpreendido: terreno e chuva. A E traz os alvos para os quais o radar foi criado. A D exige atenção ao tempo: os insetos também foram identificados, mas depois, quando o uso de comprimentos de onda mais curtos se tornou comum, e não como a surpresa do período da guerra.
+A conjunção \it{but} marca a passagem do que era previsto para o que surpreendeu, e localizar esse contraste resolve a questão.
+## T2025_44
+\it{Puzzlingly} vem de \it{puzzle}, que, como verbo, significa "intrigar", "deixar perplexo". O advérbio equivale a "de modo intrigante".
+O contexto explica o motivo da perplexidade. Meteorologistas usam o radar para detectar nuvens e chuva. Nos anos 1960, porém, eles passaram a receber um tipo de eco em dias quentes, quando não havia nenhuma nuvem à vista (\it{when there was not a cloud in sight}). Para eles, aquilo não tinha explicação: o que o radar estaria captando? Eram insetos, como os entomologistas verificariam depois.
+A situação era, então, inusitada e de difícil explicação, como diz a alternativa E.
+As demais contrariam essa ideia, ao falar em algo alinhado às expectativas (A), previsível (B) ou esperado (D). A alternativa C reconhece que era incomum, mas deixa de lado o essencial, que é a dificuldade de entender o fenômeno.
+## T2025_45
+O último parágrafo traz a informação: os especialistas em publicações temem que o uso ainda limitado se transforme em um grande aumento de manuscritos com partes substanciais escritas por IA (\it{could morph into a spike of manuscripts containing substantial chunks of AI-written text}).
+A alternativa E parafraseia essa frase. \it{Increase} corresponde a \it{spike}, e \it{considerable amount}, a \it{substantial chunks}.
+A alternativa B é a que mais confunde. O texto fala em uma **possível** enxurrada (\it{potential flood}) de textos escritos no todo **ou em parte** por computador, e não em algo que já está no mercado e foi escrito inteiramente por máquinas.
+A A troca o objeto da preocupação, que é a literatura científica. A C contraria o texto, segundo o qual a maioria das revistas evita uma proibição total. A D inverte o que se relata: alguns autores já listaram o ChatGPT como coautor.
+## T2025_46
+Dois termos do título exigem atenção: \it{journals} e \it{hammer out}.
+Em contexto acadêmico, \it{journals} são revistas científicas, isto é, **periódicos**, e não jornais de notícias. O texto confirma, ao mencionar editores, revisores e literatura acadêmica. Isso elimina as alternativas A e C.
+\it{Hammer out} é um \it{phrasal verb} que significa "elaborar", "chegar a um acordo depois de muita discussão". Não tem relação com golpear (C) nem com romper (E). E \it{policies} são diretrizes, normas de conduta, e não acordos políticos (D). A alternativa B traduz corretamente: "definem políticas".
+Falta o conectivo. O \it{as} do início indica que os dois processos ocorrem ao mesmo tempo e se acompanham: **à medida que** os cientistas exploram a ferramenta, os periódicos criam regras. Não se trata de comparação, como em "assim como", "da mesma forma" ou "tal como".
+A tradução coerente é, então, a da alternativa B.
+## T2025_47
+Asserção I. O texto diz que pesquisadores que leram resumos médicos gerados pelo ChatGPT não conseguiram **identificar** um terço deles como escritos por máquina. Não se fala em dificuldade de compreensão. Falsa.
+Asserção II. Segundo o segundo parágrafo, os editores e revisores têm poucas alternativas, pois faltam ferramentas de controle, e nenhum programa consegue detectar o texto sintético de forma consistente. Verdadeira.
+Asserção III. Os responsáveis pelas revistas estão se apressando (\it{are scrambling}) para proteger a literatura científica. O que temem é uma enxurrada de **manuscritos** feitos por computador, e não de críticas. Falsa.
+Asserção IV. Há aqui um falso cognato. \it{Prospect} significa "perspectiva", e não "prospecto". O que chocou o setor foi a perspectiva de versões ainda mais poderosas da IA, treinadas com literatura científica. Falsa.
+Apenas a asserção II é verdadeira.
+## T2025_48
+A frase completa diz que, até agora, os cientistas relatam estar experimentando o ChatGPT para explorar **suas** capacidades (\it{playing around with ChatGPT to explore its capabilities}).
+\it{Its} é um possessivo usado para coisas, animais ou ideias, no **singular**. O referente deve ser, portanto, singular e não humano, e o mais próximo com essas características é \it{ChatGPT}. O sentido confirma: o que se explora ao testar uma ferramenta são as capacidades dela.
+\it{AI developers} e \it{scientists} são plurais e se refeririam a pessoas; o possessivo seria \it{their}. Aliás, \it{scientists} é o sujeito da frase, e, se a referência fosse a eles, o texto traria \it{their capabilities}. \it{Scientific literature} e \it{publishing industry} são singulares, mas aparecem no parágrafo anterior e não fazem sentido como aquilo que os cientistas testam.
+## T2024_25
+O próprio título, "Leia seu caminho por Salvador", indica a proposta: conhecer a cidade por meio dos livros. O autor recomenda obras que ajudam a entender a formação de Salvador, sua religiosidade, suas desigualdades e sua culinária. No quarto parágrafo, convida o leitor a seguir para o interior da Bahia, o Sertão, com "Os sertões" e "A guerra do fim do mundo".
+O texto foi publicado em um jornal americano, em inglês, e explica termos que um brasileiro conheceria, como \it{candomblé} e \it{Sertão}. O público é, portanto, estrangeiro. A alternativa B reúne tudo isso.
+A alternativa A restringe o público a estudiosos e o tema à herança africana. A C transforma em assunto principal o que é só uma breve abertura pessoal. A D reduz o texto a um convite para apreciar a culinária. A E cita desigualdade e violência, que aparecem em algumas obras, mas não são o objetivo do artigo.
+## T2024_26
+O autor diz que, para entender a formação da sociedade e da paisagem de Salvador, deve-se ler esse livro antes de qualquer outro. A justificativa vem no fim da descrição: a obra conta a vida de um homem em busca de liberdade **e** a história do desenvolvimento da própria cidade, um lugar ligado de modo inseparável à diáspora pelo Atlântico Negro (\it{a place inextricably linked with the diaspora across the Black Atlantic}).
+A alternativa A expressa essa razão: relacionar o livro com Salvador, que simboliza a diáspora negra.
+As demais se apoiam em detalhes. Rufino nasceu no império de Oió, na atual Nigéria, mas o texto não diz que suas raízes o levaram a lutar em Salvador (B). Ele era um líder muçulmano, porém não há menção a quilombolas (C). A mistura de influências africanas e portuguesas é citada em relação à culinária, em outro livro (D). E o texto não defende a liberdade religiosa como o direito mais precioso (E).
+## T2024_27
+A questão pede dois livros cujas personagens centrais sejam do mesmo gênero e em torno das quais a ação se desenvolva.
+\it{Dona Flor e seus dois maridos} tem como protagonista uma mulher, Dona Flor, e é descrito como uma espécie de manifesto pela libertação feminina. \it{A cidade das mulheres} trata do poder matriarcal no candomblé, com as mulheres no centro da organização religiosa. Nos dois, o foco está em personagens femininas, o que leva à alternativa D.
+Nas demais, não há essa coincidência. \it{Capitães da Areia} acompanha um **grupo** de crianças e adolescentes que vive nas ruas, em sua maioria meninos. \it{The Story of Rufino} tem como centro um homem. \it{Os sertões} narra a Guerra de Canudos e o tipo humano do sertanejo, associado à figura de Antônio Conselheiro.
+Bastava, então, reconhecer nas descrições do texto os dois livros centrados em mulheres.
+## T2024_28
+\it{Inequalities} tem o prefixo \it{in-}, que nega o sentido da base: \it{equality} (igualdade) e \it{inequality} (desigualdade). Para cada alternativa, verificamos se, retirando o início da palavra, sobra uma base com sentido oposto.
+\it{Dishonest}: \it{dis-} + \it{honest} (desonesto). Há negação.
+\it{Illogical}: \it{il-} + \it{logical} (ilógico). Há negação. O prefixo \it{in-} assume a forma \it{il-} antes de \it{l}.
+\it{Irreversible}: \it{ir-} + \it{reversible} (irreversível). Há negação. Antes de \it{r}, \it{in-} vira \it{ir-}.
+\it{Unlucky}: \it{un-} + \it{lucky} (azarado). Há negação.
+\it{Impact}: o início \it{im-} parece o mesmo prefixo de \it{impossible}, mas \it{impact} não é a negação de \it{pact} (pacto). A palavra significa "impacto" e vem do latim \it{impactus}, em que \it{in-} tinha o sentido de "contra", "para dentro".
+A única sem prefixo de negação é, portanto, \it{impact}, da alternativa C.
+## T2024_29
+Traduzindo: "**Embora** (ao passo que) o romance retrate o cotidiano da cidade na década de 1940, ele também é um excelente guia da culinária de Salvador".
+Nesse trecho, \it{while} não indica tempo. A conjunção põe lado a lado duas características do livro, com leve contraste: o registro da vida diária e o interesse pela cozinha. \it{Whereas}, que significa "ao passo que", "enquanto que", tem o mesmo valor e pode substituí-la.
+\it{Until} (até), \it{during the time} (durante o tempo) e \it{as long as} (enquanto, desde que) têm sentido de tempo ou de condição, que não cabe aqui: o livro não é um guia culinário apenas "durante o tempo" em que retrata a cidade. \it{Also} é um advérbio de adição e não pode ligar as duas orações na posição de \it{while}, além de já aparecer na segunda parte da frase.
+A questão explora os dois usos de \it{while}, e só o contexto permite distingui-los.
+## T2024_30
+O quinto parágrafo compara os dois livros. "Os sertões" (\it{Backlands}), de Euclides da Cunha, é descrito como um relato jornalístico (\it{a journalistic telling}) da Guerra de Canudos. "A guerra do fim do mundo", de Vargas Llosa, amplia essa narrativa e lhe dá um aspecto mais imaginativo e criativo (\it{a more imaginative, creative aspect}). A alternativa D traduz essa diferença: um é mais criativo, e o outro, mais baseado em fatos.
+A alternativa A não se sustenta. O adjetivo \it{lawless} se refere ao interior, e a figura do sertanejo é tratada em "Os sertões". A B atribui ao sertanejo a culpa pela guerra, o que o texto não diz. A C fala em paisagem idílica, mas o Sertão é apresentado como árido e cheio de contradições. A E exagera: Conselheiro é chamado de líder espiritual de uma rebelião, sem menção a profeta ou santo nos dois livros.
+## T2024_31
+A fundadora, Kim Jina, explica seu objetivo no terceiro parágrafo: ela queria um espaço para mulheres com ideias afins se encontrarem e conversarem. No último, completa: em outros cafés de Seul, voltados a casais, as mulheres ficam bonitas e baixam a voz; ela queria um lugar onde pudessem **erguê-la** (\it{I wanted a space where they could raise them}). É o sentido da alternativa E.
+As alternativas B, C e D descrevem justamente os outros cafés, dos quais o Woolf Social Club pretende se diferenciar: lugares para ser admirada, falar baixo ou ir em casal. O jazz existe no ambiente, mas é um detalhe da decoração sonora.
+A alternativa A também não corresponde. O local tem livros e cartazes feministas, mas não se fala em palestras. Além disso, a fundadora evitou um tom militante para não afastar mulheres apenas curiosas.
+## T2024_32
+\it{Alongside} é formado por \it{along} e \it{side} e significa "ao lado de", "junto a". Na frase, uma estante contém romances feministas sul-coreanos e obras de autoajuda **ao lado de** livros de Simone de Beauvoir e Margaret Atwood. A palavra indica que os livros estão próximos, na mesma estante. A ideia é, portanto, de **proximidade**.
+\it{Remoteness} (distância) seria o oposto. \it{Length} (comprimento) e \it{width} (largura) são medidas e podem atrair quem associa \it{along} a \it{long}, mas não se fala do tamanho de nada. \it{Scarcity} (escassez) também não tem apoio: há vários livros na estante.
+Além do sentido físico, a escolha da palavra tem um efeito no texto. Colocar autoras coreanas ao lado de nomes conhecidos no mundo todo sugere que o café aproxima o feminismo local do internacional.
+## T2024_33
+No terceiro parágrafo, o texto diz que Kim foi inspirada pela máxima de Woolf segundo a qual, para escrever ficção, uma mulher precisava de quinhentas libras por ano e de um quarto com chave na porta. E interpreta: "isto é, independência financeira e um lugar para pensar" (\it{That is, financial independence and a place to think}).
+A alternativa D resume a ideia comum às duas: autonomia econômica e liberdade de pensamento.
+A alternativa A supõe que Woolf admirasse Beauvoir e Atwood, o que o texto não diz e nem seria possível no caso de Atwood, nascida em 1939, dois anos antes da morte de Woolf. A B atribui a inspiração a uma suposta popularidade entre jovens. A C inverte a relação: a presença da escritora na decoração é **resultado** da inspiração, e não a causa. A E inventa uma autoria para a frase escrita na parede, que não é atribuída a Woolf.
+## T2024_34
+\it{Like-minded} é um adjetivo composto por \it{like}, no sentido de "semelhante", e \it{minded}, relativo à mente. Significa "que pensa de modo parecido", "com ideias afins". Kim queria um espaço para mulheres que compartilhassem opiniões e interesses. A ideia é de **semelhança** (\it{similarity}).
+A armadilha está na palavra \it{like}. Como verbo, ela significa "gostar", o que poderia levar a \it{appreciation} (apreço), \it{preference} (preferência) ou \it{fondness} (afeição). Aqui, porém, \it{like} não é verbo: tem o mesmo valor que em \it{likewise} (do mesmo modo) ou em \it{they are alike} (eles se parecem).
+\it{Contempt} (desprezo) tem sentido negativo e não combina com a proposta do café, que é acolher.
+Em inglês, há vários adjetivos formados com \it{-minded}, como \it{open-minded} (de mente aberta) e \it{narrow-minded} (de mente fechada).
+## T2024_35
+A questão pede a afirmação que **não** está de acordo com o texto.
+O quarto parágrafo informa que a diferença salarial entre os sexos na Coreia do Sul é a maior do mundo rico (\it{The wage gap between the sexes is the highest in the rich world}). O país não garantiu, portanto, a equidade salarial. A alternativa A, ao dizer que ele foi o último a garanti-la, afirma algo que não aconteceu. É a exceção.
+As demais têm apoio no texto. Kim diz que a misoginia está tão presente que mal se percebe (B). Ela conta que não tinha modelos e que sua ideia de mulher bem-sucedida veio de \it{Sex and the City}, uma série americana (C). Padrões de beleza e de comportamento continuam rígidos (D), e as expectativas tradicionais sobre os papéis de gênero permanecem (E), como indica o adjetivo \it{pervasive}, isto é, "generalizado".
+## T2024_36
+O sétimo parágrafo indica, em ordem, o que levou às ruas. Primeiro, o assassinato de uma mulher em um banheiro público fez com que as sul-coreanas se reunissem, a princípio em comunidades on-line. Depois, elas foram às ruas (\it{Then they took to the streets}). E, em 2018, houve uma série de protestos contra a prática de filmar mulheres com câmeras escondidas em banheiros e vestiários.
+O motivo direto das manifestações **nas ruas** foi, portanto, a gravação clandestina, como afirma a alternativa B.
+A alternativa C é a que mais se aproxima, mas o assassinato motivou a mobilização inicial, na internet. A A cita a cobertura da mídia, que causou indignação, mas não é apontada como estopim dos protestos. A D contém um erro de fato: o crime ocorreu em uma área nobre (\it{an upmarket part of Seoul}). A E inverte o papel das comunidades on-line, que eram espaços de apoio, e não de assédio.
+@ O texto apresenta o assassinato como o fato que uniu as mulheres e deu início à mobilização que depois chegou às ruas. Por isso, a alternativa C também é defensável, se "estopim" for entendido como a origem de todo o movimento. Mantém-se o gabarito oficial, B, que corresponde ao alvo declarado dos protestos de 2018.
+## T2023_25
+O terceiro parágrafo começa assim: os benefícios de um Estado reconhecido são numerosos e, muitas vezes, dados como certos (\it{The benefits of recognised statehood are numerous and often taken for granted}). A expressão \it{to take for granted} significa considerar algo garantido, sem perceber seu valor. A alternativa A reproduz essa ideia.
+A alternativa B diz que as vantagens são reduzidas, o contrário de \it{numerous}. A C fala em representação limitada, mas o texto afirma que esses Estados têm voz em fóruns internacionais e podem influenciar decisões. A D exagera: o acesso a financiamento do Banco Mundial e do FMI é citado, mas não como crédito **irrestrito**. A E contraria o primeiro parágrafo, segundo o qual a luta dos Estados não reconhecidos continua amplamente **desconhecida** (\it{remains widely unknown}).
+As alternativas erradas partem de informações do texto e mudam um detalhe, em geral um adjetivo ou um advérbio.
+## T2023_26
+A questão pede a afirmação que **não** é correta.
+O quarto parágrafo diz que, como a nacionalidade \it{de facto} não é reconhecida internacionalmente, os passaportes emitidos localmente **não são considerados válidos** para viajar ou entrar em outro país. A alternativa D afirma o oposto, que eles valem em qualquer país. É a incorreta.
+As demais se baseiam no texto. As nacionalidades não têm reconhecimento internacional (A). Para viajar, é preciso obter o passaporte de um país vizinho (B) ou ir aos poucos países que reconhecem o Estado (E). E algumas pessoas têm direito a outra cidadania (C).
+@ O texto apresenta duas formas de viajar: com o passaporte de um país vizinho **ou** para os poucos países que reconhecem o Estado. As alternativas B e E usam "só" para cada uma delas, separadamente, e, lidas com rigor, também seriam imprecisas. Mantém-se o gabarito oficial, D, a única que contradiz diretamente o texto.
+## T2023_27
+Traduzindo: "**Embora** diferentes, esses povos parecem ter um objetivo comum: a autodeterminação".
+A conjunção \it{although} liga duas ideias que não se esperaria encontrar juntas. Sendo diferentes, seria natural que os povos tivessem objetivos distintos, mas ocorre o contrário. A relação é de contraste (ou concessão), como indica a alternativa D.
+As alternativas A e C podem confundir porque há, na frase, uma diferença (\it{different}) e uma semelhança (\it{common goal}). Elas, porém, estão no conteúdo dessas palavras, e não na conjunção. A função de \it{although} é opor uma ideia à outra.
+"Alternância" exigiria algo como \it{either... or}, e "decorrência" (consequência), um conectivo como \it{therefore}. Substituindo por \it{despite being different}, a frase mantém o sentido, o que confirma a ideia de contraste.
+## T2023_28
+A frase compara dois grupos: alguns povos têm Estado \it{de facto}, **ao passo que** outros são povos distintos, com pouca ou nenhuma representação. \it{Whereas} marca o contraste entre as duas situações.
+\it{While} pode ter esse mesmo valor, além do sentido de tempo. Em \it{Some have de facto statehood, while others are distinct peoples}, o significado não muda. A alternativa B é a correta.
+\it{Meanwhile} ("enquanto isso") parece semelhante, mas é um advérbio que indica simultaneidade e normalmente inicia uma nova frase; não funciona como conjunção nesse lugar. \it{Wheresoever} ("onde quer que") é parecida na forma, mas indica lugar. \it{Thereby} ("desse modo") expressa resultado, e \it{henceforth} ("de agora em diante"), tempo.
+A questão exige observar tanto o sentido quanto a classe da palavra: só uma conjunção pode substituir outra sem mexer na estrutura.
+## T2023_29
+O trecho explica que Estados não reconhecidos dependem, às vezes, de um Estado protetor, que lhes dá ajuda em troca de sua \it{allegiance}. O contexto é de uma relação de dependência, em que o mais fraco oferece apoio e **fidelidade** ao mais forte. \it{Allegiance} significa "lealdade", e o sinônimo é \it{loyalty}.
+A alternativa A, \it{allegation} ("alegação", "acusação"), aproveita a semelhança de grafia, mas não tem relação de sentido. \it{Alienation} ("afastamento"), \it{unfaithfulness} ("infidelidade") e \it{animosity} ("hostilidade") expressam ideias opostas: nenhum Estado receberia ajuda em troca de hostilidade.
+Mesmo sem conhecer a palavra, a expressão \it{in exchange for} ("em troca de") indica que se trata de algo valioso para quem ajuda. Em seguida, o texto diz que o Estado cliente pode ser usado como instrumento político pelo protetor, o que confirma a ideia de lealdade.
+## T2023_30
+Em frases afirmativas no \it{simple present}, o inglês normalmente não usa auxiliar: \it{the few countries that recognise them} já estaria correta. Quando \it{do} aparece antes do verbo, seu papel é **enfatizar** a ação: "os poucos países que **de fato** os reconhecem".
+A ênfase tem uma razão no contexto. O parágrafo trata de Estados que quase ninguém reconhece, e o autor quer destacar a exceção: aqueles poucos que realmente reconhecem.
+As outras opções não descrevem essa função. Não há dúvida, pois a frase é afirmativa. Também não há equivalência, detalhamento nem exemplificação, que seriam marcados por expressões como \it{that is}, \it{namely} ou \it{for example}.
+O mesmo recurso ocorre em \it{I do like it} ("eu gosto, sim") e, no passado, com \it{did}: \it{She did call you} ("ela ligou, sim, para você").
+## T2023_31
+Localizamos a época de cada obra nas descrições.
+\it{Conquistadores} trata da conquista espanhola do Caribe, do México e do Peru, no século XVI. \it{News of a Kidnapping} relata o terror imposto por Pablo Escobar no fim dos anos 1980 e no início dos 1990. \it{The Feast of the Goat} se passa durante a ditadura de Trujillo, de 1930 a 1961. \it{Beef, Bible and Bullets} aborda a eleição presidencial brasileira de 2018.
+Pertencem ao século XX apenas \it{The Feast of the Goat} e \it{News of a Kidnapping}, como indica a alternativa D.
+As demais incluem \it{Conquistadores} (século XVI) ou \it{Beef, Bible and Bullets} (século XXI). É preciso não confundir a época do enredo com a data de publicação: todas as obras são modernas, mas a pergunta se refere ao período em que os acontecimentos ocorreram.
+## T2023_32
+Segundo a resenha, Cervantes argumenta que o comportamento de Cortés e dos demais foi alimentado por uma **cultura religiosa** do fim da Idade Média, e não apenas pela atração do ouro e menos ainda por noções modernas de Estado. A alternativa B é a que recupera esse argumento.
+A alternativa A confunde a fonte com a forma: o autor **se apoia** em cartas e diários dos envolvidos (\it{draws heavily on}), mas não escreveu o livro como um diário, nem se trata de um romance. A C fala do espanto com as riquezas, que não é mencionado. A D diz que ele desculpa os invasores, o que contraria a informação de que narra a brutalidade deles; julgá-los pelos valores de sua época não é absolvê-los. A E atribui a Cortés um papel civilizador, ausente do texto, além de incluir regiões que ele não conquistou.
+## T2023_33
+O prefixo \it{self-} indica que a ação recai sobre quem a pratica. O verbo \it{to style} pode significar "dar um título ou nome". \it{Self-styled}, portanto, é "autointitulado": Trujillo deu a si mesmo o título de \it{Generalissimo}. É o que diz a alternativa B.
+A expressão costuma ter um tom crítico: sugere que o título não foi concedido por ninguém nem tem legitimidade. Isso combina com a descrição de um ditador.
+A alternativa A associa \it{style} a vestuário e fala em farda. A C interpreta o título como mérito, e a D, como uma escolha feita por outros; ambas ignoram o prefixo \it{self-}. A E traz \it{self-centred} ("egocêntrico"), que também começa com \it{self-}, mas descreve um traço de personalidade, e não a origem de um título.
+Outros exemplos com o mesmo sentido são \it{self-proclaimed} (autoproclamado) e \it{self-appointed} (autonomeado).
+## T2023_34
+\it{Even so} significa "mesmo assim", "ainda assim", e retoma o que foi dito antes. A frase anterior afirma que os modernistas, que se pretendiam revolucionários, eram também dândis, filhos da aristocracia do café, e próximos da oligarquia política que governava São Paulo e o Brasil. **Mesmo assim**, romperam com o estabelecido (\it{they were disrupters}).
+O contraste é, portanto, entre a origem privilegiada e a atitude inovadora, como expressa a alternativa B: embora pertencessem à aristocracia rica e estabelecida, foram transgressores.
+A alternativa D distorce essa relação, pois afirma que eram revolucionários **por causa** da origem social. As alternativas A e C citam informações sobre São Paulo que aparecem antes, mas não são o que \it{even so} retoma. A E atribui a eles o desejo de interferir na política local, o que o parágrafo não diz.
+Em questões sobre conectivos, o primeiro passo é reler a frase imediatamente anterior.
+## T2023_35
+O terceiro parágrafo gira em torno do Manifesto Antropófago. Ele tratava de um dilema: como ser um artista moderno brasileiro se o modernismo vinha da Europa? A resposta era absorver o que vinha de fora, digeri-lo e transformá-lo em algo próprio (\it{digest them and turn them into something that was their own}). É o que resume a alternativa D.
+A alternativa A erra ao incluir Eduardo Giannetti entre os participantes: ele é um filósofo atual, citado como comentarista. A B fala em artistas negros e indígenas, mas o texto diz que a identidade nacional proposta incluía, ao menos em teoria, esses povos e suas crenças como **tema**. A C contraria a ideia central, que é a de independência cultural, e não de submissão ao modelo europeu. A E relaciona independência cultural com dependência política, o que não aparece no parágrafo.
+## T2023_36
+O pronome \it{that}, sozinho, costuma retomar uma ideia inteira já expressa. Na passagem, a ordem é: "Era um nacionalismo cultural, mas de um tipo aberto, cosmopolita e não xenófobo. **Isso** era importante". O termo se refere, então, à frase imediatamente anterior, transcrita na alternativa C.
+O que vem depois explica por que isso era importante: em toda a América Latina, modernistas criavam novas identidades nacionais, e, nos anos 1930, alguns adeririam a ideologias extremas. Um nacionalismo sem xenofobia era, naquele contexto, uma diferença relevante.
+As alternativas A e B trazem frases do parágrafo **anterior**, distantes do pronome. As alternativas D e E apresentam frases que aparecem **depois** e que, por isso, não poderiam ser retomadas por \it{that}.
+Se a intenção fosse apontar para algo ainda por dizer, seria mais comum o uso de \it{this}.
+## T2022_31
+A questão pede a afirmação que **não** é correta.
+O texto defende que a estupidez está em toda parte (\it{ubiquitous}) e que essa presença geral implica sua **inevitabilidade** (\it{the very ubiquity of stupidity implies its unavoidability}). A alternativa C diz que implica sua "evitabilidade", isto é, a possibilidade de evitá-la, o oposto. É a incorreta. A diferença está no prefixo \it{un-}.
+As demais correspondem ao texto. Ideias radicais podem surgir de um pensamento aparentemente banal e estúpido (A). O fracasso em admitir a inevitabilidade da estupidez leva a outro fracasso, o de não perceber seus momentos produtivos (B). Ela não pode ser contida em domínios como erro, ignorância ou pós-verdade (D). E é um problema inescapável do próprio pensar (E), sentido de \it{ineluctable}.
+## T2022_32
+\it{Moreover} significa "além disso" e introduz uma informação que se soma à anterior. No texto, o autor afirma que não se pode distinguir de antemão o pensamento estúpido do correto e, em seguida, **acrescenta** que ignorar isso traz outra consequência para a teoria política.
+\it{Furthermore} tem o mesmo sentido e a mesma função e pode ocupar o lugar de \it{moreover} no início da frase.
+\it{Although} e \it{even though} ("embora") são conjunções concessivas; além de mudarem a relação entre as ideias, exigiriam outra oração para completar o período. \it{Nevertheless} ("no entanto") introduz oposição, e não acréscimo. \it{Unlikely} ("improvável") é um adjetivo e não funciona como conectivo.
+Outros conectivos de adição usados em textos formais são \it{in addition} e \it{besides}. Reconhecer essa família ajuda a acompanhar a progressão dos argumentos.
+## T2022_33
+\it{Albeit} é uma forma contraída de \it{although it be} e significa "embora", "ainda que". Na frase, os dois autores são figuras consagradas da literatura holandesa, **ainda que** de gêneros muito diferentes. A palavra introduz uma ressalva, com valor concessivo.
+Entre as opções, \it{despite} ("apesar de") é a única que também expressa concessão.
+\it{Whereas} ("ao passo que") indica contraste entre dois elementos comparados, mas aqui não se compara um autor com o outro; faz-se uma ressalva sobre ambos. \it{Meanwhile} ("enquanto isso") é de tempo. \it{Indeed} ("de fato") reforça uma afirmação. \it{Through} ("através de") é uma preposição de meio ou lugar.
+Uma observação sobre a forma: \it{albeit} aparece em geral antes de adjetivos, advérbios ou expressões curtas (\it{albeit slowly}, \it{albeit of very divergent genres}), e não antes de uma oração completa.
+## T2022_34
+O episódio está no fim do segundo parágrafo. Charles Michel e Ursula von der Leyen foram convidados pelo presidente turco, Erdogan, para discutir a situação das mulheres. Havia apenas **uma cadeira** para os dois, e Michel a ocupou. Von der Leyen ficou em pé, constrangida, e acabou se sentando no sofá reservado a convidados de segundo escalão (\it{second rank guests}). O texto trata a cena como uma tragicomédia, pela ironia de isso ocorrer justamente em uma reunião sobre mulheres.
+A alternativa C corresponde ao relato: o anfitrião relegou a representante a um assento secundário.
+A alternativa A é falsa, pois os convidados eram um homem e uma mulher. As alternativas B e D mencionam fatos que o texto não relata, como a falta de oportunidade de falar ou de um cumprimento. A E atribui constrangimento ao anfitrião, mas quem ficou em situação desconfortável foi a convidada (\it{standing awkwardly}).
+## T2022_35
+O primeiro parágrafo diz que os falantes e seus descendentes têm plena consciência do que significa perder uma língua e que, embora lamentem a perda, decidem não sobrecarregar os filhos com a tarefa de preservá-la (\it{not to saddle their own children with the chore of preserving them}). A alternativa B traduz essa ideia. \it{To saddle someone with something} é impor a alguém uma responsabilidade pesada.
+A alternativa A nega o que Mithun afirma: os falantes são \it{acutely aware}, isto é, têm clareza. A C inverte a ordem: é **quando** a língua desaparece que aspectos da cultura podem desaparecer também. A D troca o objeto da controvérsia, que é a relação entre língua e pensamento, e não o desaparecimento das línguas. A E apresenta uma motivação econômica que não aparece no texto.
+@ O trecho sobre não querer sobrecarregar os filhos é um comentário do autor do livro, Andrew Dalby, feito depois da citação, e não uma fala de Marianne Mithun, a quem o enunciado o atribui. Mantém-se o gabarito oficial, B, a única alternativa compatível com o conteúdo do texto.
+## T2022_36
+Em \it{These questions must be now faced}, \it{must} expressa necessidade ou dever: as questões **devem** ser enfrentadas agora, pois só depois disso será possível aceitar ou rejeitar a conclusão da autora.
+\it{Ought to} é o modal que mais se aproxima desse sentido. Indica dever ou o que é correto fazer e mantém a frase no presente: \it{These questions ought to be faced now}.
+\it{Could} e \it{might} indicam possibilidade, o que transformaria a obrigação em algo opcional. \it{Used to} se refere a um hábito do passado que já não existe. \it{Had to} expressa obrigação, mas no **passado**: a frase diria que as questões tiveram de ser enfrentadas, o que não combina com \it{now}.
+Entre \it{must} e \it{ought to}, há uma diferença de intensidade, já que \it{must} é mais forte. Ainda assim, das opções apresentadas, é a única que preserva a noção de dever no tempo certo.
+## T2022_37
+No segundo parágrafo, Mithun enumera o que pode desaparecer com uma língua: formas de organizar a experiência em conceitos, de relacionar ideias e de interagir com as pessoas, além de gêneros da arte verbal, como rituais, oratória, mitos, lendas e humor.
+Comparando com as alternativas: a interação entre indivíduos (A), as formas de expressar experiências em conceitos (B), as relações entre ideias (C) e a tradição oral de mitos e lendas (E) estão todas na lista.
+A alternativa D fala em práticas econômicas baseadas em escambo, assunto que o texto não menciona em nenhum momento. É a exceção.
+Em questões desse tipo, o caminho mais seguro é localizar a enumeração no texto e marcar cada item encontrado. O que sobra é a resposta, mesmo que pareça plausível: é possível imaginar que a economia de um povo também mude, mas a pergunta se limita ao que o texto afirma.
+## T2022_38
+O primeiro parágrafo apresenta o argumento a favor da meritocracia: as recompensas da vida, como dinheiro, poder e empregos, devem ser distribuídas de acordo com **habilidade e esforço**. A metáfora é a do campo de jogo nivelado, em que todos partem das mesmas condições. O sistema se opõe à aristocracia hereditária, em que a posição depende do nascimento. A alternativa B reúne essas ideias: o esforço e a habilidade são recompensados, e o ideal é considerado imparcial (\it{unbiased}).
+A alternativa A fala em seleção biológica, tema ausente. A C se apoia na ideia de homem **afortunado** (\it{fortunate}), mas a meritocracia nega o papel da sorte. A D e a E correspondem a ideias contrárias a ela: que talento e esforço dependem de circunstâncias casuais é a **crítica** feita pelo autor, e a hereditariedade é a base do sistema oposto.
+É importante separar o que os defensores da meritocracia dizem do que o autor pensa sobre ela.
+## T2022_39
+Castilla e Benard observaram que, nas empresas que adotavam a meritocracia como valor declarado, os gerentes davam recompensas maiores aos homens do que às mulheres com avaliações iguais. O terceiro parágrafo chama isso de paradoxo: a tentativa de aplicar a meritocracia produz justamente as desigualdades que ela pretende eliminar (\it{leads to just the kinds of inequalities that it aims to eliminate}).
+A alternativa E expressa essa contradição.
+As alternativas A, B e C apresentam a meritocracia de modo favorável, como algo a ser adotado com transparência ou capaz de eliminar preconceitos, o que o estudo não conclui. A D se confunde no motivo da surpresa. O campo nivelado é o que a meritocracia **promete**; o surpreendente é que o resultado seja o contrário.
+A explicação dos pesquisadores é que, convencidas de que são justas, as pessoas examinam menos o próprio comportamento em busca de sinais de preconceito.
+## T2022_40
+O quarto parágrafo afirma que, como toda ideologia, parte da atração da meritocracia está em **justificar o estado atual das coisas** (\it{it justifies the status quo}), ao explicar por que as pessoas ocupam a posição em que estão. E acrescenta que elas preferem acreditar que o mundo é justo.
+Quem acredita que cada um está onde merece não vê motivo para mudar a ordem social. O efeito é, portanto, o conformismo social, como diz a alternativa A.
+A mobilidade (B) e a justiça social (C) são promessas associadas à meritocracia, mas o parágrafo trata de seu efeito de acomodação. A alternativa D altera um detalhe importante: a crença é a de que o mundo **já é** justo, e não de que será melhor. A E fala em inquietação, quando a crença produz o contrário, uma sensação de tranquilidade.
+## T2021_31
+O autor escreve em 1928, dez anos depois da Primeira Guerra Mundial, e compara os dois momentos. Durante a guerra, quando ele se perguntava "o que é civilização?", não o fazia em voz alta, pois, naquela época, quem dissesse isso em público ia para a prisão (\it{for crying things of that sort aloud, one was sent to prison}). Na época em que escreve, perguntar já não é crime nem falta de patriotismo (\it{now that it is no longer criminal}).
+A alternativa B descreve corretamente essa diferença: antes da escrita do texto, entre 1914 e 1918, certos questionamentos podiam ser punidos.
+A alternativa A inverte os períodos. A C fala de antes de 1914, sobre o que o texto nada diz. A D afirma que o conceito foi definido depois de 1918, mas o autor escreve justamente porque ele continua indefinido. A E inventa uma prisão do autor: ele diz que **não** gritou a pergunta, para não ser preso.
+## T2021_32
+O verbo \it{to startle} significa causar surpresa ou susto repentino. O particípio \it{startled} descreve quem foi pego de surpresa: "espantado", "atônito".
+No texto, o autor reage ao entusiasmo repentino (\it{sudden enthusiasm}) por uma ideia abstrata, "civilização", pela qual políticos e sargentos de recrutamento nunca haviam demonstrado interesse. O adjetivo \it{sudden} reforça a ideia de surpresa. Diante do espanto, ele passa a perguntar o que é, afinal, civilização.
+"Empolgado" descreve os que gritavam o lema, e não o autor. "Instigado" parece possível, já que ele começa a questionar, mas essa é a consequência do espanto, e não o significado da palavra. "Destroçado" e "desanimado" indicam sofrimento ou abatimento, que o tom irônico do trecho não sugere.
+A alternativa correta é a C. É útil não confundir \it{startled} com \it{started} (começado).
+## T2021_34
+Declaração I. O texto diz que se tornou comum supor que um homem de grande capacidade não consegue ser eleito presidente dos Estados Unidos. Isso não equivale a afirmar que, **quanto menos** inteligente, maiores são as chances. O autor critica a preferência pela mediocridade, e não estabelece uma proporção inversa. Falsa.
+Declaração II. No primeiro parágrafo, lê-se que, quando um homem tem a infelicidade de mostrar habilidades incomuns, ele geralmente se torna inelegível para honras ou distinções políticas (\it{ineligible for political honors or distinctions}). Verdadeira.
+Declaração III. No terceiro parágrafo, o autor diz que, se a educação produz mais homens maus do que bons, seria melhor abandonar o sistema escolar. Ele não defende isso. Usa o absurdo para refutar a ideia de que pessoas inteligentes seriam perigosas, já que, segundo ele, a experiência ensina o contrário. É uma ironia. Verdadeira.
+Assim, II e III são verdadeiras.
+## T2021_35
+O trecho diz que os demagogos nunca se sentem tão bem-sucedidos como quando a plateia está convencida de que o intelecto do orador **não é superior** ao da pessoa menos inteligente entre os presentes. O sucesso depende, portanto, de parecer igual ao público. A ideia principal é a de uma igualdade percebida entre os demagogos e a audiência, como na alternativa E. A expressão \it{so successful as} liga o êxito a essa condição.
+A alternativa A lê \it{no higher an order than} ao contrário: a expressão nega a superioridade do palestrante. A B toma \it{never} isoladamente, mas a construção \it{never so successful as when} significa "o maior sucesso ocorre quando", e não que haja adversidade. A C transforma \it{the lowest intelligence among them} em um julgamento sobre todo o povo. A D fala em oposição, embora o público esteja satisfeito.
+O autor critica essa estratégia, em que o político se rebaixa para agradar.
+## T2021_36
+O fim do terceiro parágrafo apresenta a explicação do autor para o problema: mentes de calibre moderado costumam condenar tudo o que está além de seu alcance (\it{minds of moderate calibre ordinarily condemn everything which is beyond their range}). A alternativa B traduz essa frase.
+A alternativa A contraria o texto, segundo o qual existe na mente popular um vago receio de que talentos brilhantes sejam **perigosos** no poder executivo. A C nega algo que o autor concede: a habilidade é tão útil na política quanto em outros campos, desde que seu dono tenha o tato de não exibi-la demais. A D também é incompatível. Segundo o texto, quem deseja subir na vida deve **diminuir** a própria inteligência diante dos outros (\it{belittle his understanding}).
+Como há alternativas incorretas, a E também não é válida.
+## T2021_37
+No terceiro parágrafo, o narrador explica que dizer que não se **acredita** na televisão é diferente de dizer que não se **liga** para ela (\it{To say that you did not believe in television was different from saying that you did not care for it}). Acreditar supõe que a TV tenha um plano maior, a que a pessoa se opõe. A alternativa E expressa essa distinção.
+A alternativa A não corresponde ao texto. O narrador diz que não fazia amigos porque a família se mudaria logo, e que isso lhe permitia fingir que era uma escolha. A B exagera: a mãe fez amizade com **uma** vizinha, e isso lhe bastou. A C inventa uma rejeição por parte dos vizinhos, que são descritos apenas como pessoas que passavam a noite vendo TV. A D traz um conselho sobre o perigo das amizades que não existe na narrativa.
+## T2021_38
+Depois de contar que o Sr. Tomkey "não acreditava" em televisão, o narrador trata a expressão com seriedade fingida: acreditar implicaria que a TV tem um plano maior. Em seguida, o pai declara que também não sabe se acredita nela, e a mãe concorda. A frase final desfaz tudo: os dois, então, assistiram ao noticiário **e a tudo o que veio depois**.
+O contraste entre o que dizem e o que fazem produz a ironia, com um toque de sarcasmo em relação aos pais, como indica a alternativa A.
+Não há eufemismo, que suavizaria algo desagradável, nem hipérbole, pois nada é exagerado; o efeito vem justamente do tom neutro. Sinestesia (mistura de sensações) e perífrase não aparecem. Embora a TV seja citada como se tivesse um plano, a personificação é apenas um detalhe do raciocínio, e não o recurso que define os dois parágrafos.
+## T2021_39
+Verificamos os pontos principais da frase. \it{I hoped that} é "eu esperava que". \it{In walking around after dark}, "ao dar uma volta depois de escurecer". \it{I might witness a murder}, "eu pudesse testemunhar um assassinato". \it{But for the most part our neighbors just sat}, "mas os vizinhos, na maioria, só ficavam sentados".
+A alternativa D mantém todos esses sentidos.
+A alternativa A transforma "testemunhar um assassinato" em "assassinar uma testemunha", trocando verbo e substantivo. A E inverte a ação, como se o narrador fosse o assassino. A C usa "embora", que muda a relação entre as orações, e situa o passeio "ao escurecer".
+A alternativa B é a mais próxima. Ela, porém, traduz \it{after dark} como "ao escurecer", quando o sentido é "depois de escurecer", e entende \it{for the most part} como "na maior parte do tempo". Além disso, perde o \it{just} ("só"), que destaca a monotonia dos vizinhos e cria o contraste cômico com o assassinato esperado.
+## T2021_40
+Na frase, a mudança era para menos de um quilômetro e meio dali; não seria uma despedida, mas um "até logo". Não haveria, portanto, motivo para evitar amizades. **Mesmo assim** (\it{but still}), o narrador adotou a atitude da mãe.
+Nesse uso, \it{still} não indica tempo ("ainda"), e sim concessão: a ação contraria o que se esperaria diante do que foi dito antes. É o sentido da alternativa C. A combinação com \it{but} reforça a ideia.
+As alternativas B e D se apoiam no sentido temporal da palavra, que não cabe aqui: não se fala de algo que continuava a acontecer. A alternativa A supõe uma decisão da família em conjunto, e a E, uma imposição da mãe. O próprio texto as contraria: o narrador adotou a atitude porque lhe convinha, já que assim podia fingir que não ter amigos era uma escolha consciente.
+## T2020_31
+Afirmação I. O texto lista os usos das redes neurais: a busca do Google, a marcação de fotos do Facebook, a assistente de voz da Apple, as recomendações da Amazon e os carros autônomos da Tesla. Correta.
+Afirmação II. O temor existia há duzentos anos, mas não foi superado. Segundo o texto, um debate muito parecido está em curso (\it{Now a very similar debate is under way}), e "a questão das máquinas" voltou. Incorreta.
+Afirmação III. Hawking, Musk e outros se perguntam se a IA poderia fugir do controle e provocar um conflito de ficção científica entre pessoas e máquinas (\it{precipitating a sci-fi conflict}). Correta.
+Afirmação IV. O primeiro parágrafo informa que a controvérsia de dois séculos atrás era conhecida como a questão das máquinas (\it{machinery question}). Correta.
+Estão corretas I, III e IV. Como a afirmação II aparece em três das alternativas, reconhecê-la como falsa já elimina A, B e C.
+## T2020_33
+A explicação está no segundo parágrafo: como o apêndice tem a aparência de um tedioso tratado acadêmico (\it{the trappings of a tedious scholarly treatise}), os leitores costumam pulá-lo. A alternativa B expressa esse motivo.
+\it{Trappings} são os sinais exteriores de alguma coisa. O texto, portanto, não diz que o apêndice **é** um tratado, e sim que se parece com um, o que combina com o verbo "acreditam" da alternativa.
+A alternativa A contraria o texto, segundo o qual o próprio Orwell incluiu o capítulo. A C traz o oposto do que a autora defende: a leitura muda toda a compreensão do romance (\it{it changes our whole understanding of the novel}), porque sugere que o Grande Irmão foi derrotado. A D confunde a data de escrita com o ponto de vista fictício: o apêndice é narrado de algum momento do futuro. A E menciona autoria desconhecida, o que não procede.
+## T2020_34
+A frase diz que a vitória é atribuída **não** a rebeldes individuais nem à Irmandade, **mas sim** à própria linguagem (\it{but rather to language itself}). Depois de uma negação, \it{rather} introduz a informação correta, que substitui a anterior. Equivale a "mais propriamente", "mais exatamente".
+\it{More exactly} tem esse valor de correção e precisão e pode ocupar o lugar de \it{rather} sem alterar o sentido.
+\it{To some extent} ("até certo ponto") corresponde a outro uso da palavra, como em \it{rather cold} ("um tanto frio"), que não é o do trecho. \it{Instead of} ("em vez de") é a opção que mais atrai, mas inverteria a lógica: introduziria o elemento **rejeitado**, e não o correto, e \it{but instead of to language} não faria sentido. \it{On behalf of} ("em nome de") e \it{in support of} ("em apoio a") não se relacionam com a ideia de correção.
+## T2020_35
+A questão pede a afirmação **incorreta**.
+O texto descreve a \it{Newspeak} como uma forma abreviada de língua que reduz o mundo das ideias a um conjunto de palavras simples e diretas (\it{a set of simple, stark words}). A discordância se torna impossível porque **faltam palavras** para expressá-la, e não porque o vocabulário seja complexo. A alternativa D inverte essa característica e é a incorreta.
+As demais estão de acordo com o texto. Há muito de atual na distopia de Orwell (A). O livro é visto como um alerta sobre o abuso de poder levado ao extremo (B). O apêndice relata a tentativa de trocar a \it{Oldspeak} por uma língua mais simples (C). E o objetivo da \it{Newspeak} é estreitar o alcance do pensamento, o que impede ideias mais elaboradas (E).
+A lógica do romance é a de que, sem palavras para nomear uma ideia, torna-se difícil até concebê-la.
+## T2020_36
+No início do segundo parágrafo, o texto afirma que, mesmo sabendo que os vídeos são falsos, eles deixam uma impressão duradoura (\it{even if you know they are fake, they leave a lingering impression}). A alternativa A é a tradução dessa ideia. \it{Lingering} descreve algo que permanece por muito tempo.
+A alternativa B confunde ficção e realidade: a série \it{Years and Years} **aborda** os \it{deepfakes}, mas eles já existem de fato (\it{are real and among us already}). A C contraria a própria definição, pois nesses vídeos a pessoa aparece dizendo o que o programador quiser. A frase da personagem, segundo a qual as pessoas "realmente disseram aquilo", mostra justamente o engano que eles provocam.
+A D é restritiva e contém exemplos que não correspondem ao texto, que cita também atrizes em vídeos de conteúdo explícito. A E atribui ao criador da tecnologia um controle sobre dados pessoais que não é mencionado.
+## T2020_37
+A estrutura é \it{it's not just democracy that is at risk, but also the economy}: "não é **só** a democracia que está em risco, **mas também** a economia". O par \it{not just... but also} (ou \it{not only... but also}) é uma locução correlativa que **soma** elementos. À democracia, acrescentam-se a economia, o sistema jurídico e os indivíduos.
+A armadilha está em \it{but}, que, sozinho, costuma indicar oposição. Nessa construção, porém, ele não contrapõe as ideias, pois a primeira parte não é negada: a democracia **está** em risco, e outras coisas também. O advérbio \it{also} confirma o sentido de adição.
+Por isso, oposição (A), contraste (E) e concessão (B) não descrevem a relação. "Concordância" (C) também não: a locução não expressa acordo entre opiniões, mas o acréscimo de um item a uma lista.
+Em português, "não só... mas também" funciona do mesmo modo e é classificada como aditiva.
+## T2020_38
+As falas de Yvette Clarke aparecem em dois momentos. No quarto parágrafo, ela diz que é preciso trabalhar em conjunto para impedir que os \it{deepfakes} se tornem a marca das eleições de 2020. No quinto, alerta que, se a tecnologia continuar a evoluir **sem controle** (\it{without a check}), provas em vídeo podem perder a credibilidade em julgamentos. A solução implícita é fiscalizar e controlar a tecnologia, como diz a alternativa E.
+As alternativas A e B falam em banir ou criminalizar, medidas que a congressista não propõe. A C se restringe às eleições, enquanto o enunciado se refere aos **diversos** riscos, que incluem a justiça e a reputação das pessoas. A D descreve o que as empresas de redes sociais já fazem, isto é, filtrar e reduzir a distribuição, prática que o texto apresenta como insuficiente.
+A palavra-chave é \it{check}, que, nesse contexto, significa "controle", "freio".
+## T2020_39
+O segundo parágrafo relata que os pesquisadores logo perceberam que os serviços de reconhecimento facial eram menos precisos quando usados com mulheres e com pessoas negras (\it{less accurate when used with women and people of color}). A alternativa D é a que completa a frase de acordo com essa informação, ao mencionar africanos e seus descendentes.
+As outras citam situações em que o sistema foi bem-sucedido ou em que não se fala de perda de precisão. Ele acelerou o progresso dos carros autônomos (A), melhorou o reconhecimento facial em redes sociais (B) e aprendeu a identificar objetos do dia a dia, como carros e flores (C). As agências policiais (E) aparecem entre as que se beneficiaram da maior precisão.
+\it{Less precise}, no enunciado, corresponde a \it{less accurate}, no texto, e a conjunção \it{but} marca o ponto em que o autor passa dos avanços para os problemas.
+## T2020_40
+Afirmação I. O segundo parágrafo diz que ativistas manifestaram preocupação com o modo como as empresas coletavam as enormes quantidades de dados necessárias para treinar os sistemas. Correta.
+Afirmação II. Três pesquisadores da Universidade de Toronto construíram o sistema, mas o texto não o descreve como **ético**; a discussão ética surge depois, por causa dos problemas. Incorreta.
+Afirmação III. Outros temiam que os sistemas levassem à vigilância em massa ou a armas autônomas (\it{mass surveillance or autonomous weapons}). Correta.
+Afirmação IV. Não há menção a um consenso entre empresas e governos. Incorreta.
+Afirmação V. O texto não informa a criação de leis sobre o assunto. Incorreta.
+Estão corretas apenas I e III. As afirmações IV e V tratam de temas relacionados ao título do artigo, que fala da busca de regras para a IA, mas o trecho apresentado não traz essas informações.

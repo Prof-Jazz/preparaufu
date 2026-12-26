@@ -1,0 +1,456 @@
+## T2023_49
+No ponto de equivalência, todo o ácido HA foi convertido em A⁻. A quantidade formada é igual à de NaOH adicionada:
+= n=0,025\cdot 0,5=0,0125 \text{ mol}
+O volume total é $100+25=125$ mL, e a concentração de A⁻ é
+= [A^{-}]=\frac{0,0125}{0,125}=0,10 \text{ mol/L}
+O ânion de um ácido fraco sofre hidrólise e torna o meio básico:
+= \text{A⁻ + H₂O ⇌ HA + OH⁻}
+= K_{b}=\frac{K_{w}}{K_{a}}=\frac{10^{-14}}{10^{-9}}=10^{-5}
+Se $x$ é a concentração de OH⁻, muito menor que 0,10 mol/L:
+= \frac{x^{2}}{0,10}=10^{-5} \Rightarrow x=10^{-3} \text{ mol/L}
+Então $pOH=3$, e
+= pH=14-3=11
+Dois cuidados são importantes: usar o volume total da mistura no cálculo da concentração e lembrar que, na titulação de um ácido fraco com uma base forte, o ponto de equivalência não ocorre em pH 7.
+## T2023_50
+Se a velocidade aumenta 1000 vezes e só a temperatura muda, a constante de velocidade também aumenta 1000 vezes. Dividindo as equações de Arrhenius nas duas temperaturas e aplicando o logaritmo:
+= \ln\frac{k_{2}}{k_{1}}=\frac{E_{a}}{R}\left(\frac{1}{T_{1}}-\frac{1}{T_{2}}\right)
+O primeiro membro é
+= \ln 1000=2,3\cdot\log 10^{3}=6,9
+A diferença entre os inversos das temperaturas é
+= \frac{1}{400}-\frac{1}{500}=\frac{100}{200000}=\frac{1}{2000} \text{ K}^{-1}
+Como a resposta é pedida em kcal, usamos $R=1,98$ cal/(K·mol):
+= E_{a}=6,9\cdot 1,98\cdot 2000\approx 27300 \text{ cal/mol}=27,3 \text{ kcal/mol}
+O valor é alto, o que explica a grande sensibilidade da reação à temperatura: quanto maior a energia de ativação, maior o efeito do aquecimento sobre a velocidade.
+## T2023_51
+Afirmação I. O átomo neutro de oxigênio libera energia ao receber um elétron. O ânion O⁻ já é negativo e repele o segundo elétron, cuja entrada exige fornecimento de energia. A afinidade do átomo é, portanto, maior. Correta.
+Afirmação II. No O²⁻, há 10 elétrons para 8 prótons, com grande repulsão entre eles, e é fácil retirar um. No átomo neutro, os elétrons estão mais presos. A energia de ionização do átomo é maior. Correta.
+Afirmação III. O ânion O⁻ tem um elétron a mais que o átomo, com o mesmo número de prótons. A repulsão aumenta, e a nuvem se expande. O raio do ânion é o maior. Incorreta.
+Afirmação IV. O nitrogênio tem o subnível 2p semipreenchido (2p³), uma configuração relativamente estável. Por isso, ele quase não tem tendência a receber elétrons, e sua energia de ionização é maior que a do oxigênio (2p⁴), em que dois elétrons do mesmo orbital se repelem. Correta.
+Estão corretas apenas I, II e IV.
+## T2023_52
+As curvas mostram como a energia se distribui entre as moléculas de um gás. A área sob cada curva, à direita de $E_{a}$, representa a fração de moléculas com energia suficiente para reagir.
+A curva (II) é mais achatada e está deslocada para energias maiores. Isso caracteriza uma temperatura **mais alta**: a energia média é maior, e há mais moléculas acima de $E_{a}$. Logo, a temperatura em (I) é menor do que em (II), como afirma a alternativa D.
+As demais alternativas não se sustentam.
+A) Um catalisador reduz a energia de ativação, mas não altera a distribuição de energias. No gráfico, $E_{a}$ é a mesma para as duas curvas.
+B) e C) O gráfico não traz informação sobre a entalpia da reação nem sobre sua ordem.
+E) Como a temperatura em (I) é menor, a constante de velocidade também é menor, de acordo com a equação de Arrhenius.
+## T2023_53
+Um polímero de condensação se forma quando as moléculas têm dois grupos capazes de reagir entre si, com eliminação de moléculas pequenas, geralmente água.
+Composto I, fluoroeteno. Tem uma ligação dupla C=C e nenhum outro grupo reativo. Ele forma o poli(fluoreto de vinila) por **adição**, com abertura da ligação dupla e sem eliminação de moléculas.
+Composto II, ácido 3-hidroxipropanoico. Tem um grupo OH em uma ponta e um COOH na outra. O OH de uma molécula reage com o COOH da seguinte e forma um éster, com saída de água. O resultado é um poliéster, polímero de condensação.
+Composto III, um álcool de cadeia ramificada. Tem apenas um grupo OH, e a molécula não consegue se ligar pelos dois lados para formar uma cadeia longa.
+Composto IV, ácido aminoetanoico (glicina). Tem um grupo NH₂ e um COOH. A reação entre eles forma ligações amida (peptídicas), com saída de água. O resultado é uma poliamida, também de condensação.
+Formam polímeros de condensação apenas II e IV.
+## T2023_54
+Chamamos de $n$ a quantidade de eletrólito, igual nas duas soluções. Com grau de ionização $\alpha$, no equilíbrio há $n(1-\alpha)$ de BA₂, $n\alpha$ de B²⁺ e $2n\alpha$ de A⁻. As concentrações são obtidas dividindo por $V$:
+= K=\frac{[B^{2+}][A^{-}]^{2}}{[BA_{2}]}=\frac{\frac{n\alpha}{V}\cdot\left(\frac{2n\alpha}{V}\right)^{2}}{\frac{n(1-\alpha)}{V}}
+Simplificando:
+= K=\frac{4n^{2}\alpha^{3}}{(1-\alpha)V^{2}}
+Como $n$ e $\alpha$ são iguais nas duas soluções, a constante é inversamente proporcional ao quadrado do volume. Com $V_{2}=2V_{1}$:
+= \frac{K_{2}}{K_{1}}=\left(\frac{V_{1}}{V_{2}}\right)^{2}=\frac{1}{4} \Rightarrow K_{2}=0,25K_{1}
+A mudança de $K$ só é possível porque as temperaturas são diferentes. Na mesma temperatura, a constante não se alteraria, e a diluição faria aumentar o grau de ionização.
+## T2023_55
+O isótopo mais abundante do oxigênio é o ¹⁶O. Os dois isótopos estáveis do hidrogênio são o ¹H e o ²H (deutério, D).
+As moléculas neutras e estáveis formadas apenas por hidrogênio e oxigênio, em que o oxigênio completa o octeto, são a água, H₂O, e o peróxido de hidrogênio, H₂O₂. Como X tem a menor massa molar, X é a água, e Y, o peróxido.
+Nos dois casos, há dois átomos de hidrogênio, que podem ser ¹H + ¹H (massa 2), ¹H + D (massa 3) ou D + D (massa 4).
+Na água, a massa de oxigênio é 16:
+= \frac{2}{16}=\frac{1}{8}, \; \frac{3}{16} \text{ e } \frac{4}{16}=\frac{1}{4}
+No peróxido, a massa de oxigênio é 32:
+= \frac{2}{32}=\frac{1}{16}, \; \frac{3}{32} \text{ e } \frac{4}{32}=\frac{1}{8}
+Esses são os valores da alternativa A. As razões para Y são a metade das obtidas para X, o que ilustra a lei das proporções múltiplas.
+## T2023_56
+Primeiro, verificamos o sentido em que a reação ocorre, calculando o quociente com as concentrações iniciais:
+= Q=\frac{0,8^{2}}{0,4\cdot 0,4}=4
+Como $Q$ é menor que $K=16$, a reação avança para a direita, com formação de XY. Se $x$ mol/L de X₂ e de Y₂ são consumidos, formam-se $2x$ de XY:
+= \frac{(0,8+2x)^{2}}{(0,4-x)^{2}}=16
+Os dois membros são quadrados perfeitos, e basta extrair a raiz:
+= \frac{0,8+2x}{0,4-x}=4 \Rightarrow 0,8+2x=1,6-4x \Rightarrow x\approx 0,13
+A concentração final de XY é
+= [XY]=0,8+2\cdot 0,133\approx 1,07 \text{ mol/L}
+O valor mais próximo é 1,1 mol/L. Conferindo: no equilíbrio, X₂ e Y₂ têm cerca de 0,267 mol/L, e a razão $\frac{1,07}{0,267}$ é igual a 4, cujo quadrado é 16.
+## T2023_57
+A energia de hidratação aumenta com a carga e diminui com o tamanho do íon. Comparamos cada par segundo esses dois fatores.
+Comparação I. Li⁺ e K⁺ têm a mesma carga. O lítio está no 2º período, e o potássio, no 4º, de modo que o Li⁺ é menor. A energia do Li⁺ é maior. Correta.
+Comparação II. B³⁺ e Al³⁺ têm a mesma carga, e o boro, do 2º período, forma o íon menor. A energia do B³⁺ é maior. Correta.
+Comparação III. Sr²⁺ e Ca²⁺ têm a mesma carga, e o estrôncio está um período abaixo. O Sr²⁺ é maior, e sua energia, menor. Correta.
+Comparação IV. O Ga³⁺ tem carga maior e raio menor que o Ca²⁺. Os dois fatores atuam no mesmo sentido, e sua energia é maior. Correta.
+Comparação V. S²⁻ e Se²⁻ têm a mesma carga. O enxofre está no 3º período, e o selênio, no 4º; o S²⁻ é menor, e sua energia, maior. Correta.
+Todas as comparações são corretas.
+## T2023_58
+Afirmação I. É a distinção usual entre os dois: à temperatura ambiente, os óleos são líquidos, e as gorduras, sólidas. Correta.
+Afirmação II. Óleos e gorduras são triésteres do glicerol. Nos óleos, predominam cadeias insaturadas, cujas dobras dificultam o empacotamento e reduzem o ponto de fusão. Nas gorduras, predominam cadeias saturadas, que se organizam melhor. Correta.
+Afirmação III. A reação com NaOH ou KOH, chamada de saponificação, forma glicerol e sais de ácidos graxos, que são os sabões. Correta.
+Afirmação IV. Cada mol de triglicerídeo consome 3 mol de KOH, qualquer que seja sua massa molar $M$. Em 1 g de óleo, há $\frac{1}{M}$ mol, e a massa de KOH necessária, em mg, é
+= I=\frac{3\cdot 56\cdot 1000}{M}
+Quanto **maior** o índice, **menor** a massa molar média. A relação é inversa, e a afirmação é incorreta.
+Estão corretas apenas I, II e III.
+## T2023_59
+Afirmação I. Os três hidrogênios do H₃PO₄ estão ligados a átomos de oxigênio e podem ser trocados por grupos orgânicos, com formação de ésteres de fosfato, como os presentes no DNA e no ATP. Correta.
+Afirmação II. O ácido fosfórico é um ácido triprótico. Em três etapas sucessivas, cada molécula pode transferir três prótons para a água, com formação de três íons hidroxônio (H₃O⁺). Correta.
+Afirmação III. O HCl puro é um composto molecular. Em água, ele se ioniza e forma H₃O⁺ e Cl⁻, íons livres que transportam carga e aumentam a condutividade. Correta.
+Afirmação IV. O grau de ionização é a razão entre o número de moléculas **ionizadas** e o número de moléculas dissolvidas:
+= \alpha=\frac{n_{ionizadas}}{n_{dissolvidas}}
+A afirmação usa a definição errada, que nem depende da ionização. Incorreta.
+Estão corretas apenas I, II e III.
+## T2023_60
+Contamos as moléculas de cada tipo nos diagramas. O volume se cancela na expressão da constante, porque há dois mols de gás de cada lado da equação:
+= K_{c}=\frac{n_{AB}^{2}}{n_{A_{2}}\cdot n_{B_{2}}}
+= K_{I}=\frac{3^{2}}{3\cdot 1}=3, \; K_{II}=\frac{1^{2}}{3\cdot 3}=\frac{1}{9}
+= K_{III}=\frac{3^{2}}{1\cdot 3}=3, \; K_{IV}=\frac{3^{2}}{2\cdot 2}=\frac{9}{4}
+Alternativa A. Os diagramas I e III têm $K_{c}=3$. Incorreta.
+Alternativa B. As constantes de II e IV são diferentes, o que indica temperaturas diferentes. Em uma reação exotérmica, a constante diminui com o aumento da temperatura. Como $K_{II}<K_{IV}$, temos $T_{II}>T_{IV}$. Correta.
+Alternativa C. A menor constante é a do diagrama II. Incorreta.
+Alternativa D. Com o mesmo número de mols de gás nos dois lados, a mudança de volume não desloca o equilíbrio. Além disso, II e III têm constantes diferentes e não podem estar na mesma temperatura. Incorreta.
+Alternativa E. O fator 0,20 mol também se cancela, e a constante do diagrama I é 3. Incorreta.
+## T2022_56
+Em uma solução ideal, as interações entre moléculas diferentes têm praticamente a mesma intensidade das interações entre moléculas iguais. Isso ocorre quando as substâncias têm estruturas muito parecidas.
+Par I. A água forma uma rede de ligações de hidrogênio mais extensa que a do metanol. A mistura libera calor e sofre contração de volume. Não é ideal.
+Par II. A acetona é polar, e o dissulfeto de carbono, apolar. As interações entre eles são mais fracas que as existentes na acetona pura, e há grande desvio positivo da lei de Raoult. Não é ideal.
+Par III. O hidrogênio do clorofórmio forma ligação de hidrogênio com o oxigênio da acetona. As interações na mistura são mais fortes que nas substâncias puras, e o desvio é negativo. Não é ideal.
+Par IV. n-Hexano e n-heptano são alcanos vizinhos na mesma série, com forças de London muito semelhantes. A solução é praticamente ideal.
+Par V. Metanol e etanol são álcoois vizinhos na mesma série, com o mesmo tipo de interação e tamanhos próximos. A solução também se aproxima da ideal.
+Apenas os pares IV e V formam soluções consideradas ideais.
+## T2022_57
+Alternativa A. A formação do cristal a partir dos íons gasosos separados é o processo que define a energia reticular (alguns autores usam o processo inverso, com o sinal trocado). Correta.
+Alternativa B. O ciclo de Born-Haber aplica a lei de Hess e reúne sublimação, ionização, dissociação, afinidade eletrônica e entalpia de formação. A partir dessas grandezas, calcula-se a energia reticular, que não pode ser medida diretamente. Correta.
+Alternativa C. Pela atração eletrostática, a energia é proporcional ao produto das cargas e inversamente proporcional à distância:
+= E∝\frac{q_{1}\cdot q_{2}}{d}
+Correta.
+Alternativa D. Quando a estrutura cristalina muda, alteram-se as distâncias entre os íons e o número de vizinhos de cada um. A soma das interações passa a ser outra, e a energia reticular também **muda**. Errada.
+Alternativa E. No cristal, há atração entre íons de cargas opostas e repulsão entre íons de mesma carga e entre as nuvens eletrônicas. A energia reticular é o saldo dessas contribuições. Correta.
+## T2022_58
+Calculamos quantas meias-vidas se passaram:
+= n=\frac{3,25\cdot 10^{5}}{3,25\cdot 10^{4}}=10
+A cada meia-vida, a massa do isótopo cai à metade. Depois de 10 meias-vidas:
+= m=\frac{m_{0}}{2^{10}}=\frac{376,15}{1024}\approx 0,37 \text{ dg}
+A massa restante é cerca de um milésimo da inicial.
+O resultado pode ser conferido por estimativa: $2^{10}$ é próximo de 1000, e $\frac{376}{1000}$ é aproximadamente 0,38.
+A massa já está em decigramas, a unidade pedida, e não há conversão a fazer.
+## T2022_59
+Afirmação I. Os aminoácidos têm um grupo amina, um grupo carboxila e uma cadeia lateral, que diferencia um do outro. Esses grupos determinam a carga, a polaridade e a reatividade de cada um. Correta.
+Afirmação II. No pH 7,4, o grupo COOH, com pKa próximo de 2, está desprotonado (COO⁻), e o grupo amina, com pKa próximo de 9,5, está protonado (NH₃⁺). Correta.
+Afirmação III. A ligação peptídica se forma entre o COOH de um aminoácido e o NH₂ de outro, com eliminação de água. É uma reação de **condensação**, e não de adição. Incorreta.
+Afirmação IV. A sequência e o número de aminoácidos determinam como a cadeia se dobra. Da forma dependem as funções, como as de enzimas, anticorpos e proteínas estruturais. Correta.
+Afirmação V. A glicina, que tem dois hidrogênios ligados ao carbono central, não possui carbono assimétrico e não é opticamente ativa. Como ela é uma exceção, a palavra "todos" torna a afirmação incorreta.
+Estão corretas apenas I, II e IV.
+## T2022_61
+A questão pede as afirmações **erradas**.
+Afirmação I. A queima de combustíveis fósseis consome oxigênio, mas a quantidade desse gás na atmosfera é enorme, cerca de 21%. A redução observada é muito pequena, da ordem de centésimos de ponto percentual em um século, e não é significativa. O que varia de modo expressivo é o CO₂, presente em quantidade muito menor. Errada.
+Afirmação II. A maior parte do oxigênio liberado para a atmosfera é atribuída aos organismos marinhos, sobretudo ao fitoplâncton e às algas. As florestas consomem na respiração quase todo o oxigênio que produzem. Errada.
+Afirmação III. O oxigênio está presente na água, no CO₂, nos nitratos, nos fosfatos e nos sulfatos. Por isso, participa, em algum grau, dos ciclos da água, do carbono, do nitrogênio, do fósforo e do enxofre. Correta.
+Afirmação IV. A maior reserva de oxigênio livre (O₂) é a atmosfera. As águas doces frias dissolvem mais oxigênio que as quentes, mas o total é muito pequeno. Errada.
+As erradas são I, II e IV.
+## T2022_62
+Prolongamos a reta do gráfico até os eixos. Para 0% de tensoativo, isto é, água pura, ela atinge cerca de 334 J/g, que é o calor latente de fusão da água. No outro sentido, ela chega a zero em aproximadamente 65% de tensoativo.
+Afirmação I. O valor obtido para a água pura coincide com o calor de fusão da água, e o tensoativo só funde abaixo de –20 °C. A transição observada em torno de 0 °C é, portanto, a da água. Incorreta.
+Afirmação II. O gráfico não fornece o calor de fusão do tensoativo puro. O valor de 180 J/g é o da mistura com 30% de tensoativo. Incorreta.
+Afirmação III. Com 65% de tensoativo, há 35% de água, e nenhuma transição é detectada. Nessa composição, toda a água está associada ao tensoativo e não congela nem funde. Correta.
+Afirmação IV. À medida que a quantidade de água aumenta além desses 35%, o $\Delta H$ cresce linearmente. Só a água livre, não associada, sofre a transição, e o $\Delta H$ é proporcional à quantidade dela. Correta.
+Estão corretas apenas III e IV.
+## T2022_63
+O experimento lembra o de Rutherford. O detector 1, na direção do feixe, conta as partículas que atravessam a folha. O detector 2 conta as desviadas em cerca de 90°.
+No experimento I, de 8000 partículas lançadas sobre W, apenas 1 chegou ao detector 2. A probabilidade de um grande desvio é, portanto, muito pequena:
+= \frac{1}{8000}\approx 0,01\%
+Nos experimentos II, III e IV, foram lançadas só 10 partículas em cada material. Com uma probabilidade tão baixa, era esperado que nenhuma fosse desviada, mesmo que X, Y e Z se comportassem como W. A amostra é pequena demais para permitir conclusões, como afirma a alternativa B.
+Isso elimina A e D, que concluem que os outros materiais não desviam partículas. A alternativa C ignora que as partículas podem ser desviadas para outras direções, em que não há detectores. A alternativa E é incorreta porque o desvio depende da carga do núcleo de cada elemento, e não só da espessura.
+## T2022_64
+No método hipotético-dedutivo, a investigação começa quando uma **observação** revela um problema ou um fato sem explicação. Para explicá-lo, formula-se uma **hipótese**, isto é, uma resposta provisória que permite fazer previsões.
+A etapa seguinte é decisiva: a hipótese precisa ser testada por **experimentos** controlados. Os dados obtidos passam pela **análise dos resultados**, da qual se tiram as **conclusões**. Se as previsões não se confirmam, a hipótese é modificada ou abandonada. Se elas se confirmam, a hipótese ganha apoio, mas continua aberta a novos testes.
+As conclusões geram novas perguntas e novas observações, e o ciclo recomeça. Essa é a sequência da alternativa A.
+Nas demais, faltam etapas essenciais ou a ordem está errada. As alternativas B, C e D não incluem a experimentação e substituem o teste por argumentação ou consenso. Na alternativa E, o consenso vem antes do experimento. Na ciência, porém, é a evidência que sustenta o consenso, e não o contrário.
+## T2022_65
+A reação é exotérmica, e 3 mols de gás (2A + B) formam 2 mols (C + D).
+Suposição I. O aumento da temperatura favorece o sentido endotérmico, que é o inverso. A fração de C e D no equilíbrio diminui. Incorreta.
+Suposição II. Com temperatura maior, as colisões são mais frequentes e mais energéticas, e as reações direta e inversa ficam mais rápidas. O equilíbrio é atingido em menos tempo, embora com menor rendimento. Correta.
+Suposição III. A redução da pressão favorece o lado com mais mols de gás, o dos reagentes. A fração de C e D diminui. Correta.
+Suposição IV. Com a retirada dos produtos, o sistema sai do equilíbrio e volta a formar C e D para compensar. Repetindo o processo, a quantidade total obtida aumenta. Correta.
+Estão corretas apenas II, III e IV.
+A comparação entre I e II mostra o conflito típico das sínteses exotérmicas, como a da amônia: temperaturas altas aceleram a reação, mas reduzem o rendimento.
+## T2022_66
+Nas substituições aromáticas, o anel é atacado por uma espécie com falta de elétrons. Grupos que doam elétrons ao anel aceleram a reação e a orientam para as posições orto e para. Grupos que retiram elétrons a tornam mais lenta e, em geral, orientam para a posição meta.
+Afirmação I. O grupo CH₃ doa elétrons, e o metilbenzeno é sulfonado mais depressa que o benzeno. Correta.
+Afirmação II. Pelo mesmo motivo, a nitração do metilbenzeno forma principalmente os isômeros orto e para. Correta.
+Afirmação III. O grupo NO₂ retira elétrons e desativa o anel. A nitração do nitrobenzeno é mais lenta e exige condições mais severas. Correta.
+Afirmação IV. No 1-hidroxi-4-metilbenzeno, o OH é um ativante mais forte que o CH₃ e comanda a orientação. A posição para em relação a ele já está ocupada, e resta a posição orto. As duas posições orto são equivalentes, e o produto da mononitração é um só. Correta.
+Afirmação V. O grupo COOH retira elétrons e orienta para a posição meta. Correta.
+Todas as afirmações são corretas.
+## T2022_68
+A reação de dissociação é
+= \text{PCl₅(g) ⇌ PCl₃(g) + Cl₂(g)}
+Com as pressões do primeiro equilíbrio, calculamos a do PCl₅:
+= K_{p}=\frac{P_{PCl_{3}}\cdot P_{Cl_{2}}}{P_{PCl_{5}}} \Rightarrow 4=\frac{2\cdot 1}{P} \Rightarrow P=0,5 \text{ atm}
+Com a adição de 2 atm, a pressão do PCl₅ passa a 2,5 atm. O sistema deixa o equilíbrio, e parte do PCl₅ se dissocia. Se a pressão dele diminui $x$, as dos produtos aumentam $x$:
+= \frac{(2+x)(1+x)}{2,5-x}=4
+Desenvolvendo:
+= x^{2}+3x+2=10-4x \Rightarrow x^{2}+7x-8=0
+As raízes são $x=1$ e $x=-8$. Só a primeira tem significado físico. A nova pressão do PCl₅ é
+= P=2,5-1=1,5 \text{ atm}
+Conferindo: $\frac{3\cdot 2}{1,5}=4$. O equilíbrio consome parte do gás adicionado, mas não todo.
+## T2022_69
+A estrutura de Lewis mostra três ligações X–Cl e um par de elétrons livre no átomo X. São, portanto, quatro regiões de elétrons em torno dele, que tendem a se dispor em um tetraedro.
+A geometria **molecular** considera apenas a posição dos átomos. Com um vértice do tetraedro ocupado pelo par livre, a molécula é uma pirâmide trigonal. O par livre repele mais que os pares ligantes, e os ângulos Cl–X–Cl ficam um pouco menores que 109,5°.
+Afirmações I e II. A molécula não é trigonal plana nem tetraédrica, e o ângulo não é maior que 109,5°. As duas são incorretas.
+Afirmação III. O átomo X tem cinco elétrons de valência: três usados nas ligações e dois no par livre. O nitrogênio, do grupo 15, tem essa configuração, e o NCl₃ é piramidal. Correta.
+Afirmação IV. O boro tem apenas três elétrons de valência. No BCl₃, não sobra par livre, e a molécula é trigonal plana. A geometria não seria preservada. Incorreta.
+Está correta apenas a afirmação III.
+## T2022_70
+Afirmação I. As partículas de um soluto não volátil reduzem a tendência das moléculas do solvente a passar para o vapor. A pressão de vapor da solução é sempre menor que a do solvente puro, na mesma temperatura. Correta.
+Afirmação II. Em uma mistura ideal de dois líquidos voláteis, a pressão fica **entre** as dos líquidos puros. Com desvios positivos, pode até superar as duas. A palavra "sempre" torna a afirmação incorreta.
+Afirmação III. Quando duas moléculas de soluto se unem em um dímero, o número de partículas diminui. As propriedades coligativas dependem desse número, e o abaixamento do ponto de congelamento é menor. Correta.
+Afirmação IV. A pressão osmótica é a pressão externa que deve ser aplicada à solução para impedir a entrada de solvente pela membrana. Não é a pressão das moléculas de soluto sobre ela. Incorreta.
+Afirmação V. Uma mistura **eutética** funde e solidifica inteiramente em uma única temperatura, como uma substância pura. É o caso de certas ligas de estanho e chumbo. Incorreta.
+Estão corretas apenas I e III.
+## T2021_56
+A tensão superficial, a viscosidade e a capilaridade aumentam, em geral, com a intensidade das interações entre as moléculas.
+Alternativa A. No isômero cis, os dipolos C–Cl apontam para o mesmo lado, e a molécula é polar. No trans, eles se cancelam. As interações são mais fortes no cis, que tem maior tensão superficial. Correta.
+Alternativa B. O benzeno é plano, e suas moléculas se aproximam bem umas das outras; seus elétrons pi são facilmente polarizáveis. As interações superam as do hexano. Correta.
+Alternativa C. A propanona é polar, com interações dipolo-dipolo. O butano é apolar. A propanona é mais viscosa. Correta.
+Alternativa D. O fenol tem o grupo OH e forma ligações de hidrogênio. No tiofenol, o grupo SH é bem menos polar, porque a eletronegatividade do enxofre é próxima da do hidrogênio. As interações são mais fortes no **fenol**, que é o mais viscoso. Errada.
+Alternativa E. A água tem maior tensão superficial que o etanol e adere fortemente ao vidro, que é polar. Por isso, sobe mais no tubo. Correta.
+## T2021_57
+Com pH menor que 1, comparamos as espécies do ácido usando $K_{a}=10^{-2}$:
+= \frac{[HSO_{4}^{-}]}{[SO_{4}^{2-}]}=\frac{[H^{+}]}{10^{-2}}>10
+Predomina o HSO₄⁻.
+Afirmação I. As semirreações principais devem envolver o HSO₄⁻: a **ii**, no ânodo, e a **iii**, no cátodo, e não as que envolvem SO₄²⁻. Errada.
+Afirmação II. O potencial padrão é $1,63-(-0,30)=1,93$ V. A reação global consome 2 H⁺ e 2 HSO₄⁻, com 2 elétrons. Pela equação de Nernst:
+= E=1,93+\frac{0,06}{2}\log\left([H^{+}]^{2}[HSO_{4}^{-}]^{2}\right)=1,93-0,06pH+0,06\log[HSO_{4}^{-}]
+Correta.
+Afirmação III. A eletrólise da água exige, em condições padrão, 1,23 V, menos que os 1,93 V da bateria. Pelo critério termodinâmico, ela sempre ocorre. Correta.
+Afirmação IV. Em pH 2, com HSO₄⁻ em concentração próxima de 1 mol/L, a bateria ainda fornece cerca de 1,8 V, bem mais que 1,23 V. Os potenciais não se igualam, e a eletrólise continua possível. Errada.
+Estão erradas apenas I e IV.
+## T2021_58
+Proposição I. Penteno e ciclopentano têm a mesma fórmula, C₅H₁₀, e são isômeros. Já o butano é C₄H₁₀, e o ciclobutano, C₄H₈, com fórmulas diferentes. A proposição inverte os dois casos. Incorreta.
+Proposição II. O cloroeteno tem ligação dupla, que se abre e permite a polimerização por adição; o produto é o PVC. O tetrafluoretano é saturado e não pode polimerizar desse modo. Correta.
+Proposição III. No 2-bromopropano, o carbono central está ligado a dois grupos CH₃ iguais e não é assimétrico. No 1,2-dicloropentano, o carbono 2 está ligado a H, Cl, CH₂Cl e C₃H₇, todos diferentes, e pode haver atividade óptica. A proposição está trocada. Incorreta.
+Proposição IV. O metano é saturado e reage com cloro, sob luz, por substituição. O eteno, com ligação dupla, reage com bromo por adição, mesmo no escuro. Correta.
+Proposição V. Na desidratação intramolecular, o OH e um H do carbono vizinho saem da mesma molécula como água, e forma-se um alceno. O etanol, por exemplo, dá eteno. Correta.
+Estão corretas apenas II, IV e V.
+## T2021_59
+Comparamos experimentos em que só uma concentração varia.
+Entre os experimentos 3 e 1, [A] é constante e [B] dobra. A velocidade passa de $1,25\cdot 10^{-6}$ para $2,5\cdot 10^{-6}$, isto é, também dobra. Logo, $\beta=1$.
+Entre os experimentos 1 e 5, [B] é constante e [A] dobra. A velocidade passa de $2,5\cdot 10^{-6}$ para $1,0\cdot 10^{-5}$ e fica 4 vezes maior. Logo, $\alpha=2$.
+Com os dados do experimento 5, calculamos a constante:
+= k=\frac{1,0\cdot 10^{-5}}{(0,050)^{2}\cdot 0,010}=\frac{1,0\cdot 10^{-5}}{2,5\cdot 10^{-5}}=0,4
+No experimento 2, usamos a velocidade para achar $X$:
+= 2,0\cdot 10^{-5}=0,4\cdot X^{2}\cdot 0,020 \Rightarrow X^{2}=2,5\cdot 10^{-3} \Rightarrow X=5,0\cdot 10^{-2}
+No experimento 4, calculamos $Y$:
+= Y=0,4\cdot(0,100)^{2}\cdot 0,005=2,0\cdot 10^{-5}
+Os valores são 2; 1; 0,4; $5,0\cdot 10^{-2}$ e $2,0\cdot 10^{-5}$. As ordens não coincidem com os coeficientes da equação, o que mostra que devem ser determinadas experimentalmente.
+## T2021_60
+Proposição I. Ligações múltiplas são mais curtas e mais fortes; a ressonância produz valores intermediários; e átomos maiores formam ligações mais longas e, em geral, mais fracas. Correta.
+Proposição II. No cálculo da carga formal, cada par ligante é dividido igualmente entre os dois átomos, como se a ligação fosse totalmente covalente. Correta.
+Proposição III. O poder de polarização é a capacidade do cátion de deformar a nuvem do ânion. Ele cresce com a carga, mas **diminui** com o tamanho: quanto menor o cátion, mais concentrada é a carga. O erro está em dizer que ele é maior quanto maior o volume. A segunda parte, sobre o caráter covalente, está certa. Errada.
+Proposição IV. As estruturas de ressonância têm os átomos nas mesmas posições e diferem apenas na distribuição dos elétrons. A combinação delas resulta em uma energia menor que a de qualquer uma isolada. Correta.
+Está errada apenas a proposição III.
+Um exemplo da relação entre polarização e covalência é o AlCl₃, bem mais covalente que o NaCl, por causa do cátion Al³⁺, pequeno e muito carregado.
+## T2021_61
+Pela definição, a condutividade da solução é o produto da condutividade molar pela concentração molar:
+= \kappa=\Lambda\cdot c
+As soluções têm a mesma concentração em massa, $C$, e não a mesma concentração molar. As duas se relacionam por $c=\frac{C}{MM}$. Então
+= \kappa=\frac{\Lambda\cdot C}{MM}
+Comparando CaCl₂ com NaCl, o fator $C$ se cancela:
+= \frac{\kappa_{CaCl_{2}}}{\kappa_{NaCl}}=\frac{\Lambda_{CaCl_{2}}}{\Lambda_{NaCl}}\cdot\frac{MM_{NaCl}}{MM_{CaCl_{2}}}=\frac{1,9}{1,9}=1
+As condutividades são iguais. Comparando CaCl₂ com KCl:
+= \frac{\kappa_{CaCl_{2}}}{\kappa_{KCl}}=\frac{1,8}{1,5}=1,2
+A condutividade do CaCl₂ é maior que a do KCl. Portanto,
+= \kappa_{CaCl_{2}}=\kappa_{NaCl}>\kappa_{KCl}
+Embora cada mol de CaCl₂ conduza melhor, a mesma massa contém menos mols, e os dois efeitos se compensam em relação ao NaCl.
+## T2021_62
+A curva tem três degraus, cada um correspondente à perda de um gás. Calculamos as perdas teóricas para 1 mol de CaC₂O₄·H₂O, de massa 146 g:
+= \text{CaC₂O₄·H₂O → CaC₂O₄ + H₂O (18 g, 12%)}
+= \text{CaC₂O₄ → CaCO₃ + CO (28 g, 19%)}
+= \text{CaCO₃ → CaO + CO₂ (44 g, 30%)}
+Esses valores concordam com o gráfico, em que a massa passa de 100% para cerca de 88%, depois 69% e, por fim, 38%.
+Alternativas A, B, C e D. As três etapas aparecem no gráfico; a água sai acima de 100 °C; as duas etapas seguintes liberam CO e CO₂; e o sólido final, próximo de 800 °C, é o CaO, conhecido como cal virgem. Todas são corretas.
+Alternativa E. O que **resta** no fim é cerca de 40% da massa. A parte perdida na forma de gases é
+= 100\%-38\%\approx 62\%
+A afirmação troca a massa restante pela massa perdida. Errada.
+## T2021_64
+Proposição (1). O argônio e o xenônio são gases nobres, cujos átomos interagem por forças de London. O xenônio tem mais elétrons, é mais polarizável, e suas interações são mais fortes. O ponto de fusão do argônio é menor. Correta.
+Proposição (2). O dimetilpropano e o pentano são isômeros. A molécula ramificada é mais compacta, tem menor superfície de contato e interações mais fracas; por isso, evapora com mais facilidade. Sua pressão de vapor é maior. Correta.
+Proposição (3). A interação entre um íon e a molécula de água é tanto mais intensa quanto maior a carga e menor o raio do íon. O Al³⁺ tem carga maior e é menor que o Ca²⁺, de modo que o valor absoluto da energia é menor para o Ca²⁺. Correta.
+Proposição (4). Ga³⁺ e Al³⁺ têm a mesma carga, mas o gálio está um período abaixo, e seu íon é maior. A molécula de água fica mais distante do centro da carga, e a interação com o Ga³⁺ é **menos** intensa que com o Al³⁺. Errada.
+Apenas a proposição (4) está errada, e a soma é 4.
+## T2021_65
+Sentença (1). A luz é formada por fótons, cada um com energia $hf$. A intensidade de um feixe com $n$ fótons que atravessam a área $A$ no tempo $\Delta t$ é
+= I=\frac{n\cdot h\cdot f}{A\cdot\Delta t}
+Nessa visão, ela depende também da frequência da radiação. Correta.
+Sentença (2). O comprimento de onda não determina qual cor tem maior intensidade. Além disso, a cor visível de menor comprimento de onda é a violeta. Errada.
+Sentença (3). A luz vermelha tem o **maior** comprimento de onda do espectro visível, cerca de 700 nm. Errada.
+Sentença (4). Falta o número quântico de spin, $m_{s}$. Os números $n$, $l$ e $m_{l}$ definem o orbital, mas não o estado completo do elétron. Errada.
+Sentença (5). São as três regras usadas para distribuir os elétrons no estado fundamental. Correta.
+Sentença (6). Lítio e magnésio, berílio e alumínio, boro e silício têm relações entre carga e raio parecidas e propriedades semelhantes. Correta.
+A soma das erradas é $2+3+4=9$.
+@ No eletromagnetismo clássico, a intensidade de uma onda depende do quadrado da amplitude do campo elétrico, e não da frequência. Com essa leitura, a sentença (1) também seria errada, e a soma seria 10, valor da alternativa D. Mantém-se o gabarito oficial, C, coerente com a descrição da luz em fótons.
+## T2021_66
+A reação em meio ácido é
+= \text{MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O}
+A quantidade de Fe²⁺ é $50,00\cdot 0,38=19$ mmol. São necessários $\frac{19}{5}=3,8$ mmol de permanganato, e o volume é
+= V=\frac{3,8}{0,042}\approx 90,5 \text{ mL}
+Afirmação (1). O volume gasto é de cerca de 90,5 mL, e não 100 mL. Incorreta.
+Afirmação (2). O coeficiente do Fe²⁺ é 5, e não 7. Incorreta.
+Afirmação (3). O volume total é $50+90,5\approx 140,5$ mL. Incorreta.
+Afirmação (4). Em meio ácido, todos os produtos ficam dissolvidos, e não há precipitado. Incorreta.
+Afirmação (5). Cada Fe²⁺ perde 1 elétron, e o total é de 19 mmol de elétrons, e não 22. Incorreta.
+Afirmação (6). A razão entre os volumes é $\frac{90,5}{50}\approx 1,8$, e não 2,1. Incorreta.
+Nenhuma afirmação está correta, e a soma é 0.
+## T2021_67
+Alternativa A. Nas pilhas de concentração, os dois eletrodos são do mesmo metal, mergulhados em soluções de concentrações diferentes. A diferença de concentração produz o potencial. Correta.
+Alternativa B. O alumínio, por exemplo, forma uma camada fina e aderente de óxido, que impede a continuação do ataque. Na anodização, esse processo é provocado de propósito. Correta.
+Alternativa C. Na corrosão, a oxidação e a redução ocorrem ao mesmo tempo, com a mesma quantidade de elétrons. Reduzindo a velocidade de uma, por exemplo ao retirar o oxigênio, reduz-se a da outra. Correta.
+Alternativa D. Com um ânodo de sacrifício, como zinco ou magnésio, forma-se uma pilha espontânea, que dispensa fonte externa. A estrutura recebe elétrons e funciona como cátodo. Correta.
+Alternativa E. Os potenciais padrão informam se o processo é termodinamicamente favorável, isto é, a **tendência**. A velocidade depende da cinética: energia de ativação, área exposta, presença de películas. O alumínio tem potencial muito negativo e, mesmo assim, se corrói lentamente. Errada.
+## T2021_68
+Uma espécie é tanto mais básica quanto mais disponível está o par de elétrons que vai receber o próton.
+Alternativa A. O F⁻ é pequeno, com carga concentrada, e forma com o H uma ligação forte. O HF é um ácido mais fraco que o HBr; logo, o F⁻ é mais básico. Correta.
+Alternativa B. No éter, o oxigênio, menor que o enxofre, acomoda melhor o próton, com uma ligação mais forte. O éter é mais básico que o tioéter. Correta.
+Alternativa C. O carbânion tem carga negativa e um par de elétrons livre. O hidrocarboneto neutro não tem par disponível. O carbânion é muito mais básico. Correta.
+Alternativa D. A amida recebe o próton com mais facilidade que o ácido carboxílico, porque o nitrogênio, menos eletronegativo que o oxigênio, estabiliza melhor a carga positiva. Correta.
+Alternativa E. Na p-nitroanilina, o grupo NO₂ retira elétrons do anel por ressonância. O par do nitrogênio do NH₂ fica deslocalizado e pouco disponível. Na p-metilanilina, o CH₃ doa elétrons e reforça esse par. A **p-metilanilina** é, portanto, a mais básica. Errada.
+## T2021_69
+As três espécies têm cinco regiões de elétrons em torno do átomo central, dispostas em bipirâmide trigonal. Os pares livres ocupam posições equatoriais, onde têm mais espaço.
+No SF₄, há quatro ligações e um par livre, e a forma é de gangorra. No ClF₃ e no XeF₃⁺, há três ligações e dois pares livres, e a forma é de T.
+Os átomos de F mais afastados são os dois das posições axiais. Sem pares livres, o ângulo entre eles seria de 180°. A repulsão dos pares livres empurra as ligações axiais para o lado oposto e fecha um pouco esse ângulo.
+Os valores experimentais são próximos entre si:
+= \text{ClF₃: 175°, SF₄: 173° e XeF₃⁺: cerca de 162°}
+O XeF₃⁺ tem o ângulo mais fechado. O xenônio é maior, e as ligações Xe–F são mais longas; os pares de flúor ficam mais afastados entre si e se repelem menos, de modo que os pares livres conseguem dobrar mais a molécula.
+A ordem, do maior para o menor ângulo, é ClF₃, SF₄ e XeF₃⁺.
+## T2021_70
+As curvas indicam a massa máxima de cada sal que se dissolve em 100 g de água.
+Afirmação I. A 40 °C, a solubilidade do KNO₃ é de cerca de 63 g por 100 g de água. Em 200 g de água, dissolvem-se aproximadamente 126 g. Dos 130 g, sobram apenas cerca de 4 g, e não 70 g. Incorreta.
+Afirmação II. A solubilidade do Ce₂(SO₄)₃ diminui com a temperatura. A 10 °C, é de cerca de 9 g por 100 g de água, e em 300 g de água cabem 27 g; os 20 g se dissolvem. A 90 °C, ela cai para cerca de 2 g por 100 g, e em 300 g de água restam dissolvidos cerca de 6 g. O excedente precipita aos poucos, à medida que a solução é aquecida. Correta.
+Afirmação III. A 90 °C, a solubilidade do K₂Cr₂O₇ é de cerca de 68 g por 100 g de água. Para 140 g:
+= m=\frac{140\cdot 100}{68}\approx 206 \text{ g de água}
+Incorreta.
+Afirmação IV. Perto de 27 °C, a curva do CaCl₂ já ultrapassa a do NaNO₃. A 30 °C, o cloreto de cálcio é o mais solúvel. Incorreta.
+Está correta apenas a afirmação II.
+## T2020_56
+Afirmação I. No ácido tricloroacético, três átomos de cloro muito eletronegativos atraem elétrons e estabilizam o ânion formado. Ele é bem **mais forte** que o ácido propanoico: os valores de pKa são cerca de 0,7 e 4,9. Incorreta.
+Afirmação II. No 2,4,6-trinitrofenol (ácido pícrico), os grupos NO₂ retiram elétrons do anel por indução e por ressonância, com efeito muito maior que o do cloro. O trinitrofenol é o mais ácido. Incorreta.
+Afirmação III. Na hidratação de um alcino, a água se adiciona à ligação tripla e forma um enol, com OH em carbono de ligação dupla. O enol se converte em aldeído ou cetona, com o qual fica em equilíbrio. Essas duas formas são tautômeros. Correta.
+Afirmação IV. O anel benzênico é rico em elétrons e reage com espécies que os procuram, os eletrófilos. Nos haletos orgânicos, o carbono ligado ao halogênio tem carga parcial positiva e é atacado por nucleófilos. Correta.
+Estão corretas apenas III e IV.
+## T2020_57
+Afirmação I. A reação global é H₂ + Br₂ → 2 H⁺ + 2 Br⁻. Mantendo as demais espécies em condição padrão, a equação de Nernst fornece
+= E=1,087-\frac{0,06}{2}\log[H^{+}]^{2}=1,087+0,06pH
+Correta.
+Afirmação II. O bromo pode oxidar a água se seu potencial for maior que o do par O₂/H₂O, que varia com o pH. A água é estável enquanto
+= 1,229-0,06pH>1,087 \Rightarrow pH<2,4
+Correta.
+Afirmação III. O valor 1,229 V só vale em pH 0. Em pH maior, a água se oxida com potenciais menores. Um potencial inferior a 1,229 V não garante, por si só, a estabilidade do solvente. Incorreta.
+Afirmação IV. A descarga produz HBr, e a concentração de Br⁻ aumenta. Esses íons se combinam com o Br₂ presente e formam Br₃⁻ e Br₅⁻, como indicam as constantes de equilíbrio maiores que 1. Correta.
+Estão corretas apenas I, II e IV.
+## T2020_58
+A reação é
+= \text{N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g)} \; \; \; \Delta H<0
+Proposição I. Em um reator de volume fixo, a adição de um gás inerte aumenta a pressão total, mas não altera as pressões parciais de N₂, H₂ e NH₃. O equilíbrio não se desloca, e o rendimento não muda. Incorreta.
+Proposição II. O catalisador acelera igualmente as reações direta e inversa. O equilíbrio é atingido mais cedo, mas na mesma posição. Incorreta.
+Proposição III. O equilíbrio químico é dinâmico. As colisões efetivas continuam, e as reações direta e inversa ocorrem com a mesma velocidade. Incorreta.
+Proposição IV. Com temperatura menor, há menos moléculas com energia suficiente para reagir, e a velocidade cai. Por outro lado, o resfriamento favorece o sentido exotérmico, que é o da formação de amônia. Correta.
+Está correta apenas a proposição IV. Ela explica a escolha industrial: 450 °C é um compromisso entre uma velocidade razoável e um rendimento aceitável.
+## T2020_59
+Proposição I. A parafina é sólida à temperatura ambiente, o que exige cadeias longas, com mais de 17 carbonos, em geral entre 20 e 40. Hidrocarbonetos com até 8 carbonos são gases ou líquidos voláteis. Incorreta.
+Proposição II. Na vela, o oxigênio chega por difusão e não é suficiente em todas as regiões da chama. A combustão é parcialmente incompleta: além de CO₂ e água, formam-se monóxido de carbono e fuligem (negro de fumo). Correta.
+Proposição III. Na parte superior, partículas de fuligem aquecidas emitem luz amarela. A queima delas depende do oxigênio do ar, que se difunde para dentro da chama. Correta.
+Proposição IV. O ar aquecido sobe, e ar novo entra pela base da chama. Com mais oxigênio nessa região, a combustão é mais completa, e a cor é azulada. Correta.
+Estão corretas apenas II, III e IV.
+É o mesmo princípio do bico de Bunsen: com a entrada de ar aberta, a chama é azul; com ela fechada, amarela e com fuligem.
+## T2020_61
+Comparamos as quantidades de ácido e de base:
+= n_{HCl}=0,020\cdot 1,5\cdot 10^{-4}=3,00\cdot 10^{-6} \text{ mol}
+A base está em pequeno excesso, de $0,01\cdot 10^{-6}$ mol, em um volume total de 0,50 L:
+= [OH^{-}]_{base}=\frac{1,0\cdot 10^{-8}}{0,50}=2,0\cdot 10^{-8} \text{ mol/L}
+Esse valor é menor que o produzido pela própria água, $1,0\cdot 10^{-7}$ mol/L, que não pode ser desprezado. Somando as duas contribuições:
+= [OH^{-}]\approx 1,0\cdot 10^{-7}+0,2\cdot 10^{-7}=1,2\cdot 10^{-7} \text{ mol/L}
+A concentração de H₃O⁺ é
+= [H_{3}O^{+}]=\frac{1,0\cdot 10^{-14}}{1,2\cdot 10^{-7}}\approx 8,3\cdot 10^{-8} \text{ mol/L}
+O meio é levemente básico, como se espera com excesso de base. Quem ignora a autoionização da água encontra $5\cdot 10^{-7}$ mol/L de H₃O⁺, um meio ácido, o que é absurdo.
+@ A soma direta é uma aproximação, porque a base adicionada reduz um pouco a autoionização da água. No cálculo rigoroso, com $x(x+2,0\cdot 10^{-8})=10^{-14}$, obtém-se cerca de $9,0\cdot 10^{-8}$ mol/L. Mantém-se o gabarito oficial, B, que é a alternativa mais próxima também desse valor.
+## T2020_62
+A reação é NO₂ + CO → CO₂ + NO. O número de mols de gás não muda, e a pressão total é a mesma durante todo o processo. No início, há apenas os dois reagentes:
+= P_{NO_{2}}+P_{CO}=32,8 \text{ atm, com } P_{CO}=3P_{NO_{2}}
+Logo,
+= P_{NO_{2}}=8,2 \text{ atm e } P_{CO}=24,6 \text{ atm}
+Pela equação dos gases ideais, com $R=0,082$ atm·L/(K·mol):
+= n_{NO_{2}}=\frac{8,2\cdot 200}{0,082\cdot 400}=50 \text{ mol}
+Como a pressão parcial do CO é três vezes maior, sua quantidade é de 150 mol. As massas são
+= m_{NO_{2}}=50\cdot 46=2300 \text{ g}=2,3 \text{ kg}
+= m_{CO}=150\cdot 28=4200 \text{ g}=4,2 \text{ kg}
+Embora haja três vezes mais mols de CO, a massa dele não chega ao dobro da de NO₂, porque sua massa molar é menor.
+## T2020_63
+Afirmativa (1). A glicose tem cinco grupos OH e um grupo aldeído. Suas moléculas se unem, com perda de água, e formam o amido e a celulose, que diferem pelo tipo de ligação entre as unidades. Correta.
+Afirmativa (2). A estrutura primária de um polipeptídeo é a ordem em que os aminoácidos estão ligados. As demais estruturas descrevem como a cadeia se dobra no espaço. Correta.
+Afirmativa (3). Cadeias longas se enroscam umas nas outras e têm muitas interações entre si, o que dificulta o escoamento. A viscosidade é alta. Correta.
+Afirmativa (4). A reação de um álcool com um ácido carboxílico forma um éster e água. É a esterificação, um tipo de condensação. Correta.
+Afirmativa (5). A reação de uma amina com um ácido carboxílico forma uma amida e água, como na obtenção do náilon. Correta.
+Todas as afirmativas são corretas, e a soma é
+= 1+2+3+4+5=15
+## T2020_64
+Em todos os sais, o cátion é o Na⁺, que vem de uma base forte e não reage com a água. O pH depende do comportamento do ânion.
+Na₂S. O S²⁻ é a base conjugada de um ácido muito fraco e recebe prótons da água:
+= \text{S²⁻ + H₂O ⇌ HS⁻ + OH⁻}
+O meio é **básico**.
+NaCH₃CO₂. O acetato é a base conjugada do ácido acético, que é fraco, e também sofre hidrólise. O meio é **básico**.
+NaHSO₄. O HSO₄⁻ vem do ácido sulfúrico, forte na primeira ionização. Ele não recebe prótons da água; ao contrário, ainda pode doar um:
+= \text{HSO₄⁻ + H₂O ⇌ SO₄²⁻ + H₃O⁺}
+O meio é **ácido**.
+Na₂HPO₄. O HPO₄²⁻ pode doar ou receber prótons. Como ácido, sua constante é da ordem de $10^{-13}$; como base, da ordem de $10^{-7}$. Prevalece o caráter básico, e o meio é **básico**.
+A sequência é básico, básico, ácido, básico.
+## T2020_65
+Balanceamos a combustão completa de cada combustível e comparamos as massas.
+Metano:
+= \text{CH₄ + 2 O₂ → CO₂ + 2 H₂O}
+= \frac{16}{2\cdot 32}=\frac{16}{64}=0,25
+Etanol:
+= \text{C₂H₆O + 3 O₂ → 2 CO₂ + 3 H₂O}
+= \frac{46}{3\cdot 32}=\frac{46}{96}\approx 0,48
+Querosene:
+= \text{C₁₂H₂₆ + 18,5 O₂ → 12 CO₂ + 13 H₂O}
+= \frac{170}{18,5\cdot 32}=\frac{170}{592}\approx 0,29
+As razões são 0,25; 0,48 e 0,29. O etanol exige menos oxigênio por grama porque já contém oxigênio em sua molécula, isto é, está parcialmente oxidado. Por isso, sua razão entre as massas de combustível e de oxigênio é a maior das três.
+## T2020_66
+Pela definição, um líquido iônico deve ser formado por íons e fundir abaixo de 100 °C.
+Alternativa A. O NaCl fundido é formado por íons, mas funde a cerca de 800 °C. Incorreta.
+Alternativa B. O ácido acético anidro é formado por moléculas, unidas por ligações de hidrogênio, e não por íons. Incorreta.
+Alternativa C. A água pura quase não tem íons e conduz muito pouco. Os líquidos iônicos são constituídos por íons móveis, e sua condutividade é muito maior. Incorreta.
+Alternativa D. Para um íon passar à fase gasosa, é preciso vencer atrações eletrostáticas intensas. A pressão de vapor dos líquidos iônicos é praticamente nula, ao contrário da dos solventes voláteis. Incorreta.
+Alternativa E. A atração entre os íons diminui com a distância. Íons grandes, muitas vezes assimétricos, ficam mais afastados e se empacotam mal, o que reduz a energia reticular e o ponto de fusão. É por isso que sais com cátions orgânicos volumosos podem ser líquidos à temperatura ambiente. Correta.
+## T2020_67
+Verificamos como varia o número de oxidação (NOX) do carbono envolvido. Se ele aumenta, há oxidação; se diminui, redução.
+Transformação I, propanol em propanal. O carbono da ponta passa de –1 para +1. **Oxidação**.
+Transformação II, CH₃Br em CH₃OH. O bromo e o oxigênio são mais eletronegativos que o carbono. A troca de um pelo outro mantém o NOX em –2. É uma substituição: **outra**.
+Transformação III, etino em eteno. A adição de hidrogênio leva o NOX de cada carbono de –1 para –2. **Redução**.
+Transformação IV, propanal com íons prata. É o teste de Tollens: a Ag⁺ se reduz a prata metálica, e o aldeído se transforma em ácido carboxílico, com o NOX do carbono passando de +1 para +3. **Oxidação**.
+Transformação V, CH₄ em CH₃Br. Um hidrogênio, menos eletronegativo que o carbono, é trocado por um bromo, mais eletronegativo. O NOX passa de –4 para –2. **Oxidação**.
+A sequência é oxidação, outra, redução, oxidação, oxidação.
+## T2020_68
+A razão de 59,5 indica que, para 1 mol de alcano, são usados 59,5 mol de ar. As quantidades de cada gás são
+= n_{O_{2}}=0,21\cdot 59,5\approx 12,5 \text{ mol}
+= n_{N_{2}}=0,79\cdot 59,5\approx 47 \text{ mol}
+A combustão de um alcano de fórmula geral CₙH₂ₙ₊₂ consome $\frac{3n+1}{2}$ mol de O₂:
+= \frac{3n+1}{2}=12,5 \Rightarrow n=8
+O alcano é o octano. O nitrogênio não reage, mas faz parte da mistura e aparece nos dois lados da equação:
+= \text{C₈H₁₈ + 12,5 O₂ + 47 N₂ → 8 CO₂ + 9 H₂O + 47 N₂}
+A soma de todos os coeficientes é
+= 1+12,5+47+8+9+47=124,5
+O enunciado pede a soma dos coeficientes de **todas** as substâncias presentes. Quem conta o nitrogênio apenas uma vez encontra 77,5, e quem o ignora, 30,5.
+## T2020_69
+A concentração de CO₂ dissolvido é dada pela lei de Henry. A pressão parcial do gás, ao nível do mar, é
+= P_{CO_{2}}=\frac{4\cdot 10^{-2}}{100}\cdot 1 \text{ atm}=4\cdot 10^{-4} \text{ atm}
+Logo,
+= [CO_{2}]=K_{H}\cdot P_{CO_{2}}=2,5\cdot 10^{-2}\cdot 4\cdot 10^{-4}=10^{-5} \text{ mol/L}
+Parte do gás dissolvido reage com a água e forma íons:
+= \text{CO₂ + 2 H₂O ⇌ H₃O⁺ + HCO₃⁻}
+As concentrações dos dois íons são iguais. Chamando de $x$ esse valor:
+= \frac{x^{2}}{10^{-5}}=10^{-6,4} \Rightarrow x^{2}=10^{-11,4} \Rightarrow x=10^{-5,7}
+Portanto, $pH=5,7$. A concentração de CO₂ não precisa ser corrigida, porque o ar repõe o gás consumido e mantém o equilíbrio.
+O resultado explica por que a água da chuva é levemente ácida mesmo em locais sem poluição.
+## T2020_70
+Etapa I. Os íons Ag⁺ e Cl⁻ formam um sal muito pouco solúvel, o cloreto de prata, um precipitado branco:
+= \text{Ag⁺ + Cl⁻ → AgCl(s)}
+Etapa II. Em meio fortemente básico, o AgCl se converte em hidróxido de prata, que é instável e perde água, sobretudo com aquecimento. O resultado é o óxido de prata, um sólido marrom-escuro:
+= \text{2 AgCl + 2 NaOH → Ag₂O(s) + 2 NaCl + H₂O}
+Etapa III. A glicose tem um grupo aldeído e atua como agente redutor. Ela se oxida a ácido glucônico, e a prata passa de +1 a zero:
+= \text{Ag₂O + C₆H₁₂O₆ → 2 Ag(s) + C₆H₁₂O₇}
+O sólido cinzento é a prata metálica finamente dividida.
+Os sólidos são, então, AgCl, Ag₂O e Ag. As cores descritas ajudam na identificação: marrom-escuro para o óxido e cinza para o metal. A última reação tem o mesmo princípio da formação do espelho de prata no teste de Tollens.

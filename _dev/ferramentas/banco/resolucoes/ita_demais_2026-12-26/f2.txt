@@ -1,0 +1,504 @@
+## T2023_01
+Analisamos as duas forças que atuam na partícula lançada no ar: o peso, vertical, e a resistência do ar, contrária à velocidade.
+No instante do lançamento, a velocidade é horizontal, perpendicular ao peso, e este não altera o módulo dela. Só a resistência do ar atua no sentido de reduzi-lo. Por isso, a curva de $v$ em função de $x$ deve **começar decrescendo**. No vácuo, ao contrário, a curva parte com inclinação nula e depois só cresce.
+À medida que a partícula ganha velocidade vertical, o peso passa a realizar trabalho, e o módulo da velocidade pode voltar a aumentar, dependendo da intensidade da resistência.
+Também é possível comparar os pontos finais. Com resistência do ar, a componente horizontal da velocidade diminui ao longo do movimento, e o alcance é **menor** que no vácuo. Além disso, parte da energia mecânica é dissipada, e a partícula chega ao solo com velocidade **menor**.
+A curva I termina com a mesma velocidade do vácuo, o que é impossível com dissipação. A curva III termina com o mesmo alcance do vácuo, também impossível. As curvas II e IV começam decrescendo e terminam com alcance e velocidade menores: a II corresponde a uma resistência mais fraca, e a IV, a uma resistência intensa.
+## T2023_02
+A mola não exerce força quando está com o comprimento natural $L$. Sendo $\varphi$ o ângulo entre $OA$ e o raio que vai até a extremidade móvel, a lei dos cossenos dá o comprimento da mola:
+= d^{2}=L^{2}+R^{2}-2LR\cos\varphi
+O comprimento é igual a $L$ quando $\cos\varphi=\frac{R}{2L}$. Como $R<L$, esse cosseno está entre 0 e $\frac{1}{2}$, e o ângulo está entre 60° e 90°. Há duas posições assim, uma de cada lado do eixo, e nelas a energia potencial é nula, a menor possível: são pontos de equilíbrio **estável**. Em $A$ (mola comprimida de $R$) e em $B$ (mola esticada de $R$), a força passa pelo eixo, e a energia potencial é máxima: são pontos de equilíbrio **instável**.
+Afirmação 1. Existem quatro posições de equilíbrio, e não duas. Falsa.
+Afirmação 2. As energias em $A$ e em $B$ são iguais, $\frac{kR^{2}}{2}$, e são os valores máximos. Partindo de $A$ com um pequeno impulso, o disco tem energia ligeiramente maior que a necessária para passar por $B$ e, sem dissipação, continua girando. Verdadeira.
+Afirmação 4. A conclusão anterior não depende dos valores da massa e da constante elástica, que influem apenas na rapidez do movimento. Falsa.
+Afirmação 8. O equilíbrio estável só ocorre para ângulos entre 60° e 90°; com ângulo menor que 30°, ele é impossível. Verdadeira.
+A soma é $2+8=10$.
+## T2023_03
+No início, o êmbolo está em equilíbrio, e a pressão do gás sustenta a pressão atmosférica e o peso:
+= P_{1}=P_{atm}+\frac{mg}{A}
+Na situação final, o sistema sobe com aceleração $\frac{g}{10}$. A resultante no êmbolo deve fornecer essa aceleração:
+= P_{2}A-P_{atm}A-mg=m\frac{g}{10} \Rightarrow P_{2}=P_{atm}+\frac{1,1mg}{A}
+A pressão aumenta, e o gás é comprimido. Em uma transformação isentrópica, isto é, adiabática e reversível, vale $PV^{\gamma}$ constante. Para um gás monoatômico, $\gamma=\frac{5}{3}$:
+= P_{1}V_{i}^{5/3}=P_{2}V_{f}^{5/3} \Rightarrow V_{f}=V_{i}\left(\frac{P_{1}}{P_{2}}\right)^{3/5}
+O deslocamento do êmbolo em relação ao fundo do recipiente é a variação de volume dividida pela área:
+= \Delta x=\frac{V_{i}-V_{f}}{A}=\frac{V_{i}}{A}\left[1-\left(\frac{AP_{atm}+mg}{AP_{atm}+1,1mg}\right)^{3/5}\right]
+O expoente é o inverso de $\gamma$, porque a relação foi resolvida para o volume.
+## T2023_04
+Logo após o início do movimento circular, o corpo está no ponto mais baixo da curva. A resultante entre a força do tubo e o peso é a força centrípeta:
+= F-mg=\frac{mv_{0}^{2}}{R} \Rightarrow \frac{mv_{0}^{2}}{2}=\frac{(F-mg)R}{2}
+Após meia volta, o corpo está $2R$ acima do ponto inicial e depois sobe mais $h$ até entrar no fluido. Sem atrito no tubo, a energia mecânica se conserva, e a energia cinética na entrada do fluido é
+= K=\frac{(F-mg)R}{2}-mg(2R+h)
+Dentro do fluido, o corpo sobe de $h$ até $H$, alturas medidas a partir do trecho horizontal superior. O atrito viscoso dissipa um terço de $K$, e os dois terços restantes se transformam em energia potencial:
+= \frac{2K}{3}=mg(H-h)
+Substituindo $K$ e dividindo por $mg$:
+= H-h=\frac{1}{3}\left(\frac{FR}{mg}-R\right)-\frac{4R}{3}-\frac{2h}{3}
+Isolando $H$:
+= H=\frac{1}{3}\left(h-5R+\frac{FR}{mg}\right)
+## T2023_05
+Tomamos como referência o nível da linha de separação dos líquidos. Abaixo dela, os dois ramos contêm apenas o líquido A.
+Com o recipiente em repouso, a pressão nesse nível é a mesma nos dois ramos. A coluna do líquido B, de altura $h_{B}$, equilibra os 80 cm do líquido A:
+= \rho_{B}gh_{B}=\rho_{A}g\cdot 80
+Quando o recipiente acelera para a direita, a pressão no ramo da esquerda passa a ser maior que no da direita, pois é essa diferença que acelera o líquido A do trecho horizontal de comprimento $L$:
+= P_{B}-P_{A}=\rho_{A}aL
+A coluna de B mantém a mesma altura, já que a área é constante; logo, $P_{B}$ ainda corresponde a 80 cm do líquido A, enquanto do outro lado há agora 76 cm:
+= \rho_{A}g(80-76)=\rho_{A}a\cdot 20 \Rightarrow a=\frac{10\cdot 4}{20}=2 \text{ m/s}^{2}
+Partindo do repouso, a distância percorrida em 3,0 s é
+= d=\frac{at^{2}}{2}=\frac{2\cdot 9}{2}=9,0 \text{ m}
+## T2023_07
+Afirmação I. Se o número de pessoas dobra, a intensidade sonora também dobra. O nível sonoro, em decibéis, aumenta de
+= \Delta\beta=10\log\frac{2I}{I}=10\log 2\approx 3 \text{ dB}
+O ruído passa de 90 dB para cerca de 93 dB, e não para 180 dB, porque a escala é logarítmica. A afirmação é correta.
+Afirmação II. Na "ola", os braços sobem e descem, na direção vertical, enquanto a onda se propaga na horizontal, ao longo das fileiras. Como o movimento de cada participante é perpendicular à propagação, a onda é transversal. A afirmação é incorreta.
+Afirmação III. Cada participante só começa quando o vizinho termina. Assim, a perturbação avança uma distância $D$ a cada intervalo $\tau$:
+= v=\frac{D}{\tau}
+A velocidade é diretamente proporcional a $D$ e inversamente proporcional a $\tau$, o contrário do que se afirma. A afirmação é incorreta.
+Apenas a afirmação I está correta.
+## T2023_08
+A luz chega polarizada na direção $z$, e o filtro fixo, no plano $S$, só deixa passar a componente na direção $x$. Onde não há o pêndulo, a polarização da luz é perpendicular à do filtro, e nada chega à chapa. Só pode haver registro na trajetória da placa do pêndulo.
+Seja $\theta$ o ângulo do pêndulo com a vertical. Em repouso, o eixo de polarização da placa é paralelo a $x$; quando o pêndulo se inclina, esse eixo gira do mesmo ângulo $\theta$. A lei de Malus se aplica duas vezes.
+Na placa, a luz polarizada em $z$ forma um ângulo $90°-\theta$ com o eixo, e passa a fração $\sen^{2}\theta$. No filtro fixo, a luz, agora polarizada segundo o eixo da placa, forma um ângulo $\theta$ com $x$, e passa a fração $\cos^{2}\theta$. A intensidade que atinge a chapa é
+= I=I_{0}\sen^{2}\theta\cos^{2}\theta=\frac{I_{0}}{4}\sen^{2}(2\theta)
+Essa expressão é nula em $\theta=0$, no ponto mais baixo, e em $\theta=\pm 90°$, nos extremos. É máxima em $\theta=\pm 45°$.
+A imagem deve mostrar, portanto, um arco com as extremidades e o ponto mais baixo apagados e com maior registro nas posições intermediárias, como na alternativa C.
+## T2023_09
+Cada característica descrita corresponde a um elemento de circuito.
+A primeira informa que a bicamada de lipídeos é uma camada isolante fina entre dois meios condutores. Dois condutores separados por um isolante formam um **capacitor**: cargas de sinais opostos podem se acumular nas duas faces da membrana, sem atravessá-la.
+A segunda informa que as proteínas funcionam como poros por onde os íons passam. Os canais permitem a passagem de corrente, mas oferecem certa oposição a ela, o que é próprio de um **resistor**. Como são canais não seletivos, eles não mantêm sozinhos uma diferença de potencial e, por isso, não são representados por fontes.
+Falta decidir como esses elementos se ligam. Tanto a bicamada quanto os canais estão entre os mesmos dois meios, o interior e o exterior da célula. A diferença de potencial é, portanto, a mesma para os dois, e eles oferecem caminhos alternativos para a corrente: ela pode atravessar os canais ou carregar as faces da membrana.
+Elementos submetidos à mesma diferença de potencial estão associados em paralelo. O modelo é, então, o de resistores e capacitores em paralelo.
+## T2023_10
+Duas forças atuam na partícula: o peso, na direção $z$, e a força magnética. A força magnética é sempre perpendicular à velocidade e não realiza trabalho. Assim, a energia cinética só se conserva se o peso também não realizar trabalho, o que exige que a partícula não se desloque na vertical.
+A componente vertical da velocidade é $-v\cos\theta$. Para que seja nula, $\theta=90°$, e a velocidade fica toda na direção $y$, perpendicular ao campo magnético, que tem a direção $x$.
+Para que a velocidade continue horizontal, a resultante deve ser nula na vertical. A força magnética, que nesse caso tem a direção $z$, precisa equilibrar o peso (o que também define o sinal da carga):
+= qvB=mg \Rightarrow v=\frac{mg}{qB}
+A partícula se move em linha reta, com velocidade constante. Sua energia cinética é
+= E_{c}=\frac{mv^{2}}{2}=\frac{m}{2}\cdot\frac{m^{2}g^{2}}{q^{2}B^{2}}=\frac{m^{3}g^{2}}{2q^{2}B^{2}}
+## T2023_11
+A corrente induzida depende da rapidez com que varia o fluxo magnético na espira, e seu sentido, pela lei de Lenz, se opõe a essa variação.
+Afirmação I. O polo norte aponta para $A$, e o ímã se aproxima da espira com o polo sul à frente. As linhas de campo entram no polo sul; na região da espira, o campo aponta para o ímã, isto é, para $A$, e o fluxo nesse sentido está aumentando. A corrente induzida cria um campo contrário, que aponta para longe de $A$. Para o observador em $A$, esse campo corresponde a uma corrente no sentido horário, positiva pela convenção. A afirmação é falsa.
+Afirmação II. Quando o centro do ímã passa por $P$, o fluxo atinge o valor máximo. Nesse instante, a taxa de variação é nula, e a corrente também. A afirmação é verdadeira.
+Afirmação III. Na aproximação, o fluxo cresce, e, no afastamento, diminui. Há um pico de corrente em cada etapa, com sinais opostos. A afirmação é verdadeira.
+Afirmação IV. Na trajetória $A'B'$, o ímã está inclinado em relação ao eixo da espira, e o fluxo que a atravessa é menor. Com a mesma velocidade, a variação do fluxo também é menor, assim como a corrente máxima. A afirmação é falsa.
+Estão corretas apenas II e III.
+## T2023_12
+O tempo de vida informado vale para o múon em repouso. Para um observador na Terra, que vê a partícula com velocidade próxima à da luz, esse tempo é maior, por causa da dilatação temporal. O fator de Lorentz é
+= \gamma=\frac{1}{\sqrt{1-\frac{v^{2}}{c^{2}}}}=\frac{1}{\sqrt{1-0,9999^{2}}}
+Pela aproximação $0,9999^{2}\approx 1-2\cdot 10^{-4}$:
+= \gamma\approx\frac{1}{\sqrt{2\cdot 10^{-4}}}=\frac{100}{\sqrt{2}}\approx 71
+O tempo de vida medido na Terra é
+= \Delta t=\gamma\cdot 2,2\cdot 10^{-6}\approx 1,56\cdot 10^{-4} \text{ s}
+Nesse intervalo, o múon percorre
+= d=v\Delta t\approx 3,0\cdot 10^{8}\cdot 1,56\cdot 10^{-4}\approx 4,7\cdot 10^{4} \text{ m}
+ou seja, cerca de 47 km. Como foi criado a 100 km de altitude, a menor altitude que atinge é de aproximadamente $100-47=53$ km.
+Sem o efeito relativístico, ele percorreria apenas 0,66 km antes de decair.
+## T2022_01
+Desde 2019, as unidades básicas do SI são definidas a partir de constantes com valores numéricos fixados como exatos.
+Afirmação 1. São sete as constantes: a frequência da transição hiperfina do césio-133, a velocidade da luz, a constante de Planck, a carga elementar, a constante de Boltzmann, o número de Avogadro e a eficácia luminosa da radiação de frequência 540 THz. A lista está correta, e a afirmação é verdadeira.
+Afirmação 2. A frequência do césio-133 foi omitida, embora defina o segundo, e a frequência da radiação está errada: 683 é o valor da eficácia luminosa, em lúmens por watt, e não a frequência em THz. A afirmação é falsa.
+Afirmação 4. O quilograma era definido por um cilindro de platina e irídio guardado na França. Com a redefinição, passou a ser obtido da constante de Planck, em conjunto com a velocidade da luz e a frequência do césio. O protótipo deixou de ser o padrão. A afirmação é verdadeira.
+Afirmação 8. A unidade básica ligada à eletricidade é o ampère, e não o coulomb, que é uma unidade derivada, igual ao ampère vezes segundo. A afirmação é falsa.
+A soma é $1+4=5$.
+## T2022_02
+Adotamos o sentido para cima como positivo. Imediatamente antes do choque, se a bola B sobe com velocidade $v$, a bola A desce com $2v$. Durante a colisão, que é muito rápida, a quantidade de movimento do sistema se conserva:
+= m(-2v)+3m\cdot v=mv_{A}+3mv_{B} \Rightarrow v_{A}+3v_{B}=v
+O coeficiente de restituição é a razão entre a velocidade relativa de afastamento e a de aproximação. Antes do choque, a velocidade de aproximação é $2v+v=3v$. Depois, A, que está acima, se afasta de B:
+= v_{A}-v_{B}=0,5\cdot 3v=1,5v
+Subtraindo as duas equações:
+= 4v_{B}=-0,5v \Rightarrow v_{B}=-0,125v
+= v_{A}=1,5v-0,125v=1,375v
+O sinal negativo indica que B passa a descer, enquanto A sobe. A razão entre os módulos é
+= \abs{\frac{v_{A}}{v_{B}}}=\frac{1,375}{0,125}=11
+O valor de $v$ não influi no resultado, pois se cancela na razão.
+## T2022_04
+A superfície é lisa, e a energia mecânica se conserva. Partindo do repouso no platô, a uma altura $H$, o garoto chega à parte mais baixa com velocidade dada por
+= mgH=\frac{mv^{2}}{2} \Rightarrow v^{2}=2gH
+Imediatamente antes de chegar ao trecho horizontal, ele ainda está na rampa, que tem raio de curvatura $R$. Nesse ponto, o movimento é circular, e o centro da curva está acima dele. A normal aponta para cima, e o peso, para baixo; a resultante entre as duas é a força centrípeta:
+= N-mg=\frac{mv^{2}}{R}
+Substituindo $v^{2}$:
+= N=mg+\frac{2mgH}{R}=mg\left(1+\frac{2H}{R}\right)
+A reação da rampa é maior que o peso porque, além de sustentar o garoto, ela precisa curvar a trajetória para cima. Logo depois, no chão plano, não há mais curvatura, e a normal volta a ser igual a $mg$.
+## T2022_05
+Cada massa $m$ é atraída principalmente pela massa $M$ mais próxima, a uma distância $b$ entre os centros. A força gravitacional tem módulo
+= F=\frac{GMm}{b^{2}}
+Como o ângulo de deflexão é pequeno, essa força é praticamente perpendicular à haste. As duas forças, uma em cada extremidade, tendem a girar a haste no mesmo sentido, e cada uma tem braço $\frac{L}{2}$ em relação ao fio. O torque total é
+= \tau_{g}=2\cdot F\cdot\frac{L}{2}=\frac{GMmL}{b^{2}}
+A haste para em uma nova posição quando esse torque é equilibrado pelo torque restaurador do fio, de módulo $\kappa\Delta\phi$:
+= \frac{GMmL}{b^{2}}=\kappa\Delta\phi
+Isolando a constante gravitacional:
+= G=\frac{b^{2}\kappa\Delta\phi}{LMm}
+A expressão é aproximada porque despreza a atração de cada massa $m$ pela massa $M$ mais distante e a pequena inclinação da força em relação à perpendicular da haste.
+## T2022_06
+Como o fluido é incompressível, o volume que entra por unidade de tempo é igual ao que sai. A equação da continuidade fornece a velocidade na saída:
+= A_{1}v_{1}=A_{2}v_{2}=kA_{1}v_{2} \Rightarrow v_{2}=\frac{v_{1}}{k}
+Como $k<1$, o fluido fica mais rápido na parte estreita.
+O tubo é horizontal, e a energia potencial gravitacional não muda. Desprezando a viscosidade, aplicamos a equação de Bernoulli entre a entrada e a saída:
+= P_{1}+\frac{\rho v_{1}^{2}}{2}=P_{2}+\frac{\rho v_{2}^{2}}{2}
+A diferença de pressão é
+= P_{1}-P_{2}=\frac{\rho}{2}(v_{2}^{2}-v_{1}^{2})=\frac{\rho v_{1}^{2}}{2}\left(\frac{1}{k^{2}}-1\right)
+isto é,
+= P_{1}-P_{2}=\frac{\rho v_{1}^{2}}{2}\left(\frac{1-k^{2}}{k^{2}}\right)
+O resultado é positivo: a pressão é maior na entrada, e é essa diferença que acelera o fluido. Quando $k$ se aproxima de 1, não há estreitamento, e a diferença tende a zero.
+## T2022_07
+Quando os dois carrinhos oscilam livremente, o centro de massa fica parado, e o período é o de uma massa reduzida $\mu$ presa à mola:
+= \mu=\frac{M\cdot 2M}{M+2M}=\frac{2M}{3} \text{ e } T=2\pi\sqrt{\frac{2M}{3k}}
+Daí obtemos a constante elástica:
+= k=\frac{8\pi^{2}M}{3T^{2}}
+Quando $M$ é liberada, a mola comprimida empurra o carrinho $2M$ contra a parede, e ele permanece em repouso enquanto houver compressão. A parede exerce uma força externa sobre o sistema, e o centro de massa acelera. No instante em que a mola atinge o comprimento natural, toda a energia elástica está no carrinho $M$:
+= \frac{kl^{2}}{2}=\frac{Mv^{2}}{2} \Rightarrow v=l\sqrt{\frac{k}{M}}=\frac{\pi l}{T}\sqrt{\frac{8}{3}}
+A partir daí, a mola puxa o carrinho $2M$, que se solta da parede. Sem força externa horizontal, a velocidade do centro de massa fica constante, no seu valor máximo:
+= v_{CM}=\frac{Mv+2M\cdot 0}{3M}=\frac{v}{3}=\sqrt{\frac{8}{27}}\cdot\frac{\pi l}{T}
+em que usamos $\frac{1}{3}\sqrt{\frac{8}{3}}=\sqrt{\frac{8}{27}}$.
+## T2022_09
+Uma corda com extremidades fixas vibra ao mesmo tempo em várias frequências, que são múltiplos inteiros da fundamental: $f$, $2f$, $3f$ e assim por diante. O espectro de uma única nota já contém, portanto, vários picos.
+Sentença I. No gráfico, os picos estão em 500, 1000, 1250, 1500 e 2000 Hz. As frequências 500, 1000, 1500 e 2000 Hz são harmônicos de uma mesma corda, com fundamental de 500 Hz. Só o pico de 1250 Hz não é múltiplo de 500 Hz e precisa ser atribuído a outra corda. Não é necessário acionar cinco teclas; duas são suficientes. A sentença é falsa.
+Sentença II. A velocidade do som no ar depende das condições do ar, como a temperatura, e não da frequência. Sons graves e agudos se propagam com a mesma velocidade. A sentença é falsa.
+Sentença III. A frequência fundamental de uma corda de comprimento $L$, tensão $T$ e densidade linear $\mu$ é
+= f=\frac{1}{2L}\sqrt{\frac{T}{\mu}}
+Ela é inversamente proporcional à **raiz quadrada** da densidade linear, e não à densidade. A sentença é falsa.
+As três sentenças são falsas.
+## T2022_10
+A luz do objeto chega à lente por dois caminhos: diretamente e depois de se refletir no espelho. Nenhum deles pode formar imagem real à direita da lente. Para isso, o objeto de cada caso deve estar no máximo a 5 cm da lente, a distância focal. No limite de 5 cm, os raios saem paralelos.
+Caminho direto. O objeto está em $x$, a uma distância $8-x$ da lente:
+= 8-x\le 5 \Rightarrow x\ge 3 \text{ cm}
+Caminho com reflexão. O espelho, de distância focal 2 cm, forma uma imagem na posição $x'$ dada por
+= \frac{1}{2}=\frac{1}{x}+\frac{1}{x'} \Rightarrow x'=\frac{2x}{x-2}
+Essa imagem funciona como objeto para a lente. Como $x\ge 3$ cm, temos $x'$ entre 2 e 6 cm, à esquerda da lente. A condição é a mesma:
+= 8-x'\le 5 \Rightarrow \frac{2x}{x-2}\ge 3 \Rightarrow 2x\ge 3x-6 \Rightarrow x\le 6 \text{ cm}
+As duas condições devem ser satisfeitas ao mesmo tempo. Portanto, o objeto pode ser colocado em
+= 3 \text{ cm}\le x\le 6 \text{ cm}
+## T2022_11
+Cada cor forma o próprio padrão de interferência, com franjas brilhantes nas posições
+= y=\frac{m\lambda L}{d}, \; m=0,\,1,\,2,\,\ldots
+Para a luz azul e para a amarela, os espaçamentos entre franjas são
+= \Delta y_{azul}=\frac{480\cdot 10^{-9}\cdot 5,0}{2,0\cdot 10^{-3}}=1,2 \text{ mm}
+= \Delta y_{amarela}=\frac{600\cdot 10^{-9}\cdot 5,0}{2,0\cdot 10^{-3}}=1,5 \text{ mm}
+Os máximos das duas cores coincidem, fora do centro, quando $1,2m=1,5m'$. A primeira coincidência é a da 5ª franja azul com a 4ª amarela, a 6,0 mm do centro. É tentador concluir que nesse ponto se vê uma franja verde, como na mistura de tintas.
+Porém, no anteparo se sobrepõem feixes de luz, e não pigmentos. As ondas de 480 nm e de 600 nm continuam sendo duas ondas distintas: a superposição não cria uma radiação de comprimento de onda intermediário, próximo de 530 nm, que é o da luz verde. Além disso, azul e amarelo são cores praticamente complementares na mistura de luzes, e o olho percebe a soma delas, com a mesma intensidade, como uma luz esbranquiçada.
+Na mistura de tintas, o verde aparece por outro motivo: cada pigmento absorve parte da luz branca, e o verde é a faixa que os dois ainda refletem. Aqui, nenhuma das fontes emite verde.
+Logo, há pontos em que as duas franjas coincidem, mas nenhuma franja verde pode ser observada com esse arranjo.
+@ Se fosse admitido que a sobreposição de azul com amarelo produz verde, como nas tintas, a franja estaria a 6,0 mm do centro, e a resposta seria a alternativa C, adotada por alguns cursinhos. Mantém-se o gabarito oficial, E, coerente com a mistura de luzes.
+## T2022_12
+Queremos apenas o movimento na direção $z$, que é a vertical e também a direção do campo magnético. A força magnética é sempre perpendicular a $\vec{B}$ e, por isso, não tem componente em $z$. A componente do campo elétrico na direção $y$ também não influi. Restam, na direção $z$, a força elétrica devida a $E_{z}$ e o peso:
+= qE_{z}=20,0\cdot 10^{-6}\cdot 800=1,6\cdot 10^{-2} \text{ N}
+= mg=1,0\cdot 10^{-3}\cdot 10=1,0\cdot 10^{-2} \text{ N}
+A aceleração, para cima, é
+= a_{z}=\frac{1,6\cdot 10^{-2}-1,0\cdot 10^{-2}}{1,0\cdot 10^{-3}}=6 \text{ m/s}^{2}
+A velocidade inicial nessa direção é a componente paralela a $\vec{B}$, de 2,0 m/s. O movimento é uniformemente variado:
+= z=2t+3t^{2}=1 \Rightarrow 3t^{2}+2t-1=0
+As raízes são $t=\frac{1}{3}$ e $t=-1$. A solução física é
+= t=\frac{1}{3} \text{ s}\approx 0,33 \text{ s}
+A componente perpendicular da velocidade faz a partícula girar em torno da direção do campo, mas não altera o tempo de subida.
+## T2022_13
+O octaedro regular tem 6 vértices. Como todos os pares estão ligados por capacitores iguais, a posição geométrica dos vértices não importa: qualquer par é equivalente a qualquer outro.
+Sejam $A$ e $B$ os dois vértices escolhidos, submetidos a uma diferença de potencial $U$. Cada um dos outros quatro vértices está ligado a $A$ e a $B$ por capacitores iguais. Pela simetria, os quatro têm o mesmo potencial, exatamente no meio entre os de $A$ e $B$.
+Os capacitores que ligam esses quatro vértices entre si têm, portanto, diferença de potencial nula. Eles não se carregam e podem ser retirados do circuito.
+Restam cinco caminhos em paralelo entre $A$ e $B$. Um é o capacitor que os liga diretamente, de capacitância $C$. Os outros quatro passam por um vértice intermediário, cada um com dois capacitores em série, de capacitância $\frac{C}{2}$. Então
+= C_{eq}=C+4\cdot\frac{C}{2}=3C
+O raciocínio vale também para dois vértices opostos, que no circuito não se distinguem dos vizinhos.
+## T2022_14
+O solenoide interno, muito longo, cria um campo uniforme em seu interior e praticamente nulo fora dele:
+= B=\mu_{0}n_{1}I=\mu_{0}n_{1}I_{0}t
+O fluxo em cada espira do solenoide externo é o produto do campo pela área em que ele existe, que é a do solenoide interno, $\pi a^{2}$, e não $\pi b^{2}$. O solenoide externo tem $n_{2}L$ espiras, e a força eletromotriz induzida total é
+= \varepsilon=n_{2}L\cdot\mu_{0}n_{1}I_{0}\pi a^{2}
+Agora calculamos a resistência. O fio do solenoide externo tem comprimento total $n_{2}L\cdot 2\pi b$. Metade dele tem resistividade $\rho_{1}$, e a outra metade, $\rho_{2}$, em série:
+= R=\frac{n_{2}L\pi b}{A}(\rho_{1}+\rho_{2})
+Com os terminais em curto, a corrente induzida é
+= i=\frac{\varepsilon}{R}=\frac{n_{1}\mu_{0}I_{0}a^{2}A}{b(\rho_{1}+\rho_{2})}
+O número de espiras do solenoide externo se cancela: mais espiras aumentam a força eletromotriz e a resistência na mesma proporção.
+## T2022_15
+A cada segundo, 4,3 milhões de toneladas, ou $4,3\cdot 10^{9}$ kg, são convertidos em radiação. Pela relação entre massa e energia, a potência emitida pelo Sol é
+= P=\frac{mc^{2}}{t}=4,3\cdot 10^{9}\cdot(3\cdot 10^{8})^{2}\approx 3,9\cdot 10^{26} \text{ W}
+Essa potência se distribui por uma esfera cujo raio é a distância da Terra ao Sol, $1,5\cdot 10^{11}$ m. A intensidade que chega à Terra é
+= I=\frac{3,9\cdot 10^{26}}{4\pi(1,5\cdot 10^{11})^{2}}\approx 1,4\cdot 10^{3} \text{ W/m}^{2}
+Com rendimento de 25%, cada metro quadrado de painel fornece cerca de 340 W quando a luz incide perpendicularmente. A área mínima para 54 GW seria
+= S=\frac{54\cdot 10^{9}}{340}\approx 1,6\cdot 10^{8} \text{ m}^{2}=160 \text{ km}^{2}
+Esse valor supõe luz o tempo todo. Como há Sol durante aproximadamente metade do dia, para atender ao consumo médio é preciso dobrar a área:
+= S\approx 2\cdot 160=320 \text{ km}^{2}
+@ O enunciado não informa quantas horas de luz devem ser consideradas nem a inclinação dos raios. Com iluminação contínua e perpendicular, a área seria de cerca de 160 km², valor que não aparece entre as alternativas; considerando 12 horas de luz por dia, chega-se a 320 km². Mantém-se o gabarito oficial, B, que também é a opção de ordem de grandeza mais próxima nos dois casos.
+## T2022_67
+Afirmação I. Os estados inicial e final não bastam para definir um processo. Entre os mesmos dois estados existem infinitos caminhos, com quantidades diferentes de calor e trabalho. Errada.
+Afirmação II. Em um processo isotérmico, a temperatura permanece constante o tempo todo, e a variação entre o início e o fim é nula. Correta.
+Afirmação III. Processo isotérmico não é o mesmo que processo sem troca de calor, que se chama adiabático. Na expansão isotérmica de um gás ideal, por exemplo, a energia interna não varia, e o sistema recebe calor igual ao trabalho que realiza:
+= \Delta U=0 \Rightarrow q=W\ne 0
+Errada.
+Afirmação IV. Um processo pode ter $\Delta T=0$ entre o início e o fim e passar por outras temperaturas no caminho, como em um aquecimento seguido de resfriamento até a temperatura inicial. Nesse caso, ele não é isotérmico. Errada.
+Afirmação V. Em um sistema isolado, a energia interna é constante, mas a temperatura pode mudar, por exemplo se ocorrer uma reação química exotérmica no interior dele. Errada.
+As afirmações erradas são I, III, IV e V.
+## T2021_01
+Nas unidades atômicas, $e$, $m_{0}$, $K_{0}$ e $ℏ$ valem 1. Para saber quanto vale a velocidade da luz nesse sistema, precisamos descobrir qual é a unidade de velocidade formada por essas constantes e comparar $c$ com ela.
+O produto $K_{0}e^{2}$ tem unidade de N·m², isto é, energia vezes comprimento. A constante $ℏ$ tem unidade de energia vezes tempo. O quociente entre os dois é, portanto, uma velocidade:
+= v_{0}=\frac{K_{0}e^{2}}{ℏ}
+Nas unidades atômicas, $v_{0}=\frac{1\cdot 1^{2}}{1}=1$. No SI:
+= v_{0}=\frac{9,0\cdot 10^{9}\cdot(1,6\cdot 10^{-19})^{2}}{1,05\cdot 10^{-34}}\approx 2,2\cdot 10^{6} \text{ m/s}
+A velocidade da luz, medida nessa unidade, é
+= \frac{c}{v_{0}}=\frac{3,0\cdot 10^{8}}{2,2\cdot 10^{6}}\approx 137
+A ordem de grandeza é $10^{2}$.
+O número obtido é conhecido: seu inverso, $\frac{1}{137}$, é a constante de estrutura fina. A velocidade $v_{0}$ corresponde à do elétron na primeira órbita do átomo de hidrogênio no modelo de Bohr.
+## T2021_02
+A velocidade final é $72$ km/h, ou 20 m/s, e a massa transportada é 1,0 t, isto é, 1000 kg. A força resultante necessária para produzir a aceleração é
+= F_{R}=ma=1000\cdot 0,50=500 \text{ N}
+Essa seria a força da locomotiva se não houvesse resistências. Como 5,0% da energia fornecida por ela é absorvida, só 95% se transforma em energia cinética da carga. Em um deslocamento $d$, a energia fornecida é $Fd$, e o ganho de energia cinética é $F_{R}d$:
+= 0,95\cdot Fd=F_{R}d
+O deslocamento se cancela, e
+= F=\frac{500}{0,95}\approx 526 \text{ N}\approx 5,3\cdot 10^{2} \text{ N}
+É preciso atenção à base da porcentagem: os 5,0% se referem à energia **fornecida** pela locomotiva, que é a maior. Por isso, divide-se por 0,95, em vez de multiplicar 500 N por 1,05. Nesse caso, os dois resultados são próximos, mas o raciocínio correto é o primeiro.
+## T2021_03
+Todas as colisões são instantâneas e sem perda de energia. A bola de basquete, encostada na parede, colide primeiro com ela e inverte a velocidade, passando a se mover para a direita com módulo $v$. Nesse momento, a bola de gude ainda se move para a esquerda, também com módulo $v$.
+Segue-se a colisão entre as duas. A massa da bola de basquete é muito maior, e sua velocidade praticamente não muda. No referencial dela, a bola de gude se aproxima com velocidade $2v$ e, em uma colisão elástica, volta com $2v$. Voltando ao referencial do solo, somamos a velocidade da bola de basquete:
+= v'=2v+v=3v
+A bola de gude inicia, então, um lançamento horizontal com velocidade $3v$. Seu centro está à altura $h$ e, quando ela toca o solo, o centro está à altura $r$. A queda é de $h-r$:
+= h-r=\frac{gt^{2}}{2} \Rightarrow t=\sqrt{\frac{2(h-r)}{g}}
+O deslocamento horizontal é
+= \Delta S=3v\sqrt{\frac{2(h-r)}{g}}
+## T2021_04
+Para que as distâncias não mudem, os três satélites devem girar em torno do centro de massa com a mesma velocidade angular, mantendo o triângulo. Por simetria, o centro de massa é o centro do triângulo, e o raio da órbita é
+= R=\frac{d}{\sqrt{3}}
+Cada satélite é atraído pelos outros dois com forças de módulo $\frac{Gm^{2}}{d^{2}}$, que formam entre si um ângulo de 60°. A resultante aponta para o centro do triângulo, e cada força forma 30° com ela:
+= F=2\cdot\frac{Gm^{2}}{d^{2}}\cos 30°=\frac{\sqrt{3}Gm^{2}}{d^{2}}
+Essa é a força centrípeta:
+= \frac{mv^{2}}{R}=\frac{\sqrt{3}Gm^{2}}{d^{2}} \Rightarrow v^{2}=\frac{\sqrt{3}Gm}{d^{2}}\cdot\frac{d}{\sqrt{3}}
+Simplificando:
+= v=\sqrt{\frac{Gm}{d}}
+Quanto mais próximos os satélites, maior a velocidade necessária para que a atração não os aproxime ainda mais.
+## T2021_05
+O pistão aumenta a pressão no líquido em $\frac{Mg}{A}$. A pressão atmosférica atua tanto sobre o pistão quanto na saída do furo e, por isso, se cancela. Aplicamos a equação de Bernoulli entre a superfície do líquido, sob o pistão, e o furo, desprezando a velocidade de descida da superfície:
+= \frac{Mg}{A}+\rho gH=\rho gh+\frac{\rho v^{2}}{2}
+A velocidade de saída é dada por
+= v^{2}=2g\left(H-h+\frac{M}{\rho A}\right)
+Na prática, o pistão equivale a uma camada extra de líquido, de altura $\frac{M}{\rho A}$.
+A partir do furo, o jato realiza um lançamento horizontal de altura $h$, com tempo de queda $t=\sqrt{\frac{2h}{g}}$. O alcance é
+= D=vt=\sqrt{2g\left(H-h+\frac{M}{\rho A}\right)\cdot\frac{2h}{g}}
+Simplificando:
+= D=2\sqrt{h\left(H-h+\frac{M}{\rho A}\right)}
+Nas alternativas, a massa do pistão aparece indicada pela letra $m$.
+## T2021_06
+O gás se expande para uma região em que havia vácuo. Como não há nada que ofereça resistência nessa região, o gás não empurra nenhum corpo e não realiza trabalho sobre o exterior. Esse processo é chamado de **expansão livre**.
+O recipiente é isolado e não troca calor com o gás. Pela primeira lei da Termodinâmica:
+= \Delta U=Q-W=0-0=0
+A energia interna do gás não muda. Em um gás ideal, a energia interna depende apenas da temperatura:
+= U=\frac{nfRT}{2}
+em que $f$ é o número de graus de liberdade das moléculas. Se $U$ é a mesma, $T$ também é, e a temperatura final é $T_{A}$.
+O volume triplica, de $V_{A}$ para $3V_{A}$, e a pressão cai a um terço do valor inicial, de modo que o produto $PV$ se mantém.
+Não se deve confundir esse caso com a expansão adiabática em que o gás empurra um êmbolo. Nela, o gás realiza trabalho à custa da energia interna, e a temperatura diminui.
+## T2021_07
+A frequência de oscilação do sistema massa-mola é
+= f=\frac{1}{2\pi}\sqrt{\frac{k}{M}}
+Com o segundo objeto fixado, a massa passa a ser $M+m$, e a frequência diminui para $f-\Delta f$. Dividindo as duas expressões, a constante elástica se cancela:
+= \frac{f-\Delta f}{f}=\sqrt{\frac{M}{M+m}}=\left(1+\frac{m}{M}\right)^{-1/2}
+Como a redução é muito menor que $f$, a massa acrescentada é muito menor que $M$, e podemos usar a aproximação dada, com $x=\frac{m}{M}$ e $n=-\frac{1}{2}$:
+= 1-\frac{\Delta f}{f}\approx 1-\frac{m}{2M}
+Portanto,
+= \frac{\Delta f}{f}=\frac{m}{2M} \Rightarrow f=\frac{2M\Delta f}{m}
+A relação é usada em balanças muito sensíveis: conhecendo $f$ e medindo a pequena variação $\Delta f$, determina-se a massa $m$ depositada sobre um oscilador.
+## T2021_08
+A frequência fundamental de uma corda de comprimento $L$, tensão $T$ e densidade linear $\mu$ é
+= f=\frac{1}{2L}\sqrt{\frac{T}{\mu}}
+Afirmação I. Uma corda mais fina, do mesmo material, tem menor massa por unidade de comprimento. Com $\mu$ menor, a frequência é maior, e a nota, mais aguda. Verdadeira.
+Afirmação II. A frequência é proporcional à raiz quadrada da tensão. Se a tensão aumenta 1,00%, a frequência passa a
+= f'=f\sqrt{1,01}\approx 1,005f
+um aumento de 0,50%, e não de 1,00%. Falsa.
+Afirmação III. O timbre depende dos harmônicos que acompanham a frequência fundamental e da intensidade de cada um. Cordas de materiais diferentes produzem combinações diferentes de harmônicos, mesmo afinadas na mesma nota. Verdadeira.
+Afirmação IV. Ao pressionar a corda, o músico reduz o comprimento que vibra. A frequência aumenta e, como a velocidade do som no ar é a mesma, o comprimento de onda do som emitido diminui. Verdadeira.
+A sequência é V, F, V, V.
+## T2021_09
+Uma lente biconvexa é convergente quando seu índice de refração é maior que o do meio. Aqui ocorre o contrário: a lente, de índice 1,2, está na água, de índice 1,3. Pela equação dos fabricantes de lentes:
+= \frac{1}{f}=\left(\frac{1,2}{1,3}-1\right)\left(\frac{1}{5}+\frac{1}{2}\right)=-\frac{1}{13}\cdot\frac{7}{10}
+= f=-\frac{130}{7}\approx -18,6 \text{ cm}
+A distância focal é negativa, e a lente é divergente. Uma lente divergente sempre forma, de um objeto real, uma imagem virtual. A afirmativa I é falsa, e a II, verdadeira.
+Para verificar a afirmativa III, calculamos a posição da imagem, com $p=100$ cm:
+= \frac{1}{p'}=-\frac{7}{130}-\frac{1}{100} \Rightarrow p'\approx -15,7 \text{ cm}
+A altura da imagem é
+= h'=80\cdot\frac{15,7}{100}\approx 12,5 \text{ cm}
+A imagem está a cerca de 16 cm da lente e tem 12,5 cm de altura, valores diferentes dos informados. A afirmativa III é falsa.
+A sequência é F, V, F.
+## T2021_10
+No experimento de Young, os máximos ocorrem nas direções em que a diferença de percurso entre as ondas das duas fendas é um múltiplo inteiro do comprimento de onda:
+= d\sen\theta=m\lambda, \; m=0,\,\pm 1,\,\pm 2,\,\ldots
+Na faixa angular dada, $\sen\theta$ varia de $-\frac{1}{2}$ a $\frac{1}{2}$. O maior valor de $m$ corresponde a $\theta=30°$:
+= m_{max}=\frac{d\sen 30°}{\lambda}=\frac{16\cdot 10^{-6}\cdot 0,5}{500\cdot 10^{-9}}=16
+O resultado é exatamente 16, o que significa que há um máximo na própria direção de 30°, incluída na faixa.
+Contamos, então, 16 máximos de um lado, 16 do outro e o máximo central, com $m=0$:
+= N=2\cdot 16+1=33
+Os erros mais comuns nessa contagem são esquecer o máximo central, o que daria 32, ou considerar apenas um dos lados.
+## T2021_11
+Quando duas esferas condutoras são ligadas, a carga se redistribui até que os potenciais se igualem. Como o potencial de uma esfera é $V=\frac{kq}{R}$, a carga de cada uma fica proporcional ao raio.
+Seja $Q$ a carga inicial de E1. No fim, as três esferas têm cargas iguais, e cada uma fica com $\frac{Q}{3}$.
+E1 participa apenas do primeiro contato, e sua carga final é a que restou dele: $\frac{Q}{3}$. Nesse momento, E2 ficou com $\frac{2Q}{3}$. Como as cargas são proporcionais aos raios:
+= \frac{R_{2}}{R_{1}}=\frac{\frac{2Q}{3}}{\frac{Q}{3}}=2
+No segundo contato, a carga $\frac{2Q}{3}$ se divide igualmente entre E2 e E3, o que só acontece se os raios forem iguais: $R_{3}=R_{2}=2R_{1}$.
+As esferas são maciças e do mesmo material, de modo que a massa é proporcional ao volume, isto é, ao cubo do raio:
+= m_{1}:m_{2}:m_{3}=1^{3}:2^{3}:2^{3}=1:8:8
+## T2021_13
+Para congelar o movimento, o flash deve durar aproximadamente o tempo que o projétil leva para atravessar a maçã. O enunciado não informa o tamanho da fruta, e precisamos estimá-lo: uma maçã tem diâmetro de cerca de 7 a 8 cm. Então
+= \Delta t=\frac{d}{v}\approx\frac{7,5\cdot 10^{-2}}{500}=1,5\cdot 10^{-4} \text{ s}
+A luz do flash vem da descarga do capacitor através do tubo. O tempo característico dessa descarga é a constante de tempo do circuito,
+= \tau=RC
+Fazendo $\tau$ da ordem de $\Delta t$, com $R=10$ Ω:
+= C\approx\frac{1,5\cdot 10^{-4}}{10}=1,5\cdot 10^{-5} \text{ F}=15 \text{ µF}
+Como se trata de uma estimativa, o que importa é a ordem de grandeza. Com 800 µF, a descarga duraria cerca de 8 ms, tempo em que o projétil percorreria 4 m, e a foto sairia borrada. Com 800 nF, a duração seria cerca de 20 vezes menor que a travessia.
+## T2021_14
+Usamos a lei de Ampère, com circunferências de raio $r$ centradas no eixo do cilindro. Pela simetria, o campo tem o mesmo módulo em todos os pontos de cada circunferência:
+= B\cdot 2\pi r=\mu_{0}i_{int}
+em que $i_{int}$ é a corrente que atravessa o círculo de raio $r$.
+Para $r<\frac{R}{2}$, estamos na parte oca, sem corrente. O campo é nulo.
+Para $\frac{R}{2}<r<R$, a corrente interna é a densidade $J$ multiplicada pela área da coroa já envolvida:
+= B=\frac{\mu_{0}J\left(r^{2}-\frac{R^{2}}{4}\right)}{2r}=\frac{\mu_{0}J}{2}\left(r-\frac{R^{2}}{4r}\right)
+O campo parte de zero em $r=\frac{R}{2}$, sem salto, e cresce até $r=R$. O termo com $r$ no denominador faz com que o crescimento seja mais rápido no início, e a curva tem concavidade para baixo.
+Para $r>R$, toda a corrente está envolvida, e o campo diminui com o inverso da distância:
+= B=\frac{\mu_{0}i}{2\pi r}
+tendendo a zero longe do cilindro. O gráfico que reúne essas características é o da alternativa A.
+## T2021_15
+No início, o plano da bobina é paralelo ao campo magnético, e nenhuma linha de campo a atravessa: o fluxo é nulo. Depois de um quarto de volta, o plano fica perpendicular ao campo, e o fluxo em cada espira é máximo:
+= \Phi=B\cdot A=1,25\cdot\pi\cdot(5,0\cdot 10^{-2})^{2}\approx 9,8\cdot 10^{-3} \text{ Wb}
+Pela lei de Faraday, a força eletromotriz média é a variação do fluxo dividida pelo intervalo de tempo, multiplicada pelo número de espiras, que funcionam como geradores em série:
+= \varepsilon=N\frac{\Delta\Phi}{\Delta t}=200\cdot\frac{9,8\cdot 10^{-3}}{15\cdot 10^{-3}}
+= \varepsilon\approx 131 \text{ V}
+O valor que melhor representa esse resultado é 130 V.
+Durante o giro, a força eletromotriz instantânea não é constante: ela é maior no início, quando o fluxo varia mais rapidamente, e se anula no fim. Por isso, a questão pede o valor médio.
+## T2021_63
+Afirmação I. Um sistema fechado não troca matéria, mas pode trocar calor. Em um processo reversível, a variação de entropia do sistema é
+= \Delta S=\frac{q_{rev}}{T}
+e só é nula quando não há troca de calor. Em uma expansão isotérmica reversível, por exemplo, a entropia do gás aumenta. A afirmação seria correta para um sistema isolado ou para um processo adiabático reversível. Está errada.
+Afirmação II. A entropia é uma função de estado. Em qualquer ciclo, o sistema volta ao estado inicial, e a variação total é zero. No ciclo de Carnot, o que aumenta na expansão isotérmica diminui na compressão isotérmica. Está correta.
+Afirmação III. Na expansão isotérmica de um gás ideal, a energia interna não varia. Na adiabática, o gás realiza trabalho sem receber calor, e a energia interna diminui. O valor absoluto da variação é, portanto, maior na adiabática. Está correta.
+Afirmação IV. Pela primeira lei, quando não há troca de calor, a variação de energia interna é igual ao trabalho trocado. Como ela só depende dos estados inicial e final, o trabalho adiabático entre eles serve para medi-la. Está correta.
+Apenas a afirmação I está errada.
+## T2020_01
+Queremos a dimensão do produto $\kappa\mu$. Isolamos cada constante nas expressões das forças:
+= \kappa=\frac{q^{2}}{F_{e}r^{N-1}} \text{ e } \mu=\frac{p^{2}}{F_{m}r^{N-1}}
+Como $F_{e}$ e $F_{m}$ têm a mesma dimensão de força:
+= [\kappa\mu]=\frac{[q]^{2}[p]^{2}}{[F]^{2}[r]^{2N-2}}
+A dimensão do polo sai da terceira relação, $F=\frac{ip}{r^{N-2}}$:
+= [p]=\frac{[F][r]^{N-2}}{[i]}
+A carga é o produto da corrente pelo tempo, $[q]=[i]T$. Substituindo:
+= [\kappa\mu]=\frac{[i]^{2}T^{2}\cdot[F]^{2}[r]^{2N-4}}{[i]^{2}\cdot[F]^{2}[r]^{2N-2}}
+A corrente e a força se cancelam, e resta
+= [\kappa\mu]=T^{2}L^{-2}
+O resultado não depende do número de dimensões $N$ do universo. Ele é o inverso do quadrado de uma velocidade, como no eletromagnetismo real, em que $\varepsilon_{0}\mu_{0}=\frac{1}{c^{2}}$.
+## T2020_02
+Afirmação I. Os dois mísseis têm a mesma velocidade. O míssil 1 segue em linha reta até o ponto de encontro, o caminho mais curto. O míssil 2, sempre apontado para o alvo, descreve uma curva. Se os dois atingissem o alvo no mesmo tempo, teriam de encontrá-lo no mesmo ponto, mas a curva é mais longa que a reta, e o míssil 2 demora mais. Os intervalos de tempo não podem ser iguais. Falsa.
+Afirmação II. O alvo se move apenas na direção $y$, com velocidade $v_{a}$, e parte da origem no instante do disparo, quando o míssil está em $y=0$. Para que se encontrem, os deslocamentos na direção $y$ devem ser iguais no mesmo tempo:
+= v_{y}t=v_{a}t \Rightarrow v_{y}=v_{a}
+Verdadeira.
+Afirmação III. No disparo, o alvo está na origem, e a velocidade do míssil 2 é horizontal, sobre o eixo $x$. À medida que o alvo sobe, o míssil precisa apontar cada vez mais para cima. A trajetória começa tangente ao eixo $x$ e se curva para o lado positivo de $y$, com concavidade voltada para cima, isto é, positiva. Verdadeira.
+A sequência é F, V, V.
+## T2020_03
+As duas molas em paralelo equivalem a uma única mola de constante $2k$. Enquanto o bloco desce com velocidade constante, a força das molas equilibra o peso, e a deformação é
+= x_{0}=\frac{mg}{2k}
+Quando o motor trava, a extremidade superior das molas para, mas o bloco continua descendo com velocidade $v$. A partir daí, ele oscila em movimento harmônico simples em torno da posição em que está nesse instante, que é a posição de equilíbrio. Como ele passa por ela com velocidade $v$, essa é a velocidade máxima do movimento, e a amplitude $a$ é dada por
+= \frac{mv^{2}}{2}=\frac{2ka^{2}}{2} \Rightarrow a=v\sqrt{\frac{m}{2k}}
+Nessa relação, o peso não aparece porque as deformações são medidas a partir do equilíbrio.
+A tração no cabo é igual à força das molas e é máxima no ponto mais baixo, em que a deformação é $x_{0}+a$:
+= T_{max}=2k(x_{0}+a)=mg+2kv\sqrt{\frac{m}{2k}}
+Simplificando:
+= T_{max}=mg+\sqrt{2kmv^{2}}
+## T2020_04
+A água na mangueira maior tem velocidade de 360 m/min, isto é, 6 m/s. A velocidade na saída das mangueiras menores é determinada pelo alcance. O alcance máximo ocorre com o lançamento a 45° e vale
+= A_{max}=\frac{v_{2}^{2}}{g}=40 \Rightarrow v_{2}=\sqrt{40\cdot 10}=20 \text{ m/s}
+A água é incompressível, e a vazão da mangueira maior é igual à soma das vazões das 30 menores:
+= \frac{\pi D_{1}^{2}}{4}\cdot 6=30\cdot\frac{\pi D_{2}^{2}}{4}\cdot 20
+Simplificando:
+= \frac{D_{2}^{2}}{D_{1}^{2}}=\frac{6}{600}=\frac{1}{100}
+Logo,
+= \frac{D_{2}}{D_{1}}=\frac{1}{10}
+Cada mangueira fina tem área 100 vezes menor que a da principal. As 30 juntas somam apenas 30% da área original, e é por isso que a água sai delas mais rápido do que chega.
+## T2020_05
+Usamos a energia mecânica do satélite em cada trajetória. Seja $M$ a massa do planeta e $m$ a do satélite.
+Na trajetória parabólica, o satélite tem exatamente a energia necessária para escapar, e a energia mecânica total é nula. À distância $d$:
+= \frac{mv_{p}^{2}}{2}-\frac{GMm}{d}=0 \Rightarrow v_{p}^{2}=\frac{2GM}{d}
+Na trajetória elíptica, a energia mecânica depende apenas do semieixo maior $a$ e vale $-\frac{GMm}{2a}$. No mesmo ponto, à distância $d$:
+= \frac{mv_{e}^{2}}{2}-\frac{GMm}{d}=-\frac{GMm}{2a} \Rightarrow v_{e}^{2}=2GM\left(\frac{1}{d}-\frac{1}{2a}\right)
+Dividindo as duas expressões:
+= \frac{v_{e}^{2}}{v_{p}^{2}}=d\left(\frac{1}{d}-\frac{1}{2a}\right)=1-\frac{d}{2a}
+Portanto,
+= \frac{v_{e}}{v_{p}}=\sqrt{1-\frac{d}{2a}}
+O resultado é menor que 1: os propulsores devem frear o satélite para que ele fique preso ao planeta. Se $a$ tender a infinito, a elipse se aproxima da parábola, e a razão tende a 1.
+## T2020_06
+As colisões com o solo são elásticas e não dissipam energia. A única força que retira energia mecânica da esfera é a resistência do ar, de módulo constante $F$ e sempre contrária ao movimento.
+Após muitas reflexões, a esfera para no solo. A altura final é igual à inicial, e o peso não contribui para o balanço total. Toda a energia cinética do lançamento é, então, dissipada pela resistência do ar. Como essa força é constante e contrária ao movimento em todo o percurso, o trabalho dela, em módulo, é $F$ multiplicado pela **distância total** $D$:
+= \frac{mV_{0}^{2}}{2}=F\cdot D
+A massa pode ser escrita em função do peso, $m=\frac{P}{g}$. Assim,
+= D=\frac{mV_{0}^{2}}{2F}=\frac{PV_{0}^{2}}{2gF}
+Não é necessário calcular a altura de cada subida e somar os termos. Fazendo isso, chega-se a uma progressão geométrica infinita com a mesma soma. O resultado mostra que, quanto menor a resistência do ar, maior a distância percorrida, como esperado.
+## T2020_07
+O intervalo de tempo tem duas partes: a propagação da luz de $F$ até $A$ e o percurso dos elétrons de $A$ até $B$. Analisamos o efeito de cada grandeza.
+Comprimento de onda. A energia cinética máxima com que os elétrons saem da placa é
+= E_{c}=\frac{hc}{\lambda}-W
+Diminuindo $\lambda$, os fótons têm mais energia, e os elétrons saem mais rápidos. O tempo de percurso diminui.
+Diferença de potencial. A tensão $V_{AB}$ freia os elétrons, já que a placa $A$ é positiva, e a $B$, negativa. Diminuindo $V_{AB}$, a frenagem é menor, e eles chegam mais cedo.
+Velocidade da plataforma. Para o observador externo, os processos que ocorrem na plataforma são mais lentos, por causa da dilatação do tempo:
+= \Delta t=\frac{\Delta t'}{\sqrt{1-\frac{v^{2}}{c^{2}}}}
+Diminuindo $v$, o fator de dilatação se aproxima de 1, e o intervalo medido pelo observador diminui.
+As três variações que reduzem $\Delta t$ são, portanto, a diminuição de $\lambda$, a de $V_{AB}$ e a de $v$.
+## T2020_08
+O período de um pêndulo simples é $T=2\pi\sqrt{\frac{\ell}{g}}$. Com o aumento de temperatura, o fio se dilata e o comprimento passa a
+= \ell'=\ell(1+\alpha\Delta\theta)
+O novo período é
+= T'=2\pi\sqrt{\frac{\ell(1+\alpha\Delta\theta)}{g}}=T(1+\alpha\Delta\theta)^{1/2}
+Como $\alpha\Delta\theta=2\cdot 10^{-4}\cdot 10=2\cdot 10^{-3}$ é muito menor que 1, usamos a aproximação binomial com $n=\frac{1}{2}$:
+= T'\approx T\left(1+\frac{\alpha\Delta\theta}{2}\right)=T(1+10^{-3})
+O período aumenta de $10^{-3}$, ou seja, 0,1%.
+O valor é a metade da variação percentual do comprimento, que é de 0,2%, porque o período depende da raiz quadrada de $\ell$. Um relógio de pêndulo com esse fio se atrasaria cerca de 1 segundo a cada 1000 segundos.
+## T2020_09
+Nos dois procedimentos, o fio é percorrido pela corrente durante o mesmo tempo e fornece ao gás a mesma quantidade de calor $Q$. O gás parte sempre do mesmo estado, com $n$ mols à temperatura $T_{0}$.
+A volume constante, a temperatura final $T_{1}$ é proporcional à pressão:
+= Q=nC_{V}(T_{1}-T_{0})=nC_{V}T_{0}\left(\frac{P_{1}}{P_{0}}-1\right)
+A pressão constante, a temperatura final $T_{2}$ é proporcional ao volume:
+= Q=nC_{P}(T_{2}-T_{0})=nC_{P}T_{0}\left(\frac{V_{1}}{V_{0}}-1\right)
+Igualando as duas expressões, $n$ e $T_{0}$ se cancelam:
+= C_{V}\left(\frac{P_{1}}{P_{0}}-1\right)=C_{P}\left(\frac{V_{1}}{V_{0}}-1\right)
+Portanto,
+= \frac{C_{P}}{C_{V}}=\frac{\frac{P_{1}}{P_{0}}-1}{\frac{V_{1}}{V_{0}}-1}
+Como $C_{P}>C_{V}$, a variação relativa de pressão na primeira etapa é sempre maior que a variação relativa de volume na segunda. Com pressão constante, parte do calor é usada para realizar trabalho, e o gás se aquece menos.
+## T2020_10
+Sobre o conjunto atuam o peso, a força de contato com o plano (normal e atrito) e o efeito do campo magnético sobre as espiras. Em um campo uniforme, a força magnética resultante sobre uma espira fechada é nula, mas há um torque que tende a girá-la.
+Cada espira é um retângulo de lados $2a$ (o diâmetro do cilindro) e $b$. O plano das espiras é paralelo ao plano inclinado, e sua normal forma um ângulo $\theta$ com o campo vertical. O torque magnético total é
+= \tau_{m}=N\cdot i\cdot(2ab)\cdot B\cdot\sen\theta
+Para o equilíbrio de rotação, escolhemos como polo o ponto de contato com o plano, em que a normal e o atrito não produzem torque. O peso, aplicado no centro, tem braço $a\sen\theta$ em relação a esse ponto:
+= \tau_{P}=mga\sen\theta
+O torque de uma espira em campo uniforme é o mesmo em relação a qualquer polo, e podemos igualar os dois:
+= 2NiabB\sen\theta=mga\sen\theta \Rightarrow i=\frac{mg}{2bBN}
+O ângulo se cancela: a mesma corrente mantém o equilíbrio para qualquer inclinação, desde que o atrito seja suficiente para impedir o deslizamento.
+## T2020_11
+As ondas saem da mesma fonte e se recombinam em $M$. A interferência depende da diferença entre os comprimentos dos dois caminhos.
+Na posição inicial, há um máximo: a diferença de percurso é um múltiplo inteiro do comprimento de onda. Quando a intensidade passa ao mínimo seguinte, essa diferença aumentou em meio comprimento de onda.
+Ao puxar a seção deslizante 0,025 m, o caminho $FYM$ aumenta nos dois ramos do tubo, o de ida e o de volta. O acréscimo é, portanto, de
+= \Delta x=2\cdot 0,025=0,05 \text{ m}
+Igualando a meio comprimento de onda:
+= \frac{\lambda}{2}=0,05 \Rightarrow \lambda=0,10 \text{ m}
+A velocidade do som é o produto do comprimento de onda pela frequência:
+= v=\lambda f=0,10\cdot 10\cdot 10^{3}=1,0\cdot 10^{3} \text{ m/s}
+O valor é maior que a velocidade do som no ar, cerca de 340 m/s, o que indica que o tubo contém outro gás; o enunciado não afirma que se trata de ar. Quem esquece de dobrar o deslocamento encontra a metade do valor correto.
+## T2020_13
+Por simetria, as três cargas ficam nos vértices de um triângulo equilátero horizontal, e os três fios formam o mesmo ângulo $\theta$ com a vertical. A distância de cada esfera ao eixo vertical é $r=l\sen\theta$, que é também a distância do centro ao vértice do triângulo. O lado do triângulo é, então,
+= d=r\sqrt{3}=l\sen\theta\sqrt{3}
+Cada esfera é repelida pelas outras duas com forças de módulo $F=\frac{Q^{2}}{4\pi\varepsilon_{0}d^{2}}$, que formam 60° entre si. A resultante é horizontal, aponta para fora e vale
+= F_{R}=2F\cos 30°=\sqrt{3}F=\frac{\sqrt{3}Q^{2}}{4\pi\varepsilon_{0}\cdot 3l^{2}\sen^{2}\theta}
+No equilíbrio, a tração do fio compensa o peso, na vertical, e a repulsão, na horizontal. Dividindo as duas condições:
+= \tg\theta=\frac{F_{R}}{mg} \Rightarrow \frac{Q^{2}}{4\pi\varepsilon_{0}\sqrt{3}l^{2}\sen^{2}\theta}=mg\tg\theta
+Isolando a carga:
+= Q=l\sen\theta\sqrt{4\pi\varepsilon_{0}mg\tg\theta\sqrt{3}}
+## T2020_14
+Sem o bloco, os raios, paralelos ao eixo e a 1 mm dele, convergiriam no foco, a 1 mm da lente. Como a distância ao eixo e a distância focal são iguais, cada raio sai da lente formando 45° com o eixo.
+Na superfície do bloco, perpendicular ao eixo, o ângulo de incidência é, portanto, de 45°. Pela lei de Snell:
+= 1\cdot\sen 45°=\sqrt{2}\cdot\sen r \Rightarrow \sen r=\frac{1}{2} \Rightarrow r=30°
+Dentro do bloco, os raios devem se encontrar em $P$, a 1 mm da superfície. A distância $y$ entre o eixo e o ponto em que cada raio entra no bloco satisfaz
+= \tg 30°=\frac{y}{1} \Rightarrow y=\frac{\sqrt{3}}{3} \text{ mm}
+Entre a lente e o bloco, o raio parte de 1 mm do eixo e, com inclinação de 45°, se aproxima dele 1 mm a cada 1 mm percorrido na direção do eixo:
+= y=1-L
+Logo,
+= L=1-\frac{\sqrt{3}}{3} \text{ mm}
+Como os ângulos são grandes, não se pode usar aqui a aproximação de ângulos pequenos do dioptro plano; é preciso aplicar a lei de Snell completa.
+## T2020_15
+Começamos pelas trocas de energia. $M_{1}$ recebe 800 kJ e rejeita 600 kJ, realizando 200 kJ de trabalho. $M_{2}$ recebe esses 600 kJ, realiza 150 kJ e rejeita 450 kJ. $M_{3}$ recebe 450 kJ e descarta 360 kJ, realizando 90 kJ.
+Afirmação I. O rendimento de $M_{1}$ é $\frac{200}{800}=25\%$ e não pode superar o de Carnot entre as mesmas temperaturas:
+= 0,25\le 1-\frac{T_{f}}{300} \Rightarrow T_{f}\le 225 \text{ K}
+A temperatura pode ser igual a 225 K, no caso limite de uma máquina reversível. Não se pode garantir, portanto, que seja **inferior** a esse valor. A afirmação está incorreta.
+Afirmação II. O trabalho total é $200+150+90=440$ kJ, obtido a partir dos 800 kJ recebidos da fonte quente:
+= \eta=\frac{440}{800}=55\%
+A afirmação está correta.
+Afirmação III. Uma máquina de Carnot entre 300 K e 6 K teria rendimento
+= \eta_{C}=1-\frac{6}{300}=98\%
+A razão entre os rendimentos é $\frac{55}{98}\approx 56\%$, e não 80%. A afirmação está incorreta.
+Estão incorretas as afirmações I e III.
+@ Nenhuma máquina térmica real é reversível e, por isso, a temperatura da fonte fria de $M_{1}$ seria, na prática, menor que 225 K. Com essa leitura, a afirmação I seria correta e a alternativa C também é defensável. Mantém-se o gabarito oficial, E, que admite o caso limite da máquina ideal, em que a temperatura é exatamente 225 K.

@@ -7,4 +7,4 @@ O Prof. Jazz manda, de vez em quando, um Word com questões de várias bancas so
 - `p:""` (não são provas completas), `na` = nº de alternativas. Ficam FORA da Análise de Incidência, porque a seleção por assunto distorceria a estatística.
 - Pacote: `docx/tem_<DISC>_<assunto>.json` com `x`, `img` e `r`; print `q/<id>.jpg`; ids em `resolvidas.json`.
 - Antes de lançar: comparar com o banco e desprezar as repetidas (UFU, FAMERP etc.); discursivas não entram; classificar pelo conteúdo.
-- Resoluções: sempre texto próprio, no padrão da plataforma. As que vêm no arquivo servem só para conferir o gabarito.
+- Resoluções: as que vêm no Word do Prof. Jazz são dele (feitas com outra IA) e PODEM ser usadas como base: conferir o conteúdo e o gabarito e ajustar ao padrão da plataforma (texto corrido, sem comentar alternativa por alternativa). Na primeira lista (Origem da vida) o texto publicado foi escrito pelo Claude.

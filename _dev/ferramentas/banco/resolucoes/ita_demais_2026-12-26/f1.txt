@@ -1,0 +1,432 @@
+## T2027_13
+Procuramos uma expressão da forma $m=ℏ^{a}c^{b}r^{d}$, em que os expoentes são determinados pelas dimensões das grandezas. A constante de Planck reduzida tem unidade de energia vezes tempo, J·s. Como $1$ J corresponde a kg·m²/s², a dimensão de $ℏ$ é
+= [ℏ]=ML^{2}T^{-1}
+A velocidade da luz tem dimensão $LT^{-1}$ e o alcance, dimensão $L$. Impondo que o produto tenha dimensão de massa:
+= M^{1}=(ML^{2}T^{-1})^{a}\cdot(LT^{-1})^{b}\cdot L^{d}
+Comparando os expoentes de $M$, obtemos $a=1$. Os de $T$ dão $-a-b=0$, e portanto $b=-1$. Os de $L$ dão $2a+b+d=0$, de onde $d=-1$. Logo,
+= m=\frac{ℏ}{cr}
+O resultado tem um significado físico importante: quanto maior a massa da partícula trocada, menor o alcance da interação. É por isso que a força entre os núcleons, mediada por mésons, atua apenas em distâncias muito curtas, enquanto a eletromagnética, mediada pelo fóton, que não tem massa, tem alcance ilimitado.
+## T2027_14
+Na esfera menor atuam a força $F$, o peso $mg$, a normal $N_{1}$ e o atrito $f_{1}$ do piso, e a normal $N_{2}$ e o atrito $f_{2}$ da esfera maior. Os centros distam $3R$, e a diferença de altura entre eles é $R$. Sendo $\varphi$ o ângulo da linha dos centros com a horizontal:
+= \sen\varphi=\frac{1}{3} \text{ e } \cos\varphi=\frac{2\sqrt{2}}{3}
+Como $F$ é aplicada acima do centro, a esfera tende a girar no sentido horário. O atrito do piso aponta para a direita, e o da esfera maior, para cima e para a esquerda, tangente às duas. O equilíbrio dos momentos em relação ao centro, em que o braço de $F$ é $\frac{R}{2}$, fornece
+= F\cdot\frac{R}{2}=(f_{1}+f_{2})R \Rightarrow f_{1}+f_{2}=\frac{F}{2}
+Na situação limite, os dois atritos atingem o valor máximo: $f_{1}=\mu N_{1}$ e $f_{2}=\mu N_{2}$. No equilíbrio vertical, com $\mu\cos\varphi=\frac{1}{6}$:
+= N_{1}+f_{2}\cos\varphi=mg+N_{2}\sen\varphi \Rightarrow N_{1}=mg+\frac{N_{2}}{6}
+No horizontal, $F+\mu N_{1}=N_{2}\cos\varphi+\mu N_{2}\sen\varphi$. Como $F=2\mu(N_{1}+N_{2})$, resulta
+= 3\mu N_{1}+2\mu N_{2}=N_{2}\left(\frac{2\sqrt{2}}{3}+\frac{\sqrt{2}}{24}\right)
+Substituindo $\mu=\frac{\sqrt{2}}{8}$ e $N_{1}$, obtemos $N_{2}=\frac{18}{19}mg$ e $N_{1}=\frac{22}{19}mg$. Então
+= F=2\cdot\frac{\sqrt{2}}{8}\cdot\frac{40}{19}mg=\frac{10\sqrt{2}}{19}mg
+## T2027_15
+Separamos o movimento em antes e depois da rebatida, com as velocidades em m/s: $36$ km/h são $10$ m/s, e $45$ km/h são $12,5$ m/s.
+Antes da rebatida, a bola percorre 5 m na horizontal a 10 m/s, o que leva $0,5$ s. Nesse tempo, partindo sem velocidade vertical:
+= y=1,75-\frac{10\cdot 0,5^{2}}{2}=0,5 \text{ m e } v_{y}=-10\cdot 0,5=-5 \text{ m/s}
+Na rebatida, a posição não muda, mas a velocidade vertical passa instantaneamente a
+= v_{y}=12,5\cdot\sen 30°=6,25 \text{ m/s}
+Por isso, o gráfico de $v_{y}$ tem um salto de $-5$ para $6,25$ em $t=0,5$ s, e o de $y$ tem um bico no valor $0,5$ m. Depois, com o tempo $t'$ contado a partir da rebatida, a bola volta à altura de 1,75 m quando
+= 0,5+6,25t'-5t'^{2}=1,75 \Rightarrow t'=0,25 \text{ s ou } t'=1 \text{ s}
+O movimento descendente corresponde a $t'=1$ s, isto é, ao instante $1,5$ s desde o lançamento. A velocidade vertical nesse momento é $6,25-10=-3,75$ m/s.
+O único par de gráficos com a rebatida em 0,5 s, o salto até 6,25 m/s e o fim em 1,5 s, com $v_{y}$ próxima de $-4$ m/s, é o da alternativa E.
+## T2027_16
+Afirmação I. O atrito estático fornece a força centrípeta do bloco. Na iminência de deslizar,
+= m\omega^{2}R=\mu_{e}mg \Rightarrow \omega=\sqrt{\frac{0,40\cdot 10}{2,0}}=\sqrt{2} \text{ rad/s}
+A afirmação é correta.
+Afirmação II. O pêndulo se inclina para fora, e a massa pendular não fica a uma distância $R$ do eixo, mas a $R+\ell\sen\alpha$. No referencial da plataforma, o equilíbrio entre peso, tração e força centrífuga dá
+= \tg\alpha=\frac{\omega^{2}(R+\ell\sen\alpha)}{g}
+A expressão apresentada despreza a parcela $\ell\sen\alpha$ e, por isso, é incorreta.
+Afirmação III. No referencial do solo, a massa pendular descreve um movimento circular uniforme em um plano horizontal. A soma da tração com o peso é horizontal, aponta para o eixo e é a força centrípeta. A afirmação é correta.
+Afirmação IV. Com $\omega=1,0$ rad/s, menor que $\sqrt{2}$ rad/s, o bloco de fato permanece em repouso. Porém, o valor $\tg\alpha=0,2$ só seria obtido com o raio $R$, sem considerar o afastamento da massa; o valor real é maior. A afirmação é incorreta.
+Estão corretas apenas I e III.
+## T2027_17
+A Terra puxa a nave de volta, e a Lua a puxa para a frente. Existe, entre as duas, um ponto em que essas forças se anulam. Se a nave ultrapassar esse ponto, a atração da Lua passa a dominar e ela chega ao destino. A velocidade mínima é, portanto, a que permite atingir o ponto de equilíbrio com velocidade praticamente nula.
+Sendo $x$ a distância desse ponto ao centro da Terra:
+= \frac{GMm}{x^{2}}=\frac{GMm}{81(D-x)^{2}} \Rightarrow x=9(D-x) \Rightarrow x=\frac{9D}{10}
+A distância até a Lua é $\frac{D}{10}$. Aplicamos a conservação da energia mecânica entre a superfície da Terra, onde a nave está a $D-R$ do centro da Lua, e o ponto de equilíbrio:
+= \frac{v_{0}^{2}}{2}-\frac{GM}{R}-\frac{GM}{81(D-R)}=-\frac{10GM}{9D}-\frac{10GM}{81D}
+Isolando a velocidade:
+= v_{0}=\sqrt{2GM\left[\left(\frac{1}{R}-\frac{10}{9D}\right)+\frac{1}{81}\left(\frac{1}{D-R}-\frac{10}{D}\right)\right]}
+Para velocidades acima desse valor, a nave passa pelo ponto de equilíbrio e alcança a Lua.
+## T2027_18
+No referencial do aro, atuam sobre a miçanga o peso, a normal (radial, pois não há atrito) e a força centrífuga $m\Omega^{2}R\sen\theta$, horizontal e para fora. O equilíbrio depende apenas das componentes tangentes ao aro:
+= mg\sen\theta=m\Omega^{2}R\sen\theta\cos\theta
+Uma solução é $\theta=0$. Para $\theta_{0}>0$, dividimos por $\sen\theta$:
+= \cos\theta_{0}=\frac{g}{\Omega^{2}R}
+Como o cosseno deve ser menor que 1, essa posição só existe quando
+= \Omega^{2}R>g \Rightarrow \Omega>\sqrt{\frac{g}{R}}
+Falta verificar a estabilidade. Se a miçanga sobe um pouco, $\theta$ aumenta e $\cos\theta$ diminui; a componente tangencial da força centrífuga fica menor que a do peso, e a miçanga desce de volta. Se ela desce um pouco, $\cos\theta$ aumenta, a força centrífuga vence, e ela sobe. Nos dois casos, a miçanga retorna à posição $\theta_{0}$, e o equilíbrio é estável.
+Isso vale para qualquer $\Omega$ acima do valor mínimo; portanto, o maior intervalo é $\left]\sqrt{\frac{g}{R}},\,+\infty\right[$.
+## T2027_19
+Em uma noite limpa e sem vento, a água perde calor principalmente por radiação para o céu. A palha seca isola o vaso do chão, e a falta de vento reduz a convecção. Para estimar o tempo, supomos que a superfície da água, a 0 °C, irradia como corpo negro, já que a emissividade vale 1.
+Com $T=273$ K, a potência irradiada por metro quadrado é
+= I=\kappa T^{4}=5,7\cdot 10^{-8}\cdot 273^{4}\approx 3,2\cdot 10^{2} \text{ W/m}^{2}
+Cada metro quadrado da camada de 1 cm de espessura contém um volume de $10^{-2}$ m³ de água, isto é, 10 kg. A energia que precisa ser retirada para congelar essa massa, já a 0 °C, é
+= Q=mL=10^{4}\cdot 334=3,34\cdot 10^{6} \text{ J}
+O tempo necessário é
+= \Delta t=\frac{Q}{I}=\frac{3,34\cdot 10^{6}}{3,2\cdot 10^{2}}\approx 1,05\cdot 10^{4} \text{ s}
+Dividindo por 3600 s, encontramos cerca de 2,9 h. A melhor estimativa é de 3 horas.
+@ A estimativa supõe que a água só emite radiação. Na prática, a atmosfera também irradia energia de volta para a superfície, o que reduz a perda líquida e aumenta o tempo de congelamento; o enunciado não informa que esse efeito deve ser desprezado. Mantém-se o gabarito oficial, C, obtido com os dados fornecidos.
+## T2027_20
+A luz chega praticamente no mesmo instante da explosão, de modo que $\Delta t$ é o tempo de propagação do som. A aproximação do enunciado permite desprezar o desvio do som ao passar de uma camada para outra, e o percurso é a reta que une a explosão ao topo do prédio.
+Essa reta é a hipotenusa de um triângulo de catetos 30 m e 40 m, com 50 m de comprimento. O seno do ângulo com a horizontal é $\frac{40}{50}=0,8$. Assim, os trechos percorridos nas duas camadas são $\frac{h}{0,8}$ e $\frac{H-h}{0,8}$.
+A velocidade do som em um gás é proporcional à raiz quadrada da temperatura absoluta: $c=c_{0}\sqrt{\frac{T}{T_{0}}}$. O tempo total é
+= \Delta t=\frac{1}{0,8c_{0}}\left(h\sqrt{\frac{T_{0}}{T_{1}}}+(H-h)\sqrt{\frac{T_{0}}{T_{2}}}\right)
+Agrupando os termos em $h$:
+= 0,8c_{0}\Delta t-H\sqrt{\frac{T_{0}}{T_{2}}}=h\sqrt{T_{0}}\left(\frac{\sqrt{T_{2}}-\sqrt{T_{1}}}{\sqrt{T_{1}T_{2}}}\right)
+Portanto,
+= h=\sqrt{\frac{T_{1}T_{2}}{T_{0}}}\left(0,8c_{0}\Delta t-H\sqrt{\frac{T_{0}}{T_{2}}}\right)\left(\frac{1}{\sqrt{T_{2}}-\sqrt{T_{1}}}\right)
+## T2027_21
+Quando a permissividade e a permeabilidade relativas são ambas negativas, o índice de refração também é negativo. De $n^{2}=\mu_{r}\varepsilon_{r}=1$, escolhemos $n=-1$. Aplicando a lei de Snell na passagem do ar para a placa:
+= 1\cdot\sen i=-1\cdot\sen r \Rightarrow r=-i
+O sinal negativo indica que o raio refratado forma com a normal um ângulo de mesma medida, mas fica do mesmo lado da normal em que está o raio incidente. O raio que se afastava do eixo passa, então, a se aproximar dele com a mesma inclinação.
+Como as inclinações são iguais, os raios oblíquos que percorreram $\frac{3d}{4}$ até a face esquerda se cruzam no eixo a uma distância $\frac{3d}{4}$ depois dela, ainda dentro da placa. Restam $\frac{d}{4}$ até a face direita, trecho em que os raios voltam a se afastar.
+Na saída, a refração inverte novamente a inclinação, e os raios se cruzam no eixo a $\frac{d}{4}$ da face direita, já no ar. O raio axial incide perpendicularmente e não sofre desvio.
+A figura com um cruzamento a $\frac{3d}{4}$ da primeira face, dentro da placa, e outro a $\frac{d}{4}$ da segunda, fora dela, é a da alternativa B.
+## T2027_22
+Entre os espelhos, a luz que atravessa a cavidade diretamente interfere com a que faz uma ou mais idas e voltas. A transmissão é máxima quando a diferença de caminho óptico entre duas contribuições sucessivas, $2nd$, é um múltiplo inteiro do comprimento de onda no vácuo:
+= 2nd=m\lambda_{0}, \; m=0,\,1,\,2,\,\ldots
+No experimento I, com $n=1$ e $\lambda_{0}=\lambda$, os máximos ocorrem para $\frac{d}{\lambda}=\frac{m}{2}$, ou seja, a cada 0,5, como mostra o gráfico dado.
+No experimento II, com $n=\frac{3}{2}$ e $\lambda_{0}=\frac{3\lambda}{4}$:
+= 2\cdot\frac{3}{2}\cdot d=m\cdot\frac{3\lambda}{4} \Rightarrow \frac{d}{\lambda}=\frac{m}{4}
+Agora os máximos aparecem a cada 0,25, começando em zero, com 12 intervalos entre 0 e 3.
+Como a refletividade dos espelhos não muda e não há absorção, os valores máximo e mínimo da transmissão continuam os mesmos: os picos atingem 1,0. A curva com picos de altura 1,0 em 0; 0,25; 0,50 e assim por diante é a da alternativa B.
+## T2027_23
+As cargas são positivas, e o campo aponta para baixo; portanto, a força elétrica do campo externo em cada esfera, $QE$, tem o mesmo sentido do peso. As duas forças juntas equivalem a uma força vertical $mg+QE$ para baixo.
+As esferas partem do repouso, com cada barra formando $\frac{\beta}{2}$ com a vertical. No ângulo mínimo, em que cada barra forma $\alpha$ com a vertical, a velocidade volta a ser nula. Assim, entre essas posições, a energia potencial total é a mesma: o que se perde pela descida é igual ao que se ganha na repulsão entre as cargas.
+Cada esfera desce $\ell\left(\cos\alpha-\cos\frac{\beta}{2}\right)$. As distâncias entre as cargas são $2\ell\sen\frac{\beta}{2}$ no início e $2\ell\sen\alpha$ no fim. Então
+= 2(mg+QE)\ell\left(\cos\alpha-\cos\frac{\beta}{2}\right)=\frac{kQ^{2}}{2\ell}\left(\frac{1}{\sen\alpha}-\frac{1}{\sen\frac{\beta}{2}}\right)
+Isolando $E$:
+= E=\frac{kQ}{4\ell^{2}}\left(\frac{\frac{1}{\sen\alpha}-\frac{1}{\sen\frac{\beta}{2}}}{\cos\alpha-\cos\frac{\beta}{2}}\right)-\frac{mg}{Q}
+O termo $-\frac{mg}{Q}$ mostra que, quanto maior o peso, menor o campo necessário para aproximar as esferas.
+## T2027_24
+A energia de ligação é a energia necessária para separar completamente os núcleons. Se os núcleos produzidos na fissão têm energia de ligação total maior que a do núcleo original, a diferença é liberada, e a massa do sistema diminui na quantidade correspondente.
+Os números de massa dos fragmentos são $A_{1}=A_{2}=90$. No gráfico, lemos os valores aproximados da energia de ligação por núcleon:
+= \frac{B}{A}(180)\approx 8,0 \text{ MeV e } \frac{B}{A}(90)\approx 8,6 \text{ MeV}
+O número total de núcleons, 180, é o mesmo antes e depois. A energia liberada é, então,
+= \Delta E=2\cdot 90\cdot 8,6-180\cdot 8,0=180\cdot 0,6\approx 110 \text{ MeV}
+A leitura do gráfico é aproximada, mas as alternativas são bem afastadas: para chegar a 50 MeV, a diferença por núcleon teria de ser menor que 0,3 MeV, e para 220 MeV, maior que 1,2 MeV, valores incompatíveis com a curva. O resultado mais próximo é 110 MeV.
+## T2026_13
+A corrente elétrica é a carga que atravessa uma seção por unidade de tempo. Em um intervalo $\Delta t$, os elétrons que passam pela seção de área $A$ são os contidos em um cilindro de comprimento $v\Delta t$, cujo volume é $Av\Delta t$.
+Como $\rho$ é a carga por unidade de volume, a carga que atravessa a seção é $\Delta Q=\rho Av\Delta t$, e
+= I=\frac{\Delta Q}{\Delta t}=\rho Av
+A constante adimensional $C$, que nesse modelo vale 1, não altera a forma da relação:
+= I=C\rho Av
+A análise das unidades confirma o resultado. O produto de C/m³ por m² e por m/s é igual a C/s, isto é, ampère. Qualquer outra combinação das potências de $A$ e $v$ deixaria sobrando unidades de comprimento ou de tempo.
+## T2026_14
+O tempo de voo do projétil é igual ao tempo de queda da esfera, que parte do repouso da altura $H$:
+= H=\frac{gt^{2}}{2} \Rightarrow t^{2}=\frac{2H}{g}
+Nesse tempo, o projétil percorre a distância horizontal $D$ e vai da altura $h$ até o solo:
+= v\cos\theta\cdot t=D
+= h+v\sen\theta\cdot t-\frac{gt^{2}}{2}=0
+Como $\frac{gt^{2}}{2}=H$, a segunda equação se reduz a $v\sen\theta\cdot t=H-h$. Esse resultado também pode ser visto pelo movimento relativo: os dois corpos têm a mesma aceleração, e, em relação à esfera, o projétil se move em linha reta, com deslocamentos $D$ na horizontal e $H-h$ na vertical.
+Elevando as duas relações ao quadrado e somando, o ângulo desaparece, pois $\sen^{2}\theta+\cos^{2}\theta=1$:
+= v^{2}t^{2}=D^{2}+(H-h)^{2}
+Substituindo $t^{2}$:
+= v=\sqrt{\frac{g}{2H}\left[(H-h)^{2}+D^{2}\right]}
+## T2026_15
+Na subida, o peso (10 N) e a resistência do ar (2 N) atuam no mesmo sentido, contrário ao movimento. A energia cinética inicial é $\frac{1\cdot 30^{2}}{2}=450$ J, e
+= 450=(10+2)h \Rightarrow h=37,5 \text{ m}
+Na descida, o peso realiza trabalho de 375 J, e o ar retira 75 J. O objeto chega à plataforma com energia cinética
+= E_{c}=375-75=300 \text{ J}
+Durante a compressão $x$ da mola, a força dissipativa total é de 410 N, e o peso continua realizando trabalho. No ponto de máxima compressão, a velocidade é nula:
+= 300+10x-410x=\frac{800x^{2}}{2} \Rightarrow 4x^{2}+4x-3=0
+A raiz positiva é $x=0,5$ m. A energia dissipada durante a compressão é $410\cdot 0,5=205$ J, à qual somamos o que foi dissipado pelo ar na subida e na descida:
+= E_{d}=2\cdot(2\cdot 37,5)+205=150+205=355 \text{ J}
+A altura máxima é 37,5 m, e a energia total dissipada, 355 J.
+## T2026_16
+Por simetria, os três planetas descrevem a mesma circunferência, com centro na estrela. O raio é a distância do centro ao vértice de um triângulo equilátero de lado $a$:
+= R=\frac{a\sqrt{3}}{3}=\frac{a}{\sqrt{3}}
+Cada planeta é atraído pela estrela e pelos outros dois planetas. A força da estrela aponta para o centro. As forças dos outros planetas têm módulo $\frac{Gm^{2}}{a^{2}}$ e formam, cada uma, 30° com a direção do centro; as componentes perpendiculares a essa direção se cancelam. A resultante centrípeta é
+= F=\frac{GMm}{R^{2}}+2\cdot\frac{Gm^{2}}{a^{2}}\cos 30°=\frac{3GMm}{a^{2}}+\frac{\sqrt{3}Gm^{2}}{a^{2}}
+Igualando a $m\omega^{2}R$, com $\omega=\frac{2\pi}{T}$:
+= \frac{4\pi^{2}}{T^{2}}\cdot\frac{a}{\sqrt{3}}=\frac{G(3M+\sqrt{3}m)}{a^{2}}
+Isolando o período e observando que $\sqrt{3}(3M+\sqrt{3}m)=3(\sqrt{3}M+m)$:
+= T=\frac{2\pi a^{3/2}}{\sqrt{3G(\sqrt{3}M+m)}}
+## T2026_17
+Os dois corpos partem do repouso no mesmo instante e se encontram quando ambos passam pela posição de equilíbrio. O pêndulo, com ângulo pequeno, e a massa presa à mola realizam movimentos harmônicos simples e levam um quarto de período para ir do extremo ao equilíbrio. Os períodos são, portanto, iguais:
+= 2\pi\sqrt{\frac{m}{k}}=2\pi\sqrt{\frac{\ell}{g}} \Rightarrow \frac{k}{m}=\frac{g}{\ell}
+As velocidades no encontro também são iguais. Para cada corpo, aplicamos a conservação da energia mecânica. No pêndulo, a altura perdida é $\ell(1-\cos\theta)$:
+= v^{2}=2g\ell(1-\cos\theta)
+Na mola, a deformação inicial é $x_{0}-x_{1}$:
+= v^{2}=\frac{k}{m}(x_{1}-x_{0})^{2}=\frac{g}{\ell}(x_{1}-x_{0})^{2}
+Igualando as duas expressões, a aceleração da gravidade se cancela:
+= 1-\cos\theta=\frac{(x_{1}-x_{0})^{2}}{2\ell^{2}} \Rightarrow \cos\theta=1-\frac{(x_{1}-x_{0})^{2}}{2\ell^{2}}
+## T2026_18
+No equilíbrio, as pressões em um mesmo nível da água, por exemplo no fundo do recipiente, são iguais nas duas colunas. Cada coluna contribui com a pressão da água e com a da massa apoiada sobre ela:
+= \rho gh_{1}+\frac{m_{1}g}{A_{1}}=\rho gh_{2}+\frac{m_{2}g}{A_{2}}
+Dividindo por $\rho g$, com $\rho=1$ g/cm³ e comprimentos em centímetros:
+= h_{1}+\frac{200}{100}=h_{2}+\frac{100}{400} \Rightarrow h_{2}=h_{1}+1,75
+A segunda condição vem do volume total de água, de 2000 cm³, distribuído entre as duas colunas e o tubo de conexão, que está cheio e tem volume $10\cdot 100=1000$ cm³:
+= 100h_{1}+400h_{2}+1000=2000
+Substituindo $h_{2}$:
+= 100h_{1}+400h_{1}+700=1000 \Rightarrow h_{1}=0,60 \text{ cm}
+A coluna sob a massa $m_{1}$ é mais baixa porque a pressão exercida por essa massa é bem maior: ela é mais pesada e está apoiada em uma área menor.
+## T2026_19
+O aparelho deve retirar o calor produzido pelas 10 pessoas, a uma taxa de $10\cdot 100=1000$ W. Funcionando com eficiência máxima, ele opera como um refrigerador de Carnot, entre 17 °C (290 K) e 37 °C (310 K). O coeficiente de desempenho é a razão entre o calor retirado e o trabalho recebido:
+= e=\frac{T_{f}}{T_{q}-T_{f}}=\frac{290}{310-290}=14,5
+A potência elétrica consumida é
+= P=\frac{1000}{14,5}\approx 69 \text{ W}
+O tempo de uso é de 8 horas por dia, em 5 dias por semana, durante 4 semanas: $8\cdot 5\cdot 4=160$ h. A energia consumida é
+= E=0,069\cdot 160\approx 11 \text{ kWh}
+e o custo, com a tarifa de R\$ 0,91 por kWh, é aproximadamente $11\cdot 0,91\approx 10$ reais.
+O valor é baixo porque o aparelho não produz frio a partir da energia elétrica: ele a utiliza apenas para transferir calor do ambiente interno para o externo, e cada joule de trabalho permite retirar 14,5 J de calor.
+## T2026_20
+A cor resulta da interferência entre a luz refletida na superfície superior do óleo e a que entra na camada e se reflete na superfície do óleo com a água.
+Na primeira reflexão, a luz passa de um meio menos refringente (ar) para um mais refringente (óleo), e ocorre inversão de fase. Na segunda, o óleo tem índice maior que o da água, e não há inversão. Com uma única inversão, a interferência é construtiva quando
+= 2ne\cos r=\left(m+\frac{1}{2}\right)\lambda
+em que $e$ é a espessura e $r$, o ângulo de refração no óleo. Pela lei de Snell:
+= \sen 45°=\frac{3}{2}\sen r \Rightarrow \sen r=\frac{\sqrt{2}}{3} \Rightarrow \cos r=\frac{\sqrt{7}}{3}
+A menor espessura corresponde a $m=0$:
+= e=\frac{\lambda}{4n\cos r}=\frac{520}{4\cdot\frac{3}{2}\cdot\frac{2,6}{3}}=\frac{520}{5,2}=100 \text{ nm}
+Se o ângulo de incidência fosse ignorado, o resultado seria menor, próximo de 87 nm. A inclinação do raio dentro da camada, portanto, precisa ser levada em conta.
+## T2026_21
+O voltímetro mede a tensão no trecho $R1$ do potenciômetro, com o qual a resistência do teste, que chamamos de $R$, está em paralelo. O trecho $R2$ está em série com esse conjunto. Então
+= V=\frac{12}{1+\frac{R2}{R_{p}}}, \text{ com } R_{p}=\frac{R1\cdot R}{R1+R}
+Quanto menor $R$, menor $R_{p}$ e menor a tensão para uma mesma posição do cursor. Como a curva do Teste 1 está abaixo da curva do Teste 2, concluímos que $R3<R4$. Sem nenhuma resistência ligada, a tensão seria a maior de todas, com curva mais próxima da do Teste 2. Além disso, uma resistência menor é percorrida por corrente maior.
+Falta comparar as curvas em função de $\frac{R1}{R}$. Seja $x$ o valor dessa razão e $R_{0}=R1+R2$ a resistência total do potenciômetro. Com $R1=xR$, temos $R2=R_{0}-xR$ e $R_{p}=\frac{xR}{1+x}$, de modo que
+= \frac{R2}{R_{p}}=(1+x)\left(\frac{R_{0}}{xR}-1\right)
+Para o mesmo $x$, essa razão é maior quando $R$ é menor, e a tensão correspondente é menor. Como $R3<R4$, os valores de tensão na curva em função de $\frac{R1}{R3}$ são menores que os da curva em função de $\frac{R1}{R4}$, para as mesmas abscissas. É o que afirma a alternativa D.
+## T2026_22
+Quando o ímã cai dentro de um tubo condutor, o fluxo magnético varia nas paredes e surgem correntes induzidas (correntes de Foucault). Pela lei de Lenz, elas criam um campo que se opõe à queda. Quanto mais material condutor houver, mais intensas são as correntes e maior é a frenagem. Os furos reduzem esse efeito.
+Afirmação I. Com furos de raio tendendo a zero, o tubo tem o máximo de material condutor, a frenagem é a maior possível, e a aceleração, a menor. Correta.
+Afirmação II. Se $c<b$, a região $c$ tem furos menores e mais condutor, com maior frenagem. A aceleração em $c$ é menor que em $b$. Incorreta.
+Afirmação III. Se $c$ tem os furos menores, nela as correntes induzidas são mais intensas e dissipam mais energia por efeito Joule, o que eleva mais a temperatura local. Correta.
+Afirmação IV. Em uma região dielétrica não há correntes induzidas, e o ímã acelera livremente. Ele chega à região $c$ mais rápido do que chegaria se todo o tubo fosse condutor e sai dela com velocidade maior. Correta.
+Afirmação V. Em um tubo todo dielétrico não há frenagem em nenhuma região, e a aceleração é sempre $g$, qualquer que seja o tamanho dos furos. Incorreta.
+Estão corretas apenas I, III e IV.
+## T2026_23
+A medida da frequência fornece a velocidade do sangue na artéria, que chamamos de $u$. O sangue se move em direção ao aparelho e participa do efeito Doppler duas vezes: primeiro como observador que se aproxima da fonte e depois como fonte que se aproxima do receptor. A frequência captada é
+= f'=f\cdot\frac{v+u}{v-u}
+A diferença em relação à emitida é
+= \Delta f=f'-f=\frac{2uf}{v-u}\approx\frac{2uf}{v}
+em que usamos $u≪ v$. Logo,
+= u=\frac{v\Delta f}{2f}
+A artéria e o coração estão na mesma altura, e a equação de Bernoulli não tem o termo de energia potencial gravitacional:
+= P_{c}+\frac{\rho v_{c}^{2}}{2}=P_{a}+\frac{\rho u^{2}}{2}
+A variação de pressão entre a artéria e o coração é, então,
+= P_{a}-P_{c}=\frac{1}{2}\rho\left[v_{c}^{2}-\left(\frac{v\Delta f}{2f}\right)^{2}\right]
+Onde o sangue é mais lento, a pressão é maior, como indica o sinal da expressão.
+## T2026_24
+O dispositivo $M$ funciona por efeito fotoelétrico. Dois aspectos dos gráficos trazem a informação necessária. O patamar da corrente (corrente de saturação) é proporcional ao número de fótons que chegam por segundo e aumenta com a intensidade $A$. O potencial em que a corrente se anula, chamado potencial de corte, depende apenas da frequência da radiação:
+= eV_{c}=\frac{hc}{\lambda}-W
+em que $W$ é a função trabalho do material. Quanto menor $\lambda$, maior o potencial de corte.
+Os gráficos 1 e 2 têm o mesmo potencial de corte e patamares diferentes: mesma radiação, com intensidade menor em 1. O gráfico 3 tem potencial de corte maior que o de 2, o que exige fótons mais energéticos, isto é, um comprimento de onda **menor**. No gráfico 4 não há corrente, o que ocorre quando $\lambda$ é grande demais para arrancar elétrons, qualquer que seja a intensidade.
+Assim, para passar de 2 para 3, é preciso diminuir $\lambda$, e não aumentar. É essa a afirmação falsa. As demais são possíveis: de 2 para 4, por exemplo, basta aumentar $\lambda$ além do limite, e o aumento da intensidade não faz a corrente aparecer.
+As duas fendas apenas distribuem a radiação em um padrão de interferência e não alteram a energia dos fótons.
+## T2026_27
+Em cada experimento, o calor cedido pelas barras é igual ao calor recebido pela água e pelo recipiente, já que o sistema é isolado. A água e o recipiente sempre vão de 25 °C a 30 °C:
+= Q=(350\cdot 1,0+500\cdot 0,1)\cdot 5=400\cdot 5=2000 \text{ cal}
+No experimento 1, as duas barras, de 200 g cada, resfriam de 230 °C a 30 °C, uma variação de 200 °C:
+= 200\cdot 200\cdot(c_{X}+c_{Y})=2000 \Rightarrow c_{X}+c_{Y}=0,05
+No experimento 2, a barra X resfria 230 °C e a barra Y resfria 155 °C:
+= 200\cdot 230c_{X}+200\cdot 155c_{Y}=2000 \Rightarrow 230c_{X}+155c_{Y}=10
+Substituindo $c_{Y}=0,05-c_{X}$:
+= 230c_{X}+7,75-155c_{X}=10 \Rightarrow 75c_{X}=2,25 \Rightarrow c_{X}=0,03
+Logo, $c_{Y}=0,02$. Os calores específicos são 0,03 e 0,02 cal·g⁻¹·°C⁻¹, nessa ordem.
+## T2025_13
+A posição inicial é $x(0)=\sqrt{D^{2}+D^{2}}=\sqrt{2}D$. A velocidade média entre $t_{0}=0$ e $t$ é o deslocamento dividido pelo intervalo de tempo; ela é nula, para $t>0$, quando a partícula volta à posição inicial:
+= \sqrt{D^{2}+(Vt-D)^{2}}=\sqrt{2}D \Rightarrow (Vt-D)^{2}=D^{2}
+A solução com $t>0$ é $Vt-D=D$, isto é, $t=\frac{2D}{V}$.
+Deslocamento nulo não significa distância nula. Para calcular a distância percorrida, é preciso descobrir onde a partícula inverte o sentido. A expressão de $x(t)$ é mínima quando o quadrado $(Vt-D)^{2}$ se anula, no instante $t=\frac{D}{V}$, e nesse ponto
+= x_{min}=\sqrt{D^{2}}=D
+Portanto, a partícula vai de $\sqrt{2}D$ até $D$ e depois retorna a $\sqrt{2}D$. A distância total é
+= d=2(\sqrt{2}D-D)=2(\sqrt{2}-1)D
+A função descreve, por exemplo, a distância até a origem de um corpo que se move em linha reta com velocidade $V$, aproximando-se e depois se afastando.
+## T2025_14
+Dividimos o percurso em trechos. De $A$ a $B$, o carrinho parte do repouso com aceleração constante $a_{0}$:
+= v_{B}^{2}=2a_{0}\ell
+De $B$ a $C$, não há atrito, e o carrinho desce uma altura igual ao diâmetro da trajetória, $2R$. A conservação da energia mecânica dá
+= \frac{v_{C}^{2}}{2}=\frac{v_{B}^{2}}{2}+2gR \Rightarrow v_{C}^{2}=2a_{0}\ell+4gR
+De $C$ a $D$, o movimento é uniforme, e a velocidade se mantém.
+Na colisão perfeitamente inelástica, os dois carrinhos, de mesma massa, passam a se mover juntos. O segundo estava em repouso, e a quantidade de movimento se conserva:
+= mv_{C}=2mv \Rightarrow v=\frac{v_{C}}{2}
+Portanto,
+= v=\frac{1}{2}\sqrt{2a_{0}\ell+4gR}
+Parte da energia cinética se perde nesse choque, e por isso não se pode usar a conservação da energia mecânica entre os instantes antes e depois da colisão.
+## T2025_15
+Entre as fases cheia e nova, o satélite percorre meia volta em torno do planeta. O período completo é, portanto, o dobro do intervalo observado:
+= T=2\cdot 58=116 \text{ dias}\approx 1,0\cdot 10^{7} \text{ s}
+Supondo órbita circular, a força gravitacional é a força centrípeta. Como a massa do planeta é igual à da Terra e muito maior que a do satélite:
+= \frac{GMm}{r^{2}}=m\left(\frac{2\pi}{T}\right)^{2}r \Rightarrow r^{3}=\frac{GMT^{2}}{4\pi^{2}}
+Substituindo os valores, com $\pi^{2}\approx 10$:
+= r^{3}=\frac{6,7\cdot 10^{-11}\cdot 6,0\cdot 10^{24}\cdot 1,0\cdot 10^{14}}{40}\approx 1,0\cdot 10^{27}
+= r\approx 1\cdot 10^{9} \text{ m}
+Como comparação, a Lua, com período de cerca de 27 dias, está a $3,8\cdot 10^{8}$ m da Terra. Um período cerca de quatro vezes maior corresponde, pela terceira lei de Kepler, a uma distância $4^{2/3}\approx 2,5$ vezes maior, o que confirma a estimativa.
+## T2025_16
+O período de um sistema massa-mola é $T=2\pi\sqrt{\frac{m}{k}}$, e a constante elástica é inversamente proporcional ao quadrado do período. Pelo enunciado, $T_{1}=2T_{2}=3T_{3}$. Com a mesma massa:
+= k_{2}=4k_{1} \text{ e } k_{3}=9k_{1}
+Em série, as três molas sofrem a mesma força, e as deformações se somam. O inverso da constante equivalente é a soma dos inversos:
+= \frac{1}{k_{s}}=\frac{1}{k_{1}}\left(1+\frac{1}{4}+\frac{1}{9}\right)=\frac{49}{36k_{1}} \Rightarrow k_{s}=\frac{36}{49}k_{1}
+A frequência é $f=\frac{1}{2\pi}\sqrt{\frac{k}{m}}$. Para o conjunto em série, com massa $4m$:
+= \frac{f_{1}}{f_{s}}=\sqrt{\frac{k_{1}}{m}\cdot\frac{4m}{k_{s}}}=\sqrt{4\cdot\frac{49}{36}}=\frac{7}{3}
+O valor é aproximadamente 2,3. A frequência do conjunto é menor por dois motivos: a associação em série é mais "macia" que a mola 1 sozinha, e a massa é quatro vezes maior.
+## T2025_17
+A barra pode girar em torno da articulação, e a força exercida ali não produz momento. Basta, então, igualar os momentos do peso e do empuxo. Como as duas forças são verticais, os braços são proporcionais às distâncias medidas ao longo da barra, e o ângulo se cancela.
+O empuxo é aplicado no centro da parte submersa. Sendo $y$ o comprimento submerso, essa posição está a $L-\frac{y}{2}$ da articulação. Chamamos de $\lambda$ o empuxo por unidade de comprimento submerso e de $P$ o peso da barra.
+Na situação (a), $y=\frac{L}{4}$:
+= P\cdot\frac{L}{2}=\lambda\cdot\frac{L}{4}\cdot\frac{7L}{8} \Rightarrow P=\frac{7}{16}\lambda L
+Na situação (b), há também o objeto de peso $\frac{P}{2}$, a uma distância $L$ da articulação:
+= P\cdot\frac{L}{2}+\frac{P}{2}\cdot L=\lambda y\left(L-\frac{y}{2}\right)
+O primeiro membro é $PL=\frac{7}{16}\lambda L^{2}$. Então
+= y^{2}-2Ly+\frac{7L^{2}}{8}=0 \Rightarrow y=L\pm\frac{\sqrt{2}}{4}L
+Como $y$ não pode ser maior que $L$, o comprimento submerso é
+= y=L\left(1-\frac{\sqrt{2}}{4}\right)
+cerca de 65% da barra.
+## T2025_19
+A intensidade de uma onda sonora é a potência transportada por unidade de área. Toda a energia que atinge o pistão maior é transferida ao menor, de modo que a potência $P$ é a mesma nas duas extremidades:
+= I_{1}=\frac{P}{\pi R_{1}^{2}} \text{ e } I_{2}=\frac{P}{\pi R_{2}^{2}}
+A razão entre as intensidades é
+= \frac{I_{2}}{I_{1}}=\left(\frac{R_{1}}{R_{2}}\right)^{2}
+A amplificação, em decibéis, é a diferença entre os níveis sonoros na saída e na entrada:
+= \Delta\beta=10\log\frac{I_{2}}{I_{1}}=10\log\left(\frac{R_{1}}{R_{2}}\right)^{2}
+Pela propriedade da potência no logaritmo:
+= \Delta\beta=20\log\left(\frac{R_{1}}{R_{2}}\right)
+Por exemplo, se o raio maior fosse 10 vezes o menor, o ganho seria de 20 dB, o que corresponde a uma intensidade 100 vezes maior.
+## T2025_20
+O arco-íris se forma quando a luz do Sol entra em gotas de água, sofre refração, reflete-se na superfície interna e sofre nova refração ao sair.
+Afirmação I. Os raios de uma mesma cor atingem a gota em pontos diferentes e, por isso, com ângulos de incidência diferentes. Cada um emerge em uma direção própria. O que acontece é que existe um ângulo de desvio extremo, em torno do qual muitos raios se concentram, e é nessa direção que a cor é vista com mais intensidade: cerca de 42° para o vermelho e 40° para o violeta. A afirmação de que toda a luz de certo comprimento de onda emerge com o mesmo ângulo é incorreta.
+Afirmação II. A refração separa as cores, e a reflexão interna devolve a luz para o lado do observador, que vê o arco com o Sol às suas costas. As duas são necessárias, e a afirmação é correta.
+Afirmação III. A luz do Sol é formada por várias cores, e o índice de refração da água depende do comprimento de onda, fenômeno chamado de dispersão. Se a luz fosse de uma só cor, ou se a água refratasse todas as cores do mesmo modo, não haveria separação. A afirmação é correta.
+Estão corretas apenas II e III.
+## T2025_21
+Primeiro determinamos quanto do cubo está em cada líquido. Seja $x$ a fração da altura dentro da água. Como o cubo está em equilíbrio, seu peso é igual à soma dos empuxos:
+= d_{c}=d_{o}(1-x)+d_{a}x \Rightarrow 0,92=0,90+0,10x \Rightarrow x=0,2
+Assim, 0,8L da altura fica no óleo e 0,2L, na água.
+O sistema equivale a capacitores planos em paralelo, um para cada parte das faces submersas. O tanque tem lado $L+a$ e o cubo está centralizado, então a distância entre cada face lateral e a parede é $\frac{a}{2}$. Embaixo, como a face superior do cubo está no nível da abertura, a distância é $a$.
+Nas quatro laterais, a parte em contato com o óleo tem capacitância
+= C_{1}=4\cdot\frac{\kappa_{o}\varepsilon_{0}\cdot 0,8L^{2}}{a/2}=6,4\kappa_{o}\frac{\varepsilon_{0}L^{2}}{a}
+e a parte em contato com a água,
+= C_{2}=4\cdot\frac{\kappa_{a}\varepsilon_{0}\cdot 0,2L^{2}}{a/2}=1,6\kappa_{a}\frac{\varepsilon_{0}L^{2}}{a}
+Na face inferior, toda na água:
+= C_{3}=\kappa_{a}\frac{\varepsilon_{0}L^{2}}{a}
+Somando as três:
+= C=\frac{\varepsilon_{0}L^{2}}{a}(6,4\kappa_{o}+2,6\kappa_{a})
+## T2025_22
+O circuito é uma ponte de Wheatstone. Pelo ramo superior, a corrente passa por $R_{x}$ e $R_{3}$; pelo inferior, por $R_{1}$ e $R_{2}$. O voltímetro mede a diferença de potencial entre os pontos centrais, $C$ e $B$.
+Quando essa leitura é zero, a ponte está em equilíbrio: $C$ e $B$ têm o mesmo potencial, e as quedas de tensão são iguais nos dois ramos. Nesse caso,
+= \frac{R_{x}}{R_{3}}=\frac{R_{1}}{R_{2}}
+No gráfico, a tensão se anula quando $R_{2}=60$ Ω. Substituindo $R_{1}=20$ Ω e $R_{3}=30$ Ω:
+= R_{x}=\frac{R_{1}R_{3}}{R_{2}}=\frac{20\cdot 30}{60}=10 \text{ Ω}
+Podemos conferir com outro ponto do gráfico. Para $R_{2}=100$ Ω, a tensão em $R_{3}$ é $12\cdot\frac{30}{40}=9$ V, e a tensão em $R_{2}$ é $12\cdot\frac{100}{120}=10$ V. A diferença é de 1 V, exatamente o valor mostrado no último ponto.
+## T2025_23
+A circunferência passa por $(0,\,0)$, $(4,\,0)$ e $(2,\,2)$ e está no plano $xy$. O ponto $(2,\,0)$ está a 2 m dos três, então ele é o centro, e o raio é $r=2$ m.
+A normal ao plano da circunferência tem a direção do eixo $z$. Por isso, só a componente do campo nessa direção, que varia à taxa de 12 T/s, contribui para a variação do fluxo. As componentes em $x$ e $y$ são paralelas ao plano e não o atravessam. Pela lei de Faraday, a força eletromotriz induzida tem módulo
+= \varepsilon=\frac{\Delta B_{z}}{\Delta t}\cdot\pi r^{2}=12\cdot 4\pi=48\pi \text{ V}
+A resistência total é a resistência por unidade de comprimento multiplicada pelo comprimento da circunferência:
+= R=3\cdot 2\pi r=3\cdot 4\pi=12\pi \text{ Ω}
+A corrente é, então,
+= i=\frac{\varepsilon}{R}=\frac{48\pi}{12\pi}=4,0 \text{ A}
+## T2025_24
+A energia de um fóton é $E=\frac{hc}{\lambda}$. No experimento à temperatura ambiente:
+= E_{i}=\frac{1240}{620}=2,00 \text{ eV e } E_{f}=\frac{1240}{590}\approx 2,10 \text{ eV}
+O fóton espalhado tem mais energia que o incidente. A diferença, cerca de 0,10 eV, foi cedida pelo cristal, que já estava em um estado vibracional excitado e passou a um de energia mais baixa. Esse valor é o quantum do modo de vibração.
+Perto do zero absoluto, praticamente não há vibrações excitadas: o cristal está no estado de menor energia e não tem o que ceder. O único processo inelástico possível é o contrário, em que o fóton entrega ao cristal o mesmo quantum de 0,10 eV. A energia do fóton espalhado passa a ser
+= E=2,00-0,10=1,90 \text{ eV}
+e o comprimento de onda,
+= \lambda=\frac{1240}{1,90}\approx 653 \text{ nm}
+O fóton espalhado tem, portanto, comprimento de onda maior que o do incidente, ao contrário do que ocorria à temperatura ambiente.
+## T2025_36
+A reação só começa se cada fóton tiver energia de pelo menos 2,3 eV. A energia do fóton é inversamente proporcional ao comprimento de onda:
+= E=\frac{hc}{\lambda}
+Com $h=6,63\cdot 10^{-34}$ J·s, $c=3,0\cdot 10^{8}$ m/s e 1 J igual a $6,24\cdot 10^{18}$ eV, o produto $hc$ vale cerca de $1,24\cdot 10^{-6}$ eV·m, ou 1240 eV·nm. Então, para cada cor:
+= E_{vermelha}=\frac{1240}{650}\approx 1,9 \text{ eV}
+= E_{verde}=\frac{1240}{532}\approx 2,33 \text{ eV}
+= E_{violeta}=\frac{1240}{405}\approx 3,1 \text{ eV}
+O laser vermelho não atinge o mínimo, e o infravermelho, com comprimento de onda ainda maior, tem fótons menos energéticos. O verde ultrapassa por pouco os 2,3 eV. O violeta e o ultravioleta também servem, mas têm energia maior.
+Como se pede o laser de **menor** energia que possibilita a reação, a resposta é o verde. Aumentar a intensidade do laser vermelho não resolveria, pois isso aumenta o número de fótons, e não a energia de cada um.
+## T2024_01
+As leituras precisam ser convertidas com as curvas de calibração.
+No gráfico do tempo, uma reta que passa pela origem, 5 contagens correspondem a 10 s. Logo, cada contagem vale 2 s, e o intervalo de 0 a 1 contagem é de 2 s.
+No gráfico do comprimento, a reta é decrescente: 10 contagens correspondem a 0 cm e 0 contagem, a 10 cm. A leitura 6 indica a posição 4 cm, e a leitura 2, a posição 8 cm. O deslocamento é de 4 cm, e a velocidade,
+= v=\frac{0,04}{2}=0,02 \text{ m/s}
+No gráfico da massa, que é uma curva, a leitura de 3 contagens corresponde a aproximadamente 5 g, isto é, $5\cdot 10^{-3}$ kg.
+A energia cinética é
+= E_{c}=\frac{mv^{2}}{2}=\frac{5\cdot 10^{-3}\cdot(2\cdot 10^{-2})^{2}}{2}=1,0\cdot 10^{-6} \text{ J}
+ou seja, 1,0 µJ. O ponto de atenção é o equipamento de comprimento: por ter calibração decrescente e não proporcional, só a diferença entre as posições, e não a leitura isolada, faz sentido na conta.
+## T2024_02
+Seja $y$ a altura da fonte em certo instante. O raio de luz que passa pelo topo do objeto define o limite da sombra. A fonte está a uma distância $a$ do objeto, e a parede, a $2a$ dele, do outro lado.
+Por semelhança de triângulos, o raio desce $y-h$ ao percorrer a distância $a$ e, portanto, desce $2(y-h)$ ao percorrer os $2a$ seguintes. A altura do topo da sombra na parede é
+= s=h-2(y-h)=3h-2y
+A sombra começa a aparecer na parede quando $s=0$, isto é, quando $y=\frac{3h}{2}$. Até esse instante, a fonte caiu $H-\frac{3h}{2}$ em queda livre, e sua velocidade é
+= v=\sqrt{2g\left(H-\frac{3h}{2}\right)}
+Na expressão de $s$, o coeficiente de $y$ é $-2$: quando a fonte desce certa distância, o topo da sombra sobe o dobro. A velocidade da sombra é, então, o dobro da velocidade da fonte:
+= v_{s}=2v=2\sqrt{2g\left(H-\frac{3h}{2}\right)}
+Esse é o valor no instante em que a sombra começa a ser projetada na parede. A partir daí, ela continua acelerada, pois a fonte segue em queda.
+## T2024_03
+A massa retirada da cavidade desloca o centro de massa para baixo do centro geométrico $O$. Os volumes são proporcionais ao cubo dos raios; se a esfera maciça tivesse massa $8M$, a cavidade corresponderia a uma massa $M$, com centro a $\frac{R}{2}$ acima de $O$. O deslocamento do centro de massa é
+= d=\frac{M\cdot\frac{R}{2}}{8M-M}=\frac{R}{14}
+abaixo de $O$.
+O ápice está a $15R$ do solo, e o ponto mais baixo da esfera, a $13R$. É essa a altura de queda. A velocidade ao tocar o solo satisfaz $v^{2}=2g\cdot 13R$. Com coeficiente de restituição 0,80, a velocidade de subida é $0,80v$, e a altura atingida, proporcional ao quadrado da velocidade, é
+= h'=0,80^{2}\cdot 13R=0,64\cdot 13R=8,32R
+Essa é a subida de cada ponto da esfera. No instante da colisão, o centro geométrico está a uma altura $R$, e o centro de massa, a $R-\frac{R}{14}\approx 0,93R$. A altura máxima do centro de massa é
+= H_{CM}=0,93R+8,32R\approx 9,3R
+## T2024_04
+Para ser lançado ao espaço, o foguete precisa atingir a velocidade de escape em relação ao centro da Terra:
+= v_{e}=\sqrt{\frac{2GM}{R}}=\sqrt{\frac{2\cdot 6,7\cdot 10^{-11}\cdot 6,0\cdot 10^{24}}{6,4\cdot 10^{6}}}\approx 1,12\cdot 10^{4} \text{ m/s}
+Antes do lançamento, ele já tem a velocidade da superfície, devida à rotação da Terra. No equador, um ponto percorre $2\pi R$ em 24 h:
+= v_{1}=\frac{2\pi\cdot 6,4\cdot 10^{6}}{86400}\approx 470 \text{ m/s}
+Na latitude de 60°, o raio da circunferência descrita é $R\cos 60°$, e a velocidade cai à metade, $v_{2}\approx 235$ m/s.
+O impulso é igual à variação da quantidade de movimento. Lançando no sentido da rotação, o foguete precisa ganhar apenas a diferença entre a velocidade de escape e a que já possui. A razão entre os impulsos é
+= \frac{I_{1}}{I_{2}}=\frac{v_{e}-v_{1}}{v_{e}-v_{2}}\approx\frac{11200-470}{11200-235}\approx 0,98
+O impulso é um pouco menor no equador, razão pela qual bases de lançamento costumam ficar em baixas latitudes, como a de Alcântara, no Maranhão.
+## T2024_05
+A área aparente de um corpo é inversamente proporcional ao quadrado da distância. Se Marte parece 60 vezes maior quando está mais próximo, a razão entre a maior e a menor distância à Terra é
+= \frac{d_{max}}{d_{min}}=\sqrt{60}\approx 7,7
+No modelo em que os planetas giram em torno do Sol, com órbitas circulares, a menor distância ocorre na oposição, com a Terra entre o Sol e Marte, e a maior, na conjunção, com o Sol entre os dois. Tomando o raio da órbita da Terra como 1 e o da órbita de Marte como $r$:
+= \frac{r+1}{r-1}=7,7 \Rightarrow r=\frac{8,7}{6,7}\approx 1,3
+Pela terceira lei de Kepler, com o período da Terra igual a 12 meses:
+= \left(\frac{T}{12}\right)^{2}=1,3^{3}\approx 2,2 \Rightarrow T\approx 12\cdot 1,48\approx 18 \text{ meses}
+O valor real é de cerca de 23 meses. A diferença vem da estimativa de Galileu e do fato de a órbita de Marte ser elíptica, mas a melhor resposta com os dados do trecho é 18 meses.
+## T2024_06
+O período do pêndulo é $T=2\pi\sqrt{\frac{\ell}{g}}$. Com o aquecimento $\Delta\theta=20$ °C, o comprimento passa a $\ell(1+\alpha\Delta\theta)$, e o novo período é
+= T'=T(1+\alpha\Delta\theta)^{1/2}\approx T\left(1+\frac{\alpha\Delta\theta}{2}\right)
+Para os dois fios:
+= T_{1}=2(1+2\cdot 10^{-4})=2,0004 \text{ s}
+= T_{2}=2(1+7\cdot 10^{-4})=2,0014 \text{ s}
+Os dois pêndulos passam a oscilar mais devagar, mas o segundo se atrasa mais. A cada oscilação, a diferença entre eles é de 0,001 s.
+A defasagem de meio ciclo ocorre quando o atraso acumulado é igual a meio período, isto é, 1 s. O número de oscilações necessário é
+= N=\frac{1}{0,001}=1000
+Como cada oscilação dura cerca de 2 s, o tempo é
+= t=1000\cdot 2=2000 \text{ s}\approx 33 \text{ min}
+## T2024_07
+No microscópio, a objetiva forma uma primeira imagem, que serve de objeto para a ocular. O aumento total é o produto dos aumentos das duas lentes.
+Para a objetiva, com $f=5$ mm e $p=5,2$ mm:
+= \frac{1}{p'}=\frac{1}{5}-\frac{1}{5,2}=\frac{0,2}{26} \Rightarrow p'=130 \text{ mm}
+O aumento é
+= A_{1}=-\frac{130}{5,2}=-25
+A imagem é real, invertida e está a 130 mm da objetiva. Como a distância entre as lentes é de 190 mm, ela fica a $190-130=60$ mm da ocular. Essa distância é menor que a distância focal da ocular, 70 mm, de modo que ela funciona como lupa:
+= \frac{1}{p'}=\frac{1}{70}-\frac{1}{60} \Rightarrow p'=-420 \text{ mm}
+= A_{2}=-\frac{-420}{60}=7
+O sinal negativo de $p'$ indica imagem virtual. O módulo do aumento total é
+= \abs{A}=25\cdot 7=175
+## T2024_08
+A lente está na saída da fenda superior. A luz que a atravessa percorre uma espessura $R$ de material com índice $n$, em que o caminho óptico é $nR$, e não $R$, como seria no ar. O caminho óptico desse feixe aumenta, então, em $(n-1)R$. Como $\lambda>R$, a lente funciona apenas como um pequeno atraso para a onda que sai da fenda.
+Para um ponto do anteparo a uma altura $x$ acima do eixo, a onda da fenda inferior percorre uma distância maior que a da superior. Com $L≫ a$, essa diferença é
+= \Delta=\frac{ax}{L}
+O máximo ocorre quando a diferença total entre os caminhos ópticos é um múltiplo inteiro do comprimento de onda. O atraso da lente, no feixe superior, compensa parte do percurso maior do feixe inferior:
+= \frac{ax}{L}-(n-1)R=m\lambda
+Isolando a posição:
+= x_{m}=\left(\lambda m+(n-1)R\right)\frac{L}{a}
+Com $m=0$, vemos que o máximo central, onde os caminhos ópticos são iguais, não está mais em $x=0$: todo o padrão se desloca para cima, para o lado da fenda com a lente. O espaçamento entre os picos, $\frac{\lambda L}{a}$, não se altera.
+## T2024_09
+Afirmação I. A casca aterrada tem potencial nulo, igual ao do infinito. Como não há outras cargas do lado de fora, o potencial é nulo em toda a região externa, e o campo elétrico também. É o efeito de blindagem eletrostática. A afirmação é correta.
+Afirmação II. No interior do metal, em equilíbrio, o campo é nulo. Aplicando a lei de Gauss a uma superfície dentro da casca, a carga total envolvida deve ser zero. Portanto, a carga induzida na superfície interna é $-Q$. Na superfície externa não há carga, pois o campo do lado de fora é nulo. A afirmação é correta.
+Afirmação III. Os dois pontos estão à mesma distância da carga, $\frac{R}{4}$, um de cada lado, e o campo da própria carga tem o mesmo módulo nos dois. A diferença vem da carga induzida, que se concentra na parte da casca mais próxima de $Q$, isto é, na região de cima. No ponto $\left(0,\,\frac{3R}{4}\right)$, entre a carga e essa região, o campo de $Q$ e o da carga induzida, de sinal contrário, têm o mesmo sentido e se somam. No ponto $\left(0,\,\frac{R}{4}\right)$, eles têm sentidos opostos e se subtraem. O campo é, portanto, mais intenso no primeiro ponto. A afirmação é correta.
+As três afirmações são verdadeiras.
+## T2024_11
+A resistência $R$ é muito maior que a oposição oferecida pelo solenoide, e a corrente no circuito acompanha a tensão da fonte:
+= i=\frac{U}{R}=\frac{U_{0}}{Rt_{0}}t
+O campo no interior de um solenoide com $n$ espiras e comprimento $L$ é praticamente uniforme e vale
+= B=\frac{\mu_{0}ni}{L}=\frac{\mu_{0}nU_{0}}{LRt_{0}}t
+As espiras da sonda têm área $\pi r^{2}$ e estão perpendiculares ao campo. O fluxo total através das $m$ espiras é
+= \Phi=m\pi r^{2}B
+Pela lei de Faraday, a tensão medida é a taxa de variação desse fluxo. Como $B$ cresce linearmente com o tempo, a taxa é constante:
+= \abs{\varepsilon}=\frac{\Delta\Phi}{\Delta t}=\frac{mn\mu_{0}}{L}\cdot\frac{\pi r^{2}}{R}\cdot\frac{U_{0}}{t_{0}}
+A área que importa é a das espiras da sonda, e não a do solenoide, porque o campo é uniforme no interior dele e a sonda só é atravessada pelas linhas que passam por sua própria área.
+## T2024_12
+Dois eventos simultâneos em um referencial não são simultâneos em outro que se move em relação a ele, se ocorrerem em posições diferentes ao longo da direção do movimento. É a relatividade da simultaneidade.
+No referencial do foguete, as emissões ocorrem ao mesmo tempo ($\Delta t'=0$), separadas por $\Delta x'=700$ m. No referencial da estação, a transformação de Lorentz fornece
+= \Delta t=\gamma\left(\Delta t'+\frac{v\Delta x'}{c^{2}}\right)=\gamma\frac{v\Delta x'}{c^{2}}
+A velocidade é $v=3\cdot 10^{3}$ km/s, ou $3\cdot 10^{6}$ m/s, que é 1% da velocidade da luz. Nesse caso, o fator $\gamma$ é praticamente igual a 1. Então
+= \Delta t\approx\frac{3\cdot 10^{6}\cdot 700}{(3\cdot 10^{8})^{2}}=\frac{2,1\cdot 10^{9}}{9\cdot 10^{16}}\approx 2,3\cdot 10^{-8} \text{ s}
+O intervalo é de aproximadamente 23 ns, e a alternativa mais próxima é 20 ns.
+É importante notar que se trata do intervalo entre as **emissões**, já descontado o tempo que os sinais levam para chegar ao astronauta.

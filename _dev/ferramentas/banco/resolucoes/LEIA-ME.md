@@ -28,4 +28,11 @@ Envio: um único arquivo cifrado {id: r} no ramo tmp-envio; a página do Banco (
 103 questões (1ª fase 2020–2027), workspace /home/claude/ita; material em `ita_mat_2026-12-26/`: `a1.txt`/`a2.txt` (texto-fonte: `## id`, linha = parágrafo, `= latex` = equação, `@ ` = nota), `figr.py` (36 figuras próprias em matplotlib), `onde.py` (onde cada figura entra), `monta.py` → R.json, `valida_r.py`.
 Figura em resolução: bloco `["img", id]` → `{{IMG:res1:cx:cy}}` no `r` e a imagem em `img.res1` do pacote da questão (o site já desenha).
 Conferência: resolução própria, do zero, comparada questão a questão com o FB Comenta (Farias Brito) só como consulta. Nada de lá é copiado (texto, imagem ou desenho): é material de terceiros, todos os direitos reservados.
-Restam no ITA, sem resolução: Física 102, Química 98, Inglês 88, Literatura 63, Português 4. Cópias anteriores em `_backup/20261226-ita-mat/`.
+Cópias anteriores em `_backup/20261226-ita-mat/`.
+
+## ITA, demais disciplinas (26/12/2026)
+355 questões da 1ª fase: Física 102, Química 98, Inglês 88, Literatura 63, Língua Portuguesa 4. Com a Matemática, o ITA está completo (458). Material em `ita_demais_2026-12-26/`: textos-fonte `f1/f2` (FIS), `q1/q2` (QUI), `e1` (ING), `l_LIT`, `l_LP`; figuras próprias em `figf.py` (32, Física) e `figq.py` (17, Química; estruturas geradas com RDKit a partir de SMILES, com NH sempre na horizontal); `onde.py` diz onde cada figura entra.
+Uso: `python3 work/monta2.py FIS work/f1.txt work/f2.txt` → `work/R_FIS.json`; `valida_r.py work/R_FIS.json`; `folhas.py FIS` (folhas de conferência); `envia.py FIS` (cifra e sobe no ramo tmp-envio). No navegador, enviar no máximo cerca de 8 pacotes por script (limite de 45 s).
+Itálico no texto-fonte: `\it{...}`. Fórmulas químicas: índices Unicode (H₂O).
+Conferência: gabaritos comparados com o PDF oficial do ITA e com o FB Comenta (só consulta). Divergências: 2022_11 (oficial E; FB C), 2025_29 (oficial B; FB A), 2027_19, 2027_34 e 2027_47 (FB pede anulação): todas com Observação da plataforma. Literatura: enredos não conferidos nos livros; nenhuma observação depende deles.
+Cópias anteriores em `_backup/20261226-ita-{fis,qui,linguas}/`.
