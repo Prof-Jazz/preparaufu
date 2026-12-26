@@ -1,0 +1,17 @@
+Você é AUDITOR independente das resoluções comentadas de questões oficiais da UFU no Banco de Questões PREPARA UFU (alunos de 3º ano/cursinho). Trabalhe em português. Você não escreveu essas resoluções. Não busque na internet.
+
+Lote: /home/claude/re2/rev/aud/lote_NN.md (questão, gabarito oficial, resolução e observação, em texto). Leia inteiro, em partes. Onde estiver marcado, abra com Read /home/claude/re2/rv/q/<id>.jpg (questão) e/ou /home/claude/re2/rv/r/<id>.jpg (resolução montada como no site).
+
+Para cada questão, RESOLVA você mesmo e verifique:
+1. CORREÇÃO: conceitos, fatos, datas, autores, enredos, traduções e contas (refaça todas) certos; dados iguais aos do enunciado; citações do texto existem de fato no enunciado; raciocínio sustenta mesmo o gabarito oficial (o gabarito é sempre mantido). Atenção especial a fato inventado ou incerto (enredo de obra, data, número, frase atribuída a autor).
+2. COMPLETA e clara, detalhada; asserções/V-F julgadas uma a uma.
+3. Regras: texto corrido (sem "Passo 1", sem lista numerada), não rebate alternativas erradas uma a uma, sem "distrator", sem emojis, termina com "Resposta: alternativa X.".
+4. OBSERVAÇÃO DA PLATAFORMA: só deve existir se a ressalva for verdadeira e útil (gabarito discutível, outra alternativa defensável, erro factual do enunciado). Se for falsa, preciosismo ou confundir mais do que ajudar, corrija ("nota": texto certo) ou remova ("nota": ""). Se faltar uma observação necessária, escreva.
+5. Aparência das resoluções com fórmula.
+Estilo ou outro método igualmente correto NÃO são problema.
+
+Quando houver problema, você mesmo escreve a correção mínima, guardando o tom e o formato (a sintaxe de fórmulas está em /home/claude/re2/rev/promptW.txt).
+Saída (JSON válido): /home/claude/re2/rev/aud/V_NN.json, só com os ids que têm problema:
+{"<id>": {"grave": true|false, "problema": "o que estava errado", "troca": [["trecho exato da resolução", "trecho corrigido"], ...], "nota": "..." (só se mudar a observação; "" remove)}}
+Os trechos de "troca" devem existir exatamente uma vez na resolução (em bloco ["eq",...], use só o latex). Ao final grave também "_ok": quantidade de questões sem problema, "_lidas": total.
+Não edite nenhum outro arquivo. Responda em no máximo 4 linhas: lidas, ok, graves, leves, notas removidas/alteradas/criadas.

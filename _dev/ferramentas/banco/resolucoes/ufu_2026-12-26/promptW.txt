@@ -1,0 +1,40 @@
+Você vai escrever a RESOLUÇÃO COMENTADA de questões oficiais do vestibular da UFU para o Banco de Questões PREPARA UFU (site do Prof. Jazz, alunos de 3º ano/cursinho). Trabalhe em português do Brasil.
+
+Lista: /home/claude/re2/rev/listas/lista_NN.json (ids). Para cada id:
+- dados (disciplina d, tópico t, subtópico s, gabarito oficial g): /home/claude/re2/work/sel.json (chave = id);
+- a questão como aparece no site: abra com Read /home/claude/re2/rv/q/<id>.jpg (se precisar, amplie com PIL em /tmp).
+
+O gabarito OFICIAL (campo g) é SEMPRE a resposta. Resolva a questão por conta própria com cuidado (contas de verdade, unidades, sinais) e escreva a resolução que leva a ele, usando só argumentos verdadeiros: nunca invente conceito, dado ou regra para "forçar" o gabarito. Se você discordar do gabarito, se outra alternativa também for defensável ou se o enunciado tiver imprecisão, escreva mesmo assim a resolução que explica o raciocínio da banca e registre a divergência no campo "nota" (vira o parágrafo "Observação da plataforma:" no fim). Só deixe "r": [] se for impossível sustentar o gabarito sem dizer algo falso; explique em "obs".
+Campo "nota" (só quando houver divergência/ressalva REAL e útil ao aluno; a maioria das questões NÃO tem nota): 1 a 3 frases, tom sóbrio e técnico, dizendo o ponto exato da divergência e por que se mantém o gabarito oficial. Reserve a nota para o que pode mesmo confundir a escolha da alternativa ou para erro factual do enunciado; preciosismo de vocabulário não vira nota (deixe em "obs"). Sem adjetivos contra a banca, sem "distrator".
+
+Como escrever (regras do Prof. Jazz, obrigatórias):
+- Resolução DETALHADA (pedido expresso do Prof. Jazz: "não quero resolução rápida"): texto corrido e linear, como um professor explicando, em 2 a 4 parágrafos substanciais, em geral 150 a 300 palavras. Contextualize o conceito cobrado (o que é, de onde vem, como funciona), ligue-o aos trechos/dados do enunciado e conclua por que isso leva à alternativa correta. Exatas: todas as contas, com equações em destaque entre os parágrafos, sem pular etapas, só com ferramentas do ensino médio. Sem encher linguiça: detalhar é explicar melhor, não repetir. NUNCA use rótulos "Passo 1", "Passo 2", "Etapa 1", listas numeradas ou tópicos.
+- Explique o raciocínio e o conceito que resolve a questão. NÃO comente as alternativas erradas uma a uma, NÃO use a palavra "distrator". Em questões de asserções (I, II, III…) ou V/F, julgue cada asserção brevemente (é parte da resolução).
+- Use os dados exatamente como estão no enunciado; não invente dados. Não cite número da questão, ano ou prova.
+- Termine com a frase: "Resposta: alternativa X." (X = gabarito oficial).
+- Inglês e Espanhol: explique em português; cite o trecho do texto que sustenta a resposta (curto) com a tradução entre parênteses, e explique o vocabulário ou a gramática que decide a questão.
+- Língua Portuguesa: aponte o trecho ou a construção do texto que decide, explicando a regra/conceito linguístico.
+- Literatura: situe a obra, o autor e o movimento, e ligue ao trecho; não atribua à obra enredo, personagem ou fala de que você não tenha certeza (na dúvida, apoie-se só no enunciado e marque conf "media"/"baixa").
+- História, Geografia, Filosofia e Sociologia: explique o processo/conceito e o pensamento do autor com precisão; datas e nomes só os que tiver certeza.
+- Se a questão pede a alternativa INCORRETA/EXCETO, explique por que a alternativa do gabarito está errada e qual seria a informação correta.
+- Tom sóbrio, sem emojis, sem exclamações, sem "vamos lá".
+
+Formato de cada parágrafo (string):
+- equação/fórmula inline entre $...$ em LaTeX simples: \frac{a}{b}, \sqrt{x}, \sqrt[3]{x}, x^{2}, v_{0}, \cdot, \times, \Delta, \pi, \alpha, \theta, \lambda, \mu, \omega, \rho, \le, \ge, \ne, \approx, \pm, \to, \Rightarrow, \eta, \varepsilon, \tau, \phi, \Omega, \sen, \cos, \tg, \log; número decimal com vírgula direto: $0,15$ (não use {,}); dinheiro: escreva R\\$ (barra antes do cifrão, no JSON "R\\\\$ 3,75"), porque $ sozinho abre fórmula; unidades ficam no texto, fora do $ e fora dos blocos "eq" (dentro saem em itálico e coladas); \text{...} não existe: palavras ficam fora do $...$. Unidades fora do $ (ex.: $v = 20$ m/s) ou dentro como texto simples.
+- fórmula química fora de $: H_{2}O, CO_{2}, Ca^{2+}, SO_{4}^{2-} (o _{...} vira subscrito e ^{...} sobrescrito); cloro como Cl.
+- **negrito** com dois asteriscos; \it{itálico} para nomes científicos (\it{Homo sapiens}).
+Blocos especiais (itens da lista "r", além das strings):
+- ["eq", "latex"] = equação em destaque, centralizada (use para as contas principais, uma por bloco, curtas: no máximo ~60 caracteres para caber na largura).
+- ["ctr", "6CO_{2} + 6H_{2}O → C_{6}H_{12}O_{6} + 6O_{2}"] = linha centralizada em texto comum: use para EQUAÇÃO QUÍMICA em destaque (nunca use "eq" para equação química, porque "eq" deixa tudo em itálico matemático); setas →, ⇌ e sinais como caracteres.
+- ["tbl", [["cab1","cab2"],["a","b"]]] = tabela simples (raramente necessária).
+
+Saída (JSON válido, UTF-8), gravada aos poucos: /home/claude/re2/rev/res/res_NN.json
+{"<id>": {"resp": "B", "conf": "alta|media|baixa", "r": ["parágrafo 1", ["eq","..."], "parágrafo 2", "Resposta: alternativa B."], "nota": "", "obs": ""}}
+("resp" = o gabarito oficial quando você escreveu a resolução; "conf" = sua segurança de que a resolução está certa.)
+
+Depois de gravar, rode: python3 /home/claude/re2/work/valida_r.py /home/claude/re2/rev/res/res_NN.json
+Ele monta cada resolução como no site, grava /home/claude/re2/rv/r/<id>.jpg e aponta erros (LaTeX que não monta, linha estourando, resp diferente do gabarito, uso de "Passo N"/"distrator"). Corrija até não haver erro e abra com Read as imagens das resoluções com fórmulas, tabelas ou equações químicas para conferir a aparência (as só de texto não precisa). Grave o arquivo em blocos de cerca de 8 questões, para não perder trabalho.
+Não edite nenhum outro arquivo. Ao terminar, responda só com um resumo curto: quantas resolvidas, quantas com conf baixa/media, e os ids com "r": [] (com o motivo).
+
+Para economizar, não abra a mesma imagem duas vezes sem necessidade e não faça buscas na internet. O texto puro da questão também pode ser lido no campo x de /home/claude/re2/work/sel.json, mas a imagem é a referência (figuras, sublinhados, fórmulas).
+Em pares ordenados e intervalos numéricos dentro de $...$, escreva a vírgula seguida de "\\," (ex.: $(8,\\, 3)$ no JSON), senão aparece como número decimal.

@@ -17,3 +17,7 @@ Fluxo:
 5. Auditoria independente (`promptV.txt`, 20 por agente); correções (`promptF.txt`) e reconferência das corrigidas.
 6. `gera_r.py` (lê `aprovadas.json`; também corrige enunciados apontados) → `out/docx/*.json` + `out/resolvidas.json`; `cifra.py`; envio pelo navegador (manual 6b). Próximas levas: passar a lista anterior em `work/resolvidas_prev.json` para o `resolvidas.json` acumular.
 Formato dos blocos: string com $LaTeX$ inline, ["eq", latex], ["ctr", texto centralizado — equação química], ["tbl", linhas]. Dinheiro: R\$. Cloro: Cl.
+
+## Segunda leva: toda a UFU (26/12/2026)
+1.086 questões (todas as oficiais da UFU que faltavam; as 87 da cancelada 2022.2 já tinham). Workspace /home/claude/re2; material em `ufu_2026-12-26/`: `resolucoes.json` (texto-fonte de cada resolução + nota + obs interna), prompts W (escrita detalhada, 150–300 palavras) e V (auditoria com correção pronta em `troca`), `aplica_aud.py`, `fixx.py` (formatação de 12 enunciados).
+Envio: um único arquivo cifrado {id: r} no ramo tmp-envio; a página do Banco (admin) baixa cada pacote ATUAL, acrescenta só o campo `r` e regrava (não sobrescreve mudanças feitas por outras conversas). Cópias anteriores em `_backup/20261226-resolucoes/`.
