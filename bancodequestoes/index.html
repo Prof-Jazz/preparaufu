@@ -423,7 +423,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
     <h2>Minha lista</h2>
     <p class="note" id="cartInfo">Clique em “Adicionar à lista” nas questões. Elas saem numeradas 1, 2, 3… na ordem em que você escolher.</p>
     <div class="list" id="cartList"></div>
-    <div><label class="t" for="pdfName">Nome da lista</label><input id="pdfName" type="text" value="Lista de exercícios UFU"></div>
+    <div><label class="t" for="pdfName">Nome da lista</label><input id="pdfName" type="text" value="Lista de exercícios"></div>
     <label class="chip"><input type="checkbox" id="pdfGab" checked> Gabarito no final</label>
     <label class="chip"><input type="checkbox" id="pdfRes" checked> Resolução comentada no final</label>
     <label class="chip"><input type="checkbox" id="pdfSrc" checked> Mostrar a prova de origem</label>
@@ -442,7 +442,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1798304505';var K='bqufu-recarga-';
+<script>(function(){var V='1798304784';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -468,9 +468,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798304505"></script>
-<script src="../js/qtexto.js?v=1798304505"></script>
-<script src="../js/visor.js?v=1798304505"></script>
+<script src="../js/envio.js?v=1798304784"></script>
+<script src="../js/qtexto.js?v=1798304784"></script>
+<script src="../js/visor.js?v=1798304784"></script>
 <script src="/js/vendor/jspdf-2.5.1.umd.min.js"></script>
 <script src="/js/vendor/jszip-3.10.1.min.js"></script>
 <script>
@@ -934,7 +934,18 @@ function fTreeMuda(i){const D=MS.fDisc.sel,T=MS.fTop.sel,S=MS.fSub.sel,d=i.datas
   msLista(MS.fDisc);cascade();render();}
 $('fTree').addEventListener('click',e=>{const b=e.target.closest('[data-fab]');if(!b)return;const k=b.dataset.fab;FAB.has(k)?FAB.delete(k):FAB.add(k);fTreeDraw();});
 $('fTree').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]'))fTreeMuda(e.target);});
+/* Nome automático da lista (Prof. Jazz, 26/12/2026): uma banca só → "Lista ITA"; uma matéria só → "Lista de Física"; as duas coisas → "Lista de Física – ITA";
+   várias matérias de várias bancas → "Lista Sniper". Se o aluno digitar um nome, vale o dele (até esvaziar ou gerar outra lista). */
+let NOME_USR=false;
+const bancaN=o=>BANCAX[o.bc]||({I:'Inéditas',E:'ENEM',X:'ENEM',D:'ENEM',F:'FUVEST',P:'UNESP',C:'UNICAMP',R:'FAMERP',M:'FAMEMA',J:'UERJ',G:'UFMG',T:'ITA'})[o.bc]||'UFU';
+function nomeAuto(){const L=cart.map(id=>B.find(o=>o.i===id)).filter(Boolean);if(!L.length)return 'Lista de exercícios';
+  const b=uniq(L.map(bancaN)),d=uniq(L.map(o=>o.d));
+  if(d.length===1)return 'Lista de '+d[0]+(b.length===1?' – '+b[0]:'');
+  return b.length===1?(b[0]==='Inéditas'?'Lista de Inéditas':'Lista '+b[0]):'Lista Sniper';}
+$('pdfName').addEventListener('input',()=>{NOME_USR=!!$('pdfName').value.trim();});
+$('pdfName').addEventListener('blur',()=>{if(!NOME_USR)$('pdfName').value=nomeAuto();});
 function renderCart(){
+  if(!cart.length)NOME_USR=false;if(!NOME_USR)$('pdfName').value=nomeAuto();
   $('cartList').innerHTML=cart.map((id,n)=>{const o=B.find(x=>x.i===id);return `<div class="li"><b>${n+1}</b><span title="${esc(label(o)+' · '+o.s)}">${esc(o.d)} · ${esc(o.s)}</span><button aria-label="Subir" data-m="up" data-i="${id}">↑</button><button aria-label="Remover" data-m="rm" data-i="${id}">×</button></div>`}).join('');
   $('cartInfo').textContent=cart.length?`${cart.length} ${cart.length>1?'questões selecionadas':'questão selecionada'}.`:'Clique em “Adicionar à lista” nas questões. Elas saem numeradas 1, 2, 3… na ordem em que você escolher.';
   $('pdfBtn').disabled=!cart.length;$('docBtn').disabled=!cart.length;$('ltN').textContent=cart.length;$('resLista').disabled=!cart.length;$('finLista').disabled=!cart.length;
@@ -1009,7 +1020,7 @@ $('gGera').onclick=()=>{const n=+$('gQtd').value,msg=$('gerMsg');
   const ids=[...pega.F,...pega.M,...pega.D].map(o=>o.i);
   if(cart.length&&!confirm(`Sua lista atual tem ${cart.length} questão(ões). Trocar pela lista gerada?`))return;
   cart=ids;LIST_T=Date.now();try{localStorage.setItem(LK()+'-t',String(LIST_T));}catch(e){}
-  const dd=[...new Set([...GSEL].map(k=>k.split(SEP)[0]))],ts=[...new Set([...GSEL].map(k=>k.split(SEP)[1]))],nm=dd.length>1?dd.join(', ').replace(/, ([^,]*)$/,' e $1'):dd[0]+(ts.length===1?' – '+ts[0]:' – '+ts.length+' tópicos');$('pdfName').value='Lista de '+nm;
+  NOME_USR=false;
   renderCart();render(false);abaLado('ltL');
   $('cartInfo').textContent=`Lista gerada: ${ids.length} questões${ids.length<n?` (só havia ${ids.length} com esses filtros)`:''}.`;
   msg.textContent='';};
@@ -1215,7 +1226,8 @@ function toPng(im){const c=document.createElement('canvas');c.width=im.naturalWi
 let NOME_L=null;
 async function nomeLista(){if(NOME_L===null){try{const r=await SB.rpc('meu_nome');NOME_L=(r&&r.data)||'';}catch(e){NOME_L='';}}return NOME_L;}
 const NIVCOR={F:[27,153,105],M:[235,104,52],D:[214,55,60]},NIVHEX={F:'1B9969',M:'EB6834',D:'D6373C'},NIVNOME={F:'Fácil',M:'Média',D:'Difícil'};
-function temaLista(L){const T=[];L.forEach(o=>{if(!T.includes(o.t))T.push(o.t);});if(T.length===1){const S=[];L.forEach(o=>{if(o.s&&o.s!==o.t&&!S.includes(o.s))S.push(o.s);});if(S.length)return T[0]+': '+(S.length>4?S.slice(0,4).join(' · ')+' e mais '+(S.length-4):S.join(' · '));}return T.length>4?T.slice(0,4).join(' · ')+' e mais '+(T.length-4):T.join(' · ');}
+function temaLista(L){const DS=uniq(L.map(o=>o.d));if(DS.length>1){const G=DS.map(d=>[d,uniq(L.filter(o=>o.d===d).map(o=>o.t))]);return G.reduce((a,g)=>a+g[1].length,0)>12?DS.join(' · '):G.map(g=>g[0]+': '+g[1].join(', ')).join('  |  ');} /* várias matérias: os tópicos vão agrupados por matéria */
+  const T=[];L.forEach(o=>{if(!T.includes(o.t))T.push(o.t);});if(T.length===1){const S=[];L.forEach(o=>{if(o.s&&o.s!==o.t&&!S.includes(o.s))S.push(o.s);});if(S.length)return T[0]+': '+(S.length>4?S.slice(0,4).join(' · ')+' e mais '+(S.length-4):S.join(' · '));}return T.length>8?T.slice(0,8).join(' · ')+' e mais '+(T.length-8):T.join(' · ');}
 function assuntoQ(o,src){let t=(src?label(o).replace(/ · Q\d+$/,'')+' · ':'')+o.d+' · '+o.t;if(o.s&&o.s!==o.t&&(t+' · '+o.s).length<=95)t+=' · '+o.s;return t;}
 async function pdfFrame(title,info){info=info||{sub:'Banco de Questões',tag:'Análise',semCaixa:true};
   const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
@@ -1275,7 +1287,7 @@ async function desenhaResol(res){const h=qtextoHTML({x:res.r,img:res.img});if(!h
     return {c,k,cortes,HT};
   }finally{host.remove();}}
 async function makePdf(){
-  const name=($('pdfName').value.trim()||'Lista de exercícios UFU');const LQ=cart.map(id=>B.find(o=>o.i===id)).filter(Boolean);
+  const name=($('pdfName').value.trim()||nomeAuto());const LQ=cart.map(id=>B.find(o=>o.i===id)).filter(Boolean);
   const F=await pdfFrame(name,{sub:'Banco de Questões · '+LQ.length+' questões',tema:temaLista(LQ),nome:await nomeLista(),qtd:LQ.length+' questões',niv:$('pdfNiv').checked,src:$('pdfSrc').checked}),{doc,W,H,M,CW,TOP,BOT}=F;let y=F.y;
   const newPage=()=>{F.newPage();y=TOP;};
   for(let n=0;n<cart.length;n++){
@@ -1414,7 +1426,7 @@ function buildDocx(JSZip, tplBuf, titulo, questoes, op) {
 const docxBundles={};
 function docxBundle(k){return docxBundles[k]||(docxBundles[k]=sbJSON('docx/'+k+'.json').catch(e=>{delete docxBundles[k];throw e;}));}
 async function makeDocx(){
-  const name=($('pdfName').value.trim()||'Lista de exercícios UFU');
+  const name=($('pdfName').value.trim()||nomeAuto());
   const tpl=Uint8Array.from(atob((await sbJSON('modelo.json')).docx),c=>c.charCodeAt(0));
   const qs=[];
   for(let n=0;n<cart.length;n++){$('pdfMsg').textContent=`Montando questão ${n+1} de ${cart.length}…`;
@@ -1498,10 +1510,10 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798304505" defer></script>
-<script src="../js/menu.js?v=1798304505" defer></script>
-<script src="../js/impressao.js?v=1798304505" defer></script>
-<script src="../js/barras.js?v=1798304505" defer></script>
+<script src="../js/presenca.js?v=1798304784" defer></script>
+<script src="../js/menu.js?v=1798304784" defer></script>
+<script src="../js/impressao.js?v=1798304784" defer></script>
+<script src="../js/barras.js?v=1798304784" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
