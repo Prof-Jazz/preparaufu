@@ -1,0 +1,10 @@
+# Listas temáticas (reforço de assuntos com poucas questões)
+
+O Prof. Jazz manda, de vez em quando, um Word com questões de várias bancas sobre um assunto fraco no banco. Elas entram em `tematicas.json` (bucket), que cresce a cada lista: baixar o atual, acrescentar e regravar.
+
+- `bc` = código da banca, por extenso (`UECE`, `UEASIS`...). Nome mostrado: `BANCAX` em `bancodequestoes/index.html`; banca nova = nova chave ali. **Nome da banca sempre em MAIÚSCULAS.** O filtro ordena sozinho.
+- id: `L5-<BANCA><ano>-<nn>` (5 alternativas) ou `L4-...` (4). O Caderno de Erros usa o prefixo `L5-` para oferecer A–E. `<nn>` = sequência da banca naquele ano; conferir os ids já usados.
+- `p:""` (não são provas completas), `na` = nº de alternativas. Ficam FORA da Análise de Incidência, porque a seleção por assunto distorceria a estatística.
+- Pacote: `docx/tem_<DISC>_<assunto>.json` com `x`, `img` e `r`; print `q/<id>.jpg`; ids em `resolvidas.json`.
+- Antes de lançar: comparar com o banco e desprezar as repetidas (UFU, FAMERP etc.); discursivas não entram; classificar pelo conteúdo.
+- Resoluções: sempre texto próprio, no padrão da plataforma. As que vêm no arquivo servem só para conferir o gabarito.
