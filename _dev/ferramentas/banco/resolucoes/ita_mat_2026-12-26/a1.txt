@@ -1,0 +1,402 @@
+## T2027_01
+Em uma elipse de semieixos $a$ e $b$ e semidistância focal $c$, a excentricidade é $e=\frac{c}{a}$ e vale $b^{2}=a^{2}-c^{2}$. Como as duas elipses têm os mesmos focos, o valor de $c$ é o mesmo nas duas.
+Se a excentricidade de $E_{1}$ é o dobro da de $E_{2}$, com o mesmo $c$, então o semieixo maior de $E_{2}$ é o dobro do de $E_{1}$:
+= \frac{c}{a_{1}}=2\cdot\frac{c}{a_{2}} \Rightarrow a_{2}=2a_{1}
+A área é proporcional ao produto dos eixos e, portanto, ao produto $ab$. Como a área de $E_{2}$ é seis vezes a de $E_{1}$:
+= a_{2}b_{2}=6a_{1}b_{1} \Rightarrow 2a_{1}b_{2}=6a_{1}b_{1} \Rightarrow b_{2}=3b_{1}
+Agora escrevemos $b_{2}^{2}=9b_{1}^{2}$ em função de $a_{1}$ e $c$, usando $b_{2}^{2}=4a_{1}^{2}-c^{2}$ e $b_{1}^{2}=a_{1}^{2}-c^{2}$:
+= 4a_{1}^{2}-c^{2}=9(a_{1}^{2}-c^{2}) \Rightarrow 8c^{2}=5a_{1}^{2}
+Assim, a excentricidade de $E_{1}$ é
+= e_{1}=\frac{c}{a_{1}}=\sqrt{\frac{5}{8}}=\frac{\sqrt{10}}{4}
+O valor é menor que 1, como deve ser em uma elipse.
+## T2027_02
+A diagonal do quadrado de lado 10 mede $10\sqrt{2}$, e a distância do vértice $B$ até a diagonal $AC$ é metade disso, $5\sqrt{2}$. A reta $r$ é paralela a $AC$, está a 5 de distância dela e corta os lados que saem de $B$. Logo, a distância de $B$ até $r$ é
+= h=5\sqrt{2}-5=5(\sqrt{2}-1)
+Como $r$ é paralela à diagonal, o triângulo $BEF$ é retângulo em $B$ e isósceles, com ângulos de 45° em $E$ e $F$. A altura $h$ relativa à hipotenusa é também mediana, de modo que a hipotenusa mede $2h$ e cada cateto mede $h\sqrt{2}$.
+Em um triângulo retângulo, o raio da circunferência inscrita é a metade da diferença entre a soma dos catetos e a hipotenusa:
+= R=\frac{2h\sqrt{2}-2h}{2}=h(\sqrt{2}-1)=5(\sqrt{2}-1)^{2}
+Para chegar à forma das alternativas, basta observar que $2-\sqrt{2}=\sqrt{2}(\sqrt{2}-1)$ e, portanto, $(2-\sqrt{2})^{2}=2(\sqrt{2}-1)^{2}$. Então
+= R=\frac{5}{2}(2-\sqrt{2})^{2}
+## T2027_03
+O lado $AB$ é fixo; por isso, a área será máxima quando a altura relativa a ele, isto é, a distância de $C$ à reta $AB$, for a maior possível. O comprimento da base é
+= AB=\sqrt{2^{2}+4^{2}}=2\sqrt{5}
+A reta $AB$ passa pela origem e por $(2,\,4)$, logo sua equação é $2x-y=0$. A distância do centro $(4,\,0)$ da circunferência até essa reta vale
+= d=\frac{\abs{2\cdot 4-0}}{\sqrt{2^{2}+1^{2}}}=\frac{8}{\sqrt{5}}
+Como $\frac{8}{\sqrt{5}}>2$, a circunferência não toca a reta. O ponto da circunferência mais afastado da reta fica sobre a perpendicular que passa pelo centro, do lado oposto à reta, e sua distância é a do centro somada ao raio: $\frac{8}{\sqrt{5}}+2$.
+A maior área é, então,
+= S=\frac{1}{2}\cdot 2\sqrt{5}\left(\frac{8}{\sqrt{5}}+2\right)=8+2\sqrt{5}
+## T2027_04
+Na afirmação I, usamos as propriedades da transposta: $(BA)^{t}=A^{t}B^{t}$. Como $A^{t}=A^{-1}$ e $B^{t}=B$, temos $(I_{n}-BA)^{t}=I_{n}-A^{-1}B$. Multiplicando por $A$ à esquerda:
+= A(I_{n}-A^{-1}B)=A-AA^{-1}B=A-B
+A afirmação I é verdadeira.
+Na afirmação II, como $A$ e $B$ comutam, de $A^{2}=B^{2}$ segue que $(A-B)(A+B)=0$. No entanto, um produto de matrizes pode ser nulo sem que nenhum dos fatores seja nulo. Um contraexemplo é
+= A=\begin{bmatrix}1&0\\0&-1\end{bmatrix},\text{ }B=\begin{bmatrix}1&0\\0&1\end{bmatrix}
+Essas matrizes comutam e têm o mesmo quadrado, a identidade, mas $A\ne B$ e $A\ne -B$. A afirmação II é falsa.
+Na afirmação III, o produto $AB$ tem ordem $n$, mas os tamanhos intermediários importam. Tome $n=2$ e $m=1$: $A$ é uma coluna e $B$ é uma linha, e
+= AB=\begin{bmatrix}a\\b\end{bmatrix}\begin{bmatrix}c&d\end{bmatrix}=\begin{bmatrix}ac&ad\\bc&bd\end{bmatrix}
+cujo determinante é $abcd-abcd=0$, quaisquer que sejam os elementos. Nesse caso, $AB$ nunca é invertível, e a afirmação III, que se refere a quaisquer $n$ e $m$, é falsa. Só a I é verdadeira.
+## T2027_05
+Começamos pelas distribuições de pontos. O jogador $A$ faz $k$ pontos quando obtém $k-1$ coroas seguidas de uma cara, com probabilidade $\frac{1}{2^{k}}$, para $k\ge 1$. Em consequência, a probabilidade de $A$ fazer mais do que $k$ pontos é a de as $k$ primeiras moedas darem coroa, também $\frac{1}{2^{k}}$. O jogador $B$ faz 0, 1, 2 ou 3 pontos com probabilidades $\frac{1}{8}$, $\frac{3}{8}$, $\frac{3}{8}$ e $\frac{1}{8}$. O jogador $C$ faz 0 ou 3 pontos, cada um com probabilidade $\frac{1}{2}$.
+Afirmação I. Separando pelos pontos de $B$, a probabilidade de $A$ superar $B$ é
+= \frac{1}{8}\cdot 1+\frac{3}{8}\cdot\frac{1}{2}+\frac{3}{8}\cdot\frac{1}{4}+\frac{1}{8}\cdot\frac{1}{8}=\frac{8+12+6+1}{64}=\frac{27}{64}
+Como $\frac{27}{64}<\frac{32}{64}$, a afirmação I é falsa.
+Afirmação II. O empate só pode ocorrer com 1, 2 ou 3 pontos:
+= \frac{3}{8}\cdot\frac{1}{2}+\frac{3}{8}\cdot\frac{1}{4}+\frac{1}{8}\cdot\frac{1}{8}=\frac{12+6+1}{64}=\frac{19}{64}
+Esse valor é maior que $\frac{16}{64}$, isto é, maior que 25%. A afirmação II é verdadeira.
+Afirmação III. Se $C$ faz 3 pontos, $B$ não consegue superá-lo. Se $C$ faz 0, basta que $B$ faça ao menos um ponto. A probabilidade é
+= \frac{1}{2}\cdot\frac{7}{8}=\frac{7}{16}
+menor que 50%. A afirmação III é falsa, e apenas a II é verdadeira.
+## T2027_06
+Passamos as duas bases para a forma trigonométrica. Para a primeira, o módulo é
+= \sqrt{\frac{9}{16}+\frac{3}{16}}=\frac{\sqrt{12}}{4}=\frac{\sqrt{3}}{2}
+e a razão entre a parte imaginária e a real é $\frac{\sqrt{3}}{3}$, com as duas positivas, de modo que o argumento é $\frac{\pi}{6}$. O expoente $m$ vem do módulo de $z$:
+= \left(\frac{\sqrt{3}}{2}\right)^{m}=\frac{81}{256}=\frac{3^{4}}{2^{8}}=\left(\frac{\sqrt{3}}{2}\right)^{8} \Rightarrow m=8
+Para a segunda base, o módulo é $\sqrt{\frac{2}{4}+\frac{6}{4}}=\sqrt{2}$. O cosseno do argumento é $-\frac{1}{2}$ e o seno é $\frac{\sqrt{3}}{2}$, logo o argumento é $\frac{2\pi}{3}$. Do módulo de $w$:
+= (\sqrt{2})^{n}=16=(\sqrt{2})^{8} \Rightarrow n=8
+Pela fórmula de De Moivre, os argumentos ficam multiplicados pelos expoentes, e o argumento do produto é a soma dos argumentos:
+= 8\cdot\frac{\pi}{6}+8\cdot\frac{2\pi}{3}=\frac{4\pi}{3}+\frac{16\pi}{3}=\frac{20\pi}{3}
+Descontando três voltas completas, $\frac{20\pi}{3}-6\pi=\frac{2\pi}{3}$, que é um argumento de $zw$.
+## T2027_07
+Antes de simplificar, observamos as condições de existência: $\cos(x)\ne 1$, por causa do denominador, e $\cos(x)\ne -1$, para que $\tg\left(\frac{x}{2}\right)$ exista. Em conjunto, elas significam que $\sen(x)\ne 0$.
+Como $\sen^{2}(x)=(1-\cos(x))(1+\cos(x))$, a fração se reduz a $1+\cos(x)$. Além disso, pelas fórmulas do arco duplo, $\tg\left(\frac{x}{2}\right)=\frac{\sen(x)}{1+\cos(x)}$. O primeiro membro fica
+= (1+\cos(x))\cdot\frac{\sen(x)}{1+\cos(x)}=\sen(x)
+A equação se torna $\sen(x)=1-\sen(x)-\cos(x)$, isto é,
+= 2\sen(x)=1-\cos(x)
+Dividindo por $\sen(x)$, que não é zero, aparece no segundo membro outra expressão conhecida da tangente do arco metade:
+= \frac{1-\cos(x)}{\sen(x)}=2 \Rightarrow \tg\left(\frac{x}{2}\right)=2
+Portanto,
+= \frac{x}{2}=\text{arctg}(2)+k\pi \Rightarrow x=2\text{ arctg}(2)+2k\pi, \; k\in\Z
+Esses valores respeitam as condições de existência, pois $\tg\left(\frac{x}{2}\right)=2$ garante $\sen(x)\ne 0$.
+## T2027_08
+A afirmação I é falsa. A função identidade, $f(x)=x$, satisfaz $f(f(x))=f(x)$ para todo $x$ real e não é constante.
+A afirmação II é verdadeira. Para a injetividade, suponha $f(a)=f(b)$. Aplicando $f$ aos dois lados, $f(f(a))=f(f(b))$, ou seja, $2a-7=2b-7$, e portanto $a=b$. Para a sobrejetividade, dado um número real $y$, tomamos $x=\frac{y+7}{2}$ e obtemos
+= f(f(x))=2\cdot\frac{y+7}{2}-7=y
+Assim, $y$ é a imagem do número $f(x)$. Todo real é imagem de algum elemento, e $f$ é bijetora.
+A afirmação III também é verdadeira. Como a igualdade vale para todo $x$, podemos trocar $x$ por $-x$ e formar um sistema nas incógnitas $f(x)$ e $f(-x)$:
+= \begin{cases}f(x)+2f(-x)=x+1\\2f(x)+f(-x)=-x+1\end{cases}
+Multiplicando a segunda equação por 2 e subtraindo a primeira, eliminamos $f(-x)$:
+= 3f(x)=-3x+1 \Rightarrow f(x)=-x+\frac{1}{3}
+que é uma função afim. São verdadeiras apenas as afirmações II e III.
+## T2027_09
+Afirmação I. Para verificar se sempre há quatro elementos de soma até 220, olhamos os quatro menores elementos de $S$. A soma deles é a maior possível quando $S$ é formado pelos nove maiores números disponíveis, de 52 a 60, e mesmo nesse caso vale
+= 52+53+54+55=214\le 220
+Portanto, a afirmação I é verdadeira.
+Afirmação II. Se $A$ e seu complementar em $S$ tivessem a mesma soma, a soma de todos os elementos de $S$ seria par. Tomando $S=\{1,\,2,\,3,\,4,\,5,\,6,\,7,\,8,\,9\}$, a soma é 45, ímpar, e a divisão é impossível. A afirmação II é falsa.
+Afirmação III. Aqui funciona o princípio da casa dos pombos. O número de subconjuntos não vazios de $S$ é
+= 2^{9}-1=511
+A soma dos elementos de cada um deles é um número inteiro entre 1 e, no máximo,
+= 52+53+\ldots+60=9\cdot 56=504
+Há 511 subconjuntos e no máximo 504 somas possíveis; logo, dois subconjuntos distintos e não vazios têm necessariamente a mesma soma. A afirmação III é verdadeira. São verdadeiras apenas I e III.
+## T2027_10
+O primeiro passo é descobrir o grau de $p$. Se $p$ tem grau $n$, então $p(p(x))$ tem grau $n^{2}$ e $p(x^{3})$ tem grau $3n$. Quando $n\ne 3$, esses graus são diferentes e o grau da diferença é o maior deles; nenhum valor de $n$ torna $n^{2}$ ou $3n$ igual a 8. Portanto $n=3$: os dois polinômios têm grau 9, e os termos de grau 9 precisam se cancelar.
+Sendo $a$ o coeficiente dominante de $p$, o de $p(p(x))$ é $a\cdot a^{3}=a^{4}$ e o de $p(x^{3})$ é $a$. O cancelamento exige $a^{4}=a$ e, como $a$ é real e não nulo, $a=1$.
+Os coeficientes são reais e $1+i$ é raiz, logo $1-i$ também é. O fator correspondente é
+= (x-1-i)(x-1+i)=(x-1)^{2}+1=x^{2}-2x+2
+Assim, $p(x)=(x^{2}-2x+2)(x-r)$, em que $r$ é a raiz real. De $p(1)=-1$ vem
+= 1\cdot(1-r)=-1 \Rightarrow r=2
+Logo $p(x)=(x^{2}-2x+2)(x-2)=x^{3}-4x^{2}+6x-4$. Nele, o termo de grau 8 de $p(p(x))$ é $-12x^{8}$ e não aparece em $p(x^{3})$, o que confirma o grau 8 da diferença. Por fim,
+= p(-1)=(1+2+2)(-1-2)=-15
+## T2027_11
+Sejam $AB$ e $CD$ as arestas opostas de medida 2, e $\sqrt{3}$ a medida das outras quatro. Chamamos de $M$ o ponto médio de $AB$. Os triângulos $ABC$ e $ABD$ são isósceles de base $AB$, então $CM$ e $DM$ são alturas deles, e
+= CM=DM=\sqrt{(\sqrt{3})^{2}-1^{2}}=\sqrt{2}
+Como $AB$ é perpendicular a $CM$ e a $DM$, a aresta $AB$ é perpendicular ao plano $CDM$. Esse plano divide o tetraedro em duas pirâmides de base $CDM$, com alturas $AM$ e $BM$, cuja soma é $AB=2$.
+O triângulo $CDM$ é isósceles, com lados $\sqrt{2}$, $\sqrt{2}$ e base $CD=2$. Sua altura relativa a $CD$ é
+= \sqrt{(\sqrt{2})^{2}-1^{2}}=1
+e sua área é $\frac{2\cdot 1}{2}=1$. O volume do tetraedro é a soma dos volumes das duas pirâmides:
+= V=\frac{1}{3}\cdot 1\cdot(AM+BM)=\frac{1}{3}\cdot 1\cdot 2=\frac{2}{3}
+## T2027_12
+Como as quatro raízes são inteiras e o coeficiente dominante é 1, podemos escrever $p(x)=(x-r_{1})(x-r_{2})(x-r_{3})(x-r_{4})$, com produto das raízes igual a $-21$.
+Para todo $n$ que não é múltiplo de 5, $p(n)$ deve ser múltiplo de 5. Como 5 é primo, algum fator $n-r_{i}$ deve ser múltiplo de 5, ou seja, alguma raiz deve deixar o mesmo resto que $n$ na divisão por 5. Os restos possíveis de $n$ são 1, 2, 3 e 4; como há exatamente quatro raízes, elas deixam restos 1, 2, 3 e 4, um para cada uma.
+O produto das raízes tem módulo $21=3\cdot 7$, então os módulos das raízes são 1, 1, 1 e 21 ou 1, 1, 3 e 7. No primeiro caso, os números $\pm 1$ e $\pm 21$ só deixam restos 1 ou 4, o que não serve. No segundo, os restos de 1 e de $-1$ são 1 e 4, e as raízes de módulo 1 devem ser $1$ e $-1$. As outras duas devem dar restos 2 e 3 e ter produto positivo, para que o total seja $-21$: podem ser 3 e 7 (restos 3 e 2) ou $-3$ e $-7$ (restos 2 e 3).
+Com 3 e 7:
+= p(x)=(x^{2}-1)(x^{2}-10x+21)=x^{4}-10x^{3}+20x^{2}+10x-21
+Com $-3$ e $-7$, só mudam os sinais de $a$ e $c$. Nos dois casos,
+= a^{2}+b^{2}+c^{2}=100+400+100=600
+## T2026_01
+Escrevemos $w$ na forma trigonométrica, com módulo $r>0$ e argumento $\frac{\pi}{6}$:
+= w=\frac{r\sqrt{3}}{2}+\frac{r}{2}i
+Como $z=w-2\sqrt{3}$, temos $z=\left(\frac{r\sqrt{3}}{2}-2\sqrt{3}\right)+\frac{r}{2}i$. A condição $\abs{z}=2\sqrt{3}$ equivale a $\abs{z}^{2}=12$:
+= \left(\frac{r\sqrt{3}}{2}-2\sqrt{3}\right)^{2}+\frac{r^{2}}{4}=12
+Desenvolvendo, $\frac{3r^{2}}{4}-6r+12+\frac{r^{2}}{4}=12$, isto é,
+= r^{2}-6r=0 \Rightarrow r=6
+pois $r=0$ daria $w=0$, o que o enunciado exclui. A parte real de $z$ é, então,
+= \frac{6\sqrt{3}}{2}-2\sqrt{3}=\sqrt{3}
+Geometricamente, $z$, $w$ e a origem formam um triângulo isósceles, com dois lados de medida $2\sqrt{3}$ e base $\abs{w}=6$.
+## T2026_02
+A ideia é escrever os logaritmandos em função de 5 e 7. Temos $13,72=\frac{1372}{100}=\frac{2^{2}\cdot 7^{3}}{2^{2}\cdot 5^{2}}=\frac{7^{3}}{5^{2}}$ e $6125=5^{3}\cdot 7^{2}$.
+Chamando $x=\log_{45}5$ e $y=\log_{45}7$, as informações dadas formam o sistema
+= \begin{cases}3y-2x=0,6880\\2y+3x=2,2908\end{cases}
+Para eliminar $x$, multiplicamos a primeira equação por 3 e a segunda por 2:
+= \begin{cases}9y-6x=2,0640\\4y+6x=4,5816\end{cases}
+Somando membro a membro:
+= 13y=6,6456 \Rightarrow y=0,5112
+Portanto, $\log_{45}7\approx 0,5112$. O valor é coerente, pois 7 está um pouco acima de $\sqrt{45}\approx 6,7$, cujo logaritmo na base 45 é 0,5.
+## T2026_03
+Afirmação I. Trocando $i$ por $j$, a expressão $1+(1-i)(1-j)$ não se altera, porque a ordem dos fatores não muda o produto. Logo $a_{ij}=a_{ji}$, a matriz é simétrica, e a afirmação é verdadeira.
+Afirmação II. Em uma linha $i$ fixa, a diferença entre dois elementos consecutivos é
+= a_{i(j+1)}-a_{ij}=(1-i)(1-j-1)-(1-i)(1-j)=i-1
+Essa diferença não depende de $j$; portanto, cada linha é uma progressão aritmética de razão $i-1$ (na primeira linha, constante, a razão é zero). A afirmação é verdadeira.
+Afirmação III. Pela simetria, as colunas também são progressões aritméticas. Em particular, em cada coluna, o segundo elemento é a média aritmética entre o primeiro e o terceiro, o que significa que as três primeiras linhas satisfazem
+= L_{1}+L_{3}=2L_{2}
+Uma linha é combinação linear de outras, então $\det(A)=0$ e a matriz é singular. A afirmação é verdadeira, e as três estão corretas.
+## T2026_04
+Tomando o módulo dos dois lados de $iz^{2}=2\overline{z}$, e lembrando que $\abs{i}=1$ e $\abs{\overline{z}}=\abs{z}$, obtemos
+= \abs{z}^{2}=2\abs{z} \Rightarrow \abs{z}=2
+já que $z\ne 0$. Agora multiplicamos a equação por $z$, para usar $z\cdot\overline{z}=\abs{z}^{2}=4$:
+= iz^{3}=2z\overline{z}=8 \Rightarrow z^{3}=\frac{8}{i}=-8i
+Assim, as soluções não nulas são as três raízes cúbicas de $-8i$. Todas têm módulo 2 e estão igualmente espaçadas, de 120° em 120°, sobre a circunferência de centro na origem. O polígono é, portanto, um triângulo equilátero inscrito em uma circunferência de raio $R=2$.
+O lado desse triângulo é $R\sqrt{3}=2\sqrt{3}$, e a área é
+= S=\frac{(2\sqrt{3})^{2}\sqrt{3}}{4}=\frac{12\sqrt{3}}{4}=3\sqrt{3}
+## T2026_05
+Os lados dos dois triângulos grandes se cortam em três partes iguais. Por isso, o hexagrama pode ser dividido em 12 triângulos equiláteros iguais, de lado $\ell$: 6 formam o hexágono central e 6 são as pontas da estrela.
+A área total determina $\ell$:
+= 12\cdot\frac{\ell^{2}\sqrt{3}}{4}=25\sqrt{3} \Rightarrow \ell^{2}=\frac{25}{3}
+O segmento que vai do centro da circunferência até uma das pontas da estrela atravessa dois desses triângulos, um do hexágono e outro da ponta, passando pela altura de cada um. Logo, o raio é o dobro da altura do triângulo pequeno:
+= R=2\cdot\frac{\ell\sqrt{3}}{2}=\ell\sqrt{3} \Rightarrow R^{2}=3\ell^{2}=25
+O quadrado inscrito tem diagonal igual ao diâmetro, $2R$, e sua área é a metade do quadrado da diagonal:
+= \frac{(2R)^{2}}{2}=2R^{2}=50 \text{ cm}^{2}
+## T2026_07
+Os elementos de $A$ são o cosseno e o seno de 30°, dispostos como na matriz de rotação:
+= A=\begin{bmatrix}\cos 30°&-\sen 30°\\\sen 30°&\cos 30°\end{bmatrix}
+Multiplicar um vetor coluna por $A$ equivale a girá-lo 30° no sentido anti-horário; multiplicar por $A^{31}$ equivale a girá-lo $31\cdot 30°=930°$. Como $930°=2\cdot 360°+210°$, trata-se de um giro de 210°.
+A matriz $B$ representa o vetor de módulo 1 que forma 45° com o eixo horizontal, pois $\cos 45°=\sen 45°=\frac{\sqrt{2}}{2}$. Depois do giro, o vetor forma um ângulo de $45°+210°=255°$:
+= A^{31}B=\begin{bmatrix}\cos 255°\\\sen 255°\end{bmatrix}=\begin{bmatrix}-\cos 75°\\-\sen 75°\end{bmatrix}
+Pelas fórmulas da adição, com $75°=45°+30°$:
+= \cos 75°=\frac{\sqrt{6}-\sqrt{2}}{4}=\frac{\sqrt{2}}{4}(\sqrt{3}-1)
+= \sen 75°=\frac{\sqrt{6}+\sqrt{2}}{4}=\frac{\sqrt{2}}{4}(\sqrt{3}+1)
+Logo, os elementos de $A^{31}B$ são $-\frac{\sqrt{2}}{4}(\sqrt{3}-1)$ e $-\frac{\sqrt{2}}{4}(1+\sqrt{3})$.
+## T2026_08
+A igualdade $p(2+x)=-p(2-x)$ diz que o gráfico de $p$ é simétrico em relação ao ponto $(2,\,0)$. Fazendo $x=0$, obtemos $p(2)=-p(2)$, ou seja, $p(2)=0$: o número 2 é raiz.
+Além disso, se $2+r$ é raiz, então $p(2-r)=-p(2+r)=0$, e $2-r$ também é raiz. Como as três raízes são reais, elas são $2$, $2+r$ e $2-r$, com $r$ real. O coeficiente dominante é 1, portanto
+= p(x)=(x-2)(x-2-r)(x-2+r)=(x-2)\left[(x-2)^{2}-r^{2}\right]
+Calculando em $x=0$:
+= p(0)=-2(4-r^{2})=2r^{2}-8
+Como $r^{2}\ge 0$, o menor valor possível é $-8$. Ele é atingido quando $r=0$, isto é, para $p(x)=(x-2)^{3}$, que satisfaz todas as condições do enunciado.
+## T2026_09
+A reta $r$ tem coeficiente angular $-\frac{3}{4}$. Se $m$ é o coeficiente angular de $t$ e o ângulo entre as retas é 45°, então
+= \abs{\frac{m+\frac{3}{4}}{1-\frac{3}{4}m}}=1 \Rightarrow m=\frac{1}{7} \text{ ou } m=-7
+Como $m$ é negativo, $m=-7$. Escrevemos $t$ como $y=-7x+k$ e impomos a tangência com a parábola, isto é, que a equação $x^{2}+x+6=-7x+k$ tenha raiz dupla:
+= x^{2}+8x+6-k=0,\text{ }\Delta=64-4(6-k)=0 \Rightarrow k=-10
+A raiz dupla é $x=-4$, e o ponto de tangência é $A=(-4,\,18)$. Substituindo $y=-7x-10$ na equação de $r$:
+= 3x+4(-7x-10)=-15 \Rightarrow -25x=25 \Rightarrow x=-1
+Logo $B=(-1,\,-3)$. O vértice da parábola tem abscissa $-\frac{1}{2}$ e ordenada $\frac{1}{4}-\frac{1}{2}+6=\frac{23}{4}$, ou seja, $V=\left(-\frac{1}{2},\,\frac{23}{4}\right)$.
+A partir de $A$, os vetores dos lados são $\vec{AB}=(3,\,-21)$ e $\vec{AV}=\left(\frac{7}{2},\,-\frac{49}{4}\right)$. A área é a metade do módulo do determinante formado por eles:
+= S=\frac{1}{2}\abs{3\cdot\left(-\frac{49}{4}\right)+21\cdot\frac{7}{2}}=\frac{1}{2}\cdot\frac{147}{4}=\frac{147}{8}
+## T2026_10
+Na segunda equação, os dois termos são inversos um do outro e positivos, pois $x$ e $y$ estão no primeiro quadrante. Chamando $u=\frac{\sen(y)}{\cos(x)}$:
+= u+\frac{1}{u}=2 \Rightarrow (u-1)^{2}=0 \Rightarrow u=1
+Logo $\sen(y)=\cos(x)$ e, no primeiro quadrante, $x+y=\frac{\pi}{2}$.
+Na primeira equação, usamos $\tg\left(\frac{y}{2}\right)=\frac{1-\cos(y)}{\sen(y)}$. O primeiro membro fica
+= \frac{\sen(y)}{\cos(y)}\cdot\frac{1-\cos(y)}{\sen(y)}=\frac{1-\cos(y)}{\cos(y)}
+Como o segundo membro é $\frac{\cos(2x)}{\cos(y)}$, resulta $1-\cos(y)=\cos(2x)$. Escrevemos $\cos(2x)$ em função de $y$, com $\cos(x)=\sen(y)$:
+= \cos(2x)=2\cos^{2}(x)-1=2\sen^{2}(y)-1=1-2\cos^{2}(y)
+Então $1-\cos(y)=1-2\cos^{2}(y)$, ou seja, $\cos(y)(2\cos(y)-1)=0$. No intervalo dado, $\cos(y)\ne 0$, e portanto $\cos(y)=\frac{1}{2}$, de onde $y=\frac{\pi}{3}$ e $x=\frac{\pi}{6}$.
+A solução é única, e o produto dos valores é
+= \frac{\pi}{6}\cdot\frac{\pi}{3}=\frac{\pi^{2}}{18}
+## T2026_11
+Uma bijeção de $A$ em $A$ é uma permutação dos oito elementos, e o total delas é $8!=40320$. As condições tratam apenas da ordem em que aparecem os valores de $F(1)$, $F(5)$ e $F(3)$, de um lado, e de $F(7)$ e $F(2)$, de outro.
+Considere um grupo de bijeções que só diferem pela troca entre si dos valores de $F(1)$, $F(5)$ e $F(3)$. São $3!=6$ arranjos, todos igualmente presentes no total, e só um deles satisfaz $F(1)<F(5)<F(3)$. Da mesma forma, dos $2!=2$ arranjos de $F(7)$ e $F(2)$, só um satisfaz $F(7)<F(2)$.
+Os dois grupos de elementos não têm nada em comum, de modo que as condições são independentes, e a quantidade pedida é
+= \frac{8!}{3!\cdot 2!}=\frac{40320}{12}=3360
+O mesmo resultado sai por escolha direta: três valores para $F(1)$, $F(5)$ e $F(3)$, em $\binom{8}{3}=56$ modos; dois para $F(7)$ e $F(2)$, em $\binom{5}{2}=10$ modos; e os três restantes, em $3!=6$ modos, com $56\cdot 10\cdot 6=3360$.
+## T2026_12
+O centro da circunferência $C_{k}$ é $(r_{k},\,mr_{k})$, e seu raio é $r_{k}$. Todos os centros estão na reta $y=mx$. A distância entre dois centros consecutivos é
+= \sqrt{(r_{k+1}-r_{k})^{2}+m^{2}(r_{k+1}-r_{k})^{2}}=(r_{k+1}-r_{k})\sqrt{m^{2}+1}
+pois a sequência é crescente. Para que as circunferências sejam tangentes externamente, essa distância deve ser igual à soma dos raios:
+= (r_{k+1}-r_{k})\sqrt{m^{2}+1}=r_{k+1}+r_{k}
+Dividindo por $r_{k}$ e usando $r_{k+1}=q\cdot r_{k}$:
+= (q-1)\sqrt{m^{2}+1}=q+1 \Rightarrow q=\frac{\sqrt{m^{2}+1}+1}{\sqrt{m^{2}+1}-1}
+Multiplicamos o numerador e o denominador por $\sqrt{m^{2}+1}+1$. O denominador passa a ser $(m^{2}+1)-1=m^{2}$, e então
+= q=\frac{(\sqrt{m^{2}+1}+1)^{2}}{m^{2}}=\left(\frac{\sqrt{m^{2}+1}+1}{m}\right)^{2}
+Esse valor é maior que 1, de acordo com a progressão crescente.
+## T2025_01
+Calculamos primeiro $z^{2}=(a+2i)^{2}=(a^{2}-4)+4ai$. No plano de Argand-Gauss, os vértices do triângulo são $P=(1,\,0)$, $Q=(a,\,2)$ e $R=(a^{2}-4,\,4a)$.
+A partir de $P$, os vetores dos lados são $\vec{PQ}=(a-1,\,2)$ e $\vec{PR}=(a^{2}-5,\,4a)$. A área é a metade do módulo do determinante:
+= D=\begin{vmatrix}a-1&2\\a^{2}-5&4a\end{vmatrix}=4a(a-1)-2(a^{2}-5)=2a^{2}-4a+10
+Esse trinômio tem discriminante $16-80<0$ e é sempre positivo, o que dispensa o módulo. Impondo área 200:
+= \frac{2a^{2}-4a+10}{2}=200 \Rightarrow a^{2}-2a-195=0
+As raízes têm soma 2 e produto $-195$, logo são 15 e $-13$. Como $a$ é positivo, $a=15$.
+## T2025_02
+Em qualquer poliedro, cada aresta pertence a exatamente duas faces. Por isso, a soma dos números de lados das faces é o dobro do número de arestas.
+Afirmação I. Com 3 faces triangulares e $q$ faces quadrangulares, teríamos
+= 2A=3\cdot 3+4q=9+4q
+O segundo membro é ímpar, e o primeiro é par. Esse poliedro não existe, e a afirmação é falsa.
+Afirmação II. Partimos de um tetraedro, com 4 vértices, 6 arestas e 4 faces, e escavamos uma de suas faces: essa face é trocada por três triângulos, que se encontram em um novo vértice situado no interior do tetraedro. O número de vértices passa a 5, o de arestas a $6+3=9$ e o de faces a $4-1+3=6$. O sólido tem uma reentrância e, por isso, não é convexo. A afirmação é verdadeira.
+Afirmação III. Os números dados satisfazem a relação de Euler, pois $7-16+11=2$, mas isso não basta. Cada face tem no mínimo 3 lados, então seria necessário
+= 2A\ge 3F \Rightarrow 32\ge 33
+o que é falso. O poliedro não existe, e a afirmação é falsa. Apenas a II é correta.
+## T2025_03
+Em vez de desenvolver as potências, vale observar os expoentes. O termo geral de $\left(x+\frac{1}{x}\right)^{6}$ é
+= \binom{6}{k}x^{6-k}\left(\frac{1}{x}\right)^{k}=\binom{6}{k}x^{6-2k}
+e, portanto, só há expoentes pares. O termo geral de $\left(x-\frac{2}{x}\right)^{5}$ é
+= \binom{5}{j}x^{5-j}\left(-\frac{2}{x}\right)^{j}=\binom{5}{j}(-2)^{j}x^{5-2j}
+e só há expoentes ímpares.
+Cada termo do produto resulta de um termo da primeira expansão multiplicado por um da segunda, com expoente
+= (6-2k)+(5-2j)=11-2(k+j)
+que é sempre ímpar. O expoente zero, que daria o termo independente, nunca ocorre. Logo, não há termo sem $x$ na expansão, e o termo independente é 0.
+## T2025_04
+A função $g$ é calculada em $x^{2}$, e, para $x>0$, valores diferentes de $x$ dão valores diferentes de $x^{2}$. Já a expressão $2x^{2}-x+1$, em que $f$ é calculada, é um trinômio do 2º grau, com vértice em $x=\frac{1}{4}$, e por isso assume o mesmo valor em pontos simétricos em relação a $\frac{1}{4}$.
+Basta escolher dois desses pontos, ambos positivos, isto é, dois números com soma $\frac{1}{2}$. Tomando $x=\frac{1}{6}$ e $x=\frac{1}{3}$:
+= 2\cdot\frac{1}{36}-\frac{1}{6}+1=\frac{8}{9} \text{ e } 2\cdot\frac{1}{9}-\frac{1}{3}+1=\frac{8}{9}
+Pela igualdade dada, então,
+= g\left(\frac{1}{36}\right)=f\left(\frac{8}{9}\right)=g\left(\frac{1}{9}\right)
+Dois números diferentes, $\frac{1}{36}$ e $\frac{1}{9}$, têm a mesma imagem por $g$. Portanto, qualquer que seja a função $f$, podemos afirmar que $g$ não é injetora. Nada semelhante pode ser garantido sobre a sobrejetividade ou sobre $f$, porque a igualdade não fixa essas propriedades.
+## T2025_05
+Da definição, $S_{n}=b_{n+1}-b_{1}$. Subtraindo $S_{n-1}=b_{n}-b_{1}$, obtemos a relação entre as sequências, que vale também para $n=1$:
+= a_{n}=b_{n+1}-b_{n}
+Afirmação I. Se $(b_{n})$ é uma PG de razão $q$, então $b_{n}=b_{1}q^{n-1}$ e
+= a_{n}=b_{1}q^{n}-b_{1}q^{n-1}=b_{1}(q-1)q^{n-1}
+Essa é a forma do termo geral de uma PG de razão $q$ e primeiro termo $b_{1}(q-1)$. A afirmação é verdadeira. (Se $q=1$, a sequência $(a_{n})$ é nula, que também satisfaz a definição $a_{n+1}=q\cdot a_{n}$.)
+Afirmação II. A sequência constante $a_{n}=1$ é uma PG de razão 1. Com $b_{1}=1$, a relação $b_{n+1}=b_{n}+1$ dá $b_{n}=n$, isto é, 1, 2, 3, …, que não é uma PG. A afirmação é falsa.
+Afirmação III. A sequência $a_{n}=n$ é uma PA de razão 1. As somas parciais são $S_{1}=1$, $S_{2}=3$, $S_{3}=6$, com diferenças 2 e 3, e não formam uma PA. A afirmação é falsa. Apenas a I é correta.
+## T2025_06
+Com a substituição $y=3^{x}$, em que $y>0$, a equação se torna do 2º grau:
+= y^{2}-(3a+4)y+2a^{2}+9a-5=0
+O termo independente pode ser fatorado: $2a^{2}+9a-5=(2a-1)(a+5)$. Além disso, $(2a-1)+(a+5)=3a+4$, exatamente a soma das raízes. Portanto, as raízes são
+= y_{1}=2a-1 \text{ e } y_{2}=a+5
+Cada valor positivo de $y$ corresponde a um único $x=\log_{3}y$, e valores negativos ou nulos não dão solução. Para haver duas soluções reais distintas, as duas raízes devem ser positivas e diferentes entre si.
+A condição $2a-1>0$ dá $a>\frac{1}{2}$, e nesse caso $a+5>0$ já está garantido. As raízes são iguais quando $2a-1=a+5$, isto é, $a=6$, valor que deve ser excluído. O conjunto procurado é
+= \left(\frac{1}{2},\,\infty\right)∖\{6\}
+## T2025_07
+Resolvemos primeiro o sistema I. Subtraindo a primeira equação da segunda, obtemos $y-2z=1$; subtraindo o dobro da primeira da terceira, obtemos $-y+2z=-1$, que é a mesma informação. O sistema é, portanto, possível e indeterminado, com
+= y=1+2z \text{ e } x=1-y-z=-3z
+As soluções são os ternos $(-3z,\,1+2z,\,z)$, com $z$ real. Para que os sistemas sejam equivalentes, todos eles devem satisfazer o sistema II. Na segunda equação:
+= -3z+m(1+2z)+nz=5 \Rightarrow m+(2m+n-3)z=5
+Como isso vale para todo $z$, temos $m=5$ e $2m+n-3=0$, de onde $n=-7$. O segundo membro da terceira equação é, então, $3m+2n=15-14=1$. Substituindo a solução geral nela:
+= -3kz+(1+2z)-z=1 \Rightarrow (1-3k)z=0
+Para que a igualdade valha para todo $z$, é preciso que $1-3k=0$, isto é, $k=\frac{1}{3}$. Com esses valores, as duas primeiras equações do sistema II já determinam as mesmas soluções do sistema I, e a equivalência se confirma.
+## T2025_08
+Para que $f$ esteja definida, o radicando deve ser maior ou igual a zero e o denominador, diferente de zero. O numerador se fatora por agrupamento, com $\sen(2x)=2\sen(x)\cos(x)$:
+= 4\sen(x)\cos(x)+2\sen(x)-2\cos(x)-1=(2\sen(x)-1)(2\cos(x)+1)
+O denominador é $8(\cos(2x)+1)=16\cos^{2}(x)$, que é positivo sempre que $\cos(x)\ne 0$. Assim, as condições são $\cos(x)\ne 0$ e
+= (2\sen(x)-1)(2\cos(x)+1)\ge 0
+No intervalo $[-\pi,\,2\pi]$, o fator $2\sen(x)-1$ é não negativo somente em $\left[\frac{\pi}{6},\,\frac{5\pi}{6}\right]$, e o fator $2\cos(x)+1$ é não positivo somente em $\left[-\pi,\,-\frac{2\pi}{3}\right]$ e em $\left[\frac{2\pi}{3},\,\frac{4\pi}{3}\right]$.
+Os dois fatores são não negativos em $\left[\frac{\pi}{6},\,\frac{2\pi}{3}\right]$, de onde se retira $\frac{\pi}{2}$, que anula o cosseno; restam trechos de comprimento $\frac{\pi}{3}$ e $\frac{\pi}{6}$. Os dois são não positivos em $\left[-\pi,\,-\frac{2\pi}{3}\right]$, de comprimento $\frac{\pi}{3}$, e em $\left[\frac{5\pi}{6},\,\frac{4\pi}{3}\right]$, de comprimento $\frac{\pi}{2}$.
+O maior intervalo aberto é, portanto, $\left(\frac{5\pi}{6},\,\frac{4\pi}{3}\right)$, e
+= a+b=\frac{5\pi}{6}+\frac{4\pi}{3}=\frac{13\pi}{6}
+## T2025_10
+Se $r$ é raiz comum de $p$ e $q$, então $r$ também é raiz de qualquer combinação do tipo $p(x)-k(x)\cdot q(x)$. A ideia é usar isso para baixar o grau. Primeiro eliminamos o termo de grau 5:
+= p(x)-x\cdot q(x)=x^{4}-x^{3}-5x^{2}+15x-18
+Em seguida, subtraímos $q(x)$, o que elimina os termos de graus 4 e 3:
+= (x^{4}-x^{3}-5x^{2}+15x-18)-(x^{4}-x^{3}+5x-3)=-5x^{2}+10x-15
+A raiz comum deve anular essa expressão, isto é, satisfazer $x^{2}-2x+3=0$:
+= x=\frac{2\pm\sqrt{4-12}}{2}=1\pm\sqrt{2}i
+Para confirmar que são mesmo raízes comuns, basta ver que $q(x)=(x^{2}-2x+3)(x^{2}+x-1)$; como $p(x)=(x+1)\cdot q(x)-5(x^{2}-2x+3)$, o fator também divide $p(x)$. Entre as alternativas, a raiz comum é $1+\sqrt{2}i$.
+## T2025_11
+Na elipse, $a=2$ e $b=1$, logo $c=\sqrt{4-1}=\sqrt{3}$, e os focos comuns são $(-\sqrt{3},\,0)$ e $(\sqrt{3},\,0)$.
+O ponto $P$ está na reta $y=\frac{\sqrt{3}}{6}x$. Substituindo na equação da elipse:
+= \frac{x^{2}}{4}+\frac{3x^{2}}{36}=1 \Rightarrow \frac{x^{2}}{3}=1 \Rightarrow x=\sqrt{3}
+e $y=\frac{\sqrt{3}}{6}\cdot\sqrt{3}=\frac{1}{2}$. Assim, $P=\left(\sqrt{3},\,\frac{1}{2}\right)$ está exatamente acima do foco da direita, a uma distância $\frac{1}{2}$ dele.
+Pela definição de elipse, a soma das distâncias de $P$ aos focos é $2a=4$. A distância ao foco da esquerda é, então, $4-\frac{1}{2}=\frac{7}{2}$.
+Pela definição de hipérbole, a diferença dessas distâncias é o eixo real de $H$, que chamamos de $2a'$:
+= 2a'=\frac{7}{2}-\frac{1}{2}=3 \Rightarrow a'=\frac{3}{2}
+Como a semidistância focal também é $\sqrt{3}$, a excentricidade de $H$ é
+= e=\frac{\sqrt{3}}{\frac{3}{2}}=\frac{2\sqrt{3}}{3}
+## T2025_12
+Se um número se decompõe como $p_{1}^{a_{1}}\cdot p_{2}^{a_{2}}⋯$, a quantidade de divisores positivos é o produto $(a_{1}+1)(a_{2}+1)⋯$. Aqui, esse produto vale $231=3\cdot 7\cdot 11$, que é ímpar. Portanto, todos os fatores são ímpares e todos os expoentes da decomposição de $16m$ são pares.
+Afirmação II. Com todos os expoentes pares, $16m$ é um quadrado perfeito. Como $16=4^{2}$ também é, $m$ é um quadrado perfeito. A afirmação é verdadeira.
+Afirmação I. Como $16m=2^{4}\cdot m$, o expoente do fator 2 em $16m$ é pelo menos 4. Se fosse exatamente 4, o fator $4+1=5$ dividiria 231, o que não acontece. Logo, o expoente é maior que 4, $m$ ainda contém o fator 2 e é par. A afirmação é verdadeira.
+Afirmação III. O produto 231 pode ser obtido com menos de três fatores. Por exemplo, $2^{230}$ tem exatamente 231 divisores e é da forma $16m$, com $m=2^{226}$, mas só tem um fator primo. A afirmação é falsa. São verdadeiras apenas I e II.
+## T2024_37
+Afirmação I. Pela propriedade distributiva da união em relação à interseção,
+= (A\cap B)\cup C=(A\cup C)\cap(B\cup C)
+Como $C$ está contido em $A$, temos $A\cup C=A$, e o resultado é $A\cap(B\cup C)$. A afirmação é verdadeira.
+Afirmação II. O segundo membro reúne os elementos de $C$ e os elementos de $B$ que não estão em $C$, ou seja, é $B\cup C$. Essa união não precisa coincidir com $A\cap B$. Por exemplo, com $A=\{1\}$, $B=\{2\}$ e $C$ vazio, a interseção $A\cap B$ é vazia, enquanto o segundo membro é $\{2\}$. A afirmação é falsa.
+Afirmação III. Um elemento pertence a $A\cap(B-C)$ quando está em $A$, está em $B$ e não está em $C$. Pertence a $(A\cap B)-C$ exatamente nas mesmas condições. Os conjuntos são iguais, e a afirmação é verdadeira.
+São verdadeiras apenas as afirmações I e III.
+## T2024_38
+A segunda equação dá $Y=C-DX$. Assim, para cada solução $X$ da primeira equação existe um único $Y$, qualquer que seja a matriz $D$. Tudo depende, portanto, da equação $AX=B$: o sistema tem tantas soluções quantas ela tiver.
+Afirmação I. Com $A$ e $B$ nulas, temos $\det A=0$, e toda matriz $X$ satisfaz $AX=B$. O sistema tem infinitas soluções e não é impossível. Também a condição $\det D=0$ não impede que haja solução, já que $D$ não precisa ser invertida. A afirmação é falsa.
+Afirmação II. No mesmo exemplo, $A=B=0$, há infinitas soluções. A igualdade $A=B$ garante apenas que $X=I_{n}$ é uma solução, não que seja a única. A afirmação é falsa.
+Afirmação III. Se $A$ é inversível, a solução é única, com $X=A^{-1}B$ e $Y=C-DA^{-1}B$, mesmo que $D$ seja a matriz nula, que não é inversível. A inversibilidade de $D$ não é necessária, e a afirmação é falsa.
+Nenhuma das afirmações é verdadeira.
+## T2024_39
+Seja $\theta=\text{arctg}\left(\frac{4}{3}\right)$. Então $\tg\theta=\frac{4}{3}$, com $\theta$ no primeiro quadrante. Em um triângulo retângulo com catetos 4 e 3, a hipotenusa é 5, e
+= \sen\theta=\frac{4}{5} \text{ e } \cos\theta=\frac{3}{5}
+O que se pede é $\cos(2\theta)+\sen(2\theta)$. Pelas fórmulas do arco duplo:
+= \cos(2\theta)=\cos^{2}\theta-\sen^{2}\theta=\frac{9}{25}-\frac{16}{25}=-\frac{7}{25}
+= \sen(2\theta)=2\sen\theta\cos\theta=2\cdot\frac{4}{5}\cdot\frac{3}{5}=\frac{24}{25}
+O cosseno negativo é esperado, porque $\tg\theta>1$ indica $\theta>45°$ e, portanto, $2\theta>90°$. Somando:
+= \cos(2\theta)+\sen(2\theta)=-\frac{7}{25}+\frac{24}{25}=\frac{17}{25}
+## T2024_40
+Os elementos de $A$ são as potências de 2 com expoentes de 0 a 8. O produto de dois deles é $256=2^{8}$ quando a soma dos expoentes é 8. Os pares possíveis são
+= \{1,\,256\}, \; \{2,\,128\}, \; \{4,\,64\}, \; \{8,\,32\}
+O elemento $16=2^{4}$ só daria produto 256 multiplicado por ele mesmo e, por isso, não forma par com nenhum outro.
+Pensamos agora no pior caso: qual é o maior subconjunto que não contém nenhum desses pares? Podemos tomar no máximo um elemento de cada par, além do 16, o que dá $4+1=5$ elementos. Um exemplo é $\{1,\,2,\,4,\,8,\,16\}$, em que o maior produto entre dois elementos é 128. Logo, $n=5$ não basta.
+Com 6 elementos, pelo menos 5 estão distribuídos nos quatro pares. Pelo princípio da casa dos pombos, algum par fica completo, e o produto 256 aparece. O menor valor é, portanto, $n=6$.
+## T2024_41
+Pelas relações de Girard, a soma das raízes do polinômio $a_{0}+a_{1}x+a_{2}x^{2}+a_{3}x^{3}+a_{4}x^{4}$ é $-\frac{a_{3}}{a_{4}}$. Só importam, portanto, os dois últimos coeficientes.
+Fixado um par ordenado $(a_{3},\,a_{4})$ de elementos distintos de $C$, os outros três coeficientes podem ser arrumados de $3!=6$ modos. A soma procurada é
+= S=-6\cdot T
+em que $T$ é a soma de todas as frações $\frac{i}{j}$, com $i$ e $j$ distintos em $C$. Se permitíssemos $i=j$, a soma seria o produto de duas somas:
+= (1+2+3+4+5)\left(1+\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\frac{1}{5}\right)=15\cdot\frac{137}{60}=\frac{137}{4}
+Os casos com $i=j$ são cinco, cada um valendo 1, e devem ser retirados:
+= T=\frac{137}{4}-5=\frac{117}{4}
+Assim,
+= S=-6\cdot\frac{117}{4}=-\frac{351}{2}
+## T2024_42
+Escrevemos as raízes em progressão geométrica como $\frac{a}{q}$, $a$ e $aq$. Pelas relações de Girard, a soma das raízes é $-3$ e a soma dos produtos dois a dois é $-6$:
+= \frac{a}{q}+a+aq=-3
+= \frac{a^{2}}{q}+a^{2}+a^{2}q=-6
+A segunda expressão é a primeira multiplicada por $a$. Logo,
+= a\cdot(-3)=-6 \Rightarrow a=2
+O termo do meio da progressão é, portanto, a raiz 2. O produto das raízes, que é $a^{3}=8$, deve ser igual a $-k$:
+= k=-8
+Verificando, o polinômio $x^{3}+3x^{2}-6x-8$ se fatora como $(x-2)(x^{2}+5x+4)$ e tem raízes $-1$, $2$ e $-4$, que de fato formam uma progressão geométrica de razão $-2$.
+## T2024_43
+Sendo $r$ o raio da base e $h$ a altura do cilindro, temos
+= A_{1}=\pi r^{2},\text{ }A_{2}=2\pi rh,\text{ }A_{3}=\pi r^{2}h
+Para que esses valores formem uma progressão geométrica, o quadrado do termo do meio deve ser igual ao produto dos outros dois:
+= 4\pi^{2}r^{2}h^{2}=\pi r^{2}\cdot\pi r^{2}h \Rightarrow 4h=r^{2} \Rightarrow h=\frac{r^{2}}{4}
+A razão da progressão é
+= q=\frac{A_{2}}{A_{1}}=\frac{2h}{r}=\frac{2}{r}\cdot\frac{r^{2}}{4}=\frac{r}{2}
+Como os termos são positivos, a progressão é crescente quando $q>1$, ou seja, quando $r>2$. Qualquer raio maior que 2 serve, com a altura correspondente $h=\frac{r^{2}}{4}$. Entre os intervalos apresentados, o único que contém valores maiores que 2 é $\left(2,\,\frac{5}{2}\right)$.
+## T2024_44
+Como o poliedro é convexo, vale a relação de Euler, que fornece o número de faces:
+= V-A+F=2 \Rightarrow 24-36+F=2 \Rightarrow F=14
+Cada aresta pertence a duas faces, então a soma dos números de lados das faces é $2\cdot 36=72$. Sendo $x$ o número de faces com $m$ lados e $y$ o número de faces com $n$ lados:
+= \begin{cases}x+y=14\\mx+ny=72\end{cases}
+Com $m=3$, substituímos $x=14-y$ na segunda equação e obtemos $(n-3)y=30$. Para $n=4$, seria $y=30$, e para $n=5$, $y=15$, ambos maiores que 14. Para $n=7$, $y=7,5$, que não é inteiro. Para $n=8$:
+= 5y=30 \Rightarrow y=6 \text{ e } x=8
+Com $m=4$ e $n=5$, teríamos $56+y=72$, isto é, $y=16$, maior que 14.
+Só o caso $m=3$ e $n=8$ é numericamente possível, e ele existe de fato: é o cubo truncado, obtido cortando-se os oito cantos de um cubo. Ele tem 8 faces triangulares, 6 octogonais e, em cada vértice, o encontro de 3 faces.
+## T2024_45
+Como $AB=BR$ e $R\ne A$, o ponto $B$ é o ponto médio de $AR$, e $AR=2BR$. Como $AC=2CQ$ e $Q$ está fora do segmento $AC$, o ponto $Q$ fica no prolongamento, além de $C$, com $AQ=3CQ$. (Ele não pode ficar além de $A$, pois nesse caso a distância até $C$ seria maior que $AC$.)
+Aplicamos o teorema de Menelaus ao triângulo $ABC$ com a reta $RMS$, lembrando que $BM=MC$:
+= \frac{AR}{RB}\cdot\frac{BM}{MC}\cdot\frac{CS}{SA}=1 \Rightarrow 2\cdot 1\cdot\frac{CS}{SA}=1 \Rightarrow CS=\frac{1}{3}CA
+Do mesmo modo, com a reta $QMP$:
+= \frac{AQ}{QC}\cdot\frac{CM}{MB}\cdot\frac{BP}{PA}=1 \Rightarrow 3\cdot 1\cdot\frac{BP}{PA}=1 \Rightarrow BP=\frac{1}{4}BA
+O quadrilátero $APMS$ é o triângulo $ABC$ sem os triângulos $CMS$ e $BMP$. Cada um deles tem um ângulo em comum com $ABC$, e sua área é proporcional ao produto dos lados que formam esse ângulo. Indicando as áreas entre colchetes:
+= [CMS]=\frac{1}{2}\cdot\frac{1}{3}\cdot 24=4 \text{ e } [BMP]=\frac{1}{2}\cdot\frac{1}{4}\cdot 24=3
+Logo, a área de $APMS$ é $24-4-3=17$.
+## T2024_46
+A igualdade $a^{m}=b^{m}$ equivale a $\left(\frac{a}{b}\right)^{m}=1$, já que $b\ne 0$. Calculamos o quociente multiplicando pelo conjugado do denominador, com $\abs{b}^{2}=12+16=28$:
+= \frac{a}{b}=\frac{(1+3\sqrt{3}i)(2\sqrt{3}-4i)}{28}
+No numerador, a parte real é $2\sqrt{3}+12\sqrt{3}=14\sqrt{3}$ e a parte imaginária é $-4+18=14$. Então
+= \frac{a}{b}=\frac{14\sqrt{3}+14i}{28}=\frac{\sqrt{3}}{2}+\frac{1}{2}i=\cos 30°+i\cdot\sen 30°
+Pela fórmula de De Moivre,
+= \left(\frac{a}{b}\right)^{m}=\cos(30°m)+i\cdot\sen(30°m)
+Essa potência é igual a 1 quando $30°m$ é múltiplo de 360°, isto é, quando $m$ é múltiplo de 12. O menor valor positivo é $m=12$.
+## T2024_47
+Procuramos a reta que passa por $B$ e é perpendicular à bissetriz do ângulo $A\hat{B}C$. Os vetores que saem de $B$ são
+= \vec{BA}=(-\sqrt{2},\,-\sqrt{3}) \text{ e } \vec{BC}=\left(\frac{3\sqrt{2}}{2},\,-\sqrt{3}\right)
+O produto escalar é $-3+3=0$: o ângulo em $B$ é reto. Se tomarmos sobre os dois lados vetores de mesmo comprimento, a bissetriz terá a direção da soma deles, e a perpendicular à bissetriz terá a direção da diferença (diagonais de um losango).
+Os comprimentos são $BA=\sqrt{5}$ e $BC=\sqrt{\frac{15}{2}}$. Para igualá-los, multiplicamos $\vec{BA}$ por $\sqrt{3}$ e $\vec{BC}$ por $\sqrt{2}$; os dois ficam com comprimento $\sqrt{15}$:
+= \vec{u}=(-\sqrt{6},\,-3) \text{ e } \vec{v}=(3,\,-\sqrt{6})
+A direção procurada é $\vec{v}-\vec{u}=(3+\sqrt{6},\,3-\sqrt{6})$, e o coeficiente angular é
+= m=\frac{3-\sqrt{6}}{3+\sqrt{6}}=\frac{(3-\sqrt{6})^{2}}{9-6}=\frac{15-6\sqrt{6}}{3}=5-2\sqrt{6}
+Impondo que a reta passe por $B=(\sqrt{2},\,\sqrt{3})$, o coeficiente linear é
+= \sqrt{3}-(5-2\sqrt{6})\sqrt{2}=\sqrt{3}-5\sqrt{2}+4\sqrt{3}=5\sqrt{3}-5\sqrt{2}
+A equação é $y=(5-2\sqrt{6})x+5\sqrt{3}-5\sqrt{2}$.
+## T2024_48
+Completamos quadrados na equação da elipse. Agrupando os termos em $x$ e em $y$:
+= \lambda(x-2)^{2}+(\lambda+4)(y-5)^{2}=\lambda^{2}+4\lambda
+Dividindo por $\lambda(\lambda+4)$, obtemos
+= \frac{(x-2)^{2}}{\lambda+4}+\frac{(y-5)^{2}}{\lambda}=1
+Para ser uma elipse, $\lambda>0$. O centro é $(2,\,5)$, com $a^{2}=\lambda+4$, $b^{2}=\lambda$ e $c^{2}=4$. A excentricidade é
+= e=\frac{2}{\sqrt{\lambda+4}}
+que diminui quando $\lambda$ aumenta. Ela será máxima, portanto, para o menor $\lambda$ que mantém o círculo dentro da elipse.
+A equação do círculo é $(x-2)^{2}+(y-6)^{2}=4$, com centro $(2,\,6)$ e raio 2. Seu ponto mais alto é $(2,\,8)$, na mesma vertical do centro da elipse, à distância 3 dele. É preciso, então, que $b\ge 3$, isto é, $\lambda\ge 9$.
+Falta verificar que $\lambda=9$ é suficiente. Com $X=x-2$ e $Y=y-5$, os pontos do círculo satisfazem $X^{2}=4-(Y-1)^{2}$, com $-1\le Y\le 3$, e
+= \frac{X^{2}}{13}+\frac{Y^{2}}{9}=\frac{4Y^{2}+18Y+27}{117}
+Nesse intervalo, o numerador é crescente e atinge o maior valor em $Y=3$, em que vale $36+54+27=117$. A expressão nunca passa de 1, e o círculo fica dentro da elipse. O valor procurado é $\lambda=9$.

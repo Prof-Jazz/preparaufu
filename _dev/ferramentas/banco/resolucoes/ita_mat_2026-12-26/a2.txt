@@ -1,0 +1,501 @@
+## T2023_37
+Seja $d=\det A$. Como as matrizes têm ordem 3, multiplicar a matriz por um número multiplica o determinante pelo cubo desse número. Então
+= \det(\sqrt[3]{2}x^{2}A)=(\sqrt[3]{2}x^{2})^{3}d=2x^{6}d
+= \det(xA^{3})=x^{3}d^{3} \text{ e } \det A^{2}=d^{2}
+A equação se torna $2x^{6}d+x^{3}d^{3}=d^{2}$. Se $d=0$, ela seria satisfeita por todo $x$ real, e a solução não seria única. Logo $d\ne 0$, e podemos dividir por $d$. Com $t=x^{3}$:
+= 2t^{2}+d^{2}t-d=0
+Cada valor real de $t$ corresponde a um único $x$ real, a raiz cúbica de $t$. Para haver um só $x$, a equação em $t$ deve ter raiz dupla, ou seja, discriminante nulo:
+= d^{4}+8d=0 \Rightarrow d^{3}=-8 \Rightarrow d=-2
+Substituindo, $2t^{2}+4t+2=0$, isto é, $2(t+1)^{2}=0$, de onde $t=-1$ e $x=-1$. Portanto,
+= x+\det A=-1+(-2)=-3
+## T2023_38
+Calculamos as primeiras composições a partir de 0, à procura de um padrão:
+= f^{(1)}(0)=0^{2}+i=i
+= f^{(2)}(0)=i^{2}+i=-1+i
+= f^{(3)}(0)=(-1+i)^{2}+i=-2i+i=-i
+= f^{(4)}(0)=(-i)^{2}+i=-1+i
+O quarto valor é igual ao segundo. Como cada termo depende apenas do anterior, a sequência passa a se repetir de dois em dois: depois de $-1+i$ vem sempre $-i$, e depois de $-i$ vem sempre $-1+i$.
+Assim, para $n\ge 2$, o valor é $-1+i$ quando $n$ é par e $-i$ quando $n$ é ímpar. Como 2023 é ímpar e maior que 2,
+= f^{(2023)}(0)=-i
+## T2023_39
+Afirmação I. Um losango que não é quadrado é um polígono convexo com quatro lados iguais, mas seus ângulos não são todos iguais, e portanto ele não é regular. A afirmação é falsa.
+Afirmação II. A soma dos ângulos internos de um hexágono convexo é $(6-2)\cdot 180°=720°$. Em uma progressão aritmética, a soma dos termos é a média dos extremos multiplicada pelo número de termos:
+= \frac{(a_{1}+a_{6})\cdot 6}{2}=720° \Rightarrow a_{1}+a_{6}=240°
+A soma do menor com o maior ângulo é 240°, e a afirmação é verdadeira.
+Afirmação III. Com 100 lados, a soma dos ângulos internos é $98\cdot 180°=17640°$. Com razão 1°, o maior ângulo é $a_{100}=a_{1}+99°$, e
+= \frac{(2a_{1}+99°)\cdot 100}{2}=17640° \Rightarrow 2a_{1}=352,8°-99° \Rightarrow a_{1}=126,9°
+O maior ângulo seria $126,9°+99°=225,9°$, maior que 180°, o que não pode ocorrer em um polígono convexo. A afirmação é falsa. É sempre verdadeira apenas a II.
+## T2023_40
+Sejam $r$, $s$ e $t$ as raízes. A média harmônica delas é
+= H=\frac{3}{\frac{1}{r}+\frac{1}{s}+\frac{1}{t}}
+Reduzindo a soma dos inversos ao mesmo denominador:
+= \frac{1}{r}+\frac{1}{s}+\frac{1}{t}=\frac{st+rt+rs}{rst}
+O numerador e o denominador saem diretamente das relações de Girard, sem que seja preciso calcular as raízes. Em $p(x)=30x^{3}-113x^{2}+108x-30$:
+= rs+rt+st=\frac{108}{30} \text{ e } rst=-\frac{-30}{30}=1
+Logo, a soma dos inversos é $\frac{108}{30}=\frac{18}{5}$, e
+= H=\frac{3}{\frac{18}{5}}=\frac{15}{18}=\frac{5}{6}
+## T2023_41
+Afirmação I. Para $x>0$, temos $3^{x}>2^{x}$, mas para $x<0$ a ordem se inverte. Por exemplo,
+= g(-1)=\frac{1}{3}-\frac{1}{2}=-\frac{1}{6}<0
+A afirmação é falsa.
+Afirmação II. Se $x\ge 0$, então $3^{x}\ge 1$ e, por isso, $3^{2x}\ge 3^{x}$; como $3^{x}>3^{x}-2^{x}$, temos $f(x)>g(x)$. Se $x<0$, então $g(x)<0$, porque $3^{x}<2^{x}$, enquanto $f(x)>0$. Nos dois casos, $f(x)\ge g(x)$, e a afirmação é verdadeira.
+Afirmação III. Basta testar novamente $x=-1$:
+= f(-1)+g(-1)=\frac{1}{9}+\frac{1}{3}-\frac{1}{2}=\frac{2+6-9}{18}=-\frac{1}{18}<0
+A soma pode ser negativa, e a afirmação é falsa. É sempre verdadeira apenas a afirmação II.
+## T2023_42
+Como $AC$ é a hipotenusa, o ângulo reto está em $B$. A reta $r$ é paralela a $AB$ e a reta $s$ é paralela a $BC$; assim, o quadrilátero $BEDF$ tem lados paralelos dois a dois e um ângulo reto em $B$, ou seja, é um retângulo.
+As diagonais de um retângulo têm a mesma medida:
+= EF=BD
+O problema passa a ser encontrar o menor valor de $BD$, com $D$ percorrendo a hipotenusa. A menor distância de um ponto a uma reta é a da perpendicular, de modo que $BD$ é mínimo quando coincide com a altura relativa à hipotenusa.
+Como o cateto $BC=1$ é oposto ao ângulo de 30°, a hipotenusa mede $AC=2$, e o outro cateto mede $AB=\sqrt{3}$. O pé da altura está entre $A$ e $C$, e a altura é
+= h=\frac{AB\cdot BC}{AC}=\frac{\sqrt{3}\cdot 1}{2}=\frac{\sqrt{3}}{2}
+Esse é o menor valor possível de $EF$.
+## T2023_43
+A soma de um número complexo com seu conjugado é o dobro da parte real. Como $\overline{z}^{2n+1}$ é o conjugado de $z^{2n+1}$, temos $f(n)=2\abs{\text{Re}(z^{2n+1})}$.
+Na forma trigonométrica, $\abs{z}=5\sqrt{2}$ e o argumento é $-45°$. Pela fórmula de De Moivre:
+= f(n)=2(5\sqrt{2})^{2n+1}\abs{\cos((2n+1)\cdot 45°)}
+Um múltiplo ímpar de 45° sempre está sobre uma das bissetrizes dos quadrantes, onde o cosseno tem módulo $\frac{\sqrt{2}}{2}$. Então
+= f(n)=\sqrt{2}\cdot 5\sqrt{2}\cdot(5\sqrt{2})^{2n}=10\cdot 50^{n}
+Os valores $f(1)$, $f(2)$, …, $f(20)$ formam uma progressão geométrica de primeiro termo 500 e razão 50. A soma dos 20 termos é
+= S=\frac{500(50^{20}-1)}{50-1}=\frac{500(50^{20}-1)}{49}
+## T2023_44
+Na hipérbole $x^{2}-\frac{y^{2}}{4}=1$, temos $a=1$, $b=2$ e $c=\sqrt{1+4}=\sqrt{5}$. A distância entre os focos é $F_{1}F_{2}=2\sqrt{5}$.
+Sejam $m$ e $n$ as medidas de $PF_{1}$ e $PF_{2}$. O perímetro dá a soma delas:
+= m+n=5\sqrt{5}-2\sqrt{5}=3\sqrt{5}
+e a definição de hipérbole dá a diferença, em módulo:
+= \abs{m-n}=2a=2
+Não é preciso calcular $m$ e $n$ separadamente, pois o produto sai da identidade $(m+n)^{2}-(m-n)^{2}=4mn$:
+= 4mn=45-4=41 \Rightarrow mn=\frac{41}{4}
+O produto das medidas dos três lados é
+= \frac{41}{4}\cdot 2\sqrt{5}=\frac{41\sqrt{5}}{2}
+## T2023_45
+Em vez de acompanhar o jogo rodada a rodada, analisamos cada moeda separadamente, já que os lançamentos são independentes. Uma moeda permanece no jogo depois de três rodadas somente se resultar em cara nas três vezes, o que tem probabilidade
+= \left(\frac{1}{2}\right)^{3}=\frac{1}{8}
+Logo, a probabilidade de uma moeda já ter sido retirada até a terceira rodada é $1-\frac{1}{8}=\frac{7}{8}$.
+O jogo termina em até três rodadas quando isso acontece com as quatro moedas:
+= \left(\frac{7}{8}\right)^{4}=\frac{2401}{4096}
+O evento pedido, durar mais do que três rodadas, é o complementar:
+= 1-\frac{2401}{4096}=\frac{1695}{4096}
+## T2023_46
+Ao girar em torno da hipotenusa, o triângulo gera dois cones de base comum. O raio da base é a altura $h$ relativa à hipotenusa, e as alturas dos cones são as projeções dos catetos, cuja soma é a própria hipotenusa, 10 cm. O volume total é
+= V=\frac{1}{3}\pi h^{2}\cdot 10=30\pi \Rightarrow h^{2}=9 \Rightarrow h=3
+Sejam $b$ e $c$ os catetos. A área do triângulo calculada de dois modos fornece $bc=10h=30$, e o teorema de Pitágoras fornece $b^{2}+c^{2}=100$. Para o perímetro, precisamos apenas da soma $b+c$:
+= (b+c)^{2}=b^{2}+c^{2}+2bc=100+60=160
+= b+c=\sqrt{160}=4\sqrt{10}
+O perímetro é, portanto, $10+4\sqrt{10}$ cm.
+## T2023_47
+Distribuindo o produto, aparecem duas expressões conhecidas:
+= f(x)=\cos(x)\cos\left(\frac{x}{3}\right)-\sen(x)\sen\left(\frac{x}{3}\right)+2\sen(x)\cos(x)-2
+As duas primeiras parcelas formam o cosseno da soma $x+\frac{x}{3}=\frac{4x}{3}$, e a terceira é o seno do arco duplo. A equação $f(x)=0$ equivale a
+= \cos\left(\frac{4x}{3}\right)+\sen(2x)=2
+Como o cosseno e o seno valem no máximo 1, a soma só é 2 se os dois forem iguais a 1 ao mesmo tempo. Para o cosseno:
+= \frac{4x}{3}=2k\pi \Rightarrow x=\frac{3k\pi}{2}, \; k\in\Z
+Mas, para esses valores de $x$, temos $2x=3k\pi$, e
+= \sen(2x)=\sen(3k\pi)=0
+que é diferente de 1. As duas condições são incompatíveis, e a equação não admite nenhuma solução real, em particular em $I$.
+## T2023_48
+Seja $P(x)=(1+x^{2}-x^{3}+x^{4})^{10}=c_{0}+c_{1}x+c_{2}x^{2}+\ldots$. Para selecionar os coeficientes das potências de expoente múltiplo de 3, usamos as raízes cúbicas da unidade: 1, $\omega$ e $\omega^{2}$, com $\omega^{3}=1$ e $1+\omega+\omega^{2}=0$.
+Ao somar $P(1)+P(\omega)+P(\omega^{2})$, cada coeficiente $c_{k}$ aparece multiplicado por $1+\omega^{k}+\omega^{2k}$. Esse fator vale 3 quando $k$ é múltiplo de 3 e vale 0 nos outros casos. Logo, a soma procurada é
+= S=\frac{P(1)+P(\omega)+P(\omega^{2})}{3}
+O primeiro valor é $P(1)=(1+1-1+1)^{10}=2^{10}=1024$. Para $\omega$, como $\omega^{3}=1$ e $\omega^{4}=\omega$:
+= 1+\omega^{2}-1+\omega=\omega^{2}+\omega=-1 \Rightarrow P(\omega)=(-1)^{10}=1
+Com $\omega^{2}$ o cálculo é o mesmo, porque os papéis de $\omega$ e $\omega^{2}$ apenas se trocam, e $P(\omega^{2})=1$. Assim,
+= S=\frac{1024+1+1}{3}=342
+## T2022_41
+Observamos que $14400=120^{2}$. Pela propriedade da base,
+= 2\log_{14400}125=2\cdot\frac{1}{2}\log_{120}125=\log_{120}5^{3}
+Agora todos os logaritmos estão na base 120. Passando os coeficientes para os expoentes e transformando a soma em logaritmo de um produto:
+= x=\log_{120}2^{9}+\log_{120}3^{3}+\log_{120}5^{3}=\log_{120}(2^{9}\cdot 3^{3}\cdot 5^{3})
+O logaritmando é um cubo perfeito, pois $2^{9}=(2^{3})^{3}$:
+= 2^{9}\cdot 3^{3}\cdot 5^{3}=(2^{3}\cdot 3\cdot 5)^{3}=120^{3}
+Portanto,
+= x=\log_{120}120^{3}=3
+## T2022_42
+Como o triângulo é retângulo em $B$, a hipotenusa é
+= AC=\sqrt{10^{2}+24^{2}}=\sqrt{676}=26
+O ponto $O$ é equidistante de $A$ e $C$, e por isso pertence à mediatriz de $AC$. Seja $M$ o ponto médio de $AC$. Então $OM$ é perpendicular a $AC$, e a distância de $O$ à reta $r$ é justamente $OM$.
+No triângulo $AMO$, retângulo em $M$, temos $AM=13$ e $AO=85$:
+= OM^{2}=85^{2}-13^{2}=(85-13)(85+13)=72\cdot 98=7056
+= OM=\sqrt{7056}=84
+A distância de $O$ à reta $r$ é 84. A informação de que $O$ está do mesmo lado que $B$ apenas escolhe um dos dois pontos simétricos em relação a $r$ e não altera a distância.
+## T2022_43
+Dois sistemas são equivalentes quando têm o mesmo conjunto solução. Resolvemos os dois em função de $m$.
+Em $S_{1}$, a primeira equação dá $y=4x-2$. Substituindo na terceira, $12x-3(4x-2)+z=8$, de onde $z=2$. Na segunda:
+= -16x+m^{2}(4x-2)+2=-10 \Rightarrow 4(m^{2}-4)x=2(m^{2}-6)
+Se $m^{2}=4$, a igualdade fica $0=-4$ e $S_{1}$ é impossível. Se $m^{2}\ne 4$, a solução é única.
+Em $S_{2}$, a segunda equação dá $z=y+\frac{14}{5}$. Substituindo na terceira:
+= 5my+(14-5m)\left(y+\frac{14}{5}\right)=14m^{2}-56 \Rightarrow y+\frac{14}{5}-m=m^{2}-4
+Logo $z=m^{2}+m-4$ e, pela primeira equação, $10x=m^{2}+m-1-z=3$, ou seja, $x=\frac{3}{10}$. O sistema $S_{2}$ tem sempre solução única.
+Para a equivalência, os valores de $z$ devem coincidir:
+= m^{2}+m-4=2 \Rightarrow m^{2}+m-6=0 \Rightarrow m=2 \text{ ou } m=-3
+Para $m=2$, $S_{1}$ é impossível, e não há equivalência. Para $m=-3$, em $S_{1}$ temos $x=\frac{2\cdot 3}{4\cdot 5}=\frac{3}{10}$, $y=4x-2=-\frac{4}{5}$ e $z=2$; em $S_{2}$, $x=\frac{3}{10}$, $z=2$ e $y=2-\frac{14}{5}=-\frac{4}{5}$. As soluções são iguais. Existe, portanto, exatamente um valor negativo de $m$, que é $-3$.
+## T2022_44
+Afirmação I. Se $z_{1}+z_{2}$ e $z_{1}-z_{2}$ são reais, então a soma e a diferença entre eles também são reais:
+= (z_{1}+z_{2})+(z_{1}-z_{2})=2z_{1} \text{ e } (z_{1}+z_{2})-(z_{1}-z_{2})=2z_{2}
+Logo $z_{1}$ e $z_{2}$ são reais, e a afirmação é verdadeira.
+Afirmação II. Tomando $z_{1}=z_{2}=i$, o produto e o quociente são reais, mas os números não são:
+= z_{1}\cdot z_{2}=i^{2}=-1 \text{ e } \frac{z_{1}}{z_{2}}=1
+A afirmação é falsa.
+Afirmação III. Dois números conjugados não reais têm soma e produto reais. Por exemplo, com $z_{1}=1+i$ e $z_{2}=1-i$:
+= z_{1}+z_{2}=2 \text{ e } z_{1}\cdot z_{2}=1-i^{2}=2
+A afirmação é falsa. É sempre verdadeira apenas a afirmação I.
+## T2022_45
+Os coeficientes de $p$ são reais e $i$ é raiz, então $-i$ também é, e $p(z)$ é divisível por $(z-i)(z+i)=z^{2}+1$. Efetuando a divisão:
+= z^{4}-6z^{3}+14z^{2}-6z+13=(z^{2}+1)(z^{2}-6z+13)
+As outras raízes vêm do segundo fator:
+= z=\frac{6\pm\sqrt{36-52}}{2}=3\pm 2i
+No plano complexo, as raízes são os pontos $(0,\,1)$, $(0,\,-1)$, $(3,\,2)$ e $(3,\,-2)$. Dois deles estão na reta $x=0$ e dois na reta $x=3$; o quadrilátero é um trapézio isósceles com bases verticais.
+As bases medem 2 e 4, e a altura é a distância entre as retas paralelas, 3. A área é
+= S=\frac{(2+4)\cdot 3}{2}=9
+## T2022_46
+Afirmação I. Duas matrizes inversíveis podem não comutar. Por exemplo,
+= A=\begin{bmatrix}1&1\\0&1\end{bmatrix} \text{ e } B=\begin{bmatrix}1&0\\1&1\end{bmatrix}
+têm determinante 1, mas o elemento da primeira linha e primeira coluna de $AB$ é 2, e o de $BA$ é 1. A afirmação é falsa.
+Afirmação II. O produto pode ser nulo em uma ordem e não na outra. Com
+= A=\begin{bmatrix}0&1\\0&0\end{bmatrix} \text{ e } B=\begin{bmatrix}1&0\\0&0\end{bmatrix}
+temos $AB=0$ e $BA=A\ne 0$. A afirmação é falsa.
+Afirmação III. Aplicando o determinante a $A^{T}=-A^{2}$ e lembrando que a matriz tem ordem $n$:
+= \det A=(-1)^{n}(\det A)^{2} \Rightarrow \det A=(-1)^{n}
+pois $\det A\ne 0$. O determinante é $-1$ somente quando $n$ é ímpar. Para $n=2$, a condição é satisfeita, por exemplo, pela matriz de rotação de $-60°$: sua transposta é a rotação de 60°, seu quadrado é a rotação de $-120°$, e o oposto desse quadrado é a rotação de $-120°+180°=60°$. Nesse caso, $\det A=1$, e a afirmação é falsa.
+Nenhuma das afirmações é verdadeira.
+## T2022_47
+Os três números formam uma progressão aritmética quando o do meio é a média dos outros dois, isto é, quando
+= \tan(x-r)+\tan(x+r)=2\tan(x)
+Escrevendo as tangentes do primeiro membro como quocientes e reduzindo ao mesmo denominador, o numerador é o seno da soma dos arcos:
+= \frac{\sen(2x)}{\cos(x-r)\cos(x+r)}=\frac{2\sen(x)}{\cos(x)}
+Como $\sen(2x)=2\sen(x)\cos(x)$, a igualdade ocorre quando $\sen(x)=0$ ou quando $\cos^{2}(x)=\cos(x-r)\cos(x+r)$. No segundo caso, usando a identidade $\cos(x-r)\cos(x+r)=\cos^{2}(x)-\sen^{2}(r)$, chegamos a $\sen(r)=0$, ou seja, $r=0$.
+O primeiro caso é o que decide a questão. No intervalo dado, $\sen(x)=0$ significa $x=0$, e a sequência é
+= \tan(-r), \; 0, \; \tan(r)
+que é uma progressão aritmética de razão $\tan(r)$ para qualquer $r$ com $0\le r<\frac{\pi}{2}$. Portanto, os três números podem formar uma progressão aritmética para infinitos valores distintos de $r$. Isso não ocorre para todo $x$ e todo $r$, pois, se $x\ne 0$ e $r\ne 0$, a igualdade falha.
+## T2022_48
+Completamos os quadrados para identificar o centro. Temos $x^{2}-6bx=(x-3b)^{2}-9b^{2}$ e $y^{2}-2by=(y-b)^{2}-b^{2}$. Substituindo:
+= (x-3b)^{2}-9b^{2}-(1-b^{2})(y-b)^{2}+(1-b^{2})b^{2}+b^{4}+8b^{2}-1=0
+Os termos independentes se reduzem a $-9b^{2}+b^{2}-b^{4}+b^{4}+8b^{2}-1=-1$. Assim,
+= (x-3b)^{2}-(1-b^{2})(y-b)^{2}=1
+Essa equação representa uma hipérbole quando $1-b^{2}>0$, ou seja, quando $-1<b<1$. O centro é $C=(3b,\,b)$.
+Verificamos agora qual conjunto contém $C$ para todos esses valores de $b$. Na expressão $\frac{x^{2}}{9}-\frac{y^{2}}{2}$, obtemos
+= \frac{9b^{2}}{9}-\frac{b^{2}}{2}=\frac{b^{2}}{2}<\frac{1}{2}<1
+de modo que a condição da alternativa C é sempre satisfeita.
+As outras condições falham para algum $b$ permitido. Com $b=0$, o centro é a origem, que não atende às desigualdades do tipo "maior que 1". Já em $\frac{x^{2}}{9}+\frac{y^{2}}{12}$, o valor é $\frac{13b^{2}}{12}$, que ultrapassa 1 quando $b$ está próximo de 1.
+## T2022_49
+O hexágono formado pelos pontos médios das seis arestas que não contêm $V$ nem o vértice oposto é regular e está em um plano que passa pelo centro do cubo, perpendicular à diagonal que sai de $V$. O centro do hexágono é o próprio centro do cubo.
+O lado do hexágono une os pontos médios de duas arestas consecutivas e mede $\frac{l\sqrt{2}}{2}$. Em um hexágono regular, o raio da circunferência circunscrita é igual ao lado, então
+= \rho=\frac{l\sqrt{2}}{2}
+A altura da pirâmide é a distância de $V$ ao centro do cubo, metade da diagonal:
+= h=\frac{l\sqrt{3}}{2}
+O centro da esfera circunscrita está na reta da altura, a uma distância $R$ de $V$ e, portanto, a $\abs{h-R}$ do centro da base. Ligando-o a um vértice da base, forma-se um triângulo retângulo:
+= R^{2}=(h-R)^{2}+\rho^{2} \Rightarrow R=\frac{h^{2}+\rho^{2}}{2h}
+Substituindo $h^{2}=\frac{3l^{2}}{4}$ e $\rho^{2}=\frac{l^{2}}{2}$:
+= R=\frac{\frac{5l^{2}}{4}}{l\sqrt{3}}=\frac{5l}{4\sqrt{3}}=\frac{5l\sqrt{3}}{12}
+## T2022_50
+Afirmação I. A condição $r\cap\alpha\ne∅$ também é satisfeita quando $r$ está contida em $\alpha$. Nesse caso, como $\alpha$ e $\beta$ são paralelos distintos, a reta $r$ não tem nenhum ponto em $\beta$. A afirmação é falsa.
+Afirmação II. Um plano é equidistante de $P$ e $Q$ quando é paralelo à reta $PQ$ (ou a contém) ou quando passa pelo ponto médio do segmento $PQ$. Se $r$ é uma reta reversa à reta $PQ$ e não passa pelo ponto médio do segmento, existe apenas um plano que contém $r$ e é paralelo a $PQ$, e apenas um que contém $r$ e passa pelo ponto médio. São no máximo dois planos, e não infinitos. A afirmação é falsa.
+Afirmação III. Se três dos quatro pontos forem colineares e distintos, não existe ponto equidistante deles, porque os planos mediadores dos segmentos que eles determinam são paralelos. Se os quatro pontos estiverem sobre uma mesma circunferência, há infinitos pontos equidistantes, todos os da reta perpendicular ao plano da circunferência que passa pelo centro. A existência e a unicidade só são garantidas quando os pontos não são coplanares. A afirmação é falsa.
+Nenhuma das afirmações é verdadeira.
+## T2022_51
+Um número tem $n$ algarismos na base 2 quando está entre $2^{n-1}$ e $2^{n}-1$. Por exemplo, os números de 4 a 7 têm três algarismos, e os de 8 a 15 têm quatro.
+Assim, a quantidade de algarismos só muda de $k$ para $k+1$ quando $k$ é o maior número com certa quantidade de algarismos, todos iguais a 1, ou seja, quando $k+1$ é uma potência de 2:
+= k+1=2^{n} \Rightarrow k=2^{n}-1
+No intervalo $1\le k\le 100$, os valores possíveis são
+= k\in\{1,\,3,\,7,\,15,\,31,\,63\}
+pois o seguinte, 127, já ultrapassa 100. São 6 casos favoráveis em 100 valores igualmente prováveis de $k$, e a probabilidade é
+= \frac{6}{100}=6\%
+## T2022_52
+O cubo tem 8 vértices, e não há três deles alinhados. Portanto, cada par de vértices determina uma reta diferente, e o número de retas de $A$ é
+= \binom{8}{2}=28
+O número de maneiras de escolher duas retas distintas é
+= \binom{28}{2}=\frac{28\cdot 27}{2}=378
+Para contar os casos favoráveis, observamos que, por vértice, passam 7 retas, uma para cada um dos demais vértices. Duas retas que se encontram nesse vértice são escolhidas de $\binom{7}{2}=21$ modos. Como duas retas distintas têm no máximo um ponto em comum, nenhum par é contado em dois vértices diferentes, e o total é
+= 8\cdot 21=168
+A probabilidade é, então,
+= \frac{168}{378}=\frac{4}{9}
+## T2022_53
+Como $\alpha+\beta+\theta=\pi$, podemos escrever $\alpha+2\beta=(\alpha+\beta+\theta)+(\beta-\theta)=\pi+(\beta-\theta)$. Então
+= \cos(\alpha+2\beta)=-\cos(\beta-\theta)
+e a desigualdade dada fica
+= \cos(\beta+\theta)\le-\cos(\beta-\theta) \Rightarrow \cos(\beta+\theta)+\cos(\beta-\theta)\le 0
+Desenvolvendo os dois cossenos, os produtos de senos se cancelam, e resta
+= 2\cos(\beta)\cos(\theta)\le 0
+Os dois cossenos não podem ser ambos positivos. Logo, pelo menos um dos ângulos $\beta$ e $\theta$ tem cosseno negativo ou nulo, ou seja, é obtuso ou reto. Em qualquer caso, o triângulo não é acutângulo.
+As demais conclusões não são garantidas. Com $\alpha=\beta=45°$ e $\theta=90°$, a condição vale, e o triângulo é isósceles e retângulo. Com $\alpha=\beta=30°$ e $\theta=120°$, a condição também vale, e o triângulo é obtusângulo.
+## T2022_54
+Escrevemos tudo em função de $u=\cos^{2}(x)$, com $0\le u\le 1$. Como $\cos(2x)=2u-1$, a equação fica
+= (2u-1)^{2}=3-u^{3}-5u \Rightarrow u^{3}+4u^{2}+u-2=0
+Testando os divisores do termo independente, encontramos a raiz $u=-1$, pois $-1+4-1-2=0$. Dividindo por $u+1$:
+= (u+1)(u^{2}+3u-2)=0
+As raízes do segundo fator são
+= u=\frac{-3\pm\sqrt{17}}{2}
+Os valores $-1$ e $\frac{-3-\sqrt{17}}{2}$ são negativos e não servem para um quadrado. Como $4<\sqrt{17}<5$, o valor $u=\frac{-3+\sqrt{17}}{2}$ está entre $\frac{1}{2}$ e 1 e é aceito.
+Assim, $\cos(x)=\sqrt{u}$ ou $\cos(x)=-\sqrt{u}$, com $\sqrt{u}$ entre 0 e 1. Em $[0,\,2\pi[$, cada uma dessas equações tem duas soluções, todas distintas, uma em cada quadrante. O total é de 4 soluções.
+## T2022_55
+Pela lei dos senos, com $2R=10$, os lados conhecidos determinam os senos dos ângulos opostos:
+= \sen\hat{C}=\frac{AB}{10}=\frac{\sqrt{5}}{5} \text{ e } \sen\hat{A}=\frac{BC}{10}=\frac{3}{5}
+O ângulo $\hat{C}$ é oposto a um lado menor que $BC$, logo não é o maior ângulo do triângulo e é agudo, com $\cos\hat{C}=\frac{2\sqrt{5}}{5}$. Já $\hat{A}$ pode ser agudo ou obtuso, com $\cos\hat{A}=\pm\frac{4}{5}$. A condição sobre $\hat{B}$ decide qual é o caso.
+Como $\hat{B}=180°-(\hat{A}+\hat{C})$,
+= \cos\hat{B}=-\cos(\hat{A}+\hat{C})=\sen\hat{A}\sen\hat{C}-\cos\hat{A}\cos\hat{C}
+Se $\cos\hat{A}=\frac{4}{5}$, o resultado é $\frac{3\sqrt{5}}{25}-\frac{8\sqrt{5}}{25}<0$, e $\hat{B}$ seria obtuso. Portanto, $\cos\hat{A}=-\frac{4}{5}$. Então
+= \sen\hat{B}=\sen\hat{A}\cos\hat{C}+\cos\hat{A}\sen\hat{C}=\frac{6\sqrt{5}}{25}-\frac{4\sqrt{5}}{25}=\frac{2\sqrt{5}}{25}
+Voltando à lei dos senos:
+= AC=10\cdot\sen\hat{B}=\frac{20\sqrt{5}}{25}=\frac{4\sqrt{5}}{5}
+## T2021_41
+Afirmação I. O desenvolvimento correto do quadrado, com matrizes, é $(A+B)^{2}=A^{2}+AB+BA+B^{2}$. Ele só coincide com $A^{2}+2AB+B^{2}$ quando $AB=BA$, o que não é garantido. A afirmação é falsa.
+Afirmação II. Matrizes simétricas nem sempre comutam. Considerando apenas o primeiro bloco de ordem 2 (e completando a ordem 3 com um elemento 1 na diagonal e zeros nas demais posições):
+= \begin{bmatrix}1&0\\0&2\end{bmatrix}\begin{bmatrix}0&1\\1&0\end{bmatrix}=\begin{bmatrix}0&1\\2&0\end{bmatrix},\text{ }\begin{bmatrix}0&1\\1&0\end{bmatrix}\begin{bmatrix}1&0\\0&2\end{bmatrix}=\begin{bmatrix}0&2\\1&0\end{bmatrix}
+Os produtos são diferentes, e a afirmação é falsa.
+Afirmação III. Para matrizes antissimétricas $B$ e $C$, temos $(BC)^{t}=C^{t}B^{t}=CB$. Portanto, elas só comutam quando $BC$ é simétrica, o que não ocorre em geral a partir da ordem 3. A afirmação é falsa.
+Afirmação IV. Como $B^{t}=-B$ e a ordem $n$ é ímpar,
+= \det B=\det B^{t}=\det(-B)=(-1)^{n}\det B=-\det B
+Logo $\det B=0$ e, pelo teorema de Binet, $\det(AB)=\det A\cdot\det B=0$. A afirmação é verdadeira, e é a única.
+@ O enunciado não diz expressamente que $A$ e $B$ têm a mesma ordem. Essa hipótese é necessária para que $A+B$, $AB$ e as demais operações existam, e é com ela que se chega ao gabarito oficial.
+## T2021_42
+A base $x^{2}+x+1$ tem discriminante $1-4=-3<0$, então é sempre positiva, e a potência está definida para todo $x$ real. O segundo membro é $1=(x^{2}+x+1)^{0}$, e a comparação dos expoentes depende de a base ser maior ou menor que 1. O expoente se anula em $x=-\frac{1}{2}$ e em $x=1$.
+Base igual a 1: $x^{2}+x=0$, isto é, $x=0$ ou $x=-1$. A desigualdade fica $1\le 1$, e os dois valores são soluções.
+Base maior que 1: $x<-1$ ou $x>0$. Nesse caso, o expoente deve ser menor ou igual a zero:
+= 2x^{2}-x-1\le 0 \Rightarrow -\frac{1}{2}\le x\le 1
+A interseção dá $0<x\le 1$.
+Base menor que 1: $-1<x<0$. Agora, o expoente deve ser maior ou igual a zero:
+= 2x^{2}-x-1\ge 0 \Rightarrow x\le-\frac{1}{2} \text{ ou } x\ge 1
+A interseção dá $-1<x\le-\frac{1}{2}$.
+Reunindo os três casos:
+= S=\left[-1,\,-\frac{1}{2}\right]\cup[0,\,1]
+## T2021_43
+O raio da circunferência é a distância de $O$ a $Q$, que vale 3. O triângulo é isósceles de base $PQ$, então $R$ está na mediatriz de $PQ$, reta que passa pelo centro $O$ e pelo ponto médio $M$ da base.
+Temos
+= M=\left(\frac{4+8}{2},\,\frac{2\sqrt{2}+0}{2}\right)=(6,\,\sqrt{2})
+= PQ=\sqrt{4^{2}+(2\sqrt{2})^{2}}=\sqrt{24}=2\sqrt{6}
+= OM=\sqrt{1^{2}+(\sqrt{2})^{2}}=\sqrt{3}
+A mediatriz corta a circunferência em dois pontos, a uma distância 3 de $O$, na direção do vetor $\vec{OM}=(1,\,\sqrt{2})$ ou na direção oposta. No sentido de $\vec{OM}$, o ponto é $(5+\sqrt{3},\,\sqrt{6})$, no primeiro quadrante; no outro sentido, é $(5-\sqrt{3},\,-\sqrt{6})$, com ordenada negativa. Portanto, $R$ é o primeiro, que está do mesmo lado que $M$ em relação a $O$.
+A altura do triângulo relativa à base é
+= RM=OR-OM=3-\sqrt{3}
+e a área é
+= S=\frac{2\sqrt{6}(3-\sqrt{3})}{2}=\sqrt{6}(3-\sqrt{3})
+## T2021_44
+Completando os quadrados na equação da curva:
+= 9(x+2)^{2}+4(y+3)^{2}=-36+36+36=36
+= \frac{(x+2)^{2}}{4}+\frac{(y+3)^{2}}{9}=1
+Trata-se de uma elipse de centro $(-2,\,-3)$, com semieixo horizontal 2 e semieixo vertical 3. As tangentes nos extremos dos eixos são as retas $x=-4$, $x=0$, $y=-6$ e $y=0$, que formam um retângulo circunscrito à elipse. Um dos vértices desse retângulo é justamente $P=(0,\,0)$.
+Esse é o retângulo do enunciado, porque por $P$ passam exatamente duas tangentes à elipse, que são os eixos coordenados.
+A circunferência circunscrita a um retângulo tem centro no encontro das diagonais, que aqui é o centro da elipse, $(-2,\,-3)$. O raio é a distância desse ponto ao vértice $P$:
+= R^{2}=2^{2}+3^{2}=13
+Portanto, a equação é $(x+2)^{2}+(y+3)^{2}=13$.
+## T2021_45
+Os cossenos dados são positivos, então os ângulos $\hat{A}$ e $\hat{B}$ são agudos, e o pé $H$ da altura relativa a $AB$ está entre $A$ e $B$. Essa altura divide o triângulo em dois triângulos retângulos.
+Em $AHC$, $\cos\hat{A}=\frac{3}{5}$, e os lados são proporcionais a 3, 4 e 5. Em $BHC$, $\cos\hat{B}=\frac{5}{13}$, e os lados são proporcionais a 5, 12 e 13. Sendo $h$ a altura,
+= AH=\frac{3h}{4} \text{ e } BH=\frac{5h}{12}
+Como $AH+BH=14$:
+= \frac{9h+5h}{12}=14 \Rightarrow h=12
+Assim, $AH=9$, $BH=5$, $AC=15$ e $BC=13$. A área do triângulo é $\frac{14\cdot 12}{2}=84$, e o semiperímetro é $\frac{13+14+15}{2}=21$. A área também é o produto do semiperímetro pelo raio $r$ da circunferência inscrita:
+= 21r=84 \Rightarrow r=4
+## T2021_46
+Como $k>0$ e só interessam pontos com $x>0$, contamos as interseções da reta $y=kx$, que passa pela origem, com cada gráfico.
+Com $g(x)=2^{-x}$ há sempre exatamente uma interseção: $g$ é decrescente e positiva, com valor próximo de 1 perto de $x=0$, enquanto a reta cresce a partir de 0.
+O gráfico de $f(x)=2^{x}$ tem concavidade para cima. Existe uma única reta pela origem tangente a ele, com certo coeficiente $k_{f}$. A reta corta o gráfico em 0, 1 ou 2 pontos conforme $k<k_{f}$, $k=k_{f}$ ou $k>k_{f}$. Como $h(x)=\log_{2}x$ é a inversa de $f$, seu gráfico é simétrico ao de $f$ em relação à reta $y=x$; a tangente pela origem tem coeficiente $k_{h}=\frac{1}{k_{f}}$, e há 2, 1 ou 0 interseções conforme $k<k_{h}$, $k=k_{h}$ ou $k>k_{h}$. Como $2^{x}>x$ para todo $x$, a reta $y=x$ não toca o gráfico de $f$, e portanto $k_{h}<1<k_{f}$.
+Desse modo, para $k=k_{f}$, temos $n=1+1=2$, e, para $k=k_{h}$, também $n=1+1=2$.
+Há ainda um terceiro valor. Os gráficos de $g$ e $h$ se cruzam em um ponto $T$, pois $g$ decresce e $h$ cresce, assumindo todos os valores positivos. A reta que passa pela origem e por $T$ encontra $g$ e $h$ em um mesmo ponto. Essa reta não é a tangente a $h$. De fato, a reta $y=2x$ corta $f$ em $(1,\,2)$ e $(2,\,4)$, de modo que o ponto de tangência em $f$ tem abscissa entre 1 e 2 e, pela simetria, o ponto de tangência em $h$ tem ordenada entre 1 e 2; já a ordenada de $T$ é $2^{-x}<1$. Logo, a reta $OT$ corta $h$ em dois pontos, sendo um deles $T$. No total, são $1+2-1=2$ pontos distintos.
+Portanto, $n=2$ para pelo menos três valores distintos de $k$.
+## T2021_47
+Isolamos a parte exponencial para estudar a posição da solução. A equação equivale a
+= F(x)=\frac{59^{x-1}}{7^{x}}=\frac{1}{59}\left(\frac{59}{7}\right)^{x}=1
+Como $\frac{59}{7}>1$, a função $F$ é crescente. Assim, se $F(a)<1<F(b)$, a única solução está entre $a$ e $b$. Basta testar os extremos dos intervalos.
+Em $x=\frac{4}{3}$, comparamos $59^{\frac{1}{3}}$ com $7^{\frac{4}{3}}$. Elevando ao cubo:
+= 59<7^{4}=2401 \Rightarrow F\left(\frac{4}{3}\right)<1
+Em $x=\frac{5}{2}$, comparamos $59^{\frac{3}{2}}$ com $7^{\frac{5}{2}}$. Elevando ao quadrado:
+= 59^{3}=205379>7^{5}=16807 \Rightarrow F\left(\frac{5}{2}\right)>1
+Logo, a solução está entre $\frac{4}{3}$ e $\frac{5}{2}$, ou seja, pertence ao intervalo $\left(\frac{4}{3},\,\frac{5}{2}\right]$.
+## T2021_48
+Seja $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$. Efetuamos os produtos e igualamos os elementos, separando as informações sobre cada linha de $A$.
+Para a primeira linha, usamos o elemento da posição $(1,\,1)$ do primeiro produto e o da posição $(1,\,2)$ do segundo:
+= \begin{cases}a+3b=1\\3a+5b=3\end{cases}
+Da primeira equação, $a=1-3b$; substituindo na segunda, $3-9b+5b=3$, de onde $b=0$ e $a=1$.
+Para a segunda linha, o primeiro produto fornece $c+3d=y$ e $2c+4d=0$, e o segundo fornece $2c+4d=y+1$ e $3c+5d=1$. Comparando as duas expressões de $2c+4d$:
+= y+1=0 \Rightarrow y=-1
+De $2c+4d=0$ vem $c=-2d$; em $c+3d=-1$, resulta $d=-1$ e $c=2$. A última condição confere, pois $3\cdot 2+5\cdot(-1)=1$.
+O traço é a soma dos elementos da diagonal principal:
+= a+d=1+(-1)=0
+## T2021_49
+Escrevemos os lados em progressão aritmética como $a-r$, $a$ e $a+r$, com $r$ positivo, já que estão em ordem crescente. O perímetro determina o termo do meio:
+= (a-r)+a+(a+r)=3a=87 \Rightarrow a=29
+Os lados são, portanto, $29-r$, $29$ e $29+r$. Como são números inteiros, $r$ é inteiro.
+Para que o triângulo exista, o maior lado deve ser menor que a soma dos outros dois:
+= 29+r<(29-r)+29 \Rightarrow 2r<29 \Rightarrow r<14,5
+Assim, $r$ pode assumir os valores inteiros de 1 a 14. Nesses casos, o menor lado, $29-r$, é no mínimo 15, sempre positivo.
+Valores diferentes de $r$ produzem triângulos com lados diferentes e, portanto, não congruentes. O número de triângulos é 14.
+## T2021_50
+Seja $O$ o ponto de interseção das diagonais.
+Afirmação I. Para ser losango, as diagonais precisam se cortar ao meio, o que não foi dito. Se as diagonais, iguais e perpendiculares, se cortarem em pontos que não são os médios, o quadrilátero não é um losango. É o caso de um trapézio isósceles com diagonais perpendiculares. A afirmação é falsa.
+Afirmação II. Os triângulos $OAB$ e $OBC$ têm a mesma altura em relação à reta $AC$, traçada a partir de $B$. Se as áreas são iguais, as bases também são:
+= OA=OC
+Do mesmo modo, comparando $OAB$ e $OAD$, que têm a mesma altura em relação à reta $BD$, obtemos $OB=OD$. As diagonais se cortam ao meio, e o quadrilátero é um paralelogramo. A afirmação é verdadeira.
+Afirmação III. Se $O$ é o centro da circunferência circunscrita, então
+= OA=OB=OC=OD
+e as duas diagonais são diâmetros. Cada ângulo interno do quadrilátero está inscrito em uma semicircunferência e, por isso, é reto. O quadrilátero é um retângulo, e a afirmação é verdadeira.
+São verdadeiras apenas as afirmações II e III.
+## T2021_51
+Afirmação I. O ângulo entre uma reta e um plano é o menor dos ângulos que a reta forma com as retas do plano; ele ocorre com a projeção ortogonal da reta sobre o plano. Se esse menor ângulo é 45°, nenhuma reta $s$ de $\alpha$ forma 30° com $r$. A afirmação é falsa.
+Afirmação II. O teorema da perpendicularidade exige duas retas concorrentes do plano. Se $s$ e $t$ forem paralelas, a reta $r$ pode ser perpendicular às duas sem ser perpendicular a $\alpha$; ela pode até estar contida em $\alpha$. A afirmação é falsa.
+Afirmação III. As três retas são as que contêm os lados de um triângulo. O incentro é equidistante delas, mas não é o único ponto: os três ex-incentros também são, assim como todos os pontos das retas perpendiculares ao plano do triângulo que passam por esses centros. A afirmação é falsa.
+Afirmação IV. Se $P$ e $Q$ estiverem do mesmo lado de $\alpha$, à mesma distância $d>0$, o segmento $PQ$ é paralelo ao plano, e seu ponto médio também fica à distância $d$, fora de $\alpha$. A afirmação é falsa.
+Nenhuma das afirmações é verdadeira.
+## T2021_52
+Primeiro contamos as arestas. O dodecaedro tem 12 faces pentagonais, e cada aresta pertence a duas faces:
+= A=\frac{12\cdot 5}{2}=30
+O número de vértices vem da relação de Euler:
+= V-30+12=2 \Rightarrow V=20
+O número de maneiras de escolher 2 vértices distintos é
+= \binom{20}{2}=\frac{20\cdot 19}{2}=190
+Cada aresta corresponde a exatamente um par de vértices, os seus extremos, e pares diferentes não podem definir a mesma aresta. Há, portanto, 30 pares favoráveis, e a probabilidade é
+= \frac{30}{190}=\frac{3}{19}
+## T2021_53
+Sejam $a$, $b$, $c$ e $d$ as quantidades de balas nas tigelas, com $b=d$. A condição do total é
+= a+2b+c=48
+Como todas devem ter ao menos 3 balas, fazemos $a=3+a'$, $b=3+b'$ e $c=3+c'$, com $a'$, $b'$ e $c'$ inteiros não negativos. Substituindo:
+= a'+2b'+c'=48-12=36
+Para cada valor de $b'$, de 0 a 18, a soma $a'+c'$ deve ser $36-2b'$. O número de soluções dessa equação é $36-2b'+1=37-2b'$, porque $a'$ pode ir de 0 até $36-2b'$ e $c'$ fica determinado.
+O total é a soma desses valores para $b'$ de 0 a 18:
+= 37+35+33+\ldots+3+1
+Essa é a soma dos 19 primeiros números ímpares, que é igual a
+= 19^{2}=361
+## T2021_54
+Sejam $P=4$, $Q=z+2$ e $R=z^{2}$ os vértices. Em um triângulo equilátero, o vetor $\vec{PR}$ é obtido girando $\vec{PQ}$ em 60°, em um dos dois sentidos. No plano complexo, girar corresponde a multiplicar por $\cos 60°\pm i\cdot\sen 60°$:
+= \frac{z^{2}-4}{(z+2)-4}=\frac{1}{2}\pm\frac{\sqrt{3}}{2}i
+O primeiro membro se simplifica, pois $z^{2}-4=(z-2)(z+2)$ e $z\ne 2$ (com $z=2$, os três pontos coincidiriam):
+= z+2=\frac{1}{2}\pm\frac{\sqrt{3}}{2}i \Rightarrow z=-\frac{3}{2}\pm\frac{\sqrt{3}}{2}i
+O lado do triângulo é a distância entre $P$ e $Q$:
+= \ell=\abs{(z+2)-4}=\abs{-\frac{7}{2}\pm\frac{\sqrt{3}}{2}i}
+Calculando o módulo:
+= \ell=\sqrt{\frac{49}{4}+\frac{3}{4}}=\sqrt{13}
+## T2021_55
+Em um polinômio com coeficientes inteiros, a diferença $p(a)-p(b)$ é sempre divisível por $a-b$, para $a$ e $b$ inteiros. Isso ocorre porque cada termo da diferença é da forma
+= c_{k}(a^{k}-b^{k})
+e $a^{k}-b^{k}$ é divisível por $a-b$.
+Aplicando a propriedade com $a=51$ e $b=3$, concluímos que $p(51)-p(3)=391-p(3)$ é múltiplo de $51-3=48$. Dividindo 391 por 48:
+= 391=48\cdot 8+7
+Portanto, $p(3)$ e 391 deixam o mesmo resto na divisão por 48, que é 7. Os valores possíveis seriam …, $-41$, 7, 55, …, e o único que satisfaz $0\le p(3)<12$ é
+= p(3)=7
+## T2020_41
+Cada igualdade define um logaritmo. Por exemplo, de $2^{x_{1}}=4$ vem $x_{1}=\log_{2}4$; de $3^{x_{2}}=5$ vem $x_{2}=\log_{3}5$, e assim por diante. O produto pedido é
+= P=\log_{2}4\cdot\log_{3}5\cdot\log_{4}6\cdot\log_{5}7\cdot\log_{6}8\cdot\log_{7}9
+Passando todos para uma mesma base qualquer, com a fórmula da mudança de base:
+= P=\frac{\log 4}{\log 2}\cdot\frac{\log 5}{\log 3}\cdot\frac{\log 6}{\log 4}\cdot\frac{\log 7}{\log 5}\cdot\frac{\log 8}{\log 6}\cdot\frac{\log 9}{\log 7}
+Os fatores $\log 4$, $\log 5$, $\log 6$ e $\log 7$ aparecem no numerador e no denominador e se cancelam. Resta
+= P=\frac{\log 8}{\log 2}\cdot\frac{\log 9}{\log 3}=\log_{2}8\cdot\log_{3}9=3\cdot 2=6
+## T2020_42
+Em uma progressão geométrica de razão $k$, temos $b=ak$ e $c=ak^{2}$. Substituindo em $a^{2}+b^{2}=c^{2}$:
+= a^{2}+a^{2}k^{2}=a^{2}k^{4}
+Como $a\ne 0$, dividimos por $a^{2}$ e obtemos uma equação biquadrada:
+= k^{4}-k^{2}-1=0
+Com $u=k^{2}$, a equação é $u^{2}-u-1=0$, cujas raízes são $\frac{1\pm\sqrt{5}}{2}$. Como $k$ é real, $k^{2}$ não pode ser negativo, e só serve
+= k^{2}=\frac{1+\sqrt{5}}{2} \Rightarrow k=\pm\sqrt{\frac{1+\sqrt{5}}{2}}
+Os dois valores de $k$ são opostos. Logo, a soma é $S=0$ e o produto é o oposto do quadrado:
+= P=-k^{2}=\frac{-(1+\sqrt{5})}{2}
+## T2020_43
+Pela fórmula de De Moivre, $\cos n+i\cdot\sen n=(\cos 1+i\cdot\sen 1)^{n}$. Chamando $w=\cos 1+i\cdot\sen 1$, o termo geral é $a_{n}=\left(\frac{w}{2}\right)^{n}$, uma progressão geométrica de primeiro termo e razão iguais a $\frac{w}{2}$. Como o módulo da razão é $\frac{1}{2}<1$, a soma infinita existe:
+= S=\frac{\frac{w}{2}}{1-\frac{w}{2}}=\frac{w}{2-w}
+Para separar a parte real, multiplicamos o numerador e o denominador pelo conjugado do denominador, $2-\overline{w}$, lembrando que $w\cdot\overline{w}=\abs{w}^{2}=1$:
+= S=\frac{w(2-\overline{w})}{(2-w)(2-\overline{w})}=\frac{2w-1}{5-2(w+\overline{w})}
+Como $w+\overline{w}=2\cos 1$, o denominador é o número real $5-4\cos 1$. A parte real do numerador é $2\cos 1-1$. Portanto,
+= \text{Re}(S)=\frac{-1+2\cos 1}{5-4\cos 1}
+## T2020_44
+Os pontos $P$ e $Q$ são as interseções de $c_{1}$ com o eixo $x$. Fazendo $y=0$ e dividindo por 16:
+= x^{2}-14x+40=0 \Rightarrow x=4 \text{ ou } x=10
+Os pontos $R$ e $S$ são as interseções de $c_{2}$ com o eixo $y$. Fazendo $x=0$:
+= y^{2}-10y+13=0 \Rightarrow y=\frac{10\pm\sqrt{48}}{2}=5\pm 2\sqrt{3}
+As duas ordenadas são positivas. O quadrilátero convexo tem, portanto, dois vértices em cada semieixo positivo, e sua área é a diferença entre as áreas de dois triângulos retângulos com vértice na origem: o maior, com catetos 10 e $5+2\sqrt{3}$, e o menor, com catetos 4 e $5-2\sqrt{3}$.
+= S=\frac{10(5+2\sqrt{3})}{2}-\frac{4(5-2\sqrt{3})}{2}
+= S=25+10\sqrt{3}-10+4\sqrt{3}=15+14\sqrt{3}
+## T2020_45
+No aniversário de $n$ anos são usadas $n$ velas. Do primeiro ao $n$-ésimo aniversário, o total de velas necessárias é a soma de uma progressão aritmética:
+= 1+2+3+\ldots+n=\frac{n(n+1)}{2}
+Como se compra um pacote de 12 velas por ano e as sobras são guardadas, até o $n$-ésimo aniversário foram compradas $12n$ velas. Elas serão insuficientes quando
+= \frac{n(n+1)}{2}>12n
+Como $n>0$, podemos dividir por $n$:
+= n+1>24 \Rightarrow n>23
+O primeiro inteiro que satisfaz a condição é $n=24$. De fato, aos 23 anos, o total usado é $\frac{23\cdot 24}{2}=276$, exatamente igual às $12\cdot 23=276$ velas compradas: o estoque acaba, mas ainda é suficiente. Aos 24 anos, só há as 12 velas do novo pacote.
+## T2020_46
+Como $AC=r$ e $OC=r$, o triângulo $ACO$ é isósceles de base $AO$, e os ângulos da base são iguais:
+= A\hat{O}C=O\hat{A}C=10°
+O ângulo $O\hat{C}D$ é externo a esse triângulo, porque $C$ está entre $A$ e $D$. Ele é a soma dos ângulos internos não adjacentes:
+= O\hat{C}D=10°+10°=20°
+O triângulo $OCD$ também é isósceles, pois $OC=OD=r$. Logo, $O\hat{D}C=20°$.
+Por fim, observamos o triângulo $AOD$. O ponto $O$ pertence ao segmento $AB$, de modo que $B\hat{O}D$ é o ângulo externo desse triângulo no vértice $O$. Ele é a soma dos ângulos internos em $A$ e em $D$:
+= B\hat{O}D=10°+20°=30°
+## T2020_47
+Transformamos o produto em soma. Como $2\sen(p)\cos(q)=\sen(p+q)+\sen(p-q)$, com $p=a+x$ e $q=x$:
+= \cos(x)\sen(a+x)=\frac{\sen(2x+a)+\sen(a)}{2}
+A equação fica $\sen(2x+a)+\sen(a)=2\sen(a)$, isto é,
+= \sen(2x+a)=\sen(a)
+Dois arcos têm o mesmo seno quando são côngruos ou suplementares, a menos de voltas completas. No primeiro caso:
+= 2x+a=a+2k\pi \Rightarrow x=k\pi
+que, em $[0,\,2\pi]$, dá $x=0$, $x=\pi$ e $x=2\pi$. No segundo caso:
+= 2x+a=\pi-a+2k\pi \Rightarrow x=\frac{\pi}{2}-a+k\pi
+Como $0<a<\frac{\pi}{2}$, os valores no intervalo são $\frac{\pi}{2}-a$ e $\frac{3\pi}{2}-a$. As cinco soluções são distintas, e a soma delas é
+= 0+\pi+2\pi+\left(\frac{\pi}{2}-a\right)+\left(\frac{3\pi}{2}-a\right)=5\pi-2a
+## T2020_48
+Um polinômio de grau 3 com coeficientes reais tem pelo menos uma raiz real. Para uma raiz real, $b=0$, e a condição $a=mb^{2}+nb-1$ dá $a=-1$. Logo, a única raiz real possível é $-1$.
+Se todas as raízes fossem reais, teríamos $p(x)=(x+1)^{3}$, em que o coeficiente de $x$ é 3. Como em $p(x)$ esse coeficiente é 1, isso não ocorre. As outras duas raízes são, portanto, complexas conjugadas, $a+bi$ e $a-bi$, com $b\ne 0$, e as duas satisfazem a condição:
+= a=mb^{2}+nb-1 \text{ e } a=mb^{2}-nb-1
+Subtraindo, $2nb=0$, de onde $n=0$. Agora usamos $p(-1)=0$:
+= -1-m-1+5=0 \Rightarrow m=3
+Assim, $p(x)=x^{3}-3x^{2}+x+5=(x+1)(x^{2}-4x+5)$, com raízes $-1$ e $2\pm i$. A condição confere, pois $3\cdot 1^{2}-1=2$.
+Pelas relações de Girard, a soma das raízes é 3 e a soma dos produtos dois a dois é 1. A soma dos quadrados é
+= 3^{2}-2\cdot 1=7
+## T2020_49
+Cada zero no final de um número corresponde a um fator $10=2\cdot 5$. Na decomposição de $100!$, há muito mais fatores 2 do que fatores 5, de modo que a quantidade de zeros é igual ao número de vezes que o fator 5 aparece.
+Entre 1 e 100, os múltiplos de 5 são
+= \frac{100}{5}=20
+e cada um contribui com pelo menos um fator 5. Os múltiplos de $25=5^{2}$, que são 25, 50, 75 e 100, contribuem com um fator 5 a mais cada um:
+= \frac{100}{25}=4
+Não há múltiplos de $5^{3}=125$ até 100. O expoente de 5 em $100!$ é, portanto,
+= 20+4=24
+Logo, $100!$ é divisível por $10^{24}$, mas não por $10^{25}$, e termina em exatamente 24 zeros.
+## T2020_50
+Como $p(x)$ é divisível por $x^{2}-4$, os números 2 e $-2$ são raízes. Sejam $r$ e $s$ as outras duas.
+A soma das quatro raízes é 1 e, como $2+(-2)=0$, temos $r+s=1$. O produto das quatro é 3:
+= 2\cdot(-2)\cdot rs=3 \Rightarrow rs=-\frac{3}{4}
+O fator correspondente a $r$ e $s$ é $x^{2}-(r+s)x+rs$. Portanto,
+= p(x)=a(x^{2}-4)\left(x^{2}-x-\frac{3}{4}\right)
+O coeficiente $a$ sai da última condição:
+= p(-1)=a(1-4)\left(1+1-\frac{3}{4}\right)=-\frac{15a}{4}
+Igualando a $-\frac{15}{4}$, obtemos $a=1$. Por fim,
+= p(1)=(1-4)\left(1-1-\frac{3}{4}\right)=(-3)\cdot\left(-\frac{3}{4}\right)=\frac{9}{4}
+## T2020_51
+A medida da base é
+= BC=\sqrt{(6\sqrt{2})^{2}+(6\sqrt{2})^{2}}=\sqrt{144}=12
+e seu ponto médio é $M=(1+3\sqrt{2},\,1+3\sqrt{2})$. As coordenadas de $B$ e $C$ estão trocadas entre si, de modo que a mediatriz de $BC$ é a reta $y=x$, e o vértice $A$ está sobre ela.
+Seja $I$ o incentro, que também está na altura $AM$, com $IM=3$. No triângulo retângulo $BMI$, o ângulo em $B$ é a metade do ângulo $\hat{B}$ do triângulo, e $BM=6$:
+= \tg\left(\frac{\hat{B}}{2}\right)=\frac{3}{6}=\frac{1}{2} \Rightarrow \tg\hat{B}=\frac{2\cdot\frac{1}{2}}{1-\frac{1}{4}}=\frac{4}{3}
+A altura do triângulo é, então,
+= AM=BM\cdot\tg\hat{B}=6\cdot\frac{4}{3}=8
+Sobre a reta $y=x$, um deslocamento de 8 unidades altera cada coordenada em $\frac{8}{\sqrt{2}}=4\sqrt{2}$. Os candidatos são $(1+7\sqrt{2},\,1+7\sqrt{2})$ e $(1-\sqrt{2},\,1-\sqrt{2})$. O segundo tem coordenadas negativas e não está no primeiro quadrante. Portanto, $A=(1+7\sqrt{2},\,1+7\sqrt{2})$.
+## T2020_52
+Afirmação I. Analisamos a contrapositiva: se $a$ é racional, então $a^{2}$ e $a^{3}$ são racionais, e $p$ e $q$ também são. Logo, se $p$ ou $q$ é irracional, $a$ só pode ser irracional. A afirmação é verdadeira.
+Afirmação II. Suponha $p$ e $q$ racionais. De $p=a+a^{2}$, vem $a^{2}=p-a$. Usamos isso para baixar o grau em $q$:
+= a^{3}=a\cdot a^{2}=pa-a^{2}=pa-p+a
+= q=a+a^{3}=(p+2)a-p \Rightarrow (p+2)a=p+q
+Se $p=-2$, teríamos $a^{2}+a+2=0$, cujo discriminante é $1-8<0$, impossível para $a$ real. Logo $p+2\ne 0$, e
+= a=\frac{p+q}{p+2}
+é quociente de racionais, portanto racional. A afirmação é verdadeira.
+Afirmação III. Basta um contraexemplo em que $q$ seja irracional e $p$, racional. Tomando $a$ como raiz de $a^{2}+a=1$, isto é, $a=\frac{-1+\sqrt{5}}{2}$, temos $p=1$ e, pela relação acima, $q=3a-1$, que é irracional. A afirmação é falsa. São verdadeiras apenas I e II.
+## T2020_53
+Afirmação I. Com 16 faces quadrangulares, o número de arestas é $\frac{16\cdot 4}{2}=32$. O número de vértices seria 18 se valesse a relação de Euler, mas ela não é garantida para todo poliedro. Um poliedro em forma de anel, com um furo, pode ter 16 faces quadrangulares e satisfazer $V-A+F=0$, o que daria 16 vértices. A afirmação, que se refere a todo poliedro, é falsa.
+Afirmação II. No poliedro convexo, a relação de Euler vale:
+= V=2+A-F=2+16-10=8
+A soma dos ângulos de todas as faces de um poliedro convexo é
+= S=(V-2)\cdot 360°=6\cdot 360°=2160°
+A afirmação é verdadeira.
+Afirmação III. Cada face tem no mínimo 3 lados, e cada aresta pertence a duas faces. Por isso, em qualquer poliedro, convexo ou não, $2A\ge 3F$. Com os dados,
+= 2\cdot 22=44 \text{ e } 3\cdot 15=45
+e a condição não é satisfeita, embora $9-22+15=2$. Esse poliedro não existe, e a afirmação é falsa. É verdadeira apenas a afirmação II.
+## T2020_54
+Afirmação I. As retas $r$, $s$ e $t$ são as interseções dos planos dois a dois. Se $r$ e $s$ têm um ponto $P$ em comum, então $P$ pertence aos dois planos que determinam $r$ e aos dois que determinam $s$, ou seja, aos três planos. Em particular, $P$ pertence aos dois planos que determinam $t$ e, portanto, está em $t$. Logo, $r\cap s\cap t\ne∅$, e a afirmação é verdadeira.
+Afirmação II. As projeções podem não ser retas paralelas. Se $r$ e $s$ forem perpendiculares a $\pi$, suas projeções são dois pontos. Se $r$ e $s$ estiverem em um mesmo plano perpendicular a $\pi$, sem serem perpendiculares a ele, as projeções são coincidentes. A afirmação é falsa.
+Afirmação III. Uma reta $u$, paralela a $r$ e concorrente com $s$, está no plano $\alpha$ que contém $s$ e é paralelo a $r$. Da mesma forma, para ser concorrente com $t$, ela está no plano $\beta$ que contém $t$ e é paralelo a $r$. A reta $u$ deveria pertencer aos dois planos. No entanto, se $r$, $s$ e $t$ forem reversas duas a duas e todas paralelas a um mesmo plano, $\alpha$ e $\beta$ são paralelos distintos e não têm ponto comum. É o que ocorre com três retas de direções diferentes, situadas em três planos horizontais distintos. Nesse caso, $u$ não existe, e a afirmação é falsa.
+É verdadeira apenas a afirmação I.
+## T2020_55
+Em um produto de matrizes com elementos 0 e 1, um elemento igual a 1 na posição $(i,\,j)$ só se combina com um elemento igual a 1 na posição $(j,\,l)$, em que a coluna do primeiro é igual à linha do segundo. Como não há elementos negativos, nada se cancela: o quadrado da matriz é nulo exatamente quando nenhuma combinação desse tipo ocorre, incluindo a de um elemento com ele mesmo.
+Para $L\in M(3,\,1)$, há 9 posições para o elemento 1. Se ele está na diagonal, combina-se com ele mesmo e $L^{2}\ne 0$; fora dela, $L^{2}=0$. A probabilidade é $\frac{6}{9}=\frac{2}{3}$.
+Para $R\in M(4,\,2)$, há $\binom{16}{2}=120$ matrizes. Nenhum dos elementos 1 pode estar na diagonal, de modo que as duas posições são escolhidas entre as 12 restantes, em $\binom{12}{2}=66$ modos. Dessas, retiramos as escolhas em que a coluna $j$ de uma posição coincide com a linha da outra.
+Para cada $j$, há 3 posições fora da diagonal na coluna $j$ e 3 na linha $j$, o que dá 9 pares; para os quatro valores de $j$, são 36. Os pares do tipo $(i,\,j)$ e $(j,\,i)$ foram contados duas vezes, e há $\binom{4}{2}=6$ deles. Restam $36-6=30$ pares distintos a retirar:
+= P(R^{2}=0)=\frac{66-30}{120}=\frac{36}{120}=\frac{3}{10}
+As escolhas de $L$ e $R$ são independentes, então a probabilidade pedida é
+= \frac{2}{3}\cdot\frac{3}{10}=\frac{1}{5}

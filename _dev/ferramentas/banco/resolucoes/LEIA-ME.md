@@ -23,3 +23,9 @@ Formato dos blocos: string com $LaTeX$ inline, ["eq", latex], ["ctr", texto cent
 Envio: um único arquivo cifrado {id: r} no ramo tmp-envio; a página do Banco (admin) baixa cada pacote ATUAL, acrescenta só o campo `r` e regrava (não sobrescreve mudanças feitas por outras conversas). Cópias anteriores em `_backup/20261226-resolucoes/`.
 
 **Regra das observações (Prof. Jazz, 26/12/2026, versão final):** gabarito oficial em tudo. Divergência defensável a partir do enunciado, dos dados ou de conceito conhecido ENTRA como "Observação da plataforma" (os alunos também abrem divergência; é bom verem que ela existe e que a UFU manteve o gabarito). NÃO entra observação que dependa de algo que não foi possível conferir (ex.: enredo de obra literária sem o livro): nesse caso, só o gabarito oficial. Por isso saiu só a da 2025-2_60; são 156 na UFU inteira.
+
+## ITA, Matemática (26/12/2026)
+103 questões (1ª fase 2020–2027), workspace /home/claude/ita; material em `ita_mat_2026-12-26/`: `a1.txt`/`a2.txt` (texto-fonte: `## id`, linha = parágrafo, `= latex` = equação, `@ ` = nota), `figr.py` (36 figuras próprias em matplotlib), `onde.py` (onde cada figura entra), `monta.py` → R.json, `valida_r.py`.
+Figura em resolução: bloco `["img", id]` → `{{IMG:res1:cx:cy}}` no `r` e a imagem em `img.res1` do pacote da questão (o site já desenha).
+Conferência: resolução própria, do zero, comparada questão a questão com o FB Comenta (Farias Brito) só como consulta. Nada de lá é copiado (texto, imagem ou desenho): é material de terceiros, todos os direitos reservados.
+Restam no ITA, sem resolução: Física 102, Química 98, Inglês 88, Literatura 63, Português 4. Cópias anteriores em `_backup/20261226-ita-mat/`.

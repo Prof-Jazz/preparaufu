@@ -30,7 +30,7 @@
 .folha{width:642px;margin:0 auto;font:400 14px/1.5 Arial,Helvetica,sans-serif;color:#111;white-space:pre-wrap;word-wrap:break-word;text-align:left}
 .resol{margin:10px 0 0;padding:12px 14px;border:1px solid var(--line,#3A3F46);border-left:4px solid var(--verde,#1BAF7A);border-radius:10px;background:#fff;color:#111;font:400 14px/1.5 Arial,Helvetica,sans-serif}.resol h4{margin:0 0 6px;font:700 14px Arial,Helvetica,sans-serif;color:#1BAF7A}.resol p{margin:0 0 6px;overflow-x:auto;overflow-y:hidden}.resol img{max-width:100%;height:auto}.resol table{max-width:100%}
 .folha.estreita{width:340px}.folha p{margin:0 0 6px}.folha p.qv{margin:0 0 2px;line-height:.9}.folha sub,.folha sup{font-size:.72em;line-height:0}
-.folha img.qfig{display:inline-block;vertical-align:middle;cursor:zoom-in}.folha math{math-style:normal;font-size:1.08em;font-family:'Cambria Math','STIX Two Math','Latin Modern Math',serif}.folha math[display=block]{margin:4px 0}
+.folha img.qfig{display:inline-block;vertical-align:middle;cursor:zoom-in}.folha math,.resol math{math-style:normal;font-size:1.08em;font-family:'Cambria Math','STIX Two Math','Latin Modern Math',serif}.folha math[display=block],.resol math[display=block]{margin:4px 0}
 .folha .qtab td,.folha .qtab th{background:transparent;color:inherit;border:0;font:inherit;text-align:inherit}.folha .qtab tr{background:transparent!important}.folha .qtab{width:100%;border-collapse:collapse;table-layout:fixed;margin:2px 0 8px;white-space:pre-wrap}.folha .qtab.bd td{border:1px solid #333}.folha .qtab td p{margin:0 0 2px}
 .folha .fcar{color:#666;text-align:center;padding:30px 0;white-space:normal}.img>img[hidden],.folha[hidden]{display:none!important}
 .rerr svg{vertical-align:-2px}.errst{margin:0 14px 12px;padding:8px 12px;border-radius:10px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border:1px solid}.errst.aberto{background:rgba(242,201,76,.12);border-color:rgba(242,201,76,.5)}.errst.corrigido{background:rgba(27,175,122,.12);border-color:rgba(27,175,122,.5)}.errst.nao_erro{background:rgba(120,130,150,.12);border-color:var(--line)}.errst span{color:var(--muted)}
@@ -441,7 +441,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1798296269';var K='bqufu-recarga-';
+<script>(function(){var V='1798297909';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -467,9 +467,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798296269"></script>
-<script src="../js/qtexto.js?v=1798296269"></script>
-<script src="../js/visor.js?v=1798296269"></script>
+<script src="../js/envio.js?v=1798297909"></script>
+<script src="../js/qtexto.js?v=1798297909"></script>
+<script src="../js/visor.js?v=1798297909"></script>
 <script src="/js/vendor/jspdf-2.5.1.umd.min.js"></script>
 <script src="/js/vendor/jszip-3.10.1.min.js"></script>
 <script>
@@ -1449,10 +1449,10 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798296269" defer></script>
-<script src="../js/menu.js?v=1798296269" defer></script>
-<script src="../js/impressao.js?v=1798296269" defer></script>
-<script src="../js/barras.js?v=1798296269" defer></script>
+<script src="../js/presenca.js?v=1798297909" defer></script>
+<script src="../js/menu.js?v=1798297909" defer></script>
+<script src="../js/impressao.js?v=1798297909" defer></script>
+<script src="../js/barras.js?v=1798297909" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */
