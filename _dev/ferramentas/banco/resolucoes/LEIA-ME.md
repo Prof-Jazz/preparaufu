@@ -36,3 +36,8 @@ Uso: `python3 work/monta2.py FIS work/f1.txt work/f2.txt` → `work/R_FIS.json`;
 Itálico no texto-fonte: `\it{...}`. Fórmulas químicas: índices Unicode (H₂O).
 Conferência: gabaritos comparados com o PDF oficial do ITA e com o FB Comenta (só consulta). Divergências: 2022_11 (oficial E; FB C), 2025_29 (oficial B; FB A), 2027_19, 2027_34 e 2027_47 (FB pede anulação): todas com Observação da plataforma. Literatura: enredos não conferidos nos livros; nenhuma observação depende deles.
 Cópias anteriores em `_backup/20261226-ita-{fis,qui,linguas}/`.
+
+## Desenhos nas resoluções da UFU: Matemática, Física e Química (26/12/2026)
+Pedido do Jazz: rever as resoluções da UFU que exigem desenho para entender (só essas três disciplinas). Lidas as candidatas das 401 questões; 137 ganharam figura própria: Matemática 49, Física 50, Química 38. Ficaram sem figura as que já têm o desenho completo no enunciado ou são só de conta/conceito.
+Material em `ufu_desenhos_2026-12-26/`: `base.py` (usa `figr.py`/`figf.py` do ITA), `mat.py`, `fis.py`, `qui.py` (um `@fig('id')` por questão; `python3 fis.py 2024-2_17` redesenha só uma), `monta.py` (escolhe onde a figura entra), `envia.py` (cifra) e `inserir.js` (insere na resolução que está no ar, sem mexer no texto). Moléculas por SMILES (RDKit), fórmulas moleculares conferidas.
+Conferência no ar: 48 pacotes comparados com o backup; só mudaram as 137 resoluções, e nelas só entrou a figura. Cópias anteriores em `_backup/20261226-ufu-desenhos/`.
