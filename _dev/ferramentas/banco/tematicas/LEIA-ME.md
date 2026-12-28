@@ -8,3 +8,6 @@ O Prof. Jazz manda, de vez em quando, um Word com questões de várias bancas so
 - Pacote: `docx/tem_<DISC>_<assunto>.json` com `x`, `img` e `r`; print `q/<id>.jpg`; ids em `resolvidas.json`.
 - Antes de lançar: comparar com o banco e desprezar as repetidas (UFU, FAMERP etc.); discursivas não entram; classificar pelo conteúdo.
 - Resoluções: as que vêm no Word do Prof. Jazz são dele (feitas com outra IA) e PODEM ser usadas como base: conferir o conteúdo e o gabarito e ajustar ao padrão da plataforma (texto corrido, sem comentar alternativa por alternativa). Na primeira lista (Origem da vida) o texto publicado foi escrito pelo Claude.
+- Banca que já existe no banco (FUVEST, UNESP, ENEM, UERJ, FAMERP...): usar o código já existente em `BANCAS` (F, P, X, J, R...), com `p:""`. O carregador aceita e `analysis()` exclui o que não tem `p`, então não entra na Análise de Incidência.
+- Segundo filtro das questões temáticas: `gera_filtros.py` (dicionário `E`).
+- 2026-12-28 (Fungos e líquens): 24 novas de 32 enviadas; 8 já estavam no banco.

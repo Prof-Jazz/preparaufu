@@ -1,0 +1,130 @@
+## 2 L5-UEMA2026-01 UEMA 2026 A F Fungos
+Os fungos formam um reino próprio, separado do das plantas e do dos animais. São eucariontes e não têm clorofila. Por isso, não produzem o próprio alimento: são **heterótrofos**, como os animais, mas se alimentam por absorção, e não por ingestão.
+A nutrição ocorre de um modo particular. O fungo lança enzimas digestivas sobre o material em que cresce, a digestão acontece fora das células e os nutrientes já quebrados são absorvidos pelas hifas. Esse material pode ser matéria orgânica morta, como folhas e troncos caídos, no caso dos fungos decompositores, ou o corpo de um ser vivo, no caso dos parasitas. A fusariose citada no texto é um exemplo do segundo caso: o fungo invade a planta e se alimenta dela.
+A reprodução pode ser assexuada, por brotamento, fragmentação ou esporos, e também sexuada. Quanto à organização, há espécies unicelulares, como as leveduras, e espécies pluricelulares, formadas por filamentos chamados **hifas**. O conjunto das hifas é o **micélio**. Não há raízes, folhas nem parênquimas, que são estruturas das plantas.
+A afirmação correta é a que reconhece os fungos como heterótrofos dependentes de matéria orgânica viva ou morta.
+@ O termo “ingestão” não é o mais adequado para os fungos. Eles não ingerem o alimento: fazem a digestão fora do corpo e absorvem os nutrientes.
+## 3 L4-UERJ2025-01 J 2025 C F Fungos+Bioquímica
+As leveduras são fungos unicelulares que conseguem obter energia de duas maneiras. Com oxigênio, fazem a respiração aeróbica, cujas etapas finais ocorrem nas mitocôndrias. Sem oxigênio, como na situação descrita, fazem a **fermentação alcoólica**.
+A fermentação começa pela glicólise, em que a glicose é quebrada em duas moléculas de piruvato, com pequeno saldo de ATP. Em seguida, o piruvato perde gás carbônico e é transformado em etanol. Essa última parte recupera o NAD^+^, necessário para que a glicólise continue.
+Todas essas reações são catalisadas por enzimas dissolvidas no citosol, a parte líquida do **citoplasma**. A mitocôndria não participa, porque o ciclo de Krebs e a cadeia respiratória dependem, no conjunto, da presença de oxigênio.
+As reações catabólicas da fase de crescimento descrita ocorrem, portanto, no citoplasma da levedura.
+## 9 L5-UNESP2022-01 P 2022 A M Fungos
+A bula informa o alvo do medicamento: ele impede a produção de um componente da **parede celular** formada por glicanas, quitina e proteínas. É essa composição que permite descobrir o tipo de patógeno.
+Entre os seres vivos com parede celular, a presença de **quitina** e de glicanas é típica dos fungos. Nas plantas, a parede é de celulose; nas bactérias, de peptidoglicano. Protozoários e animais não têm parede celular, e os vírus nem chegam a ter célula.
+Sem a parede íntegra, a célula do fungo perde a proteção contra a entrada de água por osmose, incha e se rompe. Como as células humanas não têm parede, o remédio atinge o patógeno sem agir diretamente sobre elas.
+Dos agentes citados, o único fungo é a *Candida albicans*, causadora da candidíase. O *Rhabdovirus* é um vírus, a *Rickettsia* é uma bactéria, a *Entamoeba histolytica* é um protozoário e o *Oxyurus* é um verme nematódeo.
+## 10 L4-FCMMG2022-01 FCMMG 2022 B F Fungos
+O **lugol** é uma solução de iodo que funciona como indicador de amido: onde há amido, aparece uma cor azul escura. O meio de cultura ficou azul, o que mostra que ele continha amido.
+Em volta da colônia, porém, formou-se um halo claro. A falta de cor nessa faixa indica que ali não havia mais amido. Como a mudança ocorreu justamente ao redor do fungo, a explicação é que ele próprio provocou a quebra dessa substância.
+Isso combina com o modo de nutrição dos fungos, a **digestão extracorpórea**: as hifas liberam enzimas no meio, as moléculas grandes são quebradas do lado de fora e os produtos menores são absorvidos. As enzimas se espalham um pouco além da colônia, e por isso o halo é maior do que ela.
+A enzima que digere o amido é a **amilase**. A sacarase age sobre a sacarose, e as peptidases, sobre as ligações entre aminoácidos. O nome “frutase” sugere ação sobre a frutose, que não é o amido. Nenhuma delas faria o amido desaparecer.
+## 11 L4-FCMMG2022-02 FCMMG 2022 A F Sucessão+Fungos+Relações
+Os líquens são associações entre um fungo e um organismo fotossintetizante, que pode ser uma alga ou uma cianobactéria. O parceiro fotossintetizante produz a matéria orgânica, e o fungo oferece proteção, retém umidade e fixa o conjunto na superfície. Os dois se beneficiam, e por isso a relação é classificada como **mutualismo**. Como envolve espécies diferentes, é uma relação interespecífica.
+Essa parceria permite que os líquens vivam onde quase nenhum outro ser vivo consegue, como rochas nuas, sem solo e com pouca água. Ao se instalarem, eles liberam ácidos que desgastam aos poucos a rocha e acumulam matéria orgânica, o que prepara o ambiente para musgos e outras plantas. São, assim, **organismos pioneiros** da sucessão ecológica.
+As esculturas de pedra-sabão funcionam como uma rocha exposta: uma superfície inóspita que os líquens colonizam primeiro. O mesmo desgaste que ajuda a formar o solo na natureza danifica as obras, e por isso é preciso removê-los.
+O biocida usado na limpeza age sobre seres vivos, isto é, sobre os próprios líquens, e não apenas sobre a poeira.
+## 12 L5-FGV2022-01 FGV 2022 B M Bioquímica+Fungos
+O texto apresenta dois efeitos da luz sobre a levedura: melhora a permeabilidade da membrana, o que facilita as trocas com o meio externo, e acelera as transferências de elétrons do ciclo de Krebs. A resposta precisa reunir essas duas informações.
+O **ciclo de Krebs** faz parte da respiração aeróbica e ocorre na matriz da mitocôndria. Nele, o grupo acetil é totalmente degradado. Nas reações, são liberadas moléculas de **gás carbônico**, e os elétrons retirados dos compostos orgânicos são entregues a transportadores: o NAD^+^ recebe elétrons e se torna **NADH**, e o FAD se torna FADH~2~.
+Se o ciclo fica mais rápido, a levedura produz mais CO~2~ e mais NADH. Com a membrana mais permeável, o gás carbônico sai da célula com mais facilidade.
+As demais combinações trazem processos de outras etapas. A formação de etanol é da fermentação, a conversão da glicose em piruvato é da glicólise, e a acetilcoenzima A não é transformada de volta em piruvato. Além disso, piruvato e acetilcoenzima A são produzidos dentro da célula, e não absorvidos do meio.
+## 14 L5-FUVEST2020-01 F 2020 A M Fungos
+Os fungos pluricelulares vivem fixos no material de que se alimentam. Para chegar a novos lugares, dependem de estruturas leves e resistentes, produzidas em grande quantidade: os **esporos**.
+Os esporos dos fungos são, em geral, células haploides (n), com parede resistente, levadas pelo vento, pela água ou por animais. Quando um esporo cai em um local com umidade e alimento, ele germina e se divide por mitose. Forma-se uma hifa, que cresce, ramifica-se e origina um novo micélio, sem precisar encontrar outro indivíduo. É isso que torna a colonização tão rápida.
+Outros pontos do ciclo ajudam a completar a ideia. O zigoto resulta da fusão de dois núcleos haploides e, por isso, é diploide. A reprodução assexuada gera descendentes geneticamente iguais ao original, a não ser que haja mutação. E nenhum fungo tem fase autotrófica, já que todos dependem de alimento externo.
+A rápida ocupação de novos ambientes se explica, portanto, pelos esporos haploides que germinam e colonizam o ambiente.
+## 16 L5-UEMA2020-01 UEMA 2020 C F Fungos+Bioquímica
+O texto descreve o organismo por suas características, e cada uma delas elimina algumas possibilidades.
+Ser **eucarionte** exclui as bactérias e as cianobactérias, que são procariontes. Ser **heterotrófico** também afasta as cianobactérias, que fazem fotossíntese. A **quitina** na parede celular e o **glicogênio** como reserva são marcas dos fungos: os protozoários não têm parede celular, e os dinoflagelados que têm revestimento rígido apresentam placas de celulose.
+O papel na produção de bebidas confirma a identificação. As **leveduras**, como a *Saccharomyces cerevisiae*, são fungos unicelulares anaeróbicos facultativos. Na ausência de oxigênio, fazem a fermentação alcoólica: quebram o açúcar da uva ou da cevada, obtêm energia e liberam gás carbônico e etanol.
+Os organismos descritos são, portanto, as leveduras.
+## 17 L5-FUVEST2018-01 F 2018 D M Fungos+Relações
+Todos os fungos são eucariontes e heterótrofos por absorção. Partindo dessas duas características, é possível avaliar cada descrição.
+Nenhum fungo produz açúcar a partir do gás carbônico nem faz fotossíntese, seja na presença ou na ausência de oxigênio. As espécies sapróbias são realmente fundamentais na ciclagem dos nutrientes, mas porque decompõem a matéria orgânica morta e devolvem os minerais ao ambiente. As espécies parasitas absorvem compostos do hospedeiro, porém são eucariontes, e não procariontes. Os cogumelos comestíveis, por sua vez, são justamente corpos de frutificação.
+Já as **micorrizas** existem e são muito comuns. Nessa associação, as hifas do fungo se ligam às raízes de uma planta e aumentam bastante a área de absorção de água e sais minerais, principalmente de fósforo. Em troca, a planta fornece ao fungo parte dos açúcares que produz na fotossíntese.
+Como os dois lados ganham, trata-se de uma relação de **mutualismo**, exatamente como descreve a alternativa correta.
+## 18 L5-UNESP2018-01 P 2018 C M Fungos+Relações
+A orelha-de-pau é o corpo de frutificação de um fungo decompositor de madeira. Como todo fungo, é **heterótrofa**: não tem clorofila nem cloroplastos e se alimenta do tronco em que cresce. A cor verde não pode, então, ser explicada por uma fotossíntese feita pelo próprio fungo, o que descarta as falas de Paula e de Gilberto.
+O verde indica a presença de outro ser vivo, com clorofila, instalado sobre a orelha-de-pau, como algas verdes microscópicas. São, portanto, dois organismos: um autótrofo e outro heterótrofo. Foi o que sugeriu **Ricardo**.
+Tiago começou por essa ideia, mas chamou o conjunto de musgo. Musgos são plantas, as briófitas, e não associações. O nome da associação entre fungo e alga é líquen.
+Fernanda usou o termo líquen, mas inverteu os papéis: em um líquen, é a alga que produz os carboidratos pela fotossíntese e os cede ao fungo.
+## 19 L5-FGV2017-01 FGV 2017 D F Fungos+Bioquímica
+O pão e o vinho dependem do mesmo grupo de fungos: as **leveduras**, organismos unicelulares como a *Saccharomyces cerevisiae*. Na falta de oxigênio, elas obtêm energia pela **fermentação alcoólica**, um processo anaeróbico que pode ser resumido assim:
+[ctr] glicose → 2 etanol + 2 CO~2~ + energia (2 ATP)
+O que muda de um alimento para o outro é o produto aproveitado. Na massa do pão, o **gás carbônico** fica preso, forma bolhas e faz a massa crescer. O álcool também é produzido, mas quase todo evapora no forno. No vinho, o produto desejado é o **etanol**, formado a partir dos açúcares da uva.
+As leveduras não formam hifas, micélio nem cogumelos nesse processo, e a fermentação que realizam não produz ácido lático. Esse ácido vem da fermentação feita por algumas bactérias, usada em iogurtes.
+O agradecimento se refere, portanto, ao gás carbônico no pão e ao etanol no vinho, ambos vindos do metabolismo anaeróbico das leveduras.
+## 20 L5-FAMERP2017-01 R 2017 A F Fungos
+Para escolher o tratamento, é preciso identificar o agente causador, e o texto dá quatro pistas: ele é eucarionte, heterótrofo, tem **micélios** haploides e produz **esporos**.
+O micélio é o conjunto de hifas que forma o corpo dos fungos pluricelulares, e nenhum dos outros grupos citados nas alternativas tem essa estrutura. O agente da histoplasmose é o *Histoplasma capsulatum*, um fungo encontrado em solos com fezes de aves e de morcegos. A pessoa se infecta ao respirar os esporos, que se depositam nos alvéolos pulmonares.
+Um medicamento precisa agir sobre o organismo que causa a doença. Os bactericidas atuam em bactérias, que são procariontes; os antivirais, em vírus, que não têm célula; os anti-helmínticos, em vermes; e os acaricidas, em ácaros.
+Contra um fungo, o indicado é um **fungicida**, também chamado de antifúngico.
+## 21 L5-UNESP2016-01 P 2016 E F Fungos
+A primeira assertiva está correta. O shimeji é um fungo, e os fungos não têm clorofila nem fazem fotossíntese. São **heterótrofos**: digerem a matéria orgânica do ambiente fora do corpo e absorvem os nutrientes.
+A segunda assertiva parte de uma ideia errada, a de que quem não faz fotossíntese não consegue fabricar proteínas e carboidratos. O que o heterótrofo não faz é produzir matéria orgânica a partir de substâncias inorgânicas, como o gás carbônico. Depois de absorver moléculas orgânicas simples, porém, ele as usa para montar as suas próprias moléculas.
+Os fungos sintetizam proteínas em seus ribossomos, como toda célula, e produzem carboidratos como o **glicogênio**, que serve de reserva, e a **quitina**, que forma a parede celular. Os animais, também heterótrofos, fazem algo semelhante com proteínas e glicogênio. Por isso, os cogumelos têm bom valor nutricional e são fonte de proteínas.
+A primeira assertiva está correta e a segunda está errada.
+## 22 L5-FGV2014-01 FGV 2014 E M Evolução+Fungos
+O caso das mariposas de Manchester é um exemplo clássico de **seleção natural**. Já havia na população mariposas claras e escuras. Enquanto os troncos eram cobertos de líquens claros, as mariposas claras ficavam camufladas, e as escuras eram mais vistas e comidas pelos pássaros. Com os troncos escurecidos pela fuligem, a situação se inverteu: as escuras passaram a sobreviver e a se reproduzir mais, e sua frequência aumentou.
+A poluição não criou a cor escura nem transformou uma mariposa clara em escura. O ambiente apenas favoreceu um dos **fenótipos** que já existiam. Também não houve formação de uma nova espécie, pois claras e escuras continuaram pertencendo à mesma espécie, capazes de cruzar entre si e gerar descendentes férteis.
+Quanto aos líquens, eles absorvem água e sais diretamente do ar e da chuva, sem mecanismos eficientes para eliminar os poluentes. Por isso, muitas espécies morrem quando o ar está contaminado. O desaparecimento deles mostra que o ar é de má qualidade, o que faz dos líquens **bioindicadores** de poluição.
+Em I ocorreu a seleção ambiental de fenótipos, e em II os líquens atuaram como bioindicadores.
+## 23 L5-FUVEST2013-01 F 2013 A M Fungos+Bioquímica
+As leveduras são **anaeróbicas facultativas**, ou seja, mudam o modo de obter energia conforme a presença de oxigênio. A produção do vinho aproveita essa mudança em duas fases.
+Com os tanques abertos, há oxigênio, e as leveduras fazem a **respiração aeróbica**. O açúcar é totalmente degradado, com formação de gás carbônico e água e grande rendimento de energia. Com bastante ATP disponível, elas se multiplicam depressa, que é o objetivo dessa fase. Ainda não há vinho, pois o álcool não é o produto desse processo.
+Com os tanques fechados, o oxigênio acaba e as leveduras passam a fazer a **fermentação alcoólica**. Agora a quebra do açúcar é parcial e forma etanol e gás carbônico. É nesse momento que o mosto se transforma em vinho.
+A fermentação não depende de uma respiração anterior para acontecer: a fase aberta serve para aumentar o número de leveduras. Se os tanques fossem mantidos abertos, a produção de álcool seria prejudicada.
+@ A questão usa o modelo do ensino médio: com oxigênio, respiração; sem oxigênio, fermentação. Na prática, em meio com muito açúcar, a levedura do vinho já produz algum álcool mesmo na presença de oxigênio. Ainda assim, a alternativa B está errada, porque o álcool não serve de substrato para a fermentação.
+
+## 24 L5-FUVEST2013-02 F 2013 C M Fungos
+O estudo dos fungos na Botânica é uma herança das classificações antigas, que os consideravam plantas porque não se locomovem e têm parede celular. A comparação das características biológicas mostra que a aproximação não se justifica.
+A diferença mais importante está na **obtenção de energia**. As plantas são autótrofas: usam a luz, o gás carbônico e a água para produzir açúcares. Os fungos são heterótrofos: digerem a matéria orgânica do ambiente e absorvem os nutrientes.
+O **armazenamento** também é diferente. A reserva das plantas é o amido, e a dos fungos é o glicogênio, o mesmo carboidrato de reserva dos animais.
+Os outros argumentos não ajudam a aproximar os dois grupos. A parede celular das plantas é de celulose, e a dos fungos tem quitina. As plantas têm células com cloroplastos, organelas que nenhum fungo apresenta. A reprodução também não é a mesma: os fungos têm ciclos e estruturas próprios, diferentes dos das algas verdes. E dizer que os tecidos dos fungos se parecem com os dos animais também não é correto, pois os fungos são formados por hifas e não têm tecidos verdadeiros.
+## 25 L4-UEMG2013-01 UEMG 2013 B F Relações+Fungos
+O enunciado pede que se ligue a morte dos anfíbios por fungos ao aumento da dengue e da febre amarela. O elo entre os dois fatos é o **mosquito transmissor**.
+Os mosquitos põem os ovos na água ou bem perto dela, e as larvas se desenvolvem na água. Muitos anfíbios também passam a fase larval na água e, na cadeia alimentar, ajudam a controlar a população desses insetos. Trata-se de uma relação de **predação**: os anfíbios são os predadores, e os mosquitos são as presas.
+Quando uma infecção por fungos elimina os anfíbios, falta esse controle. Mais mosquitos chegam à fase adulta, e com mais transmissores as viroses se espalham com maior facilidade entre as pessoas.
+As demais explicações não têm base biológica. O ser humano já era hospedeiro desses vírus, sem precisar de uma “readaptação”. Os mosquitos não competem com os fungos pelo corpo dos anfíbios, e o contato com esses fungos não torna os mosquitos mais resistentes.
+@ A alternativa destaca as larvas dos anfíbios como predadoras, mas os girinos da maioria das espécies se alimentam principalmente de algas e detritos. O consumo de mosquitos é mais característico dos anfíbios adultos, que são carnívoros.
+## 26 L5-ENEM2012-01 X 2012 B F Fungos+Bioquímica
+O fermento biológico contém leveduras, fungos unicelulares do gênero *Saccharomyces*. Na massa, elas usam os açúcares, inclusive os que vêm da quebra do amido da farinha, para obter energia por meio da **fermentação alcoólica**.
+Esse processo forma dois produtos principais: etanol e **dióxido de carbono** (CO~2~). O CO~2~ é um gás e fica preso na massa, que é elástica por causa do glúten da farinha. Formam-se bolhas que se expandem, e é isso que aumenta o volume.
+O tempo de espera é necessário para que se acumule gás suficiente. As leveduras também liberam energia e podem se multiplicar nesse período, mas nenhum desses fatos, por si só, faz a massa crescer. A saída do vapor d’água e do álcool acontece depois, com o calor do forno.
+A massa cresce, portanto, por causa da formação de dióxido de carbono.
+## 27 L5-UNESP2011-01 P 2011 E D Diversidade+Fungos
+É preciso comparar o que cada aluno trouxe com o que a professora pediu.
+**Maria** deveria trazer ingredientes de origem mineral. O sal é mineral, mas a canela vem da casca de uma árvore. **João** deveria trazer produtos de gimnospermas e de angiospermas. O trigo, as frutas cristalizadas e as uvas-passas vêm todos de angiospermas. Faltaram os pinhões, que são sementes da araucária, uma gimnosperma.
+**Pedro** deveria trazer dois produtos de origem animal. Os ovos são de origem animal, mas o **fermento biológico** é formado por leveduras, que são fungos. **Felipe** deveria trazer produtos livres de colesterol. O mel não tem colesterol, mas o leite e a manteiga, por serem de origem animal e conterem gordura, têm.
+**Mariana** deveria trazer partes do vegetal que não fossem o fruto. O açúcar vem do caule da cana, e os pinhões são sementes. A castanha-de-caju, porém, é o verdadeiro fruto do cajueiro. A parte suculenta do caju é um pseudofruto, formado pelo pedúnculo da flor.
+Assim, todos erraram pelo menos um item.
+@ No caso de Mariana, pode haver discussão: a castanha-de-caju é o fruto, mas a parte que se come, sem a casca, é a semente. Mesmo assim, nenhuma outra alternativa combina com os erros dos demais alunos.
+## 28 L5-FUVEST2011-01 F 2011 C F Fungos
+A questão pede que se escolha, em cada linha do quadro, a coluna que descreve os fungos.
+Quanto ao **tipo de célula**, todos os fungos têm núcleo organizado e organelas membranosas. São exclusivamente eucarióticos, o que corresponde à coluna III.
+Quanto ao **número de células**, o reino reúne as leveduras, que são unicelulares, e os bolores e cogumelos, que são pluricelulares e formados por hifas. É a coluna II.
+Quanto à **nutrição**, nenhum fungo faz fotossíntese. Todos digerem a matéria orgânica fora do corpo e absorvem os nutrientes, e por isso são exclusivamente heterotróficos. É a coluna I.
+A sequência que descreve o reino dos fungos é, portanto, III, II e I.
+## 29 L5-UNESP2010-01 P 2010 B M Fungos+Evolução
+Uma hipótese evolutiva é plausível quando explica como a característica aumenta a sobrevivência ou a reprodução **do próprio organismo que a possui**. A seleção natural conserva o que traz vantagem ao portador, e não o que apenas beneficia outras espécies.
+A hipótese I atende a esse critério. Se as reações da bioluminescência consomem oxigênio e reduzem os danos causados por radicais livres, as células do fungo ficam mais protegidas.
+A hipótese II também atende. Se a luz funciona como aviso de que o fungo é venenoso, os animais tendem a evitá-lo, e ele é menos comido. O mesmo princípio aparece nas cores vivas de alguns insetos e sapos.
+A hipótese III, ao contrário, diz que a luz surgiu para iluminar a floresta em benefício de aves e mamíferos noturnos. Ela não aponta vantagem para o fungo e ainda supõe que a evolução tenha uma finalidade, o que não ocorre.
+São plausíveis, portanto, apenas as hipóteses I e II.
+## 30 L5-ENEM2009-01 X 2009 C F Impactos+Fungos
+A informação principal do enunciado é que, depois da poluição, ocorreram duas mudanças ao mesmo tempo: a diversidade de líquens caiu, mas a quantidade de alguns deles aumentou.
+Se todos os líquens reagissem da mesma forma aos poluentes, todos diminuiriam. Como alguns desapareceram e outros se tornaram mais abundantes, conclui-se que as espécies têm **sensibilidades diferentes**. As mais sensíveis morrem, e as mais tolerantes sobrevivem e ocupam o espaço que ficou livre.
+A causa da queda é a poluição, e o aumento de alguns líquens é uma consequência dela. Não se trata de um processo normal nem de uma condição para preservar as espécies.
+Também não há sistema excretor nos líquens. Eles absorvem água e sais diretamente do ar e da chuva e acumulam os poluentes, e é essa característica que permite usá-los como **bioindicadores** da qualidade do ar.
+## 31 L5-FUVEST1996-01 F 1996 B M Fungos+Membrana
+A sacarose é um dissacarídeo, formado por uma molécula de glicose ligada a uma de frutose. O enunciado informa que ela não atravessa a membrana da levedura. Se mesmo assim a cultura cresce, o açúcar precisa ser transformado antes de entrar.
+Os levedos são fungos, e os fungos fazem **digestão extracelular**. A célula libera para fora da membrana a enzima invertase, também chamada de sacarase, que quebra a sacarose:
+[ctr] sacarose + água → glicose + frutose
+A glicose e a frutose são monossacarídeos, moléculas menores que entram na célula por proteínas transportadoras da membrana. Dentro dela, são usadas na respiração ou na fermentação e fornecem a energia para o crescimento.
+A fagocitose não ocorre nos levedos, que têm parede celular rígida. O transporte da sacarose inteira contrariaria a informação do enunciado, e o amido não é produzido por fungos, além de ser uma molécula muito maior.
+## 32 L5-UNESP2008-01 P 2008 D M Fungos
+Na classificação de Lineu, os seres vivos eram divididos apenas em animais e vegetais, e os fungos ficavam entre os vegetais por serem fixos. Hoje eles formam o reino **Fungi**, por causa de características que não aparecem nas plantas.
+Uma delas é a substância de reserva. Os fungos armazenam energia na forma de **glicogênio**, o mesmo polissacarídeo encontrado no fígado e nos músculos dos animais. As plantas armazenam **amido**. Essa diferença é a que aparece na alternativa correta.
+Outras características completam a comparação. Os fungos são eucariontes, como as plantas. Têm parede celular, mas com quitina no lugar da celulose. E podem se reproduzir tanto de forma assexuada, por brotamento, fragmentação ou esporos, quanto de forma sexuada.
+@ A alternativa B também pode gerar dúvida, porque os fungos são exclusivamente heterótrofos e existem plantas parasitas sem clorofila que também são heterótrofas. O enunciado, porém, já citou a falta de fotossíntese e pede uma diferença além dela. A alternativa B volta ao modo de nutrição, enquanto a D apresenta uma característica nova: a substância de reserva.

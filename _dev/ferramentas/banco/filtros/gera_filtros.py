@@ -23,8 +23,8 @@ E={
 'Geografia|Geografia agrária e social|Trabalho no campo':'I-GEO1-04-12 I-GEO1-12-06 I-GEO1-13-13',
 'Biologia|Genética e evolução|Cariótipo e número cromossômico':ser('I-BIO3-04-','21 23 35 36 37 38 39 40 42 43 44 46 47'),
 'Biologia|Fisiologia humana|Sistema reprodutor':'2023-2_07 E2023_100',
-'Biologia|Microbiologia e saúde|Fungos':'2012-2D1_04 X2019_105 2026-2_32 C2026_38 E2022_135',
-'Biologia|Citologia e bioquímica|Membrana e transporte':'2022-2_04 2024-2_01 I-BIO4-02-07 C2027_44 E2022_135',
+'Biologia|Microbiologia e saúde|Fungos e líquens':'2012-2D1_04 X2019_105 2026-2_32 C2026_38 E2022_135 U2023_67 X2024_102 E2025_131 L5-FGV2022-01 L4-FCMMG2022-02 L5-FGV2014-01 L4-UEMG2013-01 L5-UNESP2011-01 L5-ENEM2009-01',
+'Biologia|Citologia e bioquímica|Membrana e transporte':'L5-FUVEST1996-01 2022-2_04 2024-2_01 I-BIO4-02-07 C2027_44 E2022_135',
 'Biologia|Histologia|Histologia animal':'C2027_48 J2022_26',
 'Física|Termologia|Dilatação térmica':'C2025_12 J2022_35 E2021_93 T2024_06 T2020_08 U2026_82 I-FIS1-01-01 '+ser('I-FIS1-03-','01 02 03 04 05 06 07 09 10 11 12 13 14 15 16 17 18 19 20 21'),
 'Física|Eletromagnetismo|Ímãs e campo magnético':'U2026M_82 T2023_11 T2026_22 2021-2M_24 2020-2_24',
@@ -40,6 +40,9 @@ E={
 'Química|Estequiometria|Balanceamento de equações':'U2026_71 X2018_116 I-QUI13-15-311 I-QUI13-15-312 I-QUI13-15-313 I-QUI13-15-315 I-QUI13-14-282 I-QUI13-14-294 F2022_70 T2021_66',
 'Química|Química geral|Mudanças de estado':'U2025_70 2017-2_64 I-QUI13-02-45 I-QUI13-13-258 I-QUI2-07-127R I-QUI2-07-131R',
 }
+E['Biologia|Citologia e bioquímica|Bioquímica']='L4-UERJ2025-01 L5-UEMA2020-01 L5-FGV2017-01 L5-FUVEST2013-01 L5-ENEM2012-01'
+E['Biologia|Ecologia|Relações ecológicas']='L4-FCMMG2022-02 L5-FUVEST2018-01 L5-UNESP2018-01'
+E['Biologia|Genética e evolução|Evolução']='L5-UNESP2010-01'
 extra={}
 for k,v in E.items():
     d,t,s=k.split('|')
@@ -53,11 +56,13 @@ for d,D in DIV.items():
     for i,c in D.Q.items():
         prim[i]=[d,*D.F[c[0]]]
         if c[1:]: extra.setdefault(i,[]).extend([d,*D.F[x]] for x in c[1:])
+padrao['Biologia']={'Fungos':['Microbiologia e saúde','Fungos e líquens']}
 open('js/filtros.js','w').write('/* Gerado por _dev/ferramentas/banco/filtros/gera_filtros.py. padrao: subtópico antigo -> filtro novo; prim: filtro principal; extra: demais filtros da questão. */\nwindow.FILTROS='+json.dumps({'padrao':padrao,'padx':padx,'prim':prim,'extra':extra},ensure_ascii=False,separators=(',',':'))+';\n')
 x=open('js/taxonomia.js').read();m=re.search(r'window\.TAXO=(\{.*\})',x,re.S);T=json.loads(m.group(1))
 for d,D in DIV.items():
     T[d]={}
     for t,s in D.F.values(): T[d].setdefault(t,[]).append(s)
+T['Biologia']['Microbiologia e saúde']=sorted({'Fungos e líquens' if z=='Fungos' else z for z in T['Biologia']['Microbiologia e saúde']},key=str.casefold)
 falta=[k for k in E if k.split('|')[2] not in T[k.split('|')[0]].get(k.split('|')[1],[])]
 assert not falta,falta
 open('js/taxonomia.js','w').write(x[:m.start(1)]+json.dumps(T,ensure_ascii=False,separators=(',',':'))+x[m.end(1):])
