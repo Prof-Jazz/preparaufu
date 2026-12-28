@@ -1,0 +1,44 @@
+## C2026_38 C
+O caminho é acompanhar, na figura, o número de conjuntos de cromossomos (n ou 2n) antes e depois de cada evento.
+Os eventos **I** e **II** formam o ciclo da esquerda. Os dois ligam um indivíduo haploide (n) a outro também haploide (n). Se a quantidade de cromossomos não muda, a divisão é a **mitose**. É ela que faz o fungo crescer e também forma os esporos da reprodução assexuada. A meiose não serviria aqui, porque reduz os cromossomos à metade, e uma célula n não tem pares de cromossomos homólogos para separar.
+No evento **III**, duas células haploides se unem. A primeira etapa dessa união é a **plasmogamia**, a fusão dos citoplasmas. Depois dela vem a **cariogamia**, a fusão dos núcleos, que completa a formação do zigoto diploide (2n).
+No evento **IV**, o zigoto 2n dá origem a um indivíduo n. Para passar de 2n para n, é preciso haver **meiose**. Como ela acontece logo no zigoto, só essa célula é diploide, e o organismo adulto é haploide. É isso que caracteriza o ciclo haplobionte haplonte citado no enunciado. As opções que indicam cariogamia no evento III também trazem meiose no evento I e mitose no evento IV, o que a figura não permite: I liga n a n, e IV passa de 2n para n.
+A sequência é, portanto, mitose, mitose, plasmogamia e meiose.
+## X2025_125 A
+O texto informa de onde vem o problema: os fungos que produzem a ocratoxina se desenvolvem principalmente nas **bagas danificadas**, ainda durante o amadurecimento da uva. A toxina já está na fruta e passa para o vinho durante a produção.
+A forma de reduzir o risco é impedir que essas uvas cheguem à etapa seguinte. Na **seleção dos cachos**, as uvas machucadas ou mofadas são retiradas antes do esmagamento, e com elas sai grande parte dos fungos e da toxina que eles produziram.
+A maceração, em que cascas e polpa ficam em contato com o suco, teria o efeito contrário: se houver bagas contaminadas, ela ajuda a passar a toxina para o líquido. Os inseticidas agem sobre insetos, e não diretamente sobre fungos. Medir a infrutescência ou escolher outra variedade de uva não retira do processo as bagas já contaminadas.
+O cuidado que reduz a presença da toxina no vinho é, portanto, escolher bem os cachos que serão usados.
+## R2024_43 C
+O agente da candidíase é a *Candida albicans*, uma levedura, ou seja, um **fungo** unicelular. Basta aplicar a ela as características gerais do reino dos fungos.
+Todo fungo é **eucarionte**: suas células têm núcleo organizado e organelas membranosas. Também é **heterótrofo**, pois não produz o próprio alimento e depende de matéria orgânica pronta. No caso da *Candida*, essa matéria vem do corpo humano.
+A digestão acontece fora da célula. O fungo libera enzimas no meio, as moléculas grandes são quebradas do lado de fora e os produtos menores são absorvidos. Por isso, ela é chamada de **digestão extracelular** ou extracorpórea.
+O organismo é, portanto, eucarionte, heterótrofo e de digestão extracelular.
+## X2024_102 C
+A pergunta pede uma característica que só o cogumelo tem, em comparação com os outros organismos coletados: musgo, samambaia, alga, pinheiro e goiabeira.
+O musgo, a samambaia, o pinheiro e a goiabeira são plantas, e a alga, mesmo sem ser classificada como planta, também tem clorofila. Todos fazem fotossíntese e produzem o próprio alimento, ou seja, são autótrofos. O cogumelo é um **fungo**: não tem clorofila e obtém energia da matéria orgânica do ambiente, que digere fora do corpo e depois absorve. Ele é **heterótrofo**.
+As outras características não separam o cogumelo do restante da coleção. A ausência de órgãos diferenciados também ocorre na alga. A falta de estruturas reprodutivas visíveis, como flores e cones, aparece no musgo e na samambaia. A falta de vasos condutores é comum à alga e ao musgo. E o cogumelo se reproduz sexuadamente: ele é justamente a estrutura em que se formam os esporos sexuais.
+O que diferencia o cogumelo é, portanto, a incapacidade de produzir o próprio alimento.
+## U2023_67 E
+O cogumelo é um fungo e, como todo fungo, é heterótrofo. As hifas que ficam no solo liberam enzimas sobre a matéria orgânica, a digestão ocorre fora do organismo e os nutrientes já quebrados são absorvidos. Esse processo é a **digestão extracorpórea**.
+Entre os seres vivos citados, quem faz algo parecido são as **aranhas**. Elas imobilizam a presa, lançam enzimas digestivas sobre ela ou dentro dela e depois sugam o material já liquefeito. A digestão começa, portanto, fora do corpo do animal.
+A grama e as samambaias são autótrofas: produzem a própria matéria orgânica pela fotossíntese. Os caramujos raspam o alimento com a rádula, engolem os pedaços e fazem a digestão dentro do corpo. Os pulgões sugam a seiva das plantas, que já contém açúcares dissolvidos, e a digerem no tubo digestório.
+O processo do cogumelo é, portanto, análogo ao das aranhas.
+## C2022_70 C
+A questão junta dois conhecimentos: as estruturas do corpo dos fungos e a leitura das duas reações.
+As **hifas** são filamentos com parede rica em **quitina**. Elas crescem pelo substrato, liberam enzimas digestivas e absorvem os nutrientes. O conjunto das hifas forma o micélio, que é o corpo do fungo. Os **corpos de frutificação**, como os cogumelos, são estruturas de reprodução, que produzem esporos. Eles não têm a função de fixar o fungo ao substrato. Já o micélio está ligado principalmente à nutrição e ao crescimento, e não é, em geral, a estrutura reprodutiva. Os esporos, por sua vez, são normalmente haploides.
+Nas reações, a primeira apenas prepara o processo. A redutase transforma a luciferina (L) em **luciferina reduzida (LH~2~)**, sem emitir luz. A luz (hν) só aparece entre os produtos da segunda reação:
+[ctr] LH~2~ + O~2~ → LO + H~2~O + hν
+Nela, a luciferase usa o oxigênio para oxidar a luciferina reduzida e formar a oxiluciferina (LO). A emissão de luz depende, portanto, da presença de LH~2~ e de O~2~. O que se oxida é a luciferina reduzida, e não a oxiluciferina, que é o produto.
+A descrição correta reúne as duas partes: hifas ricas em quitina, ligadas à nutrição, e luz dependente da luciferina reduzida.
+## E2022_135 B
+O antimicrobiano procurado precisa agir sobre algo que o **fungo tem e a bactéria não tem**. Só assim ele combate a infecção e poupa a microbiota.
+Os fungos são eucariontes, e as bactérias são procariontes. Apesar dessa diferença, os dois grupos têm ribossomos, membrana plasmática com fosfolipídeos, DNA, que contém timina, e RNA, que contém uracila. Os antimicrobianos 1, 3, 4 e 5 agem sobre esses componentes ou sobre a produção deles e, por isso, atingiriam também as bactérias. Os ribossomos dos dois grupos não são idênticos, mas a tabela não indica que o antimicrobiano 1 distinga um do outro.
+O antimicrobiano 2 se une aos **microtúbulos**, que formam o fuso responsável por separar as cromátides na **mitose**. Sem o fuso, as células do fungo não conseguem se dividir, e a infecção é contida.
+As bactérias não fazem mitose nem têm fuso de microtúbulos. Elas se multiplicam por divisão binária e, por isso, não seriam afetadas.
+O antimicrobiano adequado é, portanto, o de número 2.
+## R2020_41 E
+O cogumelo é um fungo, e o feijoeiro é uma planta. A questão pede o que os micélios de um e as raízes do outro têm em comum.
+O **micélio** é um conjunto de hifas, filamentos muito finos que se espalham pelo solo. As **raízes** também se espalham pelo solo e têm pelos absorventes. Nos dois casos, a grande superfície de contato favorece a mesma função: **absorver água e sais minerais**.
+As outras características pertencem a apenas um dos organismos ou a nenhum deles. Só o feijoeiro tem tecidos vasculares e parede celular de celulose, já que a parede dos fungos tem quitina. Só o fungo armazena glicogênio, pois a reserva do feijoeiro é o amido. E a meiose não é constante em nenhum dos dois: ela ocorre nas estruturas de reprodução, enquanto o crescimento do micélio e o da raiz acontecem por mitose.
+A semelhança está, portanto, na absorção de água e sais minerais.
