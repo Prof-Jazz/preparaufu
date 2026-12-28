@@ -1,0 +1,6 @@
+-- 28/12/2026: respostas antigas de Sociologia e Filosofia passaram para os nomes novos dos tópicos (autorizado pelo Prof. Jazz).
+-- Executado pelo conector do Supabase com session_replication_role=replica (sem disparar troféus): 1.070 linhas de banco_resp e 130 de caderno_erros
+-- (só as ligadas a uma questão do banco). Fonte da correspondência: js/filtros.js. Cópia do estado anterior: public.bkp_topicos_20261228 (RLS, sem acesso).
+-- Para desfazer:
+-- update banco_resp r set topico=b.topico, subtopico=b.subtopico from bkp_topicos_20261228 b where b.tab='banco_resp' and b.id=r.id;
+-- update caderno_erros c set assunto=b.topico from bkp_topicos_20261228 b where b.tab='caderno_erros' and b.id=c.id;
