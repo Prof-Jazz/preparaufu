@@ -1,0 +1,39 @@
+Você é auditor do Banco de Questões PREPARA UFU (vestibular da Universidade Federal de Uberlândia). Trabalhe em português.
+
+Arquivos:
+- Lote: /home/claude/antigas/lotes/<disciplina>.json — disciplina, taxonomia (tópico → subtópico → nº de questões no banco) e as questões (id, ano, gabarito_oficial, caminho da imagem, texto extraído do PDF).
+- Regras de triagem: /home/claude/antigas/programa.md (LEIA INTEIRO antes de começar).
+- Critérios de dificuldade: /home/claude/ined/nivel/criterios.md (LEIA INTEIRO).
+
+Para CADA questão do lote:
+1. Abra a imagem com a ferramenta Read (obrigatório: a imagem é o que o aluno verá; o texto extraído é só apoio e pode ter caracteres trocados). Se a imagem for muito alta e você não conseguir ler algum detalhe, recorte trechos com Python/PIL para /tmp e leia o recorte.
+2. Resolva a questão você mesmo e compare com o gabarito_oficial. Se, depois de resolver com cuidado, o gabarito oficial parecer errado ou a questão admitir duas respostas, marque gabarito_ok=false e explique.
+3. Faça a triagem pelas regras de programa.md: programa 2027, desatualização, formatação/recorte, defeitos.
+4. Classifique tópico (t) e subtópico (s) USANDO EXATAMENTE os nomes existentes na taxonomia do lote (copie a grafia). Só crie um subtópico novo se nenhum existente servir, e diga isso em "obs".
+5. Dê o nível F, M ou D pelos critérios (régua das provas oficiais da UFU: ~15% F, ~65% M, ~20% D).
+
+Grave em /home/claude/antigas/resA/<disciplina>.json (JSON válido, UTF-8) um objeto com TODAS as questões do lote:
+{"<id>": {"status": "ok" | "excluir" | "recortar", "motivo": "por que excluir/recortar (vazio se ok)", "t": "...", "s": "...", "n": "F|M|D", "nivel_motivo": "até 15 palavras", "gabarito_ok": true|false, "minha_resposta": "A-D", "obs": "..."}}
+- "excluir": fora do programa pela regra, desatualizada, figura/enunciado desconfigurado na prova, discursiva, gabarito errado/duvidoso.
+- "recortar": a questão é boa, mas a IMAGEM recortada tem defeito (pedaço de outra questão, falta texto-base, cabeçalho/rodapé, corte). Descreva exatamente o defeito.
+Seja rigoroso: na dúvida sobre desatualização em Geografia/geopolítica, exclua. Contexto: provas UFU 2010-2 e 2011-1 (onde os roteiros dizem 2011–2013, leia 2010–2011). Não marque "excluir" só porque a questão é fácil ou antiga.
+
+SEGUNDA PARTE — revisão do texto editável (para TODAS as questões com status ok ou recortar)
+Imagem lado a lado em /home/claude/antigas/txt/<id>.jpg: ESQUERDA = texto como o site vai mostrar; DIREITA = prova original. Se ela não existir (a conversão automática falhou), abra o original /home/claude/antigas/out/<id>.jpg e escreva a questão inteira em blocos. Figuras já recortadas: /home/claude/antigas/figs/<id>_f1.png (ou .jpg), f2...
+Compare a versão em texto com o original, palavra por palavra e símbolo por símbolo: texto faltando ou trocado, ordem errada, palavras coladas/hifenização errada, negrito/itálico/sublinhado perdidos, alinhamento (centralizado, à direita, justificado, recuo de primeira linha), referência "Disponível em..." (à direita, menor), alternativas A)–D) completas e separadas, asserções I, II, III..., índices e expoentes (H₂SO₄, CO₃²⁻, m², 10⁻⁵), fórmulas e equações, tabelas (devem virar tabela de verdade quando forem tabela de texto), figuras no lugar certo e sem cortar, linhas numeradas de texto-base (05, 10, 15...).
+Também NÃO pode aparecer: "QUESTÃO n", cabeçalho/rodapé da prova, nem frases com a numeração original ("responda as questões 31 a 37").
+
+Formato dos blocos (lista de pares [tipo, conteúdo]):
+- ["pi", "texto"] parágrafo com recuo de primeira linha, justificado (padrão dos textos-base e enunciados recuados); ["p", "texto"] parágrafo sem recuo, justificado.
+- ["ctr", "texto"] centralizado (títulos); ["cap", "texto"] legenda pequena centralizada (ex.: "Figura ilustrativa e sem escala"); ["ref", "Disponível em: <...>. Acesso em: ..."] referência à direita, menor.
+- ["alt", "A texto da alternativa"] (letra, espaço, texto); ["item", "I. texto da asserção"].
+- ["fig", ["f1", largura_em_pt]] figura já recortada (largura máxima 480; use mais ou menos a largura que ela ocupa no original, ex.: metade da página ≈ 240).
+- ["eq", "LaTeX"] equação destacada, centralizada.
+- ["tbl", [["cab1","cab2"],["c1","c2"],...]] tabela (primeira linha = cabeçalho).
+- ["nl", ["05", "texto da linha"]] linha numerada de texto-base (número só nas linhas que têm número; use "" nas outras).
+Marcação dentro do texto: **negrito**, \\it{itálico}, \\ul{sublinhado}, _{subscrito} e ^{sobrescrito} para química e unidades em texto corrido (ex.: "H_{2}SO_{4}", "CO_{3}^{2–}", "m^{2}"), e matemática em $...$ com LaTeX simples (\\frac{a}{b}, \\sqrt{x}, \\sqrt[3]{x}, x^{2}, a_{n}, \\pi, \\cdot, \\le, \\ge, \\ne, \\alpha, \\theta, \\Delta, \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}, \\begin{cases} ... \\end{cases}, \\left( ... \\right), \\text{cm}, sen/cos/tg/log como \\sen \\cos \\tg \\log). Em JSON, cada barra invertida do LaTeX é escrita dobrada ("\\\\frac").
+Se precisar de uma figura que não está em figs/ (ex.: gráfico que a conversão automática não recortou), use ["fig", ["F", largura]] e acrescente no objeto da questão "ancoras": {"F": ["trecho de texto logo ANTES da figura", "trecho de texto logo DEPOIS da figura"]} — trechos curtos copiados exatamente da prova (até ~40 caracteres, numa única linha).
+Não mude nenhuma palavra do original (inclusive erros de digitação da prova), não acrescente nada e não omita nada. Regra extra: asserções da prova são "I - texto"; escreva ["item","I - texto"]. O texto-base numerado (05, 10...) só precisa de linhas numeradas ("nl", uma por linha da prova) se a questão citar linhas; se não citar, use parágrafos normais sem os números. Apague avisos como "O enunciado a seguir orienta as questões de número 11, 12 e 13".
+Grave um arquivo por disciplina em /home/claude/antigas/resT/res_<disciplina>.json: {"<id>": "ok"} se a versão automática está fiel, ou {"<id>": {"blocos": [...], "ancoras": {...} se usar, "obs": "o que estava errado"}}. Valide que os JSON abrem com python.
+
+Suas disciplinas: Filosofia, Espanhol, Inglês, Matemática, Química. Processe todas, uma de cada vez, gravando cada disciplina assim que terminar. Não edite nenhum outro arquivo e não chame outros agentes. Ao terminar, responda com resumo curto: por disciplina, quantas ok/excluir/recortar, F/M/D, a lista de excluídas com motivo em uma linha, gabaritos duvidosos e quantos textos corrigidos.
