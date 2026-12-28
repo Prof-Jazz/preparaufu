@@ -1,4 +1,4 @@
-# Gera /js/filtros.js (divisão nova de Sociologia + questões que aparecem em mais de um filtro) e atualiza /js/taxonomia.js.
+# Gera /js/filtros.js (divisões novas de Sociologia e Filosofia + questões que aparecem em mais de um filtro) e atualiza /js/taxonomia.js.
 # Rodar na raiz do repositório: python3 _dev/ferramentas/banco/filtros/gera_filtros.py
 import json,re
 # segundo filtro: 'Disciplina|Tópico|Subtópico' (nome novo) -> ids
@@ -13,9 +13,6 @@ E={
 'Matemática|Matemática financeira|Juros compostos':'J2020B_30 E2018_165 X2021_165',
 'Matemática|Probabilidade|Eventos independentes':'R2026_73 I-MAT1-09-23',
 'Matemática|Estatística|Medidas de dispersão':'E2025_157 2021-2M_71',
-'Filosofia|Filosofia moderna|Rousseau':'E2026_60 2018-2D2_07 E2018_67 I-FIL-09-06',
-'Filosofia|Filosofia moderna|Contratualistas':'I-FIL-09-06',
-'Filosofia|Filosofia antiga|Sócrates e os sofistas':'I-FIL-01-18',
 'História|História medieval|Crise do século XIV':'2018-2D2_15 2019-2D2_13',
 'História|História contemporânea|Crise de 1929':'D2020_86 X2019_78',
 'História|Brasil República|Nova República':'R2022_28',
@@ -47,17 +44,21 @@ extra={}
 for k,v in E.items():
     d,t,s=k.split('|')
     for i in v.split(): extra.setdefault(i,[]).append([d,t,s])
-# Sociologia: divisão nova (sociologia.py). padrao: subtópico antigo -> [tópico,subtópico]; prim: filtro principal da questão
-import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import sociologia as SO
-padrao={'Sociologia':{k:list(SO.F[v]) for k,v in SO.PADRAO.items()}};prim={}
-for i,c in SO.Q.items():
-    prim[i]=['Sociologia',*SO.F[c[0]]]
-    if c[1:]: extra.setdefault(i,[]).extend(['Sociologia',*SO.F[x]] for x in c[1:])
-open('js/filtros.js','w').write('/* Gerado por _dev/ferramentas/banco/filtros/gera_filtros.py. padrao: subtópico antigo -> filtro novo; prim: filtro principal; extra: demais filtros da questão. */\nwindow.FILTROS='+json.dumps({'padrao':padrao,'prim':prim,'extra':extra},ensure_ascii=False,separators=(',',':'))+';\n')
+# Divisões novas (sociologia.py, filosofia.py). padrao: subtópico antigo -> filtro; padx: segundos filtros do padrão; prim: filtro principal da questão
+import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import sociologia,filosofia
+DIV={'Sociologia':sociologia,'Filosofia':filosofia};padrao={};padx={};prim={}
+for d,D in DIV.items():
+    P={k:v if isinstance(v,list) else [v] for k,v in D.PADRAO.items()}
+    padrao[d]={k:list(D.F[v[0]]) for k,v in P.items()};padx[d]={k:[list(D.F[x]) for x in v[1:]] for k,v in P.items() if v[1:]}
+    for i,c in D.Q.items():
+        prim[i]=[d,*D.F[c[0]]]
+        if c[1:]: extra.setdefault(i,[]).extend([d,*D.F[x]] for x in c[1:])
+open('js/filtros.js','w').write('/* Gerado por _dev/ferramentas/banco/filtros/gera_filtros.py. padrao: subtópico antigo -> filtro novo; prim: filtro principal; extra: demais filtros da questão. */\nwindow.FILTROS='+json.dumps({'padrao':padrao,'padx':padx,'prim':prim,'extra':extra},ensure_ascii=False,separators=(',',':'))+';\n')
 x=open('js/taxonomia.js').read();m=re.search(r'window\.TAXO=(\{.*\})',x,re.S);T=json.loads(m.group(1))
-T['Sociologia']={}
-for t,s in SO.F.values(): T['Sociologia'].setdefault(t,[]).append(s)
+for d,D in DIV.items():
+    T[d]={}
+    for t,s in D.F.values(): T[d].setdefault(t,[]).append(s)
 falta=[k for k in E if k.split('|')[2] not in T[k.split('|')[0]].get(k.split('|')[1],[])]
 assert not falta,falta
 open('js/taxonomia.js','w').write(x[:m.start(1)]+json.dumps(T,ensure_ascii=False,separators=(',',':'))+x[m.end(1):])
-print(len(extra),'questões com mais de um filtro;',len(SO.Q),'de Sociologia classificadas uma a uma')
+print(len(extra),'questões com segundo filtro próprio')
