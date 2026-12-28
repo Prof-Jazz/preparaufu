@@ -1,0 +1,52 @@
+{
+ "2009_01": {
+  "grave": false,
+  "problema": "A resolução chega a A só por eliminação; não explica o intelectualismo ético, que é o conteúdo da alternativa correta.",
+  "troca": [
+   [
+    "Sendo assim, somente a alternativa A é correta.",
+    "Para Sócrates, a virtude é conhecimento: quem conhece o bem age bem, e o erro de conduta nasce da ignorância. Sendo assim, somente a alternativa A é correta."
+   ]
+  ]
+ },
+ "2009_05": {
+  "grave": false,
+  "problema": "Conferir na prova original se o enunciado não perdeu um 'não' ('os corpos inanimados NÃO podem ter movimento por si mesmos'): a frase seguinte ('Assim, para que estes corpos tenham movimento é necessário que algo os mova') sugere isso. Se for erro de transcrição, corrigir o enunciado e retirar a Observação; se estiver assim na prova, a Observação está certa.",
+  "troca": []
+ },
+ "2009_15": {
+  "grave": false,
+  "problema": "O enunciado apresenta a colisão involuntária como exemplo de 'tipo de ação' de Weber, mas, para ele, um choque involuntário é mero acontecimento, não ação social. A resolução diz só 'não racional', sem avisar que a situação 1 fica fora da tipologia.",
+  "troca": [
+   [
+    "é um acontecimento sem intenção e, portanto, não racional.",
+    "é um acontecimento sem intenção, que para Weber nem chega a ser ação social; por isso, só pode ser tratado como não racional."
+   ]
+  ]
+ },
+ "2009_18": {
+  "grave": false,
+  "problema": "A Observação é verdadeira, mas não diz a consequência: com a data errada, III é falsa e a alternativa B (apenas I e II) é defensável. Minha resposta cega foi B. Convém conferir o gabarito oficial.",
+  "troca": [
+   [
+    "Mantém-se o gabarito, que considera as três afirmativas corretas.",
+    "Por esse critério, a afirmativa III seria falsa e a alternativa B também seria defensável. Mantém-se o gabarito oficial, que considera as três afirmativas corretas."
+   ]
+  ]
+ },
+ "2009_24": {
+  "grave": false,
+  "problema": "Citação não literal: o texto traz 'tires de la cadena', e não 'tirar de la cadena'.",
+  "troca": [
+   [
+    "“tirar de la cadena”",
+    "“tires de la cadena”"
+   ]
+  ]
+ },
+ "2009_25": {
+  "grave": false,
+  "problema": "O comando fala em 'expressão em negrito', mas no texto recebido não há marcação de negrito. Conferir se 'a broma' (ou o trecho destacado na prova) aparece em negrito na plataforma.",
+  "troca": []
+ }
+}
