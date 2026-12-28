@@ -442,7 +442,7 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
   </main>
 
 </div>
-<script>(function(){var V='1798496497';var K='bqufu-recarga-';
+<script>(function(){var V='1798496808';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -468,10 +468,10 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798496497"></script>
-<script src="../js/qtexto.js?v=1798496497"></script>
-<script src="../js/filtros.js?v=1798496497"></script>
-<script src="../js/visor.js?v=1798496497"></script>
+<script src="../js/envio.js?v=1798496808"></script>
+<script src="../js/qtexto.js?v=1798496808"></script>
+<script src="../js/filtros.js?v=1798496808"></script>
+<script src="../js/visor.js?v=1798496808"></script>
 <script src="/js/vendor/jspdf-2.5.1.umd.min.js"></script>
 <script src="/js/vendor/jszip-3.10.1.min.js"></script>
 <script>
@@ -529,7 +529,7 @@ function msLimpa(){MS.fTop.sel.clear();MS.fSub.sel.clear();}
 /* Uma questão pode aparecer em mais de um filtro (pedido do Prof. Jazz, 28/12/2026): o.tx = [[tópico,subtópico],...], o primeiro é o principal
    (o.t/o.s, o único usado em estatísticas, Caderno de Erros e Análise de Incidência). Os extras vêm de /js/filtros.js. Nos totais ela conta uma vez só. */
 const paresQ=o=>o.tx||[[o.t,o.s]],topsQ=o=>[...new Set(paresQ(o).map(p=>p[0]))];
-function filtrosExtra(){const F=window.FILTROS||{},N=F.nomes||{},X=F.extra||{};B.forEach(o=>{const nv=N[o.d]&&N[o.d][o.s];if(nv)o.s=nv;
+function filtrosExtra(){const F=window.FILTROS||{},N=F.padrao||{},P=F.prim||{},X=F.extra||{};B.forEach(o=>{const pr=P[o.i],nv=pr&&pr[0]===o.d?pr.slice(1):N[o.d]&&N[o.d][o.s];if(nv){o.t=nv[0];o.s=nv[1];}
   const e=(X[o.i]||[]).filter(k=>k[0]===o.d&&!(k[1]===o.t&&k[2]===o.s)).map(k=>[k[1],k[2]]);if(e.length)o.tx=[[o.t,o.s]].concat(e);
   if(nv||e.length)o._s+=' '+norm(paresQ(o).map(p=>p.join(' ')).join(' '));});}
 function contaArv(L){const A={},N={},m=k=>N[k]=(N[k]||0)+1;L.forEach(o=>{const d=A[o.d]=A[o.d]||{};m(o.d);topsQ(o).forEach(t=>m(o.d+SEP+t));
@@ -983,7 +983,7 @@ let GSEL=new Set(),GAB=new Set();
 const gKs=(o,t)=>paresQ(o).filter(p=>!t||p[0]===t).map(p=>o.d+SEP+p[0]+SEP+p[1]),gTem=o=>gKs(o).some(k=>GSEL.has(k));
 function gBase(){const ys=anoSel();return B.filter(o=>bancaOk(o)&&o.g!=='N'&&(!ys.length||ys.includes(o.a)));}
 function gGuarda(){try{localStorage.setItem(LK()+'-ger',JSON.stringify([...GSEL]));}catch(e){}}
-function gLe(){try{GSEL=new Set(JSON.parse(localStorage.getItem(LK()+'-ger')||'[]').map(k=>{const p=k.split(SEP),n=((window.FILTROS||{}).nomes||{})[p[0]];if(n&&n[p[2]])p[2]=n[p[2]];return p.join(SEP);}));}catch(e){GSEL=new Set();}}
+function gLe(){try{GSEL=new Set(JSON.parse(localStorage.getItem(LK()+'-ger')||'[]').map(k=>{const p=k.split(SEP),n=((window.FILTROS||{}).padrao||{})[p[0]];if(n&&n[p[2]]&&!Object.values(n).some(z=>z[0]===p[1]&&z[1]===p[2]))return [p[0]].concat(n[p[2]]).join(SEP);return p.join(SEP);}));}catch(e){GSEL=new Set();}}
 /* Árvore (pedido do Prof. Jazz, 12/12): Disciplina [+] → Tópico [+] → Subtópico, cada nível com caixinha de seleção
    (marcar a disciplina ou o tópico marca tudo dentro; parcial = traço). [+]/[−] abre e fecha o ramo; a caixa cresce
    conforme abre (sem rolagem interna). GAB guarda o que está aberto (chaves D e D␟T). */
@@ -1520,10 +1520,10 @@ $('admList').onclick=async ev=>{const z=ev.target.dataset.z,r=ev.target.dataset.
   if(r&&confirm('Remover o acesso de '+r+'?')){await SB.rpc('admin_zerar_senha',{e:r});const {error}=await SB.from('allowed_emails').delete().eq('email',r);am(error?error.message:'Acesso removido: '+r);await admLoad();}};
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798496497" defer></script>
-<script src="../js/menu.js?v=1798496497" defer></script>
-<script src="../js/impressao.js?v=1798496497" defer></script>
-<script src="../js/barras.js?v=1798496497" defer></script>
+<script src="../js/presenca.js?v=1798496808" defer></script>
+<script src="../js/menu.js?v=1798496808" defer></script>
+<script src="../js/impressao.js?v=1798496808" defer></script>
+<script src="../js/barras.js?v=1798496808" defer></script>
 <style id="hdFixo">/* Cabeçalho fixo (pedido do Prof. Jazz, 08/12/2026): o menu Estudar/Progresso/Equipe fica no cabeçalho desta página e
    sumia ao rolar a lista. Agora o cabeçalho gruda no topo; rolando, encolhe (sem subtítulo, sem Questões/Análise, logos menores).
    --hd = altura do cabeçalho (JS), usada pelos painéis laterais e pelo scroll. */

@@ -1,15 +1,6 @@
-# Gera /js/filtros.js (nomes novos de filtros + questões que aparecem em mais de um filtro) e atualiza /js/taxonomia.js.
+# Gera /js/filtros.js (divisão nova de Sociologia + questões que aparecem em mais de um filtro) e atualiza /js/taxonomia.js.
 # Rodar na raiz do repositório: python3 _dev/ferramentas/banco/filtros/gera_filtros.py
 import json,re
-# ATIVA_NOMES=False enquanto o Prof. Jazz não escolher a nova divisão de Sociologia (28/12/2026)
-ATIVA_NOMES=False
-# renomeações: (disciplina, nome antigo) -> nome novo
-NOMES={'Sociologia':{
- 'Norbert Elias':'Costumes, normas sociais e autocontrole',
- 'Bourdieu':'Gosto, classe social e educação',
- 'Montesquieu':'Separação dos três poderes',
- 'Simmel':'Vida moderna: pressa, consumo e identidade',
- 'Modernidade e aceleração social':'Vida moderna: pressa, consumo e identidade'}}
 # segundo filtro: 'Disciplina|Tópico|Subtópico' (nome novo) -> ids
 def ser(p,nums,suf=''):return ' '.join(f'{p}{n}{suf}' for n in nums.split())
 E={
@@ -22,17 +13,6 @@ E={
 'Matemática|Matemática financeira|Juros compostos':'J2020B_30 E2018_165 X2021_165',
 'Matemática|Probabilidade|Eventos independentes':'R2026_73 I-MAT1-09-23',
 'Matemática|Estatística|Medidas de dispersão':'E2025_157 2021-2M_71',
-'Sociologia|Sociologia clássica e conceitos|Costumes, normas sociais e autocontrole':'C2024_48 I-SOC-02-01 I-SOC-02-02 2010-2D1_60 2011-1D1_58 2024-2_84',
-'Sociologia|Desigualdade e estratificação|Gosto, classe social e educação':'E2023_49 2023-2_88 I-SOC-07-08 2022-2_88 I-SOC-07-13 I-SOC-06-05 2010-2D1_58',
-'Sociologia|Ciência política|Separação dos três poderes':'J2024_57 I-SOC-12-17 2021-2M_82 I-SOC-12-14',
-'Sociologia|Sociologia clássica e conceitos|Vida moderna: pressa, consumo e identidade':'U2023_43 X2021_68 I-SOC-01-26 I-SOC-07-03 I-SOC-07-13 I-SOC-10-08 E2024_52',
-'Sociologia|Violência e segurança|Violência e controle social':'2024-2_86 I-SOC-07-05 F2023_45 I-SOC-03-09 I-SOC-03-20 2023-2_83 G2026A_44 E2023_50 I-SOC-06-11 X2025_54 E2025_80 F2027_78 I-SOC-11-11 2023-2_86 I-SOC-08-02',
-'Sociologia|Ciência política|Sistema político e partidos':'I-SOC-12-09 I-SOC-08-16 I-SOC-07-14',
-'Sociologia|Ciência política|Categorias políticas brasileiras':'I-SOC-08-16 I-SOC-08-24',
-'Sociologia|Antropologia e cultura|Migrações':'E2022_76 R2021_33 U2020_45 2017-2_77 I-SOC-05-15 I-SOC-06-12 I-SOC-08-23 I-SOC-08-10',
-'Sociologia|Trabalho e economia|Neoliberalismo':'C2025_32 F2023_77 2016-2D1_52 I-SOC-05-05 I-SOC-05-22',
-'Sociologia|Trabalho e economia|Sociedade em rede':'I-SOC-13-09 I-SOC-13-17 U2027_56',
-'Sociologia|Antropologia e cultura|Juventude e cultura digital':'F2026_17 I-SOC-10-10 X2024_56',
 'Filosofia|Filosofia moderna|Rousseau':'E2026_60 2018-2D2_07 E2018_67 I-FIL-09-06',
 'Filosofia|Filosofia moderna|Contratualistas':'I-FIL-09-06',
 'Filosofia|Filosofia antiga|Sócrates e os sofistas':'I-FIL-01-18',
@@ -63,18 +43,21 @@ E={
 'Química|Estequiometria|Balanceamento de equações':'U2026_71 X2018_116 I-QUI13-15-311 I-QUI13-15-312 I-QUI13-15-313 I-QUI13-15-315 I-QUI13-14-282 I-QUI13-14-294 F2022_70 T2021_66',
 'Química|Química geral|Mudanças de estado':'U2025_70 2017-2_64 I-QUI13-02-45 I-QUI13-13-258 I-QUI2-07-127R I-QUI2-07-131R',
 }
-if not ATIVA_NOMES:
-    novos={x for m in NOMES.values() for x in m.values()}
-    E={k:v for k,v in E.items() if k.split('|')[2] not in novos};NOMES={}
 extra={}
 for k,v in E.items():
     d,t,s=k.split('|')
     for i in v.split(): extra.setdefault(i,[]).append([d,t,s])
-open('js/filtros.js','w').write('/* Gerado por _dev/ferramentas/banco/filtros/gera_filtros.py. nomes: filtros renomeados; extra: segundo filtro da questão (id: [[disciplina,tópico,subtópico]]). */\nwindow.FILTROS='+json.dumps({'nomes':NOMES,'extra':extra},ensure_ascii=False,separators=(',',':'))+';\n')
+# Sociologia: divisão nova (sociologia.py). padrao: subtópico antigo -> [tópico,subtópico]; prim: filtro principal da questão
+import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import sociologia as SO
+padrao={'Sociologia':{k:list(SO.F[v]) for k,v in SO.PADRAO.items()}};prim={}
+for i,c in SO.Q.items():
+    prim[i]=['Sociologia',*SO.F[c[0]]]
+    if c[1:]: extra.setdefault(i,[]).extend(['Sociologia',*SO.F[x]] for x in c[1:])
+open('js/filtros.js','w').write('/* Gerado por _dev/ferramentas/banco/filtros/gera_filtros.py. padrao: subtópico antigo -> filtro novo; prim: filtro principal; extra: demais filtros da questão. */\nwindow.FILTROS='+json.dumps({'padrao':padrao,'prim':prim,'extra':extra},ensure_ascii=False,separators=(',',':'))+';\n')
 x=open('js/taxonomia.js').read();m=re.search(r'window\.TAXO=(\{.*\})',x,re.S);T=json.loads(m.group(1))
-for d,mp in NOMES.items():
-    for t in T[d]: T[d][t]=sorted({mp.get(s,s) for s in T[d][t]},key=str.casefold)
+T['Sociologia']={}
+for t,s in SO.F.values(): T['Sociologia'].setdefault(t,[]).append(s)
 falta=[k for k in E if k.split('|')[2] not in T[k.split('|')[0]].get(k.split('|')[1],[])]
 assert not falta,falta
 open('js/taxonomia.js','w').write(x[:m.start(1)]+json.dumps(T,ensure_ascii=False,separators=(',',':'))+x[m.end(1):])
-print(len(extra),'questões;',sum(map(len,extra.values())),'filtros extras')
+print(len(extra),'questões com mais de um filtro;',len(SO.Q),'de Sociologia classificadas uma a uma')
