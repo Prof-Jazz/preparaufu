@@ -479,8 +479,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1798304784"></script>
-<script>(function(){var V='1798304784';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1798491609"></script>
+<script>(function(){var V='1798491609';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -506,8 +506,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798304784"></script>
-<script src="../js/visor.js?v=1798304784"></script>
+<script src="../js/envio.js?v=1798491609"></script>
+<script src="../js/visor.js?v=1798491609"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1078,9 +1078,15 @@ const RKCAT=[
  {k:'dias',t:'Constância',d:'dias com estudo no período',g:'linear-gradient(135deg,#eab308,#f97316)',v:r=>r.dias,f:v=>v+(v===1?' dia':' dias')},
  {k:'plano',t:'Plano em dia',d:'assuntos do plano concluídos',g:'linear-gradient(135deg,#4f46e5,#a855f7)',v:r=>r.plano,f:v=>v+(v===1?' assunto':' assuntos')}];
 const RKMIN={semana:20,mes:50,geral:100};
-async function telaRank(){abas('tabRank');$('app').innerHTML='<p class="pend">Carregando o ranking…</p>';
-  const {data,error}=await SB.rpc('ranking_turma',{p_periodo:RKP,p_email:EXMODO?ALVO:null});
+/* guarda cada período por 1 minuto e já busca os outros dois: trocar de período é na hora, sem apagar a tela */
+const RKC={},rkBusca=p=>{const k=(EXMODO?ALVO:'')+'|'+p,c=RKC[k];if(c&&Date.now()-c.t<60000)return c.r;
+  const r=SB.rpc('ranking_turma',{p_periodo:p,p_email:EXMODO?ALVO:null}).then(x=>{if(x.error)delete RKC[k];return x;},e=>{delete RKC[k];return {error:e};});RKC[k]={t:Date.now(),r};return r;};
+let RKN=0;
+async function telaRank(){abas('tabRank');const n=++RKN,app=$('app');if(!app.querySelector('.rkper'))app.innerHTML='<p class="pend">Carregando o ranking…</p>';
+  const {data,error}=await rkBusca(RKP);
+  if(n!==RKN||location.hash!=='#ranking')return;
   if(error){$('app').innerHTML=`<div class="card"><p class="pend">${esc(error.message)}</p></div>`;return;}
+  ['semana','mes','geral'].forEach(rkBusca);
   const L=data||[],eu=L.find(r=>r.eu);
   /* posição densa: empate divide a posição e a seguinte não é pulada (1º, 2º, 2º, 3º) */
   const dpos=(A,c,v)=>1+new Set(A.filter(x=>c.v(x)>v).map(x=>c.v(x))).size;
@@ -1097,7 +1103,7 @@ async function telaRank(){abas('tabRank');$('app').innerHTML='<p class="pend">Ca
    ${eu?`<div class="minhas"><h4>Suas posições ${perTxt}</h4><div class="mpg">${minhas}</div></div>`:''}
    <div class="rkg">${cards}</div>
    <p class="pend" style="text-align:center;margin-top:14px;font-size:12.5px">${L.length} alunos na disputa · no ranking aparecem só o primeiro nome e a inicial do sobrenome.</p>`;
-  $('app').querySelectorAll('[data-rkp]').forEach(b=>b.onclick=()=>{RKP=b.dataset.rkp;telaRank();});}
+  $('app').querySelectorAll('[data-rkp]').forEach(b=>b.onclick=()=>{RKP=b.dataset.rkp;$('app').querySelectorAll('[data-rkp]').forEach(x=>x.classList.toggle('on',x===b));telaRank();});}
 
 /* ===== Gamificação: Minhas Conquistas (js/gamificacao.js) ===== */
 const gami=()=>window.Gami?Promise.resolve(window.Gami):new Promise(r=>{const t=setInterval(()=>{if(window.Gami){clearInterval(t);r(window.Gami);}},100);});
@@ -1869,9 +1875,9 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798304784" defer></script>
-<script src="../js/gamificacao.js?v=1798304784" defer></script>
-<script src="../js/menu.js?v=1798304784" defer></script>
-<script src="../js/impressao.js?v=1798304784" defer></script>
+<script src="../js/presenca.js?v=1798491609" defer></script>
+<script src="../js/gamificacao.js?v=1798491609" defer></script>
+<script src="../js/menu.js?v=1798491609" defer></script>
+<script src="../js/impressao.js?v=1798491609" defer></script>
 </body>
 </html>
