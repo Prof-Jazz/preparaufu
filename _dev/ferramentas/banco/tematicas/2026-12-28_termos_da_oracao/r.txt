@@ -1,0 +1,86 @@
+## 2 L4-FCMMG2026-01 FCMMG 2026 A M Termos
+Os **complementos verbais** são o objeto direto e o objeto indireto, termos que completam o sentido de um verbo transitivo. O caminho é descobrir a que palavra cada trecho sublinhado se liga e qual é o seu papel.
+Em "há várias afinidades", o verbo "haver" tem o sentido de "existir". Nesse uso ele é impessoal, ou seja, a oração não tem sujeito. Como o verbo é transitivo direto, "várias afinidades" completa o seu sentido e é **objeto direto**.
+Em "exigem-se do profissional alguns atributos", o verbo está na voz passiva sintética, e o "se" é partícula apassivadora. A frase equivale a "alguns atributos são exigidos do profissional". Por isso "alguns atributos" é sujeito, e não objeto. A concordância confirma: o verbo está no plural.
+Os outros dois trechos também não completam verbos. "Na condição de médico" informa em que condição o autor viveu aquela experiência e tem valor adverbial. "Professor da Faculdade de Medicina da Universidade de Edimburgo" explica quem foi Joseph Bell e funciona como aposto.
+O único complemento verbal é, portanto, "várias afinidades".
+## 3 L5-PROVAO2025-01 PROVAO 2025 B F Termos
+O objeto indireto completa o sentido do verbo com o auxílio de uma preposição exigida por ele. O objeto direto se liga ao verbo sem essa exigência. Basta, então, observar como cada verbo pede o seu complemento.
+Quem contribui contribui **para** alguma coisa. O verbo "contribuir" é transitivo indireto, e "para a economia global" é o seu **objeto indireto**.
+Os outros verbos pedem complemento sem preposição: produzir algo, cobrir algo, absorver algo e abrigar algo. São transitivos diretos, e os seus complementos são objetos diretos.
+É preciso cuidado com expressões como "cerca de" e "mais de". A preposição "de" que aparece nelas faz parte da própria expressão de quantidade e não é pedida pelo verbo. O mesmo vale para "metade do oxigênio" e "parte do gás carbônico", em que a preposição se liga ao nome.
+O trecho com verbo e objeto indireto é, portanto, "contribui para a economia global".
+## 4 L4-FCMMG2024-01 FCMMG 2024 A M Coesão+Termos
+A questão pede uma passagem que reúna dois recursos de coesão: a retomada de um termo por outro e a **elipse do sujeito**, isto é, a omissão de um sujeito que o contexto permite recuperar.
+No trecho iniciado por "Estes", o pronome demonstrativo retoma "povos indígenas do norte do Brasil", expressão da frase anterior. É a retomada de um termo por outro.
+Em seguida vêm várias formas verbais sem sujeito escrito: "fossem imunizados", "virariam", "mudariam", "contrairiam" e "poderiam". Em todas, o sujeito é o mesmo, "estes", ou seja, os povos indígenas. Ele não é repetido porque a terminação verbal e o contexto bastam para identificá-lo. É a elipse do sujeito.
+Nas outras passagens também há retomadas, como "essas notícias" e o pronome relativo "que", mas os sujeitos dos verbos aparecem expressos: "essas notícias tiveram", "que reúne", "os conteúdos falsos impactaram", "outro grupo social [...] foi", "que mais morreram".
+Os dois recursos só aparecem juntos, portanto, no trecho iniciado por "Estes".
+## 5 L5-PROVAO2024-01 PROVAO 2024 A F Conectivos+Período
+Para descobrir o valor de um conectivo, vale observar a relação entre as partes que ele une.
+A primeira parte informa que o baú foi tirado do forro e levado para o pátio com outros móveis. A segunda, "a fim de serem vistos e apreciados", mostra o objetivo dessa ação. Os móveis foram para o pátio **para** serem vistos.
+A expressão "a fim de" equivale a "para" ou "com o objetivo de" e introduz uma oração adverbial **final**, que expressa finalidade.
+Não se trata de consequência, porque o trecho não apresenta um resultado já ocorrido, e sim um propósito. Também não há comparação nem condição. A ideia de tempo existe na frase, mas vem de outro conectivo, "depois que", em "Depois que voltou a moda dos baús".
+@ O enunciado chama "a fim de" de locução conjuntiva. Na classificação das gramáticas, "a fim de", seguida de infinitivo, é locução prepositiva; a locução conjuntiva é "a fim de que". Isso não altera a resposta, porque as duas expressam finalidade.
+## 6 L5-PROVAO2024-02 PROVAO 2024 B F Conectivos
+O sentido do conectivo depende da relação entre o que vem antes e o que vem depois dele.
+Antes de "Só que", Décio tenta salvar a planta: pega as saúvas uma por uma, com cuidado, para não machucá-las. Depois, o texto apresenta o que atrapalha esse plano: elas eram muitas e não desistiam. A segunda informação contraria o que se esperava da primeira.
+Essa relação é de **oposição**. "Só que" é uma expressão mais informal, com o mesmo valor de "porém", "mas", "entretanto" e "no entanto".
+A troca por "pois" indicaria uma explicação ou causa, e "portanto" apresentaria uma conclusão, como se a quantidade de saúvas decorresse da tentativa de Décio. "Como" e "enquanto" também mudariam a relação entre as partes.
+A substituição que mantém o sentido é, portanto, a feita por "porém".
+## 7 L5-PROVAO2023-02 PROVAO 2023 D F Figuras+Termos
+A definição do enunciado diz que o **hipérbato** é a inversão da ordem normal das palavras na oração. Em português, a ordem direta é sujeito, verbo e complemento.
+No ditado dos porcos, a oração principal termina em "farelo come". O verbo é "come", e "farelo" é o que se come, ou seja, o objeto direto. O complemento foi colocado antes do verbo. Na ordem direta, a frase seria: "Quem se mistura com porcos come farelo". A inversão dá ritmo ao ditado e destaca a palavra "farelo".
+Nos outros ditados, os termos seguem a ordem direta. O sujeito, uma oração iniciada por "quem", vem primeiro, e o verbo vem depois, seguido do complemento ou do adjunto quando eles existem: "caça com gato", "não vê coração", "ri melhor". Em "Quem cala consente", há apenas sujeito e verbo.
+O hipérbato está, portanto, no ditado em que o objeto direto aparece antes do verbo.
+## 8 L5-PROVAO2023-03 PROVAO 2023 D F Termos
+O **vocativo** é o termo usado para chamar ou invocar aquele a quem se fala. Ele não faz parte do sujeito nem do predicado, costuma vir isolado por vírgulas e pode ser acompanhado de "ó".
+No último verso da segunda estrofe, o eu lírico se dirige às flores: chama os "lírios" e, em seguida, as "rosas", com o "ó" que marca o chamamento. O pronome "vós", repetido no verso, confirma que ele está falando **com** elas.
+As mãos de Marília são o assunto da estrofe, mas o eu lírico fala **sobre** elas, e não com elas. Por isso aparecem na terceira pessoa, no pronome "elas". O prado é apenas o lugar em que as flores são colhidas e tem valor de adjunto adverbial.
+Os vocativos da estrofe são dirigidos, portanto, apenas aos lírios e às rosas.
+## 9 L5-PROVAO2023-04 PROVAO 2023 C F Termos
+Na **ordem direta**, o sujeito vem primeiro, depois o verbo e, por fim, os complementos. Para reescrever a frase sem mudar o sentido, é preciso identificar a função de cada termo.
+Em "Ergue a virgem os olhos", quem ergue é "a virgem", que é o sujeito. O que ela ergue são "os olhos", o objeto direto. O sujeito está depois do verbo. Na ordem direta, a frase fica "A virgem ergue os olhos", com o mesmo sentido.
+Em "Tem nas faces o branco das areias", o sujeito está oculto e é o guerreiro. A reescrita transforma "o branco das areias" em sujeito, o que muda o sentido. Em "Banhava-lhe o corpo a sombra da oiticica", o sujeito é "a sombra da oiticica": é ela que banha o corpo de Iracema. A reescrita não coloca esse sujeito no início e leva o leitor a entender que o corpo é que banha.
+Nos dois casos restantes, ocorre o contrário do que se pede. "Os ramos da acácia silvestre esparziam flores" e "A flecha embebida no arco partiu" já estão na ordem direta, e a reescrita é que inverte os termos.
+## 10 L4-FCMMG2022-03 FCMMG 2022 C M Termos
+Mudar um termo de lugar nem sempre altera o sentido e a função sintática. A mudança só é relevante quando o termo passa a se ligar a outra palavra.
+No trecho sobre os profissionais de psicologia, a expressão "no acompanhamento de atletas" aparece, primeiro, junto de "presença rotineira de profissionais de psicologia". Ela se liga ao nome "presença" e informa em que atividade esses profissionais devem estar presentes. "Presença" é um substantivo abstrato que pede complemento: presença **em** alguma coisa, assim como se está presente **em** alguma coisa. Por isso, o termo é **complemento nominal**.
+Na segunda versão, a expressão vem logo depois de "enfatizar" e passa a se ligar a esse verbo. O sentido muda: agora é no acompanhamento de atletas que se deve enfatizar a necessidade. Ligado ao verbo e indicando circunstância, o termo funciona como **adjunto adverbial**. Mudaram, portanto, o sentido e a função sintática.
+Nos outros pares, o termo continua com a mesma função e com o mesmo sentido básico. "Durante as eliminatórias" segue indicando o tempo da queda; "com sobriedade, clareza e coragem", o modo como a ginasta expôs suas fraquezas; "ininterruptamente", o modo como ele tenta o impossível. São adjuntos adverbiais nas duas posições.
+## 11 L4-FCMMG2022-04 FCMMG 2022 D M Classes+Vozes
+A palavra "se" pode ser pronome ou conjunção. É **conjunção** quando liga orações, sem exercer função sintática dentro delas. É pronome quando acompanha o verbo, como partícula apassivadora, por exemplo, ou como parte de um verbo pronominal.
+Em "Ambos deixaram desabar a construção, se é que algum dia ela chegou a abrigar em segurança a recíproca indulgência", o "se" introduz uma nova oração e apresenta uma hipótese: o narrador põe em dúvida que a relação tenha abrigado essa indulgência. É uma **conjunção subordinativa condicional**.
+Em "Nada se fazia de repente", a frase equivale a "nada era feito de repente", e o "se" é partícula apassivadora. O mesmo ocorre em "já não se impediria que despertássemos": "já não seria impedido que despertássemos". Em "os desencontros não se fizeram de repente", o "se" acompanha o verbo "fazer", com o sentido de "acontecer" ou "formar-se". Esse sentido também é possível em "Nada se fazia de repente". Em qualquer das leituras, o "se" está preso ao verbo e não liga orações.
+A conjunção é, portanto, a que aparece em "se é que algum dia".
+## 14 L4-FCMMG2021-01 FCMMG 2021 B F Termos
+Há **elipse do sujeito** quando ele não aparece escrito na oração, mas pode ser identificado pela terminação do verbo ou pelo contexto. A questão pede a passagem em que isso **não** acontece.
+Em "sorriu o desconhecido", a pergunta "quem sorriu?" tem resposta na própria frase: "o desconhecido". O sujeito está expresso, apenas colocado depois do verbo. Sujeito **posposto** não é sujeito omitido.
+Nas outras passagens, o sujeito não está escrito. Em "Conheço de nome", a terminação verbal indica "eu", o desconhecido que fala. Em "Pensou em convidá-lo", quem pensou é Eduardo Marciano, personagem identificado pelo contexto. Em "Domingo passado escreveu um artigo", o sujeito é "o senhor" ou "você", isto é, o próprio Eduardo, com quem o desconhecido conversa. "Domingo passado" só indica o tempo.
+A passagem sem elipse é, portanto, a que traz o sujeito "o desconhecido".
+## 16 L5-FUVEST2020-02 F 2020 A M Termos
+**Sujeito** é uma função sintática: é o termo com o qual o verbo concorda. **Agente** é um papel de sentido: é quem pratica a ação. As duas coisas costumam coincidir na voz ativa, mas nem sempre, e a questão pede um caso em que não coincidem.
+Em "O carro furou o pneu", o verbo está na voz ativa e concorda com "o carro", que é o sujeito. Mas o carro não praticou a ação de furar o pneu. Ele sofreu o problema: o pneu dele é que furou, por alguma causa que a frase não informa. O sujeito, aqui, é o ser afetado pelo fato.
+Nos outros trechos, o sujeito é quem realiza o que o verbo expressa: o refém aciona a população, as pessoas da população tentam linchar os indivíduos e o major afirma. Em "bateu no meio fio", o carro, em movimento, é o que executa a batida.
+A construção em que o sujeito não é agente é, portanto, "O carro furou o pneu".
+@ O trecho "e bateu no meio fio" também pode gerar dúvida, porque um carro não age por vontade própria. A diferença é que, na batida, o carro participa do fato com o próprio movimento, enquanto em "furou o pneu" ele apenas sofre o que aconteceu. Por isso o primeiro trecho é o exemplo mais claro do que o enunciado descreve.
+## 17 L5-FUVEST2019-01 F 2019 E M Termos+Coesão
+Em "o mundo em que vivem", nenhum sujeito aparece escrito junto do verbo. É preciso procurar no texto quem vive nesse mundo.
+A frase diz que o mito político dá sentido às circunstâncias que envolvem "os indivíduos" e que, ao "fazê-**los** ver sua condição presente como parte de uma história em curso", ajuda a compreender e suportar o mundo em que vivem. Quem vive nesse mundo são os próprios **indivíduos**. O sujeito é oculto, ou elíptico, e o plural do verbo confirma a referência.
+Em "fazê-los", o pronome "os", que assume a forma "los" depois do infinitivo, também retoma "os indivíduos". O sujeito oculto de "vivem" e esse pronome têm, então, o mesmo referente.
+Não se trata de sujeito indeterminado, embora o verbo esteja na terceira pessoa do plural, porque o texto permite identificar quem vive. O pronome "que" retoma "o mundo" e, com a preposição "em", indica lugar: eles vivem **no mundo**. É um adjunto adverbial, e não o sujeito. As "circunstâncias", por sua vez, envolvem os indivíduos, mas não são elas que vivem.
+## 18 L5-UNESP2018-02 P 2018 D F Narrador
+O narrador se intromete de forma explícita quando deixa de contar ou descrever os fatos e aparece no texto, comentando a própria narrativa ou falando com o leitor. Uma boa pista é o uso da primeira pessoa.
+Em "Mas não cuidemos de máscaras", o verbo está na **primeira pessoa do plural**. O narrador inclui o leitor em um "nós" e avisa que vai mudar de assunto: chega de falar das máscaras. Ele não participa da história como personagem, mas mostra que é ele quem conduz o relato. Esse tipo de conversa com o leitor é marca conhecida de Machado de Assis.
+Nas demais passagens, a narração está na terceira pessoa. Elas apresentam informações sobre a fuga dos escravizados, o ferro ao pescoço e a máscara, sem que o narrador se coloque no texto. Em "nem todos gostavam da escravidão" há ironia, mas ela aparece de modo indireto, e não como intervenção explícita.
+A intromissão explícita está, portanto, na frase em que o narrador fala em "nós".
+## 19 L4-FCMMG2018-01 FCMMG 2018 A M Termos
+Os trechos destacados vêm isolados por vírgulas, mas isso não basta para que tenham a mesma função. É preciso ver a que termo cada um se liga.
+O **aposto** retoma um nome ou pronome para explicá-lo, identificá-lo ou desenvolvê-lo. "Poeta português" explica quem é Antônio. "Os rudes homens destes tempos" esclarece quem são "nós". "Fantasia de luz entre nuvens" retoma "um sonho de onda" e desenvolve essa imagem. Nos três casos, um termo de valor nominal acrescenta informação a outro termo.
+"Perto do mar" não explica nenhum nome. A expressão informa o **lugar** em que a mulher se encontra naquele momento e, por isso, é **adjunto adverbial** de lugar. Ela responde à pergunta "onde?", assim como "neste momento" responde à pergunta "quando?".
+A expressão com função diferente é, portanto, "perto do mar".
+## 20 L5-FUVEST1992-01 F 1992 E M Termos
+O adjunto adnominal e o complemento nominal podem ter a mesma forma: preposição seguida de um nome. A diferença está na relação com o substantivo a que se ligam.
+O **complemento nominal** completa um nome de sentido incompleto, em geral um substantivo abstrato que indica ação, e representa o **alvo** dessa ação. O **adjunto adnominal** caracteriza ou especifica o nome e costuma indicar posse, tipo, origem ou o **agente** da ação.
+"Distribuição" vem do verbo "distribuir", que é transitivo: distribui-se alguma coisa. Os "poderes e renda" são aquilo que é distribuído, ou seja, sofrem a ação. O termo "de poderes e renda" é, então, **complemento nominal**.
+Em "faturamento das empresas", o substantivo também vem de um verbo, mas são as empresas que faturam. Elas são o agente, e o termo é adjunto adnominal. Em "ciclo de graves crises", "energia desta nação" e "história do mundo", o termo preposicionado apenas especifica de que ciclo, de que energia e de que história se trata.

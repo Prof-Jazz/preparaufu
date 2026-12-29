@@ -1,0 +1,20 @@
+## U2027_18 C
+O enunciado já dá a definição que deve ser usada: no **objeto direto interno**, o complemento do verbo é um substantivo da mesma raiz do verbo ou da mesma área de sentido, como em "jogar um jogo" e "chorar lágrimas".
+Em "Medeiro Vaz pensava era um pensamento", o verbo é "pensar", e o que ele pensava era "um pensamento". O complemento tem a mesma raiz do verbo. A palavra "era" está ali apenas para dar realce, recurso comum na fala: sem ela, a frase seria "Medeiro Vaz pensava um pensamento".
+Nos outros trechos há objetos diretos, mas sem esse parentesco com o verbo: "saber os trechos", "vi lugares", "dá som", "a verdade digo", "perseguiam a gente", "enchendo estrada" e "tiravam ladainha". Em "não se fez combate", o "se" é partícula apassivadora, e "combate" é sujeito: "combate não foi feito".
+O objeto direto interno está, portanto, em "pensava era um pensamento".
+## F2021_65 C
+O primeiro passo é descobrir a função do "que" no trecho. Em "a editora DC Comics, que impôs o acréscimo de um quadrinho", o "que" é pronome relativo e retoma "a editora DC Comics". Trocando o pronome pelo termo retomado, a oração fica "a editora DC Comics impôs o acréscimo de um quadrinho". Quem impôs foi a editora, e por isso o "que" é **sujeito** de "impôs".
+Agora é preciso achar outro sujeito. Em "Assim decidiram e desenharam seus pais", a pergunta "quem decidiu e desenhou?" tem como resposta "seus pais". O termo é o **sujeito**, colocado depois dos verbos.
+Os demais têm outras funções. "Imóvel" e "vivo" indicam o estado do palhaço e são predicativos do sujeito. "Robin" completa o verbo "sequestrar" e é objeto direto. O "se" de "se rebelar" faz parte do verbo pronominal "rebelar-se".
+A mesma função do "que" é exercida, portanto, por "seus pais".
+## F2021_79 D
+Para achar o referente de um pronome, é preciso combinar a concordância com o sentido. O pronome "ela" é feminino e singular, então retoma um termo com essas características. Ele é o sujeito de "dura", ou seja, é algo que tem uma duração.
+Os primeiros versos dizem que o açúcar cristal mostra "a mais instável das brancuras" e que quem é do Recife sabe bem o quanto, e o pouco desse quanto, "que ela dura". O que dura pouco é a **brancura**, chamada justamente de instável. O restante do poema confirma essa leitura: o fundo mascavo logo aflora e acaba com a aparência branca do açúcar.
+"Usina" também é uma palavra feminina, mas, no verso 1, aparece apenas para especificar o tipo de açúcar, e o trecho não fala da duração da usina. Mais adiante, em "ela o educa", o pronome retoma "a usina", mas esse é outro "ela", em outro contexto. "Censura" só surge versos depois e tem outro sentido. A troca por "ele" mudaria o que está sendo dito, porque passaria a falar da duração do açúcar, e não da sua brancura.
+O pronome se refere, portanto, à "mais instável das brancuras".
+## U2020_06 E
+O enunciado define o recurso: no **objeto direto pleonástico**, o objeto direto aparece duas vezes na oração, para dar ênfase. É preciso, então, procurar um termo que seja repetido por um pronome com a mesma função.
+Em "razões políticas nunca as soube", o verbo é "saber", que é transitivo direto. O que Vieira nunca soube foram "razões políticas", o objeto direto, colocado antes do verbo. Logo depois, o pronome "as" retoma essa mesma expressão e também é objeto direto de "soube". O complemento foi repetido, e o efeito é reforçar a afirmação de que ele não entende de política.
+Nos outros trechos não há essa repetição. Em "ambos lhe descontentavam", o pronome "lhe" se refere a Catão e é o único complemento do verbo. Em "respondeu-me", o "me" é objeto indireto. Nenhum deles repete outro termo da oração. Em "consolando-a eu", o "a" é o único objeto direto, e "eu" é o sujeito. Em "há-de tirar Inácio do Rego mais de 100 mil cruzados", "Inácio do Rego" é o sujeito posposto, e "mais de 100 mil cruzados" é o objeto direto, que aparece uma única vez. Em "as misérias que passa esta pobre gente", o sujeito é "esta pobre gente", e o "que" é o objeto direto, sem repetição.
+O objeto direto pleonástico está, portanto, na passagem das "razões políticas".

@@ -43,6 +43,8 @@ E={
 E['Biologia|Citologia e bioquímica|Bioquímica']='L4-UERJ2025-01 L5-UEMA2020-01 L5-FGV2017-01 L5-FUVEST2013-01 L5-ENEM2012-01'
 E['Biologia|Ecologia|Relações ecológicas']='L4-FCMMG2022-02 L5-FUVEST2018-01 L5-UNESP2018-01'
 E['Biologia|Genética e evolução|Evolução']='L5-UNESP2010-01'
+# lista temática Termos da oração (28/12/2026)
+for k,v in {'Língua Portuguesa|Gramática em contexto|Termos da oração': 'L4-FCMMG2024-01 L5-PROVAO2023-02 F2021_65', 'Língua Portuguesa|Gramática em contexto|Período composto': 'L5-PROVAO2024-01', 'Língua Portuguesa|Gramática em contexto|Vozes verbais': 'L4-FCMMG2022-04', 'Língua Portuguesa|Coesão e coerência|Coesão referencial': 'L5-FUVEST2019-01'}.items(): E[k]=(E.get(k,'')+' '+v).strip()
 extra={}
 for k,v in E.items():
     d,t,s=k.split('|')
@@ -56,6 +58,7 @@ for d,D in DIV.items():
     for i,c in D.Q.items():
         prim[i]=[d,*D.F[c[0]]]
         if c[1:]: extra.setdefault(i,[]).extend([d,*D.F[x]] for x in c[1:])
+padrao['Língua Portuguesa']={'Termos da oração e topicalização':['Gramática em contexto','Termos da oração']}
 padrao['Biologia']={'Fungos':['Microbiologia e saúde','Fungos e líquens']}
 # Palavras-chave da busca do Banco (assunto específico demais para virar filtro): palavras -> ids
 PAL={'para-raios pararraios raios relâmpagos descarga atmosférica descargas atmosféricas':'E2020_112 X2018_111 2018-2D1_12 F2023_53 M2026_40 J2024_37 2021-2G_21'}
@@ -68,6 +71,7 @@ for d,D in DIV.items():
     T[d]={}
     for t,s in D.F.values(): T[d].setdefault(t,[]).append(s)
 T['Biologia']['Microbiologia e saúde']=sorted({'Fungos e líquens' if z=='Fungos' else z for z in T['Biologia']['Microbiologia e saúde']},key=str.casefold)
+T['Língua Portuguesa']['Gramática em contexto']=[z for z in T['Língua Portuguesa']['Gramática em contexto'] if z!='Termos da oração e topicalização']
 falta=[k for k in E if k.split('|')[2] not in T[k.split('|')[0]].get(k.split('|')[1],[])]
 assert not falta,falta
 open('js/taxonomia.js','w').write(x[:m.start(1)]+json.dumps(T,ensure_ascii=False,separators=(',',':'))+x[m.end(1):])

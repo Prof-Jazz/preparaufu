@@ -11,3 +11,4 @@ O Prof. Jazz manda, de vez em quando, um Word com questões de várias bancas so
 - Banca que já existe no banco (FUVEST, UNESP, ENEM, UERJ, FAMERP...): usar o código já existente em `BANCAS` (F, P, X, J, R...), com `p:""`. O carregador aceita e `analysis()` exclui o que não tem `p`, então não entra na Análise de Incidência.
 - Segundo filtro das questões temáticas: `gera_filtros.py` (dicionário `E`).
 - 2026-12-28 (Fungos e líquens): 24 novas de 32 enviadas; 8 já estavam no banco.
+- 2026-12-28 (Termos da oração): 16 novas de 20 enviadas; as 4 que já estavam no banco ganharam a resolução.
