@@ -57,7 +57,12 @@ for d,D in DIV.items():
         prim[i]=[d,*D.F[c[0]]]
         if c[1:]: extra.setdefault(i,[]).extend([d,*D.F[x]] for x in c[1:])
 padrao['Biologia']={'Fungos':['Microbiologia e saúde','Fungos e líquens']}
-open('js/filtros.js','w').write('/* Gerado por _dev/ferramentas/banco/filtros/gera_filtros.py. padrao: subtópico antigo -> filtro novo; prim: filtro principal; extra: demais filtros da questão. */\nwindow.FILTROS='+json.dumps({'padrao':padrao,'padx':padx,'prim':prim,'extra':extra},ensure_ascii=False,separators=(',',':'))+';\n')
+# Palavras-chave da busca do Banco (assunto específico demais para virar filtro): palavras -> ids
+PAL={'para-raios pararraios raios relâmpagos descarga atmosférica descargas atmosféricas':'E2020_112 X2018_111 2018-2D1_12 F2023_53 M2026_40 J2024_37 2021-2G_21'}
+palavras={}
+for k,v in PAL.items():
+    for i in v.split(): palavras[i]=(palavras.get(i,'')+' '+k).strip()
+open('js/filtros.js','w').write('/* Gerado por _dev/ferramentas/banco/filtros/gera_filtros.py. padrao: subtópico antigo -> filtro novo; prim: filtro principal; extra: demais filtros da questão. */\nwindow.FILTROS='+json.dumps({'palavras':palavras,'padrao':padrao,'padx':padx,'prim':prim,'extra':extra},ensure_ascii=False,separators=(',',':'))+';\n')
 x=open('js/taxonomia.js').read();m=re.search(r'window\.TAXO=(\{.*\})',x,re.S);T=json.loads(m.group(1))
 for d,D in DIV.items():
     T[d]={}
