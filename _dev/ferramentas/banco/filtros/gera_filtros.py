@@ -58,7 +58,7 @@ for d,D in DIV.items():
     for i,c in D.Q.items():
         prim[i]=[d,*D.F[c[0]]]
         if c[1:]: extra.setdefault(i,[]).extend([d,*D.F[x]] for x in c[1:])
-padrao['Língua Portuguesa']={'Termos da oração e topicalização':['Gramática em contexto','Termos da oração']}
+padrao['Língua Portuguesa']={'Concordância verbal':['Gramática em contexto','Concordância verbal e nominal'],'Concordância nominal':['Gramática em contexto','Concordância verbal e nominal'],'Termos da oração e topicalização':['Gramática em contexto','Termos da oração']}
 padrao['Biologia']={'Fungos':['Microbiologia e saúde','Fungos e líquens']}
 # Palavras-chave da busca do Banco (assunto específico demais para virar filtro): palavras -> ids
 PAL={'para-raios pararraios raios relâmpagos descarga atmosférica descargas atmosféricas':'E2020_112 X2018_111 2018-2D1_12 F2023_53 M2026_40 J2024_37 2021-2G_21'}
@@ -71,7 +71,7 @@ for d,D in DIV.items():
     T[d]={}
     for t,s in D.F.values(): T[d].setdefault(t,[]).append(s)
 T['Biologia']['Microbiologia e saúde']=sorted({'Fungos e líquens' if z=='Fungos' else z for z in T['Biologia']['Microbiologia e saúde']},key=str.casefold)
-T['Língua Portuguesa']['Gramática em contexto']=[z for z in T['Língua Portuguesa']['Gramática em contexto'] if z!='Termos da oração e topicalização']
+T['Língua Portuguesa']['Gramática em contexto']=sorted({'Concordância verbal e nominal' if z.startswith('Concordância') else z for z in T['Língua Portuguesa']['Gramática em contexto'] if z!='Termos da oração e topicalização'},key=str.casefold)
 falta=[k for k in E if k.split('|')[2] not in T[k.split('|')[0]].get(k.split('|')[1],[])]
 assert not falta,falta
 open('js/taxonomia.js','w').write(x[:m.start(1)]+json.dumps(T,ensure_ascii=False,separators=(',',':'))+x[m.end(1):])
