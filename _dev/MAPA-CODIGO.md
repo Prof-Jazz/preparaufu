@@ -38,23 +38,23 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 - **Telas e geradores (funções):** `abreDia`, `abrePasta`, `desenhaAgenda`, `desenhaPastas`, `telaAgenda`, `telaMat`
 - **Guardado no navegador:** `bqufu-aviso-fechado-`, `bqufu-exemplo`, `bqufu-mentoria-puro`, `bqufu-mentoria-ver`, `bqufu-menu-mini-`, `bqufu-mnpre`, `bqufu-sig-v2`, `bqufu-tema-v2`, `bqufu-ver`, `bqufu-volta`
 
-### `/bancodequestoes/` · 198 KB
-- **Módulos:** `barras.js`, `envio.js`, `impressao.js`, `menu.js`, `presenca.js`, `qtexto.js`, `vendor/jspdf-2.5.1.umd.min.js`, `vendor/jszip-3.10.1.min.js`, `vendor/supabase-2.45.4.min.js`, `visor.js`
+### `/bancodequestoes/` · 209 KB
+- **Módulos:** `barras.js`, `envio.js`, `filtros.js`, `impressao.js`, `menu.js`, `presenca.js`, `qtexto.js`, `vendor/jspdf-2.5.1.umd.min.js`, `vendor/jszip-3.10.1.min.js`, `vendor/supabase-2.45.4.min.js`, `visor.js`
 - **Tabelas:** `allowed_emails`, `banco_anot`, `banco_erros`, `banco_resp`, `caderno_erros`, `simulados`, `vestibulares`
 - **Funções do banco (RPC):** `admin_lista`, `admin_zerar_senha`, `banco_erros_vi`, `email_permitido`, `is_allowed`, `meu_nome`
 - **Buckets:** `banco`
-- **Telas e geradores (funções):** `analysis`, `analysisPdf`, `desenhaAnot`, `makeDocx`, `makePdf`, `renderCart`, `renderI`, `renderQ`, `telaDiscs`, `telaErros`, `telaMural`
+- **Telas e geradores (funções):** `analysis`, `analysisPdf`, `desenhaAnot`, `desenhaResol`, `makeDocx`, `makePdf`, `renderCart`, `renderI`, `renderQ`, `telaDiscs`, `telaErros`, `telaMural`
 - **Guardado no navegador:** `bqufu-aviso-fechado-`, `bqufu-exemplo`, `bqufu-menu-mini-`, `bqufu-mnpre`, `bqufu-pcor`, `bqufu-sig-v2`, `bqufu-tema-v2`, `bqufu-volta`
 
-### `/estudos/` · 271 KB
+### `/estudos/` · 277 KB
 - **Módulos:** `envio.js`, `estatisticas.js`, `gamificacao.js`, `impressao.js`, `menu.js`, `presenca.js`, `vendor/supabase-2.45.4.min.js`, `visor.js`
 - **Tabelas:** `agenda_estudos`, `banco_anot`, `banco_resp`, `caderno_erros`, `checkup`, `m_plano`, `m_plano_feito`, `m_plano_remarcado`, `plano_feito`, `plano_itens`, `plano_remarcado`, `sessoes`, `simulados`, `sp_envios`, `sp_gabaritos`, `sp_simulados`, `vestibulares`
-- **Funções do banco (RPC):** `admin_denuncias`, `admin_lista`, `admin_resolver`, `bloqueio`, `conversa`, `denunciar`, `enviar_msg`, `is_allowed`, `is_assessoria`, `m_lista`, `meu_estado`, `meu_papel`, `meus_recursos`, `minhas_areas`, `minhas_conversas`, `nao_lidas`, `quem_online`, `ranking_turma`, `set_oculto`, `sp_apagar_envio`, `sp_correcao`, `sp_enviar`, `sp_lista`, `sp_painel`, `sp_resultados`
+- **Funções do banco (RPC):** `admin_denuncias`, `admin_lista`, `admin_resolver`, `bloqueio`, `conversa`, `denunciar`, `enviar_msg`, `is_allowed`, `is_assessoria`, `m_lista`, `meu_estado`, `meu_papel`, `meus_recursos`, `minhas_areas`, `minhas_conversas`, `nao_lidas`, `quem_online`, `ranking_turma`, `set_oculto`, `sp_apagar_envio`, `sp_correcao`, `sp_enviar`, `sp_lista`, `sp_painel`, `sp_red_salvar`, `sp_resultados`
 - **Buckets:** `caderno`, `simulados`
 - **Telas e geradores (funções):** `abreCaixa`, `abreChat`, `abreDoHash`, `desenhaHoje`, `desenhaRelogio`, `desenhaSala`, `desenhaVivo`, `telaAlunos`, `telaCaderno`, `telaConq`, `telaDen`, `telaMsPainel`, `telaPainel`, `telaRank`, `telaSala`, `telaSim`, `telaSpAdmin`, `telaSpPainel`
 - **Guardado no navegador:** `bqufu-aviso-fechado-`, `bqufu-exemplo`, `bqufu-foco`, `bqufu-mentoria-puro`, `bqufu-mentoria-ver`, `bqufu-menu-mini-`, `bqufu-mnpre`, `bqufu-sig-v2`, `bqufu-tema-v2`, `bqufu-ver`, `bqufu-volta`
 
-### `/mentoria/` · 281 KB
+### `/mentoria/` · 282 KB
 - **Módulos:** `barras.js`, `envio.js`, `estatisticas.js`, `gamificacao.js`, `impressao.js`, `incidencia.js`, `menu.js`, `miniaturas.js`, `presenca.js`, `vendor/supabase-2.45.4.min.js`, `visor.js`
 - **Tabelas:** `agenda_estudos`, `allowed_emails`, `arquivos`, `assessores`, `banco_resp`, `checkup`, `cronograma`, `m_arquivos`, `m_encontros`, `m_pagamentos`, `m_pastas`, `m_plano`, `m_plano_feito`, `m_plano_remarcado`, `mentorados`, `pastas`, `plano_itens`, `plano_reag_hist`, `sessoes`, `vestibulares`
 - **Funções do banco (RPC):** `acesso_desativado`, `admin_assessores`, `admin_lista`, `admin_zerar_senha`, `email_permitido`, `is_assessoria`, `m_copiar_plano`, `m_lista`, `meu_papel`, `minhas_areas`
@@ -78,6 +78,8 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 
 ### `js/estatisticas.js` · 2 KB
 
+### `js/filtros.js` · 97 KB
+
 ### `js/gamificacao.js` · 34 KB
 - **Tabelas:** `avatares`, `simulados`
 - **Funções do banco (RPC):** `avatares_lista`, `avatares_uid`, `conquistas_liberadas`, `meu_avatar`, `meu_nome`, `meus_trofeus`, `trofeus_conquistados`, `trofeus_vistos`
@@ -87,7 +89,7 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 ### `js/incidencia.js` · 8 KB
 - **Tabelas:** `incidencia`
 
-### `js/menu.js` · 25 KB
+### `js/menu.js` · 26 KB
 - **Funções do banco (RPC):** `apoio_nao_lidas`, `is_assessoria`, `meu_papel`, `meus_recursos`, `minhas_areas`
 - **Telas e geradores (funções):** `abreHash`, `desenhaTopo`
 - **Guardado no navegador:** `bqufu-menu-mini-`, `bqufu-mnpre`
@@ -102,7 +104,7 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 
 ### `js/qtexto.js` · 14 KB
 
-### `js/taxonomia.js` · 14 KB
+### `js/taxonomia.js` · 13 KB
 
 ### `js/visor.js` · 11 KB
 - **Funções do banco (RPC):** `meu_nome`, `meu_papel`
@@ -219,6 +221,7 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 | `sp_enviar` | /estudos/ |
 | `sp_lista` | /estudos/ |
 | `sp_painel` | /estudos/ |
+| `sp_red_salvar` | /estudos/ |
 | `sp_resultados` | /estudos/ |
 | `trofeus_conquistados` | js/gamificacao.js |
 | `trofeus_turma` | /assessoria/ |

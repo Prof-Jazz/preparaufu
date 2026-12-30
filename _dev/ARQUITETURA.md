@@ -93,7 +93,7 @@ Retrato da plataforma em **24/12/2026** (o anterior era de 17/12). Serve para en
 | Estudo (núcleo dos números) | `sessoes`, `banco_resp`, `simulados`, `sp_envios`, `caderno_erros`, `banco_anot` | `banco_anot` (traços de caneta) é a maior: 21 MB |
 | Planejamento | `checkup`, `cronograma`, `plano_itens`, `plano_feito`, `plano_remarcado`, `plano_reag_hist`, `incidencia`, `agenda_estudos`, `m_plano`, `m_plano_feito`, `m_plano_remarcado` | `semana` nula em `*_remarcado` = assunto retirado do plano |
 | Gamificação | `trofeus`, `trofeus_aluno`, `gam_eventos`, `gam_config` | calculada no banco (`trofeus_calc`) por gatilhos `gam_trg` em 12 tabelas |
-| Simulados PREPARA UFU | `sp_simulados`, `sp_gabaritos`, `sp_envios` | o gabarito nunca vai ao navegador do aluno; correção em `sp_enviar` |
+| Simulados PREPARA UFU | `sp_simulados`, `sp_gabaritos`, `sp_envios`, `sp_redacoes` (nota da redação; nota global em `sp_global`) | o gabarito nunca vai ao navegador do aluno; correção em `sp_enviar` |
 | Conteúdo | `aulas`, `pastas`, `arquivos`, `m_pastas`, `m_arquivos`, `va_cursos`, `va_aulas`, `va_links`, `va_pdfs`, `va_feito`, `va_aval`, `vestibulares` | as questões do Banco **não** ficam em tabela |
 | Atendimentos | `atendimentos`, `atend_limites`, `livres_envios`, `m_encontros` | gatilho `atend_sync` mantém atendimentos e encontros iguais |
 | Comunicação | `mensagens`, `bloqueios`, `denuncias`, `apoio_posts`, `apoio_lidas`, `apoio_arquivos`, `banco_erros`, `va_duvidas` | mensagem entre alunos é privada; só denúncia chega ao professor |
