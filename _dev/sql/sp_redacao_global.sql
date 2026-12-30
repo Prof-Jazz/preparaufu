@@ -3,6 +3,8 @@
 --   Escore padronizado por disciplina: EP = 500 + 100 x (nota - média) / desvio-padrão   (11 matérias + redação)
 --   Escore final: EFT = soma(peso x EP) / soma(peso)      pesos = Quadro de Pesos por curso, Vestibular 2027-2
 --   Desempate: maior EP na redação, depois em Português, depois em Matemática.
+-- Quem enviou as objetivas e NÃO fez a redação fica com 0 nela (Jazz, 30/12), mas esse 0 não entra na média nem no desvio da turma
+-- (a UFU calcula os dois só com os não eliminados), para não distorcer a nota dos outros.
 -- Adaptação: média e desvio são os da NOSSA turma (quem enviou no prazo E tem redação), não os do curso na UFU.
 -- Curso: vem do Perfil (checkup.respostas.curso). Sem curso (Curso de Matemática) = pesos de Medicina, sinalizado por curso_ok=false.
 -- As notas vêm da Redigir (0 a 80) e ficam em sp_redacoes. NUNCA gravar notas ou nomes de alunos neste repositório (é público).
@@ -33,23 +35,27 @@ create or replace function public.ufu_pesos(p_curso text) returns jsonb language
     when t ~ '^med|^odonto|^fisio|^enferm|^nutri|^biomed|^biotec|biolog|^agron|^zootec|veterin' then '{"l":1,"m":2,"n":3,"h":1,"r":3,"ok":true}'
     else '{"l":1,"m":2,"n":3,"h":1,"r":3,"ok":false}' end::jsonb from c $f$;
 
--- uso interno (sp_painel): uma linha por redação; eft/pos só para quem também enviou a objetiva no prazo
-create or replace function public.sp_global(p_sim bigint)
-returns table(gemail text, red numeric, genero text, curso text, curso_ok boolean, ep_red numeric, eft numeric, posg bigint)
+-- uso interno (sp_painel): eft/pos só para quem enviou a objetiva no prazo; fez=false = redação 0 por não ter feito
+drop function if exists public.sp_global(bigint);
+create function public.sp_global(p_sim bigint)
+returns table(gemail text, red numeric, genero text, curso text, curso_ok boolean, ep_red numeric, eft numeric, posg bigint, fez boolean)
 language sql stable security definer set search_path to 'public' as $f$
-  with r as (select x.*, (select nullif(trim(c.respostas->>'curso'),'') from checkup c where lower(c.email)=x.email limit 1) cur from sp_redacoes x where x.sim=p_sim),
-  b as (select r.email, r.nota, r.cur, v.disc from r join sp_envios v on v.sim=r.sim and v.email=r.email and v.no_prazo),
-  d as (select email, cur, case when k in ('Inglês','Espanhol','Francês') then 'Língua estrangeira' else k end k, sum((j->>'a')::numeric) x
-          from b, jsonb_each(b.disc) e(k,j) group by 1,2,3
-        union all select email, cur, 'Redação', nota from b),
-  st as (select k, avg(x) m, stddev_pop(x) s from d group by k),
+  with x as (select r.email, r.nota, r.genero, true fez from sp_redacoes r where r.sim=p_sim
+        union all select v.email, 0, null, false from sp_envios v where v.sim=p_sim and v.no_prazo
+          and exists(select 1 from sp_redacoes z where z.sim=p_sim) and not exists(select 1 from sp_redacoes z where z.sim=p_sim and z.email=v.email)),
+  r as (select x.*, (select nullif(trim(c.respostas->>'curso'),'') from checkup c where lower(c.email)=x.email limit 1) cur from x),
+  b as (select r.email, r.nota, r.cur, r.fez, v.disc from r join sp_envios v on v.sim=p_sim and v.email=r.email and v.no_prazo),
+  d as (select email, cur, fez, case when k in ('Inglês','Espanhol','Francês') then 'Língua estrangeira' else k end k, sum((j->>'a')::numeric) x
+          from b, jsonb_each(b.disc) e(k,j) group by 1,2,3,4
+        union all select email, cur, fez, 'Redação', nota from b),
+  st as (select k, avg(x) m, stddev_pop(x) s from d where fez group by k),
   ep as (select d.email, d.k, 500+coalesce(100*(d.x-st.m)/nullif(st.s,0),0) e,
            (public.ufu_pesos(d.cur)->>case when d.k in ('Português','Literatura','Língua estrangeira') then 'l' when d.k='Matemática' then 'm'
               when d.k in ('Física','Química','Biologia') then 'n' when d.k='Redação' then 'r' else 'h' end)::numeric p
          from d join st using (k)),
   t as (select email, round(sum(p*e)/sum(p),2) eft, max(e) filter (where k='Redação') er, max(e) filter (where k='Português') el, max(e) filter (where k='Matemática') em from ep group by email),
   o as (select *, dense_rank() over (order by eft desc, er desc, el desc, em desc) pos from t)
-  select r.email, r.nota, r.genero, r.cur, (public.ufu_pesos(r.cur)->>'ok')::boolean, round(o.er,1), o.eft, o.pos from r left join o on o.email=r.email $f$;
+  select r.email, r.nota, r.genero, r.cur, (public.ufu_pesos(r.cur)->>'ok')::boolean, round(o.er,1), o.eft, o.pos, r.fez from r left join o on o.email=r.email $f$;
 revoke all on function public.sp_global(bigint) from public, anon, authenticated;
 
 -- só o professor (admin) lança, corrige ou apaga (nota nula) a nota da redação
@@ -71,10 +77,10 @@ declare d text := pg_get_functiondef('public.sp_painel(bigint,text)'::regprocedu
 begin
   if position('sp_global' in d)>0 then return; end if;
   n := replace(d, E'end pos from env v)\n', E'end pos from env v),\n  gl as materialized (select * from public.sp_global(p_sim))\n');
-  n := replace(n, '''disc'', case when vst or email=ve then disc end) x', '''disc'', case when vst or email=ve then disc end, ''red'',red,''eft'',eft,''posg'',posg,''curso'',curso,''curso_ok'',curso_ok) x');
+  n := replace(n, '''disc'', case when vst or email=ve then disc end) x', '''disc'', case when vst or email=ve then disc end, ''red'',red,''fez'',fez,''eft'',eft,''posg'',posg,''curso'',curso,''curso_ok'',curso_ok) x');
   n := replace(n, 'from rk where vst or email=ve) z)', 'from rk left join gl on gemail=email where vst or email=ve) z)');
-  n := replace(n, E'  ) into vout;', E'    , ''redacao'', (select jsonb_build_object(''n'',count(*),''media'',round(avg(red),1),''max'',max(red),''min'',min(red),''ng'',count(eft),''gmax'',max(eft),''gmin'',min(eft),\n'
-    || E'        ''aluno'',(select jsonb_build_object(''red'',a.red,''genero'',a.genero,''curso'',a.curso,''curso_ok'',a.curso_ok,''eft'',a.eft,''posg'',a.posg) from gl a where a.gemail=ve),\n'
+  n := replace(n, E'  ) into vout;', E'    , ''redacao'', (select jsonb_build_object(''n'',count(*) filter (where fez),''media'',round(avg(red) filter (where fez),1),''max'',max(red) filter (where fez),''min'',min(red) filter (where fez),''ng'',count(eft),''gmax'',max(eft),''gmin'',min(eft),\n'
+    || E'        ''aluno'',(select jsonb_build_object(''red'',a.red,''fez'',a.fez,''genero'',a.genero,''curso'',a.curso,''curso_ok'',a.curso_ok,''eft'',a.eft,''posg'',a.posg) from gl a where a.gemail=ve),\n'
     || E'        ''so_red'', case when vst then (select jsonb_agg(jsonb_build_object(''nome'',coalesce((select nullif(al.nome,'''') from allowed_emails al where al.email=s.gemail),s.gemail),''red'',s.red)) from gl s where not exists(select 1 from env e where e.email=s.gemail)) end) from gl)\n'
     || E'  ) into vout;');
   if position('gl as materialized' in n)=0 or position('left join gl' in n)=0 or position('''posg'',posg' in n)=0 or position('''redacao''' in n)=0 then raise exception 'sp_painel mudou: revisar'; end if;
