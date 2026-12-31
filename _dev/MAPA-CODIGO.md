@@ -46,7 +46,7 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 - **Telas e geradores (funções):** `analysis`, `analysisPdf`, `desenhaAnot`, `desenhaResol`, `makeDocx`, `makePdf`, `renderCart`, `renderI`, `renderQ`, `telaDiscs`, `telaErros`, `telaMural`
 - **Guardado no navegador:** `bqufu-aviso-fechado-`, `bqufu-exemplo`, `bqufu-menu-mini-`, `bqufu-mnpre`, `bqufu-pcor`, `bqufu-sig-v2`, `bqufu-tema-v2`, `bqufu-volta`
 
-### `/estudos/` · 277 KB
+### `/estudos/` · 278 KB
 - **Módulos:** `envio.js`, `estatisticas.js`, `gamificacao.js`, `impressao.js`, `menu.js`, `presenca.js`, `vendor/supabase-2.45.4.min.js`, `visor.js`
 - **Tabelas:** `agenda_estudos`, `banco_anot`, `banco_resp`, `caderno_erros`, `checkup`, `m_plano`, `m_plano_feito`, `m_plano_remarcado`, `plano_feito`, `plano_itens`, `plano_remarcado`, `sessoes`, `simulados`, `sp_envios`, `sp_gabaritos`, `sp_simulados`, `vestibulares`
 - **Funções do banco (RPC):** `admin_denuncias`, `admin_lista`, `admin_resolver`, `bloqueio`, `conversa`, `denunciar`, `enviar_msg`, `is_allowed`, `is_assessoria`, `m_lista`, `meu_estado`, `meu_papel`, `meus_recursos`, `minhas_areas`, `minhas_conversas`, `nao_lidas`, `quem_online`, `ranking_turma`, `set_oculto`, `sp_apagar_envio`, `sp_correcao`, `sp_enviar`, `sp_lista`, `sp_painel`, `sp_red_salvar`, `sp_resultados`
@@ -62,12 +62,12 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 - **Telas e geradores (funções):** `abrePastaHash`, `abrePastaM`, `desenhaPlano`, `desenhaPlano0`, `gerar`, `gerar0`, `imprimir`, `telaCad`, `telaCrono`, `telaDash`, `telaDashs`, `telaEnc`, `telaFaq`, `telaForm`, `telaGerais`, `telaGeral`, `telaInicio`, `telaMat`, `telaMentorados`, `telaPainel`, `telaPlano`, `telaRaio`, `telaResp`
 - **Guardado no navegador:** `bqufu-aviso-fechado-`, `bqufu-exemplo`, `bqufu-foco`, `bqufu-mentoria-puro`, `bqufu-mentoria-ver`, `bqufu-menu-mini-`, `bqufu-mnpre`, `bqufu-sig-v2`, `bqufu-tema-v2`, `bqufu-volta`
 
-### `/minhasaulas/` · 85 KB
+### `/minhasaulas/` · 95 KB
 - **Módulos:** `envio.js`, `gamificacao.js`, `impressao.js`, `menu.js`, `presenca.js`, `vendor/supabase-2.45.4.min.js`, `visor.js`
 - **Tabelas:** `gam_eventos`, `va_aulas`, `va_aval`, `va_cursos`, `va_duvidas`, `va_feito`, `va_links`, `va_pdfs`
-- **Funções do banco (RPC):** `minhas_areas`, `va_alertas`, `va_duvidas_prof`, `va_forum`, `va_medias`, `va_vi_respostas`
+- **Funções do banco (RPC):** `minhas_areas`, `va_alertas`, `va_duvidas_prof`, `va_forum`, `va_medias`, `va_ordenar`, `va_vi_respostas`
 - **Buckets:** `capas`, `materiais`
-- **Telas e geradores (funções):** `telaAula`, `telaCurso`, `telaDuvidas`, `telaInicio`
+- **Telas e geradores (funções):** `telaAula`, `telaCurso`, `telaCursoMantem`, `telaDuvidas`, `telaInicio`
 - **Guardado no navegador:** `bqufu-aviso-fechado-`, `bqufu-exemplo`, `bqufu-mentoria-puro`, `bqufu-menu-mini-`, `bqufu-mnpre`, `bqufu-sig-v2`, `bqufu-tema-v2`, `bqufu-va-aluno`, `bqufu-volta`
 
 ## Módulos `/js/`
@@ -232,4 +232,5 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 | `va_duvidas_prof` | /minhasaulas/ |
 | `va_forum` | /minhasaulas/ |
 | `va_medias` | /minhasaulas/ |
+| `va_ordenar` | /minhasaulas/ |
 | `va_vi_respostas` | /minhasaulas/ |
