@@ -62,7 +62,7 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 - **Telas e geradores (funções):** `abrePastaHash`, `abrePastaM`, `desenhaPlano`, `desenhaPlano0`, `gerar`, `gerar0`, `imprimir`, `telaCad`, `telaCrono`, `telaDash`, `telaDashs`, `telaEnc`, `telaFaq`, `telaForm`, `telaGerais`, `telaGeral`, `telaInicio`, `telaMat`, `telaMentorados`, `telaPainel`, `telaPlano`, `telaRaio`, `telaResp`
 - **Guardado no navegador:** `bqufu-aviso-fechado-`, `bqufu-exemplo`, `bqufu-foco`, `bqufu-mentoria-puro`, `bqufu-mentoria-ver`, `bqufu-menu-mini-`, `bqufu-mnpre`, `bqufu-sig-v2`, `bqufu-tema-v2`, `bqufu-volta`
 
-### `/minhasaulas/` · 95 KB
+### `/minhasaulas/` · 97 KB
 - **Módulos:** `envio.js`, `gamificacao.js`, `impressao.js`, `menu.js`, `presenca.js`, `vendor/supabase-2.45.4.min.js`, `visor.js`
 - **Tabelas:** `gam_eventos`, `va_aulas`, `va_aval`, `va_cursos`, `va_duvidas`, `va_feito`, `va_links`, `va_pdfs`
 - **Funções do banco (RPC):** `minhas_areas`, `va_alertas`, `va_duvidas_prof`, `va_forum`, `va_medias`, `va_ordenar`, `va_vi_respostas`
@@ -97,10 +97,10 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 ### `js/miniaturas.js` · 8 KB
 - **Buckets:** `capas`
 
-### `js/presenca.js` · 27 KB
-- **Tabelas:** `arquivos`, `m_arquivos`, `m_encontros`
+### `js/presenca.js` · 31 KB
+- **Tabelas:** `arquivos`, `m_arquivos`, `m_encontros`, `va_aulas`, `va_cursos`, `va_feito`, `va_pdfs`
 - **Funções do banco (RPC):** `atend_alertas`, `atend_visto`, `banco_erros_alertas`, `is_staff`, `meus_atendimentos`, `minhas_areas`, `minhas_conversas`, `nao_lidas`, `ping`, `va_alertas`
-- **Guardado no navegador:** `bqufu-be-n`, `bqufu-mat-ult`, `bqufu-mentoria-puro`, `bqufu-mentoria-ver`, `bqufu-nl`, `bqufu-sessao`, `bqufu-va-n`
+- **Guardado no navegador:** `bqufu-aula-ult`, `bqufu-be-n`, `bqufu-mat-ult`, `bqufu-mentoria-puro`, `bqufu-mentoria-ver`, `bqufu-nl`, `bqufu-sessao`, `bqufu-va-n`
 
 ### `js/qtexto.js` · 14 KB
 
@@ -151,13 +151,13 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 | `sp_gabaritos` | /estudos/ |
 | `sp_simulados` | /estudos/ |
 | `trofeus` | /assessoria/ |
-| `va_aulas` | /minhasaulas/ |
+| `va_aulas` | /minhasaulas/, js/presenca.js |
 | `va_aval` | /minhasaulas/ |
-| `va_cursos` | /minhasaulas/ |
+| `va_cursos` | /minhasaulas/, js/presenca.js |
 | `va_duvidas` | /minhasaulas/ |
-| `va_feito` | /minhasaulas/ |
+| `va_feito` | /minhasaulas/, js/presenca.js |
 | `va_links` | /minhasaulas/ |
-| `va_pdfs` | /minhasaulas/ |
+| `va_pdfs` | /minhasaulas/, js/presenca.js |
 | `vestibulares` | /assessoria/, /bancodequestoes/, /estudos/, /mentoria/ |
 
 ## Função do banco → quem chama

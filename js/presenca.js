@@ -200,6 +200,62 @@
     }catch(e){}
   }
   window.lembreteHoje=lembreteHoje;
+  /* Barra de novidade no rodapé, usada pelos avisos de material e de aula nova. o: {icone,txt,dest,visto(),fechou()} */
+  function barraNovo(o){
+    var d=document.createElement('div');d.id='matNovo';d.setAttribute('role','status');
+    d.style.cssText='position:fixed;left:0;right:0;margin:0 auto;width:fit-content;box-sizing:border-box;bottom:16px;z-index:2147482990;display:flex;align-items:center;gap:10px;background:#16304F;color:#fff;border:1px solid rgba(242,200,17,.55);border-left:5px solid #F2C811;border-radius:12px;padding:10px 10px 10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:500 14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:min(620px,calc(100vw - 32px));animation:matSobe .35s ease';
+    d.innerHTML='<style>@keyframes matSobe{from{opacity:0;transform:translateY(12px)}}</style><img src="'+o.icone+'" alt="" aria-hidden="true" style="width:30px;height:30px;flex:none"><button type="button" data-a style="background:none;border:0;color:#fff;font:inherit;cursor:pointer;text-align:left;padding:0">'+o.txt+' <u style="color:#F2C811;font-weight:700;white-space:nowrap">Ver agora</u></button><button type="button" data-x aria-label="Fechar" title="Fechar" style="background:rgba(255,255,255,.14);border:0;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font:700 16px/1 system-ui,sans-serif;flex:none">×</button>';
+    var visto=function(){o.visto();d.remove();};
+    d.querySelector('[data-a]').onclick=function(){visto();if(location.pathname===o.dest.split('#')[0]){location.hash=o.dest.split('#')[1]||'';location.reload();}else location.href=o.dest;};
+    d.querySelector('[data-x]').onclick=function(){visto();if(o.fechou)o.fechou();};
+    /* se a barra de atualização da plataforma estiver aberta, fica logo acima dela */
+    var up=[].slice.call(document.body.children).filter(function(x){return x!==d&&/Saiu uma atualização/.test(x.textContent||'');})[0];if(up)d.style.bottom=(16+up.offsetHeight+10)+'px';
+    /* no celular, se o aviso de mensagem nova estiver no canto de baixo, fica acima dele */
+    if(innerWidth<700){var mg=[].slice.call(document.body.children).filter(function(x){if(x===d||x===up)return false;var cs=getComputedStyle(x);return cs.position==='fixed'&&/Nova mensagem/.test(x.textContent||'')&&x.getBoundingClientRect().bottom>innerHeight-200;})[0];if(mg)d.style.bottom=(innerHeight-mg.getBoundingClientRect().top+10)+'px';}
+    document.body.appendChild(d);
+  }
+  /* Aviso "aula nova no ar": videoaula publicada em Minhas Aulas (va_aulas.publicado_em) ou arquivo novo numa aula (va_pdfs.criado).
+     A RLS só devolve o que a turma do aluno vê. Aula que ele já concluiu não entra. Visto = localStorage 'bqufu-aula-visto-<email>'.
+     Na primeira vez olha os últimos 15 dias, nunca antes de 31/12/2026 (estreia do aviso). Equipe só vê no "Ver como aluno".
+     Vem antes do aviso de material; o de material aparece quando este fecha ou não tem nada. Devolve true se mostrou. */
+  function avisoAula(){
+    var nada=function(){return false;};
+    try{
+      if(typeof SB==='undefined'||!SB||document.getElementById('matNovo'))return Promise.resolve(true);
+      var ss=function(k){try{return sessionStorage.getItem(k);}catch(e){return null;}},ex=!!(ss('bqufu-exemplo')||ss('bqufu-va-aluno')||ss('bqufu-mentoria-puro'));
+      return SB.auth.getSession().then(function(r){
+        if(!r||!r.data||!r.data.session)return false;var eu=(r.data.session.user.email||'').toLowerCase();
+        return Promise.all([SB.rpc('is_staff'),SB.rpc('minhas_areas')]).then(function(P){
+          var st=!!(P[0]&&P[0].data),A=(P[1]&&P[1].data)||{};if(st?!ex:!(A.turma||A.mentoria))return false;
+          var arm=st?sessionStorage:localStorage,kv='bqufu-aula-visto-'+eu,desde=null;try{desde=arm.getItem(kv);}catch(e){}
+          if(!desde){desde=new Date(Date.now()-15*864e5).toISOString();if(desde<'2026-12-31T03:00:00.000Z')desde='2026-12-31T03:00:00.000Z';}
+          var ult=ss('bqufu-aula-ult')||'',d=function(x){return (x&&x.data)||[];};
+          return Promise.all([SB.from('va_aulas').select('id,titulo,curso,publicado_em').gt('publicado_em',desde).order('publicado_em',{ascending:false}).limit(30),
+            SB.from('va_pdfs').select('id,nome,aula,criado').gt('criado',desde).order('criado',{ascending:false}).limit(30),
+            SB.from('va_feito').select('aula').eq('email',eu)]).then(function(R){
+            var feito={},nova={},L=[],falta=[];if(!st)d(R[2]).forEach(function(f){feito[f.aula]=1;});
+            d(R[0]).forEach(function(a){nova[a.id]=1;if(!feito[a.id]&&location.hash!=='#a/'+a.id)L.push({aula:a.id,curso:a.curso,nome:a.titulo,em:a.publicado_em});});
+            d(R[1]).forEach(function(f){if(nova[f.aula]||location.hash==='#a/'+f.aula)return;L.push({aula:f.aula,nome:f.nome,em:f.criado,arq:true});falta.push(f.aula);});
+            if(!L.length)return false;L.sort(function(a,b){return a.em<b.em?1:-1;});
+            if(ult&&L[0].em<=ult)return false;   /* já mostrado nesta sessão e nada mais novo */
+            return (falta.length?SB.from('va_aulas').select('id,titulo,curso').in('id',falta):Promise.resolve({data:[]})).then(function(x){
+              var T={};d(x).forEach(function(a){T[a.id]=a;});L.forEach(function(i){if(i.arq&&T[i.aula]){i.curso=T[i.aula].curso;i.de=T[i.aula].titulo;}});
+              return SB.from('va_cursos').select('id,titulo').in('id',[L[0].curso]).then(function(c){
+                if(document.getElementById('matNovo'))return true;
+                var e=function(t){return String(t||'').replace(/[<>&"]/g,'').replace(/\s+/g,' ').trim();},um=L[0],sec=(d(c)[0]||{}).titulo,mesma=L.every(function(i){return i.curso===um.curso;}),so=L.every(function(i){return !i.arq;});
+                var txt=L.length===1?(um.arq?'Material novo na aula <b>'+e(um.de)+'</b>: <b>'+e(um.nome)+'</b>.':'Aula nova no ar: <b>'+e(um.nome)+'</b>'+(sec?' <span style="opacity:.8">(em '+e(sec)+')</span>':'')+'.')
+                  :(so?'Acabamos de publicar '+L.length+' aulas novas: ':L.length+' novidades em Minhas Aulas: ')+'<b>'+e(L[0].nome)+'</b>'+(L.length>2?', ':' e ')+'<b>'+e(L[1].nome)+'</b>'+(L.length>2?' e mais '+(L.length-2):'')+'.';
+                try{sessionStorage.setItem('bqufu-aula-ult',um.em);}catch(x){}
+                barraNovo({icone:'/img/icones/video.webp',txt:txt,dest:'/minhasaulas/'+(L.length===1?'#a/'+um.aula:mesma&&um.curso?'#c/'+um.curso:'#'),
+                  visto:function(){try{arm.setItem(kv,new Date().toISOString());}catch(x){}},fechou:function(){setTimeout(avisoMaterial,600);}});
+                return true;});});
+          });
+        });
+      }).then(null,nada);
+    }catch(e){return Promise.resolve(false);}
+  }
+  window.avisoAula=avisoAula;
+  function avisoNovo(){avisoAula().then(function(m){if(!m)avisoMaterial();});}
   /* Aviso "material novo no ar": barra discreta no rodapé (igual à de atualização da plataforma) quando o professor libera
      material para a turma do aluno (arquivos.liberado_em; RLS só devolve o que ele pode ver) ou põe na pasta da assessoria
      (m_arquivos.criado). Visto = localStorage 'bqufu-mat-visto-<email>' (ao clicar ou fechar). Na primeira vez olha os
@@ -230,18 +286,8 @@
                 var txt=L.length===1?'Material novo no ar: <b>'+e(sem(um.nome))+'</b>'+(PN[um.pasta]?' <span style="opacity:.8">(pasta '+e(PN[um.pasta])+')</span>':'')+'.'
                   :'Acabamos de liberar '+L.length+' materiais novos: <b>'+e(sem(L[0].nome))+'</b>, <b>'+e(sem(L[1].nome))+'</b>'+(L.length>2?' e mais '+(L.length-2):'')+'.';
                 var base=um.ment?'/mentoria/#materiais':'/aulas/#materiais',dest=mesma&&um.pasta?base+'/'+um.pasta:base;
-                var d=document.createElement('div');d.id='matNovo';d.setAttribute('role','status');
-                d.style.cssText='position:fixed;left:0;right:0;margin:0 auto;width:fit-content;box-sizing:border-box;bottom:16px;z-index:2147482990;display:flex;align-items:center;gap:10px;background:#16304F;color:#fff;border:1px solid rgba(242,200,17,.55);border-left:5px solid #F2C811;border-radius:12px;padding:10px 10px 10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:500 14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:min(620px,calc(100vw - 32px));animation:matSobe .35s ease';
-                d.innerHTML='<style>@keyframes matSobe{from{opacity:0;transform:translateY(12px)}}</style><img src="/img/icones/pasta.webp" alt="" aria-hidden="true" style="width:30px;height:30px;flex:none"><button type="button" data-a style="background:none;border:0;color:#fff;font:inherit;cursor:pointer;text-align:left;padding:0">'+txt+' <u style="color:#F2C811;font-weight:700;white-space:nowrap">Ver agora</u></button><button type="button" data-x aria-label="Fechar" title="Fechar" style="background:rgba(255,255,255,.14);border:0;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font:700 16px/1 system-ui,sans-serif;flex:none">×</button>';
-                var visto=function(){try{localStorage.setItem(kv,new Date().toISOString());}catch(x){}d.remove();};
-                d.querySelector('[data-a]').onclick=function(){visto();if(location.pathname+location.hash===dest)location.reload();else location.href=dest;};
-                d.querySelector('[data-x]').onclick=visto;
-                /* se a barra de atualização da plataforma estiver aberta, fica logo acima dela */
-                var up=[].slice.call(document.body.children).filter(function(x){return x!==d&&/Saiu uma atualização/.test(x.textContent||'');})[0];if(up)d.style.bottom=(16+up.offsetHeight+10)+'px';
-                /* no celular, se o aviso de mensagem nova estiver no canto de baixo, fica acima dele */
-                if(innerWidth<700){var mg=[].slice.call(document.body.children).filter(function(x){if(x===d||x===up)return false;var cs=getComputedStyle(x);return cs.position==='fixed'&&/Nova mensagem/.test(x.textContent||'')&&x.getBoundingClientRect().bottom>innerHeight-200;})[0];if(mg)d.style.bottom=(innerHeight-mg.getBoundingClientRect().top+10)+'px';}
                 try{sessionStorage.setItem('bqufu-mat-ult',L[0].em);}catch(x){}
-                document.body.appendChild(d);});
+                barraNovo({icone:'/img/icones/pasta.webp',txt:txt,dest:dest,visto:function(){try{localStorage.setItem(kv,new Date().toISOString());}catch(x){}}});});
             });
           },function(){});
         },function(){});
@@ -249,7 +295,7 @@
     }catch(e){}
   }
   window.avisoMaterial=avisoMaterial;
-  ativo(avisoMaterial,3000);setInterval(function(){if(!document.hidden)avisoMaterial();},600000);
+  ativo(avisoNovo,3000);setInterval(function(){if(!document.hidden)avisoNovo();},600000);
   ativo(lembreteHoje,2000);setInterval(function(){if(!document.hidden)lembreteHoje();},300000);
   function modoAlunoMentoria(){
     try{
