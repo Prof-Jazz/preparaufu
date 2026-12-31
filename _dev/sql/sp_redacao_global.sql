@@ -6,7 +6,7 @@
 -- Quem enviou as objetivas e NÃO fez a redação fica com 0 nela (Jazz, 30/12), mas esse 0 não entra na média nem no desvio da turma
 -- (a UFU calcula os dois só com os não eliminados), para não distorcer a nota dos outros.
 -- Adaptação: média e desvio são os da NOSSA turma (quem enviou no prazo E tem redação), não os do curso na UFU.
--- Curso: vem do Perfil (checkup.respostas.curso). Sem curso (Curso de Matemática) = pesos de Medicina, sinalizado por curso_ok=false.
+-- Pesos: os de MEDICINA para TODOS (decisão do Jazz, 30/12/2026), para os alunos poderem ser comparados. ufu_pesos(curso) guarda os dos outros cursos.
 -- As notas vêm da Redigir (0 a 80) e ficam em sp_redacoes. NUNCA gravar notas ou nomes de alunos neste repositório (é público).
 
 create table if not exists public.sp_redacoes (
@@ -50,7 +50,7 @@ language sql stable security definer set search_path to 'public' as $f$
         union all select email, cur, fez, 'Redação', nota from b),
   st as (select k, avg(x) m, stddev_pop(x) s from d where fez group by k),
   ep as (select d.email, d.k, 500+coalesce(100*(d.x-st.m)/nullif(st.s,0),0) e,
-           (public.ufu_pesos(d.cur)->>case when d.k in ('Português','Literatura','Língua estrangeira') then 'l' when d.k='Matemática' then 'm'
+           (public.ufu_pesos('Medicina')->>case when d.k in ('Português','Literatura','Língua estrangeira') then 'l' when d.k='Matemática' then 'm'
               when d.k in ('Física','Química','Biologia') then 'n' when d.k='Redação' then 'r' else 'h' end)::numeric p
          from d join st using (k)),
   t as (select email, round(sum(p*e)/sum(p),2) eft, max(e) filter (where k='Redação') er, max(e) filter (where k='Português') el, max(e) filter (where k='Matemática') em from ep group by email),
