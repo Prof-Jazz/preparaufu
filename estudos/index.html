@@ -479,8 +479,8 @@ else{b.insertAdjacentHTML('afterbegin',html);var s=document.getElementById('mnSi
 <div id="exBar" hidden>Vendo como <select id="exAluno" aria-label="Escolher o aluno"><option>Aluno exemplo</option></select> — é assim que esse aluno vê. <button type="button" id="exSair">Sair do modo aluno</button></div>
 <main id="app"><p class="pend">Carregando…</p></main>
 
-<script src="../js/estatisticas.js?v=1798667614"></script>
-<script>(function(){var V='1798667614';var K='bqufu-recarga-';
+<script src="../js/estatisticas.js?v=1798677431"></script>
+<script>(function(){var V='1798677431';var K='bqufu-recarga-';
 /* Versão nova publicada: ao ABRIR a página recarrega sozinha (nada a perder); com a página já em uso, só mostra um aviso
    no canto inferior ("Clique aqui para atualizar", com X para fechar) — nunca recarrega no meio do estudo (pedido do Prof. Jazz, 02/12). */
 /* ao atualizar pelo aviso, guarda onde a pessoa estava (página, rolagem e, se a página souber, o estado dela: window.__estado) e devolve depois */
@@ -506,8 +506,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('focus',function(){confere(false);});
 setInterval(function(){if(document.visibilityState==='visible')confere(false);},180000);})();</script>
 <script src="/js/vendor/supabase-2.45.4.min.js"></script>
-<script src="../js/envio.js?v=1798667614"></script>
-<script src="../js/visor.js?v=1798667614"></script>
+<script src="../js/envio.js?v=1798677431"></script>
+<script src="../js/visor.js?v=1798677431"></script>
 <script>
 function ICO3(n){return '<img class="ico3d" src="/img/icones/'+n+'.webp" alt="" aria-hidden="true" draggable="false">';} /* ícones 3D do Jazz (img/icones/) */
 
@@ -1532,7 +1532,7 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
   const dif=pE!=null&&pT!=null?pE-pT:null;
   const spRkGlob=()=>{const gl=SPRK==='glob',L=RK.slice().sort((a,b)=>gl?((a.posg||1e9)-(b.posg||1e9)||b.acertos-a.acertos):0);
     const cel=r=>{const v=r.red==null?'—':`<b>${spN(r.red,0)}</b>/80`;return REAL_ADMIN?`<button class="edr" data-red="${esc(r.email)}" data-v="${r.fez?Number(r.red):''}" title="Lançar ou corrigir a nota da redação">${v}</button>`:v;};
-    return `<div class="sdp c12"><div class="sdt"><b>Classificação</b><span style="display:flex;gap:8px"><button class="sdb sm${gl?' on':''}" data-rk="glob">Nota global (com redação)</button><button class="sdb sm${gl?'':' on'}" data-rk="obj">Só objetivas</button></span></div>
+    return `<div class="sdp c12" id="spRkG"><div class="sdt"><b>Classificação</b><span style="display:flex;gap:8px"><button class="sdb sm${gl?' on':''}" data-rk="glob">Nota global (com redação)</button><button class="sdb sm${gl?'':' on'}" data-rk="obj">Só objetivas</button></span></div>
       <div class="sdrk g"><div class="h"><span>#</span><span>Aluno</span><span>Objetivas</span><span>Redação</span><span>Global</span><span></span><span>Tempo</span><span></span></div>${L.map(r=>{const pc=Math.round(100*r.acertos/Math.max(1,r.questoes)),ps=gl?r.posg:r.pos;
         return `<div class="${r.eu?'eu ':''}${r.no_prazo?'':'tarde '}cl" data-al="${esc(r.email)}"><span>${ps?ps+'º':'—'}</span><span><b>${esc(r.nome)}</b><small>${!r.no_prazo?'depois do prazo · fora da classificação':r.red!=null&&!r.fez?'não fez a redação (conta 0)':r.curso_ok?esc(r.curso):'curso não informado · pesos de Medicina'}</small>${r.red==null?'':`<small class="mob">Redação ${spN(r.red,0)}/80${r.eft==null?'':` · global ${gN(r.eft)}`}</small>`}</span><span><b>${r.acertos}</b>/${r.questoes}</span><span>${cel(r)}</span><span class="gl">${r.eft==null?'—':gN(r.eft)}</span><span class="bar"><i style="--p:${pc}"></i><em>${pc}%</em></span><span>${spTempo(r.segundos)}</span><span><button class="sdb sm" data-cor="${esc(r.email)}">Correção</button>${REAL_ADMIN?`<button class="sdb sm del" data-ap="${esc(r.email)}" title="Apagar este envio">×</button>`:''}</span></div>`;}).join('')}</div>
       <p class="sdnote">Nota global: mesma conta do edital da UFU. Cada matéria e a redação viram nota padronizada (500 = média de quem fez as duas provas) e entram com o peso do curso do aluno. Quem não fez a redação fica com 0 nela.${(G.so_red||[]).length?` Fizeram só a redação: ${G.so_red.map(x=>`${esc(x.nome)} (${spN(x.red,0)}/80)`).join(', ')}.`:''}</p></div>`;};
@@ -1595,9 +1595,11 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
     ${!adm&&D.sim.encerrado?`<div class="sdfoot"><button class="sdb" id="spCorr">Ver a correção questão a questão</button></div>`:''}</div>`;
   $('spVolta').onclick=()=>adm?telaSpAdmin():telaSim();
   if($('spSelAl'))$('spSelAl').onchange=e=>telaSpPainel(id,e.target.value||null);
+  const ligaRk=()=>{
   $('app').querySelectorAll('[data-al]').forEach(r=>r.onclick=ev=>{if(ev.target.closest('button'))return;telaSpPainel(id,r.dataset.al);window.scrollTo({top:0,behavior:'smooth'});});
   const redz=()=>telaSpPainel(id,A?A.email:null);
-  $('app').querySelectorAll('[data-rk]').forEach(b=>b.onclick=async()=>{SPRK=b.dataset.rk;const y=window.scrollY;await redz();window.scrollTo({top:y});});
+  /* a troca de ordem só redesenha a classificação com os dados que já estão na tela (sem ir ao banco) */
+  $('app').querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>{if(SPRK===b.dataset.rk)return;SPRK=b.dataset.rk;$('spRkG').outerHTML=spRkGlob();ligaRk();});
   $('app').querySelectorAll('[data-red]').forEach(b=>b.onclick=async()=>{const t=prompt('Nota da redação (0 a 80). Deixe em branco para tirar a nota.',b.dataset.v.replace('.',','));if(t===null)return;
     const v=t.trim()===''?null:Number(t.trim().replace(',','.'));if(v!==null&&(isNaN(v)||v<0||v>80)){alert('A nota da redação vai de 0 a 80.');return;}
     const r=await SB.rpc('sp_red_salvar',{p_sim:id,p_email:b.dataset.red,p_nota:v});if(r.error){alert(r.error.message);return;}const y=window.scrollY;await redz();window.scrollTo({top:y});});
@@ -1605,6 +1607,7 @@ async function telaSpPainel(id,email){const adm=STAFF&&!EXMODO;abas(adm?'tabSpA'
   $('app').querySelectorAll('[data-cor]').forEach(b=>b.onclick=()=>spCorrecao(sObj,b.dataset.cor));
   $('app').querySelectorAll('[data-ap]').forEach(b=>b.onclick=async()=>{if(!confirm('Apagar o envio deste aluno? Sai também do gráfico e do Dashboard dele, e ele poderá enviar de novo.'))return;
     const r=await SB.rpc('sp_apagar_envio',{p_sim:id,p_email:b.dataset.ap});if(r.error){alert(r.error.message);return;}telaSpPainel(id,A&&A.email!==b.dataset.ap?A.email:null);});
+  };ligaRk();
   if($('spCorr'))$('spCorr').onclick=()=>{const s=SPL.find(x=>x.id===id)||sObj;spCorrecao(s,EXMODO?ALVO:null);};}
 
 /* ===== Análise dos simulados que o próprio aluno registra (pedido do Prof. Jazz, 17/12/2026) =====
@@ -1900,9 +1903,9 @@ async function telaDen(){abas('tabDen');$('app').innerHTML='<p class="pend">Carr
   $('app').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await SB.rpc('admin_resolver',{p_id:+b.dataset.id,p:b.dataset.r==='1'});telaDen();});}
 entrar();
 </script>
-<script src="../js/presenca.js?v=1798667614" defer></script>
-<script src="../js/gamificacao.js?v=1798667614" defer></script>
-<script src="../js/menu.js?v=1798667614" defer></script>
-<script src="../js/impressao.js?v=1798667614" defer></script>
+<script src="../js/presenca.js?v=1798677431" defer></script>
+<script src="../js/gamificacao.js?v=1798677431" defer></script>
+<script src="../js/menu.js?v=1798677431" defer></script>
+<script src="../js/impressao.js?v=1798677431" defer></script>
 </body>
 </html>
