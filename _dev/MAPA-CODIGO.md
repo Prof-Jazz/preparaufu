@@ -16,10 +16,10 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 - **Telas e geradores (funções):** `abreDia`, `desenhaArq`, `desenhaBase`, `desenhaDia`, `desenhaMsgs`
 - **Guardado no navegador:** `bqufu-aviso-fechado-`, `bqufu-exemplo`, `bqufu-menu-mini-`, `bqufu-mnpre`, `bqufu-tema-v2`, `bqufu-volta`
 
-### `/assessoria/` · 210 KB
+### `/assessoria/` · 211 KB
 - **Módulos:** `barras.js`, `envio.js`, `estatisticas.js`, `gamificacao.js`, `impressao.js`, `incidencia.js`, `menu.js`, `presenca.js`, `vendor/supabase-2.45.4.min.js`
-- **Tabelas:** `acessos`, `agenda_estudos`, `allowed_emails`, `assessores`, `banco_resp`, `checkup`, `cronograma`, `plano_feito`, `plano_itens`, `plano_reag_hist`, `plano_remarcado`, `sessoes`, `trofeus`, `vestibulares`
-- **Funções do banco (RPC):** `admin_assessores`, `admin_lista`, `admin_uso`, `admin_zerar_senha`, `conversa`, `email_permitido`, `enviar_msg`, `is_assessoria`, `meu_papel`, `meus_recursos`, `trofeus_turma`, `turma_ao_vivo`, `uid_aluno`
+- **Tabelas:** `agenda_estudos`, `allowed_emails`, `assessores`, `checkup`, `cronograma`, `plano_feito`, `plano_itens`, `plano_reag_hist`, `plano_remarcado`, `trofeus`, `vestibulares`
+- **Funções do banco (RPC):** `admin_assessores`, `admin_lista`, `admin_uso`, `admin_zerar_senha`, `conversa`, `email_permitido`, `enviar_msg`, `is_assessoria`, `meu_papel`, `meus_recursos`, `trofeus_turma`, `turma_dados`, `uid_aluno`
 - **Telas e geradores (funções):** `desenhaPlano`, `gerar`, `gerar0`, `imprimir`, `telaCad`, `telaCrono`, `telaFaq`, `telaForm`, `telaGeral`, `telaPlano`, `telaResp`
 - **Guardado no navegador:** `bqufu-aviso-fechado-`, `bqufu-exemplo`, `bqufu-foco`, `bqufu-menu-mini-`, `bqufu-mnpre`, `bqufu-sig-v2`, `bqufu-tema-v2`, `bqufu-ver`, `bqufu-volta`
 
@@ -113,7 +113,6 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 
 | Tabela | Onde |
 |---|---|
-| `acessos` | /assessoria/ |
 | `agenda_estudos` | /assessoria/, /aulas/, /estudos/, /mentoria/ |
 | `allowed_emails` | /assessoria/, /bancodequestoes/, /mentoria/ |
 | `aluno_contato` | /atendimentos/ |
@@ -125,7 +124,7 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 | `avatares` | js/gamificacao.js |
 | `banco_anot` | /bancodequestoes/, /estudos/ |
 | `banco_erros` | /bancodequestoes/ |
-| `banco_resp` | /assessoria/, /bancodequestoes/, /estudos/, /mentoria/ |
+| `banco_resp` | /bancodequestoes/, /estudos/, /mentoria/ |
 | `caderno_erros` | /bancodequestoes/, /estudos/ |
 | `checkup` | /assessoria/, /aulas/, /estudos/, /mentoria/ |
 | `cronograma` | /assessoria/, /aulas/, /mentoria/ |
@@ -145,7 +144,7 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 | `plano_itens` | /assessoria/, /aulas/, /estudos/, /mentoria/ |
 | `plano_reag_hist` | /assessoria/, /mentoria/ |
 | `plano_remarcado` | /assessoria/, /aulas/, /estudos/ |
-| `sessoes` | /assessoria/, /estudos/, /mentoria/ |
+| `sessoes` | /estudos/, /mentoria/ |
 | `simulados` | /bancodequestoes/, /estudos/, js/gamificacao.js |
 | `sp_envios` | /estudos/ |
 | `sp_gabaritos` | /estudos/ |
@@ -226,7 +225,7 @@ Não editar à mão: `python3 _dev/ferramentas/mapa.py .`. A explicação das pe
 | `trofeus_conquistados` | js/gamificacao.js |
 | `trofeus_turma` | /assessoria/ |
 | `trofeus_vistos` | js/gamificacao.js |
-| `turma_ao_vivo` | /assessoria/ |
+| `turma_dados` | /assessoria/ |
 | `uid_aluno` | /assessoria/ |
 | `va_alertas` | /minhasaulas/, js/presenca.js |
 | `va_duvidas_prof` | /minhasaulas/ |
